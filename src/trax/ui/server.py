@@ -617,8 +617,18 @@ def create_ui_server(
                 else:
                     self._send_bytes(asset[0], asset[1])
                 return
-            if path == "/evidencescene" or path.startswith("/evidencescene/"):
-                sub = path[len("/evidencescene") :] or "/viewer"
+            if path in ("/evidencescene", "/evidencescene/"):
+                self.send_response(HTTPStatus.FOUND)
+                self.send_header("Location", raw_path.rstrip("/") + "/viewer")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if path == "/evidencescene/viewer":
+                path = "/static/viewer.html"
+            elif path.startswith("/evidencescene/static/"):
+                path = path.removeprefix("/evidencescene")
+            if path.startswith("/evidencescene/"):
+                sub = path[len("/evidencescene") :]
                 status, data, mime, etag = app.proxy_evidencescene(
                     "GET",
                     sub,

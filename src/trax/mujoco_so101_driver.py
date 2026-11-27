@@ -474,10 +474,10 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         return self._es_client
 
     def _get_local_es_runtime(self) -> Any:
-        """Fallback in-process EvidenceSceneRuntime (owned by `evidencescene.service`) for offline unit tests."""
+        """Use the in-process EvidenceScene SDK when no remote adapter is configured."""
         if self._local_es_runtime is None:
             try:
-                from evidencescene.service.runtime import EvidenceSceneRuntime
+                from evidencescene.spatial_runtime import EvidenceSceneRuntime
 
                 self._local_es_runtime = EvidenceSceneRuntime("sim_world")
             except ImportError:
@@ -1196,13 +1196,13 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 "meshes": meshes,
             }
 
-    def capture_rgbd_bundle(
+    def _capture_rgbd_inputs(
         self,
         *,
         cameras: tuple[str, ...] = ("front_top", "wrist"),
         stride: int = 3,
     ) -> dict[str, Any]:
-        """Pure sensor producer: emit calibrated multi-camera RGB-D frames for EvidenceScene Runtime ingestion."""
+        """Capture arrays and metadata once for either SDK or remote transport."""
         np = self._np
         raw_frames = [self._render_executor.submit(self._render_rgbd_on_egl_thread, c).result(timeout=10.0) for c in cameras]
         clock_id, obs_ns = self._sim_clock()
@@ -1236,6 +1236,34 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             step_seq = int(self._physics_seq)
             reset_seq = int(self._reset_seq)
 
+        return {
+            "clock_id": clock_id,
+            "observation_ns": int(obs_ns),
+            "evidence_source": self.evidence_source,
+            "step_seq": step_seq,
+            "reset_seq": reset_seq,
+            "stride": int(stride),
+            "roi_bounds_m": [[0.02, 0.72], [-0.34, 0.34], [TABLE_TOP_Z - 0.008, TABLE_TOP_Z + 0.36]],
+            "plane_hint": {
+                "owner_id": "tabletop",
+                "normal": [0.0, 0.0, 1.0],
+                "offset_m": -float(TABLE_TOP_Z),
+                "rmse_m": 0.002,
+            },
+            "entity_hints": entity_hints,
+            "frames": raw_frames,
+        }
+
+    def capture_rgbd_bundle(
+        self,
+        *,
+        cameras: tuple[str, ...] = ("front_top", "wrist"),
+        stride: int = 3,
+    ) -> dict[str, Any]:
+        """Pure sensor producer: emit calibrated multi-camera RGB-D frames for EvidenceScene Runtime ingestion."""
+        np = self._np
+        bundle = self._capture_rgbd_inputs(cameras=cameras, stride=stride)
+        raw_frames = bundle["frames"]
         encoded_frames: list[dict[str, Any]] = []
         for fr in raw_frames:
             rgb_u8 = np.ascontiguousarray(fr["rgb"], dtype=np.uint8)
@@ -1255,23 +1283,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 }
             )
 
-        return {
-            "clock_id": clock_id,
-            "observation_ns": int(obs_ns),
-            "evidence_source": self.evidence_source,
-            "step_seq": step_seq,
-            "reset_seq": reset_seq,
-            "stride": int(stride),
-            "roi_bounds_m": [[0.02, 0.72], [-0.34, 0.34], [TABLE_TOP_Z - 0.008, TABLE_TOP_Z + 0.36]],
-            "plane_hint": {
-                "owner_id": "tabletop",
-                "normal": [0.0, 0.0, 1.0],
-                "offset_m": -float(TABLE_TOP_Z),
-                "rmse_m": 0.002,
-            },
-            "entity_hints": entity_hints,
-            "frames": encoded_frames,
-        }
+        bundle["frames"] = encoded_frames
+        return bundle
 
     # -----------------------------------------------------------------------
     # Thin Delegation to EvidenceScene v3 Spatial State Runtime Service
@@ -1288,19 +1301,35 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             }
         if not force and self._last_synced_step_seq == int(self._step_seq) and rt.store.snapshot().entity_poses:
             return rt.snapshot_dict()
-        from evidencescene.service.server import decode_rgbd_bundle_json
+        from evidencescene.spatial_runtime import EntityObservationHint, PlaneHint, RGBDFrameInput
 
-        bundle = self.capture_rgbd_bundle()
-        frames, clock_id, obs_ns, ev_src, stride, roi, plane_hint, entity_hints = decode_rgbd_bundle_json(bundle)
+        bundle = self._capture_rgbd_inputs()
+        frames = [
+            RGBDFrameInput(
+                camera_id=frame["camera"], mount=frame["mount"],
+                rgb_u8=frame["rgb"], depth_m=frame["depth_m"],
+                intrinsics_3x3=frame["K"], world_from_camera_4x4=frame["T_world_cam"],
+                fovy_deg=frame["fovy_deg"], aspect=frame["aspect"],
+            )
+            for frame in bundle["frames"]
+        ]
+        hints = [
+            EntityObservationHint(
+                entity_id=h["entity_id"], scene_from_entity_4x4=h["scene_from_entity"],
+                shape_class=h["shape_class"], crop_radius_xy_m=h["crop_radius_xy_m"],
+                crop_half_z_m=h["crop_half_z_m"], source_id=h["source_id"],
+            )
+            for h in bundle["entity_hints"]
+        ]
         snap = rt.ingest_rgbd_bundle(
             frames,
-            clock_id=clock_id,
-            observation_ns=obs_ns,
-            evidence_source=ev_src,
-            stride=stride,
-            roi_bounds_m=roi,
-            plane_hint=plane_hint,
-            entity_hints=entity_hints,
+            clock_id=bundle["clock_id"],
+            observation_ns=bundle["observation_ns"],
+            evidence_source=bundle["evidence_source"],
+            stride=bundle["stride"],
+            roi_bounds_m=bundle["roi_bounds_m"],
+            plane_hint=PlaneHint(**bundle["plane_hint"]),
+            entity_hints=hints,
         )
         self._last_synced_step_seq = int(self._step_seq)
         return snap

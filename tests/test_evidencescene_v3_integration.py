@@ -16,7 +16,8 @@ from trax.mcp_protocol import MCPClient, build_driver_mcp_server
 from trax.spatial_contract import SpatialRequirementSpec, parse_spatial_snapshot_meta
 
 HAS_MUJOCO = importlib.util.find_spec("mujoco") is not None
-HAS_ES_V3 = importlib.util.find_spec("evidencescene.spatial_state") is not None
+HAS_ES_V3 = (importlib.util.find_spec("evidencescene") is not None
+             and importlib.util.find_spec("evidencescene.spatial_runtime") is not None)
 
 
 @pytest.mark.skipif(not (HAS_MUJOCO and HAS_ES_V3), reason="Requires optional mujoco and evidencescene v3 spatial_state")
@@ -153,7 +154,8 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
     import threading
     import urllib.request
 
-    from evidencescene.service import EvidenceSceneHTTPApp, EvidenceSceneRuntime, create_evidencescene_server
+    from evidencescene.spatial_runtime import EvidenceSceneRuntime
+    from trax.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
     from evidencescene.surface.mesh_codec import decode_surface_mesh_binary
     from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
     from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
@@ -187,10 +189,14 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
         t.start()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        # 1. Human Visual Interface served by EvidenceScene and proxied cleanly under /trax/evidencescene/viewer
+        # 1. TRAX serves its own renderer and assets under the existing embed URL
         with opener.open(f"{ui_url}/trax/evidencescene/viewer", timeout=5) as r:
             assert r.status == 200
             assert "EvidenceScene v3" in r.read().decode("utf-8")
+
+        for asset in ("viewer.js", "estm_decoder.js", "viewer.css"):
+            with opener.open(f"{ui_url}/trax/evidencescene/static/{asset}", timeout=5) as r:
+                assert r.status == 200 and r.read()
 
         # 2. EvidenceScene pulls raw calibrated RGB-D from Sim Host and serves unified SpatialSnapshot + ESTM binary mesh
         with opener.open(f"{ui_url}/trax/evidencescene/v1/snapshot?refresh=1", timeout=12) as r:

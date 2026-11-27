@@ -145,3 +145,8 @@ trax/
 ```
 
 See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`references/references.bib`](references/references.bib). Licensed under Apache-2.0. Copyright 2026 Tiwater.
+
+
+### EvidenceScene integration
+
+The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK owns perception and committed spatial state. TRAX owns HTTP exposure, the browser viewer, and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install the SDK in the TRAX environment and run `python -m trax.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.
