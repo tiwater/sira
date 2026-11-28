@@ -1,6 +1,7 @@
 """End-to-end tests for TRAX <-> EvidenceScene v3.0 SceneStore integration on LeRobot SO-101."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -18,6 +19,15 @@ from trax.spatial_contract import SpatialRequirementSpec, parse_spatial_snapshot
 HAS_MUJOCO = importlib.util.find_spec("mujoco") is not None
 HAS_ES_V3 = (importlib.util.find_spec("evidencescene") is not None
              and importlib.util.find_spec("evidencescene.spatial_runtime") is not None)
+
+
+def test_twin_release_manifest_matches_distributed_meshes() -> None:
+    root = Path("assets/robots/so101")
+    manifest = json.loads(Path("src/trax/ui/static/so101-meshes.json").read_text())
+    assert manifest == {
+        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (root / "assets").glob("*.stl")
+    }
 
 
 @pytest.mark.skipif(not (HAS_MUJOCO and HAS_ES_V3), reason="Requires optional mujoco and evidencescene v3 spatial_state")

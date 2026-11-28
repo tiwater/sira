@@ -96,6 +96,80 @@
     return { pos, nrm, vertexCount: count * 3 };
   }
 
+  // Geometry belongs to the robot host. Persist only its decoded static STL,
+  // scoped to the service and model. Live transforms still come from kinematics.
+  let geometryDatabase;
+  function geometryStore(mode, operation) {
+    if (!geometryDatabase) {
+      geometryDatabase = new Promise((resolve, reject) => {
+        const open = indexedDB.open('trax-twin-geometry', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('stl');
+        open.onerror = () => reject(open.error);
+        open.onblocked = () => reject(new Error('Geometry store busy'));
+        open.onsuccess = () => resolve(open.result);
+      });
+    }
+    return geometryDatabase.then(db => new Promise((resolve, reject) => {
+      const tx = db.transaction('stl', mode);
+      const request = operation(tx.objectStore('stl'));
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(tx.error);
+      tx.onerror = () => reject(tx.error);
+    }));
+  }
+
+  // Legacy hosts publish paths without content IDs. Identify the bundled
+  // SO-101 CAD by its release manifest before importing decoded vertices.
+  let so101Manifest;
+  async function bundledDigest(model, path) {
+    if (model !== 'lerobot_so101_6dof') return '';
+    so101Manifest ??= fetch(new URL('../static/so101-meshes.json', document.baseURI))
+      .then(response => response.ok ? response.json() : {}).catch(() => ({}));
+    return (await so101Manifest)[path] || '';
+  }
+
+  async function loadGeometry(url, modelKey, releaseDigest, hostDigest) {
+    const key = modelKey + ':' + releaseDigest;
+    let saved = await geometryStore('readonly', store => store.get(key)).catch(() => null);
+    if (!(saved?.pos instanceof Float32Array && saved.nrm instanceof Float32Array &&
+          saved.vertexCount > 0 && saved.pos.length === saved.vertexCount * 3 && saved.nrm.length === saved.pos.length)) saved = null;
+    if (saved && ((hostDigest && saved.verified && saved.bundled) || saved.expires > Date.now())) return saved;
+
+    const headers = saved?.etag ? {'If-None-Match': saved.etag} : {};
+    const response = await fetch(url, {headers, cache: 'no-store'});
+    const unchanged = response.status === 304 && saved;
+    if (!unchanged && !response.ok) return null;
+    const buffer = unchanged ? null : await response.arrayBuffer();
+    const mesh = unchanged ? saved : parseStl(buffer);
+    if (!mesh?.vertexCount) return null;
+    const policy = response.headers.get('Cache-Control') || (unchanged ? saved.policy : '') || '';
+    const noStore = /\bno-store\b/i.test(policy);
+    let bundled = unchanged && saved.bundled;
+    let verified = unchanged && saved.verified;
+    if (buffer && (hostDigest || (noStore && releaseDigest)) && globalThis.crypto?.subtle) {
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+      const digest = Array.from(hash, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hostDigest && hostDigest !== digest) return null;
+      verified = Boolean(hostDigest && digest === hostDigest);
+      bundled = digest === releaseDigest;
+    }
+    // A proxy may disable HTTP response caching for the entire application.
+    // Only use the user's local CAD library for independently identified public
+    // release geometry in that case; never store the HTTP response.
+    if (noStore && !bundled) {
+      if (saved) await geometryStore('readwrite', store => store.delete(key)).catch(() => {});
+    } else {
+      const ttl = /(?:^|,)\s*max-age=(\d+)/i.exec(policy);
+      const age = Number(response.headers.get('Age')) || 0;
+      const freshSeconds = /\bno-cache\b/i.test(policy) ? 0 : Math.max(0, Number(ttl?.[1] || 0) - age);
+      const etag = response.headers.get('ETag') || (unchanged ? saved.etag : '');
+      const lifetime = noStore && bundled ? 3600 : freshSeconds;
+      const record = {...mesh, etag, policy, bundled, verified, expires: Date.now() + lifetime * 1000};
+      await geometryStore('readwrite', store => store.put(record, key)).catch(() => {});
+    }
+    return mesh;
+  }
+
   // ---- Procedural Primitives for Measured Entities & Annotations ----
   function pushRing(pos, col, cx, cy, z, r, segs, rgb) {
     for (let i = 0; i < segs; i++) {
@@ -432,21 +506,27 @@
       }
     }
 
-    async _ensureStl(assetPath) {
-      if (this.stlCache.has(assetPath) || this.stlLoading.has(assetPath)) return;
-      this.stlLoading.add(assetPath);
+    _meshKey(mesh) {
+      return JSON.stringify([SERVICE_BASE, this.kinematics?.robot_model, this.kinematics?.evidence_source,
+                             mesh.asset_path, mesh.asset_sha256 || '']);
+    }
+
+    async _ensureStl(mesh) {
+      const assetPath = mesh.asset_path;
+      const key = this._meshKey(mesh);
+      if (this.stlCache.has(key) || this.stlLoading.has(key)) return;
+      this.stlLoading.add(key);
       try {
-        const resp = await fetch(apiUrl('v1/robot/assets/' + assetPath.replace(/^\/+/, '')));
-        if (!resp.ok) return;
-        const parsed = parseStl(await resp.arrayBuffer());
+        const digest = await bundledDigest(this.kinematics?.robot_model, assetPath);
+        const parsed = await loadGeometry(apiUrl('v1/robot/assets/' + assetPath.replace(/^\/+/, '')), key, digest, mesh.asset_sha256);
         if (!parsed || !parsed.vertexCount) return;
         const gl = this.gl;
         const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, parsed.pos, gl.STATIC_DRAW);
         const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, parsed.nrm, gl.STATIC_DRAW);
-        this.stlCache.set(assetPath, { pb, nb, count: parsed.vertexCount });
+        this.stlCache.set(key, { pb, nb, count: parsed.vertexCount });
       } catch (_) {
       } finally {
-        this.stlLoading.delete(assetPath);
+        this.stlLoading.delete(key);
       }
     }
 
@@ -640,7 +720,7 @@
     _defaultStatus() {
       const meshes = (this.kinematics && this.kinematics.meshes) ? this.kinematics.meshes : [];
       const nMeshes = meshes.length;
-      const rendered = meshes.filter((m) => this.stlCache.has(m.asset_path)).length;
+      const rendered = meshes.filter((m) => this.stlCache.has(this._meshKey(m))).length;
       const cur = this.snapshot && this.snapshot.cursor
         ? `ep${this.snapshot.cursor.epoch}:r${this.snapshot.cursor.revision}` : '-';
       const tgt = this.selTarget ? ` · target=${this.selTarget.entity_id}` : '';
@@ -661,7 +741,7 @@
           const hadKin = !!this.kinematics;
           this.kinematics = kin;
           for (const m of kin.meshes || []) {
-            if (m.asset_path) this._ensureStl(m.asset_path);
+            if (m.asset_path) this._ensureStl(m);
           }
           if (!hadKin) this._rebuildZonesAndLimits(kin);
           if (kin.ee_pos_m) this._appendTrailPoint(kin.ee_pos_m);
@@ -715,7 +795,7 @@
           const kin = await r.json();
           if (kin && kin.available) {
             this.kinematics = kin;
-            for (const m of kin.meshes || []) { if (m.asset_path) this._ensureStl(m.asset_path); }
+            for (const m of kin.meshes || []) { if (m.asset_path) this._ensureStl(m); }
             if (kin.ee_pos_m) this._appendTrailPoint(kin.ee_pos_m);
           }
         } catch (_) {}
@@ -796,7 +876,7 @@
       // 4. Authoritative Robot Visual Meshes (exact 4x4 host transforms — ZERO frontend FK!)
       if (this.layers.robot && this.kinematics && this.kinematics.meshes) {
         for (const m of this.kinematics.meshes) {
-          const stl = this.stlCache.get(m.asset_path);
+          const stl = this.stlCache.get(this._meshKey(m));
           if (!stl || !m.world_from_mesh) continue;
           const model = mat4FromRowMajor(m.world_from_mesh, this.worldOrigin);
           const c = m.rgba || [0.95, 0.78, 0.14, 1.0];

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import atexit
 import base64
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import math
 import os
@@ -32,6 +33,7 @@ if not os.environ.get("MUJOCO_GL") and not os.environ.get("DISPLAY"):
 from .config import SceneConfig
 from .contracts import digest
 from .edge_adapter import CapabilityCheckResult, DiscoveredCapabilities
+from .plugin import resolve_safe_asset_file
 from .mujoco_cafe_driver import (
     MuJoCoCafeHostDriver,
     PICKUP_1_XY,
@@ -431,6 +433,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             )
 
         geoms: list[dict[str, Any]] = []
+        asset_digests: dict[str, str] = {}
         for gid in range(self._model.ngeom):
             bid = int(self._model.geom_bodyid[gid])
             if bid not in robot_bodies:
@@ -445,12 +448,17 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 continue
             mat_id = int(self._model.geom_matid[gid])
             rgba = self._model.mat_rgba[mat_id].tolist() if mat_id >= 0 else self._model.geom_rgba[gid].tolist()
+            asset_path = f"assets/{mname}.stl"
+            if asset_path not in asset_digests:
+                resolved = resolve_safe_asset_file(self._so101_dir, asset_path)
+                asset_digests[asset_path] = hashlib.sha256(resolved[0].read_bytes()).hexdigest() if resolved else ""
             geoms.append(
                 {
                     "geom_id": gid,
                     "body_name": mj.mj_id2name(self._model, mj.mjtObj.mjOBJ_BODY, bid) or "",
                     "mesh_name": mname,
-                    "asset_path": f"assets/{mname}.stl",
+                    "asset_path": asset_path,
+                    "asset_sha256": asset_digests[asset_path],
                     "rgba": [round(float(v), 3) for v in rgba],
                     "mesh_pos": self._model.mesh_pos[mid].copy(),
                     "mesh_R_T": _quat_wxyz_to_R(self._model.mesh_quat[mid]).T,
@@ -1172,6 +1180,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                         "body": g["body_name"],
                         "mesh": g["mesh_name"],
                         "asset_path": g["asset_path"],
+                        "asset_sha256": g["asset_sha256"],
                         "rgba": g["rgba"],
                         "world_from_mesh": [[round(float(v), 6) for v in row] for row in T.tolist()],
                     }
