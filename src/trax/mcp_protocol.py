@@ -621,9 +621,13 @@ class MCPClient:
 class MCPInspectorController:
     """Stateful MCP discovery & live tool-invocation workbench."""
 
-    def __init__(self, workspace_dir: Path, get_active_driver: Callable[[], SceneHostDriver], lock: threading.Lock) -> None:
+    def __init__(
+        self, workspace_dir: Path, get_active_driver: Callable[[], SceneHostDriver], lock: threading.Lock,
+        *, configured_client: Callable[[], tuple[MCPClient, str]] | None = None,
+    ) -> None:
         self.workspace_dir = workspace_dir
         self._get_active_driver = get_active_driver
+        self._configured_client = configured_client
         self._driver_lock = lock
         self._state_lock = threading.RLock()
         runtime_dir = self.workspace_dir / "runtime"
@@ -655,7 +659,10 @@ class MCPInspectorController:
             cmd = [tok for tok in cmd.split() if tok]
         cmd_list = [str(x) for x in cmd]
 
-        if transport == "auto" or (transport == "http" and not url):
+        if transport in {"auto", "configured"} and self._configured_client is not None:
+            client, _ = self._configured_client()
+            return client, f"Configured host ({client.transport})", "configured", "", []
+        if transport in {"auto", "active"} or (transport == "http" and not url):
             drv = self._get_active_driver()
             if drv.driver_name == "http" and hasattr(drv, "config"):
                 base = drv.config.host.normalized_base_url  # type: ignore[attr-defined]
@@ -797,8 +804,16 @@ class MCPInspectorController:
 
         req_obj, resp_obj, ms = client.rpc("tools/call", {"name": tool_name, "arguments": arguments})
 
+        result = resp_obj.get("result") or {}
+        structured = result.get("structuredContent") or {}
+        outcome_unconfirmed = is_non_idempotent and isinstance(structured, Mapping) and (
+            structured.get("receipt") == "unknown"
+            or structured.get("status") in ("unknown", "unknown_outcome")
+            or structured.get("queried_after_unknown") is False
+        )
         if journal_id is not None:
-            receipt = {"status": "error" if "error" in resp_obj else "done", "latency_ms": ms}
+            status = "unknown" if outcome_unconfirmed else "error" if "error" in resp_obj or result.get("isError") else "done"
+            receipt = {"status": status, "latency_ms": ms}
             with Journal(self._journal_path) as journal:
                 journal.record(journal_id, receipt)
 
@@ -816,6 +831,7 @@ class MCPInspectorController:
             "latency_ms": ms,
             "journal_id": journal_id,
             "non_idempotent": is_non_idempotent,
+            "outcome_unconfirmed": outcome_unconfirmed,
             "request": req_obj,
             "response": resp_obj,
             "state": self.get_state(),

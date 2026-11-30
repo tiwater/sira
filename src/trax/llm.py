@@ -3,11 +3,30 @@ from __future__ import annotations
 
 import re
 import time
-from typing import Any, Callable, Mapping
+from contextvars import ContextVar
+from typing import Any, Callable, Mapping, TypeVar
 
 from .backends import invoke_backend
+from .sandbox import CancellationToken
 
 LLMGenerateFn = Callable[[str], Mapping[str, Any]]
+
+
+_Result = TypeVar("_Result")
+_model_cancel: ContextVar[CancellationToken | None] = ContextVar("model_cancel", default=None)
+
+
+def cancellable_call(fn: Callable[[str], _Result], prompt: str, token: CancellationToken | None) -> _Result:
+    context = _model_cancel.set(token)
+    try:
+        if token:
+            token.raise_if_cancelled()
+        result = fn(prompt)
+        if token:
+            token.raise_if_cancelled()
+        return result
+    finally:
+        _model_cancel.reset(context)
 
 
 def strip_code_fence(text: str) -> str:
@@ -41,6 +60,7 @@ def make_live_llm_fn(
                     timeout_s,
                     model=model,
                     reasoning_effort=reasoning_effort,
+                    cancel_token=_model_cancel.get(),
                 )
                 return {
                     "raw_output": res["raw_output"],
@@ -53,7 +73,13 @@ def make_live_llm_fn(
                 last_exc = exc
                 if attempt >= max_retries:
                     raise
-                time.sleep(retry_backoff_s * (attempt + 1))
+                delay = retry_backoff_s * (attempt + 1)
+                token = _model_cancel.get()
+                if token:
+                    token.wait(delay)
+                    token.raise_if_cancelled()
+                else:
+                    time.sleep(delay)
         assert last_exc is not None
         raise last_exc
 

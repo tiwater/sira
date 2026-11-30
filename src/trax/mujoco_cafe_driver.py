@@ -1479,6 +1479,241 @@ class MuJoCoCafeHostDriver:
         jpg = self._render_executor.submit(self._render_camera_on_egl_thread, camera_name).result(timeout=10.0)
         return jpg, "image/jpeg"
 
+    def render_sim_view(self, azimuth: float, elevation: float, distance: float) -> bytes:
+        """UI-only observer on the renderer's EGL thread, separate from perception cameras."""
+        return self._render_executor.submit(self._render_sim_view, azimuth, elevation, distance).result(timeout=10)
+
+    def _render_sim_view(self, azimuth: float, elevation: float, distance: float) -> bytes:
+        from PIL import Image
+
+        if self._renderer is None:
+            self._renderer = self._mj.Renderer(self._model, height=self._render_height, width=self._render_width)
+        camera = self._mj.MjvCamera()
+        camera.azimuth, camera.elevation, camera.distance = azimuth, elevation, distance
+        with self._lock:
+            table = self._model.geom("table_top")
+            camera.lookat[:] = self._data.geom_xpos[table.id]
+            camera.lookat[2] += float(table.size[2]) + 0.10
+            self._renderer.disable_depth_rendering()
+            self._renderer.update_scene(self._data, camera=camera)
+            pixels = self._renderer.render()
+        image = io.BytesIO()
+        Image.fromarray(pixels).save(image, format="JPEG", quality=88)
+        return image.getvalue()
+
+    def _ensure_sim_scene_cache(self) -> dict[str, Any]:
+        """Build cached UI-only 3D scene manifest, binary meshes, and textures from MjModel."""
+        cached = getattr(self, "_sim_scene_cache", None)
+        if cached is not None:
+            return cached
+
+        import hashlib
+        import json
+        import struct
+        import numpy as np
+        from PIL import Image
+
+        mj = self._mj
+        m = self._model
+        geom_type_map = {
+            int(mj.mjtGeom.mjGEOM_PLANE): "plane",
+            int(mj.mjtGeom.mjGEOM_BOX): "box",
+            int(mj.mjtGeom.mjGEOM_SPHERE): "sphere",
+            int(mj.mjtGeom.mjGEOM_CAPSULE): "capsule",
+            int(mj.mjtGeom.mjGEOM_CYLINDER): "cylinder",
+            int(mj.mjtGeom.mjGEOM_ELLIPSOID): "ellipsoid",
+            int(mj.mjtGeom.mjGEOM_MESH): "mesh",
+        }
+        rgb_role = int(mj.mjtTextureRole.mjTEXROLE_RGB) if hasattr(mj, "mjtTextureRole") else 1
+
+        with self._lock:
+            geoms: list[dict[str, Any]] = []
+            geom_ids: list[int] = []
+            used_meshes: set[int] = set()
+            used_mats: set[int] = set()
+            used_textures: set[int] = set()
+
+            for gid in range(int(m.ngeom)):
+                if int(m.geom_group[gid]) >= 3:
+                    continue
+                gtype = geom_type_map.get(int(m.geom_type[gid]))
+                if gtype is None:
+                    continue
+                name = mj.mj_id2name(m, mj.mjtObj.mjOBJ_GEOM, gid) or f"geom_{gid}"
+                mat_id = int(m.geom_matid[gid])
+                mesh_id = int(m.geom_dataid[gid]) if gtype == "mesh" else -1
+                if gtype == "mesh" and mesh_id < 0:
+                    continue
+                if mat_id >= 0:
+                    used_mats.add(mat_id)
+                if mesh_id >= 0:
+                    used_meshes.add(mesh_id)
+                rgba = [round(float(x), 4) for x in m.geom_rgba[gid]]
+                size = [round(float(x), 5) for x in m.geom_size[gid]]
+                geoms.append(
+                    {
+                        "id": gid,
+                        "name": name,
+                        "type": gtype,
+                        "size": size,
+                        "mat_id": mat_id if mat_id >= 0 else None,
+                        "rgba": rgba,
+                        "mesh_id": mesh_id if mesh_id >= 0 else None,
+                    }
+                )
+                geom_ids.append(gid)
+
+            materials: dict[str, dict[str, Any]] = {}
+            for mid in sorted(used_mats):
+                tid = int(m.mat_texid[mid, rgb_role]) if m.mat_texid.ndim == 2 else int(m.mat_texid[mid])
+                if tid >= 0 and int(m.tex_type[tid]) == 0:
+                    used_textures.add(tid)
+                else:
+                    tid = -1
+                materials[str(mid)] = {
+                    "id": mid,
+                    "rgba": [round(float(x), 4) for x in m.mat_rgba[mid]],
+                    "specular": round(float(m.mat_specular[mid]), 3),
+                    "shininess": round(float(m.mat_shininess[mid]), 3),
+                    "reflectance": round(float(m.mat_reflectance[mid]), 3),
+                    "tex_id": tid if tid >= 0 else None,
+                    "tex_repeat": [round(float(x), 3) for x in m.mat_texrepeat[mid]],
+                }
+
+            mesh_blobs: dict[int, tuple[bytes, str, str]] = {}
+            meshes_meta: dict[str, dict[str, Any]] = {}
+            hasher = hashlib.sha256()
+            for mesh_id in sorted(used_meshes):
+                v_adr = int(m.mesh_vertadr[mesh_id])
+                v_num = int(m.mesh_vertnum[mesh_id])
+                f_adr = int(m.mesh_faceadr[mesh_id])
+                f_num = int(m.mesh_facenum[mesh_id])
+                verts = np.ascontiguousarray(m.mesh_vert[v_adr : v_adr + v_num], dtype="<f4")
+                faces_raw = m.mesh_face[f_adr : f_adr + f_num]
+                if v_num <= 65535:
+                    idx_bytes = 2
+                    indices = np.ascontiguousarray(faces_raw, dtype="<u2")
+                else:
+                    idx_bytes = 4
+                    indices = np.ascontiguousarray(faces_raw, dtype="<u4")
+                payload = struct.pack("<4sIII", b"TXSM", v_num, f_num, idx_bytes) + verts.tobytes() + indices.tobytes()
+                etag = hashlib.sha256(payload).hexdigest()[:16]
+                hasher.update(etag.encode("ascii"))
+                mesh_blobs[mesh_id] = (payload, "application/octet-stream", etag)
+                mname = mj.mj_id2name(m, mj.mjtObj.mjOBJ_MESH, mesh_id) or f"mesh_{mesh_id}"
+                meshes_meta[str(mesh_id)] = {
+                    "id": mesh_id,
+                    "name": mname,
+                    "vert_count": v_num,
+                    "face_count": f_num,
+                    "etag": etag,
+                }
+
+            tex_blobs: dict[int, tuple[bytes, str, str]] = {}
+            tex_meta: dict[str, dict[str, Any]] = {}
+            for tid in sorted(used_textures):
+                w = int(m.tex_width[tid])
+                h = int(m.tex_height[tid])
+                nch = int(m.tex_nchannel[tid])
+                adr = int(m.tex_adr[tid])
+                raw = np.asarray(m.tex_data[adr : adr + w * h * nch], dtype=np.uint8).reshape((h, w, nch))
+                raw = np.flipud(raw)
+                img = Image.fromarray(raw[:, :, :3] if nch >= 3 else raw[:, :, 0])
+                if img.mode != "RGB":
+                    img = img.convert("RGB")
+                if max(img.width, img.height) > 512:
+                    img.thumbnail((512, 512), Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                img.save(buf, format="JPEG", quality=86)
+                data = buf.getvalue()
+                etag = hashlib.sha256(data).hexdigest()[:16]
+                hasher.update(etag.encode("ascii"))
+                tex_blobs[tid] = (data, "image/jpeg", etag)
+                tex_meta[str(tid)] = {"id": tid, "width": img.width, "height": img.height, "etag": etag}
+
+            try:
+                table = m.geom("table_top")
+                lookat = [
+                    float(self._data.geom_xpos[table.id][0]),
+                    float(self._data.geom_xpos[table.id][1]),
+                    float(self._data.geom_xpos[table.id][2]) + float(table.size[2]) + 0.10,
+                ]
+            except Exception:  # noqa: BLE001
+                lookat = [0.30, 0.0, 1.05]
+
+            hasher.update(json.dumps(geoms, sort_keys=True).encode("utf-8"))
+            scene_hash = hasher.hexdigest()[:16]
+            manifest = {
+                "schema": "trax.sim_scene.v1",
+                "scene_hash": scene_hash,
+                "default_camera": {
+                    "lookat": [round(x, 4) for x in lookat],
+                    "azimuth": 60,
+                    "elevation": -24,
+                    "distance": 1.25,
+                },
+                "geoms": geoms,
+                "materials": materials,
+                "meshes": meshes_meta,
+                "textures": tex_meta,
+            }
+
+        cache = {
+            "manifest": manifest,
+            "geom_ids": geom_ids,
+            "mesh_blobs": mesh_blobs,
+            "tex_blobs": tex_blobs,
+            "scene_hash": scene_hash,
+        }
+        self._sim_scene_cache = cache
+        return cache
+
+    def get_sim_scene_manifest(self) -> dict[str, Any]:
+        """UI-only simulator 3D scene manifest (geoms, materials, mesh/texture indices)."""
+        return self._ensure_sim_scene_cache()["manifest"]
+
+    def get_sim_scene_mesh(self, mesh_id: int) -> tuple[bytes, str, str] | None:
+        return self._ensure_sim_scene_cache()["mesh_blobs"].get(int(mesh_id))
+
+    def get_sim_scene_texture(self, tex_id: int) -> tuple[bytes, str, str] | None:
+        return self._ensure_sim_scene_cache()["tex_blobs"].get(int(tex_id))
+
+    def get_sim_scene_poses(self) -> dict[str, Any]:
+        """Live per-geom world transforms from MjData for 60 FPS client WebGL sync."""
+        import numpy as np
+
+        cache = self._ensure_sim_scene_cache()
+        geom_ids: list[int] = cache["geom_ids"]
+        mj = self._mj
+        q = np.zeros(4, dtype=np.float64)
+        pos_flat: list[float] = []
+        quat_flat: list[float] = []
+        alpha_flat: list[float] = []
+        with self._lock:
+            xpos = self._data.geom_xpos
+            xmat = self._data.geom_xmat
+            geom_rgba = self._model.geom_rgba
+            mat_rgba = self._model.mat_rgba
+            geom_matid = self._model.geom_matid
+            for gid in geom_ids:
+                p = xpos[gid]
+                pos_flat.extend((round(float(p[0]), 5), round(float(p[1]), 5), round(float(p[2]), 5)))
+                mj.mju_mat2Quat(q, xmat[gid])
+                # MuJoCo [w, x, y, z] -> Three.js [x, y, z, w]
+                quat_flat.extend((round(float(q[1]), 5), round(float(q[2]), 5), round(float(q[3]), 5), round(float(q[0]), 5)))
+                mid = int(geom_matid[gid])
+                a = float(mat_rgba[mid, 3]) if mid >= 0 else float(geom_rgba[gid, 3])
+                alpha_flat.append(round(a, 3))
+            step_seq = int(getattr(self, "_step_seq", 0))
+        return {
+            "scene_hash": cache["scene_hash"],
+            "step_seq": step_seq,
+            "geom_ids": geom_ids,
+            "pos": pos_flat,
+            "quat": quat_flat,
+            "alpha": alpha_flat,
+        }
+
     def confirm_object(self, object_id: str) -> dict[str, Any]:
         self._confirmed_cup_id = object_id
         return {"status": "confirmed", "cupId": object_id}

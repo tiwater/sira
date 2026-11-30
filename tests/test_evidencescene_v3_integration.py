@@ -23,7 +23,10 @@ HAS_ES_V3 = (importlib.util.find_spec("evidencescene") is not None
 
 def test_twin_release_manifest_matches_distributed_meshes() -> None:
     root = Path("assets/robots/so101")
-    manifest = json.loads(Path("src/trax/ui/static/so101-meshes.json").read_text())
+    manifest_path = Path("ui/python/trax_console/static/so101-meshes.json")
+    if not manifest_path.is_file():
+        manifest_path = Path("src/trax/ui/static/so101-meshes.json")
+    manifest = json.loads(manifest_path.read_text())
     assert manifest == {
         path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in (root / "assets").glob("*.stl")

@@ -15,6 +15,7 @@ import math
 import time
 from typing import Any, Callable, Mapping, Protocol, Sequence
 import urllib.error
+from urllib.parse import urlencode
 import urllib.request
 
 from .config import SceneConfig
@@ -703,7 +704,44 @@ class HttpHostDriver:
     def list_cameras(self) -> tuple[str, ...]:
         obs = self.adapter.observe_scene()
         cams = (obs.raw_snapshot or {}).get("cameras_available") or []
-        return tuple(str(c) for c in cams)
+        if cams:
+            return tuple(str(c) for c in cams)
+        url = self.config.host.normalized_base_url + self.config.host.cap_state_path
+        try:
+            state = self.adapter.transport.get_json(url, self.config.host.timeout_s)
+            return tuple(str(c) for c in (state.get("cameras") or ()))
+        except Exception:  # noqa: BLE001
+            return ()
+
+    def capture_rgbd_bundle(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/sensors/rgbd"
+        return self.adapter.transport.get_json(url, max(self.config.host.timeout_s, 12.0))
+
+    def get_robot_kinematics(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/robot/kinematics"
+        return self.adapter.transport.get_json(url, self.config.host.timeout_s)
+
+    def resolve_robot_asset(self, rel_path: str) -> tuple[bytes, str, str] | None:
+        cleaned = (rel_path or "").strip().lstrip("/")
+        if not cleaned or ".." in cleaned.split("/"):
+            return None
+        url = f"{self.config.host.normalized_base_url}/assets/robot/{cleaned}"
+        try:
+            with self._opener.open(url, timeout=self.config.host.timeout_s) as resp:
+                return resp.read(), resp.headers.get("Content-Type", "application/octet-stream"), resp.headers.get("ETag", "")
+        except (urllib.error.URLError, TimeoutError):
+            return None
+
+    def reconstruct_scene_evidencescene(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/scene/reconstruction"
+        return self.adapter.transport.get_json(url, max(self.config.host.timeout_s, 12.0))
+
+    def get_spatial_snapshot_dict(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/scene/snapshot"
+        return self.adapter.transport.get_json(url, max(self.config.host.timeout_s, 12.0))
+
+    def close(self) -> None:
+        return None
 
     def fetch_camera_image(self, camera_name: str) -> tuple[bytes, str] | None:
         safe = "".join(ch for ch in camera_name if ch.isalnum() or ch in ("_", "-"))
@@ -717,6 +755,56 @@ class HttpHostDriver:
                 return resp.read(), resp.headers.get("Content-Type", "image/jpeg")
         except (urllib.error.URLError, TimeoutError):
             return None
+
+    def sim_view_available(self) -> bool:
+        obs = self.adapter.observe_scene()
+        return bool((obs.raw_snapshot or {}).get("sim_view_available"))
+
+    def sim_scene_available(self) -> bool:
+        obs = self.adapter.observe_scene()
+        return bool((obs.raw_snapshot or {}).get("sim_scene_available"))
+
+    def render_sim_view(self, azimuth: float, elevation: float, distance: float) -> bytes:
+        query = urlencode({"azimuth": f"{azimuth:.2f}", "elevation": f"{elevation:.2f}", "distance": f"{distance:.3f}"})
+        url = f"{self.config.host.normalized_base_url}/sim-view?{query}"
+        req = urllib.request.Request(url, method="GET")
+        try:
+            with self._opener.open(req, timeout=self.config.host.timeout_s) as resp:
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise RuntimeError(f"Simulator observer view unavailable: {exc}") from exc
+
+    def get_sim_scene_manifest(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/sim-scene/manifest"
+        try:
+            return self.adapter.transport.get_json(url, self.config.host.timeout_s)
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(f"Simulator 3D scene manifest unavailable: {exc}") from exc
+
+    def get_sim_scene_poses(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/sim-scene/poses"
+        try:
+            return self.adapter.transport.get_json(url, self.config.host.timeout_s)
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(f"Simulator 3D scene poses unavailable: {exc}") from exc
+
+    def _fetch_sim_scene_asset(self, kind: str, asset_id: int) -> tuple[bytes, str, str] | None:
+        url = f"{self.config.host.normalized_base_url}/sim-scene/{kind}/{int(asset_id)}"
+        req = urllib.request.Request(url, method="GET")
+        try:
+            with self._opener.open(req, timeout=self.config.host.timeout_s) as resp:
+                data = resp.read()
+                ctype = resp.headers.get("Content-Type", "application/octet-stream")
+                etag = resp.headers.get("ETag", "")
+                return data, ctype, etag
+        except (urllib.error.URLError, TimeoutError):
+            return None
+
+    def get_sim_scene_mesh(self, mesh_id: int) -> tuple[bytes, str, str] | None:
+        return self._fetch_sim_scene_asset("mesh", mesh_id)
+
+    def get_sim_scene_texture(self, tex_id: int) -> tuple[bytes, str, str] | None:
+        return self._fetch_sim_scene_asset("tex", tex_id)
 
     def confirm_object(self, object_id: str) -> dict[str, Any]:
         url = f"{self.config.host.normalized_base_url}{self.config.host.confirm_path}"
@@ -754,7 +842,9 @@ class HttpHostDriver:
             if time.monotonic() > deadline:
                 break
             time.sleep(0.25)
-        return {"cap_reset": cap_reset, "sim_setup": sim_setup}
+        cap_ok = bool(cap_reset.get("ok") is True or cap_reset.get("status") == "reset")
+        sim_ok = bool(sim_setup.get("ok") is True or sim_setup.get("status") == "reset")
+        return {"ok": cap_ok and sim_ok, "cap_reset": cap_reset, "sim_setup": sim_setup}
 
     def run_policy_scenario(
         self,
@@ -865,11 +955,6 @@ def _create_mujoco_so101_driver(config: SceneConfig) -> SceneHostDriver:
     return MuJoCoSO101HostDriver(config)
 
 
-def _create_gazebo_cafe_driver(config: SceneConfig) -> SceneHostDriver:
-    from .gazebo_cafe_driver import GazeboCafeHostDriver
-    return GazeboCafeHostDriver(config)
-
-
 _DRIVER_REGISTRY: dict[str, DriverFactory] = {
     "fixture": FixtureHostDriver,
     "http": HttpHostDriver,
@@ -877,7 +962,6 @@ _DRIVER_REGISTRY: dict[str, DriverFactory] = {
     "recorded": _create_recorded_driver,
     "mujoco_cafe": _create_mujoco_cafe_driver,
     "mujoco_so101": _create_mujoco_so101_driver,
-    "gazebo_cafe": _create_gazebo_cafe_driver,
 }
 
 

@@ -20,7 +20,8 @@ from typing import Any, Callable, Mapping, Sequence
 from .attribution import classify_mcp_execution
 from .contracts import digest
 from .knowledge_base import AuditTraceStore, ExecutableKnowledgeBase
-from .llm import make_live_llm_fn
+from .model_profiles import ModelAvailability, ModelProfile, discover_profiles, load_profile, model_groups
+from .llm import cancellable_call, make_live_llm_fn
 from .mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION, format_mcp_tools_for_prompt
 from .probing import analyze_policy_subroutines
 from .self_audit import evaluate_pareto_gate, percentile, profile_mcp_trace
@@ -40,6 +41,21 @@ LLMCallable = Callable[[str], dict[str, Any]]
 
 def _utc_hms() -> str:
     return time.strftime("%H:%M:%S", time.gmtime())
+
+
+def _revision_baseline(iteration: Mapping[str, Any]) -> dict[str, Any]:
+    """Keep the evidence used to start a repair or refinement, even after a rerun."""
+    execution = iteration["execution"]
+    return {
+        "iter_index": iteration["iter_index"],
+        "source_sha256": iteration["source_sha256"],
+        "attribution": dict(iteration.get("attribution") or {}),
+        "task_passed": execution.get("task_passed"),
+        "wall_s": execution.get("wall_s"),
+        "evidence_source": execution.get("evidence_source"),
+        "call_count": len(execution.get("methods") or []),
+        "bottleneck_tool": (execution.get("profile") or {}).get("bottleneck_tool"),
+    }
 
 
 def _compute_unified_diff(prev_source: str, new_source: str, prev_label: str, new_label: str) -> str:
@@ -100,6 +116,12 @@ class TraxAgentEngine:
         self.workspace_dir = Path(workspace_dir)
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         self._resolve_mcp_client = resolve_mcp_client
+        self._model_profile = load_profile(self.workspace_dir)
+        self._preferred_profile = self._model_profile
+        self._availability = ModelAvailability(self.workspace_dir)
+        self._catalog_lock = threading.Lock()
+        self._catalog_time = 0.0
+        self._providers = []
         self._llm_fn = llm_fn
         self._on_wire = on_wire
         self._state_lock = threading.RLock()
@@ -131,6 +153,7 @@ class TraxAgentEngine:
         self._event_log: list[dict[str, str]] = []
         self._last_verify: dict[str, Any] | None = None
         self._last_skill_replay: dict[str, Any] | None = None
+        self._last_skill_replay_error: dict[str, str] | None = None
         self._last_multiseed: dict[str, Any] | None = None
 
         self._log("INIT", f"TRAX MCP Agent Engine + Git Knowledge Base ready (branch={self.kb.current_branch()}).")
@@ -169,16 +192,58 @@ class TraxAgentEngine:
         if len(self._event_log) > 150:
             self._event_log = self._event_log[-150:]
 
+    def model_settings(self, refresh=False):
+        with self._catalog_lock:
+            if refresh or not self._providers or time.monotonic() - self._catalog_time > 120:
+                self._providers = discover_profiles()
+                self._catalog_time = time.monotonic()
+            providers = self._providers
+        overrides = self._availability.overrides()
+        catalog = []
+        for agent in providers:
+            models = model_groups(agent)
+            for model in models:
+                model["enabled"] = overrides.get(model["key"], model["recommended"])
+            catalog.append({key: agent[key] for key in ("provider", "label", "status")} | {"models": models})
+        return {"providers": catalog, "preferred": self._preferred_profile.id}
+
+    def set_model_availability(self, key, enabled):
+        if type(enabled) is not bool:
+            raise ValueError("Model availability must be true or false.")
+        if not any(model["key"] == key for agent in self.model_settings()["providers"] for model in agent["models"]):
+            raise ValueError("Unknown model.")
+        with self._state_lock:
+            self._availability.set(key, enabled)
+        return {"key": key, "enabled": enabled}
+
+    def _resolve_run_model(self, requested):
+        if self._llm_fn is not None and not requested:
+            return self._model_profile
+        choices = [p for agent in self.model_settings()["providers"] for m in agent["models"] if m["enabled"]
+                   for p in m["profiles"]]
+        profile_id = requested or self._preferred_profile.id
+        choice = next((p for p in choices if p["id"] == profile_id), None)
+        if choice is None and not requested:
+            choice = next((p for p in choices if p["reasoning_effort"] == "medium"), next(iter(choices), None))
+        if choice is None:
+            raise ValueError("Choose an enabled training model.")
+        return ModelProfile(choice["provider"], choice["model"], choice["reasoning_effort"])
+
     def _get_llm(self) -> LLMCallable:
         if self._llm_fn is not None:
             return self._llm_fn
         return make_live_llm_fn(
-            provider="codex_cli",
-            model="gpt-6-astra",
-            reasoning_effort="medium",
+            provider=self._model_profile.provider,
+            model=self._model_profile.model,
+            reasoning_effort=self._model_profile.reasoning_effort,
             timeout_s=150.0,
             max_retries=1,
         )
+
+    def answer_question(self, prompt: str) -> str:
+        """Generate a text reply; chat has no MCP tools or host actuation path."""
+        result = self._get_llm()(prompt)
+        return str(result.get("raw_output") or result.get("source") or "")
 
     def _discover_mcp_sync(self) -> tuple[MCPClient, str, dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
         client, endpoint_label = self._resolve_mcp_client()
@@ -232,6 +297,8 @@ class TraxAgentEngine:
         return obs
 
     def _reset_backend_if_supported(self, client: MCPClient, tools: Sequence[Mapping[str, Any]], task_id: str, seed: int) -> None:
+        if self._cancel_token:
+            self._cancel_token.raise_if_cancelled()
         names = {str(t.get("name")) for t in tools}
         if "reset_task" in names:
             client.rpc("tools/call", {"name": "reset_task", "arguments": {"task_id": task_id, "seed": seed}})
@@ -246,9 +313,9 @@ class TraxAgentEngine:
                 "call_id": cid,
                 "iter_index": iter_index,
                 "origin": origin,
-                "provider": "codex_cli" if self._llm_fn is None else "custom_llm",
-                "model": "gpt-6-astra",
-                "reasoning_effort": "medium",
+                "provider": self._model_profile.provider if self._llm_fn is None else "custom_llm",
+                "model": self._model_profile.model,
+                "reasoning_effort": self._model_profile.reasoning_effort,
                 "status": "running",
                 "started_utc": started,
                 "prompt": prompt,
@@ -259,7 +326,7 @@ class TraxAgentEngine:
             self._log("LLM", f"Call #{cid} ({origin}, prompt={len(prompt)} chars) dispatched to LLM...")
 
         try:
-            res = self._get_llm()(prompt)
+            res = cancellable_call(self._get_llm(), prompt, self._cancel_token)
         finally:
             with self._state_lock:
                 self._pending_llm_call = None
@@ -271,9 +338,9 @@ class TraxAgentEngine:
                 "call_id": len(self._llm_calls) + 1,
                 "iter_index": iter_index,
                 "origin": origin,
-                "provider": "codex_cli" if self._llm_fn is None else "custom_llm",
-                "model": str(res.get("model", "gpt-6-astra")),
-                "reasoning_effort": str(res.get("reasoning_effort", "medium")),
+                "provider": self._model_profile.provider if self._llm_fn is None else "custom_llm",
+                "model": str(res.get("model", self._model_profile.model)),
+                "reasoning_effort": str(res.get("reasoning_effort", self._model_profile.reasoning_effort)),
                 "status": "completed",
                 "started_utc": started,
                 "completed_utc": _utc_hms(),
@@ -441,6 +508,8 @@ class TraxAgentEngine:
                         {
                             "run_index": len(self._executed_runs) + 1,
                             "stage": f"01_explore_r{r}",
+                            "journal_entries": list(proxy.journal_entries),
+                            "finding": finding,
                             "label": f"Explore Probe R{r} (LLM+MCP)",
                             "iter_index": None,
                             "command_id": f"probe-r{r}-{llm_rec['call_id']}",
@@ -574,6 +643,9 @@ class TraxAgentEngine:
                 negative_history=neg_hist,
             )
             next_idx = len(self._iterations)
+            baseline = _revision_baseline(prev_iter) if prev_iter else None
+            comparison_idx = self._active_iter_idx
+            prev_src = str(self._iterations[comparison_idx]["source"]) if 0 <= comparison_idx < len(self._iterations) else ""
 
         llm_rec, source = self._invoke_llm_tracked(origin=origin, prompt=prompt, iter_index=next_idx)
         ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy")
@@ -581,12 +653,12 @@ class TraxAgentEngine:
 
         with self._state_lock:
             idx = len(self._iterations)
-            prev_src = str(self._iterations[self._active_iter_idx]["source"]) if 0 <= self._active_iter_idx < len(self._iterations) else ""
-            prev_lbl = f"iter_{self._active_iter_idx}" if prev_src else ""
+            prev_lbl = f"iter_{comparison_idx}" if prev_src else ""
             diff_txt = _compute_unified_diff(prev_src, source, prev_lbl, f"iter_{idx} ({origin})")
             rec = {
                 "iter_index": idx,
                 "label": f"iter_{idx} ({origin})",
+                "revision_baseline": baseline,
                 "origin": origin,
                 "policy_id": f"trax_iter_{idx}",
                 "source": source,
@@ -598,6 +670,7 @@ class TraxAgentEngine:
                 "execution": None,
                 "attribution": None,
                 "journal_entries": [],
+                "after_run_count": len(self._executed_runs),
                 "created_utc": _utc_hms(),
             }
             self._iterations.append(rec)
@@ -639,6 +712,7 @@ class TraxAgentEngine:
                                 "execution": None,
                                 "attribution": None,
                                 "journal_entries": [],
+                                "after_run_count": len(self._executed_runs),
                                 "created_utc": _utc_hms(),
                             }
                         )
@@ -796,6 +870,7 @@ class TraxAgentEngine:
                     {
                         "run_index": len(self._executed_runs) + 1,
                         "stage": "03_policy_exec",
+                        "journal_entries": list(journal_entries),
                         "label": f"iter_{cur_idx} ({target_iter.get('origin')})",
                         "iter_index": cur_idx,
                         "command_id": cmd_id,
@@ -832,6 +907,10 @@ class TraxAgentEngine:
             if self._busy:
                 raise RuntimeError("Cannot switch embodiment while agent loop is running.")
             self._phase = "idle"
+            self._last_multiseed = None
+            self._last_skill_replay = None
+            self._last_skill_replay_error = None
+            self._mcp_tools_sha256 = ""
             self._server_info = None
             self._discovered_tools = []
             self._discovered_resources = []
@@ -870,14 +949,46 @@ class TraxAgentEngine:
             self._pending_llm_call = None
             self._executed_runs = []
             self._last_verify = None
+            self._last_multiseed = None
             self._event_log = []
             self._log("RESET", f"Fresh MCP Agent session ready (task={self._task_id}, explore_rounds={self._explore_rounds}).")
         return self.get_state()
+
+    def _next_step(self) -> str | None:
+        if self._busy:
+            return None
+        if self._phase == "idle" and not self._iterations and not self._executed_runs:
+            return "explore"
+        if self._phase == "explored":
+            return "synthesize"
+        if self._active_iter_idx < 0 or self._active_iter_idx != len(self._iterations) - 1:
+            return None
+        if self._phase == "synthesized":
+            return "execute"
+        if self._phase == "attributed":
+            return "repair"
+        return None
+
+    def start_step_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
+        """Advance only the requested stage, using the engine's current task and revision."""
+        with self._state_lock:
+            step = body.get("step")
+            if not step or step != self._next_step():
+                return {"status": "unavailable", "detail": "This step is no longer available. Check the current experiment."}
+            if step == "explore":
+                return self.start_explore_async(body)
+            if step == "execute":
+                return self.start_execute_async({})
+            return self.start_synthesize_async({"force_fresh": step == "synthesize"})
 
     def start_explore_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
+            try:
+                self._model_profile = self._resolve_run_model(body.get("model_profile"))
+            except ValueError as exc:
+                return {"status": "unavailable", "detail": str(exc)}
             tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
             if tid in DEFAULT_TASK_PROFILES:
                 self._task_id = tid
@@ -885,6 +996,7 @@ class TraxAgentEngine:
                 self._task_instruction = str(body["task_instruction"]).strip()
             rounds = max(1, min(3, int(body.get("explore_rounds") or self._explore_rounds)))
             self._explore_rounds = rounds
+            self._cancel_token = CancellationToken()
             self._busy = True
             self._phase = "exploring"
             self._busy_detail = f"Stage 1: Discovering MCP tools & running {rounds} LLM exploration round(s)..."
@@ -898,6 +1010,9 @@ class TraxAgentEngine:
                     self._phase = "idle"
             finally:
                 with self._state_lock:
+                    if self._cancel_token and self._cancel_token.is_cancelled:
+                        self._phase = "aborted"
+                    self._cancel_token = None
                     self._busy = False
                     self._busy_detail = ""
 
@@ -914,6 +1029,7 @@ class TraxAgentEngine:
             if body.get("task_instruction"):
                 self._task_instruction = str(body["task_instruction"]).strip()
             force_fresh = bool(body.get("force_fresh", False))
+            self._cancel_token = CancellationToken()
             self._busy = True
             self._phase = "synthesizing"
             self._busy_detail = "Stage 2: Compiling exploration findings into modular Python policy..."
@@ -927,6 +1043,9 @@ class TraxAgentEngine:
                     self._phase = "idle"
             finally:
                 with self._state_lock:
+                    if self._cancel_token and self._cancel_token.is_cancelled:
+                        self._phase = "aborted"
+                    self._cancel_token = None
                     self._busy = False
                     self._busy_detail = ""
 
@@ -939,6 +1058,7 @@ class TraxAgentEngine:
                 return {"status": "busy", "detail": self._busy_detail}
             tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
             edited = body.get("source")
+            self._cancel_token = CancellationToken()
             self._busy = True
             self._phase = "executing"
             self._busy_detail = "Stage 3: Executing Python policy via governed MCP proxy + SQLite Journal..."
@@ -952,6 +1072,9 @@ class TraxAgentEngine:
                     self._phase = "idle"
             finally:
                 with self._state_lock:
+                    if self._cancel_token and self._cancel_token.is_cancelled:
+                        self._phase = "aborted"
+                    self._cancel_token = None
                     self._busy = False
                     self._busy_detail = ""
 
@@ -962,6 +1085,14 @@ class TraxAgentEngine:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
+            if not body.get("fresh", True) and (self._iterations or self._executed_runs):
+                if body.get("model_profile", self._model_profile.id) != self._model_profile.id:
+                    return {"status": "unavailable", "detail": "An existing run retains its model and effort."}
+            else:
+                try:
+                    self._model_profile = self._resolve_run_model(body.get("model_profile"))
+                except ValueError as exc:
+                    return {"status": "unavailable", "detail": str(exc)}
             tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
             if tid in DEFAULT_TASK_PROFILES:
                 self._task_id = tid
@@ -1044,6 +1175,15 @@ class TraxAgentEngine:
                 raise FileNotFoundError(f"Skill file not found in knowledge base: {skill_py_path}")
             client, _, info, tools, _ = self._discover_mcp_sync()
             tool_names = [str(t["name"]) for t in tools]
+            skills = self.kb.list_skills(
+                current_embodiment=self._active_embodiment_id(),
+                current_tools_sha=self._mcp_tools_sha256,
+                current_evidence=self._active_evidence_source(),
+                current_urdf_sha=self._active_urdf_sha(),
+            )
+            skill = next((item for item in skills if item["skill_py_path"] == skill_py_path), None)
+            if skill and skill["status"] in {"other_embodiment", "stale_contract", "stale_kinematics"}:
+                raise RuntimeError(f"Skill is incompatible with the current host ({skill['status']})")
             tid = str(task_id or Path(skill_py_path).parent.name or self._task_id)
             ast_res = check_mcp_policy_ast(src, allowed_tools=tool_names, entry_fn="run_policy")
             if not ast_res["compliant"]:
@@ -1114,11 +1254,13 @@ class TraxAgentEngine:
             self.traces.save_recording(cmd_id, {"stage": "skill_replay", **replay_rec})
             with self._state_lock:
                 self._last_skill_replay = replay_rec
+                self._last_skill_replay_error = None
                 self._last_verify = verify_res
                 self._executed_runs.append(
                     {
                         "run_index": len(self._executed_runs) + 1,
                         "stage": "04_skill_replay",
+                        "journal_entries": replay_rec["journal_entries"],
                         "label": f"Skill Replay (0-LLM · {tid})",
                         "iter_index": None,
                         "command_id": cmd_id,
@@ -1156,6 +1298,9 @@ class TraxAgentEngine:
             self._cancel_token = CancellationToken()
             self._phase = "executing"
             self._busy_detail = f"Running Verified Skill (0-LLM): {skill_path}..."
+            self._last_skill_replay_error = None
+            if (self._last_skill_replay or {}).get("skill_py_path") == skill_path:
+                self._last_skill_replay = None
 
         def _worker() -> None:
             try:
@@ -1163,6 +1308,7 @@ class TraxAgentEngine:
             except Exception as exc:  # noqa: BLE001
                 with self._state_lock:
                     self._log("ERROR", f"Skill replay failed: {exc}")
+                    self._last_skill_replay_error = {"skill_py_path": skill_path, "detail": str(exc)}
                     self._phase = "idle"
             finally:
                 with self._state_lock:
@@ -1316,6 +1462,7 @@ class TraxAgentEngine:
                 base_src = str(base_iter["source"])
                 base_prof = base_ex.get("profile") or profile_mcp_trace(base_ex.get("mcp_trace") or [])
                 base_wall_s = float(base_ex.get("wall_s") or 0.0)
+                baseline = _revision_baseline(base_iter)
 
             prompt = "\n".join(
                 [
@@ -1351,6 +1498,7 @@ class TraxAgentEngine:
                         "iter_index": idx,
                         "label": f"iter_{idx} (speed_opt)",
                         "origin": "speed_optimize",
+                        "revision_baseline": baseline,
                         "policy_id": f"trax_iter_{idx}",
                         "source": opt_src,
                         "source_sha256": digest(opt_src),
@@ -1361,6 +1509,7 @@ class TraxAgentEngine:
                         "execution": None,
                         "attribution": None,
                         "journal_entries": [],
+                        "after_run_count": len(self._executed_runs),
                         "created_utc": _utc_hms(),
                     }
                 )
@@ -1460,6 +1609,7 @@ class TraxAgentEngine:
                         "attribution": None,
                         "journal_entries": [],
                         "git_commit": res.get("new_commit"),
+                        "after_run_count": len(self._executed_runs),
                         "created_utc": _utc_hms(),
                     }
                 )
@@ -1498,6 +1648,7 @@ class TraxAgentEngine:
             "optimized_wall_s": opt_wall,
             "optimized_speedup_pct": speedup_pct,
             "last_skill_replay": self._last_skill_replay,
+            "last_skill_replay_error": self._last_skill_replay_error,
             "last_multiseed": self._last_multiseed,
         }
 
@@ -1515,6 +1666,9 @@ class TraxAgentEngine:
             )
             return {
                 "engine": "trax_mcp_agent_v2",
+                "model_profile": self._model_profile.id,
+                "next_step": self._next_step(),
+                "stop_requested": bool(self._cancel_token and self._cancel_token.is_cancelled),
                 "phase": self._phase,
                 "busy": self._busy,
                 "busy_detail": self._busy_detail,

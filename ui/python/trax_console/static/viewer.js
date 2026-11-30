@@ -10,6 +10,7 @@
  *      on the shared `SceneStore` and notifies any embedding host via `postMessage`.
  */
 (function () {
+  const MESH_GRACE_MS = 6000;
   'use strict';
 
   // The bundled page and the historical viewer route share the same data proxy.
@@ -231,6 +232,7 @@
       this.statusEl = statusEl;
       this.metaEl = metaEl;
       this.stageEl = stageEl;
+      this._t0 = performance.now();
       this.gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
       this.layers = { mesh: true, robot: true, cameras: true, traj: true, limits: false, tf: false, pts: false };
       this.pickMode = false;
@@ -240,6 +242,21 @@
       this.elevation = 0.50;
       this.distance = 0.78;
       this.target = [0.22, 0.0, 0.08];
+      this.preferenceKey = 'trax:twin:view:' + SERVICE_BASE;
+      try {
+        const saved = JSON.parse(localStorage.getItem(this.preferenceKey)) || {};
+        for (const key of Object.keys(this.layers)) {
+          if (typeof saved.layers?.[key] === 'boolean') this.layers[key] = saved.layers[key];
+        }
+        if (Number.isFinite(saved.azimuth) && saved.elevation >= -1.25 && saved.elevation <= 1.45 &&
+            Number.isFinite(saved.elevation) && Number.isFinite(saved.distance) && saved.distance >= 0.28 &&
+            saved.distance <= 2.2 && saved.target?.length === 3 && saved.target.every(Number.isFinite)) {
+          this.azimuth = saved.azimuth;
+          this.elevation = saved.elevation;
+          this.distance = saved.distance;
+          this.target = saved.target;
+        }
+      } catch (_) { /* Preferences are optional on storage-restricted browsers. */ }
       this.worldOrigin = [0.13, 0.0, 1.0]; // updated dynamically from robot base or tabletop surface
 
       this.snapshot = null;
@@ -380,21 +397,35 @@
       this.gridBuf = this._makeLineBuf(pos, col);
     }
 
+    _saveView() {
+      try {
+        const {layers, azimuth, elevation, distance, target} = this;
+        localStorage.setItem(this.preferenceKey, JSON.stringify({layers, azimuth, elevation, distance, target}));
+      } catch (_) { /* Continue with in-memory settings. */ }
+    }
+
     _bindButtons() {
       for (const key of ['mesh', 'robot', 'cameras', 'traj', 'limits', 'tf', 'pts']) {
         const el = document.getElementById('btn-' + key);
         if (!el) continue;
+        el.classList.toggle('on', this.layers[key]);
+        el.setAttribute('aria-pressed', this.layers[key]);
         el.addEventListener('click', () => {
           this.layers[key] = !this.layers[key];
+          this._saveView();
           el.classList.toggle('on', this.layers[key]);
+          el.setAttribute('aria-pressed', this.layers[key]);
           if (key === 'pts' && this.layers.pts) this._fetchSurfels();
         });
       }
       const pickBtn = document.getElementById('btn-pick');
       if (pickBtn) {
+        pickBtn.setAttribute('aria-pressed', this.pickMode);
         pickBtn.addEventListener('click', () => {
           this.pickMode = !this.pickMode;
           pickBtn.classList.toggle('on', this.pickMode);
+          pickBtn.setAttribute('aria-pressed', this.pickMode);
+          document.getElementById('display-settings').hidePopover();
           if (this.stageEl) this.stageEl.classList.toggle('picking', this.pickMode);
           this._setStatus(this.pickMode
             ? 'PICK MODE: click measured tabletop or entity to commit a shared SceneStore target'
@@ -422,7 +453,7 @@
     _bindControls() {
       let dragging = false, moved = false, lx = 0, ly = 0;
       this.canvas.addEventListener('mousedown', (e) => { dragging = true; moved = false; lx = e.clientX; ly = e.clientY; });
-      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mouseup', () => { if (dragging && moved) this._saveView(); dragging = false; });
       window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
         const dx = e.clientX - lx, dy = e.clientY - ly;
@@ -443,9 +474,11 @@
       this.canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         this.distance = Math.max(0.28, Math.min(2.2, this.distance * (1 + e.deltaY * 0.001)));
+        this._saveView();
       }, { passive: false });
       this.canvas.addEventListener('dblclick', () => {
         this.azimuth = -0.68; this.elevation = 0.50; this.distance = 0.78; this.target = [0.22, 0.0, 0.08];
+        this._saveView();
       });
     }
 
@@ -493,7 +526,10 @@
         if (data && data.ok) {
           this.pickMode = false;
           const btn = document.getElementById('btn-pick');
-          if (btn) btn.classList.remove('on');
+          if (btn) {
+            btn.classList.remove('on');
+            btn.setAttribute('aria-pressed', 'false');
+          }
           if (this.stageEl) this.stageEl.classList.remove('picking');
           this._setSelectedTarget(data.selected_surface_target);
           await this.refreshAll(false);
@@ -724,7 +760,24 @@
       const cur = this.snapshot && this.snapshot.cursor
         ? `ep${this.snapshot.cursor.epoch}:r${this.snapshot.cursor.revision}` : '-';
       const tgt = this.selTarget ? ` · target=${this.selTarget.entity_id}` : '';
-      return `Cursor ${cur} · ESTM ${this.surfaceTris} tris · Robot ${rendered}/${nMeshes} meshes (authoritative TF)${tgt} · Drag orbit, Scroll zoom`;
+      // No loading counter: meshes load silently. A count is shown only if they are
+      // still missing after a grace period, so a real failure stays visible.
+      const missing = rendered < nMeshes && performance.now() - this._t0 > MESH_GRACE_MS;
+      const robot = missing ? ` · Robot meshes incomplete ${rendered}/${nMeshes}` : '';
+      return `Cursor ${cur} · ESTM ${this.surfaceTris} tris${robot}${tgt} · Drag orbit, Scroll zoom`;
+    }
+
+    // The canvas stays invisible (same colour as the page) until the first complete
+    // frame, so the robot never pops in piece by piece.
+    _syncReady() {
+      if (this._ready || !this.stageEl) return;
+      const meshes = (this.kinematics && this.kinematics.meshes) ? this.kinematics.meshes : [];
+      const complete = this.snapshot && meshes.every((m) => this.stlCache.has(this._meshKey(m)));
+      if (complete || performance.now() - this._t0 > MESH_GRACE_MS) {
+        this._ready = true;
+        this.stageEl.classList.add('ready');
+        this._setStatus(this._defaultStatus());
+      }
     }
 
     async refreshAll(force) {
@@ -913,7 +966,7 @@
     }
 
     _startRenderLoop() {
-      const tick = () => { this._render(); requestAnimationFrame(tick); };
+      const tick = () => { this._syncReady(); this._render(); requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     }
   }

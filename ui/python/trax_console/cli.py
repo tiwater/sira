@@ -52,16 +52,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         default_mcp_stdio=args.mcp_stdio,
         evidencescene_url=args.evidencescene_url,
     )
-    server = create_ui_server(app, host=args.host, port=args.port)
-    print(
-        f"TRAX UI listening on http://{args.host}:{args.port} "
-        f"(driver={driver.driver_name}, evidence_source={driver.evidence_source})",
-        flush=True,
-    )
     try:
-        server.serve_forever()
+        with create_ui_server(app, host=args.host, port=args.port) as server:
+            print(f"TRAX UI listening on http://{args.host}:{server.server_port}/trax/", flush=True)
+            server.serve_forever()
     except KeyboardInterrupt:
-        server.shutdown()
+        pass
     finally:
         app.close()
 

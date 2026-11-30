@@ -1,0 +1,214 @@
+import { EmptyState } from "./components/empty-state"
+import { LoadingState } from "./components/loading-state"
+import { IntentJournal } from "./components/intent-journal"
+import { CodeView, detectCodeLanguage } from "./components/code-view"
+import { IconArrowRight, IconPlayerPlay } from "@tabler/icons-react"
+import { Link, useNavigate, useParams, useSearchParams } from "react-router"
+import { Button } from "./components/ui/button"
+import { ItemSwitcher } from "./components/item-switcher"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
+import { useRead, type Skill } from "./lib/api"
+import { useWorkspace } from "./workspace"
+
+export function FileContent({ path, className = "max-h-[calc(100dvh-7.5rem)]" }: { path: string; className?: string }) {
+  const result = useRead<{ content: string }>(path ? "kb/file?" + new URLSearchParams({ path }) : null)
+  if (result?.error) return <p role="alert">{result.error}</p>
+  if (!path) return <EmptyState message="No file selected." />
+  if (!result?.data) return <LoadingState label="Loading file" className={className} />
+  if (!result.data.content) return <EmptyState message="This file is empty." />
+  const lang = detectCodeLanguage(path, result.data.content)
+  return (
+    <CodeView
+      code={result.data.content}
+      lang={lang}
+      className={className}
+    />
+  )
+}
+
+export function Skills() {
+  const { evo, evolutionLoading, pending, command } = useWorkspace()
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const tab = params.get("tab") === "notes" ? "notes" : "source"
+
+  if (!evo) {
+    return (
+      <>
+        <h1 className="sr-only">Skills</h1>
+        {evolutionLoading && <LoadingState label="Loading skills" />}
+      </>
+    )
+  }
+
+  const skills = evo.available_skills || []
+  const selected: Skill | undefined = id ? skills.find((s) => s.skill_py_path === id) : skills[0]
+
+  if (id && !selected) {
+    return (
+      <>
+        <h1 className="sr-only">Skills</h1>
+        <EmptyState message="Skill unavailable for the active host.">
+          <Button asChild size="xs" variant="outline">
+            <Link to="/skills">View skills</Link>
+          </Button>
+        </EmptyState>
+      </>
+    )
+  }
+
+  if (!skills.length || !selected) {
+    return (
+      <>
+        <h1 className="sr-only">Skills</h1>
+        <EmptyState message="No promoted skills for this host.">
+          <Button asChild size="xs" variant="outline">
+            <Link to="/train">
+              Train
+              <IconArrowRight size={13} />
+            </Link>
+          </Button>
+        </EmptyState>
+      </>
+    )
+  }
+
+  const replay = evo.step_value_summary.last_skill_replay
+  const error = evo.step_value_summary.last_skill_replay_error
+  const replayError = error?.skill_py_path === selected.skill_py_path ? error.detail : null
+  const supported = ["active", "advisory_sim_prior", "candidate"].includes(selected.status)
+  const isRunningThis = Boolean(evo.busy && evo.busy_detail?.includes(selected.skill_name))
+  const metaTail = [
+    selected.evidence_source,
+    selected.promotion_stage,
+    selected.verified_seeds?.length ? `seeds [${selected.verified_seeds.join(",")}]` : null,
+    selected.mcp_tools_sha256 ? selected.mcp_tools_sha256.slice(0, 10) : null,
+    selected.verify_detail,
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
+  return (
+    <>
+      <h1 className="sr-only">Skills</h1>
+      <section className="work-stack" aria-label={`Skill ${selected.skill_name}`}>
+        <Tabs className="work-stack"
+          value={tab}
+          onValueChange={(value) =>
+            setParams(
+              (previous) => {
+                previous.set("tab", value)
+                return previous
+              },
+              { replace: true }
+            )
+          }
+        >
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+            <ItemSwitcher
+              value={selected.skill_py_path}
+              onValueChange={(value) => {
+                const suffix = tab === "notes" ? "?tab=notes" : ""
+                navigate("/skills/" + encodeURIComponent(value) + suffix)
+              }}
+              label="Skill" className="h-7 min-w-44 flex-1 font-mono text-xs"
+              options={skills.map(skill => ({ value: skill.skill_py_path, label: `${skill.skill_name} · ${skill.status.replaceAll("_", " ")}` }))}
+            />
+            <TabsList variant="line" className="h-7">
+              <TabsTrigger value="source" className="text-xs">
+                Python
+              </TabsTrigger>
+              <TabsTrigger value="notes" className="text-xs">
+                Notes
+              </TabsTrigger>
+            </TabsList>
+            <Button
+              size="xs"
+              className="shrink-0"
+              disabled={!supported || pending || evo.busy}
+              onClick={() =>
+                command("kb/run_skill", { skill_py_path: selected.skill_py_path, task_id: selected.skill_name })
+              }
+            >
+              <IconPlayerPlay size={13} />
+              {isRunningThis ? "Replaying…" : "Replay"}
+            </Button>
+          </div>
+
+          <div
+            className="mt-1.5 flex shrink-0 items-center gap-1.5 truncate text-xs text-muted-foreground tabular-nums"
+            title={`${selected.status} · ${metaTail}`}
+          >
+            <span className="tag shrink-0">{selected.status.replaceAll("_", " ")}</span>
+            <span className="min-w-0 truncate">{metaTail}</span>
+          </div>
+
+          {evo.busy && (
+            <div
+              role="status"
+              className="mt-1.5 flex shrink-0 items-center gap-1.5 rounded-lg bg-muted/70 px-2 py-1 font-mono text-xs"
+            >
+              <span className="status-dot" data-busy="true" aria-hidden />
+              <span className="truncate">{evo.busy_detail || `${evo.phase}…`}</span>
+            </div>
+          )}
+
+          {!supported && (
+            <p role="status" className="muted mt-1 shrink-0">
+              Replay unavailable · {selected.status.replaceAll("_", " ")}.
+            </p>
+          )}
+
+          {replayError !== null && (
+            <section role="alert" className="notice notice-error mt-1.5 shrink-0">
+              <span className="font-semibold text-destructive">Replay failed: </span>
+              <span className="break-words">{replayError}</span>
+            </section>
+          )}
+
+          {replayError === null && replay?.skill_py_path === selected.skill_py_path && (
+            <section className="mt-1.5 shrink-0 border-y py-1.5 text-xs space-y-1 tabular-nums">
+              <p className="font-medium">
+                Replay: {replay.task_passed ? "Pass" : replay.verify_result?.status === "unverified" ? "Unverified" : "Fail"} ·{" "}
+                <span className="font-normal text-muted-foreground">
+                  {replay.verify_result?.detail} · {replay.calls} calls · {replay.wall_s}s · seed {replay.seed}
+                </span>
+              </p>
+              {replay.attribution && (
+                <p className="muted">
+                  {[replay.attribution.layer, replay.attribution.code, replay.attribution.summary].filter(Boolean).join(" · ")}
+                </p>
+              )}
+              <details>
+                <summary className="text-muted-foreground">Actions ({replay.methods?.length ?? 0})</summary>
+                {replay.methods?.length ? (
+                  <ol className="ml-5 mt-1 list-decimal space-y-0.5 font-mono text-xs">
+                    {replay.methods.map((method, index) => (
+                      <li key={index}>{method}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  <EmptyState compact message="No actions recorded." />
+                )}
+              </details>
+              {Boolean(replay.journal_entries?.length) && (
+                <details>
+                  <summary className="text-muted-foreground">Intent journal</summary>
+                  <IntentJournal entries={replay.journal_entries} />
+                </details>
+              )}
+            </section>
+          )}
+
+          <TabsContent value="source" className="work-stack mt-2">
+            <FileContent className="work-source" key={selected.skill_py_path} path={selected.skill_py_path} />
+          </TabsContent>
+          <TabsContent value="notes" className="work-stack mt-2">
+            <FileContent className="work-source" key={selected.skill_md_path} path={selected.skill_md_path} />
+          </TabsContent>
+        </Tabs>
+      </section>
+    </>
+  )
+}

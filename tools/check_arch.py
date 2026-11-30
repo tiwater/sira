@@ -4,7 +4,7 @@
 Enforces production layer invariants on every CI run:
   1. Core pure-stdlib invariant (optional MuJoCo drivers explicitly allowlisted)
   2. Strict one-way UI isolation (`src/trax/*.py` never imports `trax.ui`)
-  3. Clean UI boundary (`src/trax/ui/` never imports private `_symbols`, `coffee_loop`, or `benchmarks`)
+  3. Clean UI boundary (`ui/python/trax_console/` never imports private `_symbols`, `coffee_loop`, or `benchmarks`)
   4. Embodiment- & domain-agnostic core (`mcp_protocol`, `plugin`, `sandbox`, `attribution`,
      `agent_engine`, `knowledge_base` contain zero hardcoded robot model or coffee terms
      and zero benchmark imports)
@@ -17,7 +17,7 @@ import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TRAX_SRC = REPO_ROOT / "src" / "trax"
-TRAX_UI = TRAX_SRC / "ui"
+TRAX_UI = REPO_ROOT / "ui" / "python" / "trax_console"
 
 OPTIONAL_SIM_FILES = frozenset({"mujoco_cafe_driver.py", "mujoco_so101_driver.py"})
 STDLIB_PLUS_LOCAL = set(sys.stdlib_module_names) | {"trax", "__future__"}
@@ -76,10 +76,10 @@ def main() -> int:
                     # Allow lazy benchmark imports ONLY inside cli.py
                     if not (path.name == "cli.py" and top == "benchmarks"):
                         errors.append(f"[stdlib] {path.name}:{lineno} imports non-stdlib module `{mod}`")
-            if mod in ("trax.ui", ".ui", "trax_ui") or mod.startswith(("trax.ui.", ".ui.", "trax_ui.")):
+            if mod in ("trax.ui", ".ui", "trax_ui", "trax_console") or mod.startswith(("trax.ui.", ".ui.", "trax_ui.", "trax_console.")):
                 errors.append(f"[ui-isolation] {path.name}:{lineno} core module must not import UI (`{mod}`)")
 
-    # 3: Check src/trax/ui/*.py
+    # 3: Check ui/python/trax_console/*.py
     if TRAX_UI.is_dir():
         for path in sorted(TRAX_UI.glob("*.py")):
             src = path.read_text(encoding="utf-8")

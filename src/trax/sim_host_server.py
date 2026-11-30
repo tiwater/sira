@@ -24,7 +24,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
 from typing import Any, Mapping
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from .host_driver import SceneHostDriver
 from .mcp_protocol import build_driver_mcp_server
@@ -58,6 +58,8 @@ class StandaloneSimHostApp:
             snap["step_seq"] = st["step_seq"]
         snap["evidence_source"] = self.driver.evidence_source
         snap["cameras_available"] = list(self.driver.list_cameras())
+        snap["sim_view_available"] = callable(getattr(self.driver, "render_sim_view", None))
+        snap["sim_scene_available"] = callable(getattr(self.driver, "get_sim_scene_manifest", None))
         return snap
 
     def get_cap_state(self) -> dict[str, Any]:
@@ -73,6 +75,8 @@ class StandaloneSimHostApp:
             "deviceBundleSha256": d.device_bundle_sha256 if d else "",
             "evidenceSource": self.driver.evidence_source,
             "cameras": list(self.driver.list_cameras()),
+            "simViewAvailable": callable(getattr(self.driver, "render_sim_view", None)),
+            "simSceneAvailable": callable(getattr(self.driver, "get_sim_scene_manifest", None)),
             "runtime": dict(self._last_runtime),
         }
 
@@ -85,7 +89,7 @@ class StandaloneSimHostApp:
                 "auditRecord": {"plan": []},
                 "result": {},
             }
-            return {"status": "reset", "driver": self.driver.driver_name}
+            return {"ok": True, "status": "reset", "driver": self.driver.driver_name}
 
     def post_cap_confirm(self, body: Mapping[str, Any]) -> dict[str, Any]:
         cup_id = str(body.get("cupId") or body.get("object_id") or "")
@@ -198,7 +202,8 @@ def create_sim_host_server(
             return json.loads(raw.decode("utf-8")) if raw.strip() else {}
 
         def do_GET(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path.rstrip("/") or "/"
+            parsed = urlparse(self.path)
+            path = parsed.path.rstrip("/") or "/"
             if path == "/edge-scene":
                 self._send_json(app.get_edge_scene())
                 return
@@ -207,6 +212,78 @@ def create_sim_host_server(
                 return
             if path == "/v1/sim/testbed/oracle":
                 self._send_json(app.get_testbed_oracle())
+                return
+            if path == "/sim-view":
+                render = getattr(app.driver, "render_sim_view", None)
+                if not callable(render):
+                    self._send_json({"error": "Simulator observer view unavailable"}, HTTPStatus.NOT_FOUND)
+                    return
+                params = parse_qs(parsed.query)
+                try:
+                    azimuth = float(params.get("azimuth", ["60"])[0])
+                    elevation = float(params.get("elevation", ["-24"])[0])
+                    distance = float(params.get("distance", ["1.25"])[0])
+                    if not (-360 <= azimuth <= 360 and -89 <= elevation <= 0 and 0.25 <= distance <= 4):
+                        raise ValueError
+                except ValueError:
+                    self._send_json({"error": "Invalid observer camera parameters"}, HTTPStatus.BAD_REQUEST)
+                    return
+                try:
+                    frame = render(azimuth, elevation, distance)
+                except (RuntimeError, TimeoutError) as exc:
+                    self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
+                    return
+                self._send_bytes(frame, "image/jpeg")
+                return
+            if path == "/sim-scene/manifest":
+                fn = getattr(app.driver, "get_sim_scene_manifest", None)
+                if not callable(fn):
+                    self._send_json({"error": "Simulator 3D scene manifest unavailable"}, HTTPStatus.NOT_FOUND)
+                    return
+                try:
+                    self._send_json(fn())
+                except (RuntimeError, TimeoutError) as exc:
+                    self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
+                return
+            if path == "/sim-scene/poses":
+                fn = getattr(app.driver, "get_sim_scene_poses", None)
+                if not callable(fn):
+                    self._send_json({"error": "Simulator 3D scene poses unavailable"}, HTTPStatus.NOT_FOUND)
+                    return
+                try:
+                    self._send_json(fn())
+                except (RuntimeError, TimeoutError) as exc:
+                    self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
+                return
+            if path.startswith("/sim-scene/mesh/") or path.startswith("/sim-scene/tex/"):
+                is_mesh = path.startswith("/sim-scene/mesh/")
+                raw_id = path[len("/sim-scene/mesh/") :] if is_mesh else path[len("/sim-scene/tex/") :]
+                fn = getattr(app.driver, "get_sim_scene_mesh" if is_mesh else "get_sim_scene_texture", None)
+                if not callable(fn):
+                    self._send_json({"error": "Simulator 3D scene asset unavailable"}, HTTPStatus.NOT_FOUND)
+                    return
+                try:
+                    asset_id = int(raw_id)
+                except ValueError:
+                    self._send_json({"error": "Invalid asset id"}, HTTPStatus.BAD_REQUEST)
+                    return
+                asset = fn(asset_id)
+                if asset is None:
+                    self._send_json({"error": f"Simulator scene asset not found: {asset_id}"}, HTTPStatus.NOT_FOUND)
+                    return
+                data, content_type, etag = asset
+                if self.headers.get("If-None-Match") == etag:
+                    self.send_response(HTTPStatus.NOT_MODIFIED)
+                    self.send_header("ETag", etag)
+                    self.end_headers()
+                    return
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", content_type)
+                self.send_header("ETag", etag)
+                self.send_header("Cache-Control", "public, max-age=3600")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
                 return
             if path.startswith("/cameras/"):
                 cam = path[len("/cameras/") :]
@@ -245,28 +322,40 @@ def create_sim_host_server(
             if path == "/sensors/rgbd":
                 fn = getattr(app.driver, "capture_rgbd_bundle", None)
                 if callable(fn):
-                    self._send_json(fn())
+                    try:
+                        self._send_json(fn())
+                    except (RuntimeError, TimeoutError) as exc:
+                        self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
                 else:
                     self._send_json({"error": "Active driver does not expose calibrated RGB-D sensor stream"}, HTTPStatus.NOT_FOUND)
                 return
             if path == "/robot/kinematics":
                 fn = getattr(app.driver, "get_robot_kinematics", None)
                 if callable(fn):
-                    self._send_json(fn())
+                    try:
+                        self._send_json(fn())
+                    except (RuntimeError, TimeoutError) as exc:
+                        self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
                 else:
                     self._send_json({"error": "Active driver does not expose authoritative robot kinematics"}, HTTPStatus.NOT_FOUND)
                 return
             if path == "/scene/reconstruction":
                 fn = getattr(app.driver, "reconstruct_scene_evidencescene", None)
                 if callable(fn):
-                    self._send_json(fn())
+                    try:
+                        self._send_json(fn())
+                    except (RuntimeError, TimeoutError) as exc:
+                        self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
                 else:
                     self._send_json({"error": "Active driver does not expose RGB-D scene reconstruction"}, HTTPStatus.NOT_FOUND)
                 return
             if path == "/scene/snapshot":
                 fn = getattr(app.driver, "get_spatial_snapshot_dict", None)
                 if callable(fn):
-                    self._send_json(fn())
+                    try:
+                        self._send_json(fn())
+                    except (RuntimeError, TimeoutError) as exc:
+                        self._send_json({"error": str(exc)}, HTTPStatus.SERVICE_UNAVAILABLE)
                 else:
                     self._send_json({"error": "Active driver does not expose SpatialSnapshot v1"}, HTTPStatus.NOT_FOUND)
                 return

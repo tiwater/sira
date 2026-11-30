@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trax-console"
+version = "0.3.0"
+description = "Optional web console for TRAX"
+requires-python = ">=3.10"
+dependencies = ["tiwater-trax==0.3.0"]
+license = {text = "Apache-2.0"}
+
+[project.scripts]
+trax-ui = "trax_console.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["trax_console"]
+
+[tool.setuptools.package-data]
+trax_console = ["static/*", "static/dist/index.html", "static/dist/assets/*"]

@@ -77,3 +77,26 @@ def test_invalid_effort_rejected_before_transport(monkeypatch):
     monkeypatch.setenv("TRAX_REASONING_EFFORT", "typo")
     with pytest.raises(ValueError, match="TRAX_REASONING_EFFORT"):
         backends.invoke_backend("codex_cli", "prompt", 1)
+
+
+def test_cancel_running_cli_request(tmp_path, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from trax.sandbox import CancellationToken, ExecutionAbortedError
+
+    marker = tmp_path / "started"
+    executable = tmp_path / "fake-model"
+    executable.write_text(f"#!{sys.executable}\nfrom pathlib import Path\nimport time\n"
+                          f"Path({str(marker)!r}).touch()\ntime.sleep(15)\n")
+    executable.chmod(0o755)
+    monkeypatch.setenv("TRAX_CODEX_BIN", str(executable))
+    token = CancellationToken()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        call = pool.submit(backends.invoke_backend, "codex_cli", "prompt", 5, model="test", cancel_token=token)
+        deadline = time.monotonic() + 2
+        while not marker.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert marker.exists()
+        token.cancel("Stopped by operator")
+        with pytest.raises(ExecutionAbortedError, match="Stopped by operator"):
+            call.result(timeout=2)

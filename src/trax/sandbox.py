@@ -37,6 +37,9 @@ class CancellationToken:
                 self._reason = reason or "Aborted by operator"
         self._event.set()
 
+    def wait(self, timeout: float) -> bool:
+        return self._event.wait(timeout)
+
     @property
     def is_cancelled(self) -> bool:
         return self._event.is_set()

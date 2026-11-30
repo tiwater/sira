@@ -6,6 +6,8 @@ import tempfile
 import threading
 import time
 
+import pytest
+
 from trax.agent_engine import TraxAgentEngine
 from trax.config import SceneConfig
 from trax.mcp_protocol import MCPClient
@@ -24,6 +26,7 @@ def _wait_idle(eng: TraxAgentEngine, timeout_s: float = 30.0) -> dict:
 
 
 def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -> None:
+    pytest.importorskip("mujoco")
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     driver = MuJoCoSO101HostDriver(cfg, realtime_pacing=False)
     host_app = StandaloneSimHostApp(driver)
@@ -139,6 +142,12 @@ def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -
             assert len(st["iterations"]) == 2
 
             it0, it1 = st["iterations"]
+            assert it0["revision_baseline"] is None
+            baseline = it1["revision_baseline"]
+            assert baseline["iter_index"] == it0["iter_index"]
+            assert baseline["source_sha256"] == it0["source_sha256"]
+            assert baseline["task_passed"] is False
+            assert baseline["attribution"]["code"] == "unreconciled_unknown_ack"
             assert it0["execution"]["task_passed"] is False
             assert it0["attribution"]["code"] == "unreconciled_unknown_ack"
             assert it1["execution"]["task_passed"] is True

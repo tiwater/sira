@@ -16,12 +16,12 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1"]
+ui = ["trax-console==0.3.0"]
 mujoco = ["mujoco>=3.1,<3.4", "numpy>=1.24,<2.3", "Pillow>=10.0"]
 robosuite = ["mujoco>=3.1,<3.4", "numpy>=1.24,<2.3", "Pillow>=10.0", "scipy>=1.11", "robosuite>=1.4"]
 
 [project.scripts]
 trax = "trax.cli:main"
-trax-ui = "trax.ui.cli:main"
 
 [project.entry-points."trax.backends"]
 fixture = "trax.host_driver:FixtureHostDriver"
@@ -37,11 +37,15 @@ Repository = "https://github.com/tiwater/trax"
 Documentation = "https://github.com/tiwater/trax/tree/main/docs"
 Issues = "https://github.com/tiwater/trax/issues"
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 where = ["src"]
+exclude = ["trax.ui", "trax.ui.*"]
 
 [tool.setuptools.package-data]
-trax = ["py.typed", "ui/static/*"]
+trax = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

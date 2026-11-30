@@ -493,12 +493,14 @@ class EmbodimentManager:
                 host=replace(
                     self.config.host,
                     edge_base_url=url,
-                    evaluator_base_url=url,
-                    allow_actuation=True,
-                    allow_sim_reset=(ev == "simulator"),
+                    sim_base_url=url,
                     timeout_s=15.0,
                 ),
-                budget=replace(self.config.budget, deployment_scope=ev),
+                budget=replace(
+                    self.config.budget,
+                    deployment_scope=ev,
+                    allow_sim_reset=self.config.budget.allow_sim_reset and ev == "simulator",
+                ),
             )
             drv = create_host_driver("http", custom_cfg)
             cap = drv.discover_capabilities(allow_busy=True)

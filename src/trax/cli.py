@@ -224,10 +224,10 @@ def main() -> None:
 
     simhost = sub.add_parser(
         "serve-sim-host",
-        help="Serve a local simulator driver (e.g., mujoco_cafe) as a standalone HTTP host for --driver http / ticos-edge",
+        help="Serve a local simulator driver (e.g., mujoco_so101, mujoco_cafe) as a standalone HTTP/MCP host",
     )
     simhost.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
-    simhost.add_argument("--driver", default="mujoco_cafe", help="Underlying sim driver (mujoco_cafe or fixture)")
+    simhost.add_argument("--driver", default="mujoco_cafe", help="Underlying sim driver (mujoco_so101, mujoco_cafe, or fixture)")
     simhost.add_argument("--host", default="127.0.0.1", help="Bind host (default 127.0.0.1)")
     simhost.add_argument("--port", type=int, default=8880, help="Bind port (default 8880)")
     simhost.add_argument("--realtime-pacing", action="store_true", help="Enable smooth real-time arm motion pacing")

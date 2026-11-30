@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EvidenceScene v3 — Human Visual Interface</title>
+<link rel="stylesheet" href="../static/viewer.css"/>
+</head>
+<body>
+<div class="es-shell">
+  <div id="es-stage" class="es-stage">
+    <canvas id="es-canvas"></canvas>
+    <button type="button" class="settings-trigger" popovertarget="display-settings" title="Display settings" aria-label="Display settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9.5 3 .5-1h4l.5 2.5 1.5.9 2.4-.8 2 3.5-1.9 1.7v2.4l1.9 1.7-2 3.5-2.4-.8-1.5.9L14 21h-4l-.5-2.5-1.5-.9-2.4.8-2-3.5 1.9-1.7v-2.4L3.6 9.1l2-3.5 2.4.8 1.5-.9z"/><circle cx="12" cy="11.8" r="3"/>
+      </svg>
+    </button>
+    <section id="display-settings" popover aria-label="Display settings">
+      <strong>Display settings</strong>
+      <div class="layer-options">
+      <button id="btn-mesh" class="es-chip on" title="EvidenceScene ESTM measured surface mesh and committed entities">Mesh</button>
+      <button id="btn-robot" class="es-chip on" title="Authoritative robot kinematics mesh overlay (zero frontend FK)">Robot</button>
+      <button id="btn-cameras" class="es-chip on" title="Calibrated camera frustums">Cameras</button>
+      <button id="btn-traj" class="es-chip on" title="End-effector trajectory trail">Trail</button>
+      <button id="btn-limits" class="es-chip" title="Workspace reachability bounds">Limits</button>
+      <button id="btn-tf" class="es-chip" title="Entity and end-effector coordinate frames">Frames</button>
+      <button id="btn-pts" class="es-chip" title="Raw multi-camera corroborated RGB-D surfels">Surfels</button>
+      </div>
+      <div class="viewer-actions">
+      <button id="btn-pick" class="es-chip" title="Click measured surface to commit a shared target revision">Pick</button>
+      <button id="btn-rescan" class="es-chip" title="Force immediate sync and rescan">Rescan</button>
+      </div>
+      <span id="es-meta" class="es-meta"></span>
+    </section>
+    <div id="es-status" class="es-status"></div>
+  </div>
+</div>
+<script src="../static/estm_decoder.js"></script>
+<script src="../static/viewer.js"></script>
+</body>
+</html>

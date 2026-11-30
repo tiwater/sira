@@ -147,3 +147,26 @@ def test_embodiment_manager_hot_switch_and_rax_matrix_and_comparator() -> None:
         assert "def run_policy" in cmp_res["left"]["source"]
         assert "def run_policy" in cmp_res["right"]["source"]
         assert cmp_res["unified_diff"].startswith("---")
+
+
+def test_custom_simulator_connection_preserves_operator_permissions(tmp_path, monkeypatch) -> None:
+    cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
+    primary = FixtureHostDriver(cfg)
+    captured = []
+
+    def create_driver(name, config):
+        assert name == "http"
+        captured.append(config)
+        return primary
+
+    monkeypatch.setattr("trax.embodiments.create_host_driver", create_driver)
+    manager = EmbodimentManager(cfg, primary, tmp_path)
+    _, meta = manager.switch(host_url="https://simulator.example", evidence_source="simulator")
+
+    assert meta["evidence_source"] == "simulator"
+    assert manager.snapshot()["active_id"] == meta["id"]
+    (connected,) = captured
+    assert connected.host.normalized_edge_base == "https://simulator.example"
+    assert connected.host.normalized_evaluator_base == "https://simulator.example"
+    assert connected.budget.allow_live_actuation == cfg.budget.allow_live_actuation
+    assert connected.budget.allow_sim_reset == cfg.budget.allow_sim_reset
