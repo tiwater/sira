@@ -1,0 +1,134 @@
+{
+  "source": "native simulator",
+  "run": "trax_replan_628a32bb3b73",
+  "planned": 1,
+  "splits": {
+    "sweep_blocks": {
+      "native": {
+        "success_rate": 0.0,
+        "eval_time": 1,
+        "score": 0.0,
+        "details": {
+          "0": {
+            "layout_id": 0,
+            "success": false,
+            "score": 0.0
+          }
+        }
+      },
+      "result_sha256": "99b780f4e1842dfa81b413ccd2e5302e5827cc349fea4edf978e1bd847986ed3",
+      "client_exit": -11
+    }
+  },
+  "design_sha256": null,
+  "adapter_sha256": "5d28d5d6267696498233971b4b687fc8a77b01fd86b6150b8bea302d352a3b6c",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "online_trial": {
+    "steps": 1000,
+    "mode_steps": {
+      "fresh": 975,
+      "aggregate": 25
+    },
+    "differing_proposals": 999,
+    "reviews": [
+      {
+        "step": 0,
+        "packet_sha256": "73c638f4cf3eb09945c74ce29d834a5c411d646c5e8ecd6dec765cc79c8cb38a",
+        "mode": "aggregate",
+        "review_after": 25,
+        "observation": "Broom and dustpan rest on the table; both grippers are visibly clear of them. Three blocks are visible to the right. Grasp effects are unknown.",
+        "next_check": "Check left gripper alignment and distance to the broom handle before contact."
+      },
+      {
+        "step": 25,
+        "packet_sha256": "0010816bcc7315ba9ed4405ff285803dd71cb95ded17da8a8076109d29627b89",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is positioned around the broom handle; the broom remains on the table. Grasp contact is unknown. Right gripper is empty; dustpan and blocks remain on the table.",
+        "next_check": "Check left gripper alignment and whether the broom visibly lifts before handover."
+      },
+      {
+        "step": 35,
+        "packet_sha256": "adef7281269c853e4caa4389b77e4fadbc9b53197b2e8b5efeaf04a628933bd0",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is near the broom handle; the broom and dustpan remain on the floor. Secure grasp is unknown. Right gripper is open near the blocks.",
+        "next_check": "Check left gripper alignment and whether the broom visibly lifts before starting handover."
+      },
+      {
+        "step": 45,
+        "packet_sha256": "e6197c26231b2fa97b973d12d7270ca1e9e06f3279858386586c78a6e9ae0b97",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is open around the broom handle near the tabletop; secure grasp is unknown. Dustpan and three blocks remain on the table.",
+        "next_check": "Check left gripper alignment and whether the broom is visibly grasped or lifted before handover."
+      },
+      {
+        "step": 55,
+        "packet_sha256": "7e0a4ef2b0914576775b8b86fe12fa7d832af74f150b1fec4dff64b47f3f6ae4",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper surrounds the broom handle near the tabletop; secure grasp is unknown. Dustpan and three blocks remain on the table; right gripper is empty.",
+        "next_check": "Check left gripper alignment and whether the broom visibly lifts with it before handover."
+      },
+      {
+        "step": 65,
+        "packet_sha256": "f18d099bdce110b233c8474b0729d2b3179ad1e6ef4bfce72c9d095c9616ae64",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is positioned around the broom handle; secure contact is unknown. Broom and dustpan remain on the table, with three blocks to the right.",
+        "next_check": "Check handle alignment and visible evidence of grasp or lift before handover."
+      },
+      {
+        "step": 75,
+        "packet_sha256": "2903f60f2f3f47aecd14fc7282d8f911013639c6a301c233ce8337f529cc75d3",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left fingers are open beside the broom handle; a secure grasp is unknown. Dustpan and three blocks remain on the table.",
+        "next_check": "Check left gripper alignment and whether the broom is visibly grasped or lifted before handover."
+      },
+      {
+        "step": 85,
+        "packet_sha256": "a7929e50c94d74324ca088433a6af265ddf859976e41f082637533fb5de814d9",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is positioned around the broom handle; secure grasp is unknown. Broom and dustpan remain on the table, with three blocks to the right.",
+        "next_check": "Check left gripper alignment and whether the broom lifts before starting the handover."
+      },
+      {
+        "step": 95,
+        "packet_sha256": "5278e2fb2301e072239c03d9f5873f0c1781975a180f6c5d6121e059e93a38e8",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper straddles the broom handle near the tabletop; secure grasp is unknown. Dustpan and three blocks remain on the table, and the right gripper is empty.",
+        "next_check": "Check left gripper alignment and whether the broom lifts with it before handover."
+      },
+      {
+        "step": 105,
+        "packet_sha256": "dcb7572189b0e13356185ec979566a918648ec09160206a16482451022101b89",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is near the broom handle; the broom remains on the table. Grasp contact is unknown. Right gripper is empty; dustpan and blocks remain on the table.",
+        "next_check": "Check left gripper alignment and whether the broom visibly lifts before handover."
+      },
+      {
+        "step": 115,
+        "packet_sha256": "53ebc7307fe7000035ac3678374557d9c114d12422d5a29a4da5896c398baf80",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left gripper is positioned around the broom handle near the tabletop; secure grasp is unknown. Dustpan and three blocks remain on the table.",
+        "next_check": "Check left gripper alignment and whether the broom lifts with it before handover."
+      },
+      {
+        "step": 125,
+        "packet_sha256": "c8084b8312cce91fc25acff204ba8c69ab8bb24a64735ab956c77a1f8b38f267",
+        "mode": "fresh",
+        "review_after": 10,
+        "observation": "Left fingers flank the broom handle near the tabletop; a secure grasp is unknown. Dustpan and three blocks remain on the table.",
+        "next_check": "Check finger alignment and whether the broom lifts with the left hand before handover."
+      }
+    ]
+  },
+  "deploy_sha256": "e9935e02a154d013d48da2d8889cc7917c7cb87457f600d88a9a04c19602cca4",
+  "include_action_contract": false
+}

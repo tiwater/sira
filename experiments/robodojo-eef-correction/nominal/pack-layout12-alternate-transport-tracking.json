@@ -1,0 +1,1175 @@
+{
+  "evidence": "Native measured robot pose and URDF anchor; donor attitude transformed by image registration yaw; compare absolute donor axes only from closure onward",
+  "rows": [
+    {
+      "frame": 0,
+      "tick": 160,
+      "tip_xyz": [
+        0.31116455421854405,
+        -0.14490941728394388,
+        0.9959536233407076
+      ],
+      "tip_tracking_error_mm": 0.0,
+      "commanded_finger_approach_vs_donor_deg": 140.63977356522963,
+      "observed_finger_approach_vs_donor_deg": 140.63977356522963,
+      "jaw_axis_vs_command_deg": 1.2074182697257333e-06
+    },
+    {
+      "frame": 1,
+      "tick": 161,
+      "tip_xyz": [
+        0.31164705454509856,
+        -0.14476500329972353,
+        0.9961855863910859
+      ],
+      "tip_tracking_error_mm": 0.05882320672511354,
+      "commanded_finger_approach_vs_donor_deg": 140.72402353196318,
+      "observed_finger_approach_vs_donor_deg": 140.70423437689522,
+      "jaw_axis_vs_command_deg": 0.021397953993148998
+    },
+    {
+      "frame": 2,
+      "tick": 162,
+      "tip_xyz": [
+        0.31315996110119326,
+        -0.14454209231997303,
+        0.9970131738735006
+      ],
+      "tip_tracking_error_mm": 0.21162550105209957,
+      "commanded_finger_approach_vs_donor_deg": 140.94572038293182,
+      "observed_finger_approach_vs_donor_deg": 140.87234454584313,
+      "jaw_axis_vs_command_deg": 0.06365834078520236
+    },
+    {
+      "frame": 3,
+      "tick": 163,
+      "tip_xyz": [
+        0.3160448319946257,
+        -0.144245495669122,
+        0.999059304104153
+      ],
+      "tip_tracking_error_mm": 0.4377615851577731,
+      "commanded_finger_approach_vs_donor_deg": 141.3238039233411,
+      "observed_finger_approach_vs_donor_deg": 141.18988428882878,
+      "jaw_axis_vs_command_deg": 0.11076407304929284
+    },
+    {
+      "frame": 4,
+      "tick": 164,
+      "tip_xyz": [
+        0.31995489400835797,
+        -0.1442275203723753,
+        1.001981077026924
+      ],
+      "tip_tracking_error_mm": 0.6099878075296724,
+      "commanded_finger_approach_vs_donor_deg": 141.68713193294272,
+      "observed_finger_approach_vs_donor_deg": 141.50601958923443,
+      "jaw_axis_vs_command_deg": 0.14991633393369497
+    },
+    {
+      "frame": 5,
+      "tick": 165,
+      "tip_xyz": [
+        0.32436214173097117,
+        -0.1450502372012074,
+        1.0049268105775697
+      ],
+      "tip_tracking_error_mm": 0.6728511004492675,
+      "commanded_finger_approach_vs_donor_deg": 141.6821669173818,
+      "observed_finger_approach_vs_donor_deg": 141.4763402200169,
+      "jaw_axis_vs_command_deg": 0.18112611737865714
+    },
+    {
+      "frame": 6,
+      "tick": 166,
+      "tip_xyz": [
+        0.3283387505666341,
+        -0.14691518600626058,
+        1.007660977358015
+      ],
+      "tip_tracking_error_mm": 0.6457471324654417,
+      "commanded_finger_approach_vs_donor_deg": 141.1099407187306,
+      "observed_finger_approach_vs_donor_deg": 140.92758565793102,
+      "jaw_axis_vs_command_deg": 0.16939774447564168
+    },
+    {
+      "frame": 7,
+      "tick": 167,
+      "tip_xyz": [
+        0.33135472856220277,
+        -0.1496668128624165,
+        1.0101856410444814
+      ],
+      "tip_tracking_error_mm": 0.6058468650919798,
+      "commanded_finger_approach_vs_donor_deg": 139.89423842282358,
+      "observed_finger_approach_vs_donor_deg": 139.7677174971921,
+      "jaw_axis_vs_command_deg": 0.15139850475144256
+    },
+    {
+      "frame": 8,
+      "tick": 168,
+      "tip_xyz": [
+        0.3331301237958832,
+        -0.15290284462962533,
+        1.0119128214949156
+      ],
+      "tip_tracking_error_mm": 0.52786481557614,
+      "commanded_finger_approach_vs_donor_deg": 138.08976356896386,
+      "observed_finger_approach_vs_donor_deg": 137.98861223104115,
+      "jaw_axis_vs_command_deg": 0.1687312835861775
+    },
+    {
+      "frame": 9,
+      "tick": 169,
+      "tip_xyz": [
+        0.3337319253791936,
+        -0.1564055079571421,
+        1.011830512516632
+      ],
+      "tip_tracking_error_mm": 0.4493477276845968,
+      "commanded_finger_approach_vs_donor_deg": 135.65556283671347,
+      "observed_finger_approach_vs_donor_deg": 135.56376096594923,
+      "jaw_axis_vs_command_deg": 0.19961389883759778
+    },
+    {
+      "frame": 10,
+      "tick": 170,
+      "tip_xyz": [
+        0.3331803102353864,
+        -0.16006757270877958,
+        1.0097734179324063
+      ],
+      "tip_tracking_error_mm": 0.5280188593426801,
+      "commanded_finger_approach_vs_donor_deg": 132.40610126804705,
+      "observed_finger_approach_vs_donor_deg": 132.34822573196374,
+      "jaw_axis_vs_command_deg": 0.18793587618048663
+    },
+    {
+      "frame": 11,
+      "tick": 171,
+      "tip_xyz": [
+        0.3307861979608697,
+        -0.16382771195058254,
+        1.0060984836566855
+      ],
+      "tip_tracking_error_mm": 0.7436673784018237,
+      "commanded_finger_approach_vs_donor_deg": 128.22737244966507,
+      "observed_finger_approach_vs_donor_deg": 128.241001828293,
+      "jaw_axis_vs_command_deg": 0.1282857980244091
+    },
+    {
+      "frame": 12,
+      "tick": 172,
+      "tip_xyz": [
+        0.32585986118201327,
+        -0.16757958423901126,
+        1.0009865569635716
+      ],
+      "tip_tracking_error_mm": 1.0332690109120042,
+      "commanded_finger_approach_vs_donor_deg": 123.10752353254938,
+      "observed_finger_approach_vs_donor_deg": 123.20583889530418,
+      "jaw_axis_vs_command_deg": 0.06590873094167553
+    },
+    {
+      "frame": 13,
+      "tick": 173,
+      "tip_xyz": [
+        0.318363191429207,
+        -0.17102855558531138,
+        0.9944697382751848
+      ],
+      "tip_tracking_error_mm": 1.3275654157981474,
+      "commanded_finger_approach_vs_donor_deg": 117.1821485748316,
+      "observed_finger_approach_vs_donor_deg": 117.34793853338573,
+      "jaw_axis_vs_command_deg": 0.07474281446176521
+    },
+    {
+      "frame": 14,
+      "tick": 174,
+      "tip_xyz": [
+        0.30857915003549086,
+        -0.17370568930465785,
+        0.9869315936243698
+      ],
+      "tip_tracking_error_mm": 1.5659122484746137,
+      "commanded_finger_approach_vs_donor_deg": 110.75394757715696,
+      "observed_finger_approach_vs_donor_deg": 110.97646900664553,
+      "jaw_axis_vs_command_deg": 0.12326480856384282
+    },
+    {
+      "frame": 15,
+      "tick": 175,
+      "tip_xyz": [
+        0.29688411943932086,
+        -0.17524043059775027,
+        0.9785179337626588
+      ],
+      "tip_tracking_error_mm": 1.7908474602474547,
+      "commanded_finger_approach_vs_donor_deg": 103.81018056097379,
+      "observed_finger_approach_vs_donor_deg": 104.11828830717596,
+      "jaw_axis_vs_command_deg": 0.18285255720927468
+    },
+    {
+      "frame": 16,
+      "tick": 176,
+      "tip_xyz": [
+        0.2833101636308153,
+        -0.17528668108469897,
+        0.9691817172324784
+      ],
+      "tip_tracking_error_mm": 2.02788943256385,
+      "commanded_finger_approach_vs_donor_deg": 96.7106117558312,
+      "observed_finger_approach_vs_donor_deg": 97.05549004810919,
+      "jaw_axis_vs_command_deg": 0.24058060778647886
+    },
+    {
+      "frame": 17,
+      "tick": 177,
+      "tip_xyz": [
+        0.26739808491143596,
+        -0.17377681235017325,
+        0.9591055911566041
+      ],
+      "tip_tracking_error_mm": 2.3764794647835745,
+      "commanded_finger_approach_vs_donor_deg": 89.29195669350638,
+      "observed_finger_approach_vs_donor_deg": 89.6899677141281,
+      "jaw_axis_vs_command_deg": 0.29270786753834493
+    },
+    {
+      "frame": 18,
+      "tick": 178,
+      "tip_xyz": [
+        0.24883549251248405,
+        -0.17163057313360094,
+        0.948751359255001
+      ],
+      "tip_tracking_error_mm": 2.75079933883395,
+      "commanded_finger_approach_vs_donor_deg": 81.74966087578326,
+      "observed_finger_approach_vs_donor_deg": 82.21889143458381,
+      "jaw_axis_vs_command_deg": 0.3847273441216262
+    },
+    {
+      "frame": 19,
+      "tick": 179,
+      "tip_xyz": [
+        0.2242002999081769,
+        -0.17102510416455163,
+        0.943346155613865
+      ],
+      "tip_tracking_error_mm": 3.227400055582224,
+      "commanded_finger_approach_vs_donor_deg": 75.14552680269188,
+      "observed_finger_approach_vs_donor_deg": 75.96182166291656,
+      "jaw_axis_vs_command_deg": 0.7724795185925294
+    },
+    {
+      "frame": 20,
+      "tick": 180,
+      "tip_xyz": [
+        0.1981177134099233,
+        -0.17133667245649717,
+        0.9394639982462694
+      ],
+      "tip_tracking_error_mm": 3.413512246101681,
+      "commanded_finger_approach_vs_donor_deg": 69.671236556887,
+      "observed_finger_approach_vs_donor_deg": 70.38965038630191,
+      "jaw_axis_vs_command_deg": 0.8322869417146945
+    },
+    {
+      "frame": 21,
+      "tick": 181,
+      "tip_xyz": [
+        0.1728716763507034,
+        -0.17196540426470538,
+        0.9343514647818348
+      ],
+      "tip_tracking_error_mm": 3.36315039075946,
+      "commanded_finger_approach_vs_donor_deg": 65.49174233377488,
+      "observed_finger_approach_vs_donor_deg": 65.87707408694803,
+      "jaw_axis_vs_command_deg": 0.7266660187813186
+    },
+    {
+      "frame": 22,
+      "tick": 182,
+      "tip_xyz": [
+        0.14792013615343963,
+        -0.17163930226450558,
+        0.9275660025113152
+      ],
+      "tip_tracking_error_mm": 3.4058334336376266,
+      "commanded_finger_approach_vs_donor_deg": 62.52301692423563,
+      "observed_finger_approach_vs_donor_deg": 62.639928491019326,
+      "jaw_axis_vs_command_deg": 0.64205943213534
+    },
+    {
+      "frame": 23,
+      "tick": 183,
+      "tip_xyz": [
+        0.122780186060205,
+        -0.17034676149703598,
+        0.9193486757027776
+      ],
+      "tip_tracking_error_mm": 3.519426172249014,
+      "commanded_finger_approach_vs_donor_deg": 60.63135169390801,
+      "observed_finger_approach_vs_donor_deg": 60.58280256151315,
+      "jaw_axis_vs_command_deg": 0.5981558814986868
+    },
+    {
+      "frame": 24,
+      "tick": 184,
+      "tip_xyz": [
+        0.09738487623575673,
+        -0.16867505323935214,
+        0.910298984786852
+      ],
+      "tip_tracking_error_mm": 3.625120881426879,
+      "commanded_finger_approach_vs_donor_deg": 59.94283510271884,
+      "observed_finger_approach_vs_donor_deg": 59.75972007044243,
+      "jaw_axis_vs_command_deg": 0.5879062695903919
+    },
+    {
+      "frame": 25,
+      "tick": 185,
+      "tip_xyz": [
+        0.07206048574286604,
+        -0.16695144246847596,
+        0.900969543700102
+      ],
+      "tip_tracking_error_mm": 3.659945519361088,
+      "commanded_finger_approach_vs_donor_deg": 60.26634147620723,
+      "observed_finger_approach_vs_donor_deg": 59.98812700769829,
+      "jaw_axis_vs_command_deg": 0.5918120571192585
+    },
+    {
+      "frame": 26,
+      "tick": 186,
+      "tip_xyz": [
+        0.04713626408285072,
+        -0.16536786202077108,
+        0.8915836425825789
+      ],
+      "tip_tracking_error_mm": 3.63002861705756,
+      "commanded_finger_approach_vs_donor_deg": 61.04245284160353,
+      "observed_finger_approach_vs_donor_deg": 60.74308419973114,
+      "jaw_axis_vs_command_deg": 0.595552545625022
+    },
+    {
+      "frame": 27,
+      "tick": 187,
+      "tip_xyz": [
+        0.02284781151801707,
+        -0.1647314697530109,
+        0.882264983712812
+      ],
+      "tip_tracking_error_mm": 3.5656719196866544,
+      "commanded_finger_approach_vs_donor_deg": 62.511611458106884,
+      "observed_finger_approach_vs_donor_deg": 62.166062766556145,
+      "jaw_axis_vs_command_deg": 0.593533642789645
+    },
+    {
+      "frame": 28,
+      "tick": 188,
+      "tip_xyz": [
+        -0.0009867675342704468,
+        -0.16543321120410898,
+        0.8732680272453888
+      ],
+      "tip_tracking_error_mm": 3.5137533354291577,
+      "commanded_finger_approach_vs_donor_deg": 64.70984080094901,
+      "observed_finger_approach_vs_donor_deg": 64.30061112075393,
+      "jaw_axis_vs_command_deg": 0.591103176919896
+    },
+    {
+      "frame": 29,
+      "tick": 189,
+      "tip_xyz": [
+        -0.024640036410550334,
+        -0.1672198621817122,
+        0.8647433607850477
+      ],
+      "tip_tracking_error_mm": 3.4848037493268493,
+      "commanded_finger_approach_vs_donor_deg": 67.66132845359557,
+      "observed_finger_approach_vs_donor_deg": 67.15889580593245,
+      "jaw_axis_vs_command_deg": 0.5944642322048916
+    },
+    {
+      "frame": 30,
+      "tick": 190,
+      "tip_xyz": [
+        -0.04827526110779021,
+        -0.16989219912265177,
+        0.8566237515703147
+      ],
+      "tip_tracking_error_mm": 3.463671085102411,
+      "commanded_finger_approach_vs_donor_deg": 71.4352915134058,
+      "observed_finger_approach_vs_donor_deg": 70.79732169065065,
+      "jaw_axis_vs_command_deg": 0.6016459939269423
+    },
+    {
+      "frame": 31,
+      "tick": 191,
+      "tip_xyz": [
+        -0.07137758880993994,
+        -0.17285273640354923,
+        0.8486340408144472
+      ],
+      "tip_tracking_error_mm": 3.3886239409004366,
+      "commanded_finger_approach_vs_donor_deg": 73.28644404612378,
+      "observed_finger_approach_vs_donor_deg": 72.84283610943046,
+      "jaw_axis_vs_command_deg": 0.6004780761267849
+    },
+    {
+      "frame": 32,
+      "tick": 192,
+      "tip_xyz": [
+        -0.09323172175664922,
+        -0.17566146763304336,
+        0.8399773712124411
+      ],
+      "tip_tracking_error_mm": 3.298700858813304,
+      "commanded_finger_approach_vs_donor_deg": 72.90498057553732,
+      "observed_finger_approach_vs_donor_deg": 72.7188703029634,
+      "jaw_axis_vs_command_deg": 0.579989735362545
+    },
+    {
+      "frame": 33,
+      "tick": 193,
+      "tip_xyz": [
+        -0.11363284579974597,
+        -0.17823746505679472,
+        0.8307575059813481
+      ],
+      "tip_tracking_error_mm": 3.1731576653384255,
+      "commanded_finger_approach_vs_donor_deg": 70.63594312542631,
+      "observed_finger_approach_vs_donor_deg": 70.6841076057556,
+      "jaw_axis_vs_command_deg": 0.5507077115815603
+    },
+    {
+      "frame": 34,
+      "tick": 194,
+      "tip_xyz": [
+        -0.1325599185845227,
+        -0.1804309407467311,
+        0.8217873797595753
+      ],
+      "tip_tracking_error_mm": 3.025297454745751,
+      "commanded_finger_approach_vs_donor_deg": 68.06777921338723,
+      "observed_finger_approach_vs_donor_deg": 68.18453404396747,
+      "jaw_axis_vs_command_deg": 0.4946816531511643
+    },
+    {
+      "frame": 35,
+      "tick": 195,
+      "tip_xyz": [
+        -0.14954601279279645,
+        -0.18219136315730391,
+        0.8132810757950628
+      ],
+      "tip_tracking_error_mm": 3.1515170103855654,
+      "commanded_finger_approach_vs_donor_deg": 65.67541208532882,
+      "observed_finger_approach_vs_donor_deg": 65.78184379338495,
+      "jaw_axis_vs_command_deg": 0.3908260729813693
+    },
+    {
+      "frame": 36,
+      "tick": 196,
+      "tip_xyz": [
+        -0.16536628537450865,
+        -0.1834065085223196,
+        0.807733889537876
+      ],
+      "tip_tracking_error_mm": 4.545145729956982,
+      "commanded_finger_approach_vs_donor_deg": 63.778283355207954,
+      "observed_finger_approach_vs_donor_deg": 64.0469373531893,
+      "jaw_axis_vs_command_deg": 0.4731283784931797
+    },
+    {
+      "frame": 37,
+      "tick": 197,
+      "tip_xyz": [
+        -0.1783195667487873,
+        -0.18618812397825643,
+        0.7982544832546469
+      ],
+      "tip_tracking_error_mm": 2.508758976022049,
+      "commanded_finger_approach_vs_donor_deg": 62.22887848003384,
+      "observed_finger_approach_vs_donor_deg": 62.334685555400775,
+      "jaw_axis_vs_command_deg": 0.3187063242876103
+    },
+    {
+      "frame": 38,
+      "tick": 198,
+      "tip_xyz": [
+        -0.18900805454191583,
+        -0.18824077763422226,
+        0.7911621094600243
+      ],
+      "tip_tracking_error_mm": 2.03948255251532,
+      "commanded_finger_approach_vs_donor_deg": 61.72340321766113,
+      "observed_finger_approach_vs_donor_deg": 61.70682982051927,
+      "jaw_axis_vs_command_deg": 0.245927728012402
+    },
+    {
+      "frame": 39,
+      "tick": 199,
+      "tip_xyz": [
+        -0.19750085521525196,
+        -0.1901818642442306,
+        0.7848750610926734
+      ],
+      "tip_tracking_error_mm": 1.684405817213275,
+      "commanded_finger_approach_vs_donor_deg": 60.911005591319345,
+      "observed_finger_approach_vs_donor_deg": 60.946178381878106,
+      "jaw_axis_vs_command_deg": 0.1910768966973204
+    },
+    {
+      "frame": 40,
+      "tick": 200,
+      "tip_xyz": [
+        -0.20393117527645177,
+        -0.19194402084808404,
+        0.7792689488073892
+      ],
+      "tip_tracking_error_mm": 1.3582835253789787,
+      "commanded_finger_approach_vs_donor_deg": 60.35335738399903,
+      "observed_finger_approach_vs_donor_deg": 60.37548290739531,
+      "jaw_axis_vs_command_deg": 0.1409115892494324
+    },
+    {
+      "frame": 41,
+      "tick": 201,
+      "tip_xyz": [
+        -0.2086828432785842,
+        -0.19362461868948755,
+        0.7748038224249706
+      ],
+      "tip_tracking_error_mm": 1.2937605118531843,
+      "commanded_finger_approach_vs_donor_deg": 60.09359905812882,
+      "observed_finger_approach_vs_donor_deg": 60.123839472777334,
+      "jaw_axis_vs_command_deg": 0.10008639236694714
+    },
+    {
+      "frame": 42,
+      "tick": 202,
+      "tip_xyz": [
+        -0.21231817821884805,
+        -0.1958487911084559,
+        0.7740569073499953
+      ],
+      "tip_tracking_error_mm": 2.40784685771697,
+      "commanded_finger_approach_vs_donor_deg": 59.814006161060355,
+      "observed_finger_approach_vs_donor_deg": 59.98656173108646,
+      "jaw_axis_vs_command_deg": 0.23193783348706148
+    },
+    {
+      "frame": 43,
+      "tick": 203,
+      "tip_xyz": [
+        -0.21426421811915378,
+        -0.19884474879154443,
+        0.773125052898413
+      ],
+      "tip_tracking_error_mm": 2.548236329869382,
+      "commanded_finger_approach_vs_donor_deg": 59.578325006849404,
+      "observed_finger_approach_vs_donor_deg": 59.785532791482495,
+      "jaw_axis_vs_command_deg": 0.2620443090843365
+    },
+    {
+      "frame": 44,
+      "tick": 204,
+      "tip_xyz": [
+        -0.21505814355146133,
+        -0.20171614079114059,
+        0.7722717880369697
+      ],
+      "tip_tracking_error_mm": 2.51505945788158,
+      "commanded_finger_approach_vs_donor_deg": 59.301080291770276,
+      "observed_finger_approach_vs_donor_deg": 59.5294760732788,
+      "jaw_axis_vs_command_deg": 0.2531931576195847
+    },
+    {
+      "frame": 45,
+      "tick": 205,
+      "tip_xyz": [
+        -0.2150848495007457,
+        -0.2045130329125259,
+        0.7715322697706187
+      ],
+      "tip_tracking_error_mm": 2.438289497770383,
+      "commanded_finger_approach_vs_donor_deg": 58.980093545554126,
+      "observed_finger_approach_vs_donor_deg": 59.22303820792366,
+      "jaw_axis_vs_command_deg": 0.235335380233772
+    },
+    {
+      "frame": 46,
+      "tick": 206,
+      "tip_xyz": [
+        -0.2147478957335109,
+        -0.20730012251566024,
+        0.7708601638418049
+      ],
+      "tip_tracking_error_mm": 2.3538877680754164,
+      "commanded_finger_approach_vs_donor_deg": 58.66637670909913,
+      "observed_finger_approach_vs_donor_deg": 58.92028484415762,
+      "jaw_axis_vs_command_deg": 0.2289947741315815
+    },
+    {
+      "frame": 47,
+      "tick": 207,
+      "tip_xyz": [
+        -0.21429194083122452,
+        -0.20912689925909714,
+        0.7703876423168885
+      ],
+      "tip_tracking_error_mm": 2.2598036395492183,
+      "commanded_finger_approach_vs_donor_deg": 58.45347817493027,
+      "observed_finger_approach_vs_donor_deg": 58.70148131637216,
+      "jaw_axis_vs_command_deg": 0.21494543556231774
+    },
+    {
+      "frame": 48,
+      "tick": 208,
+      "tip_xyz": [
+        -0.21394611849161388,
+        -0.21007202149299264,
+        0.7701610921435916
+      ],
+      "tip_tracking_error_mm": 2.1112344347284067,
+      "commanded_finger_approach_vs_donor_deg": 58.28860236419184,
+      "observed_finger_approach_vs_donor_deg": 58.528103543816954,
+      "jaw_axis_vs_command_deg": 0.1782296969637115
+    },
+    {
+      "frame": 49,
+      "tick": 209,
+      "tip_xyz": [
+        -0.21369271271538914,
+        -0.2107241009532289,
+        0.7701378236713798
+      ],
+      "tip_tracking_error_mm": 1.9588088357010784,
+      "commanded_finger_approach_vs_donor_deg": 58.04371104810707,
+      "observed_finger_approach_vs_donor_deg": 58.288090012998154,
+      "jaw_axis_vs_command_deg": 0.1491153208725562
+    },
+    {
+      "frame": 50,
+      "tick": 210,
+      "tip_xyz": [
+        -0.21440505744835794,
+        -0.21095951238978114,
+        0.7701282625636982
+      ],
+      "tip_tracking_error_mm": 1.7470473327846132,
+      "commanded_finger_approach_vs_donor_deg": 57.75908545357618,
+      "observed_finger_approach_vs_donor_deg": 57.96335716207061,
+      "jaw_axis_vs_command_deg": 0.0995894196972025
+    },
+    {
+      "frame": 51,
+      "tick": 211,
+      "tip_xyz": [
+        -0.2171341304581616,
+        -0.21353857941137455,
+        0.7699592764709505
+      ],
+      "tip_tracking_error_mm": 1.0976541804833952,
+      "commanded_finger_approach_vs_donor_deg": 57.71443839524908,
+      "observed_finger_approach_vs_donor_deg": 57.778120688871915,
+      "jaw_axis_vs_command_deg": 0.0994787257078907
+    },
+    {
+      "frame": 52,
+      "tick": 212,
+      "tip_xyz": [
+        -0.22198905249586262,
+        -0.2194429736927649,
+        0.7720597334344899
+      ],
+      "tip_tracking_error_mm": 1.2926366778766656,
+      "commanded_finger_approach_vs_donor_deg": 58.37716133421747,
+      "observed_finger_approach_vs_donor_deg": 58.251875416172574,
+      "jaw_axis_vs_command_deg": 0.16139569528536762
+    },
+    {
+      "frame": 53,
+      "tick": 213,
+      "tip_xyz": [
+        -0.22903996302624244,
+        -0.228173561280129,
+        0.7776647154533369
+      ],
+      "tip_tracking_error_mm": 2.0887964074643937,
+      "commanded_finger_approach_vs_donor_deg": 59.44281834793588,
+      "observed_finger_approach_vs_donor_deg": 59.22017750009658,
+      "jaw_axis_vs_command_deg": 0.26065663796180255
+    },
+    {
+      "frame": 54,
+      "tick": 214,
+      "tip_xyz": [
+        -0.23814796391407778,
+        -0.23901292970243204,
+        0.785889430371302
+      ],
+      "tip_tracking_error_mm": 2.6286747582455106,
+      "commanded_finger_approach_vs_donor_deg": 61.200857818025625,
+      "observed_finger_approach_vs_donor_deg": 60.8718847500152,
+      "jaw_axis_vs_command_deg": 0.37134152110091384
+    },
+    {
+      "frame": 55,
+      "tick": 215,
+      "tip_xyz": [
+        -0.24911403172942959,
+        -0.25017235661248044,
+        0.794802361143073
+      ],
+      "tip_tracking_error_mm": 2.781571448327379,
+      "commanded_finger_approach_vs_donor_deg": 63.33704729485035,
+      "observed_finger_approach_vs_donor_deg": 62.9276640565482,
+      "jaw_axis_vs_command_deg": 0.5060436621223053
+    },
+    {
+      "frame": 56,
+      "tick": 216,
+      "tip_xyz": [
+        -0.26239532106592944,
+        -0.2608679384447743,
+        0.8020072934318047
+      ],
+      "tip_tracking_error_mm": 2.6171278548281185,
+      "commanded_finger_approach_vs_donor_deg": 65.602781441089,
+      "observed_finger_approach_vs_donor_deg": 65.11920184192941,
+      "jaw_axis_vs_command_deg": 0.6497781142470095
+    },
+    {
+      "frame": 57,
+      "tick": 217,
+      "tip_xyz": [
+        -0.27730035851418455,
+        -0.27182654718029775,
+        0.8063296206658704
+      ],
+      "tip_tracking_error_mm": 2.538283095630103,
+      "commanded_finger_approach_vs_donor_deg": 68.12645167594991,
+      "observed_finger_approach_vs_donor_deg": 67.56071920863177,
+      "jaw_axis_vs_command_deg": 0.745570137654166
+    },
+    {
+      "frame": 58,
+      "tick": 218,
+      "tip_xyz": [
+        -0.2924081097160203,
+        -0.283743383802326,
+        0.8079777864842385
+      ],
+      "tip_tracking_error_mm": 2.737721105698429,
+      "commanded_finger_approach_vs_donor_deg": 70.5130160590606,
+      "observed_finger_approach_vs_donor_deg": 69.92552411674197,
+      "jaw_axis_vs_command_deg": 0.7882070954051105
+    },
+    {
+      "frame": 59,
+      "tick": 219,
+      "tip_xyz": [
+        -0.30569772883428964,
+        -0.29736961927388583,
+        0.8077792924604167
+      ],
+      "tip_tracking_error_mm": 2.9837028503830685,
+      "commanded_finger_approach_vs_donor_deg": 72.23273784141779,
+      "observed_finger_approach_vs_donor_deg": 71.70477548521092,
+      "jaw_axis_vs_command_deg": 0.7168539969955144
+    },
+    {
+      "frame": 60,
+      "tick": 220,
+      "tip_xyz": [
+        -0.31539232094057396,
+        -0.3130394139317192,
+        0.8073879758451527
+      ],
+      "tip_tracking_error_mm": 3.0992618047683664,
+      "commanded_finger_approach_vs_donor_deg": 72.09160481031073,
+      "observed_finger_approach_vs_donor_deg": 71.78346558792836,
+      "jaw_axis_vs_command_deg": 0.5312630791797414
+    },
+    {
+      "frame": 61,
+      "tick": 221,
+      "tip_xyz": [
+        -0.3212573602308591,
+        -0.3255071041198047,
+        0.8083000782468734
+      ],
+      "tip_tracking_error_mm": 8.6982175135032,
+      "commanded_finger_approach_vs_donor_deg": 70.35758950857723,
+      "observed_finger_approach_vs_donor_deg": 70.31479390547955,
+      "jaw_axis_vs_command_deg": 0.8470111597361366
+    },
+    {
+      "frame": 62,
+      "tick": 222,
+      "tip_xyz": [
+        -0.32547711244523597,
+        -0.33817044579785205,
+        0.8082561742389011
+      ],
+      "tip_tracking_error_mm": 14.738980133958933,
+      "commanded_finger_approach_vs_donor_deg": 67.9604126109051,
+      "observed_finger_approach_vs_donor_deg": 68.03662242211722,
+      "jaw_axis_vs_command_deg": 1.3032883684521321
+    },
+    {
+      "frame": 63,
+      "tick": 223,
+      "tip_xyz": [
+        -0.3291058040185219,
+        -0.34985724910095783,
+        0.8075623328650117
+      ],
+      "tip_tracking_error_mm": 21.451669350910525,
+      "commanded_finger_approach_vs_donor_deg": 65.3889156421231,
+      "observed_finger_approach_vs_donor_deg": 65.52846811309622,
+      "jaw_axis_vs_command_deg": 1.8625535844453007
+    },
+    {
+      "frame": 64,
+      "tick": 224,
+      "tip_xyz": [
+        -0.3329426841872639,
+        -0.35627445190501605,
+        0.8068784066263023
+      ],
+      "tip_tracking_error_mm": 32.43764240541563,
+      "commanded_finger_approach_vs_donor_deg": 63.000997404951335,
+      "observed_finger_approach_vs_donor_deg": 63.23061000878041,
+      "jaw_axis_vs_command_deg": 2.8307858734912914
+    },
+    {
+      "frame": 65,
+      "tick": 225,
+      "tip_xyz": [
+        -0.33820128235299934,
+        -0.35838212216920273,
+        0.807697109829993
+      ],
+      "tip_tracking_error_mm": 45.92345346520128,
+      "commanded_finger_approach_vs_donor_deg": 61.64806296425525,
+      "observed_finger_approach_vs_donor_deg": 61.969889635791056,
+      "jaw_axis_vs_command_deg": 4.03480880583883
+    },
+    {
+      "frame": 66,
+      "tick": 226,
+      "tip_xyz": [
+        -0.34431028454585005,
+        -0.35974443511083776,
+        0.8114848831395719
+      ],
+      "tip_tracking_error_mm": 57.88056242217992,
+      "commanded_finger_approach_vs_donor_deg": 61.78513933363177,
+      "observed_finger_approach_vs_donor_deg": 62.231651187848136,
+      "jaw_axis_vs_command_deg": 5.038915881073717
+    },
+    {
+      "frame": 67,
+      "tick": 227,
+      "tip_xyz": [
+        -0.3462151556619781,
+        -0.3603191650455396,
+        0.8131781652849138
+      ],
+      "tip_tracking_error_mm": 59.051015304119474,
+      "commanded_finger_approach_vs_donor_deg": 62.10674479263301,
+      "observed_finger_approach_vs_donor_deg": 62.82247049353383,
+      "jaw_axis_vs_command_deg": 5.041069081956494
+    },
+    {
+      "frame": 68,
+      "tick": 228,
+      "tip_xyz": [
+        -0.3477714600193157,
+        -0.36155140115568873,
+        0.8149220551970915
+      ],
+      "tip_tracking_error_mm": 58.093040932992665,
+      "commanded_finger_approach_vs_donor_deg": 62.68907009039465,
+      "observed_finger_approach_vs_donor_deg": 63.4742188265342,
+      "jaw_axis_vs_command_deg": 5.010453065346508
+    },
+    {
+      "frame": 69,
+      "tick": 229,
+      "tip_xyz": [
+        -0.34963546438596416,
+        -0.3630203347856895,
+        0.817091961363073
+      ],
+      "tip_tracking_error_mm": 57.06717052927283,
+      "commanded_finger_approach_vs_donor_deg": 63.518292824807475,
+      "observed_finger_approach_vs_donor_deg": 64.36382033695315,
+      "jaw_axis_vs_command_deg": 4.904365697000218
+    },
+    {
+      "frame": 70,
+      "tick": 230,
+      "tip_xyz": [
+        -0.3515265888528184,
+        -0.3635189372834432,
+        0.818989734236619
+      ],
+      "tip_tracking_error_mm": 57.205249468102515,
+      "commanded_finger_approach_vs_donor_deg": 64.32586562362383,
+      "observed_finger_approach_vs_donor_deg": 65.2750266946951,
+      "jaw_axis_vs_command_deg": 4.836173411771526
+    },
+    {
+      "frame": 71,
+      "tick": 231,
+      "tip_xyz": [
+        -0.3531310190802366,
+        -0.3626833012991577,
+        0.820079642704441
+      ],
+      "tip_tracking_error_mm": 58.058993163205955,
+      "commanded_finger_approach_vs_donor_deg": 65.0122140187404,
+      "observed_finger_approach_vs_donor_deg": 66.0972815167703,
+      "jaw_axis_vs_command_deg": 4.787725128278105
+    },
+    {
+      "frame": 72,
+      "tick": 232,
+      "tip_xyz": [
+        -0.3544610301107056,
+        -0.3616878980252829,
+        0.8202143217368189
+      ],
+      "tip_tracking_error_mm": 58.04793727062362,
+      "commanded_finger_approach_vs_donor_deg": 65.54368049316109,
+      "observed_finger_approach_vs_donor_deg": 66.75244988418262,
+      "jaw_axis_vs_command_deg": 4.768088760006638
+    },
+    {
+      "frame": 73,
+      "tick": 233,
+      "tip_xyz": [
+        -0.35534012706308565,
+        -0.3605316550012948,
+        0.8198730990875032
+      ],
+      "tip_tracking_error_mm": 57.46327728269083,
+      "commanded_finger_approach_vs_donor_deg": 66.10545110325215,
+      "observed_finger_approach_vs_donor_deg": 67.3823804262777,
+      "jaw_axis_vs_command_deg": 4.722783316216347
+    },
+    {
+      "frame": 74,
+      "tick": 234,
+      "tip_xyz": [
+        -0.35608059755684546,
+        -0.35919974011617295,
+        0.8192352642399177
+      ],
+      "tip_tracking_error_mm": 55.59499173841793,
+      "commanded_finger_approach_vs_donor_deg": 66.69483054823755,
+      "observed_finger_approach_vs_donor_deg": 68.0250005538014,
+      "jaw_axis_vs_command_deg": 4.743834409322705
+    },
+    {
+      "frame": 75,
+      "tick": 235,
+      "tip_xyz": [
+        -0.3553113724246716,
+        -0.3568067500959811,
+        0.8174405143755242
+      ],
+      "tip_tracking_error_mm": 52.894257764219894,
+      "commanded_finger_approach_vs_donor_deg": 66.89155490309092,
+      "observed_finger_approach_vs_donor_deg": 68.24893250634972,
+      "jaw_axis_vs_command_deg": 4.594316186437002
+    },
+    {
+      "frame": 76,
+      "tick": 236,
+      "tip_xyz": [
+        -0.3528941106785237,
+        -0.35431548194261936,
+        0.8142284696939959
+      ],
+      "tip_tracking_error_mm": 48.820939695181536,
+      "commanded_finger_approach_vs_donor_deg": 66.65827434245644,
+      "observed_finger_approach_vs_donor_deg": 67.88166454365795,
+      "jaw_axis_vs_command_deg": 4.145322815836812
+    },
+    {
+      "frame": 77,
+      "tick": 237,
+      "tip_xyz": [
+        -0.3505926438987724,
+        -0.3529529048081122,
+        0.8117156373242563
+      ],
+      "tip_tracking_error_mm": 44.10985641514362,
+      "commanded_finger_approach_vs_donor_deg": 66.23870818534836,
+      "observed_finger_approach_vs_donor_deg": 67.15624050110645,
+      "jaw_axis_vs_command_deg": 3.6473712921513246
+    },
+    {
+      "frame": 78,
+      "tick": 238,
+      "tip_xyz": [
+        -0.34879895906761693,
+        -0.3533671196208752,
+        0.8106023414117947
+      ],
+      "tip_tracking_error_mm": 39.4516789567203,
+      "commanded_finger_approach_vs_donor_deg": 65.72257923962505,
+      "observed_finger_approach_vs_donor_deg": 66.26864365972051,
+      "jaw_axis_vs_command_deg": 3.181116499614354
+    },
+    {
+      "frame": 79,
+      "tick": 239,
+      "tip_xyz": [
+        -0.34795135576397723,
+        -0.3530341616430883,
+        0.8107571483245782
+      ],
+      "tip_tracking_error_mm": 37.637319050087676,
+      "commanded_finger_approach_vs_donor_deg": 64.97739390225098,
+      "observed_finger_approach_vs_donor_deg": 65.15078557311759,
+      "jaw_axis_vs_command_deg": 3.063046807699959
+    },
+    {
+      "frame": 80,
+      "tick": 240,
+      "tip_xyz": [
+        -0.3477857485548902,
+        -0.35223897138144655,
+        0.8119924239449348
+      ],
+      "tip_tracking_error_mm": 38.23929012962488,
+      "commanded_finger_approach_vs_donor_deg": 64.08492266642779,
+      "observed_finger_approach_vs_donor_deg": 63.90831346035827,
+      "jaw_axis_vs_command_deg": 3.1938908518338818
+    },
+    {
+      "frame": 81,
+      "tick": 241,
+      "tip_xyz": [
+        -0.3486851407800648,
+        -0.3508853311192046,
+        0.817576428885947
+      ],
+      "tip_tracking_error_mm": 38.4051842998137,
+      "commanded_finger_approach_vs_donor_deg": 63.23691135713322,
+      "observed_finger_approach_vs_donor_deg": 62.93814538452991,
+      "jaw_axis_vs_command_deg": 3.2015551700727864
+    },
+    {
+      "frame": 82,
+      "tick": 242,
+      "tip_xyz": [
+        -0.34862475192782644,
+        -0.34689244330539765,
+        0.8210655881038985
+      ],
+      "tip_tracking_error_mm": 40.00447529769101,
+      "commanded_finger_approach_vs_donor_deg": 62.2091550270403,
+      "observed_finger_approach_vs_donor_deg": 61.7156329026971,
+      "jaw_axis_vs_command_deg": 3.308072140689259
+    },
+    {
+      "frame": 83,
+      "tick": 243,
+      "tip_xyz": [
+        -0.3479490781287298,
+        -0.34188550262465867,
+        0.8273835905780147
+      ],
+      "tip_tracking_error_mm": 40.03217112901844,
+      "commanded_finger_approach_vs_donor_deg": 61.26357538136315,
+      "observed_finger_approach_vs_donor_deg": 60.70581707160883,
+      "jaw_axis_vs_command_deg": 3.270911034867963
+    },
+    {
+      "frame": 84,
+      "tick": 244,
+      "tip_xyz": [
+        -0.345689257751281,
+        -0.3367069044744298,
+        0.8293206416146366
+      ],
+      "tip_tracking_error_mm": 39.93697928624404,
+      "commanded_finger_approach_vs_donor_deg": 60.62530145078742,
+      "observed_finger_approach_vs_donor_deg": 59.658028545009344,
+      "jaw_axis_vs_command_deg": 3.28918057808042
+    },
+    {
+      "frame": 85,
+      "tick": 245,
+      "tip_xyz": [
+        -0.3426043113989714,
+        -0.3318035205507504,
+        0.8288955010337813
+      ],
+      "tip_tracking_error_mm": 38.871001271807636,
+      "commanded_finger_approach_vs_donor_deg": 60.74120480193973,
+      "observed_finger_approach_vs_donor_deg": 59.19684147612605,
+      "jaw_axis_vs_command_deg": 3.1613960348992634
+    },
+    {
+      "frame": 86,
+      "tick": 246,
+      "tip_xyz": [
+        -0.340304749057338,
+        -0.32708938836957974,
+        0.8277891005375306
+      ],
+      "tip_tracking_error_mm": 38.38510570309453,
+      "commanded_finger_approach_vs_donor_deg": 61.49828541904911,
+      "observed_finger_approach_vs_donor_deg": 59.30726816081055,
+      "jaw_axis_vs_command_deg": 2.9760739605125184
+    },
+    {
+      "frame": 87,
+      "tick": 247,
+      "tip_xyz": [
+        -0.33841561066162695,
+        -0.32233304268355695,
+        0.8262701856718255
+      ],
+      "tip_tracking_error_mm": 41.48364184410198,
+      "commanded_finger_approach_vs_donor_deg": 62.628344869464485,
+      "observed_finger_approach_vs_donor_deg": 59.738351932842434,
+      "jaw_axis_vs_command_deg": 3.030184576240713
+    },
+    {
+      "frame": 88,
+      "tick": 248,
+      "tip_xyz": [
+        -0.33711793617747365,
+        -0.3177644857298943,
+        0.825021681789996
+      ],
+      "tip_tracking_error_mm": 48.024545090280554,
+      "commanded_finger_approach_vs_donor_deg": 63.98046734808555,
+      "observed_finger_approach_vs_donor_deg": 60.41681775488503,
+      "jaw_axis_vs_command_deg": 3.4023448602335824
+    },
+    {
+      "frame": 89,
+      "tick": 249,
+      "tip_xyz": [
+        -0.3350369609733861,
+        -0.3039545030565869,
+        0.8263899704941629
+      ],
+      "tip_tracking_error_mm": 50.892684347791224,
+      "commanded_finger_approach_vs_donor_deg": 65.41746915803056,
+      "observed_finger_approach_vs_donor_deg": 61.587429620886944,
+      "jaw_axis_vs_command_deg": 3.54360486204281
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "task": "sweep_blocks",
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "review_deadline_s": 5,
+  "evidence": "retrospective image-only requests; dispositions never actuated the robot",
+  "design": "The multi-view temporal question was run first. The single-wrist gap question was designed after inspecting its false retention decision. The second experiment changes the view and question together. The training recording time pairs use the first 11 cm of lift or the maximum height reached before release. Episode 9 repeats the same frame.",
+  "cases": [
+    {
+      "case": "native",
+      "source": "native development run",
+      "temporal_review": {
+        "case": "native",
+        "decision": "retained",
+        "elapsed_seconds": 2.906225204002112,
+        "image_sha256": "cab6a475d832547d1ae7fcdc784b9fda129ff68eaf96e3ac90fce82266c54a89",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "native",
+        "decision": "empty",
+        "elapsed_seconds": 2.90870512399124,
+        "image_sha256": "bf5d33bc7b15f7fc253115e63cc021e87bf8022148d879444e38c4953e0ff39e",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "ticks": [
+        59,
+        101
+      ]
+    },
+    {
+      "case": "train-8",
+      "source": "released simulator training recording",
+      "temporal_review": {
+        "case": "train-8",
+        "decision": "retained",
+        "elapsed_seconds": 3.1341636849974748,
+        "image_sha256": "3f1b857e1eb7e5339240ce5e078955b297bcd96a2380f13ab8ba81a0e973800b",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "train-8",
+        "decision": "target",
+        "elapsed_seconds": 2.8537549389875494,
+        "image_sha256": "cd6ec3b48102f5a01cb38a42a0b7c2b70ea6a2ee79e736491f8211fa20e4570c",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "selection": {
+        "episode": 8,
+        "closure": 71,
+        "lift": 91,
+        "height_delta_m": 0.07081174850463867,
+        "grip_closed_throughout": true
+      }
+    },
+    {
+      "case": "train-9",
+      "source": "released simulator training recording",
+      "temporal_review": {
+        "case": "train-9",
+        "decision": "retained",
+        "elapsed_seconds": 3.292415816016728,
+        "image_sha256": "7e80ddb56ab0105a6b917c3f0e5bedb645d82500cf80bfd7d5f2dacb4cf5105e",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "train-9",
+        "decision": "unclear",
+        "elapsed_seconds": 2.4899248209840152,
+        "image_sha256": "ce6a9702e6f7860701413079f2b862a31cbe6418feb121cfd1e83a5e902a1ed6",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "selection": {
+        "episode": 9,
+        "closure": 49,
+        "lift": 49,
+        "height_delta_m": 0.0,
+        "grip_closed_throughout": true
+      }
+    },
+    {
+      "case": "train-10",
+      "source": "released simulator training recording",
+      "temporal_review": {
+        "case": "train-10",
+        "decision": "retained",
+        "elapsed_seconds": 3.4802082759852055,
+        "image_sha256": "d97091bcade3efab82080bfce9040a9e19d3fec7caa8e59e726657e9c631fcfd",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "train-10",
+        "decision": "target",
+        "elapsed_seconds": 2.4713735560071655,
+        "image_sha256": "f3b972148f3bfe28c7a09cab0c22d197938e9a1a46fbfd477bde87298662bb29",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "selection": {
+        "episode": 10,
+        "closure": 56,
+        "lift": 76,
+        "height_delta_m": 0.08454960584640503,
+        "grip_closed_throughout": true
+      }
+    },
+    {
+      "case": "train-11",
+      "source": "released simulator training recording",
+      "temporal_review": {
+        "case": "train-11",
+        "decision": "retained",
+        "elapsed_seconds": 3.8518155080091674,
+        "image_sha256": "a603a5a9cf4788fe6355b3f481bbdd3997e2a17c0b4b90e0a5500e85e798ac72",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "train-11",
+        "decision": "target",
+        "elapsed_seconds": 2.9549017480167095,
+        "image_sha256": "8bd0aeb22ba18e72660cbdface946ef1adb8835ccbe06ec0ce725dec8a990c57",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "selection": {
+        "episode": 11,
+        "closure": 51,
+        "lift": 68,
+        "height_delta_m": 0.10145699977874756,
+        "grip_closed_throughout": true
+      }
+    },
+    {
+      "case": "train-12",
+      "source": "released simulator training recording",
+      "temporal_review": {
+        "case": "train-12",
+        "decision": "retained",
+        "elapsed_seconds": 3.6276836070173886,
+        "image_sha256": "9288d07c011cdbc8e3f45831f834721574d5497427d5df6f554ceb7012994e51",
+        "model": "gemini-decision-1",
+        "prompt": "Rows show the earlier and later simulator observations. Columns show the head and active wrist. Check the first pickup required by the instruction. Select retained only when the images show the intended object moving with the fingers. Select missed when the object is visibly left behind. Select uncertain if there is insufficient motion or evidence. Ignore arm motion alone."
+      },
+      "gap_review": {
+        "case": "train-12",
+        "decision": "target",
+        "elapsed_seconds": 2.7006761740194634,
+        "image_sha256": "37888e073ddfcfcf6d38ad84d34357d778532b9088b284a811575177237239c3",
+        "model": "gemini-decision-1",
+        "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+      },
+      "selection": {
+        "episode": 12,
+        "closure": 41,
+        "lift": 55,
+        "height_delta_m": 0.07355880737304688,
+        "grip_closed_throughout": true
+      }
+    }
+  ]
+}

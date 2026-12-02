@@ -1,0 +1,341 @@
+{
+  "evidence": "Training wrist positions at the same stationary-support working minima as the earlier engagement analysis. Adjacent reported distances are net horizontal support-wrist displacements between minima, without labels of intent, contact or deposit. Native controls use measured wrist positions and the preceding command for each grip state. Distances apply to the wrist, not the dustpan itself.",
+  "training_rows": [
+    {
+      "file": "episode_0000003.hdf5",
+      "working_frames": [
+        391,
+        431,
+        507,
+        561,
+        595,
+        658,
+        698,
+        739,
+        792
+      ],
+      "support_horizontal_travel_mm": [
+        0.0,
+        0.0,
+        0.12244369145738773,
+        0.03925451131587621,
+        0.02788446890487115,
+        0.0019684952313310656,
+        0.01171283640749271,
+        0.023562733580259385
+      ]
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "working_frames": [
+        376,
+        462,
+        483,
+        527,
+        600,
+        657
+      ],
+      "support_horizontal_travel_mm": [
+        0.0635843680480847,
+        0.12205346330308531,
+        0.14560724970101585,
+        0.363459680999447,
+        0.1704478427619191
+      ]
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "working_frames": [
+        338,
+        367,
+        395,
+        420,
+        462,
+        493,
+        522,
+        576,
+        640
+      ],
+      "support_horizontal_travel_mm": [
+        0.014349838055323883,
+        0.003449475997214527,
+        0.00350029830626703,
+        0.0015170167020774898,
+        0.005313216102098164,
+        0.0020874660115439672,
+        0.011957316073897674,
+        0.001128658450752443
+      ]
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "working_frames": [
+        301,
+        322,
+        419,
+        447,
+        480,
+        508
+      ],
+      "support_horizontal_travel_mm": [
+        0.015237011132126237,
+        127.85750580482805,
+        0.029304470886599997,
+        0.05404002615400065,
+        0.0314495846770109
+      ],
+      "relocation": {
+        "start_frame": 322,
+        "end_frame": 419,
+        "horizontal_3pct_frame": 355,
+        "horizontal_97pct_frame": 378,
+        "peak_support_rise_mm": 13.446331024169922,
+        "end_height_change_mm": 11.406540870666504,
+        "peak_rise_frame": 366,
+        "net_shift_mm": 127.85750580482805
+      }
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "working_frames": [
+        253,
+        282,
+        314,
+        344,
+        421
+      ],
+      "support_horizontal_travel_mm": [
+        0.0034489106971600696,
+        0.08479251899983589,
+        0.0740244384104661,
+        85.91901178709816
+      ],
+      "relocation": {
+        "start_frame": 344,
+        "end_frame": 421,
+        "horizontal_3pct_frame": 386,
+        "horizontal_97pct_frame": 399,
+        "peak_support_rise_mm": 0.605165958404541,
+        "end_height_change_mm": -18.78988742828369,
+        "peak_rise_frame": 386,
+        "net_shift_mm": 85.91901178709816
+      }
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "working_frames": [
+        444,
+        488,
+        513,
+        535,
+        558,
+        578
+      ],
+      "support_horizontal_travel_mm": [
+        0.037413643711443734,
+        0.019724865817234944,
+        0.002483179147538115,
+        0.000959708821064509,
+        0.01563475535123249
+      ]
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "working_frames": [
+        348,
+        388,
+        415,
+        456,
+        501
+      ],
+      "support_horizontal_travel_mm": [
+        0.0012069998055927508,
+        0.008560324790412967,
+        0.06367183627063526,
+        0.05686037206344223
+      ]
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "working_frames": [
+        328,
+        347,
+        381,
+        397,
+        464
+      ],
+      "support_horizontal_travel_mm": [
+        0.005102403527813417,
+        0.07185460455872887,
+        0.03094741972854726,
+        97.74050064877122
+      ],
+      "relocation": {
+        "start_frame": 397,
+        "end_frame": 464,
+        "horizontal_3pct_frame": 413,
+        "horizontal_97pct_frame": 429,
+        "peak_support_rise_mm": 0.019550323486328125,
+        "end_height_change_mm": -17.784297466278076,
+        "peak_rise_frame": 410,
+        "net_shift_mm": 97.74050064877122
+      }
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "working_frames": [
+        379,
+        411,
+        443,
+        509,
+        641,
+        672
+      ],
+      "support_horizontal_travel_mm": [
+        0.007055413636938732,
+        0.0012083959753070336,
+        0.0020419790624226558,
+        0.08801792510407047,
+        0.01297768811254248
+      ]
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "working_frames": [
+        285,
+        316,
+        386,
+        407,
+        426
+      ],
+      "support_horizontal_travel_mm": [
+        0.04723852361580968,
+        60.81645260869339,
+        0.010686701522447052,
+        0.0040930820847797375
+      ],
+      "relocation": {
+        "start_frame": 316,
+        "end_frame": 386,
+        "horizontal_3pct_frame": 342,
+        "horizontal_97pct_frame": 356,
+        "peak_support_rise_mm": 0.009059906005859375,
+        "end_height_change_mm": -5.07664680480957,
+        "peak_rise_frame": 336,
+        "net_shift_mm": 60.81645260869339
+      }
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "working_frames": [
+        447,
+        528,
+        577,
+        614,
+        643,
+        703,
+        744,
+        794,
+        822,
+        851
+      ],
+      "support_horizontal_travel_mm": [
+        0.4708129386698583,
+        0.4653216395436593,
+        0.0024580621681322126,
+        0.0010604979603682806,
+        0.0008734991549358469,
+        2.2351741790771484e-05,
+        0.02218148867590582,
+        0.013983261097417973,
+        0.0008454439431691989
+      ]
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "working_frames": [
+        344,
+        370,
+        409,
+        483,
+        556,
+        615,
+        704,
+        753,
+        788,
+        838,
+        896,
+        957,
+        1011
+      ],
+      "support_horizontal_travel_mm": [
+        0.002017952308869409,
+        0.008219067723626088,
+        0.013991462343393619,
+        0.005286028100924733,
+        0.0019024674954987383,
+        0.0159235014020459,
+        0.026423460715287044,
+        0.0001343172518709298,
+        0.05016952772452397,
+        0.04629013106728386,
+        0.01958910527153654,
+        0.0014330896908787132
+      ]
+    },
+    {
+      "file": "sweep_blocks.hdf5",
+      "working_frames": [
+        408,
+        447,
+        483,
+        565,
+        608
+      ],
+      "support_horizontal_travel_mm": [
+        0.0001301187962038292,
+        0.008077976554622994,
+        0.021342972308675615,
+        0.03427662276755415
+      ]
+    }
+  ],
+  "threshold_counts": [
+    {
+      "threshold_mm": 5,
+      "pairs": 4,
+      "demonstrations": 4
+    },
+    {
+      "threshold_mm": 10,
+      "pairs": 4,
+      "demonstrations": 4
+    },
+    {
+      "threshold_mm": 25,
+      "pairs": 4,
+      "demonstrations": 4
+    },
+    {
+      "threshold_mm": 50,
+      "pairs": 4,
+      "demonstrations": 4
+    }
+  ],
+  "native_episode": "b5aff220ca8247ce83a3943543b50d2b",
+  "native_working_ticks": [
+    525,
+    580,
+    615,
+    761,
+    830,
+    876
+  ],
+  "native_support_horizontal_travel_mm": [
+    0.0018691790755838156,
+    0.00047832276322878897,
+    0.01898173987865448,
+    0.0047471607103943825,
+    0.023716367781162262
+  ]
+}

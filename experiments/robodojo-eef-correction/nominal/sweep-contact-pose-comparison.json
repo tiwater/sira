@@ -1,0 +1,167 @@
+{
+  "original": {
+    "episode": "1a5bef240c3d4310bb4c8628e2a01fc0",
+    "points": 20,
+    "points_with_nonzero_impulse": 6,
+    "normal_impulse_vector_Ns": [
+      -0.04124610495637171,
+      -0.013130868785083294,
+      -0.011005549909896217
+    ],
+    "summed_impulse_magnitudes_Ns": 0.04466417027734798,
+    "separation_range_mm": [
+      -0.09306101128458977,
+      1.034202636219561
+    ],
+    "net_travel_mm": 199.16606120005153
+  },
+  "earlier": {
+    "episode": "93e8269cbbc24d009ad4879e1ac491d4",
+    "points": 42,
+    "points_with_nonzero_impulse": 0,
+    "normal_impulse_vector_Ns": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "summed_impulse_magnitudes_Ns": 0.0,
+    "separation_range_mm": [
+      0.42641907930374146,
+      1.0975677287206054
+    ],
+    "net_travel_mm": 0.0
+  },
+  "pose_comparison": [
+    {
+      "nominal_tick": 748,
+      "origin_delta_mm": [
+        -1.9636750221252441,
+        1.667998731136322,
+        2.826690673828125
+      ],
+      "angle_delta_deg": 2.5561804190589417
+    },
+    {
+      "nominal_tick": 749,
+      "origin_delta_mm": [
+        -1.9342899322509766,
+        1.6814768314361572,
+        2.8182268142700195
+      ],
+      "angle_delta_deg": 2.5308239060434237
+    },
+    {
+      "nominal_tick": 750,
+      "origin_delta_mm": [
+        -1.9163191318511963,
+        1.692160964012146,
+        2.8358101844787598
+      ],
+      "angle_delta_deg": 2.538986571927948
+    },
+    {
+      "nominal_tick": 751,
+      "origin_delta_mm": [
+        -1.908719539642334,
+        1.6718283295631409,
+        2.846062183380127
+      ],
+      "angle_delta_deg": 2.5232939797253855
+    },
+    {
+      "nominal_tick": 752,
+      "origin_delta_mm": [
+        -2.6765763759613037,
+        1.4718025922775269,
+        2.4616122245788574
+      ],
+      "angle_delta_deg": 2.6509311465535257
+    },
+    {
+      "nominal_tick": 753,
+      "origin_delta_mm": [
+        -1.7015039920806885,
+        1.3596490025520325,
+        2.2771358489990234
+      ],
+      "angle_delta_deg": 1.9780462991994912
+    },
+    {
+      "nominal_tick": 754,
+      "origin_delta_mm": [
+        -1.4885663986206055,
+        1.3473033905029297,
+        2.43455171585083
+      ],
+      "angle_delta_deg": 2.1618652390704067
+    }
+  ],
+  "loaded_contact_point_comparison": [
+    {
+      "tick": 752,
+      "substep": 8,
+      "weight": 0.00399481420195307,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.36823721888191,
+        2.8211661136466475,
+        3.920418242588375
+      ]
+    },
+    {
+      "tick": 752,
+      "substep": 8,
+      "weight": 0.03131356267825508,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.36823721888191,
+        2.8211661136466475,
+        3.920418242588375
+      ]
+    },
+    {
+      "tick": 752,
+      "substep": 9,
+      "weight": 0.0005133055715125878,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.543755758704249,
+        2.7722070711274363,
+        3.8549898151315487
+      ]
+    },
+    {
+      "tick": 752,
+      "substep": 9,
+      "weight": 0.0029414559510487293,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.543755758704249,
+        2.7722070711274363,
+        3.8549898151315487
+      ]
+    },
+    {
+      "tick": 752,
+      "substep": 10,
+      "weight": 0.00127782080548841,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.716590441025348,
+        2.703750509064351,
+        3.802805622026284
+      ]
+    },
+    {
+      "tick": 752,
+      "substep": 10,
+      "weight": 0.004623211069090103,
+      "estimated_corresponding_broom_point_shift_mm": [
+        -4.716590441025348,
+        2.703750509064351,
+        3.802805622026284
+      ]
+    }
+  ],
+  "weighted_point_shift_mm": [
+    -4.42783797153946,
+    2.801866190774756,
+    3.8998183874755212
+  ],
+  "evidence": "Two fresh development replay prefixes with cube contact reports and tool poses confined to evaluator files. Corresponding-point shifts are estimated with linear translation and quaternion interpolation between control tick endpoints and weighted by measured contact impulse. They describe tool motion, not a verified correction or a measured substep tool pose."
+}

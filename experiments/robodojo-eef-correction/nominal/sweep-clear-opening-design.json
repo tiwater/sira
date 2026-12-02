@@ -1,0 +1,53 @@
+{
+  "evidence": "Development revision. Broom pass rotated in the horizontal plane about the prior visible target location. Two rim endpoints manually marked on the prior native RGB frame. Calibration uses the training grasp height as a projection plane. Freeze the first feasible gain at fixed horizon; compare native score, which cubes cross the opening and which remain inside.",
+  "origin_px": [
+    447.67175572519085,
+    230.8091603053435
+  ],
+  "displaced_px": [
+    344.8473282442748,
+    271.78625954198475
+  ],
+  "mouth_px": [
+    [
+      354.0148156525673,
+      205.39549875593758
+    ],
+    [
+      350.8180275955666,
+      220.23772902058357
+    ]
+  ],
+  "start_motion_tick": 820,
+  "displaced_tick": 827,
+  "restore_tick": 858,
+  "parent_sha256": "51576609a425201d4de6eb3b975d90fb7262264c8d84efb94bf145e0c446bb8b",
+  "full_mouth_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "blocked_intervals_px": [
+    [
+      22.23622559177247,
+      49.548356585792654
+    ]
+  ],
+  "usable_intervals_px": [
+    [
+      7.053628544160503,
+      22.23622559177247
+    ],
+    [
+      49.548356585792654,
+      59.436972295356654
+    ]
+  ],
+  "target_width_px": 14.107257088321006,
+  "design": "Use the widest remaining interval after accounting for cyan footprints visible at tick 820. Keep the same parent, timing, grip, projection and native horizon. Compare to midpoint candidate and parent. Full opening is manually annotated; obstacle detection examines only cyan components in this development experiment."
+}

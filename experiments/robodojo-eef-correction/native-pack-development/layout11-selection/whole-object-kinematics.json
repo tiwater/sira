@@ -1,0 +1,183 @@
+[
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": false,
+    "early": false,
+    "checked_knots": 58,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "pixel": [
+          411.395275775441,
+          211.99620798154706
+        ],
+        "world_yaw_rad": 2.265483982439285,
+        "score": 0.8023212280044927,
+        "mask_iou": 0.8023212280044927,
+        "end_contrast": [
+          11.997399940223346,
+          84.88455691686677
+        ],
+        "initial": {
+          "score": 0.5390370488166809,
+          "pixel": [
+            436,
+            198
+          ],
+          "angle": 120
+        }
+      },
+      "proposed_shift_m": [
+        0.13661635967343488,
+        0.0010615155940381302,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": false,
+    "early": true,
+    "checked_knots": 56,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "pixel": [
+          411.395275775441,
+          211.99620798154706
+        ],
+        "world_yaw_rad": 2.265483982439285,
+        "score": 0.8023212280044927,
+        "mask_iou": 0.8023212280044927,
+        "end_contrast": [
+          11.997399940223346,
+          84.88455691686677
+        ],
+        "initial": {
+          "score": 0.5390370488166809,
+          "pixel": [
+            436,
+            198
+          ],
+          "angle": 120
+        }
+      },
+      "proposed_shift_m": [
+        0.13661635967343488,
+        0.0010615155940381302,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": true,
+    "early": false,
+    "checked_knots": 60,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "pixel": [
+          411.395275775441,
+          211.99620798154706
+        ],
+        "world_yaw_rad": 2.265483982439285,
+        "score": 0.8023212280044927,
+        "mask_iou": 0.8023212280044927,
+        "end_contrast": [
+          11.997399940223346,
+          84.88455691686677
+        ],
+        "initial": {
+          "score": 0.5390370488166809,
+          "pixel": [
+            436,
+            198
+          ],
+          "angle": 120
+        }
+      },
+      "proposed_shift_m": [
+        0.13661635967343488,
+        0.0010615155940381302,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": 2.265483982439285,
+      "orientation_source": "segmented_object_axis"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": true,
+    "early": true,
+    "checked_knots": 2,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "pixel": [
+          411.395275775441,
+          211.99620798154706
+        ],
+        "world_yaw_rad": 2.265483982439285,
+        "score": 0.8023212280044927,
+        "mask_iou": 0.8023212280044927,
+        "end_contrast": [
+          11.997399940223346,
+          84.88455691686677
+        ],
+        "initial": {
+          "score": 0.5390370488166809,
+          "pixel": [
+            436,
+            198
+          ],
+          "angle": 120
+        }
+      },
+      "proposed_shift_m": [
+        0.13661635967343488,
+        0.0010615155940381302,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": 2.265483982439285,
+      "orientation_source": "segmented_object_axis"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 2,
+    "error": "IK unreachable or local solve failed: position=0.000844243, angle=0.0086265"
+  }
+]

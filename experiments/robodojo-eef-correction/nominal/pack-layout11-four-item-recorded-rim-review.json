@@ -1,0 +1,32 @@
+{
+  "scope": "Recorded frames only, no action dispatched. A review request indicates change or occlusion of a previously registered view. The low diagonal case motivated the check.",
+  "rows": [
+    {
+      "condition": "stationary staging control",
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9",
+      "observation_start": 1099,
+      "review_window_end": 1300,
+      "first_review_tick": null,
+      "opening_tick": null,
+      "ticks_before_opening": null
+    },
+    {
+      "condition": "low diagonal",
+      "episode": "25c289c6882f493d8596265b7265728a",
+      "observation_start": 1099,
+      "review_window_end": 1242,
+      "first_review_tick": 1214,
+      "opening_tick": 1243,
+      "ticks_before_opening": 29
+    },
+    {
+      "condition": "elevated vertical",
+      "episode": "07526832aae742879f1ad187df7c252c",
+      "observation_start": 1099,
+      "review_window_end": 1276,
+      "first_review_tick": 1211,
+      "opening_tick": 1277,
+      "ticks_before_opening": 66
+    }
+  ]
+}

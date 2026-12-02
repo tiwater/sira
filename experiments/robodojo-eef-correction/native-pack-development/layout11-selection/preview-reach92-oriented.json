@@ -1,0 +1,131 @@
+[
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": false,
+    "early": false,
+    "checked_knots": 59,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "score": 0.5390370488166809,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      },
+      "proposed_shift_m": [
+        0.2013919556240799,
+        0.04165775683538261,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": true,
+    "early": false,
+    "checked_knots": 59,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "score": 0.5390370488166809,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      },
+      "proposed_shift_m": [
+        0.2013919556240799,
+        0.04165775683538261,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": 1.8220000973606627,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": false,
+    "early": true,
+    "checked_knots": 57,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "score": 0.5390370488166809,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      },
+      "proposed_shift_m": [
+        0.2013919556240799,
+        0.04165775683538261,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 62
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "episode_id": "4fdab59344e046e2aa410a3e6a1d3c68",
+    "arm": "right",
+    "orientation": true,
+    "early": true,
+    "checked_knots": 9,
+    "registration": {
+      "arm": "right",
+      "close_frame": 62,
+      "restore_frame": 99,
+      "candidate": {
+        "score": 0.5390370488166809,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      },
+      "proposed_shift_m": [
+        0.2013919556240799,
+        0.04165775683538261,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": 1.8220000973606627,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 5,
+    "error": "IK unreachable or local solve failed: position=0.000517907, angle=0.011277"
+  }
+]

@@ -1,0 +1,520 @@
+{
+  "rows": [
+    {
+      "scene": 0,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5605607032775879,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 1,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5714833736419678,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 2,
+      "whole": {
+        "pixel": [
+          322.6458641950345,
+          205.24755629616857
+        ],
+        "world_yaw_rad": -0.427768305801525,
+        "score": 0.7208059838192642,
+        "mask_iou": 0.7208059838192642,
+        "end_contrast": [
+          13.031434607801856,
+          49.3133316838488
+        ],
+        "initial": {
+          "pixel": [
+            308.213623046875,
+            211.03496551513672
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.5575891733169556,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 3,
+      "whole": {
+        "pixel": [
+          247.85077648345072,
+          277.4033373714678
+        ],
+        "world_yaw_rad": -1.1223168614425039,
+        "score": 0.8084903864458405,
+        "mask_iou": 0.8084903864458405,
+        "end_contrast": [
+          13.031434607801856,
+          29.352672092423873
+        ],
+        "initial": {
+          "pixel": [
+            231.4042510986328,
+            274.9342346191406
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.6360013484954834,
+        "pixel": [
+          198,
+          275
+        ],
+        "angle": 135
+      }
+    },
+    {
+      "scene": 4,
+      "whole": {
+        "pixel": [
+          189.2575410930634,
+          205.98197355313508
+        ],
+        "world_yaw_rad": 0.2174127321496617,
+        "score": 0.7890039271688682,
+        "mask_iou": 0.7890039271688682,
+        "end_contrast": [
+          13.031434607801856,
+          16.751719188168295
+        ],
+        "initial": {
+          "pixel": [
+            180.65023803710938,
+            217.18231201171875
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.5623734593391418,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 5,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5736991167068481,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 6,
+      "whole": {
+        "abstain": "Insufficient silhouette agreement"
+      },
+      "local": {
+        "score": 0.554914653301239,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 7,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5689287185668945,
+        "pixel": [
+          282,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 8,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5604338645935059,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 9,
+      "whole": {
+        "pixel": [
+          290.3831958179266,
+          256.1493608740719
+        ],
+        "world_yaw_rad": 0.4802410232573717,
+        "score": 0.931577856106158,
+        "mask_iou": 0.931577856106158,
+        "end_contrast": [
+          13.031434607801856,
+          21.426509991918493
+        ],
+        "initial": {
+          "pixel": [
+            288.0557403564453,
+            270.18141174316406
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.6538112163543701,
+        "pixel": [
+          291,
+          254
+        ],
+        "angle": 30
+      }
+    },
+    {
+      "scene": 10,
+      "whole": {
+        "abstain": "Incomplete detector-guided foreground"
+      },
+      "local": {
+        "score": 0.5697356462478638,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 12,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5655927658081055,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 16,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5641797184944153,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 20,
+      "whole": {
+        "abstain": "Insufficient silhouette agreement"
+      },
+      "local": {
+        "score": 0.5682551264762878,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 24,
+      "whole": {
+        "abstain": "Insufficient silhouette agreement"
+      },
+      "local": {
+        "score": 0.5627734065055847,
+        "pixel": [
+          267,
+          75
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 28,
+      "whole": {
+        "pixel": [
+          233.74766053847452,
+          308.84085996706546
+        ],
+        "world_yaw_rad": 2.9146056671901497,
+        "score": 0.6933377971208571,
+        "mask_iou": 0.6933377971208571,
+        "end_contrast": [
+          13.031434607801856,
+          42.67388643672232
+        ],
+        "initial": {
+          "pixel": [
+            252.1630630493164,
+            298.3596878051758
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.557015597820282,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 32,
+      "whole": {
+        "abstain": "Incomplete detector-guided foreground"
+      },
+      "local": {
+        "score": 0.5622420310974121,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 36,
+      "whole": {
+        "abstain": "Insufficient silhouette agreement"
+      },
+      "local": {
+        "score": 0.565194308757782,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 40,
+      "whole": {
+        "abstain": "Insufficient silhouette agreement"
+      },
+      "local": {
+        "score": 0.5480313301086426,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 44,
+      "whole": {
+        "pixel": [
+          158.47682151338446,
+          244.94675450175046
+        ],
+        "world_yaw_rad": -2.066137727782244,
+        "score": 0.7332053742802304,
+        "mask_iou": 0.7332053742802304,
+        "end_contrast": [
+          13.031434607801856,
+          11.687993974611786
+        ],
+        "initial": {
+          "pixel": [
+            154.35940551757812,
+            230.12566375732422
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.5525925159454346,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 48,
+      "whole": {
+        "abstain": "Object ends have insufficient contrast"
+      },
+      "local": {
+        "score": 0.5646132826805115,
+        "pixel": [
+          272,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": 52,
+      "whole": {
+        "pixel": [
+          235.92970446709597,
+          240.03797091885593
+        ],
+        "world_yaw_rad": 2.6358107368054946,
+        "score": 0.7268936761640028,
+        "mask_iou": 0.7268936761640028,
+        "end_contrast": [
+          13.031434607801856,
+          52.53271217263354
+        ],
+        "initial": {
+          "pixel": [
+            253.01424407958984,
+            236.18202209472656
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.5682719945907593,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      }
+    },
+    {
+      "scene": "native11",
+      "whole": {
+        "pixel": [
+          410.45246832875836,
+          213.71425292217478
+        ],
+        "world_yaw_rad": 2.3016529298638324,
+        "score": 0.7533009034051424,
+        "mask_iou": 0.7533009034051424,
+        "end_contrast": [
+          13.031434607801856,
+          88.38670968084985
+        ],
+        "initial": {
+          "pixel": [
+            427.4359588623047,
+            212.924072265625
+          ],
+          "source": "detector"
+        }
+      },
+      "local": {
+        "score": 0.5390370488166809,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      }
+    }
+  ],
+  "cards": {
+    "A": [
+      44,
+      "local"
+    ],
+    "B": [
+      16,
+      "local"
+    ],
+    "C": [
+      28,
+      "whole"
+    ],
+    "D": [
+      32,
+      "local"
+    ],
+    "E": [
+      52,
+      "local"
+    ],
+    "F": [
+      24,
+      "local"
+    ],
+    "G": [
+      20,
+      "local"
+    ],
+    "H": [
+      44,
+      "whole"
+    ],
+    "I": [
+      48,
+      "local"
+    ],
+    "J": [
+      36,
+      "local"
+    ],
+    "K": [
+      52,
+      "whole"
+    ],
+    "L": [
+      12,
+      "local"
+    ],
+    "M": [
+      40,
+      "local"
+    ],
+    "N": [
+      28,
+      "local"
+    ]
+  }
+}

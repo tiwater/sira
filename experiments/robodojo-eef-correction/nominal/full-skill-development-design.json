@@ -1,0 +1,54 @@
+{
+  "evidence_source": "native simulator development",
+  "layout": 12,
+  "arms": [
+    "first training episode",
+    "nearest training reset RGB"
+  ],
+  "selector": "joint_fk_rdp_significant_gripper_v2",
+  "training_banks": {
+    "sweep": {
+      "bank_sha256": "d77ea3109c62abd153330c47f7db61d0a4fa6506ad826d2c11ac68dd378f9bb1",
+      "training_sources": [
+        "bce5edd0c62c71c674c5b93b137f8feee03af7399480aa738d583c62e4f5f033",
+        "b21c7ba5a19b90a6dbe7f9227f25a6cdc074dde85db9c25ccc381754b952cbbb",
+        "ec26db73fedafb4f12469c239cf9daccd0e925e472f51e30b58888417942e8c9",
+        "cdfe47339b58a89e6f7e810dc704c5e1e7eb0968cc920c3a7f96a8a9713a5e61",
+        "1b66b7cffe1e26a4a2c5dc615fb780df9bc3c02441837a62ea1535487c259957",
+        "e0d89b982f0949ca00399a5c1dad11ade47c328412eabe80f4ec9484fe9a2a5a",
+        "42d86a6bce0afbde8f29e9cf1a87d8a1506fd8e6ef48d13d3721f4e80e2810ef",
+        "d93483799477c124b06a3d8c196b1682609cc0c1352955454a9ca2aa5d5ac997",
+        "d625e10680be071cddf7e78c0a1c7d238433f26603cca4336bcbfb192a1be83c",
+        "8c34cea5fe24e2c3cca971165a7809f3638d635e7737e3fbcc95d6205f882828",
+        "afa7730ce50bf2b9abc1b9906b5172a008325433bed5c0a7ab1f3b40cb9db4a2",
+        "c86616087ff554ef179308f5b9b5c04e68fdaadddc7cc357127d8901191ae61f",
+        "cfd0751005e6a519ade1ca0e0b40a4a36d8ba2dbddafb6d9d9e23491f5d7ffaa"
+      ]
+    },
+    "pack": {
+      "bank_sha256": "4dd344a857e351746bccc71fe555ca72c79b8de090dd952088f48ee6149021fd",
+      "training_sources": [
+        "170bb151cadea1c235bf78f57a01b695c6f04941a47f9c1ad83868bcb03897aa",
+        "c3f5f209f32545760b198a83684338eb881c59aff142a1f22835a25063a8d4a5",
+        "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+        "a074d81db190d609f25b7acecab9e3c9825c44a79c6fff29d0feefd37007f18b",
+        "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+        "f555e826b9dd1318cd53459e984667b7275dabc1a938ff77a7a7f189aa4151a0",
+        "ddf29c681037a57d72734bd060f78455d9cd896ab602c793ea4f72e81f37c727",
+        "16ada3d128c260b088c3baf6c1817c07d283674708be98b0427632c85871eb6d",
+        "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+        "d01fc34c31b461922c7bbb12df5413986ecfc1b2c5a67736de43cf4bdacbc2f9",
+        "6aaeffa66165ec016c96d0547d3bc8e571140e08803f67d90d9ce338036e4770"
+      ]
+    }
+  },
+  "outcomes": [
+    "native task success",
+    "native score on the 0-100 scale",
+    "actual active skill ticks",
+    "actual stationary ticks",
+    "native completion during stationary phase",
+    "model calls"
+  ],
+  "stationary_behavior": "Only continue the final acknowledged open setpoint when both arms are within 0.05 rad of it and the command is within 0.05 rad of measured rest at reset. Recheck at each chunk. Otherwise stop and report incomplete."
+}

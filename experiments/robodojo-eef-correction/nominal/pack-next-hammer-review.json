@@ -1,0 +1,72 @@
+{
+  "evidence": "Offline RGB review only. Candidate continuation after car placement, layout 11.",
+  "native_episode": "b7df6eb5f06d4664b8f4662669e5879f",
+  "native_tick": 1300,
+  "training_file": "episode_0000002.hdf5",
+  "training_ticks": [
+    0,
+    648
+  ],
+  "crops": [
+    [
+      131,
+      127,
+      273,
+      304
+    ],
+    [
+      440,
+      139,
+      602,
+      270
+    ],
+    [
+      271,
+      182,
+      461,
+      294
+    ]
+  ],
+  "images": [
+    "fb7834cafd5989d487bfc6c4d5dcccb4277b5f272c7ac77b22b0219c3917d9bb",
+    "0a9093f01423f823cbd0f162c96bfada0455835df46512cd869bc4e7f8387f5a",
+    "29b7c198b34133cc4f19b592bd2385132d16430573227725f85efde079b8c548"
+  ],
+  "prompt": "Review only the visible simulator RGB. Crop 1 and crop 2 show hammers on the tabletop. Crop 3 shows a hammer in the box after a demonstrated placement. In EACH crop identify the center of the metal hammer head where the handle meets it, and the free END of the handle away from the head. Coordinate units are independent 0..1000 on each displayed crop, as [x,y] from upper left. Return JSON fields source, incident, destination, each an object with head, handle_end, confidence (clear or unclear), evidence. If an endpoint is occluded or the hammer is absent, mark unclear and use null for missing points. Do not invent geometry.",
+  "model": "gpt-6-astra",
+  "review": {
+    "source": {
+      "head": [
+        508,
+        750
+      ],
+      "handle_end": [
+        505,
+        427
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head meets the yellow neck near the lower center; the free handle end is at the top."
+    },
+    "incident": {
+      "head": [
+        597,
+        658
+      ],
+      "handle_end": [
+        261,
+        367
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head is at the lower-right end of the diagonal wooden handle; the free handle end is upper-left."
+    },
+    "destination": {
+      "head": null,
+      "handle_end": [
+        643,
+        715
+      ],
+      "confidence": "unclear",
+      "evidence": "The shoe obscures the metal head-to-handle junction. The yellow handle's free end is visible at the lower right inside the box."
+    }
+  }
+}

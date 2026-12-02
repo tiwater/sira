@@ -1,0 +1,54 @@
+{
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "tick": 376,
+  "grid": "E4",
+  "pixel": [
+    334.5,
+    145.5
+  ],
+  "evidence": "Recorded-state held-arm path at three hypothesized surface heights; task release and transit heights from a training demonstration. Surface depth, item yaw, swept volume and retention unverified. Zero dispatch.",
+  "rows": [
+    {
+      "projection_height_m": 0.7387015889044986,
+      "release_goal": [
+        0.04080889628476664,
+        0.22579049324004313,
+        0.8434468335394367
+      ],
+      "checked_segments": 22,
+      "stop": {
+        "leg": 0,
+        "reason": "unresolved pose"
+      },
+      "max_accepted_position_error_m": 0.0019515714159592664
+    },
+    {
+      "projection_height_m": 0.7687015889044986,
+      "release_goal": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "checked_segments": 22,
+      "stop": {
+        "leg": 0,
+        "reason": "unresolved pose"
+      },
+      "max_accepted_position_error_m": 0.0019515714159592664
+    },
+    {
+      "projection_height_m": 0.8434468335394367,
+      "release_goal": [
+        0.03330046489339151,
+        0.10881136110136887,
+        0.8434468335394367
+      ],
+      "checked_segments": 22,
+      "stop": {
+        "leg": 0,
+        "reason": "unresolved pose"
+      },
+      "max_accepted_position_error_m": 0.0019515714159592664
+    }
+  ]
+}

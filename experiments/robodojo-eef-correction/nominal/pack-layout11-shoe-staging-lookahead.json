@@ -1,0 +1,323 @@
+{
+  "scope": "Layout 11 planning preview only. Screen translations of the observed staged pose in the currently visible tabletop area. Object pose and arm selection must be measured again after real staging. Candidate offsets are not supplied as measured state.",
+  "rows": [
+    {
+      "target_m": [
+        0.16248800073614936,
+        -0.18689219560412917,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.8139132913162983,
+      "length_ratio": 0.7408028991664217,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000885 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000885 m; required > 0.001000 m",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 132 commands",
+            "Projected open tool intersects obstacle on 132 commands",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 79 commands",
+            "Projected open tool intersects obstacle on 67 commands",
+            "Projected open tool intersects obstacle on 67 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000891 m; required > 0.001000 m",
+            "Projected open tool intersects obstacle on 102 commands",
+            "Projected open tool intersects obstacle on 99 commands"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        0.0,
+        25.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    },
+    {
+      "target_m": [
+        0.19423037373663263,
+        -0.18018266356179716,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.8132588846657973,
+      "length_ratio": 0.7509461670271171,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000940 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000940 m; required > 0.001000 m",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "Raised transfer phase 2 step 141/165: position 0.00007 m, attitude 0.0018 rad, joint step 0.1524 rad",
+            "Raised transfer phase 2 step 141/165: position 0.00007 m, attitude 0.0018 rad, joint step 0.1524 rad",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 64 commands",
+            "Projected open tool intersects obstacle on 53 commands",
+            "Projected open tool intersects obstacle on 53 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 73 commands",
+            "Projected open tool intersects obstacle on 83 commands",
+            "Self-collision cooked clearance 0.000906 m; required > 0.001000 m"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        15.0,
+        22.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    },
+    {
+      "target_m": [
+        0.2334457132214663,
+        -0.14858458697012952,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.817999708557035,
+      "length_ratio": 0.7801887694868349,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "closure outside demonstrated envelope",
+            "closure outside demonstrated envelope",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "closure outside demonstrated envelope",
+            "closure outside demonstrated envelope",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 12 commands",
+            "Projected open tool intersects obstacle on 27 commands",
+            "Projected open tool intersects obstacle on 12 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 12 commands",
+            "Self-collision cooked clearance 0.000935 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000892 m; required > 0.001000 m"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        30.0,
+        8.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    },
+    {
+      "target_m": [
+        0.15279060168479164,
+        -0.2284236029862165,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.8045069544031693,
+      "length_ratio": 0.7102281668729632,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000870 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000870 m; required > 0.001000 m",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 124 commands",
+            "Projected open tool intersects obstacle on 124 commands",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 78 commands",
+            "Projected open tool intersects obstacle on 67 commands",
+            "Projected open tool intersects obstacle on 67 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 103 commands",
+            "Projected open tool intersects obstacle on 103 commands",
+            "Self-collision cooked clearance 0.000999 m; required > 0.001000 m"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        0.0,
+        45.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    },
+    {
+      "target_m": [
+        0.12342774395889175,
+        -0.23061208061601673,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.8060408595740425,
+      "length_ratio": 0.7038825255357528,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000915 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000915 m; required > 0.001000 m",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 115 commands",
+            "Projected open tool intersects obstacle on 115 commands",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 74 commands",
+            "Projected open tool intersects obstacle on 85 commands",
+            "Projected open tool intersects obstacle on 74 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 107 commands",
+            "Projected open tool intersects obstacle on 107 commands",
+            "Self-collision cooked clearance 0.000929 m; required > 0.001000 m"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        -15.0,
+        46.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    },
+    {
+      "target_m": [
+        0.1817412327247717,
+        -0.2282334933753115,
+        0.7814783221846614
+      ],
+      "rotation_rad": 1.8025393799886313,
+      "length_ratio": 0.7151318723931513,
+      "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "candidates": [
+        {
+          "arm": "left",
+          "polarity": 1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000989 m; required > 0.001000 m",
+            "Self-collision cooked clearance 0.000989 m; required > 0.001000 m",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "left",
+          "polarity": -1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 133 commands",
+            "Projected open tool intersects obstacle on 133 commands",
+            "closure outside demonstrated envelope"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": 1,
+          "refusals": [
+            "Projected open tool intersects obstacle on 67 commands",
+            "Projected open tool intersects obstacle on 54 commands",
+            "Projected open tool intersects obstacle on 54 commands"
+          ]
+        },
+        {
+          "arm": "right",
+          "polarity": -1,
+          "refusals": [
+            "Self-collision cooked clearance 0.000887 m; required > 0.001000 m",
+            "Projected open tool intersects obstacle on 82 commands",
+            "Projected open tool intersects obstacle on 82 commands"
+          ]
+        }
+      ],
+      "proposed_offset_px": [
+        15.0,
+        45.0
+      ],
+      "scope": "Planning-only grasp at a proposed staging destination"
+    }
+  ]
+}

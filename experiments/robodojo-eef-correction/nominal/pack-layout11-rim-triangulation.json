@@ -1,0 +1,34 @@
+{
+  "evidence": "Native camera calibration and simultaneous public RGB. Require two positive-depth correspondences within 4 px reprojection error per camera and 10 mm height spread for the proposed common upper edge.",
+  "rows": [
+    {
+      "landmark": "Front-left corner of the box body's open rim",
+      "xyz": [
+        -0.08408303610060752,
+        -0.16398132727927758,
+        0.8634457304454823
+      ],
+      "depths": [
+        0.5080045967299964,
+        0.28023454223805455
+      ],
+      "head_error_px": 0.17783192870100528,
+      "wrist_error_px": 0.20843767985819264
+    },
+    {
+      "landmark": "Front-right corner of the box body's open rim, nearest the toy car",
+      "xyz": [
+        0.10319939246043104,
+        -0.17188164896642832,
+        0.8629012055622852
+      ],
+      "depths": [
+        0.50452600740727,
+        0.21184322159746372
+      ],
+      "head_error_px": 0.1592495177592774,
+      "wrist_error_px": 0.2798855724185097
+    }
+  ],
+  "admitted": true
+}

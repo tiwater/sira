@@ -1,0 +1,38 @@
+{
+  "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+  "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "arm": "right",
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "release_xyz": [
+    0.2075701318453507,
+    -0.13915236888174823,
+    0.7820432098981227
+  ],
+  "yaw_delta_rad": 0.0,
+  "transit_height_m": 0.9213599183414358,
+  "demonstrated_tilt_limit_rad": 0.5835659019248368,
+  "preserve_jaw_inclination": true,
+  "opening": [
+    0.5999999999999999,
+    0.6999999999999996,
+    0.7999999999999995,
+    0.8999999999999994,
+    0.9999999999999991,
+    1.0,
+    1.0
+  ],
+  "source_uv": [
+    421.2119105954419,
+    209.85648297798247
+  ],
+  "desired_translation_px": [
+    0,
+    44
+  ],
+  "scope": "Layout 11 simulator staging. The experimenter chose a visible empty tabletop region ahead of the shoe and to the right of the car. The target translates the observed pickup by 44 image pixels toward the camera at its measured pickup height. Keep the original shoe orientation. Check on a fresh reset whether the three previously scored deposits persist and the staged heel stays visible."
+}

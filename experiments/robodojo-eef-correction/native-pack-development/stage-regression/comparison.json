@@ -1,0 +1,46 @@
+{
+  "design": "Retrospective review on one development layout. Same training donor and frozen prompt; each replay in a separate model invocation. Variant names and outcome labels withheld from prompt. Visual reference for lift assigned during earlier native camera inspection. Staging verdict is a model observation.",
+  "rows": [
+    {
+      "case": "05",
+      "variant": "original wrist orientation",
+      "visual_reference_held": "no",
+      "review_held": "no",
+      "review_staged": "no",
+      "review": "05/review.json",
+      "episode_id": "ead373ed00044d0299f0c5d552cec726",
+      "trace_sha256": "fe44d6c7ae18997d965a66b77711f9ebe5d29aabc3f5f6c8a826512c631bcc6b"
+    },
+    {
+      "case": "02",
+      "variant": "early alignment with training cadence",
+      "visual_reference_held": "yes",
+      "review_held": "yes",
+      "review_staged": "yes",
+      "review": "02/review.json",
+      "episode_id": "febe10b776784f3f8a52789eae5a8a0a",
+      "trace_sha256": "929b57aefe85d1cf94b1301f451b3d60ce6b78e6cfce25b4a95e7625ee2ccf0e"
+    },
+    {
+      "case": "03",
+      "variant": "translation alone",
+      "visual_reference_held": "no",
+      "review_held": "no",
+      "review_staged": "no",
+      "review": "03/review.json",
+      "episode_id": "a4c1fa3506c34002bdea0d1e54f5b6ca",
+      "trace_sha256": "f0456138d9ae86cb3f7bf7b0615e887176e37b70112a3deaf0a623c234ff293e"
+    },
+    {
+      "case": "04",
+      "variant": "early alignment",
+      "visual_reference_held": "yes",
+      "review_held": "yes",
+      "review_staged": "yes",
+      "review": "04/review.json",
+      "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+      "trace_sha256": "9260ed2ce93f039df7a078cc0c7321f39a3357e66d07685ea1c6626b6d71d39a"
+    }
+  ],
+  "training_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426"
+}

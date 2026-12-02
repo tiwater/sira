@@ -1,0 +1,23 @@
+{
+  "scope": "Recorded simulator RGB. Compare full-scene localization and a model-proposed crop against the earlier manually cropped landmark estimates. Prior donor views are reused; development is a fresh replay of layout 11. This is a localization diagnostic, not a held-out manipulation success rate.",
+  "cases": [
+    "training-2",
+    "training-8",
+    "development"
+  ],
+  "development_episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+  "development_tick": 784,
+  "points": [
+    "head",
+    "handle_end"
+  ],
+  "metrics": [
+    "per-landmark full-image discrepancy in pixels",
+    "paired change in mean landmark discrepancy",
+    "model latency per stage"
+  ],
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "abstention": "Missing or unclear endpoints are counted separately; no motion is dispatched.",
+  "crop": "Tight model box expanded by one quarter of its width and height on each side and clipped to the source frame. No hand-selected coordinates enter model inference."
+}

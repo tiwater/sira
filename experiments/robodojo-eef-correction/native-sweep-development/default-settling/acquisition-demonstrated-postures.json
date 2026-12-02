@@ -1,0 +1,135 @@
+{
+  "evidence": "zero-actuation active-arm path preview; donated wrist postures preserving source fingertip targets",
+  "results": [
+    {
+      "file": "episode_0000003.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 28,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 260,
+      "error": "IK unreachable or local solve failed: position=0.00244991, angle=0.0214844"
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 33,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 271,
+      "error": "IK unreachable or local solve failed: position=0.00101998, angle=0.00954913"
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 26,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 260,
+      "error": "IK unreachable or local solve failed: position=0.00244755, angle=0.0215156"
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 17,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 253,
+      "error": "IK unreachable or local solve failed: position=0.00355443, angle=0.0292816"
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 23,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 260,
+      "error": "IK unreachable or local solve failed: position=0.00200325, angle=0.01938"
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 19,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 253,
+      "error": "IK unreachable or local solve failed: position=0.00681851, angle=0.0553909"
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 50,
+      "collision_margin_m": 0.001,
+      "passed": true,
+      "frame": 317
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 46,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 293,
+      "error": "IK unreachable or local solve failed: position=0.00179654, angle=0.0178352"
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 23,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 253,
+      "error": "IK unreachable or local solve failed: position=0.00593325, angle=0.0537851"
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 50,
+      "collision_margin_m": 0.001,
+      "passed": true,
+      "frame": 317
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 14,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 246,
+      "error": "IK unreachable or local solve failed: position=0.00270304, angle=0.019825"
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 10,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 236,
+      "error": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+    }
+  ]
+}

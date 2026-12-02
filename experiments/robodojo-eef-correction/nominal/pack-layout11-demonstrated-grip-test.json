@@ -1,0 +1,18 @@
+{
+  "scope": "Paired native development trial. Replay the exact acknowledged actions of the elevated shoe placement with the original timing. Change only the active gripper channel during the 113 transport commands. Resample the measured gripper commands from the same demonstrated shoe carry instead of repeating the last lift opening. Check contact to release and all native item predicates.",
+  "source_episode": "ac91ee047cb24585943fddcd3aa897ec",
+  "donor_demo": 4,
+  "donor_frames_inclusive": [
+    777,
+    846
+  ],
+  "changed_commands": 113,
+  "start": 1077,
+  "end": 1190,
+  "opening_range": [
+    0.5227191320379023,
+    0.5359036803245544
+  ],
+  "baseline": 0.5359123945236206,
+  "skill_sha256": "a98f496c6f9851ec1a1954f0b7b16b026f99cc3ea91262f6c334ae718ceba9a2"
+}

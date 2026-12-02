@@ -1,0 +1,30 @@
+{
+  "evidence_source": "retrospective simulator image review",
+  "model": "gpt-6-astra",
+  "training_frames": [
+    0,
+    66,
+    91,
+    132,
+    142
+  ],
+  "native_ticks": [
+    0,
+    68,
+    98,
+    171,
+    181
+  ],
+  "image_sha256": [
+    "7a323ad9216a52276d118ce49782cd132a5985db9e46fd2cafa7de221fdb0baa",
+    "946c8827c0ebe538ee4106189a5f22d1570319717f24e116e62838af8d1a5576"
+  ],
+  "prompt": "The first image is a training demonstration. The second is an independent simulator replay.\nColumns advance in time: reset, first closure, measured wrist lift, then release and a later view if available.\nTop rows are overhead views, bottom rows show the active wrist. Infer the first-stage object and release\nlocation from the training images. Inspect the replay independently. Does that same object follow the\nhand through the lift? Does it reach the demonstrated intermediate release location relative to its surroundings?\nUse only visible evidence. Empty fingers beside a target cannot establish transport. Return JSON with keys\nobject, training_release_location, held_at_lift, staged_after_release, evidence. For both verdicts use\nyes, no, or unclear. An absent release column requires unclear for staged_after_release.\nThis is a retrospective observation review, no actuation.",
+  "verdict": {
+    "object": "White electric toothbrush",
+    "training_release_location": "To the right of the open cardboard box, just above and beside the small toy car.",
+    "held_at_lift": "yes",
+    "staged_after_release": "no",
+    "evidence": "The replay toothbrush remains between the fingers during the measured lift and moves with the hand. After release it is visible to the right of the box, but the toy car is well to the left of the box. It therefore does not reach the demonstrated position beside the car."
+  }
+}

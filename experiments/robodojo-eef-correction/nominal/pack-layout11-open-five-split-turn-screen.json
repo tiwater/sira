@@ -1,0 +1,21 @@
+{
+  "source": "191e28d476d9473dbc500035c2b9d979",
+  "projected_axis_gap_m": 0.09408093745258905,
+  "rows": [
+    {
+      "method": "three-quarters",
+      "refusal": "No supported carrying arc: [('during transfer', -0.74, 'Unresolved jaw heading along carry at [ 0.166 -0.095  0.982]'), ('during transfer', 5.54, 'Unresolved jaw heading along carry at [ 0.119 -0.098  0.982]'), ('before transfer', -0.74, 'Self-collision cooked clearance 0.000922 m; required > 0.001000 m'), ('before transfer', 5.54, 'Unresolved jaw heading along carry at [ 0.271 -0.087  0.982]'), ('after transfer', -0.74, 'Unresolved jaw heading along carry at [ 0.078 -0.101  0.982]'), ('after transfer', 5.54, 'Unresolved jaw heading along carry at [ 0.078 -0.101  0.982]'), ('during lift', -0.74, 'Self-collision cooked clearance 0.000922 m; required > 0.001000 m'), ('during lift', 5.54, 'Unresolved jaw heading along carry at [ 0.271 -0.087  0.982]'), ('during descent', -0.74, 'Unresolved jaw heading along carry at [ 0.078 -0.101  0.982]'), ('during descent', 5.54, 'Unresolved jaw heading along carry at [ 0.078 -0.101  0.982]')]"
+    },
+    {
+      "method": "half",
+      "forecast": 1266,
+      "skill": "pack-layout11-open-five-split-turn-half.npz",
+      "sha256": "e6ebe9ae8b42394bfeb40c9f12b0d1fd6940419f8cc325aedd4a1cd26eb5fc88",
+      "carry_start": 1152,
+      "release_start": 1444,
+      "withdrawal_start": 1451,
+      "end": 1614,
+      "design_sha256": "5bd2cb8d0740590ac31544d2607fce300d18f3d6570c122451f490c2bdf39089"
+    }
+  ]
+}

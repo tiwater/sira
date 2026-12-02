@@ -1,0 +1,103 @@
+{
+  "evidence": "Full wrist attitude, zero-actuation robot-only forward path screen from recorded post-release state to demonstrated grasp and 3 cm lift. Scene and peer collisions, dynamics and object retention untested.",
+  "episode_id": "0189c8a60fe44fcdb1ca1075e32f01c6",
+  "tick": 159,
+  "rows": [
+    {
+      "donor": 10,
+      "arm": "left",
+      "sign": -1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 14,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.0025345994594177714,
+      "final_attitude_error_deg": 0.002118498860851928
+    },
+    {
+      "donor": 10,
+      "arm": "left",
+      "sign": 1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 56,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.014534931968498886,
+      "final_attitude_error_deg": 0.00016978692823955936
+    },
+    {
+      "donor": 10,
+      "arm": "right",
+      "sign": -1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 33,
+      "passed": false,
+      "reason": "tracking",
+      "worst_center_mm": 3.038445952718237,
+      "final_attitude_error_deg": 4.222651780282875
+    },
+    {
+      "donor": 10,
+      "arm": "right",
+      "sign": 1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 19,
+      "passed": false,
+      "reason": "tracking",
+      "worst_center_mm": 1.8844318865456957,
+      "final_attitude_error_deg": 3.082430343386565
+    },
+    {
+      "donor": 9,
+      "arm": "left",
+      "sign": -1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 4,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.002114819169037239,
+      "final_attitude_error_deg": 0.0016071427589829082
+    },
+    {
+      "donor": 9,
+      "arm": "left",
+      "sign": 1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 85,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.0016734042707446906,
+      "final_attitude_error_deg": 0.00023084703166641887
+    },
+    {
+      "donor": 9,
+      "arm": "right",
+      "sign": -1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 12,
+      "passed": false,
+      "reason": "tracking",
+      "worst_center_mm": 1.845144798938344,
+      "final_attitude_error_deg": 3.7955040566837996
+    },
+    {
+      "donor": 9,
+      "arm": "right",
+      "sign": 1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 64,
+      "passed": false,
+      "reason": "tracking",
+      "worst_center_mm": 2.2050963874482905,
+      "final_attitude_error_deg": 3.1588964679652376
+    }
+  ]
+}

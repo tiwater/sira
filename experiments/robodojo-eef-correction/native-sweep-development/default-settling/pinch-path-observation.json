@@ -1,0 +1,113 @@
+{
+  "evidence": "native simulator development layout 10",
+  "episode_id": "09763b2168cc41e6b2afa82ca0adc76b",
+  "skill_sha256": "54c6b6dc3b2e50397680961789b2756e18249eb90c8abeb7571ab57d05885855",
+  "registration": {
+    "release": 166,
+    "observe": 236,
+    "close": 317,
+    "arm": "left",
+    "peer": "right",
+    "observation_tick": 300,
+    "peak": 0.6992340087890625,
+    "separated_runner": 0.418474942445755,
+    "grasp_pixel": [
+      281.59400723051783,
+      187.67849049632332
+    ],
+    "proposed_shift_xy_m": [
+      0.2540097126270024,
+      -0.03185472527875116
+    ],
+    "restore_frame": 671,
+    "posture_screen_sha256": "3e74bfdf11bc3ceff55c4c731286d0218ee92a1b94c33e4e338fa596f086f066",
+    "posture_source": "robot_kinematic_preview"
+  },
+  "registration_review_seconds": 0.026198632986051962,
+  "before_registration": {
+    "decisions": 63,
+    "matching_targets": 63
+  },
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "zero_progress",
+    "native_control_steps": 435,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "trace_sha256": "02ad65d32e031def5b7f0ab2a345998947bcd8f8775622b048873a9a3902b4b4",
+  "model_calls_used": 0,
+  "selected": [
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 236",
+      "tick": 300,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 300",
+      "tick": 377,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 317",
+      "tick": 398,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 355",
+      "tick": 447,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 420",
+      "tick": 509,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "aperture",
+      "reason": "Track recorded robot waypoint at training frame 701",
+      "tick": 890,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "pinch-path",
+      "reason": "Track recorded robot waypoint at training frame 236",
+      "tick": 335,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "pinch-path",
+      "reason": "Track recorded robot waypoint at training frame 300",
+      "tick": 415,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "pinch-path",
+      "reason": "Track recorded robot waypoint at training frame 317",
+      "tick": 435,
+      "status": "targets_reached_not_grasp_verified"
+    },
+    {
+      "variant": "pinch-path",
+      "reason": "Track recorded robot waypoint at training frame 323",
+      "tick": 435,
+      "status": "planning_failed"
+    }
+  ]
+}

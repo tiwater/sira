@@ -319,6 +319,13 @@ def create_sim_host_server(
             if path == "/health":
                 self._send_json({"status": "ok", "driver": app.driver.driver_name, "evidence_source": app.driver.evidence_source})
                 return
+            if path == "/takeover/status":
+                fn = getattr(app.driver, "get_control_authority", None)
+                if callable(fn):
+                    self._send_json(fn())
+                else:
+                    self._send_json({"control_owner": "unknown", "stopped": False}, HTTPStatus.NOT_FOUND)
+                return
             if path == "/sensors/rgbd":
                 fn = getattr(app.driver, "capture_rgbd_bundle", None)
                 if callable(fn):
@@ -405,6 +412,59 @@ def create_sim_host_server(
                     return
                 if path == "/v1/sim/testbed/setup":
                     self._send_json(app.post_testbed_setup(body))
+                    return
+                if path == "/takeover/request":
+                    fn = getattr(app.driver, "request_takeover", None)
+                    if not callable(fn):
+                        self._send_json({"ok": False, "status": "takeover_unsupported_by_host", "stopped": False}, HTTPStatus.NOT_FOUND)
+                        return
+                    with app._lock:
+                        self._send_json(fn(takeover_id=str(body.get("takeover_id") or ""), reason=str(body.get("reason") or "")))
+                    return
+                if path == "/takeover/pick":
+                    fn = getattr(app.driver, "operator_pick_object", None)
+                    if not callable(fn):
+                        self._send_json({"ok": False, "status": "unsupported_capability"}, HTTPStatus.NOT_FOUND)
+                        return
+                    with app._lock:
+                        self._send_json(
+                            fn(
+                                takeover_id=str(body.get("takeover_id") or ""),
+                                object_id=str(body.get("object_id") or ""),
+                                expected_step_seq=body.get("expected_step_seq"),
+                                expected_world_m=body.get("expected_world_m"),
+                                max_drift_m=float(body.get("max_drift_m", 0.025)),
+                                command_id=str(body.get("command_id") or ""),
+                            )
+                        )
+                    return
+                if path == "/takeover/manual":
+                    fn = getattr(app.driver, "operator_manual_action", None)
+                    if not callable(fn):
+                        self._send_json({"ok": False, "status": "unsupported_capability"}, HTTPStatus.NOT_FOUND)
+                        return
+                    with app._lock:
+                        self._send_json(
+                            fn(
+                                takeover_id=str(body.get("takeover_id") or ""),
+                                action=str(body.get("action") or ""),
+                                params=body.get("params") or {},
+                                command_id=str(body.get("command_id") or ""),
+                            )
+                        )
+                    return
+                if path == "/takeover/return":
+                    fn = getattr(app.driver, "return_control", None)
+                    if not callable(fn):
+                        self._send_json({"ok": False, "status": "unsupported_capability"}, HTTPStatus.NOT_FOUND)
+                        return
+                    with app._lock:
+                        self._send_json(
+                            fn(
+                                takeover_id=str(body.get("takeover_id") or ""),
+                                reconcile_command_ids=list(body.get("reconcile_command_ids") or ()),
+                            )
+                        )
                     return
                 self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
             except Exception as exc:  # noqa: BLE001

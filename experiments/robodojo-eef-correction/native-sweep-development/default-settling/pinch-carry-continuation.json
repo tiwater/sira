@@ -1,0 +1,40 @@
+{
+  "episode": "09763b2168cc41e6b2afa82ca0adc76b",
+  "tick": 435,
+  "evidence": "Recorded-state sequential active-arm IK and self-clearance only. Predicted joints carried between target solves with independent rest boundaries; no dispatch.",
+  "rows": [
+    {
+      "max_roll_deg": 10,
+      "accepted": [
+        {
+          "frame": 323,
+          "angle_deg": 10,
+          "commands": 3
+        }
+      ],
+      "stop_frame": 328
+    },
+    {
+      "max_roll_deg": 20,
+      "accepted": [
+        {
+          "frame": 323,
+          "angle_deg": 10,
+          "commands": 3
+        }
+      ],
+      "stop_frame": 328
+    },
+    {
+      "max_roll_deg": 45,
+      "accepted": [
+        {
+          "frame": 323,
+          "angle_deg": 10,
+          "commands": 3
+        }
+      ],
+      "stop_frame": 328
+    }
+  ]
+}

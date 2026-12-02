@@ -1,0 +1,177 @@
+{
+  "evidence_source": "simulator",
+  "task": "sweep_blocks",
+  "seed": 0,
+  "layout_id": 0,
+  "gpu": "Tesla T4",
+  "native": {
+    "trax_sweep": {
+      "success_rate": 0.0,
+      "eval_time": 1,
+      "score": 0.0,
+      "details": {
+        "0": {
+          "layout_id": 0,
+          "success": false,
+          "score": 0.0
+        }
+      }
+    },
+    "ACT": {
+      "success_rate": 0.0,
+      "eval_time": 1,
+      "score": 0.0,
+      "details": {
+        "0": {
+          "layout_id": 0,
+          "success": false,
+          "score": 0.0
+        }
+      }
+    }
+  },
+  "camera_streams": {
+    "trax_sweep": {
+      "episode_0000000_cam_right_wrist_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      },
+      "episode_0000000_cam_head_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      },
+      "episode_0000000_cam_left_wrist_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      }
+    },
+    "ACT": {
+      "episode_0000000_cam_right_wrist_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      },
+      "episode_0000000_cam_head_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      },
+      "episode_0000000_cam_left_wrist_fail.mp4": {
+        "width": 640,
+        "height": 480,
+        "nb_frames": "1001"
+      }
+    }
+  },
+  "trax_decisions": [
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 1,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 50,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 100,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 150,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 200,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 250,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 300,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 350,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 400,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 450,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 500,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 550,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 600,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 650,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 700,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 750,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 800,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 850,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 900,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 950,
+      "changed": 1
+    },
+    {
+      "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+      "calls": 1000,
+      "changed": 1
+    }
+  ],
+  "checkpoint_sha256": "86de31cfa75bf54038fc71970b4b616c8562639a9ab219d9f87addec8c0c39d8"
+}

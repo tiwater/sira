@@ -1,0 +1,50 @@
+{
+  "evidence": "Recorded simulator pose plus registered visual destination, donor insertion path warped between observed held point and proposed release. No dispatch or item orientation verification.",
+  "episode": "ff59aacf929c421bb4e86a21783f974f",
+  "tick": 324,
+  "donor_frames": [
+    621,
+    658
+  ],
+  "held_goal": [
+    0.2971973888712248,
+    -0.08042780378198722,
+    0.8434468335394367
+  ],
+  "rows": [
+    {
+      "mode": "fixed",
+      "checked_steps": 88,
+      "stop": {
+        "reason": "unresolved pose",
+        "sample": 18,
+        "donor_frame": 639,
+        "position_error_m": 0.002935416064780762,
+        "angular_error_deg": 3.7310583657081384,
+        "center": [
+          0.14067309200858424,
+          -0.3133520017265047,
+          0.9633249587779006
+        ],
+        "path_fraction": 0.4624624624624625
+      }
+    },
+    {
+      "mode": "relative_donor",
+      "checked_steps": 80,
+      "stop": {
+        "reason": "unresolved pose",
+        "sample": 17,
+        "donor_frame": 638,
+        "position_error_m": 0.0028332865867277406,
+        "angular_error_deg": 3.203466921935279,
+        "center": [
+          0.0981933735105521,
+          -0.3330887074512982,
+          0.9605024795110327
+        ],
+        "path_fraction": 0.43843843843843844
+      }
+    }
+  ]
+}

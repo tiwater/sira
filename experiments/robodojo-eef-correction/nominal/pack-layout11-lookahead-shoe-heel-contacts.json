@@ -1,0 +1,101 @@
+{
+  "evidence": "Native simulator bounded pickup; evaluator-only finger contacts. Contact points can move on the object.",
+  "episode": "d4e676ed9fd047bb88aa178aca820ac1",
+  "skill_sha256": "0dde46014839d0285b04b1fe2c5df010758aed75979ac2e51b98b3481d4d26b2",
+  "trace_sha256": "cba1f042cdf139a4191a69fa1e2c6a649f8bad3e5ffbbf2047d6cb0b47bb6876",
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "ticks": 1235,
+  "acquisition_start_tick": 1099,
+  "arm": "right",
+  "actor": "shoe",
+  "closure_tick": 1224,
+  "invalid_ticks": [],
+  "approach_contacts": {
+    "/World/envs/env_0/rigid/shoe/shoe_2_4": 3
+  },
+  "continuous_bilateral_endpoint_ticks": 0,
+  "contact_height_change_m": {},
+  "grasp_windows": [
+    {
+      "tick": 1224,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7872727513313293
+      }
+    },
+    {
+      "tick": 1225,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7873181402683258
+      }
+    },
+    {
+      "tick": 1226,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7872474789619446
+      }
+    },
+    {
+      "tick": 1227,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7871987223625183
+      }
+    },
+    {
+      "tick": 1228,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7871958911418915
+      }
+    },
+    {
+      "tick": 1229,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7872361540794373
+      }
+    },
+    {
+      "tick": 1230,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7871501445770264
+      }
+    },
+    {
+      "tick": 1231,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7871164083480835
+      }
+    },
+    {
+      "tick": 1232,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7910745143890381
+      }
+    },
+    {
+      "tick": 1233,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.793660432100296
+      }
+    },
+    {
+      "tick": 1234,
+      "valid": true,
+      "heights_m": {}
+    },
+    {
+      "tick": 1235,
+      "valid": true,
+      "heights_m": {}
+    }
+  ]
+}

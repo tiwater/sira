@@ -1,0 +1,58 @@
+{
+  "scope": "Selector-blinded visual review. Only the three overhead images and question were provided to the model. Native scores and contact labels were withheld.",
+  "model": "gpt-6-astra",
+  "prompt": "These are separate terminal overhead simulator images of a dustpan and colored cubes. For each image report which colored cubes are visibly in the dustpan, which are outside, and which are ambiguous at its lip or occluded. Merge touching cubes into a region if individual identity is unclear. Return a JSON array with visible_inside, outside, ambiguous, and evidence for each image. Do not infer hidden cubes or scoring. Pay attention to the yellow pan versus small yellow blocks.",
+  "images": [
+    "03da220c4307ec4eadff1ab9f98a0daf478ab038ee7630a00d04f6a1e30267d5",
+    "a39b082ef5d1f3ba076d6a045ef17b75f68a7fafaf8d2d5c1547031778b16de8",
+    "538c723737a587b2940d9e30891d766e613cda4edbe1adc487ea0ce39e7a5f61"
+  ],
+  "episodes": [
+    "a22abd56b36143a99c9a31cb0d566a17",
+    "31e81562920d40b2baf4d55e435bf851",
+    "b1b0518075ea4aca9b94fc0bbf3618ce"
+  ],
+  "elapsed_s": 28.689461955998922,
+  "rows": [
+    {
+      "image": 1,
+      "visible_inside": [],
+      "outside": [
+        "Cyan cube left of the pan",
+        "Yellow cube below the pan",
+        "Yellow cube farther down-left",
+        "Pink cube down-right"
+      ],
+      "ambiguous": [],
+      "evidence": "The pan's visible interior is empty. All four visible blocks are separated from its edges by exposed tabletop."
+    },
+    {
+      "image": 2,
+      "visible_inside": [
+        "Yellow cube in the lower portion of the pan"
+      ],
+      "outside": [
+        "Pink cube to the right of the brush",
+        "Yellow cube to the right of the pink cube"
+      ],
+      "ambiguous": [
+        "Touching cyan region at the pan's right lip, with two visible cube-like portions"
+      ],
+      "evidence": "The interior yellow block is surrounded by the pan surface. The cyan region overlaps the right lip, making its containment uncertain. The pink and other yellow block rest on exposed tabletop."
+    },
+    {
+      "image": 3,
+      "visible_inside": [],
+      "outside": [
+        "Cyan cube immediately beyond the pan's upper-right rim",
+        "Pink cube to the right of the brush",
+        "Yellow cube above-right of the pink cube",
+        "Cyan cube below-right of the brush"
+      ],
+      "ambiguous": [
+        "Yellow cube touching the pan's right rim, directly below the nearby cyan cube"
+      ],
+      "evidence": "The visible pan interior is empty. The nearby cyan cube lies beyond the curved rim; the adjacent yellow block meets the rim and its boundary is partly obscured. The three blocks farther right are visibly on tabletop."
+    }
+  ]
+}

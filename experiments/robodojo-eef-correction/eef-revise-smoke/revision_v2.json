@@ -1,0 +1,60 @@
+{
+  "status": "unverified_draft_awaiting_paired_eval",
+  "evidence_source": "simulator",
+  "task": "sweep_blocks",
+  "baseline_sha256": "9e731265953862f9268a8f6fa9d8e2af6750640a8a6ff5bddc4e8467aeabe155",
+  "candidate_sha256": "77480a89dc887bba14c4fed4bd7312f36beab67a0bb0f5ebe78415a3cdbf6322",
+  "candidate_path": "candidate_v2.py",
+  "changed": true,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "draft_attempts": 1,
+  "trace_count": 1,
+  "trace_sha256s": [
+    "46b43758ea0932552d45f3ff668ef304603950d35f5c5ca8aebf69fc97c526f1"
+  ],
+  "exposed_cases": [
+    {
+      "episode_id": "277bd99d45614bae89fc69640bf7383c",
+      "task": "sweep_blocks",
+      "layout": 10,
+      "trace_sha256": "46b43758ea0932552d45f3ff668ef304603950d35f5c5ca8aebf69fc97c526f1"
+    }
+  ],
+  "diagnosis": "The baseline preserves the initial lift and verified 5 cm positive-x transition but rejects the resulting pose, omitting the verified 4 cm recovery. Later lateral corrections did not establish handle straddling, and no grasp or task completion was verified.",
+  "hypothesis": "Add one open-gripper, positive-x transition from the narrowly matched endpoint of the working prefix. Preserve existing transitions and abstain at the correction endpoint or any later recovery pose instead of restarting or extrapolating.",
+  "expected_recovery": "At the recorded clearance pose near [-0.2495, -0.3523, 0.965], advance the open left gripper by 0.04 m along positive x, then abstain pending measured object alignment. This incorporates the verified closer-with-clearance result without claiming a grasp.",
+  "uncertainty": "Evidence covers one layout and draft visual verification only. EEF poses and command history cannot establish unchanged object placement, actual finger opening, handle straddling, or grasp. The added transition replays a recorded motion corridor; it does not infer object coordinates or support further approach, descent, closure, or sweeping.",
+  "validation": {
+    "valid": true,
+    "stage": "ok",
+    "issues": [],
+    "skill_sha256": "77480a89dc887bba14c4fed4bd7312f36beab67a0bb0f5ebe78415a3cdbf6322",
+    "ast_check": {
+      "compliant": true,
+      "issues": []
+    },
+    "probes_passed": 3,
+    "samples": [
+      {
+        "probe_id": "probe-initial",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      },
+      {
+        "probe_id": "probe-post-motion",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      },
+      {
+        "probe_id": "probe-partial-stationary-grip",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      }
+    ]
+  },
+  "disclaimer": "Model output is an unverified draft. Static AST and contract dry-run checks are neither simulator acceptance nor hardware safety approval."
+}

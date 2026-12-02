@@ -1,0 +1,71 @@
+{
+  "evidence": "Recorded start at tick 88 and native open endpoint. Rotated and shifted conditions are synthetic image perturbations. Same-incident development.",
+  "rows": [
+    {
+      "mode": "crossview",
+      "tick": 178,
+      "rotation": 0,
+      "translation_px": 0,
+      "matches_by_end": [
+        2,
+        1
+      ],
+      "supported": false
+    },
+    {
+      "mode": "crossview",
+      "tick": 178,
+      "rotation": 180,
+      "translation_px": 0,
+      "matches_by_end": [
+        0,
+        0
+      ],
+      "supported": false
+    },
+    {
+      "mode": "crossview",
+      "tick": 178,
+      "rotation": 0,
+      "translation_px": 15,
+      "matches_by_end": [
+        0,
+        0
+      ],
+      "supported": false
+    },
+    {
+      "mode": "raised",
+      "tick": 301,
+      "rotation": 0,
+      "translation_px": 0,
+      "matches_by_end": [
+        6,
+        2
+      ],
+      "supported": false
+    },
+    {
+      "mode": "raised",
+      "tick": 301,
+      "rotation": 180,
+      "translation_px": 0,
+      "matches_by_end": [
+        0,
+        0
+      ],
+      "supported": false
+    },
+    {
+      "mode": "raised",
+      "tick": 301,
+      "rotation": 0,
+      "translation_px": 15,
+      "matches_by_end": [
+        0,
+        0
+      ],
+      "supported": false
+    }
+  ]
+}

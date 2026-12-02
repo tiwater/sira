@@ -1,0 +1,152 @@
+[
+  {
+    "task": "sweep",
+    "layout": 10,
+    "mode": "dense",
+    "source_tick": 75,
+    "arm": "left",
+    "native_tick": 75,
+    "observed_opening": 0.17991822957992554,
+    "episode_id": "659ae54356fe4f89b4fc6773a601635f"
+  },
+  {
+    "task": "sweep",
+    "layout": 10,
+    "mode": "dense",
+    "source_tick": 210,
+    "arm": "right",
+    "native_tick": 210,
+    "observed_opening": 0.1031961590051651,
+    "episode_id": "659ae54356fe4f89b4fc6773a601635f"
+  },
+  {
+    "task": "sweep",
+    "layout": 10,
+    "mode": "esi-v2",
+    "source_tick": 75,
+    "arm": "left",
+    "native_tick": 61,
+    "observed_opening": 0.18057355284690857,
+    "episode_id": "a6c582785ed1479eaa6522c1b06ea6dd"
+  },
+  {
+    "task": "sweep",
+    "layout": 10,
+    "mode": "esi-v2",
+    "source_tick": 210,
+    "arm": "right",
+    "native_tick": 147,
+    "observed_opening": 0.104190394282341,
+    "episode_id": "a6c582785ed1479eaa6522c1b06ea6dd"
+  },
+  {
+    "task": "sweep",
+    "layout": 12,
+    "mode": "dense",
+    "source_tick": 75,
+    "arm": "left",
+    "native_tick": 75,
+    "observed_opening": 0.0,
+    "episode_id": "734a8e4bd05643d6b1e4d95dff084e8b"
+  },
+  {
+    "task": "sweep",
+    "layout": 12,
+    "mode": "dense",
+    "source_tick": 210,
+    "arm": "right",
+    "native_tick": 210,
+    "observed_opening": 0.0,
+    "episode_id": "734a8e4bd05643d6b1e4d95dff084e8b"
+  },
+  {
+    "task": "sweep",
+    "layout": 12,
+    "mode": "esi-v2",
+    "source_tick": 75,
+    "arm": "left",
+    "native_tick": 61,
+    "observed_opening": 0.0,
+    "episode_id": "a9d6a282b04d4b4699b2b798a6d9e78d"
+  },
+  {
+    "task": "sweep",
+    "layout": 12,
+    "mode": "esi-v2",
+    "source_tick": 210,
+    "arm": "right",
+    "native_tick": 147,
+    "observed_opening": 0.0,
+    "episode_id": "a9d6a282b04d4b4699b2b798a6d9e78d"
+  },
+  {
+    "task": "pack",
+    "layout": 10,
+    "mode": "dense",
+    "source_tick": 105,
+    "arm": "right",
+    "native_tick": 105,
+    "observed_opening": 0.207389235496521,
+    "episode_id": "859661f61797481fa6e033f4b32382c8"
+  },
+  {
+    "task": "pack",
+    "layout": 10,
+    "mode": "dense",
+    "source_tick": 255,
+    "arm": "right",
+    "native_tick": 255,
+    "observed_opening": 0.007857315242290497,
+    "episode_id": "859661f61797481fa6e033f4b32382c8"
+  },
+  {
+    "task": "pack",
+    "layout": 10,
+    "mode": "esi-v2",
+    "source_tick": 105,
+    "arm": "right",
+    "native_tick": 80,
+    "observed_opening": 0.20727671682834625,
+    "episode_id": "63f59641f23b47269470843c2ed94dc2"
+  },
+  {
+    "task": "pack",
+    "layout": 10,
+    "mode": "esi-v2",
+    "source_tick": 255,
+    "arm": "right",
+    "native_tick": 179,
+    "observed_opening": 0.007939429022371769,
+    "episode_id": "63f59641f23b47269470843c2ed94dc2"
+  },
+  {
+    "task": "pack",
+    "layout": 12,
+    "mode": "dense",
+    "source_tick": 105,
+    "arm": "right",
+    "native_tick": 105,
+    "observed_opening": 0.0,
+    "episode_id": "f266dfd29a8644eb81ccb499bbcbc36c"
+  },
+  {
+    "task": "pack",
+    "layout": 12,
+    "mode": "dense",
+    "source_tick": 255,
+    "arm": "right",
+    "native_tick": 255,
+    "observed_opening": 0.0,
+    "episode_id": "f266dfd29a8644eb81ccb499bbcbc36c"
+  },
+  {
+    "task": "pack",
+    "layout": 12,
+    "mode": "esi-v2",
+    "source_tick": 105,
+    "arm": "right",
+    "native_tick": 80,
+    "observed_opening": 0.0,
+    "episode_id": "07c04aa5ba2646dfbefaf964b70673d6"
+  }
+]

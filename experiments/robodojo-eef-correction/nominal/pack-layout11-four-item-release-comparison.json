@@ -1,0 +1,22 @@
+{
+  "scope": "Pack layout 11 simulator development. Offline placement design after an acknowledged pickup. The geometry screen cannot establish that an object stayed held, was deposited, or met the native task criterion.",
+  "source_frame": 899,
+  "source_view": "training demonstration 4 final visible shoe and carton",
+  "orientation_measurement": "Target direction from eyelets toward toe projected on the fitted carton-rim plane. Blurred landmarks and unknown object depth limit accuracy.",
+  "rigid_grasp_inferred_turn_degrees": -170.3391650868709,
+  "visible_final_direction_turn_degrees": -154.17079254914785,
+  "candidate_changes": [
+    "Use the visually measured final shoe direction",
+    "Recompute the heel-grasp offset for that direction",
+    "Use the low transit height and allow diagonal final descent"
+  ],
+  "screened_candidate": "pack-layout11-four-item-visual-rim.npz",
+  "source_sha256": {
+    "pack-shoe-placement-review.json": "9843df4a9b5679ac8e92db7f75c25dd260b39f0ea979ff08bd0c17b6d1b5e8f6",
+    "pack-layout11-lookahead-long-axis-registration.json": "86e9c87035e99b53d49a5edb54a9c9bc5027684d1c85ad6baaf22f8cb48b991c",
+    "pack-layout11-lookahead-scene-1098.json": "9fc6f8f7d3cef48b60a2d81852658852029704b2d30680f040d0a57f419115ef",
+    "pack-layout11-four-item-direct-design.json": "4a8145374dc9a0ce3d660d0bbe72aabeea9b91028d6091ad16f48ac012f0e341",
+    "pack-layout11-four-item-visual-rim-design.json": "fa37404f29aa69e836252fab8b4f5ad2a245750830fbe6d02f8cc3d4c3b332b5",
+    "pack-layout11-four-item-visual-screen.json": "076eb6a5d537074869aa12b0cc0d5bb3bd96ffe4d34911cc6fde06f31229aaa3"
+  }
+}

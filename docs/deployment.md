@@ -1,7 +1,7 @@
 # Deployment contract
 
-The package distribution is `tiwater-trax`; the Python namespace is `craft`.
-Only GitHub wheel/sdist releases are planned for this bootstrap; no PyPI upload
+The package distribution is `tiwater-trax`; the Python namespace is `trax` (optional web console: `trax-console`, CLI `trax-ui`).
+Only GitHub wheel/sdist releases are planned for this release (`v0.3.0`); no PyPI upload
 is implied. Install into an isolated virtual environment.
 
 Codex generation inherits the CLI-owned login, uses an empty temporary working
@@ -16,7 +16,7 @@ A ticos-edge adapter should provide the existing EvidenceScene observation
 snapshot and existing blind actuator commands through Adapter. Keep machine
 calibration and credentials outside the package. Do not change the production
 pose owner. Compare held-out recordings and physical task outcomes before a
-cutover. v0.1.0 has no installed live edge adapter and no oven driver.
+cutover. `v0.3.0` ships simulator drivers (`mujoco_so101`, `mujoco_cafe`) and an HTTP host bridge (`http`), with no installed physical live edge adapter or physical oven driver.
 
 Required real oven contract: door state, occupancy identity, heat-cycle identity,
 timer/completion evidence, permitted tools, temperature handling conditions,

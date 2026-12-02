@@ -1,0 +1,30 @@
+{
+  "episode": "ee1311bddcc3495e9caea0a5f42fcb0f",
+  "reference": "25c289c6882f493d8596265b7265728a",
+  "identical_executed_commands": 1215,
+  "command_sha256": "fc5ee53ea162026094303a02bac440bcba3a9fdc30c1e2a41149c0cb03dd3cbe",
+  "review_counts": {
+    "moved": 3,
+    "reference": 1,
+    "stationary": 48
+  },
+  "review_latency_ms": {
+    "median": 38.59679899960611,
+    "p95": 39.97397719940636,
+    "max": 40.91657400022086
+  },
+  "review_seconds_total": 2.007378839994999,
+  "final_review": {
+    "episode_id": "ee1311bddcc3495e9caea0a5f42fcb0f",
+    "tick": 1215,
+    "elapsed_seconds": 0.04022667800018098,
+    "decision": {
+      "continue": false,
+      "evidence": "moved",
+      "consecutive_displaced": 3
+    }
+  },
+  "release_checks": [],
+  "native_score": null,
+  "disposition": "observation_review_handoff"
+}

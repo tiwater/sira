@@ -103,14 +103,17 @@ def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -
         calls["n"] += 1
         assert "DYNAMICALLY DISCOVERED MCP TOOLS" in prompt
         if calls["n"] == 1:
+            assert "earliest uncertain prerequisite" in prompt
             assert "Exploration Round 1/2" in prompt
             return {"raw_output": f"```python\n{probe_r1}```", "source": probe_r1, "model": "mock-llm", "wall_s": 0.04}
         if calls["n"] == 2:
             assert "Exploration Round 2/2" in prompt
             return {"raw_output": f"```python\n{probe_r2}```", "source": probe_r2, "model": "mock-llm", "wall_s": 0.04}
         if calls["n"] == 3:
+            assert "branch on the observed result" in prompt
             assert "STAGE-1 EMPIRICAL EXPLORATION FINDINGS" in prompt
             return {"raw_output": f"```python\n{bad_policy}```", "source": bad_policy, "model": "mock-llm", "wall_s": 0.05}
+        assert "CURRENT OBSERVATION" in prompt and "branch on the observed result" in prompt
         assert "unreconciled_unknown_ack" in prompt
         return {"raw_output": f"```python\n{good_policy}```", "source": good_policy, "model": "mock-llm", "wall_s": 0.05}
 

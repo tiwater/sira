@@ -1,0 +1,103 @@
+{
+  "evidence_source": "simulator",
+  "task": "sweep_blocks",
+  "layout_id": 10,
+  "instruction": "Pick up the broom, hand it over to the right hand, then use the dustpan to sweep the blocks.",
+  "control_dt": 0.04,
+  "max_episode_steps": 1000,
+  "pi05_inference_calls": 0,
+  "skill_sha256": "8486464919f25957425156e8cab3545baacc06831f30de4cde2209502e4ed852",
+  "layout_sha256": "b72372c607789d99c6cf9cfddfe3d41c9f99f62a8a26764b053880a15340c093",
+  "sampled_actions": [
+    {
+      "decision": 19,
+      "receipt_sha256": "4e24e91643b0a1e7dde0dfff18f0ba8dc11b0ce5568e8d3850b749232fc62ebf",
+      "start_tick": 49,
+      "end_tick": 59,
+      "executed_steps": 10,
+      "status": "targets_reached_not_grasp_verified",
+      "final_errors": {
+        "left": {
+          "position_m": 9.902819206847348e-07,
+          "angle_rad": 3.338936320581593e-06
+        },
+        "right": {
+          "position_m": 1.360181162855428e-07,
+          "angle_rad": 8.474359535915693e-07
+        }
+      },
+      "left_target": {
+        "position": [
+          -0.08611831564837885,
+          -0.14771080573616885,
+          0.9244233516598255
+        ],
+        "quaternion_wxyz": [
+          0.4254904086214839,
+          -0.6081838273059901,
+          0.30125595518274106,
+          0.5985943483207095
+        ],
+        "gripper_closed": true
+      },
+      "last_grip_intent": {
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "decision": 27,
+      "receipt_sha256": "ea850823cb2f70aef1ba76fbaadd2009735d25848af5a8470cdb927dca59c1af",
+      "start_tick": 95,
+      "end_tick": 101,
+      "executed_steps": 6,
+      "status": "targets_reached_not_grasp_verified",
+      "final_errors": {
+        "left": {
+          "position_m": 1.649618053476555e-07,
+          "angle_rad": 5.713555794414146e-07
+        },
+        "right": {
+          "position_m": 3.087616641960217e-06,
+          "angle_rad": 1.035304964756618e-05
+        }
+      },
+      "left_target": {
+        "position": [
+          -0.10357534048631521,
+          -0.20239733226108717,
+          1.0384285646392988
+        ],
+        "quaternion_wxyz": [
+          0.7411560436865176,
+          -0.52782656125341,
+          0.18836073293500458,
+          0.3696039426609749
+        ],
+        "gripper_closed": true
+      },
+      "last_grip_intent": {
+        "left": true,
+        "right": false
+      }
+    }
+  ],
+  "observations": [
+    {
+      "tick": 0,
+      "image": "tick-000.png",
+      "sha256": "1784523438e67707a65bc15975cb3d6aa9322aa496bcc0bb4b9cddbbe4e2cd2a"
+    },
+    {
+      "tick": 59,
+      "image": "tick-059.png",
+      "sha256": "c9ce6aae9801c45fa1cc4af0c709e57083416778d47550e8e76c8535d20baf34"
+    },
+    {
+      "tick": 101,
+      "image": "tick-101.png",
+      "sha256": "a0388e1e3c8cb37ccc9ee41b73e8c764bd1016a31d292ad236786435edcb8abf"
+    }
+  ],
+  "interpretation": "The commanded left tool-link height increased by 0.114 m between the two sampled receipts. The broom remained on the table in the head image at tick 101. Visual assessment of first acquisition, separate from native terminal score."
+}

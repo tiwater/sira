@@ -1,0 +1,373 @@
+{
+  "evidence": "Retrospective fixed-region color-component measurements from the native compressed camera video, rescaled to the original 640 by 480. The light broom-head backing and cyan target are tracked separately. Partial occlusion can shift the visible center. Bright backing does not localize the bristle tip or prove contact.",
+  "rows": [
+    {
+      "run": "original",
+      "tick": 745,
+      "head_center": [
+        484.23202614379085,
+        194.7549019607843
+      ],
+      "head_area": 306,
+      "target": {
+        "center": [
+          447.3524590163934,
+          230.6311475409836
+        ],
+        "area": 122
+      }
+    },
+    {
+      "run": "original",
+      "tick": 746,
+      "head_center": [
+        477.62582781456956,
+        198.68211920529802
+      ],
+      "head_area": 302,
+      "target": {
+        "center": [
+          447.41129032258067,
+          230.53225806451613
+        ],
+        "area": 124
+      }
+    },
+    {
+      "run": "original",
+      "tick": 747,
+      "head_center": [
+        469.64686468646863,
+        202.1947194719472
+      ],
+      "head_area": 303,
+      "target": {
+        "center": [
+          447.41129032258067,
+          230.53225806451613
+        ],
+        "area": 124
+      }
+    },
+    {
+      "run": "original",
+      "tick": 748,
+      "head_center": [
+        468.0352564102564,
+        202.67628205128204
+      ],
+      "head_area": 312,
+      "target": {
+        "center": [
+          447.448,
+          230.552
+        ],
+        "area": 125
+      }
+    },
+    {
+      "run": "original",
+      "tick": 749,
+      "head_center": [
+        467.94249201277955,
+        202.66773162939296
+      ],
+      "head_area": 313,
+      "target": {
+        "center": [
+          447.448,
+          230.552
+        ],
+        "area": 125
+      }
+    },
+    {
+      "run": "original",
+      "tick": 750,
+      "head_center": [
+        467.7452830188679,
+        202.4811320754717
+      ],
+      "head_area": 318,
+      "target": {
+        "center": [
+          447.5,
+          230.50746268656718
+        ],
+        "area": 134
+      }
+    },
+    {
+      "run": "original",
+      "tick": 751,
+      "head_center": [
+        463.31935483870967,
+        204.05806451612904
+      ],
+      "head_area": 310,
+      "target": {
+        "center": [
+          447.5,
+          230.50746268656718
+        ],
+        "area": 134
+      }
+    },
+    {
+      "run": "original",
+      "tick": 752,
+      "head_center": [
+        450.44956772334297,
+        207.13832853025937
+      ],
+      "head_area": 347,
+      "target": {
+        "center": [
+          443.1404958677686,
+          230.6776859504132
+        ],
+        "area": 121
+      }
+    },
+    {
+      "run": "original",
+      "tick": 753,
+      "head_center": [
+        443.2156334231806,
+        208.43396226415095
+      ],
+      "head_area": 371,
+      "target": {
+        "center": [
+          423.46153846153845,
+          230.13846153846154
+        ],
+        "area": 130
+      }
+    },
+    {
+      "run": "original",
+      "tick": 754,
+      "head_center": [
+        442.3351498637602,
+        209.0217983651226
+      ],
+      "head_area": 367,
+      "target": {
+        "center": [
+          402.53913043478263,
+          231.3913043478261
+        ],
+        "area": 115
+      }
+    },
+    {
+      "run": "original",
+      "tick": 755,
+      "head_center": [
+        442.2330623306233,
+        209.07046070460706
+      ],
+      "head_area": 369,
+      "target": null
+    },
+    {
+      "run": "original",
+      "tick": 756,
+      "head_center": [
+        442.16711590296495,
+        209.01617250673854
+      ],
+      "head_area": 371,
+      "target": null
+    },
+    {
+      "run": "original",
+      "tick": 757,
+      "head_center": [
+        436.04709141274236,
+        210.98891966759004
+      ],
+      "head_area": 361,
+      "target": null
+    },
+    {
+      "run": "paired",
+      "tick": 805,
+      "head_center": [
+        457.5893271461717,
+        190.15313225058006
+      ],
+      "head_area": 431,
+      "target": {
+        "center": [
+          447.3089430894309,
+          230.53658536585365
+        ],
+        "area": 123
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 806,
+      "head_center": [
+        454.5474452554745,
+        194.95863746958636
+      ],
+      "head_area": 411,
+      "target": {
+        "center": [
+          447.25,
+          230.75
+        ],
+        "area": 120
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 807,
+      "head_center": [
+        452.2,
+        199.20759493670886
+      ],
+      "head_area": 395,
+      "target": {
+        "center": [
+          446.27,
+          231.2
+        ],
+        "area": 100
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 808,
+      "head_center": [
+        450.65671641791045,
+        201.94776119402985
+      ],
+      "head_area": 402,
+      "target": {
+        "center": [
+          445.5853658536585,
+          231.09756097560975
+        ],
+        "area": 82
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 809,
+      "head_center": [
+        449.3910891089109,
+        203.78960396039605
+      ],
+      "head_area": 404,
+      "target": {
+        "center": [
+          445.2307692307692,
+          230.18461538461537
+        ],
+        "area": 65
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 810,
+      "head_center": [
+        448.90570719602977,
+        204.8411910669975
+      ],
+      "head_area": 403,
+      "target": {
+        "center": [
+          445.1864406779661,
+          229.6271186440678
+        ],
+        "area": 59
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 811,
+      "head_center": [
+        448.45137157107234,
+        205.34663341645884
+      ],
+      "head_area": 401,
+      "target": {
+        "center": [
+          444.7719298245614,
+          230.35087719298247
+        ],
+        "area": 57
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 812,
+      "head_center": [
+        448.55086848635233,
+        205.47642679900744
+      ],
+      "head_area": 403,
+      "target": {
+        "center": [
+          444.80357142857144,
+          230.26785714285714
+        ],
+        "area": 56
+      }
+    },
+    {
+      "run": "paired",
+      "tick": 813,
+      "head_center": [
+        443.3367609254499,
+        207.03856041131104
+      ],
+      "head_area": 389,
+      "target": null
+    },
+    {
+      "run": "paired",
+      "tick": 814,
+      "head_center": [
+        442.7040816326531,
+        207.17857142857144
+      ],
+      "head_area": 392,
+      "target": null
+    },
+    {
+      "run": "paired",
+      "tick": 815,
+      "head_center": [
+        442.7040816326531,
+        207.17857142857144
+      ],
+      "head_area": 392,
+      "target": null
+    },
+    {
+      "run": "paired",
+      "tick": 816,
+      "head_center": [
+        442.7040816326531,
+        207.17857142857144
+      ],
+      "head_area": 392,
+      "target": null
+    },
+    {
+      "run": "paired",
+      "tick": 817,
+      "head_center": [
+        436.21065989847716,
+        209.08375634517768
+      ],
+      "head_area": 394,
+      "target": null
+    }
+  ]
+}

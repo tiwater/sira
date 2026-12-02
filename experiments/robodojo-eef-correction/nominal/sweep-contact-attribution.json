@@ -1,0 +1,2317 @@
+{
+  "evidence": "Read-only native PhysX evaluator in separate fresh truncated development replays; each used the exact command prefix of the corresponding scored run. Actor nearest far-cyan reset RGB center under calibrated projection. World-frame reported normal impulse excludes friction. Sleep flags are retained; absent reports alone do not verify zero forces.",
+  "original": {
+    "episode": "8b43ff4bd39f44acb29560846ff51423",
+    "source_episode": "18ecfc776a774bad80e7b64127c85f86",
+    "subject": "/World/envs/env_0/rigid/small_cube/small_cube_5_4",
+    "reset_projection_px": [
+      448.1011193573651,
+      231.32334114627102
+    ],
+    "subject_match_to_rgb_px": 0.8291735155338572,
+    "sampled_state_max_abs_difference": 0.0017865076661109924,
+    "full_state_samples": 8,
+    "rgb_checks": [
+      {
+        "tick": 0,
+        "mae": 0.7134939236111111
+      },
+      {
+        "tick": 741,
+        "mae": 0.9303016493055556
+      },
+      {
+        "tick": 742,
+        "mae": 0.927861328125
+      },
+      {
+        "tick": 745,
+        "mae": 0.8710460069444445
+      },
+      {
+        "tick": 750,
+        "mae": 0.9655837673611111
+      },
+      {
+        "tick": 755,
+        "mae": 1.1202495659722222
+      },
+      {
+        "tick": 760,
+        "mae": 1.0310177951388888
+      },
+      {
+        "tick": 765,
+        "mae": 0.9958441840277777
+      }
+    ],
+    "raw_sha256": "24909348d3e725e4e2908ae6450bb4a42c43c23e88356d65a5fff40257eff0c7",
+    "windows": [
+      {
+        "tick": 742,
+        "nominal_tick": 742,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 743,
+        "nominal_tick": 743,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 744,
+        "nominal_tick": 744,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 745,
+        "nominal_tick": 745,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 746,
+        "nominal_tick": 746,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 747,
+        "nominal_tick": 747,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 748,
+        "nominal_tick": 748,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 749,
+        "nominal_tick": 749,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 750,
+        "nominal_tick": 750,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 751,
+        "nominal_tick": 751,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 752,
+        "nominal_tick": 752,
+        "position_m": [
+          0.2687036693096161,
+          -0.08102790266275406,
+          0.7746248841285706
+        ],
+        "projected_center": [
+          443.59829454067847,
+          231.62350232665835
+        ],
+        "displacement_mm": [
+          -9.959578514099121,
+          -0.7667616009712219,
+          -0.00011920928955078125
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {
+          "/World/envs/env_0/rigid/broom/broom_0_2": [
+            -0.04124610495637171,
+            -0.013130868785083294,
+            -0.011005549909896217
+          ]
+        }
+      },
+      {
+        "tick": 753,
+        "nominal_tick": 753,
+        "position_m": [
+          0.22809095680713654,
+          -0.08371791243553162,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          425.1430413975117,
+          232.67933172855442
+        ],
+        "displacement_mm": [
+          -40.61271250247955,
+          -2.6900097727775574,
+          0.00011920928955078125
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {
+          "/World/envs/env_0/rigid/broom/broom_0_2": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "tick": 754,
+        "nominal_tick": 754,
+        "position_m": [
+          0.1887449324131012,
+          -0.08629671484231949,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          407.18556365184355,
+          233.69581475859638
+        ],
+        "displacement_mm": [
+          -39.34602439403534,
+          -2.5788024067878723,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 755,
+        "nominal_tick": 755,
+        "position_m": [
+          0.15098828077316284,
+          -0.08877377212047577,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          389.8836684600633,
+          234.67615786897363
+        ],
+        "displacement_mm": [
+          -37.756651639938354,
+          -2.4770572781562805,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 756,
+        "nominal_tick": 756,
+        "position_m": [
+          0.11512668430805206,
+          -0.09115882962942123,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          373.38769763816845,
+          235.62378355266304
+        ],
+        "displacement_mm": [
+          -35.86159646511078,
+          -2.385057508945465,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 757,
+        "nominal_tick": 757,
+        "position_m": [
+          0.08147424459457397,
+          -0.09343884140253067,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          357.8515002228,
+          236.53307971317327
+        ],
+        "displacement_mm": [
+          -33.65243971347809,
+          -2.280011773109436,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 758,
+        "nominal_tick": 758,
+        "position_m": [
+          0.07434100657701492,
+          -0.09778399020433426,
+          0.77689528465271
+        ],
+        "projected_center": [
+          354.76954742789763,
+          237.73885189139207
+        ],
+        "displacement_mm": [
+          -7.1332380175590515,
+          -4.345148801803589,
+          2.2702813148498535
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {
+          "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1": [
+            0.028770538396202028,
+            -0.006623933026276063,
+            0.0044693599120364524
+          ]
+        }
+      },
+      {
+        "tick": 759,
+        "nominal_tick": 759,
+        "position_m": [
+          0.0767727792263031,
+          -0.10220995545387268,
+          0.7764139771461487
+        ],
+        "projected_center": [
+          356.01189102455584,
+          239.64307240075584
+        ],
+        "displacement_mm": [
+          2.4317726492881775,
+          -4.425965249538422,
+          -0.4813075065612793
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 760,
+        "nominal_tick": 760,
+        "position_m": [
+          0.07951463013887405,
+          -0.10528647154569626,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          357.2973437800373,
+          241.3123921337715
+        ],
+        "displacement_mm": [
+          2.7418509125709534,
+          -3.076516091823578,
+          -1.7889738082885742
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 761,
+        "nominal_tick": 761,
+        "position_m": [
+          0.08081591129302979,
+          -0.10626623034477234,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          357.9379815174271,
+          241.7117550150313
+        ],
+        "displacement_mm": [
+          1.3012811541557312,
+          -0.9797587990760803,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 762,
+        "nominal_tick": 762,
+        "position_m": [
+          0.08120179921388626,
+          -0.10654471814632416,
+          0.7746545672416687
+        ],
+        "projected_center": [
+          358.12937220676866,
+          241.81852187489395
+        ],
+        "displacement_mm": [
+          0.38588792085647583,
+          -0.27848780155181885,
+          0.02956390380859375
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 763,
+        "nominal_tick": 763,
+        "position_m": [
+          0.08124005794525146,
+          -0.10655190050601959,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          358.14596871276825,
+          241.8283180824766
+        ],
+        "displacement_mm": [
+          0.03825873136520386,
+          -0.00718235969543457,
+          -0.02956390380859375
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 764,
+        "nominal_tick": 764,
+        "position_m": [
+          0.08124005794525146,
+          -0.10655193775892258,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          358.1459698706521,
+          241.82833328645697
+        ],
+        "displacement_mm": [
+          0.0,
+          -3.725290298461914e-05,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 765,
+        "nominal_tick": 765,
+        "position_m": [
+          0.08124005794525146,
+          -0.10655190050601959,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          358.14596871276825,
+          241.8283180824766
+        ],
+        "displacement_mm": [
+          0.0,
+          3.725290298461914e-05,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      }
+    ],
+    "non_table_contacts": [
+      {
+        "tick": 752,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.028951555490493774,
+          -0.009193114005029202,
+          -0.007604820653796196
+        ],
+        "contact_pos_m": [
+          0.2922174036502838,
+          -0.07939338684082031,
+          0.7842422723770142
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.29265129566192627,
+          -0.0792556181550026,
+          0.7824395895004272
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0036934821400791407,
+          -0.0011728075332939625,
+          -0.0009701817762106657
+        ],
+        "contact_pos_m": [
+          0.2922174036502838,
+          -0.07939338684082031,
+          0.7842422723770142
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.29265129566192627,
+          -0.0792556181550026,
+          0.7824395895004272
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 9,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0027045980095863342,
+          -0.0008677057921886444,
+          -0.0007644601864740252
+        ],
+        "contact_pos_m": [
+          0.28972890973091125,
+          -0.08021280169487,
+          0.7843770980834961
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 9,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2901880443096161,
+          -0.08005815744400024,
+          0.7825918793678284
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 9,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.00047197213280014694,
+          -0.00015142100164666772,
+          -0.00013340388250071555
+        ],
+        "contact_pos_m": [
+          0.28972890973091125,
+          -0.08021280169487,
+          0.7843770980834961
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 9,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2901880443096161,
+          -0.08005815744400024,
+          0.7825918793678284
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 10,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.004249866120517254,
+          -0.001367777120321989,
+          -0.0012007931945845485
+        ],
+        "contact_pos_m": [
+          0.28625917434692383,
+          -0.081252321600914,
+          0.7843042016029358
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 10,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28672394156455994,
+          -0.08110051602125168,
+          0.7825015783309937
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 10,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0011746310628950596,
+          -0.00037804333260282874,
+          -0.0003318902163300663
+        ],
+        "contact_pos_m": [
+          0.28625917434692383,
+          -0.081252321600914,
+          0.7843042016029358
+        ]
+      },
+      {
+        "tick": 752,
+        "substep": 10,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28672394156455994,
+          -0.08110051602125168,
+          0.7825015783309937
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2822628915309906,
+          -0.08253009617328644,
+          0.7842599749565125
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28139767050743103,
+          -0.07999541610479355,
+          0.784514307975769
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28277352452278137,
+          -0.08236110955476761,
+          0.7822286486625671
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2822628915309906,
+          -0.08253009617328644,
+          0.7842599749565125
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28139767050743103,
+          -0.07999541610479355,
+          0.784514307975769
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 1,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.28277352452278137,
+          -0.08236110955476761,
+          0.7822286486625671
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27854621410369873,
+          -0.08366537094116211,
+          0.784406840801239
+        ]
+      },
+      {
+        "tick": 753,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27854621410369873,
+          -0.08366537094116211,
+          0.784406840801239
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0004310909425839782,
+          -9.925144695444033e-05,
+          6.69678338454105e-05
+        ],
+        "contact_pos_m": [
+          0.059807971119880676,
+          -0.09191876649856567,
+          0.7710137367248535
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05945788323879242,
+          -0.09183815121650696,
+          0.7733283042907715
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.02833944745361805,
+          -0.006524681579321623,
+          0.004402392078191042
+        ],
+        "contact_pos_m": [
+          0.059807971119880676,
+          -0.09191876649856567,
+          0.7710137367248535
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05945788323879242,
+          -0.09183815121650696,
+          0.7733283042907715
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05967838317155838,
+          -0.09197792410850525,
+          0.7708224058151245
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059301264584064484,
+          -0.09201811254024506,
+          0.7731444239616394
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05967838317155838,
+          -0.09197792410850525,
+          0.7708224058151245
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059301264584064484,
+          -0.09201811254024506,
+          0.7731444239616394
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059838175773620605,
+          -0.09156946837902069,
+          0.7710355520248413
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05944359302520752,
+          -0.09167397022247314,
+          0.7733613848686218
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059838175773620605,
+          -0.09156946837902069,
+          0.7710355520248413
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05944359302520752,
+          -0.09167397022247314,
+          0.7733613848686218
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059941500425338745,
+          -0.09118954837322235,
+          0.7710612416267395
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05953483283519745,
+          -0.09134361892938614,
+          0.7733899354934692
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.059941500425338745,
+          -0.09118954837322235,
+          0.7710612416267395
+        ]
+      },
+      {
+        "tick": 758,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+        "collider": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "contact_pos_m": [
+          0.05953483283519745,
+          -0.09134361892938614,
+          0.7733899354934692
+        ]
+      }
+    ]
+  },
+  "earlier": {
+    "episode": "2466743b922b4ae9ac8ce77beffdbf79",
+    "source_episode": "7ee13d9563454f5eb7e9fc0e0e455beb",
+    "subject": "/World/envs/env_0/rigid/small_cube/small_cube_5_4",
+    "reset_projection_px": [
+      448.1011193573651,
+      231.32334114627102
+    ],
+    "subject_match_to_rgb_px": 0.8291735155338572,
+    "sampled_state_max_abs_difference": 0.006800554692745209,
+    "full_state_samples": 8,
+    "rgb_checks": [
+      {
+        "tick": 0,
+        "mae": 0.4235698784722222
+      },
+      {
+        "tick": 810,
+        "mae": 0.9662250434027778
+      },
+      {
+        "tick": 830,
+        "mae": 0.8187782118055555
+      }
+    ],
+    "raw_sha256": "b4accbf3d3971305c2a5d1b08675aeb5519f99e86059d2482abda6efda0e943a",
+    "windows": [
+      {
+        "tick": 811,
+        "nominal_tick": 742,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 812,
+        "nominal_tick": 743,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 813,
+        "nominal_tick": 744,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 814,
+        "nominal_tick": 745,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 815,
+        "nominal_tick": 746,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 816,
+        "nominal_tick": 747,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 817,
+        "nominal_tick": 748,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 818,
+        "nominal_tick": 749,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 819,
+        "nominal_tick": 750,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 820,
+        "nominal_tick": 751,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 821,
+        "nominal_tick": 752,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 822,
+        "nominal_tick": 753,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {
+          "/World/envs/env_0/rigid/broom/broom_0_2": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "tick": 823,
+        "nominal_tick": 754,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 824,
+        "nominal_tick": 755,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 825,
+        "nominal_tick": 756,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 826,
+        "nominal_tick": 757,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 827,
+        "nominal_tick": 758,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 828,
+        "nominal_tick": 759,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 829,
+        "nominal_tick": 760,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 830,
+        "nominal_tick": 761,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 831,
+        "nominal_tick": 762,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 832,
+        "nominal_tick": 763,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 833,
+        "nominal_tick": 764,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      },
+      {
+        "tick": 834,
+        "nominal_tick": 765,
+        "position_m": [
+          0.2786632478237152,
+          -0.08026114106178284,
+          0.7746250033378601
+        ],
+        "projected_center": [
+          448.1011193573651,
+          231.32334114627102
+        ],
+        "displacement_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sleeping": false,
+        "normal_impulse_by_partner_Ns": {}
+      }
+    ],
+    "non_table_contacts": [
+      {
+        "tick": 822,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2764526903629303,
+          -0.08388569205999374,
+          0.7853288650512695
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2735282778739929,
+          -0.07556228339672089,
+          0.7850875854492188
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2764526903629303,
+          -0.08388569205999374,
+          0.7853288650512695
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 2,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2735282778739929,
+          -0.07556228339672089,
+          0.7850875854492188
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27467629313468933,
+          -0.0843372792005539,
+          0.7850984334945679
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27167069911956787,
+          -0.07604330033063889,
+          0.7848418951034546
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2722780108451843,
+          -0.07779976725578308,
+          0.7852311730384827
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27467629313468933,
+          -0.0843372792005539,
+          0.7850984334945679
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27167069911956787,
+          -0.07604330033063889,
+          0.7848418951034546
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 3,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2722780108451843,
+          -0.07779976725578308,
+          0.7852311730384827
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2735006809234619,
+          -0.08470222353935242,
+          0.784961462020874
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27045366168022156,
+          -0.07642368972301483,
+          0.784695029258728
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2710696756839752,
+          -0.07817665487527847,
+          0.7850863933563232
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2735006809234619,
+          -0.08470222353935242,
+          0.784961462020874
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27045366168022156,
+          -0.07642368972301483,
+          0.784695029258728
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 4,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2710696756839752,
+          -0.07817665487527847,
+          0.7850863933563232
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27269238233566284,
+          -0.08501482009887695,
+          0.7849422693252563
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26965242624282837,
+          -0.07673367112874985,
+          0.7846764326095581
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2702672779560089,
+          -0.07848706841468811,
+          0.7850676774978638
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27269238233566284,
+          -0.08501482009887695,
+          0.7849422693252563
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26965242624282837,
+          -0.07673367112874985,
+          0.7846764326095581
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 5,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2702672779560089,
+          -0.07848706841468811,
+          0.7850676774978638
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2720169425010681,
+          -0.08524700999259949,
+          0.7850207686424255
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2690107524394989,
+          -0.07695326209068298,
+          0.7847636938095093
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26961833238601685,
+          -0.07870960980653763,
+          0.7851530909538269
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2720169425010681,
+          -0.08524700999259949,
+          0.7850207686424255
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2690107524394989,
+          -0.07695326209068298,
+          0.7847636938095093
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 6,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26961833238601685,
+          -0.07870960980653763,
+          0.7851530909538269
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27127861976623535,
+          -0.08543038368225098,
+          0.7851706743240356
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2689121961593628,
+          -0.07888151705265045,
+          0.7853156924247742
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2685868740081787,
+          -0.07714691013097763,
+          0.7850714325904846
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2683962285518646,
+          -0.07736384123563766,
+          0.7849829196929932
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27127861976623535,
+          -0.08543038368225098,
+          0.7851706743240356
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2689121961593628,
+          -0.07888151705265045,
+          0.7853156924247742
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2685868740081787,
+          -0.07714691013097763,
+          0.7850714325904846
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 7,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.2683962285518646,
+          -0.07736384123563766,
+          0.7849829196929932
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27012258768081665,
+          -0.0855693444609642,
+          0.785347580909729
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27015620470046997,
+          -0.08559887111186981,
+          0.785346269607544
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26755577325820923,
+          -0.07832033187150955,
+          0.7853305339813232
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27012258768081665,
+          -0.0855693444609642,
+          0.785347580909729
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.27015620470046997,
+          -0.08559887111186981,
+          0.785346269607544
+        ]
+      },
+      {
+        "tick": 822,
+        "substep": 8,
+        "other": "/World/envs/env_0/rigid/broom/broom_0_2",
+        "collider": "/World/envs/env_0/rigid/broom/broom_0_2/collision/model",
+        "impulse_Ns": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "contact_pos_m": [
+          0.26755577325820923,
+          -0.07832033187150955,
+          0.7853305339813232
+        ]
+      }
+    ]
+  }
+}

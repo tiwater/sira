@@ -1,0 +1,22 @@
+{
+  "layout": 13,
+  "evidence": "Native simulator development. Preserve original schedules and native horizon. An early return is an unresolved task even if no native score is issued. No VLA or model calls.",
+  "exposure": "previously examined paired layout",
+  "baseline": "previous pan translation with identical broom registration",
+  "reviews": [
+    "donor holding broom at 100",
+    "receiver holding broom at 250",
+    "pan moves with closed left hand at 500 and 700 with broom retained",
+    "full native evaluation"
+  ],
+  "phase_tick": 300,
+  "peer_gap_interval": [
+    0.065,
+    0.16
+  ],
+  "references": {
+    "sweep-instance-acquisition-reference.npz": "bc36927e813c7e850b32344df49937cec6b1b68030f25f41bebf094434455e1d",
+    "sweep-pan-phase-reference.npz": "6b3728e813f8225bcc4bd61138affa86e329554f45ca10e5a3bf29e18da61ce2"
+  },
+  "skill_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5"
+}

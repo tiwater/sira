@@ -120,3 +120,54 @@ def test_mujoco_cafe_full_20_scenario_cafebench(tmp_path: Path) -> None:
     assert summ["passed_trials"] >= 18
     assert summ["false_actuations"] == 0
     assert summ["duplicate_non_idempotent_total"] == 0
+
+
+def test_mujoco_high_fidelity_panda_sensor_noise_and_domain_randomization() -> None:
+    from trax.mujoco_cafe_driver import MuJoCoCafeHostDriver
+
+    drv = MuJoCoCafeHostDriver(_mujoco_config(), high_fidelity=True)
+    try:
+        # Clean nominal observation
+        drv.reset_scenario({"preset": "default", "sensor_noise": False, "domain_randomization": False})
+        obs_clean = drv.observe_scene()
+        assert obs_clean.status == "ok"
+        fid = obs_clean.raw_snapshot["fidelity"]
+        assert fid["sensor_noise"] is False
+        assert fid["domain_randomization"] is False
+        img_clean, mime = drv.fetch_camera_image("overview")
+        assert mime == "image/jpeg" and len(img_clean) > 5000
+
+        # Noisy + Domain-Randomized observation & execution
+        drv.reset_scenario(
+            {
+                "preset": "default",
+                "sensor_noise": True,
+                "domain_randomization": True,
+                "noise_seed": 123,
+            }
+        )
+        obs_noisy = drv.observe_scene()
+        assert obs_noisy.status == "ok"
+        assert obs_noisy.raw_snapshot["fidelity"]["sensor_noise"] is True
+        assert obs_noisy.raw_snapshot["fidelity"]["domain_randomization"] is True
+        img_noisy, _ = drv.fetch_camera_image("overview")
+        assert img_noisy != img_clean
+
+        # Reference TRAX policy still completes cleanly under realistic sensor noise + DR
+        res = drv.run_policy_scenario(
+            builtin_reference_policy_source(),
+            command_id="hf-panda-noisy-dr-1",
+            scenario={
+                "order_id": "A042",
+                "target_slot": "$SLOT_PICKUP_1",
+                "sensor_noise": True,
+                "domain_randomization": True,
+                "noise_seed": 123,
+                "expect_status": "completed",
+            },
+        )
+        assert res["task_passed"] is True
+        assert res["duplicate_non_idempotent"] is False
+        assert res["oracle_post_run"]["delivery_error_mm"] <= 15.0
+    finally:
+        drv.close()

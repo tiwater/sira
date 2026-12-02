@@ -1,0 +1,109 @@
+{
+  "evidence": "Exploratory recorded-RGB screen of the six separately annotated numbered training demos after the selected donor. Every third frame in the longest two-grip interval. Transfer terminal lip by patch registration. A unique cyan component near the finite opening is observed outside and then inside twice within 18 source frames, with maximum endpoint drift of three pixels. Identity through occlusion and final deposit are not guaranteed. Absence of a transition is inconclusive.",
+  "rows": [
+    {
+      "file": "episode_0000007.hdf5",
+      "sampled_frames": 80,
+      "registered": 0,
+      "unique_nearby": 0,
+      "transitions": []
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "sampled_frames": 89,
+      "registered": 25,
+      "unique_nearby": 25,
+      "transitions": []
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "sampled_frames": 107,
+      "registered": 0,
+      "unique_nearby": 0,
+      "transitions": []
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "sampled_frames": 98,
+      "registered": 27,
+      "unique_nearby": 0,
+      "transitions": []
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "sampled_frames": 179,
+      "registered": 130,
+      "unique_nearby": 76,
+      "transitions": [
+        {
+          "before": {
+            "frame": 597,
+            "center": [
+              386.3818181818182,
+              219.8181818181818
+            ],
+            "rim": [
+              [
+                359.62007992554885,
+                198.89981934636234
+              ],
+              [
+                411.85202824765975,
+                254.83237532161823
+              ]
+            ],
+            "distance_px": 5.282281053304542,
+            "width_px": 13
+          },
+          "after": [
+            {
+              "frame": 612,
+              "center": [
+                361.56410256410254,
+                229.14102564102564
+              ],
+              "rim": [
+                [
+                  359.3910547785548,
+                  197.92744755244755
+                ],
+                [
+                  410.9636363636364,
+                  255.83368298368293
+                ]
+              ],
+              "distance_px": -19.136974284129625,
+              "width_px": 11
+            },
+            {
+              "frame": 615,
+              "center": [
+                361.71604938271605,
+                229.20987654320987
+              ],
+              "rim": [
+                [
+                  360.04125874125873,
+                  197.93286713286713
+                ],
+                [
+                  411.01398601398597,
+                  255.87132867132865
+                ]
+              ],
+              "distance_px": -19.40203896696116,
+              "width_px": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "sampled_frames": 85,
+      "registered": 21,
+      "unique_nearby": 20,
+      "transitions": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "evidence": "Prospective native development handoff control. Replay the earlier clustered approach and offer the isolated finishing continuation at tick 870. Withhold dispatch if its observed preconditions fail. An incomplete pilot receives no native score.",
+  "layout": 10,
+  "reference": "sweep-visible-rim-reference.npz",
+  "reference_sha256": "ad7dd468afc4e38634b21bd285cbb2a9ca2cd36ed892f9e82a57699d8d877711",
+  "prefix_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "expected_count": 2,
+  "support_color": [
+    28,
+    8,
+    30,
+    120
+  ],
+  "support_seed": [
+    303,
+    201
+  ],
+  "support_area": [
+    1000,
+    9000
+  ],
+  "object_hsv_min": [
+    76,
+    116,
+    101
+  ],
+  "object_hsv_max": [
+    104,
+    255,
+    255
+  ],
+  "object_area": [
+    30,
+    350
+  ],
+  "workspace_box": [
+    200,
+    140,
+    500,
+    300
+  ],
+  "reviews": {
+    "870": {
+      "expected": "finish",
+      "enclosed": 1,
+      "target_px": [
+        355,
+        234
+      ],
+      "max_target_error_px": 13,
+      "available": [
+        "stage",
+        "finish"
+      ]
+    }
+  }
+}

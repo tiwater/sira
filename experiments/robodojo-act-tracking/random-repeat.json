@@ -1,0 +1,134 @@
+{
+  "policy": "ACT + frozen TRAX tracking intervention",
+  "evidence_source": "simulator",
+  "complete": true,
+  "planned": 10,
+  "scored": 10,
+  "checkpoint_sha256": "86de31cfa75bf54038fc71970b4b616c8562639a9ab219d9f87addec8c0c39d8",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "seed": 0,
+  "native": {
+    "sweep_blocks_random": {
+      "success_rate": 0.0,
+      "eval_time": 10,
+      "score": 0.0,
+      "details": {
+        "0": {
+          "layout_id": 0,
+          "success": false,
+          "score": 0.0
+        },
+        "1": {
+          "layout_id": 1,
+          "success": false,
+          "score": 0.0
+        },
+        "2": {
+          "layout_id": 2,
+          "success": false,
+          "score": 0.0
+        },
+        "3": {
+          "layout_id": 3,
+          "success": false,
+          "score": 0.0
+        },
+        "4": {
+          "layout_id": 4,
+          "success": false,
+          "score": 0.0
+        },
+        "5": {
+          "layout_id": 5,
+          "success": false,
+          "score": 0.0
+        },
+        "6": {
+          "layout_id": 6,
+          "success": false,
+          "score": 0.0
+        },
+        "7": {
+          "layout_id": 7,
+          "success": false,
+          "score": 0.0
+        },
+        "8": {
+          "layout_id": 8,
+          "success": false,
+          "score": 0.0
+        },
+        "9": {
+          "layout_id": 9,
+          "success": false,
+          "score": 0.0
+        }
+      }
+    }
+  },
+  "last_logged_counters_per_episode_in_observed_order": {
+    "sweep_blocks_random": [
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 8
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 13
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 5
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 1
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 4
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 9
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 16
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 6
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 7
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 9
+      }
+    ]
+  },
+  "provenance": {
+    "sweep_blocks_random": {
+      "native_path": "eval_result/RoboDojo/sweep_blocks_random/trax_sweep/arx_x5/0_sweep20/sweep20-sweep_blocks_random/_result.json",
+      "sha256": "e51920571b0910547bd85a5364f53a8b3ccfd5827d1453b9c63144cc09775e57"
+    },
+    "checkpoint_sha256": "86de31cfa75bf54038fc71970b4b616c8562639a9ab219d9f87addec8c0c39d8",
+    "stats_sha256": "a02665bc37c33854699760a8d9f8085e902c170df4a2131b65e7b45222e58359",
+    "program_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75"
+  },
+  "success_rate_percent": 0.0,
+  "score_out_of_100": 0.0
+}

@@ -1,0 +1,51 @@
+{
+  "evidence": "Offline simulator RGB review",
+  "episode": "61aac5ecff0746249a6576a5d83c6edf",
+  "tick": 87,
+  "model": "gpt-6-astra",
+  "head_crop": [
+    210,
+    95,
+    465,
+    302
+  ],
+  "wrist_crop": [
+    0,
+    0,
+    640,
+    480
+  ],
+  "prompt": "Two simultaneous simulator RGB views of the same empty cardboard box after it has moved: overhead crop, then right wrist. Return corresponding image points on at least two well-defined corners of the top edge of the BOX BODY bordering its open interior (where vertical walls end and flaps hinge). Exclude free outer tips of flaps and exclude bottom corners. Pick only points distinctly recognizable in BOTH views. Coordinates [x,y] each normalized independently to 0..1000, top-left origin. Return JSON with points (list of {landmark,head,wrist}), confidence (clear/unclear), evidence. If correspondence is unclear return no points. No actuation or assumptions about hidden geometry.",
+  "images": [
+    "96a032a7523b80386c47638d0a20f307cb324a1c799d007691068f5e9ceef510",
+    "5b9e279c7fa6e42e738457e4eadbc444ce268d13d3b89cd2e0b6c7c0e23a8367"
+  ],
+  "review": {
+    "points": [
+      {
+        "landmark": "Front-left corner of the box body's open rim",
+        "head": [
+          244,
+          725
+        ],
+        "wrist": [
+          102,
+          240
+        ]
+      },
+      {
+        "landmark": "Front-right corner of the box body's open rim, nearest the toy car",
+        "head": [
+          663,
+          746
+        ],
+        "wrist": [
+          378,
+          571
+        ]
+      }
+    ],
+    "confidence": "clear",
+    "evidence": "These are the two endpoints of the near body wall's upper edge in the overhead view, corresponding to the diagonal rim bordering the interior in the wrist view. Both are wall junctions, not flap tips or bottom corners."
+  }
+}

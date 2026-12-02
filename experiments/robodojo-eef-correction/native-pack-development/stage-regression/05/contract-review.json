@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "contract_sha256": "aa115705d9b86aa785538b28289db6788e9bf45f9e3480e26a6978da0a23cb2a",
+  "reference_sha256": "7a323ad9216a52276d118ce49782cd132a5985db9e46fd2cafa7de221fdb0baa",
+  "observation_sha256": "fd1a8e333a98c1a3410c70e2a7f2058ccb8e5ac5a4fa0bcafe69aed3e72793d9",
+  "verdict": {
+    "object": "White electric toothbrush",
+    "training_release_location": "On the tabletop to the right of the open cardboard box, outside it.",
+    "held_at_lift": "no",
+    "staged_after_release": "yes",
+    "evidence": "In the replay, the toothbrush remains on the tabletop as the hand lifts; the wrist view shows it beside the fingers rather than secured between them. After release, it is visibly on the tabletop to the right of and outside the open cardboard box. That final spatial relation is established, but transport by the hand is not."
+  }
+}

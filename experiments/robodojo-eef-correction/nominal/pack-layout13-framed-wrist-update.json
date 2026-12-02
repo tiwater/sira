@@ -1,0 +1,114 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 13,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "49b07771b75945dca3bd7de4769f0282",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 1.1953137241901084,
+      "cleared_distance": 0.27874334392083605,
+      "compared_pixels": 724
+    },
+    "dispatched": 0,
+    "skill_sha256": "d4e44ebf19c9452ecaa611ad8e40747364a271a0abb883cc71e20d9dcd5f0554",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6502452492713928,
+        "box": [
+          249.62924194335938,
+          163.5172119140625,
+          469.7778015136719,
+          332.5714111328125
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.415130615234375,
+        "box": [
+          408.1850891113281,
+          308.6051940917969,
+          451.4895324707031,
+          347.4053039550781
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.3681006133556366,
+        "box": [
+          523.4183959960938,
+          124.58474731445312,
+          639.7111206054688,
+          241.5538787841797
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.3391451835632324,
+        "box": [
+          490.3681945800781,
+          392.1048278808594,
+          639.72607421875,
+          479.44219970703125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.31289857625961304,
+        "box": [
+          0.5710887908935547,
+          239.88003540039062,
+          171.971435546875,
+          409.4568786621094
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2631780505180359,
+        "box": [
+          0.2315044403076172,
+          398.1172180175781,
+          149.84506225585938,
+          479.4104919433594
+        ]
+      }
+    ],
+    "proposal_checks": [
+      {
+        "box": [
+          490.3681945800781,
+          392.1048278808594,
+          639.72607421875,
+          479.44219970703125
+        ],
+        "abstain": "truncated detection"
+      },
+      {
+        "box": [
+          0.2315044403076172,
+          398.1172180175781,
+          149.84506225585938,
+          479.4104919433594
+        ],
+        "abstain": "truncated detection"
+      }
+    ],
+    "reason": "Expected one shape-supported pickup proposal",
+    "local_detector_calls": 1,
+    "planning_seconds": 4.615291261987295,
+    "review_and_execution_seconds": 4.69182136899326,
+    "end_tick": 160
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": []
+}

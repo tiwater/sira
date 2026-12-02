@@ -1,0 +1,407 @@
+{
+  "evidence": "Causal read of each archived head view on two same-layout native runs. No lookahead or dispatch. The experimenter supplied the held-tool phase (ticks 790 through 942) from the previously reviewed parent; outside it no movement skill is available. The camera reference is from an earlier episode. Times include image classification and patch registration, excluding file read and simulation. No conclusion about frames not archived.",
+  "runs": [
+    {
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "rows": [
+        {
+          "tick": 0,
+          "elapsed_ms": 107.27499501081184,
+          "step": "inspect",
+          "reason": "Required skill is unavailable in the current phase"
+        },
+        {
+          "tick": 790,
+          "elapsed_ms": 102.26277299807407,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 810,
+          "elapsed_ms": 103.19878099835478,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "enclosed": 0
+        },
+        {
+          "tick": 830,
+          "elapsed_ms": 102.18718901160173,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 843,
+          "elapsed_ms": 104.08073800499551,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 849,
+          "elapsed_ms": 104.95876698405482,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 855,
+          "elapsed_ms": 102.45793100330047,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.67175572519085,
+            230.6412213740458
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 860,
+          "elapsed_ms": 107.58349800016731,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 865,
+          "elapsed_ms": 104.44796201772988,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.7906976744186,
+            230.66666666666666
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 870,
+          "elapsed_ms": 102.87509800400585,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.74615384615385,
+            230.7
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 875,
+          "elapsed_ms": 102.86639299010858,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 879,
+          "elapsed_ms": 102.29847001028247,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            404.75,
+            229.52272727272728
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 883,
+          "elapsed_ms": 104.18223901069723,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            368.2276422764228,
+            228.21951219512195
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 885,
+          "elapsed_ms": 104.59927801275626,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            358.015873015873,
+            228.04761904761904
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 890,
+          "elapsed_ms": 103.13780599972233,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            354.46774193548384,
+            227.90322580645162
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 900,
+          "elapsed_ms": 102.73822900489904,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 903,
+          "elapsed_ms": 102.48938898439519,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 908,
+          "elapsed_ms": 103.1787020037882,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 913,
+          "elapsed_ms": 102.20748599385843,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 918,
+          "elapsed_ms": 103.73090600478463,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 923,
+          "elapsed_ms": 102.57648301194422,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 927,
+          "elapsed_ms": 103.95199302001856,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 935,
+          "elapsed_ms": 105.92234699288383,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 942,
+          "elapsed_ms": 102.30903801857494,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 960,
+          "elapsed_ms": 103.83339898544364,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 1000,
+          "elapsed_ms": 102.80637699179351,
+          "step": "verify",
+          "enclosed": 2
+        }
+      ]
+    },
+    {
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "rows": [
+        {
+          "tick": 0,
+          "elapsed_ms": 106.3270409940742,
+          "step": "inspect",
+          "reason": "Required skill is unavailable in the current phase"
+        },
+        {
+          "tick": 790,
+          "elapsed_ms": 100.80177799682133,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 810,
+          "elapsed_ms": 101.34653898421675,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "enclosed": 0
+        },
+        {
+          "tick": 830,
+          "elapsed_ms": 102.06130897859111,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 843,
+          "elapsed_ms": 102.67269500764087,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 849,
+          "elapsed_ms": 102.93057200033218,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 855,
+          "elapsed_ms": 102.63507399940863,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.63358778625957,
+            230.6946564885496
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 860,
+          "elapsed_ms": 103.15514699323103,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 865,
+          "elapsed_ms": 105.22855501039885,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.7906976744186,
+            230.66666666666666
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 870,
+          "elapsed_ms": 103.62899099709466,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            447.74615384615385,
+            230.7
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 875,
+          "elapsed_ms": 102.58790402440354,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 879,
+          "elapsed_ms": 102.16328100068495,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            404.6641791044776,
+            229.51492537313433
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 883,
+          "elapsed_ms": 102.92501098592766,
+          "step": "stage",
+          "object_index": 1,
+          "center_px": [
+            368.20661157024796,
+            228.2396694214876
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 885,
+          "elapsed_ms": 103.17250899970531,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            358.015873015873,
+            228.04761904761904
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 890,
+          "elapsed_ms": 103.96097900229506,
+          "step": "finish",
+          "object_index": 1,
+          "center_px": [
+            354.42622950819674,
+            227.88524590163934
+          ],
+          "enclosed": 1
+        },
+        {
+          "tick": 900,
+          "elapsed_ms": 102.37766700447537,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 903,
+          "elapsed_ms": 101.7520239984151,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 908,
+          "elapsed_ms": 102.08111500833184,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 913,
+          "elapsed_ms": 101.92441998515278,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 918,
+          "elapsed_ms": 102.1479009941686,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 923,
+          "elapsed_ms": 101.69397402205504,
+          "step": "inspect",
+          "reason": "Incomplete visible object set or destination"
+        },
+        {
+          "tick": 927,
+          "elapsed_ms": 102.86136000650004,
+          "step": "inspect",
+          "reason": "Opening could not be registered"
+        },
+        {
+          "tick": 935,
+          "elapsed_ms": 102.83496000920422,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 942,
+          "elapsed_ms": 102.12167201098055,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 960,
+          "elapsed_ms": 102.2510860057082,
+          "step": "verify",
+          "enclosed": 2
+        },
+        {
+          "tick": 1000,
+          "elapsed_ms": 102.46354699484073,
+          "step": "verify",
+          "enclosed": 2
+        }
+      ]
+    }
+  ]
+}

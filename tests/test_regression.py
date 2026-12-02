@@ -93,3 +93,47 @@ def test_capture_from_real_archived_benchmark(tmp_path):
     assert captured[0].attribution_layer == "control"
     assert captured[0].scenario.fault_inject_slip_xy_m == (0.038, -0.012)
     assert captured[0].scenario.simulate_timeout is True
+
+
+def test_correction_replay_requires_verified_unassisted_completion(tmp_path, monkeypatch):
+    from trax.repair_screener import verify_replay_alignment
+
+    path = tmp_path / "reg.json"
+    suite = RegressionSuite(path)
+    assisted = {"task_passed": True, "human_interventions": 1, "evidence_source": "fixture"}
+    case = suite.capture_failure(assisted)
+    assert case.attribution_code == "unexpected_human_intervention"
+
+    # Older correction cases recorded the attribution code without the explicit replay flag.
+    archive = json.loads(path.read_text())
+    del archive["cases"][case.fingerprint]["requires_unassisted_replay"]
+    path.write_text(json.dumps(archive))
+    suite = RegressionSuite(path)
+    driver = create_host_driver("fixture", _fixture_config())
+    receipt = assisted.copy()
+    monkeypatch.setattr(driver, "run_policy_scenario", lambda *args, **kwargs: dict(receipt))
+
+    alignment = verify_replay_alignment(driver, "baseline", suite.cases[0])
+    assert alignment.reproduction_status == "reproduced_exact"
+    for count, expected in [(1, "assisted"), (None, "assistance_unmeasured"), (False, "assistance_unmeasured"),
+                            ("0", "assistance_unmeasured"), (0, "passed")]:
+        if count is None:
+            receipt.pop("human_interventions")
+        else:
+            receipt["human_interventions"] = count
+        gate = suite.evaluate_regression_gate(driver, "candidate")
+        assert gate["passed"] == (expected == "passed")
+        assert gate["trials"][0]["task_passed"] is True
+        assert gate["trials"][0]["regression_outcome"] == expected
+
+
+def test_repeated_failure_keeps_intervention_requirement_after_reload(tmp_path):
+    path = tmp_path / "reg.json"
+    suite = RegressionSuite(path)
+    fail = {"task_passed": False, "status": "syntax_error", "human_interventions": 0}
+    first = suite.capture_failure(fail)
+    suite.capture_failure(dict(fail, human_interventions=1))
+    suite.capture_failure(fail)
+    case, = RegressionSuite(path).cases
+    assert first.case_id == case.case_id and case.hit_count == 3
+    assert case.replay_outcome({"task_passed": True, "human_interventions": 1}) == "assisted"

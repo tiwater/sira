@@ -1,0 +1,95 @@
+{
+  "evidence": "Fixed-camera RGB at corresponding command boundaries and native horizon. Reset-initialized color components may abstain when objects overlap. Inspect visual tool retention independently.",
+  "rows": [
+    {
+      "source_tick": 790,
+      "tick": 790,
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "centers": null
+    },
+    {
+      "source_tick": 810,
+      "tick": 810,
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "centers": null
+    },
+    {
+      "source_tick": 843,
+      "tick": 843,
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "centers": null
+    },
+    {
+      "source_tick": 1000,
+      "tick": 1000,
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "centers": [
+        [
+          309.8732394366197,
+          232.35211267605635
+        ],
+        [
+          447.97478991596637,
+          230.41176470588235
+        ],
+        [
+          309.6509433962264,
+          217.1509433962264
+        ],
+        [
+          452.63793103448273,
+          197.93103448275863
+        ],
+        [
+          456.8488372093023,
+          187.84883720930233
+        ]
+      ]
+    },
+    {
+      "source_tick": 790,
+      "tick": 736,
+      "episode": "dcbee1392f0046119d4cd3e93168347d",
+      "centers": null
+    },
+    {
+      "source_tick": 810,
+      "tick": 756,
+      "episode": "dcbee1392f0046119d4cd3e93168347d",
+      "centers": null
+    },
+    {
+      "source_tick": 843,
+      "tick": 789,
+      "episode": "dcbee1392f0046119d4cd3e93168347d",
+      "centers": null
+    },
+    {
+      "source_tick": 1000,
+      "tick": 1000,
+      "episode": "dcbee1392f0046119d4cd3e93168347d",
+      "centers": [
+        [
+          407.39285714285717,
+          196.21428571428572
+        ],
+        [
+          447.90983606557376,
+          230.5983606557377
+        ],
+        [
+          390.58715596330273,
+          234.87155963302752
+        ],
+        [
+          452.57894736842104,
+          197.87719298245614
+        ],
+        [
+          467.2325581395349,
+          188.8139534883721
+        ]
+      ]
+    }
+  ]
+}

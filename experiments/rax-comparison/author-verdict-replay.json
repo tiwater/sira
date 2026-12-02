@@ -1,0 +1,149 @@
+{
+  "evidence": "replayed prior Carbon advisory; live Astra adjudication on frozen draft",
+  "incumbent_checks": [
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0027498883549118254,
+          "max_relative_speed": 1.8596586681649852e-06
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.00389934531358601,
+          "max_relative_speed": 4.229856808811479e-06
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.006586478544203553,
+          "max_relative_speed": 7.677271340780667e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0018083269303291185,
+          "max_relative_speed": 4.0692677576789445e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0039030176562109414,
+          "max_relative_speed": 3.39102264032088e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0027467446539684967,
+          "max_relative_speed": 2.3058483414274114e-05
+        },
+        {
+          "max_error_m": 0.0027175338936487785,
+          "max_relative_speed": 0.0045638901988555745
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0038960312196397243,
+          "max_relative_speed": 8.362743248884616e-05
+        },
+        {
+          "max_error_m": 0.004512375063973239,
+          "max_relative_speed": 0.00640898778725049
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.006653111656588388,
+          "max_relative_speed": 0.0010865171855252325
+        },
+        {
+          "max_error_m": 0.012322282629621211,
+          "max_relative_speed": 0.05252070903019129
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0019294628934657836,
+          "max_relative_speed": 0.0010111501666762695
+        },
+        {
+          "max_error_m": 0.002261705565634314,
+          "max_relative_speed": 0.02383533068073609
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0038854787732020566,
+          "max_relative_speed": 0.000879689339284849
+        },
+        {
+          "max_error_m": 0.005894878608273926,
+          "max_relative_speed": 0.015464227283560344
+        }
+      ]
+    }
+  ],
+  "arm": "carbon",
+  "incumbent": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "policy": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "calls": [
+    {
+      "provider": "agy_cli",
+      "model": "gemini-4-carbon-medium",
+      "wall_s": 170.96,
+      "text": "Historical feedback on the original weak controller; assess whether it applies to your current draft. **Leading generalization risk:** Overfitting to single-station, single-segment traces misses multi-segment integral resets, moving goals, and the 0.7\u20132.5 kg mass span. Raising `kd` with `feedforward=0` adds drag lag on nonzero `goal_velocity`; relying on `ki` fails when transitions clear the integral (or `0.25*ki <= 0.65`); high `kp/kd` causes \u00b16 N saturation overshoot at 2.5 kg.\n\n**Correction:** Sweep multi-segment `(m, b, F_ext, goal_velocity)` extremes and set `{\"kp\": 48, \"kd\": 18, \"ki\": 8, \"feedforward\": 1.0}` to damp relative speed, bound post-reset bias (`0.014 m`), and provide `2 N` integral trim without heavy-mass overshoot or 100 Hz chatter.\n",
+      "replayed": true
+    },
+    {
+      "provider": "codex_cli",
+      "model": "gpt-6.2-astra",
+      "wall_s": 18.43,
+      "text": "{\n  \"decision\": \"reject\",\n  \"reason\": \"The draft passed all 15 measured segments, including five after goal changes. Its worst final-window error was 0.01232 m and its worst relative speed was 0.05252 m/s, both within the limits. With feedforward at 1.01 and ki at zero, the draft already addresses moving-goal drag and integral resets. Lowering kp from 120 to 48 raises the worst static offset from 0.0054 to 0.0135 m per axis before integral correction. Integral trim could reduce that offset, but it rebuilds after each reset, and lower gains could delay settling. A sweep across parameter extremes is warranted. The traces do not establish full-range coverage or show that the proposed gains reduce saturation overshoot without losing a passing segment.\",\n  \"policy\": null\n}"
+    }
+  ],
+  "author_decision": {
+    "decision": "reject",
+    "reason": "The draft passed all 15 measured segments, including five after goal changes. Its worst final-window error was 0.01232 m and its worst relative speed was 0.05252 m/s, both within the limits. With feedforward at 1.01 and ki at zero, the draft already addresses moving-goal drag and integral resets. Lowering kp from 120 to 48 raises the worst static offset from 0.0054 to 0.0135 m per axis before integral correction. Integral trim could reduce that offset, but it rebuilds after each reset, and lower gains could delay settling. A sweep across parameter extremes is warranted. The traces do not establish full-range coverage or show that the proposed gains reduce saturation overshoot without losing a passing segment.",
+    "policy": null
+  },
+  "selection": "author_rejected"
+}

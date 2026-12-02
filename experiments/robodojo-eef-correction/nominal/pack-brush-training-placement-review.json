@@ -1,0 +1,76 @@
+{
+  "source": "episode_0000004.hdf5",
+  "close_release_arm": [
+    [
+      66,
+      132,
+      "right"
+    ],
+    [
+      185,
+      235,
+      "right"
+    ],
+    [
+      304,
+      384,
+      "right"
+    ],
+    [
+      474,
+      558,
+      "right"
+    ],
+    [
+      639,
+      706,
+      "left"
+    ]
+  ],
+  "model": "gpt-6-astra",
+  "input_sha256": [
+    "09c571ec01b0bacd77db143c279b798d0ca27c427a7576100cdf612919eab1c1",
+    "fafd2c03232242daccb91f639a84d4ebd7069fcfc42ea3878d8f4d079d176bc8",
+    "d1d26b4d8fde7b79cd78a4f7ee30138c76d7767828daef90ec10bdb65fdc44e7",
+    "fc3c1e349667576eb33c5fb9650df13ed1e12c081d24af4ade2da9798b73b966",
+    "a510dd486ea51386127fe9172e33daaa662ecefe2852da00162302a9eaac54c5"
+  ],
+  "prompt": "Each image is a separate simulator demonstration phase, in chronological order. Four columns are shortly before closing, after lifting, before opening, after opening. Top shows overhead, bottom active wrist. Locate a phase where an electric toothbrush is visibly carried and released INTO the box (the earlier staging on the tabletop also occurs). Return only JSON with phases (an array, one per input, fields index zero-based, held_item, release_location, evidence), chosen_index (null if none confirmed), and chosen_reason. Base conclusions on visible evidence.",
+  "elapsed_s": 17.154718510999373,
+  "review": {
+    "phases": [
+      {
+        "index": 0,
+        "held_item": "electric toothbrush",
+        "release_location": "tabletop to the right of the box",
+        "evidence": "The wrist views show the toothbrush held during transport, then resting on the tabletop outside the box after opening."
+      },
+      {
+        "index": 1,
+        "held_item": "cardboard box",
+        "release_location": "tabletop",
+        "evidence": "The gripper manipulates the box wall and repositions the box; the toothbrush remains on the tabletop to its right."
+      },
+      {
+        "index": 2,
+        "held_item": "silver toy car",
+        "release_location": "inside the box",
+        "evidence": "The wrist views show the car held and carried over the box, then resting inside after opening."
+      },
+      {
+        "index": 3,
+        "held_item": "electric toothbrush",
+        "release_location": "inside the box",
+        "evidence": "The toothbrush is visible between the gripper fingers after lifting and above the box beside the car before opening. After opening, the overhead view shows it resting inside the box."
+      },
+      {
+        "index": 4,
+        "held_item": "hammer",
+        "release_location": "inside the box",
+        "evidence": "The wrist views show the hammer carried over the box and then resting inside alongside the toothbrush and car."
+      }
+    ],
+    "chosen_index": 3,
+    "chosen_reason": "Phase 3 visibly shows the electric toothbrush lifted from the tabletop, carried into the box, and released inside beside the toy car."
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "evidence": "Exploratory single selected recorded demonstration segment. Terminal rim from existing manual labels registered to each frame with the existing patch matcher. The chosen crop and color range isolate a visible cyan component. Signed distances refer to image centers and do not measure contact.",
+  "file": "episode_0000006.hdf5",
+  "rows": [
+    {
+      "frame": 414,
+      "visible_center_px": [
+        435.962962962963,
+        230.0
+      ],
+      "visible_width_px": 14,
+      "registered_rim_px": [
+        [
+          383.95692475463466,
+          198.90475054525626
+        ],
+        [
+          420.985959651036,
+          267.0718715921483
+        ]
+      ],
+      "outside_distance_px": 30.856201280486804
+    },
+    {
+      "frame": 415,
+      "visible_center_px": [
+        431.8984375,
+        231.421875
+      ],
+      "visible_width_px": 13,
+      "registered_rim_px": [
+        [
+          383.95692475463466,
+          198.90475054525626
+        ],
+        [
+          420.985959651036,
+          267.0718715921483
+        ]
+      ],
+      "outside_distance_px": 26.605901981848
+    },
+    {
+      "frame": 416,
+      "visible_center_px": [
+        429.4270833333333,
+        231.96875
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": [
+        [
+          383.95692475463466,
+          198.90475054525626
+        ],
+        [
+          420.985959651036,
+          267.0718715921483
+        ]
+      ],
+      "outside_distance_px": 24.17322448153221
+    },
+    {
+      "frame": 417,
+      "visible_center_px": [
+        426.3333333333333,
+        232.74358974358975
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": [
+        [
+          383.95692475463466,
+          198.90475054525626
+        ],
+        [
+          420.985959651036,
+          267.0718715921483
+        ]
+      ],
+      "outside_distance_px": 21.084818459361294
+    },
+    {
+      "frame": 418,
+      "visible_center_px": [
+        422.7027027027027,
+        233.8918918918919
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": [
+        [
+          383.95692475463466,
+          198.90475054525626
+        ],
+        [
+          420.985959651036,
+          267.0718715921483
+        ]
+      ],
+      "outside_distance_px": 17.346377583120404
+    },
+    {
+      "frame": 419,
+      "visible_center_px": [
+        420.1948051948052,
+        234.3896103896104
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": [
+        [
+          383.9465778179354,
+          198.874632934267
+        ],
+        [
+          421.08143212107524,
+          267.2604472554778
+        ]
+      ],
+      "outside_distance_px": 14.906876862197837
+    },
+    {
+      "frame": 420,
+      "visible_center_px": [
+        419.92,
+        234.14666666666668
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 421,
+      "visible_center_px": [
+        419.24657534246575,
+        233.4931506849315
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 422,
+      "visible_center_px": [
+        418.54430379746833,
+        233.30379746835442
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 423,
+      "visible_center_px": [
+        417.73417721518985,
+        232.58227848101265
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 424,
+      "visible_center_px": [
+        416.9178082191781,
+        232.12328767123287
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 425,
+      "visible_center_px": [
+        416.2432432432432,
+        231.90540540540542
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 426,
+      "visible_center_px": [
+        415.84615384615387,
+        232.30769230769232
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 427,
+      "visible_center_px": [
+        413.91,
+        231.09
+      ],
+      "visible_width_px": 13,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 428,
+      "visible_center_px": [
+        405.4032258064516,
+        229.1048387096774
+      ],
+      "visible_width_px": 13,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 429,
+      "visible_center_px": [
+        395.287037037037,
+        230.2314814814815
+      ],
+      "visible_width_px": 13,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 430,
+      "visible_center_px": [
+        384.01020408163265,
+        231.33673469387756
+      ],
+      "visible_width_px": 12,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 431,
+      "visible_center_px": [
+        377.8720930232558,
+        230.30232558139534
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 432,
+      "visible_center_px": [
+        376.7701149425287,
+        229.7471264367816
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": null,
+      "outside_distance_px": null
+    },
+    {
+      "frame": 433,
+      "visible_center_px": [
+        376.0978260869565,
+        229.68478260869566
+      ],
+      "visible_width_px": 11,
+      "registered_rim_px": [
+        [
+          383.07852814393704,
+          200.04185668769912
+        ],
+        [
+          421.01093271693634,
+          267.06553382894987
+        ]
+      ],
+      "outside_distance_px": -20.675660199806046
+    }
+  ],
+  "bracketing_estimate": {
+    "endpoint_drift_px": [
+      1.4546207502661501,
+      0.20727134347227005
+    ],
+    "support_wrist_max_distance_mm": 0.7782519286282107,
+    "frame_427_distance_using_bracketing_rims_px": [
+      10.958412728823799,
+      11.539675142954305
+    ],
+    "frame_427_visible_width_px": 13,
+    "earlier_depth_adjusted_trial_prestrike_distance_px": 96.90831914670672
+  }
+}

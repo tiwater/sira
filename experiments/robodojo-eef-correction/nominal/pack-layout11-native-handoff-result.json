@@ -1,0 +1,45 @@
+{
+  "observation_reviews": [
+    {
+      "episode_id": "0118eb6facfb4ea6bc498494ec001a22",
+      "tick": 831,
+      "elapsed_seconds": 0.0387350270011666,
+      "decision": {
+        "continue": false,
+        "reason": "Composition observation exceeded destination limit",
+        "observed": {
+          "pickup": 0.0,
+          "max_state_delta": 0.00016230791516136378,
+          "max_eef_position_delta_m": 3.2996918889693916e-05,
+          "destination": 0.0825944170771757
+        }
+      }
+    }
+  ],
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "eligible_for_matched_panel": false,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "episode_id": "0118eb6facfb4ea6bc498494ec001a22",
+  "mode": "observation_gated_replay",
+  "chosen_source": "e161300765c1439681468a4869056a91",
+  "prefix_sha256": "7e7fe4f9f2fe5923af74d1bfebbe02a7c07f4869fefc8f60abc106d6e39086c4",
+  "bank_sha256": null,
+  "contact_registration": null,
+  "model_calls": 0,
+  "native_ticks": 831,
+  "active_skill_ticks": 831,
+  "stationary_ticks": 0,
+  "disposition": "observation_review_handoff",
+  "wall_seconds": 134.25213786300083,
+  "native_horizon": 1300,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

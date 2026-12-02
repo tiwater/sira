@@ -1,0 +1,77 @@
+{
+  "scope": "Two archived camera views during and after open-hand withdrawal from this car-only state. Independent per-view 4 px reprojection and 10 mm spread gate; bottom below the previously measured rim.",
+  "episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "ticks": [
+    347,
+    320
+  ],
+  "crops": [
+    [
+      350,
+      175,
+      380,
+      220
+    ],
+    [
+      424,
+      206,
+      508,
+      286
+    ]
+  ],
+  "model": "gpt-6-astra",
+  "prompt": "These magnified simulator crops each show the same far end of a dark toy car and the cardboard box beside it. Locate the corner where the box floor meets the two walls directly behind the rear of the car. Mark ONLY a visible floor corner; exclude the top rim and do not infer a point hidden by the car. Return JSON with points list, at most one {description,overhead:[x,y],wrist:[x,y]}, normalized independently to 0..1000 in each crop. Use an empty list if either is occluded.",
+  "images": [
+    "292497cb801d43a2ab9a2497aab53dc99cade22d96af108907db02c84ae86421",
+    "b4b318e750d4ddd0f4647a9c0a0e8a3af8d007edd0ecbceceb3d744f1917e73f"
+  ],
+  "elapsed_s": 25.450513587000387,
+  "rows": [
+    {
+      "description": "Visible box floor corner behind the rear of the car",
+      "overhead": [
+        704,
+        621
+      ],
+      "wrist": [
+        552,
+        530
+      ],
+      "xyz": [
+        0.12021193429550987,
+        0.004656608160041977,
+        0.7641600016369097
+      ],
+      "error_px": [
+        0.0600634848515224,
+        0.09494517620193853
+      ],
+      "positive_depth": true
+    }
+  ],
+  "independent_matching_corners": [
+    {
+      "description": "Inner floor corner on the car side, nearest the car\u2019s front",
+      "overhead": [
+        276,
+        465
+      ],
+      "wrist": [
+        366,
+        373
+      ],
+      "xyz": [
+        -0.06653801775551542,
+        0.017916099812690055,
+        0.7689634307456797
+      ],
+      "error_px": [
+        0.29829331644085894,
+        0.47151045731650254
+      ],
+      "positive_depth": true
+    }
+  ],
+  "admitted": true,
+  "support_plane_z_m": 0.7665617161912948
+}

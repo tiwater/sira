@@ -1,0 +1,156 @@
+{
+  "scope": "Recorded carton landmark correspondences at the displacement signal. Missing entries mark unmatched or ambiguous points. No rigid box pose or corrective robot movement is authorized by this diagnostic.",
+  "episode": "25c289c6882f493d8596265b7265728a",
+  "landmark_centers": [
+    [
+      276,
+      248
+    ],
+    [
+      380,
+      248
+    ],
+    [
+      374,
+      176
+    ],
+    [
+      282,
+      175
+    ]
+  ],
+  "rows": [
+    {
+      "tick": 1213,
+      "visible_corner_offsets_px": [
+        [
+          -9,
+          -2
+        ],
+        [
+          -10,
+          -3
+        ],
+        [
+          -9,
+          -2
+        ],
+        [
+          -9,
+          -2
+        ]
+      ]
+    },
+    {
+      "tick": 1214,
+      "visible_corner_offsets_px": [
+        [
+          -16,
+          -5
+        ],
+        [
+          -17,
+          -6
+        ],
+        [
+          -15,
+          -4
+        ],
+        [
+          -14,
+          -4
+        ]
+      ]
+    },
+    {
+      "tick": 1215,
+      "visible_corner_offsets_px": [
+        [
+          -26,
+          -10
+        ],
+        [
+          -26,
+          -9
+        ],
+        [
+          -22,
+          -6
+        ],
+        [
+          -20,
+          -8
+        ]
+      ]
+    },
+    {
+      "tick": 1216,
+      "visible_corner_offsets_px": [
+        [
+          -32,
+          -12
+        ],
+        [
+          -34,
+          -8
+        ],
+        [
+          -26,
+          -5
+        ],
+        [
+          -24,
+          -9
+        ]
+      ]
+    },
+    {
+      "tick": 1217,
+      "visible_corner_offsets_px": [
+        null,
+        [
+          -39,
+          -8
+        ],
+        [
+          -30,
+          -4
+        ],
+        [
+          -28,
+          -11
+        ]
+      ]
+    },
+    {
+      "tick": 1218,
+      "visible_corner_offsets_px": [
+        null,
+        [
+          -44,
+          -8
+        ],
+        [
+          -33,
+          -4
+        ],
+        [
+          -30,
+          -11
+        ]
+      ]
+    },
+    {
+      "tick": 1242,
+      "visible_corner_offsets_px": [
+        null,
+        null,
+        [
+          -62,
+          54
+        ],
+        null
+      ]
+    }
+  ]
+}

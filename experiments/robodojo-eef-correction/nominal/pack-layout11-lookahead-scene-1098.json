@@ -1,0 +1,78 @@
+{
+  "episode": "aa6d06f91f7e49e0ba460deac12f30a9",
+  "tick": 1098,
+  "image_sha256": "5791e7844d41e4700e3e243f5899bb2d1f62bbe14a58a7fabb20ffa773ffda19",
+  "model": "gpt-6-astra",
+  "prompt": "Inspect this overhead simulator RGB. Trace the visible outside silhouette of the entire cardboard carton including raised flaps as a clockwise polygon with 4 to 12 vertices. Also identify the front_left,front_right,rear_right,rear_left corners of the body rim (exclude flap tips; front is nearest camera). Use normalized 0..1000 image coordinates. State which items are visibly inside and whether the toe and heel of the white shoe are visible. Return JSON with polygon, rim (dict of four points, null on occlusion), items_inside, shoe_visibility, confidence clear or unclear for the polygon. Abstain on hidden geometry.",
+  "review": {
+    "polygon": [
+      [
+        395,
+        300
+      ],
+      [
+        441,
+        365
+      ],
+      [
+        584,
+        367
+      ],
+      [
+        645,
+        304
+      ],
+      [
+        672,
+        467
+      ],
+      [
+        594,
+        521
+      ],
+      [
+        588,
+        563
+      ],
+      [
+        436,
+        563
+      ],
+      [
+        427,
+        513
+      ],
+      [
+        373,
+        460
+      ]
+    ],
+    "rim": {
+      "front_left": [
+        431,
+        517
+      ],
+      "front_right": [
+        594,
+        517
+      ],
+      "rear_right": [
+        584,
+        367
+      ],
+      "rear_left": [
+        441,
+        365
+      ]
+    },
+    "items_inside": [
+      "Black toy car",
+      "Metal hand tools"
+    ],
+    "shoe_visibility": {
+      "toe": "visible",
+      "heel": "visible"
+    },
+    "confidence": "clear"
+  }
+}

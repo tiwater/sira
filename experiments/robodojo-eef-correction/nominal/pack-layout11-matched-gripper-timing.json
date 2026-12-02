@@ -1,0 +1,54 @@
+{
+  "scope": "Single fresh simulator reset per condition on Pack development layout 11. Same frozen raised-release skill. Count only native acknowledged ticks. Fixed horizon includes stationary commands; no site latency measurement.",
+  "skill_sha256": "29784b9bea9b4036af865d2d1dfde0d2460b53d4cbc63992157331303bffad04",
+  "rows": [
+    {
+      "selector": "dense",
+      "episode": "f84ee008522d411bbb1cb9d0a58e75c2",
+      "score": 10.0,
+      "native_success": false,
+      "active_ticks": 779,
+      "control_dt": 0.04,
+      "native_ticks": 1300,
+      "model_calls": 0,
+      "carry_ticks": 221,
+      "bilateral_carry_ticks": 221,
+      "terminal_carry_gap": 0,
+      "first_release_tick": 606,
+      "bilateral_release_ticks": 4,
+      "finger_box_ticks": 0
+    },
+    {
+      "selector": "esi-v2",
+      "episode": "9837773be9f74d7b8da62ff66552c715",
+      "score": 10.0,
+      "native_success": false,
+      "active_ticks": 348,
+      "control_dt": 0.04,
+      "native_ticks": 1300,
+      "model_calls": 0,
+      "carry_ticks": 79,
+      "bilateral_carry_ticks": 71,
+      "terminal_carry_gap": 8,
+      "first_release_tick": 281,
+      "bilateral_release_ticks": 0,
+      "finger_box_ticks": 0
+    },
+    {
+      "selector": "esi-v2-free-motion",
+      "episode": "e360839e1661404790240b1b90722569",
+      "score": 10.0,
+      "native_success": false,
+      "active_ticks": 491,
+      "control_dt": 0.04,
+      "native_ticks": 1300,
+      "model_calls": 0,
+      "carry_ticks": 221,
+      "bilateral_carry_ticks": 221,
+      "terminal_carry_gap": 0,
+      "first_release_tick": 424,
+      "bilateral_release_ticks": 4,
+      "finger_box_ticks": 0
+    }
+  ]
+}

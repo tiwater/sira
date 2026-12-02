@@ -1,0 +1,43 @@
+{
+  "observation_reviews": [
+    {
+      "episode_id": "01d6375a25254e99adac65c2df603032",
+      "tick": 855,
+      "elapsed_seconds": 0.14541472494602203,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination",
+        "edge_method": "unresolved",
+        "visible_regions": 0,
+        "continue": false,
+        "target_error_px": null,
+        "camera_sha256": "e9a4b8699e9796a04261cda06c168d121e3f53fd8d699ee79ac67184b84cf384"
+      }
+    }
+  ],
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "sweep_blocks",
+  "layout": 11,
+  "episode_id": "01d6375a25254e99adac65c2df603032",
+  "mode": "observation_gated_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": null,
+  "model_calls": 0,
+  "native_ticks": 855,
+  "active_skill_ticks": 855,
+  "stationary_ticks": 0,
+  "disposition": "observation_review_handoff",
+  "wall_seconds": 128.5842802010011,
+  "native_horizon": 1000,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

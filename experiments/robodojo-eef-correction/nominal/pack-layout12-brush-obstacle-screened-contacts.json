@@ -1,0 +1,177 @@
+{
+  "evidence": "Native simulator bounded pickup; evaluator-only finger contacts. Contact points can move on the object.",
+  "episode": "9cb81cd3e4a24d819f7653b36846f94c",
+  "skill_sha256": "90f17b31a64b14de15148c673627b1d59beec844e042f548ecc70cc79c3e7443",
+  "trace_sha256": "54b104cc6d808f820abf0a69ac982b55bb39b76ee3602016f5ffef9deb80e5ce",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "ticks": 199,
+  "acquisition_start_tick": 1,
+  "arm": "left",
+  "actor": "electric_toothbrush",
+  "closure_tick": 180,
+  "invalid_ticks": [],
+  "approach_contacts": {
+    "/World/envs/env_0/Table/material_0122/material_0122_0_8": 8
+  },
+  "continuous_bilateral_endpoint_ticks": 17,
+  "contact_height_change_m": {
+    "link7": 0.027892738580703735,
+    "link8": 0.02197292447090149
+  },
+  "grasp_windows": [
+    {
+      "tick": 180,
+      "valid": true,
+      "heights_m": {}
+    },
+    {
+      "tick": 181,
+      "valid": true,
+      "heights_m": {}
+    },
+    {
+      "tick": 182,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7758902311325073
+      }
+    },
+    {
+      "tick": 183,
+      "valid": true,
+      "heights_m": {
+        "link8": 0.7808367609977722,
+        "link7": 0.7755384147167206
+      }
+    },
+    {
+      "tick": 184,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7751754522323608,
+        "link8": 0.7811844944953918
+      }
+    },
+    {
+      "tick": 185,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7751159071922302,
+        "link8": 0.781306803226471
+      }
+    },
+    {
+      "tick": 186,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.775119423866272,
+        "link8": 0.7813727259635925
+      }
+    },
+    {
+      "tick": 187,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7751336693763733,
+        "link8": 0.7814068496227264
+      }
+    },
+    {
+      "tick": 188,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.775156706571579,
+        "link8": 0.7814396619796753
+      }
+    },
+    {
+      "tick": 189,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7751792073249817,
+        "link8": 0.7814583480358124
+      }
+    },
+    {
+      "tick": 190,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7756703495979309,
+        "link8": 0.7816188037395477
+      }
+    },
+    {
+      "tick": 191,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7772952914237976,
+        "link8": 0.782621294260025
+      }
+    },
+    {
+      "tick": 192,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7802192270755768,
+        "link8": 0.7848893404006958
+      }
+    },
+    {
+      "tick": 193,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7836979627609253,
+        "link8": 0.7881619036197662
+      }
+    },
+    {
+      "tick": 194,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7872701287269592,
+        "link8": 0.7893829345703125
+      }
+    },
+    {
+      "tick": 195,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.790564626455307,
+        "link8": 0.7903436422348022
+      }
+    },
+    {
+      "tick": 196,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7938076257705688,
+        "link8": 0.7934960424900055
+      }
+    },
+    {
+      "tick": 197,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.7971451580524445,
+        "link8": 0.7965458631515503
+      }
+    },
+    {
+      "tick": 198,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.8002117276191711,
+        "link8": 0.7995757460594177
+      }
+    },
+    {
+      "tick": 199,
+      "valid": true,
+      "heights_m": {
+        "link7": 0.8034311532974243,
+        "link8": 0.8028096854686737
+      }
+    }
+  ]
+}

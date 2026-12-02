@@ -1,0 +1,129 @@
+{
+  "corpus_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "evidence_source": "recorded training RGB only",
+  "design": "Fixed temporal question, unseen episodes 13\u201318, one pair per episode. Visual references assigned before calls. Withdrawal includes deliberate release.",
+  "prompt": "Compare earlier (left panel) and later (right panel) views from the same wrist camera. Follow the object relative to the two opposing black fingertips. In particular, an object beside closed tips has slipped, even when it is still visible. How did the grasp change?",
+  "options": {
+    "maintained": "Object stays between the fingers in both views.",
+    "lost": "Object was held earlier and is outside the fingers later.",
+    "acquired": "Object was outside the fingers earlier and is held later.",
+    "stayed_empty": "Neither view shows an object held between the fingertips.",
+    "unclear": "Views do not resolve the change."
+  },
+  "rows": [
+    {
+      "episode": 15,
+      "eligible": true,
+      "frame_pair": [
+        62,
+        188
+      ],
+      "source_lfs": "15a30a0a8aa30f4848a99c28de6dd4b943f857e7bbd1eb91c919cd7dff1d34ca",
+      "selection": "lift-to-withdrawal",
+      "visual_reference": "lost",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "e295655e5c6a19462f18a5bd8b91eddbdc8f7012f067a1cae0a64432e713de06",
+        "choice": "lost",
+        "status": "reviewed",
+        "elapsed_seconds": 1.862534140003845,
+        "deadline_seconds": 5.0
+      }
+    },
+    {
+      "episode": 17,
+      "eligible": true,
+      "frame_pair": [
+        51,
+        99
+      ],
+      "source_lfs": "5981ba82ac58973be738d7b73343f096adb45ed939c205a63ed0bb930bf2e42c",
+      "selection": "lift-to-midcarry",
+      "visual_reference": "maintained",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "67f91d0d3a33c873181912699b32e5699b3ffce4a5a09d62f1830f0979dbc1a1",
+        "choice": "maintained",
+        "status": "reviewed",
+        "elapsed_seconds": 2.289731455995934,
+        "deadline_seconds": 5.0
+      }
+    },
+    {
+      "episode": 14,
+      "eligible": true,
+      "frame_pair": [
+        52,
+        97
+      ],
+      "source_lfs": "e851a3cba19f1749787e76309f0ba401e079d0f1221fc7969eec19201d95f7d3",
+      "selection": "lift-to-midcarry",
+      "visual_reference": "maintained",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "eda0903543f0d665c0114487e4d157c777bc430cf547f859b2b3121ca0a4c59d",
+        "choice": "maintained",
+        "status": "reviewed",
+        "elapsed_seconds": 2.1903386750200298,
+        "deadline_seconds": 5.0
+      }
+    },
+    {
+      "episode": 18,
+      "eligible": true,
+      "frame_pair": [
+        118,
+        358
+      ],
+      "source_lfs": "56f0b9e90a66cb50b9e2c06e83987ee1b660e3d4f0d0610fa53e14500a8c7387",
+      "selection": "lift-to-withdrawal",
+      "visual_reference": "lost",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "4127da8f7a34149fa7396cefc39d0f32ef8a7f242e32e6ed7ab5d4c74c2b6ae9",
+        "choice": "lost",
+        "status": "reviewed",
+        "elapsed_seconds": 2.212676764000207,
+        "deadline_seconds": 5.0
+      }
+    },
+    {
+      "episode": 16,
+      "eligible": true,
+      "frame_pair": [
+        0,
+        70
+      ],
+      "source_lfs": "c10877e37dd2b0f5a3ddba9475887f7616d34a8f762c0e72946e16486deb3959",
+      "selection": "reset-to-lift",
+      "visual_reference": "acquired",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "e8a35db635e51dc12c55df62358dda5e9c4d37c7c1237c5b0833ce42b1dbf9cd",
+        "choice": "acquired",
+        "status": "reviewed",
+        "elapsed_seconds": 2.113052828994114,
+        "deadline_seconds": 5.0
+      }
+    },
+    {
+      "episode": 13,
+      "eligible": true,
+      "frame_pair": [
+        0,
+        44
+      ],
+      "source_lfs": "dc2f70020c8c5d93e03165cda42d449212580398ce4985a0a2a72311f530c20e",
+      "selection": "reset-to-lift",
+      "visual_reference": "acquired",
+      "review": {
+        "model": "gemini-decision-1",
+        "input_sha256": "b8adc7d6c0242518dac6a06ad5223605a5d796100211b401869cf100c36c77cd",
+        "choice": "stayed_empty",
+        "status": "reviewed",
+        "elapsed_seconds": 1.976549735001754,
+        "deadline_seconds": 5.0
+      }
+    }
+  ]
+}

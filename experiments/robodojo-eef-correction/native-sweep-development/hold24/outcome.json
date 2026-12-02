@@ -1,0 +1,48 @@
+{
+  "evidence_source": "simulator",
+  "split": "standard development",
+  "host_timeout_ticks": 24,
+  "skill_sha256": "923c75be23a8ceb2d43765c31bd3928450c0213f05f8752e8436447e88ff918f",
+  "trace_sha256": "4a9b860567d25d7c144a4054a5306f9dda70c7fe9f91864b475ba40a2f1955b5",
+  "archive_sha256": "ce03c849c36f4e5eb0c2d6d8787fdbdf2ee5e48597ae64d162961668a2d9d903",
+  "model_calls": 0,
+  "verified_dispatches": 184,
+  "native_evaluator": {
+    "server_summary": {
+      "episode_id": "ef27cb7a744543c5bc20f0ed40dae60c",
+      "step_id": 889,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 890,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 889,
+      "native_step_limit": 1000,
+      "original_native_step_limit": 1000,
+      "effective_step_limit": 1000,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  },
+  "controller_wall_seconds": 2155.2891517829994,
+  "last_decision": {
+    "abstain": true,
+    "reason": "Demonstration exhausted before native completion"
+  }
+}

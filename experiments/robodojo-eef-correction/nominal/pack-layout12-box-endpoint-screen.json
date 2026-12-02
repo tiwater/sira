@@ -1,0 +1,29 @@
+{
+  "evidence": "Recorded simulator RGB review and proprioception; training release height prior; position-only endpoint IK. No orientation, inter-arm, environment or held-object sweep checks; zero dispatch.",
+  "episode": "ff59aacf929c421bb4e86a21783f974f",
+  "tick": 324,
+  "region": "B",
+  "goal_xyz": [
+    0.2971973888712248,
+    -0.08042780378198722,
+    0.8434468335394367
+  ],
+  "rows": [
+    {
+      "arm": "left",
+      "goal_distance_from_first_joint_m": 0.7025313700689879,
+      "max_kinematic_radius_m": 0.918701126742404,
+      "best_position_error_m": 3.1832700531148266e-12,
+      "self_clear_position_solutions": 10,
+      "starts": 13
+    },
+    {
+      "arm": "right",
+      "goal_distance_from_first_joint_m": 0.37001835497043467,
+      "max_kinematic_radius_m": 0.918701126742404,
+      "best_position_error_m": 8.103040628552979e-13,
+      "self_clear_position_solutions": 4,
+      "starts": 13
+    }
+  ]
+}

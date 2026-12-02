@@ -1,0 +1,104 @@
+{
+  "evidence": "Original measured RGB and finger observations from a scored dense replay sharing an identical unretimed command prefix with the successful parent. Compare retimed frames by source-command boundary. Gripper observations alone cannot establish which object is held.",
+  "identical_parent_prefix_commands": 693,
+  "original_episode": "18ecfc776a774bad80e7b64127c85f86",
+  "retimed_episode": "dcbee1392f0046119d4cd3e93168347d",
+  "rows": [
+    {
+      "original": 100,
+      "mapped": 91,
+      "parent_grip_states": [
+        0.16341295838356018,
+        1.0
+      ],
+      "retimed_grip_states": [
+        0.1610400676727295,
+        1.0
+      ]
+    },
+    {
+      "original": 150,
+      "mapped": 140,
+      "parent_grip_states": [
+        0.16369478404521942,
+        1.0
+      ],
+      "retimed_grip_states": [
+        0.16095341742038727,
+        1.0
+      ]
+    },
+    {
+      "original": 200,
+      "mapped": 188,
+      "parent_grip_states": [
+        1.0,
+        0.10281475633382797
+      ],
+      "retimed_grip_states": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "original": 250,
+      "mapped": 236,
+      "parent_grip_states": [
+        1.0,
+        0.10369952768087387
+      ],
+      "retimed_grip_states": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "original": 300,
+      "mapped": 284,
+      "parent_grip_states": [
+        1.0,
+        0.10359621047973633
+      ],
+      "retimed_grip_states": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "original": 350,
+      "mapped": 333,
+      "parent_grip_states": [
+        1.0,
+        0.10353376716375351
+      ],
+      "retimed_grip_states": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "original": 400,
+      "mapped": 379,
+      "parent_grip_states": [
+        1.0,
+        0.10339841991662979
+      ],
+      "retimed_grip_states": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "original": 450,
+      "mapped": 427,
+      "parent_grip_states": [
+        0.1877048909664154,
+        0.10329916328191757
+      ],
+      "retimed_grip_states": [
+        0.18748216331005096,
+        0.0
+      ]
+    }
+  ]
+}

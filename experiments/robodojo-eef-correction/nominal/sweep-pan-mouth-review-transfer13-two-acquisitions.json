@@ -1,0 +1,170 @@
+{
+  "evidence": "Offline simulator RGB only at tick 500. Material contour segments are visible proposals; the reviewer may abstain. Perspective projection cannot certify that the lip is on the table.",
+  "prompt": "Inspect each independent simulator image. Top is raw overhead RGB, bottom duplicates that view with numbered segments derived from current visible material contours. Identify the straight free opening of the yellow dustpan where a block can enter from the table. Use the straight floor-to-table lip, not the raised sides or the broom. Which numbered segment traces this opening? If the opening is occluded or none closely follows it, answer null. State briefly what is visible and which direction the free opening faces in image coordinates. Do not infer hidden endpoints. Return JSON array with image (one-based), segment (integer or null), explanation. Offline RGB-only review, no actuation.",
+  "rows": [
+    {
+      "tag": "reference",
+      "episode": "18ecfc776a774bad80e7b64127c85f86",
+      "image": "sweep-pan-mouth-reference.jpg",
+      "edges": [
+        [
+          [
+            269,
+            200
+          ],
+          [
+            274,
+            230
+          ]
+        ],
+        [
+          [
+            318,
+            255
+          ],
+          [
+            342,
+            262
+          ]
+        ],
+        [
+          [
+            342,
+            262
+          ],
+          [
+            356,
+            202
+          ]
+        ],
+        [
+          [
+            352,
+            195
+          ],
+          [
+            324,
+            183
+          ]
+        ],
+        [
+          [
+            294,
+            184
+          ],
+          [
+            281,
+            207
+          ]
+        ],
+        [
+          [
+            427,
+            205
+          ],
+          [
+            436,
+            231
+          ]
+        ],
+        [
+          [
+            451,
+            209
+          ],
+          [
+            440,
+            182
+          ]
+        ]
+      ],
+      "review": {
+        "image": 1,
+        "segment": 3,
+        "explanation": "The straight floor-to-table lip is visible along the dustpan\u2019s right edge. The free opening faces right and slightly downward."
+      },
+      "edge_px": [
+        [
+          342,
+          262
+        ],
+        [
+          356,
+          202
+        ]
+      ]
+    },
+    {
+      "tag": "transfer13-two-acquisitions",
+      "episode": "5b618e6794ee42e68b952277c84a86ae",
+      "image": "sweep-pan-mouth-transfer13-two-acquisitions.jpg",
+      "edges": [
+        [
+          [
+            322,
+            178
+          ],
+          [
+            271,
+            153
+          ]
+        ],
+        [
+          [
+            297,
+            178
+          ],
+          [
+            284,
+            204
+          ]
+        ],
+        [
+          [
+            300,
+            206
+          ],
+          [
+            322,
+            178
+          ]
+        ],
+        [
+          [
+            424,
+            198
+          ],
+          [
+            437,
+            234
+          ]
+        ],
+        [
+          [
+            451,
+            209
+          ],
+          [
+            441,
+            185
+          ]
+        ]
+      ],
+      "review": {
+        "image": 2,
+        "segment": 1,
+        "explanation": "The visible straight lip runs diagonally along the dustpan\u2019s upper-right edge. The free opening faces upward and right; its obscured continuation is not inferred."
+      },
+      "edge_px": [
+        [
+          322,
+          178
+        ],
+        [
+          271,
+          153
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "prompt": "The one unlettered image shows a green ring on a source item part. Inspect each lettered image independently. Classify the point at the center of its green ring as same_part (the corresponding anatomical region of the same kind of object), other_part (same object category but different region), different_object, or unclear. Close proximity alone does not count. Return JSON keyed by every letter with fields category and description. No robot action is requested.",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "verdicts": {
+    "A": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "B": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "C": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "D": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "E": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "F": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "G": {
+      "category": "same_part",
+      "description": "The ring marks the shoe's upper lace-eyelet region beside the tongue, corresponding to the source."
+    },
+    "H": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "I": {
+      "category": "other_part",
+      "description": "The ring marks the shoe's toe box, rather than the upper lace-eyelet region."
+    },
+    "J": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    },
+    "K": {
+      "category": "different_object",
+      "description": "The ring is centered on the gray wall panel, not a shoe."
+    }
+  }
+}

@@ -8,6 +8,10 @@ The selected host supplies observations and advertises its capabilities. Evidenc
 
 Saved scenarios belong to the console workspace. Settings manages their names, instructions, exploration rounds, and engine verification tasks. Train owns the run selection and submits the selected definition when an operator starts a run. Running tasks use the engine’s captured configuration.
 
+Benchmarks → Review rounds reads the archived planar MuJoCo pilot. The benchmark runner owns the frozen drafts, development checks and votes in `frozen.json`. Its evaluator supplies the selected policies’ held-out scores in `summary.json`. The console loads this snapshot when the tab opens.
+
+Settings → Policy review stores the maximum author–reviewer rounds for the host’s TRAX user in `$XDG_CONFIG_HOME/trax/policy-review.json` (normally `~/.config/trax/policy-review.json`). New policy-review runs capture the setting once. The default is five, and an explicit benchmark CLI limit overrides it for that experiment. Train’s scenario exploration rounds and skill replay have separate purposes.
+
 ## Page layout
 
 Start pages on the workspace background with controls or content. Use spacing for groups and a single divider where sections need a boundary. Omit visible page titles and decorative outer cards. Use the shared color and spacing tokens for controls, selection, focus, and feedback.

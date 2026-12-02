@@ -1,0 +1,38 @@
+{
+  "prefix_episode": "9f06a272026842e7a62b5cd8a3b92ad8",
+  "suffix_episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "prefix_sha256": "8de4a3f1118cbfd7843c5aa9ebb2dffd4f89a2bc47833e6e0ffcf5d354fdd360",
+  "suffix_sha256": "903cb4268ad6e5a53c1dfdc38ec5fe60d1e1840a70f18019af000874cb134a67",
+  "pickup_region": [
+    472,
+    172,
+    560,
+    240
+  ],
+  "limits": {
+    "max_state_delta": 0.001,
+    "max_eef_position_delta_m": 0.001,
+    "changed_pixel_fraction_above_20": 0.01,
+    "max_landmark_displacement_px": 1.0
+  },
+  "scope": "Retrospective development screen of measured open-rest joint state and the model-identified pickup region. Pixel agreement is a continuity check, not proof of swept-volume clearance. Test from a fresh native reset.",
+  "native_criteria": "Layout 11 development. Compare unchanged hammer replay with the car+brush and car+hammer 25-point controls. Aim for three retained objects, native score above both controls, zero inference at execution. Inspect original hammer destination for interference and terminal RGB. Extra brush changes placement occupancy.",
+  "suffix_active_start": 347,
+  "time_matched_control": {
+    "episode": "9837773be9f74d7b8da62ff66552c715",
+    "frame_sha256": "8d7640936c6bbff0d67e33829843d69c92a179c578f4947de1a8ea5f464b6c6a",
+    "landmark_supports": [
+      [
+        483,
+        188,
+        9
+      ],
+      [
+        539,
+        223,
+        9
+      ]
+    ],
+    "rationale": "Development hypothesis. An independent car-only run parked for 632 ticks before the handoff observation. Compare appearance at the same native tick and check spatial motion of both ends against the original hammer view. The original raw pair failed. Selected anchors and feasibility inspected during development. Visual continuity does not certify insertion clearance."
+  }
+}

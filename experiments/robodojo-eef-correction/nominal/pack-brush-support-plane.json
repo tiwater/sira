@@ -1,0 +1,40 @@
+{
+  "scope": "Recorded wrist RGB and measured camera motion. Reuse rim reconstruction thresholds. Need two mutually consistent positive-depth correspondences to use a support plane.",
+  "episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "ticks": [
+    308,
+    320
+  ],
+  "prompt": "Two successive simulator wrist-camera images show the same carton interior with a dark toy car as the wrist moves away. Locate corresponding FLOOR corners where two inner walls meet the horizontal bottom. Return JSON with points (array of {description,first:[x,y],second:[x,y]}). Coordinates 0..1000 per image, origin top left. Mark only corners clearly identifiable in BOTH images. Do not use top rims, floor shadows, car points, or extrapolated wall intersections. If none can be matched, return an empty array.",
+  "image_sha256": [
+    "69e58b1c19787fa5a99023cadedd1b2ecdfb8df87d1f280346c10d28bb5cac3b",
+    "ae229db17306589ff6d540a4ea1d4e8d89fa1c83d0052acfc03b5e5631c0c338"
+  ],
+  "model": "gpt-6-astra",
+  "elapsed_s": 30.02300764699976,
+  "rows": [
+    {
+      "description": "Floor corner at the junction of the two inner walls beside the car's front end",
+      "first": [
+        491,
+        196
+      ],
+      "second": [
+        366,
+        373
+      ],
+      "xyz": [
+        0.012404686839586449,
+        -0.06347790408082027,
+        1.0158083514980534
+      ],
+      "positive_depth": true,
+      "error_px": [
+        253.67612957008853,
+        7.559593217597441
+      ]
+    }
+  ],
+  "admitted": false,
+  "support_plane_z_m": null
+}

@@ -1,0 +1,18 @@
+{
+  "source": "191e28d476d9473dbc500035c2b9d979",
+  "projected_axis_gap_m": 0.09408093745258905,
+  "rows": [
+    {
+      "method": "above-pickup",
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Self-collision cooked clearance 0.000446 m; required > 0.001000 m')]"
+    },
+    {
+      "method": "quarter-gap",
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Self-collision cooked clearance 0.000931 m; required > 0.001000 m')]"
+    },
+    {
+      "method": "half-gap",
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Self-collision cooked clearance 0.000952 m; required > 0.001000 m')]"
+    }
+  ]
+}

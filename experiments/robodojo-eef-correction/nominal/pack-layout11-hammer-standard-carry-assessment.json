@@ -1,0 +1,89 @@
+{
+  "episode": "d35b8f7413334d40aeafe2f2c7962311",
+  "method": "Evaluator-only per-finger median world Z of native nonzero-impulse hammer contact points. Contact positions may move on the object. This does not measure its center of mass.",
+  "samples": [
+    {
+      "tick": 923,
+      "height_m": {}
+    },
+    {
+      "tick": 924,
+      "height_m": {
+        "link7": 0.7724883556365967
+      }
+    },
+    {
+      "tick": 925,
+      "height_m": {}
+    },
+    {
+      "tick": 926,
+      "height_m": {
+        "link8": 0.7724341154098511,
+        "link7": 0.7724033296108246
+      }
+    },
+    {
+      "tick": 927,
+      "height_m": {
+        "link8": 0.7724055647850037,
+        "link7": 0.7724032700061798
+      }
+    },
+    {
+      "tick": 928,
+      "height_m": {
+        "link8": 0.7724792957305908,
+        "link7": 0.7724929451942444
+      }
+    },
+    {
+      "tick": 929,
+      "height_m": {
+        "link8": 0.7727998197078705,
+        "link7": 0.7726295292377472
+      }
+    },
+    {
+      "tick": 930,
+      "height_m": {
+        "link8": 0.7744747698307037,
+        "link7": 0.7742410898208618
+      }
+    },
+    {
+      "tick": 931,
+      "height_m": {
+        "link8": 0.7786637246608734,
+        "link7": 0.7782029509544373
+      }
+    },
+    {
+      "tick": 932,
+      "height_m": {
+        "link8": 0.7851421236991882,
+        "link7": 0.7838507294654846
+      }
+    },
+    {
+      "tick": 933,
+      "height_m": {
+        "link8": 0.7936503291130066,
+        "link7": 0.7923634350299835
+      }
+    },
+    {
+      "tick": 934,
+      "height_m": {
+        "link8": 0.8033087253570557,
+        "link7": 0.8020152151584625
+      }
+    }
+  ],
+  "continuous_bilateral_endpoint_ticks": 9,
+  "contact_height_change_m": {
+    "link7": 0.02961188554763794,
+    "link8": 0.03087460994720459
+  },
+  "compile_refusal": "No supported carrying arc: [('during transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.143 -0.056  0.935]'), ('during transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.09  -0.065  0.935]'), ('before transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('before transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('after transfer', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('after transfer', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('during lift', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.916]'), ('during lift', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.88 ]'), ('during descent', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]'), ('during descent', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]')]"
+}

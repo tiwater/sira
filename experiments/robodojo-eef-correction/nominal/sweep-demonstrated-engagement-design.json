@@ -1,0 +1,22 @@
+{
+  "evidence": "Single fresh simulator development comparison on layout 10. Diagnostic scene poses, force reports and computed contact offsets are excluded from the compiler. Direction is a development hypothesis. Magnitude comes from 13 training demonstrations.",
+  "range_ticks": [
+    795,
+    858
+  ],
+  "nominal_trough": 827,
+  "working_height_change_m": -0.010076910257339478,
+  "changed_columns": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "candidate_sha256": "51576609a425201d4de6eb3b975d90fb7262264c8d84efb94bf145e0c446bb8b",
+  "baseline_sha256": "6b639d012ef1b84b9a4505b93ca1ea8738700abf12ff3c9c70b0de3d5bd0465d",
+  "primary": "Native Score at 1000 ticks",
+  "secondary": "Far cyan displacement and retention of the yellow cube in the pan, with all other visible cubes reported.",
+  "model_calls": 0
+}

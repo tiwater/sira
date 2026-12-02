@@ -1,0 +1,15 @@
+{
+  "evidence": "Offline right-arm self-collision and IK screen starting at each planned lift endpoint. No measured hammer contact in this calculation.",
+  "rows": [
+    {
+      "swapped": false,
+      "acquisition_commands": 150,
+      "refusal": "No supported carrying arc: [('during transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.143 -0.056  0.935]'), ('during transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.09  -0.065  0.935]'), ('before transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('before transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('after transfer', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('after transfer', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('during lift', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.916]'), ('during lift', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.88 ]'), ('during descent', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]'), ('during descent', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]')]"
+    },
+    {
+      "swapped": true,
+      "acquisition_commands": 205,
+      "carry_commands": 272
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "evidence_source": "simulator",
+  "assistance_disabled": true,
+  "baseline_skill_sha256": "9e731265953862f9268a8f6fa9d8e2af6750640a8a6ff5bddc4e8467aeabe155",
+  "revised_skill_sha256": "77480a89dc887bba14c4fed4bd7312f36beab67a0bb0f5ebe78415a3cdbf6322",
+  "total_cases": 2,
+  "excluded_native_invalid_cases": [],
+  "scored_cases": 0,
+  "incomplete_cases": [
+    {
+      "case_id": "sweep_blocks__standard__11",
+      "baseline_native_success": null,
+      "revised_native_success": null
+    },
+    {
+      "case_id": "sweep_blocks__standard__12",
+      "baseline_native_success": null,
+      "revised_native_success": null
+    }
+  ],
+  "exposed_case_ids": [],
+  "baseline_successes": 0,
+  "revised_successes": 0,
+  "baseline_sr_pct": null,
+  "revised_sr_pct": null,
+  "sr_delta_pct": null,
+  "baseline_mean_score_100": null,
+  "revised_mean_score_100": null,
+  "score_delta_100": null,
+  "failures_recovered": [],
+  "baseline_successes_lost": [],
+  "both_succeeded": [],
+  "both_failed": [],
+  "baseline_corrections_undone_after_handback": 0,
+  "revised_corrections_undone_after_handback": 0,
+  "baseline_control_ticks": 0,
+  "revised_control_ticks": 0,
+  "baseline_abstentions": 0,
+  "revised_abstentions": 0,
+  "baseline_zero_progress": 0,
+  "revised_zero_progress": 0,
+  "baseline_model_calls": 0,
+  "revised_model_calls": 0,
+  "accepted": false,
+  "rejection_reasons": [
+    "no_scored_cases",
+    "incomplete_or_unknown_outcomes(2)",
+    "no_verified_improvement"
+  ],
+  "frozen_winner_sha256": "9e731265953862f9268a8f6fa9d8e2af6750640a8a6ff5bddc4e8467aeabe155",
+  "certification_disclaimer": "Scope=simulator: NOT physical-robot approval and NOT food-quality certification. Motion smoothness depends on the host robot controller, not upper-layer CaP.",
+  "cases": [
+    {
+      "case_id": "sweep_blocks__standard__11",
+      "native_valid": true,
+      "exposed_in_revision": false,
+      "status": "missing_native_verdict",
+      "baseline_success": null,
+      "revised_success": null
+    },
+    {
+      "case_id": "sweep_blocks__standard__12",
+      "native_valid": true,
+      "exposed_in_revision": false,
+      "status": "missing_native_verdict",
+      "baseline_success": null,
+      "revised_success": null
+    }
+  ]
+}

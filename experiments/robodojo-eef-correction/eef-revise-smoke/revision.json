@@ -1,0 +1,67 @@
+{
+  "status": "unverified_draft_awaiting_paired_eval",
+  "evidence_source": "simulator",
+  "task": "sweep_blocks",
+  "baseline_sha256": "c0209f69e0ed42acb0c351dff2db98d765a62643b9ab029435845b9efa44e5de",
+  "candidate_sha256": "9e731265953862f9268a8f6fa9d8e2af6750640a8a6ff5bddc4e8467aeabe155",
+  "candidate_path": "candidate.py",
+  "changed": true,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "draft_attempts": 1,
+  "trace_count": 2,
+  "trace_sha256s": [
+    "157740777cd4af3952809ef3945b40095b479ed1ad3542b98ab9273872efc206",
+    "8a5c986778b025f00bf62923fcde6b2ae2d926a6d2a3be8e559765cfb2cf8d0b"
+  ],
+  "exposed_cases": [
+    {
+      "episode_id": "ef73470274ce440aaed09ea2ff1a9954",
+      "task": "sweep_blocks",
+      "layout": 10,
+      "trace_sha256": "157740777cd4af3952809ef3945b40095b479ed1ad3542b98ab9273872efc206"
+    },
+    {
+      "episode_id": "294cd85114834e00ac8c429dff97580d",
+      "task": "sweep_blocks",
+      "layout": 10,
+      "trace_sha256": "8a5c986778b025f00bf62923fcde6b2ae2d926a6d2a3be8e559765cfb2cf8d0b"
+    }
+  ],
+  "diagnosis": "The initial lateral motion failed planning from the folded home pose. The baseline lift succeeded, followed by a verified 5 cm positive-x approach. Later lateral motions did not verify alignment or grasp.",
+  "hypothesis": "Preserve the initial lift and incorporate only the verified lateral transition, gated by the measured EEF configuration. Stop after that transition rather than extending the approach or resetting a recovered pose.",
+  "expected_recovery": "From the recorded open home configuration, lift 4.5 cm, then move up to 5 cm in positive x from the recorded clearance configuration. Abstain after this prefix or at an unmatched handback state; never infer grasp from pose arrival.",
+  "uncertainty": "Only one layout supports the lateral transition. Matching EEF poses cannot establish that the broom has the same location. This is a narrowly gated replay of verified free-space motion, not verified object alignment. No descent, closure, or sweeping continuation is supported.",
+  "validation": {
+    "valid": true,
+    "stage": "ok",
+    "issues": [],
+    "skill_sha256": "9e731265953862f9268a8f6fa9d8e2af6750640a8a6ff5bddc4e8467aeabe155",
+    "ast_check": {
+      "compliant": true,
+      "issues": []
+    },
+    "probes_passed": 3,
+    "samples": [
+      {
+        "probe_id": "probe-initial",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      },
+      {
+        "probe_id": "probe-post-motion",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      },
+      {
+        "probe_id": "probe-partial-stationary-grip",
+        "abstained": true,
+        "arm": null,
+        "grip": null
+      }
+    ]
+  },
+  "disclaimer": "Model output is an unverified draft. Static AST and contract dry-run checks are neither simulator acceptance nor hardware safety approval."
+}

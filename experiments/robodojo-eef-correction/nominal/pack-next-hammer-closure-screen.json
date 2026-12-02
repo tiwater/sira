@@ -1,0 +1,118 @@
+{
+  "evidence": "Recorded-data robot geometry screen. Fit closure only, with demonstrated jaw direction and free pitch limited by the maximum observed tool tilt in a 27-frame training window around closure. Three initializations. Affirmative results require a validated self-collision check at closure. Approach, contact and retention still require separate evidence.",
+  "robot_observation_episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "rows": [
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "left",
+      "swap": false,
+      "position_error_mm": 124.24197022940284,
+      "jaw_error_deg": 51.57150129872971,
+      "tilt_deg": 57.256825302713054,
+      "demonstrated_limit_deg": 14.968721145276366,
+      "closure_pose_supported": false
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "left",
+      "swap": true,
+      "position_error_mm": 124.24864764544638,
+      "jaw_error_deg": 51.56865893296383,
+      "tilt_deg": 57.26886185843495,
+      "demonstrated_limit_deg": 14.968721145276366,
+      "closure_pose_supported": false
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "right",
+      "swap": false,
+      "position_error_mm": 6.789019409797619e-08,
+      "jaw_error_deg": 0.0,
+      "tilt_deg": 14.968721237351868,
+      "demonstrated_limit_deg": 14.968721145276366,
+      "closure_pose_supported": true,
+      "joints": [
+        -0.3859478048397649,
+        2.1919011758447344,
+        1.728320775893027,
+        -0.9043341760007305,
+        -0.16574817900698782,
+        -0.9901885782491068
+      ]
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "right",
+      "swap": true,
+      "position_error_mm": 1.354626972726941e-09,
+      "jaw_error_deg": 0.0,
+      "tilt_deg": 14.968721147268248,
+      "demonstrated_limit_deg": 14.968721145276366,
+      "closure_pose_supported": true,
+      "joints": [
+        -0.38648859704235644,
+        2.191438032070463,
+        1.7272906534165506,
+        -0.9038558367786939,
+        -0.1658571177624006,
+        2.150867002102042
+      ]
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "left",
+      "swap": false,
+      "position_error_mm": 121.81652540990707,
+      "jaw_error_deg": 53.92765745572609,
+      "tilt_deg": 58.87223133605718,
+      "demonstrated_limit_deg": 18.367043471064054,
+      "closure_pose_supported": false
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "left",
+      "swap": true,
+      "position_error_mm": 121.83533167819664,
+      "jaw_error_deg": 53.9251217227253,
+      "tilt_deg": 58.89146920270837,
+      "demonstrated_limit_deg": 18.367043471064054,
+      "closure_pose_supported": false
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "right",
+      "swap": false,
+      "position_error_mm": 4.2282907974724837e-07,
+      "jaw_error_deg": 0.0,
+      "tilt_deg": 8.393596765922464,
+      "demonstrated_limit_deg": 18.367043471064054,
+      "closure_pose_supported": true,
+      "joints": [
+        -0.25195562417272377,
+        2.6902706547549893,
+        2.6211762084455517,
+        -1.6134638698767338,
+        0.0949030832110802,
+        -0.9568290867466347
+      ]
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "right",
+      "swap": true,
+      "position_error_mm": 3.4184164577025737e-10,
+      "jaw_error_deg": 1.2074182697257333e-06,
+      "tilt_deg": 7.539541195306058,
+      "demonstrated_limit_deg": 18.367043471064054,
+      "closure_pose_supported": true,
+      "joints": [
+        -0.25715135046726106,
+        2.6625841185450376,
+        2.569198421004641,
+        -1.5798048535940925,
+        0.08279008464786236,
+        2.17878643212225
+      ]
+    }
+  ]
+}

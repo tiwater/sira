@@ -1,0 +1,20 @@
+{
+  "prefix_episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "suffix_episode": "5eea1667efe7484e804de4b4a5ca813f",
+  "prefix_sha256": "903cb4268ad6e5a53c1dfdc38ec5fe60d1e1840a70f18019af000874cb134a67",
+  "suffix_sha256": "9193b3602f5bd4a4c955a6dc3a9935f7371012c7a542f330c9e5e15a5faf5cc7",
+  "pickup_region": [
+    106,
+    188,
+    163,
+    293
+  ],
+  "limits": {
+    "max_state_delta": 0.001,
+    "max_eef_position_delta_m": 0.001,
+    "changed_pixel_fraction_above_20": 0.01
+  },
+  "scope": "Retrospective development screen of measured open-rest joint state and the model-identified pickup region. Pixel agreement is a continuity check, not proof of swept-volume clearance. Test from a fresh native reset.",
+  "native_criteria": "Repeat the original car deposit and switch to the proven brush acquisition at the verified open-rest boundary before the hammer. Compare pickup and change in scene against the hammer-first ordering.",
+  "prefix_active_end": 347
+}

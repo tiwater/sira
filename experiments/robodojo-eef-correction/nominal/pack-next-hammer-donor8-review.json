@@ -1,0 +1,84 @@
+{
+  "evidence": "Offline simulator RGB only. The previous training donor had an occluded destination. This review uses another recorded training episode with the hammer placed last.",
+  "native_episode": "b7df6eb5f06d4664b8f4662669e5879f",
+  "native_tick": 1300,
+  "training_file": "episode_0000008.hdf5",
+  "training_ticks": [
+    0,
+    716
+  ],
+  "left_gripper_halfway_crossings": {
+    "closing": 569,
+    "opening": 665
+  },
+  "crops": [
+    [
+      80,
+      175,
+      210,
+      270
+    ],
+    [
+      440,
+      139,
+      602,
+      270
+    ],
+    [
+      280,
+      193,
+      390,
+      270
+    ]
+  ],
+  "images": [
+    "0e0ccd360dd6ab2124e0053dc32fa52be56d95333ba6fbba39007cd75b875e6c",
+    "0a9093f01423f823cbd0f162c96bfada0455835df46512cd869bc4e7f8387f5a",
+    "d1ea50e77467c8d69217b4ec3d7891639c718f648d5567ae297f80b18f98f11a"
+  ],
+  "prompt": "Review only the visible simulator RGB. Crop 1 and crop 2 show hammers on the tabletop. Crop 3 shows a hammer in the box after a demonstrated placement. In EACH crop identify the center of the metal hammer head where the handle meets it, and the free END of the handle away from the head. Coordinate units are independent 0..1000 on each displayed crop, as [x,y] from upper left. Return JSON fields source, incident, destination, each an object with head, handle_end, confidence (clear or unclear), evidence. If an endpoint is occluded or the hammer is absent, mark unclear and use null for missing points. Do not invent geometry.",
+  "model": "gpt-6-astra",
+  "review": {
+    "source": {
+      "head": [
+        298,
+        650
+      ],
+      "handle_end": [
+        735,
+        331
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head is at lower left; the wooden handle extends toward the upper right to a visible free end."
+    },
+    "incident": {
+      "head": [
+        599,
+        648
+      ],
+      "handle_end": [
+        260,
+        369
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head is at lower right; the handle extends toward the upper left to a visible free end."
+    },
+    "destination": {
+      "head": [
+        188,
+        386
+      ],
+      "handle_end": [
+        782,
+        472
+      ],
+      "confidence": "clear",
+      "evidence": "Hammer lies across the box contents, with the metal head on the left and the visible free handle end on the right."
+    }
+  },
+  "image_files": [
+    "pack-next-hammer-donor8-source.png",
+    "pack-next-hammer-incident.png",
+    "pack-next-hammer-donor8-destination.png"
+  ]
+}

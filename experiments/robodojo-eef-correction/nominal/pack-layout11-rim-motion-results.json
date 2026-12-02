@@ -1,0 +1,71 @@
+{
+  "config": "pack-layout11-rim-motion-test.json",
+  "conditions": [
+    {
+      "condition": "low diagonal",
+      "reference_tick": 1098,
+      "start": 1165,
+      "last_before_release": 1242,
+      "first_persistent": {
+        "stationary": 1167,
+        "moved": 1215,
+        "unresolved": 1219
+      },
+      "counts": {
+        "moved": 4,
+        "stationary": 48,
+        "unresolved": 26
+      },
+      "last_state": "unresolved",
+      "episode": "25c289c6882f493d8596265b7265728a"
+    },
+    {
+      "condition": "elevated vertical",
+      "reference_tick": 1098,
+      "start": 1165,
+      "last_before_release": 1276,
+      "first_persistent": {
+        "stationary": 1167,
+        "unresolved": 1212
+      },
+      "counts": {
+        "stationary": 45,
+        "unresolved": 67
+      },
+      "last_state": "unresolved",
+      "episode": "07526832aae742879f1ad187df7c252c"
+    },
+    {
+      "condition": "toothbrush",
+      "reference_tick": 603,
+      "start": 604,
+      "last_before_release": 728,
+      "first_persistent": {
+        "stationary": 606,
+        "unresolved": 707
+      },
+      "counts": {
+        "stationary": 122,
+        "unresolved": 3
+      },
+      "last_state": "stationary",
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9"
+    },
+    {
+      "condition": "hammer",
+      "reference_tick": 876,
+      "start": 877,
+      "last_before_release": 1039,
+      "first_persistent": {
+        "stationary": 879,
+        "unresolved": 997
+      },
+      "counts": {
+        "stationary": 135,
+        "unresolved": 28
+      },
+      "last_state": "stationary",
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "evidence": "Training RGB and the archived native pre-pickup view, no dispatch",
+  "donor": 10,
+  "training_frame": 550,
+  "episode_id": "0189c8a60fe44fcdb1ca1075e32f01c6",
+  "native_tick": 159,
+  "source_contact": [
+    471.2744963953671,
+    190.9295143334017
+  ],
+  "source_release": [
+    363.241011636982,
+    230.2603354730785
+  ],
+  "contact": {
+    "pixel": [
+      235.03063856351997,
+      290.7733440151855
+    ],
+    "world_yaw_rad": 3.1372211544607844,
+    "score": 0.7028063799717343,
+    "mask_iou": 0.7028063799717343,
+    "end_contrast": [
+      11.75557405352078,
+      22.863546271428948
+    ],
+    "initial": {
+      "pixel": [
+        213.0654754638672,
+        289.3109130859375
+      ],
+      "source": "detector"
+    }
+  },
+  "destination": {
+    "abstain": "Training grasp has no bounded uniform surface"
+  }
+}

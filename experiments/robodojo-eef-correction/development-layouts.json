@@ -1,0 +1,48 @@
+{
+  "formal_manifest_sha256": "9b5a9aa65c691d98738b551e40a975ed8c55fd23ed69a6c12e95902d64672246",
+  "asset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "cases": [
+    {
+      "task": "sweep_blocks",
+      "split": "standard",
+      "layout_id": 10,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sweep_blocks_10.json",
+      "sha256": "b72372c607789d99c6cf9cfddfe3d41c9f99f62a8a26764b053880a15340c093"
+    },
+    {
+      "task": "sweep_blocks",
+      "split": "standard",
+      "layout_id": 11,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sweep_blocks_11.json",
+      "sha256": "047da1c9513a20f5d9d52bd86806eb49ff2ca4bc3aa5656d1a9d1fbc0a5d6e5e"
+    },
+    {
+      "task": "sweep_blocks",
+      "split": "standard",
+      "layout_id": 12,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sweep_blocks_12.json",
+      "sha256": "cdfb327505df3d3b958e064029928c7f3062789c08655cda65f22080fb349adf"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "split": "standard",
+      "layout_id": 10,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pack_objects_into_box_10.json",
+      "sha256": "27d403d8158e953ed477268488322315af5e0958cc2c3f333a4a2f3a85d98211"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "split": "standard",
+      "layout_id": 11,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pack_objects_into_box_11.json",
+      "sha256": "cce7b9844d797fd9f176b166fee34e5400377fa4edc5aed44444d6a8357df367"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "split": "standard",
+      "layout_id": 12,
+      "path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pack_objects_into_box_12.json",
+      "sha256": "91b3f896b655c838675af784a88e30c4391516377221784a4ded8e784d9d997c"
+    }
+  ]
+}

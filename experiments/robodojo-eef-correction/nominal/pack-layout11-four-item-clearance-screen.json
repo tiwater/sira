@@ -1,0 +1,16 @@
+[
+  {
+    "method": "high-vertical",
+    "refusal": "No supported carrying arc: [('during transfer', -2.69, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('during transfer', 3.59, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('before transfer', -2.69, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('before transfer', 3.59, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('after transfer', -2.69, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('after transfer', 3.59, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('during lift', -2.69, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.039]'), ('during lift', 3.59, 'Unresolved jaw heading along carry at [ 0.351 -0.068  0.929]'), ('during descent', -2.69, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]'), ('during descent', 3.59, 'Unresolved jaw heading along carry at [ 0.351 -0.068  1.008]')]"
+  },
+  {
+    "method": "mid-vertical",
+    "skill": "pack-layout11-four-item-mid-vertical.npz",
+    "sha256": "c56533b3ff8be57800b11bebe9ec694ecec44955eb35c752a0bfd381444c996a",
+    "carry_start": 1235,
+    "release_start": 1535,
+    "withdrawal_start": 1542,
+    "end": 1759,
+    "design_sha256": "36aa87d5fecdf32635898e2331046fb104f0878e36f4b6c05ec4e6410c16197c"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "evidence": "Development RGB and joints. Fixed 0.05 perimeter approximation applied to source and target. All three layout-11 resets previously inspected.",
+  "rows": [
+    {
+      "mode": "incident",
+      "episode_id": "e823d14a336248de9cabd280f49b9e90",
+      "reason": "Ambiguous planar surfaces"
+    },
+    {
+      "mode": "baseline",
+      "episode_id": "676066d9f0994ac7aa298ca9233df0f4",
+      "candidate": {
+        "pixel": [
+          316.43440574353707,
+          156.0174829584154
+        ],
+        "cost": 0.18684348067252163,
+        "shape": 0.133279313665891,
+        "area": 2358,
+        "yaw": 0.008513402131643102,
+        "polygon": [
+          [
+            322,
+            103
+          ],
+          [
+            300,
+            139
+          ],
+          [
+            321,
+            193
+          ],
+          [
+            351,
+            158
+          ]
+        ]
+      },
+      "shift_m": [
+        -0.19321708914307983,
+        0.01843783737278924,
+        0.0
+      ],
+      "changed_arm": "right",
+      "apex": 25,
+      "close": 43,
+      "restore": 77,
+      "max_center_error_m": 0.00012118748394766135,
+      "max_axis_error_deg": 0.15558456602639845
+    },
+    {
+      "mode": "registered",
+      "episode_id": "b4915ea100da4648b9f06c9a485d8df5",
+      "reason": "Ambiguous planar surfaces"
+    }
+  ]
+}

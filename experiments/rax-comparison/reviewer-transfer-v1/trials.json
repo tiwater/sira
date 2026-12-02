@@ -1,0 +1,5510 @@
+[
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035189495707647336,
+        "max_relative_speed": 0.0041647042540626945
+      },
+      {
+        "max_error_m": 0.003984235099489794,
+        "max_relative_speed": 0.0024799720450169906
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035003734757906844,
+        "max_relative_speed": 0.009694294119638321
+      },
+      {
+        "max_error_m": 0.005022887210537213,
+        "max_relative_speed": 0.006325459662330075
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.015753439581505282,
+        "max_relative_speed": 0.0336768727344324
+      },
+      {
+        "max_error_m": 0.009215122227841693,
+        "max_relative_speed": 0.026978161164821983
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003193893069479912,
+        "max_relative_speed": 0.009349067263997488
+      },
+      {
+        "max_error_m": 0.004646782791307486,
+        "max_relative_speed": 0.00608618515561877
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.01571833855057225,
+        "max_relative_speed": 0.0026733847847650216
+      },
+      {
+        "max_error_m": 0.009136623580197489,
+        "max_relative_speed": 0.002017374245736923
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0032877702940140364,
+        "max_relative_speed": 0.007920078981216362
+      },
+      {
+        "max_error_m": 0.004435121430991853,
+        "max_relative_speed": 0.005061044315497282
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005072411148625057,
+        "max_relative_speed": 0.005401223241485824
+      },
+      {
+        "max_error_m": 0.0027836523295711015,
+        "max_relative_speed": 0.0034545610863523186
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003193893069479912,
+        "max_relative_speed": 0.009349067263997488
+      },
+      {
+        "max_error_m": 0.004646782791307486,
+        "max_relative_speed": 0.00608618515561877
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006834316176608998,
+        "max_relative_speed": 9.185050689467062e-05
+      },
+      {
+        "max_error_m": 0.006815216274898731,
+        "max_relative_speed": 8.77065517355334e-05
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007338962190065962,
+        "max_relative_speed": 0.003220302723446415
+      },
+      {
+        "max_error_m": 0.007620926043863182,
+        "max_relative_speed": 0.0018959351193334902
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02128456746847179,
+        "max_relative_speed": 0.016121003691156103
+      },
+      {
+        "max_error_m": 0.012602210268818892,
+        "max_relative_speed": 0.013108157929625953
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0067075914349823094,
+        "max_relative_speed": 0.0033848160564156652
+      },
+      {
+        "max_error_m": 0.007021486714506314,
+        "max_relative_speed": 0.0020311678977134925
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.018922851703361478,
+        "max_relative_speed": 0.013015493453795513
+      },
+      {
+        "max_error_m": 0.010149435831555115,
+        "max_relative_speed": 0.007935865360376892
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006754759061562679,
+        "max_relative_speed": 0.0023691829329945974
+      },
+      {
+        "max_error_m": 0.006941318809172818,
+        "max_relative_speed": 0.0013569296360400759
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007637684416546864,
+        "max_relative_speed": 0.0005455112813005199
+      },
+      {
+        "max_error_m": 0.005826503070894986,
+        "max_relative_speed": 0.0004394243218245007
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0067075914349823094,
+        "max_relative_speed": 0.0033848160564156652
+      },
+      {
+        "max_error_m": 0.007021486714506314,
+        "max_relative_speed": 0.0020311678977134925
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004637671395979295,
+        "max_relative_speed": 0.002234624704463123
+      },
+      {
+        "max_error_m": 0.0041772941704762145,
+        "max_relative_speed": 0.0012944275334829847
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005809227447978653,
+        "max_relative_speed": 0.005456087254671572
+      },
+      {
+        "max_error_m": 0.004319424481713934,
+        "max_relative_speed": 0.0035366592631015234
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006621897386828911,
+        "max_relative_speed": 0.021700092877674576
+      },
+      {
+        "max_error_m": 0.015974450704646075,
+        "max_relative_speed": 0.014884141304632005
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005369750116471067,
+        "max_relative_speed": 0.005254531922711907
+      },
+      {
+        "max_error_m": 0.003951750697235139,
+        "max_relative_speed": 0.003382269081343945
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.002095589305311804,
+        "max_relative_speed": 0.002997803962022284
+      },
+      {
+        "max_error_m": 0.01385753271216365,
+        "max_relative_speed": 0.001766674372219414
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005146622592618267,
+        "max_relative_speed": 0.0044093568099726945
+      },
+      {
+        "max_error_m": 0.0040264526985716404,
+        "max_relative_speed": 0.0027783464835512447
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0033518493129709517,
+        "max_relative_speed": 0.00311279228465573
+      },
+      {
+        "max_error_m": 0.005311038762773944,
+        "max_relative_speed": 0.001655397735507104
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005369750116471067,
+        "max_relative_speed": 0.005254531922711907
+      },
+      {
+        "max_error_m": 0.003951750697235139,
+        "max_relative_speed": 0.003382269081343945
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0028578495091579176,
+        "max_relative_speed": 0.0311963297494537
+      },
+      {
+        "max_error_m": 0.007593058947918764,
+        "max_relative_speed": 0.042320615018376855
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003021265555978412,
+        "max_relative_speed": 0.008951084902276469
+      },
+      {
+        "max_error_m": 0.005013415886360114,
+        "max_relative_speed": 0.003948336920791744
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.03561989469177068,
+        "max_relative_speed": 0.07893373963293843
+      },
+      {
+        "max_error_m": 0.055385097846546466,
+        "max_relative_speed": 0.0449799418704851
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003637440070728975,
+        "max_relative_speed": 0.011396135052002359
+      },
+      {
+        "max_error_m": 0.004236030372257757,
+        "max_relative_speed": 0.0025487467566339375
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.06082827746143748,
+        "max_relative_speed": 0.09186533115207754
+      },
+      {
+        "max_error_m": 0.06503229553315755,
+        "max_relative_speed": 0.10659483531375588
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0027087000877827195,
+        "max_relative_speed": 0.003941984003305847
+      },
+      {
+        "max_error_m": 0.005114310026266991,
+        "max_relative_speed": 0.009257928301192564
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.008904216906444542,
+        "max_relative_speed": 0.018278605991541172
+      },
+      {
+        "max_error_m": 0.014807230275512152,
+        "max_relative_speed": 0.034421188779525616
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003637440070728975,
+        "max_relative_speed": 0.011396135052002359
+      },
+      {
+        "max_error_m": 0.004236030372257757,
+        "max_relative_speed": 0.0025487467566339375
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0037608213190471044,
+        "max_relative_speed": 0.007893331621165544
+      },
+      {
+        "max_error_m": 0.004214171110055382,
+        "max_relative_speed": 0.004129052648890541
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003996196229257114,
+        "max_relative_speed": 0.0011256121813161045
+      },
+      {
+        "max_error_m": 0.004551808877453249,
+        "max_relative_speed": 0.0011647448187937213
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.010897839427806285,
+        "max_relative_speed": 0.025100837991835982
+      },
+      {
+        "max_error_m": 0.029299957834444865,
+        "max_relative_speed": 0.01093448421644797
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003779605194845476,
+        "max_relative_speed": 0.0012615110590167827
+      },
+      {
+        "max_error_m": 0.004012406370299208,
+        "max_relative_speed": 0.0003938933583040812
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.018000056926440952,
+        "max_relative_speed": 0.04801007338619535
+      },
+      {
+        "max_error_m": 0.02710180948186339,
+        "max_relative_speed": 0.04583363011400235
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0036790207830692647,
+        "max_relative_speed": 0.0014975969340436737
+      },
+      {
+        "max_error_m": 0.0041750730946429815,
+        "max_relative_speed": 0.0014737091802309178
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0005252380417507563,
+        "max_relative_speed": 0.005890022586121068
+      },
+      {
+        "max_error_m": 0.007302433190416994,
+        "max_relative_speed": 0.003909426563144068
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003779605194845476,
+        "max_relative_speed": 0.0012615110590167827
+      },
+      {
+        "max_error_m": 0.004012406370299208,
+        "max_relative_speed": 0.0003938933583040812
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006386875736566771,
+        "max_relative_speed": 0.007635859267962093
+      },
+      {
+        "max_error_m": 0.005771842380051167,
+        "max_relative_speed": 0.0049354354264713055
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006421508321816855,
+        "max_relative_speed": 0.0018163414958058443
+      },
+      {
+        "max_error_m": 0.0062919469211349995,
+        "max_relative_speed": 0.000481448883374342
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.030896282462605493,
+        "max_relative_speed": 0.029699432929101172
+      },
+      {
+        "max_error_m": 0.02350994254424609,
+        "max_relative_speed": 0.020415416349787267
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0058221312073245875,
+        "max_relative_speed": 0.003242584527281083
+      },
+      {
+        "max_error_m": 0.005880977072127187,
+        "max_relative_speed": 0.0014668896752100522
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.03537233036870149,
+        "max_relative_speed": 0.057866964034023534
+      },
+      {
+        "max_error_m": 0.02351264272742347,
+        "max_relative_speed": 0.0500421130059631
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005922893859696826,
+        "max_relative_speed": 0.0007453628695931251
+      },
+      {
+        "max_error_m": 0.00576509381383411,
+        "max_relative_speed": 0.0006992691911216684
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.008927540381933071,
+        "max_relative_speed": 0.005443603763223681
+      },
+      {
+        "max_error_m": 0.00534436308198064,
+        "max_relative_speed": 0.0038969945978942276
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0058221312073245875,
+        "max_relative_speed": 0.003242584527281083
+      },
+      {
+        "max_error_m": 0.005880977072127187,
+        "max_relative_speed": 0.0014668896752100522
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00672968350172815,
+        "max_relative_speed": 0.002756116510130056
+      },
+      {
+        "max_error_m": 0.007917394499989999,
+        "max_relative_speed": 0.007780314205116693
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.010971310292075483,
+        "max_relative_speed": 0.023486813118901977
+      },
+      {
+        "max_error_m": 0.007396466706902476,
+        "max_relative_speed": 0.009458727912959736
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.02176175073479416,
+        "max_relative_speed": 0.09044771453000006
+      },
+      {
+        "max_error_m": 0.0563781753263021,
+        "max_relative_speed": 0.05581776218237346
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0107418151858988,
+        "max_relative_speed": 0.02471672830511475
+      },
+      {
+        "max_error_m": 0.006651005369068768,
+        "max_relative_speed": 0.010211907980614117
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.041451916369262806,
+        "max_relative_speed": 0.04993930941972521
+      },
+      {
+        "max_error_m": 0.05973622069277187,
+        "max_relative_speed": 0.0579286840231243
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.009396892047135313,
+        "max_relative_speed": 0.018499319878668236
+      },
+      {
+        "max_error_m": 0.006922935164788885,
+        "max_relative_speed": 0.005991865434908935
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.002533140517384994,
+        "max_relative_speed": 0.006707974985316859
+      },
+      {
+        "max_error_m": 0.014999539806774202,
+        "max_relative_speed": 0.004111886175454049
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0107418151858988,
+        "max_relative_speed": 0.02471672830511475
+      },
+      {
+        "max_error_m": 0.006651005369068768,
+        "max_relative_speed": 0.010211907980614117
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005567927117166865,
+        "max_relative_speed": 0.0026437055024115595
+      },
+      {
+        "max_error_m": 0.0053651180958355915,
+        "max_relative_speed": 0.0014434099108354436
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006558357269198867,
+        "max_relative_speed": 0.006891922391674874
+      },
+      {
+        "max_error_m": 0.0057497797352434816,
+        "max_relative_speed": 0.004297404748307091
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.011370675214167743,
+        "max_relative_speed": 0.025816262309298513
+      },
+      {
+        "max_error_m": 0.017434704588868463,
+        "max_relative_speed": 0.01865053522019367
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006054941379378681,
+        "max_relative_speed": 0.006713049720577442
+      },
+      {
+        "max_error_m": 0.005265640340895629,
+        "max_relative_speed": 0.004166816755695021
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.010208643718489742,
+        "max_relative_speed": 0.0017448003947784162
+      },
+      {
+        "max_error_m": 0.015316853810713548,
+        "max_relative_speed": 0.0024615784952857094
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0058931780986708725,
+        "max_relative_speed": 0.005579725020674831
+      },
+      {
+        "max_error_m": 0.0052979372504193,
+        "max_relative_speed": 0.0033765716089628286
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0049029468271485415,
+        "max_relative_speed": 0.003711422339753954
+      },
+      {
+        "max_error_m": 0.0060803270867204745,
+        "max_relative_speed": 0.002020653604546346
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006054941379378681,
+        "max_relative_speed": 0.006713049720577442
+      },
+      {
+        "max_error_m": 0.005265640340895629,
+        "max_relative_speed": 0.004166816755695021
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004881190589015052,
+        "max_relative_speed": 0.007758832672526507
+      },
+      {
+        "max_error_m": 0.004241570363663945,
+        "max_relative_speed": 0.004524562283733528
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006825026133731338,
+        "max_relative_speed": 0.016959845633161382
+      },
+      {
+        "max_error_m": 0.0046591405283155415,
+        "max_relative_speed": 0.010928128980107907
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.014649022173005382,
+        "max_relative_speed": 0.05661734897778392
+      },
+      {
+        "max_error_m": 0.02257799031990846,
+        "max_relative_speed": 0.043387066584442455
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006364901473500652,
+        "max_relative_speed": 0.016347305870422105
+      },
+      {
+        "max_error_m": 0.004294714781044575,
+        "max_relative_speed": 0.010492709330821299
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.017208734110036927,
+        "max_relative_speed": 0.0078084502977584114
+      },
+      {
+        "max_error_m": 0.02211534364758383,
+        "max_relative_speed": 0.003236480414993724
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005878328960536375,
+        "max_relative_speed": 0.014014850533176412
+      },
+      {
+        "max_error_m": 0.004205321826080412,
+        "max_relative_speed": 0.008816912305284958
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00442160617501347,
+        "max_relative_speed": 0.010053815444454526
+      },
+      {
+        "max_error_m": 0.00619337525246021,
+        "max_relative_speed": 0.006031596997378329
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006364901473500652,
+        "max_relative_speed": 0.016347305870422105
+      },
+      {
+        "max_error_m": 0.004294714781044575,
+        "max_relative_speed": 0.010492709330821299
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006152444001058097,
+        "max_relative_speed": 0.011310630043565948
+      },
+      {
+        "max_error_m": 0.004078599450850029,
+        "max_relative_speed": 0.005325524450981428
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00997979142063736,
+        "max_relative_speed": 0.025389670840195458
+      },
+      {
+        "max_error_m": 0.0035443226990637803,
+        "max_relative_speed": 0.014325953963666435
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.012675271329980286,
+        "max_relative_speed": 0.07583551752923928
+      },
+      {
+        "max_error_m": 0.03547513708913122,
+        "max_relative_speed": 0.054232705354020395
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.009482740060407228,
+        "max_relative_speed": 0.02498226872365628
+      },
+      {
+        "max_error_m": 0.0031818116495205668,
+        "max_relative_speed": 0.014032051009246054
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.020768846867422804,
+        "max_relative_speed": 0.0038894506495849323
+      },
+      {
+        "max_error_m": 0.03622229314741938,
+        "max_relative_speed": 0.006188282536848348
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.008511714004070196,
+        "max_relative_speed": 0.021382673697891746
+      },
+      {
+        "max_error_m": 0.003475202316591998,
+        "max_relative_speed": 0.011616809087068495
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.001124541306060261,
+        "max_relative_speed": 0.01523246620325698
+      },
+      {
+        "max_error_m": 0.009536580353543964,
+        "max_relative_speed": 0.007490538716049416
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.009482740060407228,
+        "max_relative_speed": 0.02498226872365628
+      },
+      {
+        "max_error_m": 0.0031818116495205668,
+        "max_relative_speed": 0.014032051009246054
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004959173250334205,
+        "max_relative_speed": 0.006542478576850348
+      },
+      {
+        "max_error_m": 0.004430557164232408,
+        "max_relative_speed": 0.0039950062551911535
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005025899940415935,
+        "max_relative_speed": 0.0009063996955542941
+      },
+      {
+        "max_error_m": 0.004762121277359326,
+        "max_relative_speed": 0.0008798421647324248
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02369213224694613,
+        "max_relative_speed": 0.01884766417575469
+      },
+      {
+        "max_error_m": 0.015217426265018834,
+        "max_relative_speed": 0.011914251279889506
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004486653005788306,
+        "max_relative_speed": 0.001085703642072606
+      },
+      {
+        "max_error_m": 0.004393297433032851,
+        "max_relative_speed": 0.00027745159364563705
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02661357952811338,
+        "max_relative_speed": 0.0450063137897778
+      },
+      {
+        "max_error_m": 0.015535359189002233,
+        "max_relative_speed": 0.03845528862905884
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004651846274833003,
+        "max_relative_speed": 0.0012010215103024004
+      },
+      {
+        "max_error_m": 0.004374562429020088,
+        "max_relative_speed": 0.0011603994610212595
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0069417059731794566,
+        "max_relative_speed": 0.0050784207414782305
+      },
+      {
+        "max_error_m": 0.0035767096437152855,
+        "max_relative_speed": 0.0034168017163824474
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004486653005788306,
+        "max_relative_speed": 0.001085703642072606
+      },
+      {
+        "max_error_m": 0.004393297433032851,
+        "max_relative_speed": 0.00027745159364563705
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004787783863670128,
+        "max_relative_speed": 0.0018271897694880784
+      },
+      {
+        "max_error_m": 0.004830047573070386,
+        "max_relative_speed": 0.0008679243448690011
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005223816910965985,
+        "max_relative_speed": 0.0004735545329794423
+      },
+      {
+        "max_error_m": 0.005250417647034433,
+        "max_relative_speed": 8.362131353508959e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.008459207781459512,
+        "max_relative_speed": 0.012156017456446457
+      },
+      {
+        "max_error_m": 0.018856717043955275,
+        "max_relative_speed": 0.005120187216787551
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0048516639852187494,
+        "max_relative_speed": 0.0009477955002235971
+      },
+      {
+        "max_error_m": 0.00479397878244005,
+        "max_relative_speed": 0.00036669197321493864
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007839705874245314,
+        "max_relative_speed": 0.020623286905820843
+      },
+      {
+        "max_error_m": 0.015040318763761837,
+        "max_relative_speed": 0.017983285797748928
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004776312661842606,
+        "max_relative_speed": 0.00014101477435872532
+      },
+      {
+        "max_error_m": 0.004821241712381518,
+        "max_relative_speed": 0.00014413990180273662
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00383825376658387,
+        "max_relative_speed": 0.0013281294163022708
+      },
+      {
+        "max_error_m": 0.005748679376915416,
+        "max_relative_speed": 0.0009554461001791515
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "return_to_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0048516639852187494,
+        "max_relative_speed": 0.0009477955002235971
+      },
+      {
+        "max_error_m": 0.00479397878244005,
+        "max_relative_speed": 0.00036669197321493864
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0036959412697133605,
+        "max_relative_speed": 0.00017790231379725095
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004110957286968983,
+        "max_relative_speed": 0.0007626148798506455
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.019454559155053307,
+        "max_relative_speed": 0.0037442359019016326
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003767766337239557,
+        "max_relative_speed": 0.0007188404917323609
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.014262382902359282,
+        "max_relative_speed": 0.0023434090986548706
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0036638284787308406,
+        "max_relative_speed": 0.0005387193267637583
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005431380194932101,
+        "max_relative_speed": 0.0001467884927876719
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 100,
+    "baseline": true,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003767766337239557,
+        "max_relative_speed": 0.0007188404917323609
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006839028714754786,
+        "max_relative_speed": 1.0218556944342415e-05
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007377512355767235,
+        "max_relative_speed": 0.00016965846425181093
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.022008428824644648,
+        "max_relative_speed": 0.0028385607119689772
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006761186384567179,
+        "max_relative_speed": 0.00019440963444545273
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.016930374596876272,
+        "max_relative_speed": 0.0029930506600051284
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006845167012513226,
+        "max_relative_speed": 0.00010210126321388578
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0076395365608805076,
+        "max_relative_speed": 0.000254959501150602
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006761186384567179,
+        "max_relative_speed": 0.00019440963444545273
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00431170845332699,
+        "max_relative_speed": 0.00010991810274786473
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004857966014420411,
+        "max_relative_speed": 0.0004780582779626222
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00240565685270936,
+        "max_relative_speed": 0.004435202141380713
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004454901209551792,
+        "max_relative_speed": 0.000450489410729167
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0017172659645549287,
+        "max_relative_speed": 0.0003534491126970956
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004353192351484487,
+        "max_relative_speed": 0.0003372186160630566
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0028847021863525474,
+        "max_relative_speed": 0.0002708839198609651
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004454901209551792,
+        "max_relative_speed": 0.000450489410729167
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003648848258676968,
+        "max_relative_speed": 0.0005500734633537964
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003822612345046993,
+        "max_relative_speed": 0.0012056450150406898
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.03815181784192597,
+        "max_relative_speed": 0.010113051471586995
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035093326552056857,
+        "max_relative_speed": 0.0006636292659247666
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.029851024065318595,
+        "max_relative_speed": 0.03062904656781903
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0034686871205684734,
+        "max_relative_speed": 0.0010118964177332488
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005029683950204789,
+        "max_relative_speed": 0.0012286535748833594
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 103,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035093326552056857,
+        "max_relative_speed": 0.0006636292659247666
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004214274636380039,
+        "max_relative_speed": 0.0001879657938195131
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004838679679727658,
+        "max_relative_speed": 0.00025345540984791025
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.011371507834380463,
+        "max_relative_speed": 0.0032561803738756345
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0044354456278736165,
+        "max_relative_speed": 0.00014094869504021587
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006493991452305562,
+        "max_relative_speed": 0.003983179168103908
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004131661762361383,
+        "max_relative_speed": 0.00017627609195838901
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0008328398774117719,
+        "max_relative_speed": 9.152908853877836e-05
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 104,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0044354456278736165,
+        "max_relative_speed": 0.00014094869504021587
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00581542210370744,
+        "max_relative_speed": 0.00012764407516345513
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006413508349059001,
+        "max_relative_speed": 0.00019183841761235507
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.03090138539417325,
+        "max_relative_speed": 0.006185290077683315
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005874511158893022,
+        "max_relative_speed": 6.929306994980646e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.021629683629757798,
+        "max_relative_speed": 0.00566408425871664
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005822961528519234,
+        "max_relative_speed": 0.0001486897361324547
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.008074768895176576,
+        "max_relative_speed": 0.00033036111428338055
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005874511158893022,
+        "max_relative_speed": 6.929306994980646e-05
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007041527763599455,
+        "max_relative_speed": 0.0002439690718248629
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0077037568449899365,
+        "max_relative_speed": 0.0005913303322118348
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.028019262714383476,
+        "max_relative_speed": 0.004023957584292884
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007105253259374593,
+        "max_relative_speed": 0.0007972619344044466
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02359394838692612,
+        "max_relative_speed": 0.010510688932087066
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007082128280821253,
+        "max_relative_speed": 0.0003254522118653709
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.002433582698340515,
+        "max_relative_speed": 0.0002724705367625947
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007105253259374593,
+        "max_relative_speed": 0.0007972619344044466
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005342758818842265,
+        "max_relative_speed": 9.68285476415169e-05
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005736875276688864,
+        "max_relative_speed": 0.0005080523282921366
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.012093708613337134,
+        "max_relative_speed": 0.003995000122451272
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005260373565553072,
+        "max_relative_speed": 0.00048767829859574586
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00924161098485173,
+        "max_relative_speed": 0.001608347281905046
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0053757867370218745,
+        "max_relative_speed": 0.00035380109589090334
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0046846059619103375,
+        "max_relative_speed": 0.00022988475615383618
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005260373565553072,
+        "max_relative_speed": 0.00048767829859574586
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004485754742107881,
+        "max_relative_speed": 0.0004333442091941807
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00521513728459574,
+        "max_relative_speed": 0.0016285710068327526
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02077273853058264,
+        "max_relative_speed": 0.009796864105628002
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0047834069255028415,
+        "max_relative_speed": 0.001535182251821302
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.017283582617604813,
+        "max_relative_speed": 0.002721579830868466
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004530654584293342,
+        "max_relative_speed": 0.0011822296717071978
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004587387248268313,
+        "max_relative_speed": 0.0006101565316885371
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0047834069255028415,
+        "max_relative_speed": 0.001535182251821302
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00449528200334234,
+        "max_relative_speed": 0.00047875626441690384
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005556490863195252,
+        "max_relative_speed": 0.0021524282641070527
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.023192940965944712,
+        "max_relative_speed": 0.011751110219973276
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005117699288060449,
+        "max_relative_speed": 0.0020989823625848303
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02128504959048785,
+        "max_relative_speed": 0.0038903473601249834
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004693854561126836,
+        "max_relative_speed": 0.0015750713115385221
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.002091595010258337,
+        "max_relative_speed": 0.0007586471811027621
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005117699288060449,
+        "max_relative_speed": 0.0020989823625848303
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004477816738804934,
+        "max_relative_speed": 0.00015330220369031474
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005343770330585178,
+        "max_relative_speed": 0.00012247233270265497
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.021561022670082114,
+        "max_relative_speed": 0.005054491338862059
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004897009282641523,
+        "max_relative_speed": 7.056096962119586e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.013343950529017979,
+        "max_relative_speed": 0.0016191620933696926
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004437562718866141,
+        "max_relative_speed": 7.492929696175434e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006257840036902788,
+        "max_relative_speed": 0.0001826783546809702
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004897009282641523,
+        "max_relative_speed": 7.056096962119586e-05
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004824369209207388,
+        "max_relative_speed": 3.615491376919354e-05
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00512048442979166,
+        "max_relative_speed": 2.73864524515458e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00811286542115466,
+        "max_relative_speed": 0.0014861417114907577
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004694077698410221,
+        "max_relative_speed": 3.7832389110026866e-06
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005939645985624771,
+        "max_relative_speed": 0.0016204543663132895
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0048348437836789,
+        "max_relative_speed": 2.0329894849763917e-05
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003787688864377404,
+        "max_relative_speed": 0.00013068135827073267
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "track_moving_station",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004694077698410221,
+        "max_relative_speed": 3.7832389110026866e-06
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003640488216861461,
+        "max_relative_speed": 0.0010475588693002378
+      },
+      {
+        "max_error_m": 0.003658965793566651,
+        "max_relative_speed": 0.00040850232131693713
+      },
+      {
+        "max_error_m": 0.004822836936917275,
+        "max_relative_speed": 0.007500733562232399
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00383180206198178,
+        "max_relative_speed": 0.003178609208757117
+      },
+      {
+        "max_error_m": 0.0038994216071172078,
+        "max_relative_speed": 0.0013331494736241742
+      },
+      {
+        "max_error_m": 0.007601456100558872,
+        "max_relative_speed": 0.017981089029667174
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.01838314139546985,
+        "max_relative_speed": 0.014603416564600208
+      },
+      {
+        "max_error_m": 0.013084556599260461,
+        "max_relative_speed": 0.005864374616885454
+      },
+      {
+        "max_error_m": 0.023164031738654854,
+        "max_relative_speed": 0.06112728473456727
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035080866789371046,
+        "max_relative_speed": 0.003036402754215251
+      },
+      {
+        "max_error_m": 0.0035723190720983503,
+        "max_relative_speed": 0.0012670234927113723
+      },
+      {
+        "max_error_m": 0.007120197927347494,
+        "max_relative_speed": 0.017363550724211956
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.015584852539467012,
+        "max_relative_speed": 0.002243307112960867
+      },
+      {
+        "max_error_m": 0.010656201093008908,
+        "max_relative_speed": 0.0016361499821314508
+      },
+      {
+        "max_error_m": 0.033497452249938185,
+        "max_relative_speed": 0.0029102252850662386
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.003552183277162998,
+        "max_relative_speed": 0.0024401807863691214
+      },
+      {
+        "max_error_m": 0.00360248243177265,
+        "max_relative_speed": 0.0010045186622555553
+      },
+      {
+        "max_error_m": 0.0064101392857303825,
+        "max_relative_speed": 0.014610205908948102
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005271982810181544,
+        "max_relative_speed": 0.00137008350872164
+      },
+      {
+        "max_error_m": 0.0044364542299782745,
+        "max_relative_speed": 0.0004610972123736971
+      },
+      {
+        "max_error_m": 0.004932899466655821,
+        "max_relative_speed": 0.009831950234778614
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 100,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0035080866789371046,
+        "max_relative_speed": 0.003036402754215251
+      },
+      {
+        "max_error_m": 0.0035723190720983503,
+        "max_relative_speed": 0.0012670234927113723
+      },
+      {
+        "max_error_m": 0.007120197927347494,
+        "max_relative_speed": 0.017363550724211956
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0068238650917689355,
+        "max_relative_speed": 5.6589391764915217e-05
+      },
+      {
+        "max_error_m": 0.0068029241935802995,
+        "max_relative_speed": 0.00020464660499656145
+      },
+      {
+        "max_error_m": 0.0069433645872272,
+        "max_relative_speed": 0.0017390767311269166
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007415563761896696,
+        "max_relative_speed": 0.0007475527599718945
+      },
+      {
+        "max_error_m": 0.008198082503473546,
+        "max_relative_speed": 0.005162890643083397
+      },
+      {
+        "max_error_m": 0.007269232234358309,
+        "max_relative_speed": 0.004385967516006592
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.021563264878703962,
+        "max_relative_speed": 0.00442483494514686
+      },
+      {
+        "max_error_m": 0.024790062822046894,
+        "max_relative_speed": 0.02800056391905306
+      },
+      {
+        "max_error_m": 0.04858558826208544,
+        "max_relative_speed": 0.024025942351732412
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006791750059236433,
+        "max_relative_speed": 0.0008195770256323745
+      },
+      {
+        "max_error_m": 0.00766347542368146,
+        "max_relative_speed": 0.005543068603811979
+      },
+      {
+        "max_error_m": 0.006631085876774731,
+        "max_relative_speed": 0.004556225883483304
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.016827753477440054,
+        "max_relative_speed": 0.005732800534491614
+      },
+      {
+        "max_error_m": 0.02544690202113095,
+        "max_relative_speed": 0.023352316026508703
+      },
+      {
+        "max_error_m": 0.04364767990904861,
+        "max_relative_speed": 0.026228771873124373
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00680551017219132,
+        "max_relative_speed": 0.0004972945591475575
+      },
+      {
+        "max_error_m": 0.007330641660824147,
+        "max_relative_speed": 0.0037695397632125116
+      },
+      {
+        "max_error_m": 0.006728268590927249,
+        "max_relative_speed": 0.0026976175770346464
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007614184793685318,
+        "max_relative_speed": 0.000247612982462543
+      },
+      {
+        "max_error_m": 0.0028221133834005845,
+        "max_relative_speed": 0.0009556597967122859
+      },
+      {
+        "max_error_m": 0.01240372197360501,
+        "max_relative_speed": 0.0011360979928282035
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 101,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006791750059236433,
+        "max_relative_speed": 0.0008195770256323745
+      },
+      {
+        "max_error_m": 0.00766347542368146,
+        "max_relative_speed": 0.005543068603811979
+      },
+      {
+        "max_error_m": 0.006631085876774731,
+        "max_relative_speed": 0.004556225883483304
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004351450758142581,
+        "max_relative_speed": 0.0005644981496329672
+      },
+      {
+        "max_error_m": 0.004231859240555728,
+        "max_relative_speed": 0.0007436025315368716
+      },
+      {
+        "max_error_m": 0.004032730843966187,
+        "max_relative_speed": 0.004387998096984363
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005024103264860017,
+        "max_relative_speed": 0.001794534077370209
+      },
+      {
+        "max_error_m": 0.004537126826186011,
+        "max_relative_speed": 0.0022914009594381677
+      },
+      {
+        "max_error_m": 0.0038082353549966945,
+        "max_relative_speed": 0.011377108663602122
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.003306780721027477,
+        "max_relative_speed": 0.01054812958485716
+      },
+      {
+        "max_error_m": 0.015905721702413174,
+        "max_relative_speed": 0.01099224730475748
+      },
+      {
+        "max_error_m": 0.041358869756394225,
+        "max_relative_speed": 0.043976358394024875
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004616449992621363,
+        "max_relative_speed": 0.0017114433842767998
+      },
+      {
+        "max_error_m": 0.004156799317605351,
+        "max_relative_speed": 0.0021843981125250697
+      },
+      {
+        "max_error_m": 0.0034675267795801555,
+        "max_relative_speed": 0.0109439068263703
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0018815922278333827,
+        "max_relative_speed": 0.0008456516942870131
+      },
+      {
+        "max_error_m": 0.013197750228563914,
+        "max_relative_speed": 0.001955098060681169
+      },
+      {
+        "max_error_m": 0.039572425609639965,
+        "max_relative_speed": 0.004909498375244639
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004529480020882555,
+        "max_relative_speed": 0.0013627677197478576
+      },
+      {
+        "max_error_m": 0.004182014102369988,
+        "max_relative_speed": 0.0017503830180239093
+      },
+      {
+        "max_error_m": 0.003645596291707347,
+        "max_relative_speed": 0.009067536752376261
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.002938348832318934,
+        "max_relative_speed": 0.0009206902257960084
+      },
+      {
+        "max_error_m": 0.005099096456485295,
+        "max_relative_speed": 0.0009743687675762897
+      },
+      {
+        "max_error_m": 0.010580250492794267,
+        "max_relative_speed": 0.005765311229260519
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 102,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004616449992621363,
+        "max_relative_speed": 0.0017114433842767998
+      },
+      {
+        "max_error_m": 0.004156799317605351,
+        "max_relative_speed": 0.0021843981125250697
+      },
+      {
+        "max_error_m": 0.0034675267795801555,
+        "max_relative_speed": 0.0109439068263703
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0036350522141888808,
+        "max_relative_speed": 0.009380318715629632
+      },
+      {
+        "max_error_m": 0.0036287883209629125,
+        "max_relative_speed": 0.0075914345259537755
+      },
+      {
+        "max_error_m": 0.15925846734412596,
+        "max_relative_speed": 0.48176229211525035
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.003555541344278155,
+        "max_relative_speed": 0.002749114317488279
+      },
+      {
+        "max_error_m": 0.004161633877564454,
+        "max_relative_speed": 0.002290948682896439
+      },
+      {
+        "max_error_m": 0.06960231363962543,
+        "max_relative_speed": 0.2581711457286889
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.03681744084181307,
+        "max_relative_speed": 0.01052886765939026
+      },
+      {
+        "max_error_m": 0.04180550252194428,
+        "max_relative_speed": 0.007555112755287747
+      },
+      {
+        "max_error_m": 0.052560306233780114,
+        "max_relative_speed": 0.05529158733519236
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0033334369408119504,
+        "max_relative_speed": 0.0011267129575304696
+      },
+      {
+        "max_error_m": 0.0036860540901463936,
+        "max_relative_speed": 0.0011610246982412674
+      },
+      {
+        "max_error_m": 0.0765584814560809,
+        "max_relative_speed": 0.2833890847037032
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.039396044620041204,
+        "max_relative_speed": 0.07704964509997411
+      },
+      {
+        "max_error_m": 0.03849238587021172,
+        "max_relative_speed": 0.061955672605654634
+      },
+      {
+        "max_error_m": 0.16683919740153372,
+        "max_relative_speed": 0.3557793671516729
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0033089357089620603,
+        "max_relative_speed": 0.0032667636890775695
+      },
+      {
+        "max_error_m": 0.003809661953841265,
+        "max_relative_speed": 0.0029210368133534715
+      },
+      {
+        "max_error_m": 0.09571119220866647,
+        "max_relative_speed": 0.3325360929378123
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.005423627868907436,
+        "max_relative_speed": 0.008079410462448387
+      },
+      {
+        "max_error_m": 0.009001553141669106,
+        "max_relative_speed": 0.007236044886230035
+      },
+      {
+        "max_error_m": 0.15145394233147041,
+        "max_relative_speed": 0.4449630531995357
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 103,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0033334369408119504,
+        "max_relative_speed": 0.0011267129575304696
+      },
+      {
+        "max_error_m": 0.0036860540901463936,
+        "max_relative_speed": 0.0011610246982412674
+      },
+      {
+        "max_error_m": 0.0765584814560809,
+        "max_relative_speed": 0.2833890847037032
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.003935814264394847,
+        "max_relative_speed": 0.0013038700966038939
+      },
+      {
+        "max_error_m": 0.07433683610292385,
+        "max_relative_speed": 0.3494143853996395
+      },
+      {
+        "max_error_m": 0.10704848216987267,
+        "max_relative_speed": 0.3952719003106379
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.004174083027753245,
+        "max_relative_speed": 0.0009209366729446007
+      },
+      {
+        "max_error_m": 0.02488054135775406,
+        "max_relative_speed": 0.11375621338240859
+      },
+      {
+        "max_error_m": 0.036557321101215366,
+        "max_relative_speed": 0.14682933101852505
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.011196725642037901,
+        "max_relative_speed": 0.002557798544719651
+      },
+      {
+        "max_error_m": 0.0693401754869986,
+        "max_relative_speed": 0.050542494675241065
+      },
+      {
+        "max_error_m": 0.04883598208883293,
+        "max_relative_speed": 0.14867083993470182
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.003843065766893961,
+        "max_relative_speed": 0.00037802484356728175
+      },
+      {
+        "max_error_m": 0.027008701731853272,
+        "max_relative_speed": 0.12899615770638972
+      },
+      {
+        "max_error_m": 0.041603698081310064,
+        "max_relative_speed": 0.1698421968608749
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.008641527717680394,
+        "max_relative_speed": 0.025020667601085265
+      },
+      {
+        "max_error_m": 0.1198364672192781,
+        "max_relative_speed": 0.2516206885730136
+      },
+      {
+        "max_error_m": 0.1479516364164249,
+        "max_relative_speed": 0.30518069666012676
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0038424804701201647,
+        "max_relative_speed": 0.0008991519119215935
+      },
+      {
+        "max_error_m": 0.035705009129535004,
+        "max_relative_speed": 0.17761737025042737
+      },
+      {
+        "max_error_m": 0.05577802191992051,
+        "max_relative_speed": 0.22187912299584264
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0006524149478693101,
+        "max_relative_speed": 0.001446430480824952
+      },
+      {
+        "max_error_m": 0.07367683283907497,
+        "max_relative_speed": 0.31131324594123494
+      },
+      {
+        "max_error_m": 0.10588170856591893,
+        "max_relative_speed": 0.3545782966187086
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 104,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.003843065766893961,
+        "max_relative_speed": 0.00037802484356728175
+      },
+      {
+        "max_error_m": 0.027008701731853272,
+        "max_relative_speed": 0.12899615770638972
+      },
+      {
+        "max_error_m": 0.041603698081310064,
+        "max_relative_speed": 0.1698421968608749
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0058580062436998535,
+        "max_relative_speed": 0.0013485433728516996
+      },
+      {
+        "max_error_m": 0.005630446212596758,
+        "max_relative_speed": 0.042134984459486664
+      },
+      {
+        "max_error_m": 0.02775895304333523,
+        "max_relative_speed": 0.18403355307611055
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006403537221400081,
+        "max_relative_speed": 0.000509788828167282
+      },
+      {
+        "max_error_m": 0.006075828426024697,
+        "max_relative_speed": 0.001576029295562992
+      },
+      {
+        "max_error_m": 0.01220347083214549,
+        "max_relative_speed": 0.04168772341918055
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.031065247431590174,
+        "max_relative_speed": 0.004623475549856219
+      },
+      {
+        "max_error_m": 0.03092145332439201,
+        "max_relative_speed": 0.0388016920357677
+      },
+      {
+        "max_error_m": 0.05399710565836381,
+        "max_relative_speed": 0.025123580528037488
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005830078163052762,
+        "max_relative_speed": 8.511797794496057e-05
+      },
+      {
+        "max_error_m": 0.005668822731034826,
+        "max_relative_speed": 0.0007926368429348489
+      },
+      {
+        "max_error_m": 0.012491519269737971,
+        "max_relative_speed": 0.04700016423347262
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.024644679720877468,
+        "max_relative_speed": 0.029635757375816595
+      },
+      {
+        "max_error_m": 0.04838032411460847,
+        "max_relative_speed": 0.09026620108257676
+      },
+      {
+        "max_error_m": 0.08136185971838045,
+        "max_relative_speed": 0.21824091168367102
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005871084893326711,
+        "max_relative_speed": 0.0006204763456683217
+      },
+      {
+        "max_error_m": 0.0054720081242556375,
+        "max_relative_speed": 0.007098778937498274
+      },
+      {
+        "max_error_m": 0.015098490579757632,
+        "max_relative_speed": 0.06938019645363348
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.008217642463248426,
+        "max_relative_speed": 0.0016562817215391068
+      },
+      {
+        "max_error_m": 0.007891325713116923,
+        "max_relative_speed": 0.03222991172240066
+      },
+      {
+        "max_error_m": 0.03440361273848028,
+        "max_relative_speed": 0.1671598526919849
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 105,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005830078163052762,
+        "max_relative_speed": 8.511797794496057e-05
+      },
+      {
+        "max_error_m": 0.005668822731034826,
+        "max_relative_speed": 0.0007926368429348489
+      },
+      {
+        "max_error_m": 0.012491519269737971,
+        "max_relative_speed": 0.04700016423347262
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.007043335356005838,
+        "max_relative_speed": 0.0018745136181854984
+      },
+      {
+        "max_error_m": 0.038148614987972305,
+        "max_relative_speed": 0.2278129842932779
+      },
+      {
+        "max_error_m": 0.012334288887481119,
+        "max_relative_speed": 0.05602812252114166
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00832789246113343,
+        "max_relative_speed": 0.004470554641233493
+      },
+      {
+        "max_error_m": 0.013900260873769426,
+        "max_relative_speed": 0.042660966717008676
+      },
+      {
+        "max_error_m": 0.008215917258874385,
+        "max_relative_speed": 0.0037434018641029202
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.027015852193581356,
+        "max_relative_speed": 0.028697471521665557
+      },
+      {
+        "max_error_m": 0.04976388372002968,
+        "max_relative_speed": 0.06007258192935243
+      },
+      {
+        "max_error_m": 0.053644459244918764,
+        "max_relative_speed": 0.0345765060564534
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007839477995001209,
+        "max_relative_speed": 0.005183610381354616
+      },
+      {
+        "max_error_m": 0.01474557924033978,
+        "max_relative_speed": 0.05175418235109097
+      },
+      {
+        "max_error_m": 0.007758210121578632,
+        "max_relative_speed": 0.005487433387462784
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.030059438145463566,
+        "max_relative_speed": 0.03771959860856178
+      },
+      {
+        "max_error_m": 0.08184943139622872,
+        "max_relative_speed": 0.1955837460057929
+      },
+      {
+        "max_error_m": 0.05925200215152687,
+        "max_relative_speed": 0.07750556176785095
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0074506190340164116,
+        "max_relative_speed": 0.00302429046907464
+      },
+      {
+        "max_error_m": 0.018673811702956192,
+        "max_relative_speed": 0.08032554597939943
+      },
+      {
+        "max_error_m": 0.008798145459849083,
+        "max_relative_speed": 0.014175658705730499
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.0025180335848734685,
+        "max_relative_speed": 0.0005968989388896609
+      },
+      {
+        "max_error_m": 0.041766441944160126,
+        "max_relative_speed": 0.19382960886679731
+      },
+      {
+        "max_error_m": 0.019328920601463486,
+        "max_relative_speed": 0.04411975669766024
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 106,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.007839477995001209,
+        "max_relative_speed": 0.005183610381354616
+      },
+      {
+        "max_error_m": 0.01474557924033978,
+        "max_relative_speed": 0.05175418235109097
+      },
+      {
+        "max_error_m": 0.007758210121578632,
+        "max_relative_speed": 0.005487433387462784
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005431758275305781,
+        "max_relative_speed": 0.0006093440586889184
+      },
+      {
+        "max_error_m": 0.0054605925644994145,
+        "max_relative_speed": 0.005443967665826605
+      },
+      {
+        "max_error_m": 0.005348522388618842,
+        "max_relative_speed": 0.008010665942074347
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006066923619119125,
+        "max_relative_speed": 0.0021640721190886478
+      },
+      {
+        "max_error_m": 0.0068417736522024385,
+        "max_relative_speed": 0.016452828517155706
+      },
+      {
+        "max_error_m": 0.006694251662892726,
+        "max_relative_speed": 0.022897748853347267
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.011966949660370915,
+        "max_relative_speed": 0.011585860242464661
+      },
+      {
+        "max_error_m": 0.03715074718006099,
+        "max_relative_speed": 0.06055910470917519
+      },
+      {
+        "max_error_m": 0.05189611337874152,
+        "max_relative_speed": 0.08326349638664052
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005570834200597164,
+        "max_relative_speed": 0.0020951225923951534
+      },
+      {
+        "max_error_m": 0.006363206990503438,
+        "max_relative_speed": 0.016028755497806097
+      },
+      {
+        "max_error_m": 0.0062771014038781265,
+        "max_relative_speed": 0.022324600970988148
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.009874095052074842,
+        "max_relative_speed": 0.0016514756959858756
+      },
+      {
+        "max_error_m": 0.044121871442156846,
+        "max_relative_speed": 0.006850081922886546
+      },
+      {
+        "max_error_m": 0.0611431385482647,
+        "max_relative_speed": 0.009411780589299465
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005522481407782948,
+        "max_relative_speed": 0.0016399664823633295
+      },
+      {
+        "max_error_m": 0.005983471327569312,
+        "max_relative_speed": 0.013135911711741584
+      },
+      {
+        "max_error_m": 0.0058248213062418695,
+        "max_relative_speed": 0.01845555651019375
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0048204151543060295,
+        "max_relative_speed": 0.0009635629903731601
+      },
+      {
+        "max_error_m": 0.00954212609423157,
+        "max_relative_speed": 0.007864490766080121
+      },
+      {
+        "max_error_m": 0.014268441382143915,
+        "max_relative_speed": 0.01149953041997455
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 107,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005570834200597164,
+        "max_relative_speed": 0.0020951225923951534
+      },
+      {
+        "max_error_m": 0.006363206990503438,
+        "max_relative_speed": 0.016028755497806097
+      },
+      {
+        "max_error_m": 0.0062771014038781265,
+        "max_relative_speed": 0.022324600970988148
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004419176816813251,
+        "max_relative_speed": 0.0020018253326830678
+      },
+      {
+        "max_error_m": 0.0044683318513208375,
+        "max_relative_speed": 0.0009294383527462072
+      },
+      {
+        "max_error_m": 0.004670886919543922,
+        "max_relative_speed": 0.006180470373200613
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0052024322234233,
+        "max_relative_speed": 0.005647624034585406
+      },
+      {
+        "max_error_m": 0.005288111347820822,
+        "max_relative_speed": 0.0027148250337642823
+      },
+      {
+        "max_error_m": 0.0062546845804162835,
+        "max_relative_speed": 0.014928681957388045
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.01903083685312283,
+        "max_relative_speed": 0.026062344886827578
+      },
+      {
+        "max_error_m": 0.0015178961855489641,
+        "max_relative_speed": 0.013695961263745325
+      },
+      {
+        "max_error_m": 0.0319589936252214,
+        "max_relative_speed": 0.053105773876237786
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0047868085964609865,
+        "max_relative_speed": 0.005385838952030222
+      },
+      {
+        "max_error_m": 0.004862482000639951,
+        "max_relative_speed": 0.002583364550836425
+      },
+      {
+        "max_error_m": 0.005815431090648569,
+        "max_relative_speed": 0.01434600132584145
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.017203671171078252,
+        "max_relative_speed": 0.0020588579308195415
+      },
+      {
+        "max_error_m": 0.0017322343246293655,
+        "max_relative_speed": 0.0009826948939098128
+      },
+      {
+        "max_error_m": 0.03844784791338196,
+        "max_relative_speed": 0.0037691448409570213
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004656473885788943,
+        "max_relative_speed": 0.004388545403964139
+      },
+      {
+        "max_error_m": 0.004735550575461707,
+        "max_relative_speed": 0.002089788453312272
+      },
+      {
+        "max_error_m": 0.00541342630213611,
+        "max_relative_speed": 0.012046448419806824
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0046543278331028295,
+        "max_relative_speed": 0.002753351178325725
+      },
+      {
+        "max_error_m": 0.002524034295141931,
+        "max_relative_speed": 0.0013863087236309724
+      },
+      {
+        "max_error_m": 0.008153101851676713,
+        "max_relative_speed": 0.008054325024425905
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 108,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0047868085964609865,
+        "max_relative_speed": 0.005385838952030222
+      },
+      {
+        "max_error_m": 0.004862482000639951,
+        "max_relative_speed": 0.002583364550836425
+      },
+      {
+        "max_error_m": 0.005815431090648569,
+        "max_relative_speed": 0.01434600132584145
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0047447340775119634,
+        "max_relative_speed": 0.0024940693833913
+      },
+      {
+        "max_error_m": 0.004246532240976277,
+        "max_relative_speed": 0.0019851014012822444
+      },
+      {
+        "max_error_m": 0.00433648131144136,
+        "max_relative_speed": 0.0006933843070071612
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006349415148102333,
+        "max_relative_speed": 0.0078056422806190235
+      },
+      {
+        "max_error_m": 0.004185531067606539,
+        "max_relative_speed": 0.00660021897997128
+      },
+      {
+        "max_error_m": 0.004672341167626966,
+        "max_relative_speed": 0.002626404565141557
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.01929452471062274,
+        "max_relative_speed": 0.03301249791954348
+      },
+      {
+        "max_error_m": 0.037430961923637394,
+        "max_relative_speed": 0.029878397748856495
+      },
+      {
+        "max_error_m": 0.017283845801458662,
+        "max_relative_speed": 0.012362075403989706
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005916397303317968,
+        "max_relative_speed": 0.0076486365029729
+      },
+      {
+        "max_error_m": 0.0038068477686621495,
+        "max_relative_speed": 0.006448066500369811
+      },
+      {
+        "max_error_m": 0.0042801541487708875,
+        "max_relative_speed": 0.002556585774244291
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.020373535445015856,
+        "max_relative_speed": 0.003653429356625354
+      },
+      {
+        "max_error_m": 0.03398354314229969,
+        "max_relative_speed": 0.0060132051375900945
+      },
+      {
+        "max_error_m": 0.014564091263245782,
+        "max_relative_speed": 0.0026295475442640595
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005541311745545942,
+        "max_relative_speed": 0.006143094999763793
+      },
+      {
+        "max_error_m": 0.003959453989015326,
+        "max_relative_speed": 0.005124766430137868
+      },
+      {
+        "max_error_m": 0.004300039367561538,
+        "max_relative_speed": 0.0019819332665232873
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0017545415130235656,
+        "max_relative_speed": 0.0037239179381070788
+      },
+      {
+        "max_error_m": 0.009485898611834128,
+        "max_relative_speed": 0.00281394972552018
+      },
+      {
+        "max_error_m": 0.005385435493178265,
+        "max_relative_speed": 0.0009942387013229122
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 109,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005916397303317968,
+        "max_relative_speed": 0.0076486365029729
+      },
+      {
+        "max_error_m": 0.0038068477686621495,
+        "max_relative_speed": 0.006448066500369811
+      },
+      {
+        "max_error_m": 0.0042801541487708875,
+        "max_relative_speed": 0.002556585774244291
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004436400935000363,
+        "max_relative_speed": 0.001014254219803918
+      },
+      {
+        "max_error_m": 0.004409766676777406,
+        "max_relative_speed": 0.0006834014788496709
+      },
+      {
+        "max_error_m": 0.0044795388123119746,
+        "max_relative_speed": 0.001439828759519573
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.00491338529927907,
+        "max_relative_speed": 0.0007409009370316879
+      },
+      {
+        "max_error_m": 0.004914020047277713,
+        "max_relative_speed": 0.0006225271484521905
+      },
+      {
+        "max_error_m": 0.004785928119093628,
+        "max_relative_speed": 0.0008886582481744024
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.02369039231037124,
+        "max_relative_speed": 0.004640737084067762
+      },
+      {
+        "max_error_m": 0.022042774392451156,
+        "max_relative_speed": 0.0044282121703173956
+      },
+      {
+        "max_error_m": 0.013543484032833076,
+        "max_relative_speed": 0.0027861911106073635
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004468482785449392,
+        "max_relative_speed": 0.00028549975558158725
+      },
+      {
+        "max_error_m": 0.004470777613065041,
+        "max_relative_speed": 0.00025618124588867473
+      },
+      {
+        "max_error_m": 0.004401667455315844,
+        "max_relative_speed": 0.0003240877294010147
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.01813400236494031,
+        "max_relative_speed": 0.02339443347999078
+      },
+      {
+        "max_error_m": 0.016344956942735907,
+        "max_relative_speed": 0.018426624642257222
+      },
+      {
+        "max_error_m": 0.010806059504675376,
+        "max_relative_speed": 0.027340590201139475
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004493711816256962,
+        "max_relative_speed": 0.0007179684341603004
+      },
+      {
+        "max_error_m": 0.004490101230254014,
+        "max_relative_speed": 0.0005804316558521194
+      },
+      {
+        "max_error_m": 0.0044005974865735705,
+        "max_relative_speed": 0.0008869464715318497
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006296178047833761,
+        "max_relative_speed": 0.0013481273600153055
+      },
+      {
+        "max_error_m": 0.006194723011206843,
+        "max_relative_speed": 0.0010190334892280365
+      },
+      {
+        "max_error_m": 0.002159197205236154,
+        "max_relative_speed": 0.0015741277710405557
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 110,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004468482785449392,
+        "max_relative_speed": 0.00028549975558158725
+      },
+      {
+        "max_error_m": 0.004470777613065041,
+        "max_relative_speed": 0.00025618124588867473
+      },
+      {
+        "max_error_m": 0.004401667455315844,
+        "max_relative_speed": 0.0003240877294010147
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004802424302775285,
+        "max_relative_speed": 0.00018560224665957313
+      },
+      {
+        "max_error_m": 0.004808862389681478,
+        "max_relative_speed": 0.004401052106881187
+      },
+      {
+        "max_error_m": 0.004834530560026938,
+        "max_relative_speed": 0.0008029567662555668
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.005224716981340808,
+        "max_relative_speed": 8.168559366952841e-05
+      },
+      {
+        "max_error_m": 0.0052110699289756,
+        "max_relative_speed": 0.0006334139146060614
+      },
+      {
+        "max_error_m": 0.005272358383194978,
+        "max_relative_speed": 0.00012354894984103315
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 0,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": false,
+    "segments": [
+      {
+        "max_error_m": 0.008442220732882866,
+        "max_relative_speed": 0.0025664005429623577
+      },
+      {
+        "max_error_m": 0.035660966061880656,
+        "max_relative_speed": 0.013301540506833567
+      },
+      {
+        "max_error_m": 0.029016714939565164,
+        "max_relative_speed": 0.003590837803838179
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004796519250092843,
+        "max_relative_speed": 7.640930738374066e-05
+      },
+      {
+        "max_error_m": 0.004818779935519512,
+        "max_relative_speed": 0.0015617303560873169
+      },
+      {
+        "max_error_m": 0.004795209476429071,
+        "max_relative_speed": 0.0003081643675574528
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.006221724265165926,
+        "max_relative_speed": 0.006955473516435355
+      },
+      {
+        "max_error_m": 0.034711298170534824,
+        "max_relative_speed": 0.05078613606687061
+      },
+      {
+        "max_error_m": 0.022416463784443643,
+        "max_relative_speed": 0.02126723129214716
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "replicate": 1,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004790443828304782,
+        "max_relative_speed": 0.00011553881780933997
+      },
+      {
+        "max_error_m": 0.004778569890074257,
+        "max_relative_speed": 0.00041692646107403033
+      },
+      {
+        "max_error_m": 0.004842773061277583,
+        "max_relative_speed": 0.00021035852642809733
+      }
+    ]
+  },
+  {
+    "arm": "carbon",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": false,
+    "segments": []
+  },
+  {
+    "arm": "direct",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.0038380423418050533,
+        "max_relative_speed": 0.0002464942633087008
+      },
+      {
+        "max_error_m": 0.007030950638340841,
+        "max_relative_speed": 0.003757664750242146
+      },
+      {
+        "max_error_m": 0.007704043238612417,
+        "max_relative_speed": 0.0010944726049655043
+      }
+    ]
+  },
+  {
+    "arm": "astra",
+    "replicate": 2,
+    "family": "three_station_transfer",
+    "seed": 111,
+    "baseline": false,
+    "passed": true,
+    "segments": [
+      {
+        "max_error_m": 0.004796519250092843,
+        "max_relative_speed": 7.640930738374066e-05
+      },
+      {
+        "max_error_m": 0.004818779935519512,
+        "max_relative_speed": 0.0015617303560873169
+      },
+      {
+        "max_error_m": 0.004795209476429071,
+        "max_relative_speed": 0.0003081643675574528
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "episode": "7692d955ab554f42af32c31e4cf802b1",
+  "tick": 347,
+  "crops": [
+    [
+      210,
+      115,
+      455,
+      308
+    ],
+    [
+      0,
+      0,
+      205,
+      300
+    ]
+  ],
+  "image_sha256": [
+    "a7a6abd40bb099309b58cbf1a59bb27b3fdda0f7d1871eafc81420e7d1ef4832",
+    "82554edfb5000abf88c1a7bf22b72830035805c9b976dbe387c8d71edfd683bf"
+  ],
+  "prompt": "Two simultaneous simulator RGB crops show the same open cardboard carton with large raised flaps. The white shoe sits just OUTSIDE the flap of interest. For the flap directly adjoining the shoe, locate corresponding visible corners of its FREE upper edge in both crops. Ignore its hinge line and all other flaps. For each matching corner return {description,overhead:[x,y],wrist:[x,y]} with normalized 0..1000 coordinates local to each crop. If a corner is clipped or not jointly identifiable, omit it. Return JSON with points, confidence, evidence. A single visible corner or no correspondence is acceptable. Do not guess occluded points.",
+  "model": "gpt-6-astra",
+  "elapsed_s": 20.748221654999725,
+  "review": {
+    "points": [
+      {
+        "description": "Far corner of the shoe-adjoining flap\u2019s free edge",
+        "overhead": [
+          845,
+          155
+        ],
+        "wrist": [
+          566,
+          213
+        ]
+      }
+    ],
+    "confidence": "medium",
+    "evidence": "The raised flap directly beside the shoe has one jointly identifiable free-edge corner: its topmost tip overhead and the upper-right tip of the dark flap in the wrist crop. The other free-edge corner is clipped in the wrist crop."
+  }
+}

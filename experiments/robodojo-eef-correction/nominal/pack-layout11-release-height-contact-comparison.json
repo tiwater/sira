@@ -1,0 +1,26 @@
+{
+  "evidence": "Native development, identical synchronized headless-camera settings for both releases. Earlier lower-release episode stopped during parking, after all active commands; its native score is missing. Full-horizon score of 10/100 for this lower-release skill is available separately from the prior renderer.",
+  "lower_episode": "0e6a9b02648a4eee964a838d19becfe0",
+  "lower_phase_counts": {
+    "carry": {
+      "ticks": 221,
+      "valid_windows": 221,
+      "both_fingers_car": 221,
+      "finger_box": 19
+    },
+    "release": {
+      "ticks": 12,
+      "valid_windows": 12,
+      "both_fingers_car": 5,
+      "finger_box": 12
+    },
+    "withdrawal": {
+      "ticks": 167,
+      "valid_windows": 167,
+      "both_fingers_car": 0,
+      "finger_box": 24
+    }
+  },
+  "lower_native_score": null,
+  "raised_release": "pack-layout11-car-deposit-rim-camera-sync-result.json"
+}

@@ -1,0 +1,49 @@
+{
+  "evidence": "Offline development. Independent demonstrated left-gripper closure proxies transferred to one native RGB frame using reviewed metal-head and handle-end landmarks and unit-scale planar rotation. Height is the demonstrated closure-tip height. This screen does not verify contact, depth, feasibility or clearance.",
+  "native_episode": "b7df6eb5f06d4664b8f4662669e5879f",
+  "native_tick": 1300,
+  "camera_reference": "pack-crossview-lookahead-trial.npz",
+  "rows": [
+    {
+      "training_file": "episode_0000002.hdf5",
+      "training_sha256": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+      "review": "pack-next-hammer-review.json",
+      "frame": 553,
+      "arm": "left",
+      "source_tip_xyz_m": [
+        -0.2390644305629147,
+        -0.08230355371634183,
+        0.7741458449601231
+      ],
+      "source_head_handle_length_m": 0.15006082911220098,
+      "incident_head_handle_length_m": 0.14066315217657013,
+      "fraction_along_handle": 0.4311730578913305,
+      "incident_tip_xy_m": [
+        0.44827602485883755,
+        -0.004600931205822251
+      ],
+      "rotation_rad": 0.4825877304528688
+    },
+    {
+      "training_file": "episode_0000008.hdf5",
+      "training_sha256": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+      "review": "pack-next-hammer-donor8-review.json",
+      "frame": 569,
+      "arm": "left",
+      "source_tip_xyz_m": [
+        -0.37166698404723864,
+        -0.04449731233211185,
+        0.76776710216086
+      ],
+      "source_head_handle_length_m": 0.13174224635351492,
+      "incident_head_handle_length_m": 0.14079225560616898,
+      "fraction_along_handle": 0.6122579579028851,
+      "incident_tip_xy_m": [
+        0.43661750759006346,
+        0.007909928619421976
+      ],
+      "rotation_rad": 1.6244808821658165
+    }
+  ],
+  "pairwise_disagreement_m": 0.017100954314692902
+}

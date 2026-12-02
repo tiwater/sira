@@ -88,6 +88,11 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    review_cmd = sub.add_parser("review-robodojo", help="Diagnose recorded simulator trials with Codex CLI")
+    review_cmd.add_argument("archives", type=Path, nargs="+")
+    review_cmd.add_argument("--policy", type=Path, required=True)
+    review_cmd.add_argument("--output", type=Path, required=True)
+
     demo = sub.add_parser("demo", help="Deterministic contract fixture, not robot validation")
     demo.add_argument("--task", choices=["coffee", "bagel", "combo"], default="combo")
     demo.add_argument("--lost-receipt", action="store_true")
@@ -235,14 +240,15 @@ def main() -> None:
     simhost.add_argument("--domain-randomization", action="store_true", help="Enable per-episode mass/friction/placement randomization")
     simhost.add_argument("--evidencescene-url", default=None, help="Standalone EvidenceScene v3 Spatial State Runtime URL (e.g. http://127.0.0.1:8895)")
 
-    gzexp = sub.add_parser(
-        "gazebo-export",
-        help="Export portable Gazebo Fortress (OGRE2 PBR + DART 500Hz + 7-DOF Panda + ROS 2 Humble) bundle",
-    )
-    gzexp.add_argument("--output", default="sim/gazebo", help="Output directory for SDF 1.9, meshes, textures & ROS 2 bridge config")
-    gzexp.add_argument("--no-assets", action="store_true", help="Skip copying local Panda STL meshes and PBR PNG textures")
-
     args = parser.parse_args()
+
+    if args.command == "review-robodojo":
+        from .rollout_review import review
+        status = review(args.archives, args.policy, args.output)
+        print(status, args.output / "report.json")
+        if status == "draft_rejected":
+            raise SystemExit(1)
+        return
 
     if args.command == "demo":
         adapter = (
@@ -598,13 +604,6 @@ def main() -> None:
             server.serve_forever()
         except KeyboardInterrupt:
             server.shutdown()
-        return
-
-    if args.command == "gazebo-export":
-        from .gazebo_cafe_driver import export_gazebo_cafe_bundle, probe_gazebo_runtime
-
-        manifest = export_gazebo_cafe_bundle(args.output, copy_local_assets=not args.no_assets)
-        print(json.dumps({"manifest": manifest, "runtime_probe": probe_gazebo_runtime()}, indent=2))
         return
 
     if args.command == "sim2sim-bench":

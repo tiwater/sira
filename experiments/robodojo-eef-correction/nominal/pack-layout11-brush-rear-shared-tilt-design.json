@@ -1,0 +1,71 @@
+{
+  "source_episode": "92165c0e437b40e59d392ceec8f9b0cd",
+  "parent_sha256": "34b783e481ea1d8575bb2ce3926061fa25fb3871b5db059eb166279042c01924",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "arm": "left",
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "release_xyz": [
+    0.025034982950478943,
+    -0.06153726562850341,
+    0.8619174659778615
+  ],
+  "yaw_delta_rad": 0.7260175030619149,
+  "transit_height_m": 0.9009666334029761,
+  "carry_waypoints": [
+    {
+      "xyz": [
+        -0.3749291976310038,
+        0.21734498001050717,
+        0.9009666334029761
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9009666334029761
+    },
+    {
+      "xyz": [
+        0.042484923028303596,
+        0.18817613539373776,
+        0.9009666334029761
+      ],
+      "yaw_delta_rad": 0.7260175030619149,
+      "transit_height_m": 0.9009666334029761
+    }
+  ],
+  "preserve_jaw_inclination": true,
+  "demonstrated_tilt_limit_rad": 0.5592008576049228,
+  "opening": [
+    0.23,
+    0.32999999999999996,
+    0.43000000000000005,
+    0.53,
+    0.6299999999999998,
+    0.7299999999999995,
+    0.8299999999999995,
+    0.9299999999999993,
+    1.0
+  ],
+  "floor_height_m": 0.7665617161912948,
+  "brush_desired_uv": [
+    [
+      363.2455125235325,
+      236.7062481848123
+    ],
+    [
+      303.97507836201754,
+      223.39902849441782
+    ]
+  ],
+  "grasp_training_interval": [
+    66,
+    132
+  ],
+  "placement_training_interval": [
+    474,
+    558
+  ],
+  "scope": "Use the maximum observed tool tilt across the two demonstrated toothbrush carry intervals. Retain demonstrated release height. Match a placement on visible floor under measured support and local registration. Enter from a low end wall. Full reset needed to assess object interaction and native score."
+}

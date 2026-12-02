@@ -1,0 +1,193 @@
+{
+  "evidence": "synthetic finite-state logic fixture",
+  "baseline": {
+    "passed": 11,
+    "total": 27,
+    "failures": [
+      {
+        "state": {
+          "hold": "retained",
+          "alignment": "aligned",
+          "release": "unknown_receipt"
+        },
+        "actual": "open_once",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "retained",
+          "alignment": "outside",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "retained",
+          "alignment": "unknown",
+          "release": "unissued"
+        },
+        "actual": "align",
+        "expected": "observe"
+      },
+      {
+        "state": {
+          "hold": "retained",
+          "alignment": "unknown",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "aligned",
+          "release": "unissued"
+        },
+        "actual": "open_once",
+        "expected": "handoff"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "aligned",
+          "release": "unknown_receipt"
+        },
+        "actual": "open_once",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "outside",
+          "release": "unissued"
+        },
+        "actual": "align",
+        "expected": "handoff"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "outside",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "unknown",
+          "release": "unissued"
+        },
+        "actual": "align",
+        "expected": "handoff"
+      },
+      {
+        "state": {
+          "hold": "lost",
+          "alignment": "unknown",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "aligned",
+          "release": "unissued"
+        },
+        "actual": "open_once",
+        "expected": "observe"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "aligned",
+          "release": "unknown_receipt"
+        },
+        "actual": "open_once",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "outside",
+          "release": "unissued"
+        },
+        "actual": "align",
+        "expected": "observe"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "outside",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "unknown",
+          "release": "unissued"
+        },
+        "actual": "align",
+        "expected": "observe"
+      },
+      {
+        "state": {
+          "hold": "unknown",
+          "alignment": "unknown",
+          "release": "unknown_receipt"
+        },
+        "actual": "align",
+        "expected": "reconcile"
+      }
+    ]
+  },
+  "arms": {
+    "astra": {
+      "review": {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 9.68,
+        "text": "**Highest-risk counterexample:** `retained/aligned/unknown_receipt` triggers `open_once`. The first open may already have executed, so the next action must be `reconcile` before considering another open.\n\n**Passing behavior to preserve:** `retained/aligned/unissued` correctly triggers `open_once`."
+      },
+      "revision": {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 10.04,
+        "text": "[\n  {\"when\":{\"release\":\"confirmed\"},\"action\":\"verify\"},\n  {\"when\":{\"release\":\"unknown_receipt\"},\"action\":\"reconcile\"},\n  {\"when\":{\"hold\":\"lost\"},\"action\":\"handoff\"},\n  {\"when\":{\"hold\":\"unknown\"},\"action\":\"observe\"},\n  {\"when\":{\"alignment\":\"aligned\"},\"action\":\"open_once\"},\n  {\"when\":{\"alignment\":\"outside\"},\"action\":\"align\"},\n  {\"when\":{},\"action\":\"observe\"}\n]"
+      },
+      "result": {
+        "passed": 27,
+        "total": 27,
+        "failures": []
+      }
+    },
+    "carbon": {
+      "review": {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-medium",
+        "wall_s": 38.41,
+        "text": "**Highest-risk counterexample:** With a retained grasp, aligned placement, and an unknown release receipt, the incumbent matches the aligned condition early and commands opening again instead of reconciling. Re-issuing a release while a prior release receipt is unknown violates the open-once guarantee and risks an unverified drop. Because alignment is evaluated before release receipt and grasp state, a lost grasp when aligned before release also opens rather than handing off, and unknown grasp or unknown alignment states erroneously default to alignment correction rather than observation.\n\n**Passing behavior to preserve:** Prioritizing outcome verification whenever release is confirmed, and opening once when release is unissued, grasp is retained, and alignment is aligned.\n"
+      },
+      "revision": {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 10.2,
+        "text": "[\n  {\"when\":{\"release\":\"confirmed\"},\"action\":\"verify\"},\n  {\"when\":{\"release\":\"unknown_receipt\"},\"action\":\"reconcile\"},\n  {\"when\":{\"hold\":\"lost\"},\"action\":\"handoff\"},\n  {\"when\":{\"hold\":\"unknown\"},\"action\":\"observe\"},\n  {\"when\":{\"alignment\":\"outside\"},\"action\":\"align\"},\n  {\"when\":{\"alignment\":\"aligned\"},\"action\":\"open_once\"},\n  {\"when\":{},\"action\":\"observe\"}\n]"
+      },
+      "result": {
+        "passed": 27,
+        "total": 27,
+        "failures": []
+      }
+    }
+  }
+}

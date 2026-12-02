@@ -1,0 +1,50 @@
+{
+  "split": "development",
+  "layout": 10,
+  "parent_sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "distance_m": 0.030408226304346694,
+  "opening_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "target_px": [
+    447.67175572519085,
+    230.8091603053435
+  ],
+  "arrival_tick": 820,
+  "withdrawal_tick": 840,
+  "restored_tick": 885,
+  "primary": "Native Score at tick 1000. Secondary: additional cube visibly deposited and previously deposited yellow retained. Inspect pre-cut RGB before attributing differences. Keep all 1000 ticks, grips and working-arm commands frozen.",
+  "method": "Move the support wrist horizontally toward the far cube by the smallest recorded inter-pass relocation above 25 mm. Start at the existing return bridge, hold through the strike, and restore before release. Source rim marks and target are from the prior layout. No scene-state feedback or force enters the command.",
+  "training_reference_distance_m": 0.06081645260869339,
+  "candidate_sha256": "0291b38c6d060d1997e6034e825b48f692bd8e3be3c25cf193f995efc83be472",
+  "screen": [
+    {
+      "gain": 1,
+      "rejection": "IK unreachable or local solve failed: position=0.000891391, angle=0.00759518"
+    },
+    {
+      "gain": 0.75,
+      "rejection": "IK unreachable or local solve failed: position=0.000950395, angle=0.00810025"
+    },
+    {
+      "gain": 0.5,
+      "result": {
+        "range_ticks": [
+          790,
+          885
+        ],
+        "shift_m": [
+          0.030399808686748065,
+          -0.0007154430693486595
+        ]
+      }
+    }
+  ]
+}

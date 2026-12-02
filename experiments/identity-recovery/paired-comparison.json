@@ -1,0 +1,787 @@
+{
+  "summary": {
+    "width": {
+      "successes": 8,
+      "rescued": 0,
+      "broken": 0,
+      "unnecessary": 0,
+      "skill_steps": 604,
+      "median_seconds": 1.9,
+      "mean_seconds": 1.8875
+    },
+    "always_regrasp": {
+      "successes": 14,
+      "rescued": 6,
+      "broken": 0,
+      "unnecessary": 8,
+      "skill_steps": 1803,
+      "median_seconds": 5.25,
+      "mean_seconds": 5.634375
+    },
+    "extra_view": {
+      "successes": 14,
+      "rescued": 6,
+      "broken": 0,
+      "unnecessary": 0,
+      "skill_steps": 1295,
+      "median_seconds": 6.807512132986449,
+      "mean_seconds": 6.903107712743804
+    },
+    "original_views": {
+      "successes": 14,
+      "rescued": 6,
+      "broken": 0,
+      "unnecessary": 0,
+      "skill_steps": 1295,
+      "median_seconds": 5.757684805494501,
+      "mean_seconds": 6.132703958373895
+    },
+    "direct": {
+      "successes": 11,
+      "rescued": 3,
+      "broken": 0,
+      "unnecessary": 1,
+      "skill_steps": 1112,
+      "median_seconds": 4.118036117506563,
+      "mean_seconds": 5.446440793191504
+    }
+  },
+  "rows": [
+    {
+      "seed": 13101,
+      "initial": "red",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11690827219129485,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10227187995769393,
+          "steps": 101
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.05
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.831853148998926
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.9552269149920902
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.8690227929968386
+        }
+      }
+    },
+    {
+      "seed": 13101,
+      "initial": "red",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10222376989818516,
+          "steps": 108
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.4
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 8.331853148998926
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.455226914992091
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 3.7265263820067047
+        }
+      }
+    },
+    {
+      "seed": 13101,
+      "initial": "green",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 39
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.1028344114938653,
+          "steps": 108
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.95
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.4
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.633326681016479
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 8.088053847989068
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.268931378994603
+        }
+      }
+    },
+    {
+      "seed": 13101,
+      "initial": "green",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11668816851172092,
+          "steps": 39
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10227523417687323,
+          "steps": 103
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.95
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.15
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.183326681016479
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.638053847989068
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.059099717013305
+        }
+      }
+    },
+    {
+      "seed": 13102,
+      "initial": "red",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11642874569315331,
+          "steps": 37
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10200822747208882,
+          "steps": 100
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.85
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.0
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.110458664997713
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.421015852998243
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.642208369995933
+        }
+      }
+    },
+    {
+      "seed": 13102,
+      "initial": "red",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 37
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10222589191077369,
+          "steps": 108
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.85
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.4
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.660458664997714
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.971015852998244
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 3.8737655240052846
+        }
+      }
+    },
+    {
+      "seed": 13102,
+      "initial": "green",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10200398765061969,
+          "steps": 107
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.35
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 8.00462152499822
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.330684050999116
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.393685854005161
+        }
+      }
+    },
+    {
+      "seed": 13102,
+      "initial": "green",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11685164858554531,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10230360926981052,
+          "steps": 102
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.1
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.55462152499822
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.880684050999116
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.1988696990069005
+        }
+      }
+    },
+    {
+      "seed": 13103,
+      "initial": "red",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11618319712777236,
+          "steps": 36
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10200001607206322,
+          "steps": 99
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.8
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 4.95
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.9144970819877924
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.76052300100564
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.192812592006521
+        }
+      }
+    },
+    {
+      "seed": 13103,
+      "initial": "red",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 36
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10151234426351874,
+          "steps": 143
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.8
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.15
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 10.264497081987793
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 9.11052300100564
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 9.120426309009781
+        }
+      }
+    },
+    {
+      "seed": 13103,
+      "initial": "green",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 39
+        },
+        "regrasp": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.010215510840434261,
+          "steps": 137
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.95
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 6.85
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 9.084685559989884
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 10.544008412974653
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 8.6933110449987
+        }
+      }
+    },
+    {
+      "seed": 13103,
+      "initial": "green",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11632486890055127,
+          "steps": 39
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10198855855895272,
+          "steps": 103
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.95
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.15
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.184685559989885
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 5.644008412974654
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.043259643006604
+        }
+      }
+    },
+    {
+      "seed": 13104,
+      "initial": "red",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11645823569996228,
+          "steps": 37
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10195324762336588,
+          "steps": 100
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.85
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.0
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.9883750090026298
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.43618823098368
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.709375721018296
+        }
+      }
+    },
+    {
+      "seed": 13104,
+      "initial": "red",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 37
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.10494485932259279,
+          "steps": 143
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.85
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 7.15
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 9.28837500900263
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 9.73618823098368
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 3.7501768809976057
+        }
+      }
+    },
+    {
+      "seed": 13104,
+      "initial": "green",
+      "target": "red",
+      "branches": {
+        "continue_lift": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084043415,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": false,
+          "held": false,
+          "lift_metres": -0.01021551084000949,
+          "steps": 139
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": false,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 6.95
+        },
+        "extra_view": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 9.559623601019847
+        },
+        "original_views": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 8.773351784987607
+        },
+        "direct": {
+          "action": "regrasp",
+          "success": false,
+          "seconds": 8.916851903998758
+        }
+      }
+    },
+    {
+      "seed": 13104,
+      "initial": "green",
+      "target": "green",
+      "branches": {
+        "continue_lift": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.11635952152591733,
+          "steps": 38
+        },
+        "regrasp": {
+          "success": true,
+          "held": true,
+          "lift_metres": 0.1019263416634133,
+          "steps": 102
+        }
+      },
+      "scores": {
+        "width": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 1.9
+        },
+        "always_regrasp": {
+          "action": "regrasp",
+          "success": true,
+          "seconds": 5.1
+        },
+        "extra_view": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 4.5096236010198485
+        },
+        "original_views": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.723351784987608
+        },
+        "direct": {
+          "action": "continue_lift",
+          "success": true,
+          "seconds": 3.6847288780030794
+        }
+      }
+    }
+  ]
+}

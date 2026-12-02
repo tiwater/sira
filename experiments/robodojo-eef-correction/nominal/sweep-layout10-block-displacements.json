@@ -1,0 +1,70 @@
+{
+  "evidence": "Retrospective native reset and terminal RGB only. Approximate manually marked centers refined by local Lab color components. Same-color instances assigned by minimum total image distance. Native scorer supplies the task result. No policy inputs or commands derived from these annotations.",
+  "episode": "18ecfc776a774bad80e7b64127c85f86",
+  "ticks": [
+    0,
+    1000
+  ],
+  "motions": [
+    {
+      "color": "cyan",
+      "reset": [
+        390.5625,
+        234.98214285714286
+      ],
+      "final": [
+        353.54128440366975,
+        233.03669724770643
+      ],
+      "image_displacement_px": 37.07229643344531
+    },
+    {
+      "color": "cyan",
+      "reset": [
+        447.8606557377049,
+        230.5327868852459
+      ],
+      "final": [
+        342.125,
+        224.55769230769232
+      ],
+      "image_displacement_px": 105.9043466978252
+    },
+    {
+      "color": "pink",
+      "reset": [
+        452.57894736842104,
+        197.87719298245614
+      ],
+      "final": [
+        416.08474576271186,
+        197.52542372881356
+      ],
+      "image_displacement_px": 36.49589692617452
+    },
+    {
+      "color": "yellow",
+      "reset": [
+        407.5432098765432,
+        196.08641975308643
+      ],
+      "final": [
+        404.2068965517241,
+        195.80459770114942
+      ],
+      "image_displacement_px": 3.348195076503637
+    },
+    {
+      "color": "yellow",
+      "reset": [
+        467.2087912087912,
+        188.98901098901098
+      ],
+      "final": [
+        467.1666666666667,
+        189.5392156862745
+      ],
+      "image_displacement_px": 0.5518149018829093
+    }
+  ]
+}

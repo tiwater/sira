@@ -166,6 +166,7 @@ function wrapAzimuth(deg: number) {
 
 export default function SimSceneViewer({
   observationId,
+  active = true,
   camera,
   setCamera,
   cameraSyncVersion,
@@ -176,6 +177,7 @@ export default function SimSceneViewer({
   onSwitchToRaster,
 }: {
   observationId?: string
+  active?: boolean
   camera: ObserverCamera
   setCamera: Dispatch<SetStateAction<ObserverCamera>>
   cameraSyncVersion: number
@@ -188,6 +190,9 @@ export default function SimSceneViewer({
   const mountRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<"loading" | "ready">("loading")
   const [readout, setReadout] = useState<ObserverCamera>(camera)
+  const activeRef = useRef(active)
+  activeRef.current = active
+  const lifecycleRef = useRef<{ setActive: (next: boolean) => void } | null>(null)
   const controlsApiRef = useRef<{
     applyCamera: (next: ObserverCamera, resetTarget: boolean) => void
   } | null>(null)
@@ -195,6 +200,10 @@ export default function SimSceneViewer({
   initialCameraRef.current = camera
   const onFallbackRef = useRef(onFallback)
   onFallbackRef.current = onFallback
+
+  useEffect(() => {
+    lifecycleRef.current?.setActive(active)
+  }, [active])
 
   // Sync programmatic slider / reset / keyboard camera changes into Three.js camera
   const prevSyncRef = useRef(cameraSyncVersion)
@@ -333,8 +342,12 @@ export default function SimSceneViewer({
     resizeObserver.observe(container)
 
     let rafId = 0
+    let sceneReady = false
     const renderLoop = () => {
-      if (disposed) return
+      if (disposed || !activeRef.current) {
+        rafId = 0
+        return
+      }
       rafId = requestAnimationFrame(renderLoop)
       controls.update()
       for (const entry of geomMeshes.values()) {
@@ -349,7 +362,7 @@ export default function SimSceneViewer({
       }
       renderer.render(scene, threeCam)
     }
-    rafId = requestAnimationFrame(renderLoop)
+    if (activeRef.current) rafId = requestAnimationFrame(renderLoop)
 
     let poseTimer: ReturnType<typeof setTimeout> | undefined
     let retryTimer: ReturnType<typeof setTimeout> | undefined
@@ -408,6 +421,7 @@ export default function SimSceneViewer({
 
     async function pollPoses(immediate = false) {
       if (disposed || controller.signal.aborted) return
+      if (!activeRef.current && !immediate) return
       try {
         const resp = await fetch(base + "api/sim-scene/poses", {
           signal: controller.signal,
@@ -423,10 +437,38 @@ export default function SimSceneViewer({
       } catch {
         // Keep last valid poses on transient poll hiccup
       } finally {
-        if (!disposed && !controller.signal.aborted) {
+        if (!disposed && !controller.signal.aborted && activeRef.current) {
+          clearTimeout(poseTimer)
           poseTimer = setTimeout(() => void pollPoses(false), 110)
         }
       }
+    }
+
+    lifecycleRef.current = {
+      setActive(next: boolean) {
+        if (disposed) return
+        if (!next) {
+          if (rafId) {
+            cancelAnimationFrame(rafId)
+            rafId = 0
+          }
+          clearTimeout(poseTimer)
+          poseTimer = undefined
+          return
+        }
+        const w = Math.max(1, container.clientWidth)
+        const h = Math.max(1, container.clientHeight)
+        if (w > 2 && h > 2) {
+          threeCam.aspect = w / h
+          threeCam.updateProjectionMatrix()
+          renderer.setSize(w, h, false)
+        }
+        if (!rafId) rafId = requestAnimationFrame(renderLoop)
+        if (sceneReady) {
+          clearTimeout(poseTimer)
+          void pollPoses(false)
+        }
+      },
     }
 
     async function initScene(attempt = 0) {
@@ -570,7 +612,11 @@ export default function SimSceneViewer({
         }
 
         await pollPoses(true)
-        if (!disposed) setStatus("ready")
+        sceneReady = true
+        if (!disposed) {
+          setStatus("ready")
+          if (activeRef.current && !rafId) rafId = requestAnimationFrame(renderLoop)
+        }
       } catch (err) {
         if (disposed || controller.signal.aborted) return
         const httpStatus = (err as { status?: number } | null)?.status
@@ -589,6 +635,7 @@ export default function SimSceneViewer({
 
     return () => {
       disposed = true
+      lifecycleRef.current = null
       controlsApiRef.current = null
       controller.abort()
       clearTimeout(poseTimer)

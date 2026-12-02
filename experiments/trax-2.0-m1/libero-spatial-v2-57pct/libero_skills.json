@@ -1,0 +1,175 @@
+{
+  "libero-libero_spatial_t0": {
+    "applicability_notes": "",
+    "code_sha256": "1bf504298c24a243560e79bac8dd37b457534e8ae9a0e3fed4d9c26c9ffecb68",
+    "code_snippet": "def policy_move(sdk, pos, yaw, grip, limit=60, tol=0.01):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    result = sdk.move_to(\n        pos, yaw=yaw, gripper=grip,\n        max_steps=min(limit, remaining), tol=tol\n    )\n    return result[\"reached\"]\n\ndef policy_grip(sdk, action, steps=12):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, remaining))\n    return True\n\ndef approach_move(sdk, pos, yaw, grip, limit, tol):\n    state = sdk.get_state()\n    available = state[\"max_steps\"] - state[\"steps_used\"] - 150\n    if available <= 0:\n        return False\n    return policy_move(sdk, pos, yaw, grip, min(limit, available), tol)",
+    "entry_functions": [
+      "policy_move",
+      "policy_grip",
+      "approach_move"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl between the plate and the ramekin and place it on the plate' (9/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0606m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.1118, closed_width=0.0084m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 0.9
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t0",
+    "task_name": "libero_spatial_t0",
+    "title": "LIBERO libero_spatial_t0 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t0",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T17:20:55.585175+00:00"
+  },
+  "libero-libero_spatial_t1": {
+    "applicability_notes": "",
+    "code_sha256": "83d0680c354163d1c672c34df9ed446aabd8a41ae1b724c99ac4f6c032c77a7b",
+    "code_snippet": "def policy_move(sdk, pos, yaw, grip, limit=55, tol=0.01):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    result = sdk.move_to(\n        pos, yaw=yaw, gripper=grip,\n        max_steps=min(limit, remaining), tol=tol\n    )\n    return result[\"reached\"]\n\ndef policy_grip(sdk, action, steps=12):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, remaining))\n    return True\n\ndef approach_move(sdk, pos, yaw, grip, limit, tol):\n    state = sdk.get_state()\n    available = state[\"max_steps\"] - state[\"steps_used\"] - 150\n    if available <= 0:\n        return False\n    return policy_move(sdk, pos, yaw, grip, min(limit, available), tol)",
+    "entry_functions": [
+      "policy_move",
+      "policy_grip",
+      "approach_move"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl next to the ramekin and place it on the plate' (10/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0629m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.2391, closed_width=0.0094m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 1.0
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t1",
+    "task_name": "libero_spatial_t1",
+    "title": "LIBERO libero_spatial_t1 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t1",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T17:35:17.633863+00:00"
+  },
+  "libero-libero_spatial_t2": {
+    "applicability_notes": "",
+    "code_sha256": "e0417d6f6060b36bafd66b41a83b213c68f04c61713cf59a0132af99782ab21b",
+    "code_snippet": "def policy_move(sdk, pos, yaw, gripper, limit=55, tol=0.01):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    result = sdk.move_to(\n        pos,\n        yaw=yaw,\n        gripper=gripper,\n        max_steps=min(limit, remaining),\n        tol=tol,\n    )\n    return result[\"reached\"]\n\ndef policy_grip(sdk, action, steps=12):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, remaining))\n    return True\n\ndef approach_move(sdk, pos, yaw, grip, limit, tol):\n    state = sdk.get_state()\n    available = state[\"max_steps\"] - state[\"steps_used\"] - 150\n    if available <= 0:\n        return False\n    return policy_move(sdk, pos, yaw, grip, min(limit, available), tol)",
+    "entry_functions": [
+      "policy_move",
+      "policy_grip",
+      "approach_move"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl from table center and place it on the plate' (10/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0698m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=3.142, gripper_yaw_rad=4.712 (jaw_rel_rad=1.571, clearance_m=0.1922, closed_width=0.0044m; 1/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 1.0
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t2",
+    "task_name": "libero_spatial_t2",
+    "title": "LIBERO libero_spatial_t2 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t2",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T17:45:36.754965+00:00"
+  },
+  "libero-libero_spatial_t3": {
+    "applicability_notes": "",
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl on the cookie box and place it on the plate' (10/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0622m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.0401, closed_width=0.0085m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 1.0
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t3",
+    "task_name": "libero_spatial_t3",
+    "title": "LIBERO libero_spatial_t3 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t3",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T17:56:48.203124+00:00"
+  },
+  "libero-libero_spatial_t4": {
+    "applicability_notes": "",
+    "code_sha256": "e43df847d268d5c388124f7ebb95d29d1e47551e7ecb1d321a3ca5af759d1a29",
+    "code_snippet": "def policy_move(sdk, pos, yaw, grip, limit=45, tol=0.012):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0 or limit <= 0:\n        return False\n    result = sdk.move_to(\n        pos, yaw=yaw, gripper=grip,\n        max_steps=min(limit, remaining), tol=tol,\n    )\n    return result[\"reached\"]\n\ndef policy_grip(sdk, action, steps=10):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, remaining))\n    return True\n\ndef approach_move(sdk, pos, yaw, grip, limit, tol=0.012):\n    state = sdk.get_state()\n    available = state[\"max_steps\"] - state[\"steps_used\"] - 167\n    if available <= 0:\n        return False\n    return policy_move(sdk, pos, yaw, grip, min(limit, available), tol)",
+    "entry_functions": [
+      "policy_move",
+      "policy_grip",
+      "approach_move"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate' (9/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0473m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=3.142, gripper_yaw_rad=4.712 (jaw_rel_rad=1.571, clearance_m=0.1592, closed_width=0.0104m; 3/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 0.9
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t4",
+    "task_name": "libero_spatial_t4",
+    "title": "LIBERO libero_spatial_t4 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t4",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T18:15:30.716954+00:00"
+  },
+  "libero-libero_spatial_t9": {
+    "applicability_notes": "",
+    "code_sha256": "d4e288b66dffbde5363d18abea688455d60594e1e2e1482339d8178b8b3f9006",
+    "code_snippet": "def policy_move(sdk, pos, yaw, gripper, limit=55, tol=0.01):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0 or limit <= 0:\n        return False\n    result = sdk.move_to(\n        pos, yaw=yaw, gripper=gripper,\n        max_steps=min(limit, remaining), tol=tol,\n    )\n    return result[\"reached\"]\n\ndef policy_gripper(sdk, action, steps=12):\n    state = sdk.get_state()\n    remaining = state[\"max_steps\"] - state[\"steps_used\"]\n    if remaining <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, remaining))\n    return True\n\ndef approach_move(sdk, pos, yaw, grip, limit, tol=0.01):\n    state = sdk.get_state()\n    available = state[\"max_steps\"] - state[\"steps_used\"] - 190\n    if available <= 0:\n        return False\n    return policy_move(sdk, pos, yaw, grip, min(limit, available), tol)",
+    "entry_functions": [
+      "policy_move",
+      "policy_gripper",
+      "approach_move"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl on the wooden cabinet and place it on the plate' (7/10 held-out). ActiveProbe: Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0607m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=4.712 (jaw_rel_rad=0.0, clearance_m=0.3349, closed_width=0.0107m; 3/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 0.7
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "49d7e26535a10704d55687c0860dc92e4fed00af70bb73fbf0e1d5b69a44665b",
+    "skill_id": "libero-libero_spatial_t9",
+    "task_name": "libero_spatial_t9",
+    "title": "LIBERO libero_spatial_t9 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t9",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T19:46:44.652583+00:00"
+  }
+}

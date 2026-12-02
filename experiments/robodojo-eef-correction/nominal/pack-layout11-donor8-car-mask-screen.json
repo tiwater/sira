@@ -1,0 +1,25 @@
+{
+  "evidence": "Recorded public RGB at composite branch tick 105. Every fully framed detector proposal checked. Excludes actuation.",
+  "rows": [
+    {
+      "bounds": [
+        362.0728759765625,
+        265.6958312988281,
+        415.15087890625,
+        351.08837890625
+      ],
+      "constrain_to_box": false,
+      "reason": "Object ends have insufficient contrast"
+    },
+    {
+      "bounds": [
+        362.0728759765625,
+        265.6958312988281,
+        415.15087890625,
+        351.08837890625
+      ],
+      "constrain_to_box": true,
+      "reason": "Object ends have insufficient contrast"
+    }
+  ]
+}

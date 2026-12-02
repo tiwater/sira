@@ -1,0 +1,23 @@
+{
+  "parent_commands": 784,
+  "open_transfer_commands": 164,
+  "grasp_commands": 205,
+  "selected_candidate": 1,
+  "screening": [
+    {
+      "candidate": 0,
+      "acquisition_commands": 150,
+      "refusal": "No supported carrying arc: [('during transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.143 -0.056  0.935]'), ('during transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.09  -0.065  0.935]'), ('before transfer', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('before transfer', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.935]'), ('after transfer', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('after transfer', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.935]'), ('during lift', -2.37, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.916]'), ('during lift', 3.91, 'Unresolved jaw heading along carry at [ 0.448 -0.005  0.88 ]'), ('during descent', -2.37, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]'), ('during descent', 3.91, 'Unresolved jaw heading along carry at [-0.015 -0.082  0.923]')]"
+    },
+    {
+      "candidate": 1,
+      "acquisition_commands": 205,
+      "carry_commands": 272
+    }
+  ],
+  "measured_input": "Same archived home observation and two independently screened candidate closures.",
+  "acknowledged_trial_candidate": "pack-layout11-car-then-hammer-lookahead.npz",
+  "identical_source_commands": 989,
+  "float32_command_sha256": "142ffaa52b868eb6c47a175440d1f2135b8c86371943f78604684772b7236854",
+  "scope": "Offline geometry screen. Native trial uses the command-identical alternative artifact."
+}

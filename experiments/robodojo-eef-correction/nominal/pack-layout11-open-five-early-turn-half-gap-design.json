@@ -1,0 +1,60 @@
+{
+  "source_episode": "191e28d476d9473dbc500035c2b9d979",
+  "parent_sha256": "fb86ca6fc844d568dfa0433d86daca300f31b9e9c598918ef20acdd178206389",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "arm": "right",
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "release_xyz": [
+    0.07770698738736968,
+    -0.10128478288334422,
+    0.9009666334029761
+  ],
+  "yaw_delta_rad": -2.9714772463113097,
+  "transit_height_m": 0.982076833390366,
+  "demonstrated_tilt_limit_rad": 0.5835659019248368,
+  "preserve_jaw_inclination": true,
+  "opening": [
+    0.5999999999999999,
+    0.6999999999999996,
+    0.7999999999999995,
+    0.8999999999999994,
+    0.9999999999999991,
+    1.0,
+    1.0
+  ],
+  "rim_fit_errors_m": [
+    0.006993464610626922,
+    0.005396864666005828,
+    0.004230287449307656,
+    0.0051486295045604855
+  ],
+  "fresh_rim_pixel_change": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_grasp_interval": [
+    765,
+    851
+  ],
+  "release_source_frame": 846,
+  "scope": "Require full directed release yaw at an elevated waypoint before crossing the projected near edge. Preserve all original release conditions. Screening only; no claim that a carried object fits the corridor.",
+  "diagonal_final_descent": false,
+  "release_heading_source": "Carton-registered visible direction from toe-side eyelets to toe in donor frame 899; correct actual heel offset.",
+  "carry_waypoints": [
+    {
+      "xyz": [
+        0.2713880897460259,
+        -0.08726299006193981,
+        0.982076833390366
+      ],
+      "yaw_delta_rad": -2.9714772463113097,
+      "transit_height_m": 0.982076833390366
+    }
+  ]
+}

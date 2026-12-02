@@ -1,0 +1,38 @@
+{
+  "prompt": "The two simulator RGB crops each show some or all of a hammer. For each image mark the visible junction of the center of the handle with the metal head, and a second point on the visible handle centerline as far from the head as you can clearly see. The second point can be anywhere on the visible shaft. Never extend a line through an occluder. If either the junction or an unambiguous shaft direction is invisible, return null. Use [x,y] in 0..1000 per crop. Return a JSON array in input order, each with junction, shaft, confidence clear or unclear, and evidence.",
+  "elapsed_s": 17.91081876700082,
+  "crop_sources": [
+    "pack-full-scene-localization-results.json",
+    "pack-layout12-cropped-hammer-review.json"
+  ],
+  "inputs": [
+    "44792f2d0971b7af2b5a809eee745bdc2ae2cc7c6cd4484ba879f4ac7dfd3ce6",
+    "9b575c0319185d58878d38c2a39251eba02756a21192addd60c182dddb247d75"
+  ],
+  "review": [
+    {
+      "junction": [
+        483,
+        736
+      ],
+      "shaft": [
+        466,
+        236
+      ],
+      "confidence": "clear",
+      "evidence": "The yellow handle meets the metal head near the bottom; its centerline is visible up to the rounded upper end."
+    },
+    {
+      "junction": [
+        636,
+        287
+      ],
+      "shaft": [
+        234,
+        691
+      ],
+      "confidence": "clear",
+      "evidence": "The wooden handle meets the head at the upper right and extends down-left; the shaft point stops before the foreground occluder."
+    }
+  ]
+}

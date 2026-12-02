@@ -1,0 +1,87 @@
+{
+  "evidence": "Fresh native simulator development reset. Replayed the 255 acknowledged stage commands without registration; stopped at the prefix endpoint. Paired source is the online-registered episode.",
+  "episodes": [
+    "29246c87cbd94d58823e95f764773d45",
+    "4034b40cce024dca9ea8571fa03c0a34"
+  ],
+  "identical_commands": 255,
+  "max_abs_joint_state_delta": 0.0,
+  "replay_sha256": "481db129eccb4f1a2d9ef499063f3f5ea6ac7027789bb4b7233be2915e6d5d41",
+  "model_calls": 0,
+  "replay_contact_registration": null,
+  "native_status": "incomplete",
+  "frames": [
+    {
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "tick": 100,
+      "camera": "cam_high",
+      "grip": [
+        0.1593410074710846,
+        1.0
+      ]
+    },
+    {
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "tick": 100,
+      "camera": "cam_left_wrist",
+      "grip": [
+        0.1593410074710846,
+        1.0
+      ]
+    },
+    {
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "tick": 250,
+      "camera": "cam_high",
+      "grip": [
+        1.0,
+        0.1059618890285492
+      ]
+    },
+    {
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "tick": 250,
+      "camera": "cam_right_wrist",
+      "grip": [
+        1.0,
+        0.1059618890285492
+      ]
+    },
+    {
+      "episode": "4034b40cce024dca9ea8571fa03c0a34",
+      "tick": 100,
+      "camera": "cam_high",
+      "grip": [
+        0.1593410074710846,
+        1.0
+      ]
+    },
+    {
+      "episode": "4034b40cce024dca9ea8571fa03c0a34",
+      "tick": 100,
+      "camera": "cam_left_wrist",
+      "grip": [
+        0.1593410074710846,
+        1.0
+      ]
+    },
+    {
+      "episode": "4034b40cce024dca9ea8571fa03c0a34",
+      "tick": 250,
+      "camera": "cam_high",
+      "grip": [
+        1.0,
+        0.1059618890285492
+      ]
+    },
+    {
+      "episode": "4034b40cce024dca9ea8571fa03c0a34",
+      "tick": 250,
+      "camera": "cam_right_wrist",
+      "grip": [
+        1.0,
+        0.1059618890285492
+      ]
+    }
+  ]
+}

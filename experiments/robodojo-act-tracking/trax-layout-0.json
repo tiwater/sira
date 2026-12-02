@@ -1,0 +1,20 @@
+{
+  "native_result_path": "RoboDojo/eval_result/RoboDojo/sweep_blocks/trax_sweep/arx_x5/0_frozen_tracking/paired-first-trax_sweep/_result.json",
+  "native": {
+    "success_rate": 0.0,
+    "eval_time": 1,
+    "score": 0.0,
+    "details": {
+      "0": {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0
+      }
+    }
+  },
+  "trax_decisions_last": {
+    "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+    "calls": 1000,
+    "changed": 1
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "split": "development",
+  "layout": 10,
+  "parent_sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "source_frames": [
+    592,
+    597,
+    616
+  ],
+  "source_cube_px": [
+    386.3818181818182,
+    219.8181818181818
+  ],
+  "source_edge_px": [
+    [
+      359.62007992554885,
+      198.89981934636234
+    ],
+    [
+      411.85202824765975,
+      254.83237532161823
+    ]
+  ],
+  "target_cube_px": [
+    355.7,
+    233.4625
+  ],
+  "target_edge_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "play_tick": 825,
+  "restore_tick": 897,
+  "primary": "Native score at tick 1000. Inspect retention of the yellow and a new deposit by a nearby cyan. One development layout with experimenter-selected source segment. Parent already has a cyan at the lip. No separate approach-to-lip skill is tested.",
+  "source_file": "episode_0000011.hdf5",
+  "selection": "Unique outside-to-inside transition in six screened recordings; same 25-frame duration, five-frame lead and parent. Source chosen before simulator outcome.",
+  "candidate_sha256": "a3a44d69f9fbff2f643dd378ca2043086ace496f8a16fa552147e2b31beb8f56",
+  "source_sha256": "c86616087ff554ef179308f5b9b5c04e68fdaadddc7cc357127d8901191ae61f"
+}

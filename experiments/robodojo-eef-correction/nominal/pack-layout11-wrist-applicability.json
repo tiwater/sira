@@ -1,0 +1,44 @@
+{
+  "evidence": "Native simulator reset and retrospective deterministic bank selection",
+  "layout": 11,
+  "episode": "ddbc0e0087ba4c2cbde35b8bab632d23",
+  "selection": {
+    "mode": "nearest",
+    "index": 4,
+    "scores": [
+      2.0206562678019204,
+      1.9449822107950847,
+      1.8054824272791545,
+      2.319730520248413,
+      1.6804944674173992,
+      2.3002785046895347,
+      1.8740603129069011,
+      2.192446708679199,
+      1.9879835446675618,
+      2.113611618677775,
+      1.7269814411799114
+    ],
+    "training_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "bank_sha256": "4dd344a857e351746bccc71fe555ca72c79b8de090dd952088f48ee6149021fd"
+  },
+  "required_source": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "applicable": false,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "server_close",
+    "native_control_steps": 0,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

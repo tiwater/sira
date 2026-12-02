@@ -3,15 +3,30 @@ import { LoadingState } from "./components/loading-state"
 import { IntentJournal } from "./components/intent-journal"
 import { CodeView, detectCodeLanguage } from "./components/code-view"
 import { IconArrowRight, IconPlayerPlay } from "@tabler/icons-react"
+import { useEffect } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 import { Button } from "./components/ui/button"
 import { ItemSwitcher } from "./components/item-switcher"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
-import { useRead, type Skill } from "./lib/api"
+import { prefetchRead, useRead, type Skill } from "./lib/api"
 import { useWorkspace } from "./workspace"
 
-export function FileContent({ path, className = "max-h-[calc(100dvh-7.5rem)]" }: { path: string; className?: string }) {
-  const result = useRead<{ content: string }>(path ? "kb/file?" + new URLSearchParams({ path }) : null)
+export function FileContent({
+  path,
+  revision = 0,
+  className = "max-h-[calc(100dvh-7.5rem)]",
+}: {
+  path: string
+  revision?: number
+  className?: string
+}) {
+  const result = useRead<{ content: string }>(
+    path ? "kb/file?" + new URLSearchParams({ path }) : null,
+    revision,
+    0,
+    undefined,
+    { staleTime: 30_000, keepPrevious: true }
+  )
   if (result?.error) return <p role="alert">{result.error}</p>
   if (!path) return <EmptyState message="No file selected." />
   if (!result?.data) return <LoadingState label="Loading file" className={className} />
@@ -33,6 +48,15 @@ export function Skills() {
   const [params, setParams] = useSearchParams()
   const tab = params.get("tab") === "notes" ? "notes" : "source"
 
+  const skills = evo?.available_skills || []
+  const selected: Skill | undefined = id ? skills.find((s) => s.skill_py_path === id) : skills[0]
+
+  useEffect(() => {
+    if (!selected) return
+    if (selected.skill_py_path) prefetchRead("kb/file?" + new URLSearchParams({ path: selected.skill_py_path }), undefined, 30_000)
+    if (selected.skill_md_path) prefetchRead("kb/file?" + new URLSearchParams({ path: selected.skill_md_path }), undefined, 30_000)
+  }, [selected?.skill_py_path, selected?.skill_md_path])
+
   if (!evo) {
     return (
       <>
@@ -41,9 +65,6 @@ export function Skills() {
       </>
     )
   }
-
-  const skills = evo.available_skills || []
-  const selected: Skill | undefined = id ? skills.find((s) => s.skill_py_path === id) : skills[0]
 
   if (id && !selected) {
     return (
@@ -202,10 +223,10 @@ export function Skills() {
           )}
 
           <TabsContent value="source" className="work-stack mt-2">
-            <FileContent className="work-source" key={selected.skill_py_path} path={selected.skill_py_path} />
+            <FileContent className="work-source" path={selected.skill_py_path} />
           </TabsContent>
           <TabsContent value="notes" className="work-stack mt-2">
-            <FileContent className="work-source" key={selected.skill_md_path} path={selected.skill_md_path} />
+            <FileContent className="work-source" path={selected.skill_md_path} />
           </TabsContent>
         </Tabs>
       </section>

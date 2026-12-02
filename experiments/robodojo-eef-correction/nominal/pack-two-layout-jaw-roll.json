@@ -1,0 +1,380 @@
+{
+  "evidence": "Zero-actuation counterfactuals from recorded robot state and matched overhead silhouette. Wrist update, peer, scene and loaded motion unverified.",
+  "rows": [
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -90,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -60,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -30,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 0,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 30,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 60,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 90,
+      "view": {
+        "steps": 111,
+        "join": 111
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -90,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -60,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -30,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 0,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 30,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 60,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 11,
+      "episode": "5ca6f7a6637f4114b4a17f3ca1768e2b",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 90,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -90,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000362 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000362 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -60,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": -30,
+      "view": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      },
+      "lift": {
+        "abstain": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 0,
+      "view": {
+        "steps": 100,
+        "join": 100
+      },
+      "lift": {
+        "steps": 160,
+        "join": 100
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 30,
+      "view": {
+        "steps": 83,
+        "join": 83
+      },
+      "lift": {
+        "steps": 143,
+        "join": 83
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 60,
+      "view": {
+        "steps": 80,
+        "join": 80
+      },
+      "lift": {
+        "steps": 140,
+        "join": 80
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "left",
+      "jaw_roll_deg": 90,
+      "view": {
+        "steps": 87,
+        "join": 87
+      },
+      "lift": {
+        "steps": 147,
+        "join": 87
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -90,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -60,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": -30,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 0,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 30,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 60,
+      "view": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      },
+      "lift": {
+        "abstain": "Unresolved approach at demonstration frame 18"
+      }
+    },
+    {
+      "layout": 12,
+      "episode": "ff59aacf929c421bb4e86a21783f974f",
+      "tick": 160,
+      "arm": "right",
+      "jaw_roll_deg": 90,
+      "view": {
+        "steps": 135,
+        "join": 135
+      },
+      "lift": {
+        "steps": 195,
+        "join": 135
+      }
+    }
+  ]
+}

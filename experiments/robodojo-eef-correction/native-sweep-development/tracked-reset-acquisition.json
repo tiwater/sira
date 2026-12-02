@@ -1,0 +1,230 @@
+{
+  "evidence": "recorded RGB, frozen single training reference, observation every fifth source frame",
+  "cases": [
+    {
+      "file": "episode_0000003.hdf5",
+      "end": 222,
+      "reset": {
+        "pixel": [
+          202.66832229774926,
+          180.83982657948073
+        ],
+        "yaw_rad": -0.15707963267948966,
+        "mask_iou": 0.9395282570840588,
+        "separated_runner_iou": 0.7040882543802726
+      },
+      "reset_error_px": 9.000742219883449,
+      "last_checked": 80,
+      "status": "abstain",
+      "reason": "Insufficient consistent tracks",
+      "seconds": 0.16587530801189132
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "end": 196,
+      "reset": {
+        "pixel": [
+          170.3254966423053,
+          188.7288186587536
+        ],
+        "yaw_rad": 0.0,
+        "mask_iou": 0.9607729570345409,
+        "separated_runner_iou": 0.6944002183505436
+      },
+      "reset_error_px": 9.19923689234764,
+      "last_checked": 70,
+      "status": "abstain",
+      "reason": "Insufficient consistent tracks",
+      "seconds": 0.1629561590088997
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "end": 224,
+      "reset": {
+        "pixel": [
+          308.99115414369896,
+          267.3869429559217
+        ],
+        "yaw_rad": 0.6283185307179586,
+        "mask_iou": 0.7982234836539472,
+        "separated_runner_iou": 0.6643485872683947
+      },
+      "reset_error_px": 26.82149884390615,
+      "last_checked": 160,
+      "status": "abstain",
+      "reason": "Insufficient rigid support for the observed object",
+      "seconds": 0.3297678880044259
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "end": 188,
+      "status": "abstain",
+      "reason": "Incomplete detector-guided foreground",
+      "seconds": 0.09633814101107419
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "end": 176,
+      "reset": {
+        "pixel": [
+          312.94031465920034,
+          260.00933652647836
+        ],
+        "yaw_rad": 0.9948376736367679,
+        "mask_iou": 0.7713805421306997,
+        "separated_runner_iou": 0.6556379166462127
+      },
+      "reset_error_px": 39.6647999583711,
+      "last_checked": 85,
+      "status": "abstain",
+      "reason": "Insufficient consistent tracks",
+      "seconds": 0.20656177899218164
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "end": 256,
+      "reset": {
+        "pixel": [
+          143.83531870724445,
+          260.1179407947259
+        ],
+        "yaw_rad": 1.1519173063162575,
+        "mask_iou": 0.6199624060150376,
+        "separated_runner_iou": 0.5671674366156196
+      },
+      "status": "abstain",
+      "reason": "Ambiguous reset shape",
+      "seconds": 0.17105171000002883
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "end": 176,
+      "reset": {
+        "pixel": [
+          201.32463762586517,
+          207.5746879743886
+        ],
+        "yaw_rad": 0.8377580409572782,
+        "mask_iou": 0.7124188412389892,
+        "separated_runner_iou": 0.6696237751522239
+      },
+      "status": "abstain",
+      "reason": "Ambiguous reset shape",
+      "seconds": 0.12457476899726316
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "end": 187,
+      "reset": {
+        "pixel": [
+          199.5258747460477,
+          274.882948049246
+        ],
+        "yaw_rad": 1.0471975511965976,
+        "mask_iou": 0.7766142188075567,
+        "separated_runner_iou": 0.7040888440181726
+      },
+      "reset_error_px": 40.47313343044927,
+      "last_checked": 10,
+      "status": "abstain",
+      "reason": "Insufficient consistent tracks",
+      "seconds": 0.20739263301948085
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "end": 174,
+      "reset": {
+        "pixel": [
+          269.0172216023218,
+          297.8421951815521
+        ],
+        "yaw_rad": 0.6283185307179586,
+        "mask_iou": 0.8063750065966542,
+        "separated_runner_iou": 0.6625090997330745
+      },
+      "reset_error_px": 33.22060455692579,
+      "last_checked": 174,
+      "status": "tracked",
+      "prediction": {
+        "pixel": [
+          269.0386077406772,
+          297.86747717323203
+        ],
+        "inliers": 21,
+        "initial_features": 39
+      },
+      "error_px": 33.25309212909069,
+      "seconds": 0.24211640798603185
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "end": 154,
+      "reset": {
+        "pixel": [
+          187.65454632165478,
+          216.19709700518194
+        ],
+        "yaw_rad": 1.0995574287564276,
+        "mask_iou": 0.8066381045785371,
+        "separated_runner_iou": 0.6986214930589263
+      },
+      "reset_error_px": 24.876994117001537,
+      "last_checked": 15,
+      "status": "abstain",
+      "reason": "Insufficient consistent tracks",
+      "seconds": 0.16802639898378402
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "end": 238,
+      "reset": {
+        "pixel": [
+          182.734692258063,
+          302.6073809746195
+        ],
+        "yaw_rad": 0.5759586531581288,
+        "mask_iou": 0.800808037850194,
+        "separated_runner_iou": 0.7212623234068503
+      },
+      "reset_error_px": 32.347886469791874,
+      "last_checked": 238,
+      "status": "tracked",
+      "prediction": {
+        "pixel": [
+          182.49668435893665,
+          302.4987828548417
+        ],
+        "inliers": 11,
+        "initial_features": 26
+      },
+      "error_px": 32.214706552867504,
+      "seconds": 0.2568359849974513
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "end": 228,
+      "reset": {
+        "pixel": [
+          177.92166569773434,
+          286.53148462224397
+        ],
+        "yaw_rad": 0.15707963267948966,
+        "mask_iou": 0.8720276008492569,
+        "separated_runner_iou": 0.6976128597555107
+      },
+      "reset_error_px": 27.416119980748213,
+      "last_checked": 228,
+      "status": "tracked",
+      "prediction": {
+        "pixel": [
+          177.86815776329698,
+          287.021652292591
+        ],
+        "inliers": 12,
+        "initial_features": 49
+      },
+      "error_px": 27.88460983764722,
+      "seconds": 0.27643404799164273
+    }
+  ]
+}

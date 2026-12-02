@@ -1,0 +1,149 @@
+{
+  "evidence": "Native development. First row is a previous successful acquisition with the same first 250 commands as the frozen reference. Later rows are layout-14 paired controls. Gripper states are normalized. Visual checks use observed overhead images.",
+  "rows": [
+    {
+      "episode": "18ecfc776a774bad80e7b64127c85f86",
+      "tag": "order-review",
+      "frames": [
+        {
+          "t": 0,
+          "grippers": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "t": 50,
+          "grippers": [
+            0.5207219123840332,
+            1.0
+          ]
+        },
+        {
+          "t": 100,
+          "grippers": [
+            0.16341295838356018,
+            1.0
+          ]
+        },
+        {
+          "t": 150,
+          "grippers": [
+            0.16369478404521942,
+            1.0
+          ]
+        },
+        {
+          "t": 200,
+          "grippers": [
+            1.0,
+            0.10281475633382797
+          ]
+        },
+        {
+          "t": 250,
+          "grippers": [
+            1.0,
+            0.10369952768087387
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "406ebc2cf647431aa9a14de37afb21b3",
+      "tag": "transfer14-baseline",
+      "frames": [
+        {
+          "t": 0,
+          "grippers": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "t": 50,
+          "grippers": [
+            0.5207219123840332,
+            1.0
+          ]
+        },
+        {
+          "t": 100,
+          "grippers": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "t": 150,
+          "grippers": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "t": 200,
+          "grippers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 250,
+          "grippers": [
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "b85c349645c44147aaad22fcd733ea50",
+      "tag": "transfer14-instance",
+      "frames": [
+        {
+          "t": 0,
+          "grippers": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "t": 50,
+          "grippers": [
+            0.5207219123840332,
+            1.0
+          ]
+        },
+        {
+          "t": 100,
+          "grippers": [
+            0.17659753561019897,
+            1.0
+          ]
+        },
+        {
+          "t": 150,
+          "grippers": [
+            0.1634046882390976,
+            1.0
+          ]
+        },
+        {
+          "t": 200,
+          "grippers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 250,
+          "grippers": [
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

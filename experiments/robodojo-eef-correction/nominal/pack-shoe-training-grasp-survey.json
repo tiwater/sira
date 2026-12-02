@@ -1,0 +1,246 @@
+{
+  "scope": "Training demonstrations only. Last sustained aperture below 90% for at least 30 frames ending before termination, both arms considered. Visual review only.",
+  "prompt": "Each input is one independent simulator demonstration of a packing task. Four chronological columns show approach, pickup, transport and release of the last sustained grasp, top overhead, bottom active wrist. For each input identify the grasped item and, if a shoe, the location of the two gripper contact surfaces relative to toe, midfoot and heel. Give certainty for the grasp region, shoe appearance and brief direct evidence (avoid claiming hidden finger contacts). Output a JSON array in input order; mark unclear when ambiguous.",
+  "model": "gpt-6-astra",
+  "inputs": [
+    {
+      "donor": "episode_0000001.hdf5",
+      "start": 873,
+      "end": 980,
+      "arm": "right",
+      "times": [
+        858,
+        885,
+        926,
+        983
+      ]
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "start": 728,
+      "end": 802,
+      "arm": "left",
+      "times": [
+        713,
+        740,
+        765,
+        805
+      ]
+    },
+    {
+      "donor": "episode_0000003.hdf5",
+      "start": 776,
+      "end": 840,
+      "arm": "left",
+      "times": [
+        761,
+        788,
+        808,
+        843
+      ]
+    },
+    {
+      "donor": "episode_0000004.hdf5",
+      "start": 763,
+      "end": 851,
+      "arm": "left",
+      "times": [
+        748,
+        775,
+        807,
+        854
+      ]
+    },
+    {
+      "donor": "episode_0000005.hdf5",
+      "start": 840,
+      "end": 939,
+      "arm": "left",
+      "times": [
+        825,
+        852,
+        889,
+        942
+      ]
+    },
+    {
+      "donor": "episode_0000006.hdf5",
+      "start": 809,
+      "end": 906,
+      "arm": "left",
+      "times": [
+        794,
+        821,
+        857,
+        909
+      ]
+    },
+    {
+      "donor": "episode_0000007.hdf5",
+      "start": 954,
+      "end": 1034,
+      "arm": "left",
+      "times": [
+        939,
+        966,
+        994,
+        1037
+      ]
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "start": 565,
+      "end": 669,
+      "arm": "left",
+      "times": [
+        550,
+        577,
+        617,
+        672
+      ]
+    },
+    {
+      "donor": "episode_0000009.hdf5",
+      "start": 846,
+      "end": 921,
+      "arm": "right",
+      "times": [
+        831,
+        858,
+        883,
+        924
+      ]
+    },
+    {
+      "donor": "episode_0000010.hdf5",
+      "start": 719,
+      "end": 788,
+      "arm": "left",
+      "times": [
+        704,
+        731,
+        753,
+        791
+      ]
+    }
+  ],
+  "sha256": [
+    "057c1b30fd344cab4ad708b4ac8402a09d0ac6c9bb67b6ec4eb4e9ecda553b43",
+    "21a557934d078bf8b9f54af4dd5a3461e6c4c3c84780e6fce7d3afd60ebbbf91",
+    "cb5619df5cdb1aa82b205bc1dd03b8291165d4e67776bd28a3c917d1b5773c7e",
+    "676c75eea60f1008f82f0512b241856ecc043ef85c8b34de5a008eb9e050875b",
+    "d8ade6ae0d9e01495521132a8572e208dae598af48dc448162fa356e30f4c6bf",
+    "b92ff1e363901acf2f70e62869a5d6e8c0962ff109d35a99e21c89496c6f75fd",
+    "f7be9942365b26c4ae7b5ce6ed1f1faff81d21180750768dd04596464c9b22c5",
+    "7d4e0bba9b3e7f1e7a8292a3feef7c48e41409970df66e6c8f199d8b2fe42d25",
+    "fea8b57b5e62ef28f8186d3f96b95de08dd0eb8807aeb57c15afbee58f2508da",
+    "c174f67e3e035c15d04cd80d66a697d3f548d4288b04657b067132da589be1fd"
+  ],
+  "rows": [
+    {
+      "input": 1,
+      "grasped_item": "White shoe, viewed mostly edge-on",
+      "shoe_appearance": {
+        "description": "Predominantly white, with a textured sole edge and a small pale-blue detail at one end.",
+        "certainty": "medium"
+      },
+      "gripper_contact_surfaces": {
+        "location": "The two jaws flank the shoe around its central length, consistent with a midfoot grasp. Exact contact patches and toe-versus-heel orientation are unclear.",
+        "grasp_region_certainty": "medium",
+        "evidence": "The wrist views show the elongated white item between opposing black jaws, with both ends extending beyond the jaw region."
+      }
+    },
+    {
+      "input": 2,
+      "grasped_item": "Silver toy car with a black roof/window area",
+      "shoe_appearance": null,
+      "gripper_contact_surfaces": {
+        "location": "Not applicable to shoe regions.",
+        "grasp_region_certainty": "high",
+        "evidence": "The wrist views show a silver vehicle body and black glazing between the jaws; it is placed beside the black-and-white shoe."
+      }
+    },
+    {
+      "input": 3,
+      "grasped_item": "White sneaker with black side stripes",
+      "shoe_appearance": {
+        "description": "White lace-up sneaker with three black side stripes, a black interior, and a printed tongue label.",
+        "certainty": "high"
+      },
+      "gripper_contact_surfaces": {
+        "location": "The opposing jaws flank the medial and lateral sides around the laced midfoot, between the toe and heel. Exact finger contact patches are obscured.",
+        "grasp_region_certainty": "high",
+        "evidence": "The wrist views show black jaws on either side of the laced central portion, with the heel opening above and the toe extending below."
+      }
+    },
+    {
+      "input": 1,
+      "grasped_item": "White low-top lace-up sneaker with black lining and dark lettering",
+      "grasp_region": "Heel / rear collar region",
+      "gripper_contact_surfaces": "The two opposing gripper surfaces flank the shoe's rear sides near the heel collar, behind the laced midfoot and away from the toe. Exact contact patches are obscured.",
+      "certainty": {
+        "grasp_region": "high",
+        "shoe_appearance": "high"
+      },
+      "direct_evidence": "The approach wrist view shows the toe pointing downward and the heel opening above it; the opposing gripper surfaces align with the rear sides. Pickup and transport views center the heel opening between them."
+    },
+    {
+      "input": 2,
+      "grasped_item": "Yellow wooden-handled object, likely a hammer",
+      "grasp_region": "Wooden handle; exact position along its full length unclear",
+      "gripper_contact_surfaces": "Opposing gripper surfaces flank the wooden handle; this is not a shoe.",
+      "certainty": {
+        "grasp_region": "medium",
+        "shoe_appearance": "not applicable"
+      },
+      "direct_evidence": "The wrist views show a long yellow wood-grained handle between the gripper surfaces, and the overhead sequence shows it carried into the box. The tool head is not clearly visible."
+    },
+    {
+      "input": 3,
+      "grasped_item": "Teal-green low-top lace-up sneaker with white laces, light trim and dark interior",
+      "grasp_region": "Heel / rear collar region",
+      "gripper_contact_surfaces": "The two opposing gripper surfaces flank the rear sides near the heel collar, behind the midfoot and away from the toe. Exact contact patches are obscured.",
+      "certainty": {
+        "grasp_region": "high",
+        "shoe_appearance": "high"
+      },
+      "direct_evidence": "The approach wrist view shows the toe and laces pointing downward, with the heel opening above them. During pickup and transport, the enlarged heel collar sits between the opposing gripper surfaces."
+    },
+    {
+      "input": 1,
+      "grasped_item": "Blue-and-white toothbrush",
+      "is_shoe": false,
+      "gripper_contact_region": "Handle; exact contact surfaces are obscured",
+      "grasp_region_certainty": "Medium",
+      "shoe_appearance": null,
+      "evidence": "The wrist views show a long white shaft and a thick blue-and-white handle centered between the gripper jaws during pickup and transport."
+    },
+    {
+      "input": 2,
+      "grasped_item": "Wooden-handled hammer",
+      "is_shoe": false,
+      "gripper_contact_region": "Wooden handle near the metal head; exact contact surfaces are obscured",
+      "grasp_region_certainty": "Medium",
+      "shoe_appearance": null,
+      "evidence": "The wooden handle and transverse metal head move together from the tabletop into the box. The jaws flank the handle near the head."
+    },
+    {
+      "input": 3,
+      "grasped_item": "Claw hammer",
+      "is_shoe": false,
+      "gripper_contact_region": "Wooden handle below the head; exact contact surfaces are obscured",
+      "grasp_region_certainty": "Medium",
+      "shoe_appearance": null,
+      "evidence": "The wrist views show the metal claw head above a wooden handle held between the jaws throughout transport. The white sneaker is already in the box."
+    },
+    {
+      "grasped_item": "Hammer with a wooden handle and dark metal head",
+      "is_shoe": false,
+      "grasp_region": "Wooden handle near the metal head",
+      "grasp_region_certainty": "High",
+      "shoe_contact_surfaces": null,
+      "shoe_appearance": "Not applicable; a separate white shoe with black stripes is visible in the box.",
+      "evidence": "The wrist views show the wooden handle between the gripper jaws with the hammer head below. The overhead sequence shows the hammer lifted, transported, and released into the box."
+    }
+  ]
+}

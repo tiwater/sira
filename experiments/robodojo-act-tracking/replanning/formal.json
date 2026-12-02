@@ -1,0 +1,141 @@
+{
+  "source": "native simulator",
+  "run": "trax_replan_6962674d1f71",
+  "planned": 20,
+  "splits": {
+    "sweep_blocks": {
+      "native": {
+        "success_rate": 0.0,
+        "eval_time": 10,
+        "score": 0.0,
+        "details": {
+          "0": {
+            "layout_id": 0,
+            "success": false,
+            "score": 0.0
+          },
+          "1": {
+            "layout_id": 1,
+            "success": false,
+            "score": 0.0
+          },
+          "2": {
+            "layout_id": 2,
+            "success": false,
+            "score": 0.0
+          },
+          "3": {
+            "layout_id": 3,
+            "success": false,
+            "score": 0.0
+          },
+          "4": {
+            "layout_id": 4,
+            "success": false,
+            "score": 0.0
+          },
+          "5": {
+            "layout_id": 5,
+            "success": false,
+            "score": 0.0
+          },
+          "6": {
+            "layout_id": 6,
+            "success": false,
+            "score": 0.0
+          },
+          "7": {
+            "layout_id": 7,
+            "success": false,
+            "score": 0.0
+          },
+          "8": {
+            "layout_id": 8,
+            "success": false,
+            "score": 0.0
+          },
+          "9": {
+            "layout_id": 9,
+            "success": false,
+            "score": 0.0
+          }
+        }
+      },
+      "result_sha256": "e51920571b0910547bd85a5364f53a8b3ccfd5827d1453b9c63144cc09775e57",
+      "client_exit": -11
+    },
+    "sweep_blocks_random": {
+      "native": {
+        "success_rate": 0.0,
+        "eval_time": 10,
+        "score": 0.0,
+        "details": {
+          "0": {
+            "layout_id": 0,
+            "success": false,
+            "score": 0.0
+          },
+          "1": {
+            "layout_id": 1,
+            "success": false,
+            "score": 0.0
+          },
+          "2": {
+            "layout_id": 2,
+            "success": false,
+            "score": 0.0
+          },
+          "3": {
+            "layout_id": 3,
+            "success": false,
+            "score": 0.0
+          },
+          "4": {
+            "layout_id": 4,
+            "success": false,
+            "score": 0.0
+          },
+          "5": {
+            "layout_id": 5,
+            "success": false,
+            "score": 0.0
+          },
+          "6": {
+            "layout_id": 6,
+            "success": false,
+            "score": 0.0
+          },
+          "7": {
+            "layout_id": 7,
+            "success": false,
+            "score": 0.0
+          },
+          "8": {
+            "layout_id": 8,
+            "success": false,
+            "score": 0.0
+          },
+          "9": {
+            "layout_id": 9,
+            "success": false,
+            "score": 0.0
+          }
+        }
+      },
+      "result_sha256": "e51920571b0910547bd85a5364f53a8b3ccfd5827d1453b9c63144cc09775e57",
+      "client_exit": -11
+    }
+  },
+  "design_sha256": "ae0c399436f1c34438a2be6b236453b345953e07ac994cdec2e2d7a41fe3ba02",
+  "adapter_sha256": "d80863764c1d9df2e5c5e0329815d0b7101146f464ff7b9d3e0985523117f29d",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "comparison": {
+    "episodes": 20,
+    "successes": 0,
+    "success_rate_percent": 0,
+    "native_score_out_of_100": 0.0,
+    "esi_reported_successes": 2,
+    "esi_reported_score_out_of_100": 10.0,
+    "score_difference": -10.0
+  }
+}

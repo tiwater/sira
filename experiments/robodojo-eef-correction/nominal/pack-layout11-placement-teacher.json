@@ -1,0 +1,34 @@
+{
+  "evidence": "TRAX offline Codex CLI review of a marked simulator RGB; no native pose truth or actuation",
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "tick": 376,
+  "items": [
+    {
+      "label": "A",
+      "xy": [
+        358,
+        126
+      ],
+      "visible_edge_distance_px": 14.181398391723633
+    },
+    {
+      "label": "B",
+      "xy": [
+        368,
+        87
+      ],
+      "visible_edge_distance_px": 22.575197219848633
+    }
+  ],
+  "prompt": "Task instruction: Place all the objects into the box with their front sides facing left. Inspect the marked simulator camera image. For each letter identify the visible surface under its magenta circle as inside_floor, inside_wall, outer_flap, outside, or unclear. Select a single letter on the visible interior bottom that could guide a placement attempt, or null if ambiguous. This is a retrospective perception label only. Do not infer pose, fit, force or clearance. Return JSON with keys surface_by_letter, selected and evidence.",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "review": {
+    "surface_by_letter": {
+      "A": "inside_wall",
+      "B": "outer_flap"
+    },
+    "selected": null,
+    "evidence": "A marks the interior rear wall; B marks the raised flap. Neither circle is on the visible interior bottom."
+  }
+}

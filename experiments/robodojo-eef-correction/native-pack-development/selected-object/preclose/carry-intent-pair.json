@@ -1,0 +1,102 @@
+[
+  {
+    "variant": "preclose-oriented",
+    "episode_id": "151a3580ded2445f909301cf93dae3ad",
+    "trace_sha256": "08c08467bad7aeb3b512061a2753aed4d45845f25b71db9b9f5d4aba4693eca7",
+    "skill_sha256": "70ad1c2ec761d3f673f23e12e2e6ed0c4711b55ec79f401bcba5c78fc82ce615",
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "model_calls_used": 0,
+    "keep_intent_receipts": 0,
+    "native": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 288,
+      "native_step_limit": 1300,
+      "original_native_step_limit": 1300,
+      "effective_step_limit": 1300,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    },
+    "selected": [
+      {
+        "frame": 94,
+        "tick": 103,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 110,
+        "tick": 130,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 131,
+        "tick": 169,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 185,
+        "tick": 230,
+        "status": "targets_reached_not_grasp_verified"
+      }
+    ]
+  },
+  {
+    "variant": "carry-intent-oriented",
+    "episode_id": "c65dcc4525f1422a9dfa58f7f746d697",
+    "trace_sha256": "ef8ecd90d2bc5c77a8e57f18da4c0fe813e00522d26b24c8e9cde916ee31ae02",
+    "skill_sha256": "70ad1c2ec761d3f673f23e12e2e6ed0c4711b55ec79f401bcba5c78fc82ce615",
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "model_calls_used": 0,
+    "keep_intent_receipts": 19,
+    "native": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 205,
+      "native_step_limit": 1300,
+      "original_native_step_limit": 1300,
+      "effective_step_limit": 1300,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    },
+    "selected": [
+      {
+        "frame": 94,
+        "tick": 93,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 110,
+        "tick": 111,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 131,
+        "tick": 134,
+        "status": "targets_reached_not_grasp_verified"
+      },
+      {
+        "frame": 185,
+        "tick": 195,
+        "status": "finger_stability_timeout"
+      }
+    ]
+  }
+]

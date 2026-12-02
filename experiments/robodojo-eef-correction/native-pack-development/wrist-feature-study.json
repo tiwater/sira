@@ -1,0 +1,91 @@
+{
+  "evidence_source": "retrospective simulator RGB, no actuation",
+  "criterion": "SIFT ratio <0.72 within 65px of training grasp projection, distinct destination features; similarity RANSAC 3px; at least five inliers enclosing the point",
+  "rows": [
+    {
+      "run": "reach92-late-oriented",
+      "training_frame": 44,
+      "native_tick": 61,
+      "matches": 9,
+      "inliers": 8,
+      "support_margin_px": -7.92143104197003,
+      "source_pixel": [
+        477.8287053312301,
+        150.71048318674323
+      ],
+      "native_pixel": [
+        323.1826953959475,
+        300.285433037203
+      ],
+      "supported": false
+    },
+    {
+      "run": "reach92-late-oriented",
+      "training_frame": 47,
+      "native_tick": 64,
+      "matches": 5,
+      "inliers": 5,
+      "support_margin_px": -11.31691752779517,
+      "source_pixel": [
+        428.409219857791,
+        123.30498703496869
+      ],
+      "native_pixel": [
+        277.8280204548253,
+        242.8673745163183
+      ],
+      "supported": false
+    },
+    {
+      "run": "reach92-translation-oriented",
+      "training_frame": 18,
+      "native_tick": 32,
+      "matches": 8,
+      "inliers": 4,
+      "support_margin_px": -45.91233743690405,
+      "source_pixel": [
+        463.3794561889741,
+        96.58002261394284
+      ],
+      "native_pixel": [
+        309.16690189694543,
+        131.65880633985068
+      ],
+      "supported": false
+    },
+    {
+      "run": "reach92-translation-oriented",
+      "training_frame": 21,
+      "native_tick": 37,
+      "matches": 5,
+      "inliers": 4,
+      "support_margin_px": -55.97865667001236,
+      "source_pixel": [
+        550.3822515036536,
+        158.88004015687892
+      ],
+      "native_pixel": [
+        312.8278636868057,
+        267.5818614208505
+      ],
+      "supported": false
+    },
+    {
+      "run": "reach92-translation-oriented",
+      "training_frame": 44,
+      "native_tick": 53,
+      "matches": 10,
+      "inliers": 7,
+      "support_margin_px": -51.46156779107335,
+      "source_pixel": [
+        477.8287053312301,
+        150.71048318674323
+      ],
+      "native_pixel": [
+        317.56056496377494,
+        334.9473807425657
+      ],
+      "supported": false
+    }
+  ]
+}

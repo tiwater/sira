@@ -116,7 +116,7 @@ export function Knowledge() {
   const { command, pending, evo, revision: commandRevision } = useWorkspace()
   const [revision, refresh] = useState(0)
   const [showMeta, setShowMeta] = useState(false)
-  const result = useRead<Repository>("kb/state", revision + commandRevision)
+  const result = useRead<Repository>("kb/state", revision + commandRevision, 0, undefined, { staleTime: 20_000 })
   const kb = result?.data
   const [params, setParams] = useSearchParams()
 
@@ -139,7 +139,10 @@ export function Knowledge() {
   const activeSha = commit?.sha || ""
   const diff = useRead<{ diff: string }>(
     tab === "history" && activeSha ? "kb/diff?" + new URLSearchParams({ sha: activeSha }) : null,
-    revision
+    revision,
+    0,
+    undefined,
+    { staleTime: 600_000, keepPrevious: true }
   )
 
   return (
@@ -251,8 +254,8 @@ export function Knowledge() {
                   )}
                   {activeSkillPath && (
                     <FileContent
-                      key={`${activeSkillPath}:${revision + commandRevision}`}
                       path={activeSkillPath}
+                      revision={revision + commandRevision}
                       className="max-h-[calc(100dvh-10rem)]"
                     />
                   )}

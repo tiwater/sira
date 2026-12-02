@@ -1,0 +1,105 @@
+{
+  "evidence": "Matched native development observations, full published task comparison still pending. The fresh camera at tick 300 led to handoff; no pan command after review.",
+  "rows": [
+    {
+      "episode": "77b8e977380a4599af7bd2de7a0b012f",
+      "tag": "transfer15-baseline",
+      "tick": 100,
+      "camera": "cam_high",
+      "grips": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "episode": "77b8e977380a4599af7bd2de7a0b012f",
+      "tag": "transfer15-baseline",
+      "tick": 100,
+      "camera": "cam_left_wrist",
+      "grips": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "episode": "77b8e977380a4599af7bd2de7a0b012f",
+      "tag": "transfer15-baseline",
+      "tick": 250,
+      "camera": "cam_high",
+      "grips": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "episode": "77b8e977380a4599af7bd2de7a0b012f",
+      "tag": "transfer15-baseline",
+      "tick": 250,
+      "camera": "cam_right_wrist",
+      "grips": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "episode": "77b8e977380a4599af7bd2de7a0b012f",
+      "tag": "transfer15-baseline",
+      "tick": 300,
+      "camera": "cam_high",
+      "grips": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "episode": "67007f2283164c65901e99a2cd86d2e7",
+      "tag": "transfer15-two-stage",
+      "tick": 100,
+      "camera": "cam_high",
+      "grips": [
+        0.151162788271904,
+        1.0
+      ]
+    },
+    {
+      "episode": "67007f2283164c65901e99a2cd86d2e7",
+      "tag": "transfer15-two-stage",
+      "tick": 100,
+      "camera": "cam_left_wrist",
+      "grips": [
+        0.151162788271904,
+        1.0
+      ]
+    },
+    {
+      "episode": "67007f2283164c65901e99a2cd86d2e7",
+      "tag": "transfer15-two-stage",
+      "tick": 250,
+      "camera": "cam_high",
+      "grips": [
+        1.0,
+        0.11407355219125748
+      ]
+    },
+    {
+      "episode": "67007f2283164c65901e99a2cd86d2e7",
+      "tag": "transfer15-two-stage",
+      "tick": 250,
+      "camera": "cam_right_wrist",
+      "grips": [
+        1.0,
+        0.11407355219125748
+      ]
+    },
+    {
+      "episode": "67007f2283164c65901e99a2cd86d2e7",
+      "tag": "transfer15-two-stage",
+      "tick": 300,
+      "camera": "cam_high",
+      "grips": [
+        1.0,
+        0.11392347514629364
+      ]
+    }
+  ]
+}

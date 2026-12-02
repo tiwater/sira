@@ -1,0 +1,33 @@
+{
+  "episode_id": "c6e2622acc7a41dabb1544ecfde1d34a",
+  "trace_sha256": "eacb3aecfc441069699692e3b2526bfad4d8036d2910fd6a989c6918739119ea",
+  "skill_sha256": "923c75be23a8ceb2d43765c31bd3928450c0213f05f8752e8436447e88ff918f",
+  "layout": 11,
+  "task": "sweep_blocks",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "zero_progress",
+    "native_control_steps": 53,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_decision": {
+    "reason": "Track recorded robot waypoint at training frame 62",
+    "verify": "Compare both observed arms and object motion with the intended manipulation."
+  }
+}

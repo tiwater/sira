@@ -1,0 +1,84 @@
+{
+  "episode_id": "8c847116b376404e8ad5a6d811f622c7",
+  "native_score_100": 0.0,
+  "selector": "esi-v2",
+  "skill_sha256": "9de4962e2c5935ccf39b382ec5745419c29999a8a4db44cb22275c587b7d3090",
+  "active_ticks": 979,
+  "last_source_frame": 999,
+  "native_ticks": 1000,
+  "arm": "right",
+  "phases": {
+    "open_approach": {
+      "ticks": 42,
+      "valid_ticks": 42,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 1,
+      "last_tick": 42
+    },
+    "broom_acquisition": {
+      "ticks": 117,
+      "valid_ticks": 117,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 43,
+      "last_tick": 159
+    },
+    "handover_both_closed": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 12
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 8
+      },
+      "first_tick": 160,
+      "last_tick": 171
+    },
+    "receiver_closed": {
+      "ticks": 248,
+      "valid_ticks": 248,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 248
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 248
+      },
+      "first_tick": 172,
+      "last_tick": 419
+    },
+    "both_tools_commanded_closed": {
+      "ticks": 515,
+      "valid_ticks": 515,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 515
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 515
+      },
+      "first_tick": 420,
+      "last_tick": 934
+    },
+    "pan_only": {
+      "ticks": 10,
+      "valid_ticks": 10,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 1
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 1
+      },
+      "first_tick": 935,
+      "last_tick": 944
+    },
+    "open_return": {
+      "ticks": 35,
+      "valid_ticks": 35,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 945,
+      "last_tick": 979
+    }
+  }
+}

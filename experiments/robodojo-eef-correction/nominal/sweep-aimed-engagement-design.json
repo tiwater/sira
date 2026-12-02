@@ -1,0 +1,35 @@
+{
+  "evidence": "Development revision. Broom pass rotated in the horizontal plane about the prior visible target location. Two rim endpoints manually marked on the prior native RGB frame. Calibration uses the training grasp height as a projection plane. Freeze the first feasible gain at fixed horizon; compare native score, which cubes cross the opening and which remain inside.",
+  "origin_px": [
+    447.67175572519085,
+    230.8091603053435
+  ],
+  "displaced_px": [
+    344.8473282442748,
+    271.78625954198475
+  ],
+  "mouth_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "full_angle_deg": -24.358616666153328,
+  "screen": [
+    {
+      "gain": 1,
+      "admitted": true
+    }
+  ],
+  "artifact_sha256": "94260ec5a218b5eb0d62592c7b8e2d6f26aedb615f374390665ef890301925f4",
+  "intersection_mouth_fraction": 1.161899922345885,
+  "miss_past_lower_endpoint_px": 10.764823112649065,
+  "start_motion_tick": 820,
+  "displaced_tick": 827,
+  "restore_tick": 858,
+  "parent_sha256": "51576609a425201d4de6eb3b975d90fb7262264c8d84efb94bf145e0c446bb8b"
+}

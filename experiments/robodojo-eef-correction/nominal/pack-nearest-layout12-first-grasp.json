@@ -1,0 +1,50 @@
+{
+  "evidence": "recorded training and native simulator RGB",
+  "arm": "right",
+  "episode": "292ce05955fc40908ff0d894eef63361",
+  "source": "episode_0000002.hdf5",
+  "close": 133,
+  "release": 178,
+  "frames": [
+    {
+      "wrist_position_difference_m": 0.0,
+      "wrist_orientation_difference_deg": 0.05013758839865085,
+      "source_frame": 0,
+      "native_tick": 1,
+      "source_opening": 1.0,
+      "observed_opening": 1.0
+    },
+    {
+      "wrist_position_difference_m": 0.002580830245304336,
+      "wrist_orientation_difference_deg": 0.25256145518596723,
+      "source_frame": 133,
+      "native_tick": 104,
+      "source_opening": 0.5758000000000008,
+      "observed_opening": 0.4758000075817108
+    },
+    {
+      "wrist_position_difference_m": 0.011440436367781491,
+      "wrist_orientation_difference_deg": 1.5819754686795173,
+      "source_frame": 148,
+      "native_tick": 119,
+      "source_opening": 0.008682757716074027,
+      "observed_opening": 0.0055632214061915874
+    },
+    {
+      "wrist_position_difference_m": 0.001217327451806235,
+      "wrist_orientation_difference_deg": 0.1656199261586419,
+      "source_frame": 178,
+      "native_tick": 149,
+      "source_opening": 0.4,
+      "observed_opening": 0.5
+    },
+    {
+      "wrist_position_difference_m": 0.006891952918737293,
+      "wrist_orientation_difference_deg": 0.7830488571697114,
+      "source_frame": 192,
+      "native_tick": 159,
+      "source_opening": 1.0,
+      "observed_opening": 1.0
+    }
+  ]
+}

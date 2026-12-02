@@ -1,0 +1,41 @@
+{
+  "design": "Retrospective rescore with a training-only postcondition selected after an incidental landmark affected the prior review; same model and archived images.",
+  "contract_sha256": "aa115705d9b86aa785538b28289db6788e9bf45f9e3480e26a6978da0a23cb2a",
+  "rows": [
+    {
+      "case": "02",
+      "held": "yes",
+      "release": "yes",
+      "transport": "yes",
+      "record": "02/contract-review.json"
+    },
+    {
+      "case": "03",
+      "held": "no",
+      "release": "unclear",
+      "transport": "no",
+      "record": "03/contract-review.json"
+    },
+    {
+      "case": "04",
+      "held": "yes",
+      "release": "yes",
+      "transport": "yes",
+      "record": "04/contract-review.json"
+    },
+    {
+      "case": "05",
+      "held": "no",
+      "release": "yes",
+      "transport": "no",
+      "record": "05/contract-review.json"
+    },
+    {
+      "case": "06",
+      "held": "yes",
+      "release": "yes",
+      "transport": "yes",
+      "record": "06/contract-review.json"
+    }
+  ]
+}

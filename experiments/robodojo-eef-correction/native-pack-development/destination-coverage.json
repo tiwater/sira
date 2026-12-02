@@ -1,0 +1,108 @@
+{
+  "evidence_source": "recorded training RGB and native simulator reset RGB",
+  "corpus_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "detector_revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+  "labels": [
+    "box",
+    "electric toothbrush",
+    "hammer",
+    "toy car"
+  ],
+  "native_reset": {
+    "label": "box",
+    "score": 0.6494936347007751,
+    "box": [
+      357.0516357421875,
+      105.08484649658203,
+      550.7882690429688,
+      256.3535461425781
+    ]
+  },
+  "original_bank_destination_displacements_px": {
+    "0": 247.10501483700338,
+    "1": 208.2003616233724,
+    "3": 283.1506834768883,
+    "4": 27.73192631159158,
+    "5": 272.8252967887567,
+    "7": 260.42155702345764,
+    "9": 296.2834508896785,
+    "10": 186.5059101236931
+  },
+  "additional_training_sample": [
+    {
+      "episode": 20,
+      "image_sha256": "b2f9e16715dd64ce06aaf36b91f3378ea15105787574e5ea2e73ed1bbf739f5b",
+      "detection": {
+        "label": "box",
+        "score": 0.639681875705719,
+        "box": [
+          45.78147888183594,
+          121.59789276123047,
+          246.44285583496094,
+          257.1325988769531
+        ]
+      },
+      "destination_shift_px": 307.929191048195
+    },
+    {
+      "episode": 40,
+      "image_sha256": "1cb6e1489f29a1b3b73f3de3046b36b8566f4463b206ae5730ea1461bd58dd8a",
+      "detection": {
+        "label": "box",
+        "score": 0.6610935926437378,
+        "box": [
+          281.3586120605469,
+          100.74210357666016,
+          466.4197082519531,
+          248.71395874023438
+        ]
+      },
+      "destination_shift_px": 80.25473048962466
+    },
+    {
+      "episode": 60,
+      "image_sha256": "d99b783f54e1d8246becd9899a9afc7381bf942c61499a31c7b2a3ca15b7da51",
+      "detection": {
+        "label": "box",
+        "score": 0.6933853626251221,
+        "box": [
+          266.55096435546875,
+          122.96221923828125,
+          466.1061096191406,
+          280.40484619140625
+        ]
+      },
+      "destination_shift_px": 90.06530660133762
+    },
+    {
+      "episode": 80,
+      "image_sha256": "c2e1e76f51c0ac630a9f0b6d31720d5568bf161b627004d52d23f0c480aa3f30",
+      "detection": {
+        "label": "box",
+        "score": 0.7069519758224487,
+        "box": [
+          277.3545837402344,
+          105.55459594726562,
+          461.6206359863281,
+          248.80067443847656
+        ]
+      },
+      "destination_shift_px": 84.50658625337276
+    },
+    {
+      "episode": 99,
+      "image_sha256": "19bd00a9665dd6f59228f1a2e5812d4e2f16c0288520c9734c833383f326e51b",
+      "detection": {
+        "label": "box",
+        "score": 0.6848294138908386,
+        "box": [
+          195.2581787109375,
+          108.66981506347656,
+          371.4643859863281,
+          246.36428833007812
+        ]
+      },
+      "destination_shift_px": 170.58872664201687
+    }
+  ]
+}

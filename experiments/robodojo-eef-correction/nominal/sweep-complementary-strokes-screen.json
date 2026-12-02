@@ -1,0 +1,175 @@
+{
+  "evidence": "Retrospective simulator joint feasibility on development layout 10. Bridge uses trained return height, continuous active-arm self-clearance, unchanged opposite arm and both grip setpoints. No held-object clearance proof.",
+  "episode": "b5322927be9f4ac8a26487ba8ab2226b",
+  "candidates": [
+    {
+      "cut": 786,
+      "rejoin": 739,
+      "return_height": 1.018108938060525,
+      "bridge": 31,
+      "active_ticks": 1017
+    },
+    {
+      "cut": 786,
+      "rejoin": 742,
+      "return_height": 1.018108938060525,
+      "bridge": 30,
+      "active_ticks": 1013
+    },
+    {
+      "cut": 786,
+      "rejoin": 745,
+      "return_height": 1.018108938060525,
+      "bridge": 30,
+      "active_ticks": 1010
+    },
+    {
+      "cut": 786,
+      "rejoin": 748,
+      "return_height": 1.018108938060525,
+      "bridge": 25,
+      "active_ticks": 1002
+    },
+    {
+      "cut": 783,
+      "rejoin": 739,
+      "return_height": 1.018108988622166,
+      "bridge": 36,
+      "active_ticks": 1019
+    },
+    {
+      "cut": 783,
+      "rejoin": 742,
+      "return_height": 1.018108988622166,
+      "bridge": 34,
+      "active_ticks": 1014
+    },
+    {
+      "cut": 783,
+      "rejoin": 745,
+      "return_height": 1.018108988622166,
+      "bridge": 34,
+      "active_ticks": 1011
+    },
+    {
+      "cut": 783,
+      "rejoin": 748,
+      "return_height": 1.018108988622166,
+      "bridge": 37,
+      "active_ticks": 1011
+    },
+    {
+      "cut": 780,
+      "rejoin": 739,
+      "return_height": 1.0181089904576297,
+      "bridge": 40,
+      "active_ticks": 1020
+    },
+    {
+      "cut": 780,
+      "rejoin": 742,
+      "return_height": 1.0181089904576297,
+      "bridge": 28,
+      "active_ticks": 1005
+    },
+    {
+      "cut": 780,
+      "rejoin": 745,
+      "return_height": 1.0181089904576297,
+      "bridge": 28,
+      "active_ticks": 1002
+    },
+    {
+      "cut": 780,
+      "rejoin": 748,
+      "return_height": 1.0181089904576297,
+      "bridge": 40,
+      "active_ticks": 1011
+    },
+    {
+      "cut": 777,
+      "rejoin": 739,
+      "return_height": 1.0181090622745168,
+      "bridge": 39,
+      "active_ticks": 1016
+    },
+    {
+      "cut": 777,
+      "rejoin": 742,
+      "return_height": 1.0181090622745168,
+      "bridge": 40,
+      "active_ticks": 1014
+    },
+    {
+      "cut": 777,
+      "rejoin": 745,
+      "return_height": 1.0181090622745168,
+      "bridge": 40,
+      "active_ticks": 1011
+    },
+    {
+      "cut": 777,
+      "rejoin": 748,
+      "return_height": 1.0181090622745168,
+      "bridge": 42,
+      "active_ticks": 1010
+    },
+    {
+      "cut": 774,
+      "rejoin": 739,
+      "return_height": 1.0181090869804037,
+      "bridge": 39,
+      "active_ticks": 1013
+    },
+    {
+      "cut": 774,
+      "rejoin": 742,
+      "return_height": 1.0181090869804037,
+      "bridge": 40,
+      "active_ticks": 1011
+    },
+    {
+      "cut": 774,
+      "rejoin": 745,
+      "return_height": 1.0181090869804037,
+      "bridge": 40,
+      "active_ticks": 1008
+    },
+    {
+      "cut": 774,
+      "rejoin": 748,
+      "return_height": 1.0181090869804037,
+      "bridge": 42,
+      "active_ticks": 1007
+    },
+    {
+      "cut": 790,
+      "rejoin": 750,
+      "return_height": 1.0181091173999888,
+      "bridge": 24,
+      "active_ticks": 1003
+    },
+    {
+      "cut": 790,
+      "rejoin": 751,
+      "return_height": 1.0181091173999888,
+      "bridge": 23,
+      "active_ticks": 1001
+    },
+    {
+      "cut": 790,
+      "rejoin": 752,
+      "return_height": 1.0181091173999888,
+      "bridge": 22,
+      "active_ticks": 999
+    }
+  ],
+  "selected": {
+    "cut": 790,
+    "rejoin": 752,
+    "return_height": 1.0181091173999888,
+    "bridge": 22,
+    "active_ticks": 999
+  },
+  "source": "Candidate join points were selected in a previously inspected development recording. Training height was computed from the parent skill between visual review and re-entry. First collision-screened proposal within 1000 commands selected. No acceleration of the retained original commands."
+}

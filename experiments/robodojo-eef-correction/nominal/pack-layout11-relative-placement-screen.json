@@ -1,0 +1,55 @@
+{
+  "evidence": "Recorded simulator plus training RGB. Sensitivity to assumed correspondence height, under translation-only shared-anchor hypothesis. Actual shared landmark and rotation not established. Zero commands.",
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "native_pixel": [
+    334.5,
+    145.5
+  ],
+  "training_floor_centroid": [
+    352.3519220357336,
+    238.79615592853276
+  ],
+  "training_release_uv": [
+    363.241011636982,
+    230.2603354730785
+  ],
+  "source_frame": 275,
+  "release_frame": 658,
+  "rows": [
+    {
+      "correspondence_height_m": 0.7387015889044986,
+      "absolute_xy": [
+        0.04080889628476664,
+        0.22579049324004313
+      ],
+      "paired_translation_xy": [
+        0.04892475632655528,
+        0.1834909730082422
+      ]
+    },
+    {
+      "correspondence_height_m": 0.7687015889044986,
+      "absolute_xy": [
+        0.03865841257998067,
+        0.19228659550806268
+      ],
+      "paired_translation_xy": [
+        0.05067321944892553,
+        0.16747511599413517
+      ]
+    },
+    {
+      "correspondence_height_m": 0.8434468335394367,
+      "absolute_xy": [
+        0.03330046489339151,
+        0.10881136110136887
+      ],
+      "paired_translation_xy": [
+        0.0550295295761499,
+        0.12757147764221433
+      ]
+    }
+  ],
+  "absolute_span_m": 0.1172198528316616,
+  "paired_span_m": 0.05625173969238798
+}

@@ -1,0 +1,20 @@
+{
+  "evidence": "Development RGB and joints. Fixed 0.05 perimeter approximation and two rings of neighboring Lab samples. All three layout-11 resets previously inspected.",
+  "rows": [
+    {
+      "mode": "incident",
+      "episode_id": "e823d14a336248de9cabd280f49b9e90",
+      "reason": "No matching planar surface"
+    },
+    {
+      "mode": "baseline",
+      "episode_id": "676066d9f0994ac7aa298ca9233df0f4",
+      "reason": "No matching planar surface"
+    },
+    {
+      "mode": "registered",
+      "episode_id": "b4915ea100da4648b9f06c9a485d8df5",
+      "reason": "No matching planar surface"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Native simulator-only intervention. One fresh reset with the previously executed commands to the diagnosed motion event. Require fresh persistent displacement at the nominal boundary and observed closed gripper before dispatching the frozen branch. No scene queries, automatic reopen, retry or simulator rollback.",
+  "skill_sha256": "35c1315f026b1b77f41aff978ebaf4a08d66772135999f68638b2577d99df178",
+  "watch": {
+    "layout": 11,
+    "skill_sha256": "674ad169531f8a84a4dfff8e771ee3e985ab95ba2228e48d70fec1e614113dce",
+    "finish_at_rest": true,
+    "motion_config": {
+      "template_radius": 10,
+      "minimum_match": 0.82,
+      "minimum_peak_margin": 0.035,
+      "stationary_correlation": 0.94,
+      "radius": 96,
+      "agreement_px": 6,
+      "minimum_separation_px": 25,
+      "motion_threshold_px": 8,
+      "persistence": 3
+    },
+    "phases": [
+      {
+        "centers": [
+          [
+            276,
+            248
+          ],
+          [
+            380,
+            248
+          ],
+          [
+            374,
+            176
+          ],
+          [
+            282,
+            175
+          ]
+        ],
+        "reference_tick": 1098,
+        "review_interval": [
+          1165,
+          1242
+        ]
+      }
+    ],
+    "scope": "Paired native trial with the same frozen 1,300 acknowledged commands as the appearance check. Require corroborated destination displacement during the carry or withhold release when the destination remains unresolved."
+  },
+  "trigger": 1215,
+  "retreat_to_previously_executed_tick": 1205,
+  "settle_ticks": 12,
+  "observed_opening_limit": 0.763,
+  "measurement": "Check bilateral held-object contact, any finger-carton contact, corner reacquisition, movement over the final five ticks and remaining native budget. A bounded probe ends without a native completion score.",
+  "arm": "right"
+}

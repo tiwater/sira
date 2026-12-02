@@ -1,0 +1,30 @@
+{
+  "scope": "Protect every loaded command in the entire three-deposit prefix. Reapply ESI v2 within sustained intervals when both commanded grippers are open, preserving 15 source frames next to either gripper transition. Fresh development replay. Use source actions only to determine eligible intervals.",
+  "eligible_intervals": [
+    [
+      0,
+      42
+    ],
+    [
+      143,
+      198
+    ],
+    [
+      271,
+      350
+    ],
+    [
+      480,
+      556
+    ],
+    [
+      751,
+      835
+    ],
+    [
+      1063,
+      1098
+    ]
+  ],
+  "skill_sha256": "877cbad5257ea72bf4f2e63277b23d8f764d9b7681af0e80cbf7d7e5137af711"
+}

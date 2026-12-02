@@ -1,0 +1,65 @@
+{
+  "direct": {
+    "passed": 97,
+    "assigned": 108,
+    "by_family": {
+      "return_to_station": 36,
+      "track_moving_station": 36,
+      "three_station_transfer": 25
+    },
+    "by_draft": [
+      32,
+      33,
+      32
+    ],
+    "recovered": 94,
+    "regressed": 0,
+    "wins_vs_direct": 0,
+    "losses_vs_direct": 0,
+    "completed_drafts": 3,
+    "completed_calls": 3,
+    "median_completed_generation_seconds": 12.77
+  },
+  "astra": {
+    "passed": 102,
+    "assigned": 108,
+    "by_family": {
+      "return_to_station": 36,
+      "track_moving_station": 36,
+      "three_station_transfer": 30
+    },
+    "by_draft": [
+      34,
+      34,
+      34
+    ],
+    "recovered": 99,
+    "regressed": 0,
+    "wins_vs_direct": 5,
+    "losses_vs_direct": 0,
+    "completed_drafts": 3,
+    "completed_calls": 6,
+    "median_completed_generation_seconds": 27.76
+  },
+  "carbon": {
+    "passed": 47,
+    "assigned": 108,
+    "by_family": {
+      "return_to_station": 17,
+      "track_moving_station": 23,
+      "three_station_transfer": 7
+    },
+    "by_draft": [
+      23,
+      24,
+      0
+    ],
+    "recovered": 45,
+    "regressed": 1,
+    "wins_vs_direct": 0,
+    "losses_vs_direct": 50,
+    "completed_drafts": 2,
+    "completed_calls": 4,
+    "median_completed_generation_seconds": 168.97
+  }
+}

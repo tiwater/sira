@@ -1,0 +1,12 @@
+{
+  "reference_sha256": "7a323ad9216a52276d118ce49782cd132a5985db9e46fd2cafa7de221fdb0baa",
+  "instruction": "Place all the objects into the box with their front sides facing left.",
+  "prompt": "The image shows one demonstrated stage in chronological columns: reset, closure,\nlift, release, withdrawal. The upper row is overhead, the lower row is the active wrist.\nUse the instruction to select the fixed landmark relevant to the stage, if one is visible.\nDescribe only the minimum visible object effect needed to reproduce this stage. Distinguish an\nintermediate release from final task completion. Other movable items may change location across\nepisodes. Do not use their distance or position as a requirement unless the task explicitly\nrelates the manipulated item to them. If the image and task do not establish a location, record\nunclear. Return a JSON object with string fields object, lift_evidence, landmark, release_relation.",
+  "model": "gpt-6-astra",
+  "postcondition": {
+    "object": "White electric toothbrush",
+    "lift_evidence": "The toothbrush is gripped and lifted from the tabletop.",
+    "landmark": "Open cardboard box",
+    "release_relation": "Released onto the tabletop to the right of the box, outside it; this is an intermediate release, not task completion. Front-side orientation is unclear."
+  }
+}

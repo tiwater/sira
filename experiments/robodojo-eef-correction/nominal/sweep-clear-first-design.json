@@ -1,0 +1,38 @@
+{
+  "split": "development",
+  "layout": 10,
+  "parent_sha256": "a3a44d69f9fbff2f643dd378ca2043086ace496f8a16fa552147e2b31beb8f56",
+  "arm": "right",
+  "cut_tick": 849,
+  "restore_tick": 942,
+  "primary": "Full native score at 1000. Confirm yellow and near cyan already inside before the new window; inspect whether the far cyan is moved to the cleared lip and then deposited, and whether earlier deposits persist. Use the original uncompressed acquisition. No change to support arm, grip commands or horizon.",
+  "windows": [
+    {
+      "file": "sweep-clear-opening.npz",
+      "sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+      "source": [
+        810,
+        830
+      ],
+      "begin": 865
+    },
+    {
+      "file": "sweep-second-finish.npz",
+      "sha256": "a3a44d69f9fbff2f643dd378ca2043086ace496f8a16fa552147e2b31beb8f56",
+      "source": [
+        825,
+        849
+      ],
+      "begin": 903
+    }
+  ],
+  "screen": [
+    {
+      "first": 865,
+      "second": 903,
+      "max_step_rad": 0.08885204792022705,
+      "active_ticks": 1000,
+      "candidate_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5"
+    }
+  ]
+}

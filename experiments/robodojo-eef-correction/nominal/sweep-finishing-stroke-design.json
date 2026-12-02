@@ -1,0 +1,45 @@
+{
+  "split": "development",
+  "layout": 10,
+  "parent_sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "source_frames": [
+    414,
+    419,
+    438
+  ],
+  "source_cube_px": [
+    420.1948051948052,
+    234.3896103896104
+  ],
+  "source_edge_px": [
+    [
+      383.9465778179354,
+      198.874632934267
+    ],
+    [
+      421.08143212107524,
+      267.2604472554778
+    ]
+  ],
+  "target_cube_px": [
+    355.7,
+    233.4625
+  ],
+  "target_edge_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "play_tick": 825,
+  "restore_tick": 897,
+  "primary": "Native score at tick 1000. Inspect retention of the yellow and a new deposit by a nearby cyan. One development layout with experimenter-selected source segment. Parent already has a cyan at the lip. No separate approach-to-lip skill is tested.",
+  "candidate_sha256": "9890d896fceffcdc291fb47fd150f4864450212d42bc949c280b1191a25a7a26",
+  "source_file": "episode_0000006.hdf5",
+  "source_sha256": "42d86a6bce0afbde8f29e9cf1a87d8a1506fd8e6ef48d13d3721f4e80e2810ef",
+  "source_to_native": "One measured wrist pose per control tick. Rigid horizontal registration about the observed cyan center using the ordered pan edge. Preserve demonstrated height, rotate wrist attitude with the edge, interpolate into and out of the 25-frame segment."
+}

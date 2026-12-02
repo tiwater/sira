@@ -1,0 +1,203 @@
+{
+  "evidence": "Read-only simulator link6 proprioception at corresponding nominal command indices; distance travelled during each control tick.",
+  "rows": [
+    {
+      "condition": "later",
+      "nominal_tick": 750,
+      "actual_tick": 810,
+      "position_error_mm": 38.70825469493866,
+      "orientation_error_deg": 3.0044851118138096,
+      "original_wrist_displacement_mm": 0.02732033135544043,
+      "actual_wrist_displacement_mm": 3.6267852410674095
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 751,
+      "actual_tick": 811,
+      "position_error_mm": 29.52190674841404,
+      "orientation_error_deg": 2.2694050325986077,
+      "original_wrist_displacement_mm": 9.189059026539326,
+      "actual_wrist_displacement_mm": 1.608341932296753
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 752,
+      "actual_tick": 812,
+      "position_error_mm": 3.233218565583229,
+      "orientation_error_deg": 0.2022290267617156,
+      "original_wrist_displacement_mm": 26.30835585296154,
+      "actual_wrist_displacement_mm": 0.38118939846754074
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 753,
+      "actual_tick": 813,
+      "position_error_mm": 0.386706116842106,
+      "orientation_error_deg": 0.023599620005574987,
+      "original_wrist_displacement_mm": 12.011838145554066,
+      "actual_wrist_displacement_mm": 9.169301949441433
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 754,
+      "actual_tick": 814,
+      "position_error_mm": 0.045196557039162144,
+      "orientation_error_deg": 0.002337503188266727,
+      "original_wrist_displacement_mm": 1.3180184178054333,
+      "actual_wrist_displacement_mm": 0.9779230458661914
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 755,
+      "actual_tick": 815,
+      "position_error_mm": 0.004986347903468413,
+      "orientation_error_deg": 0.00010831066332530455,
+      "original_wrist_displacement_mm": 0.15854644880164415,
+      "actual_wrist_displacement_mm": 0.11847730638692155
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 756,
+      "actual_tick": 816,
+      "position_error_mm": 0.0015187492863333318,
+      "orientation_error_deg": 0.000521959529084959,
+      "original_wrist_displacement_mm": 0.01853505636972841,
+      "actual_wrist_displacement_mm": 0.015040993275761139
+    },
+    {
+      "condition": "later",
+      "nominal_tick": 757,
+      "actual_tick": 817,
+      "position_error_mm": 0.004962064394931076,
+      "orientation_error_deg": 0.0012827880348175288,
+      "original_wrist_displacement_mm": 11.757761240005493,
+      "actual_wrist_displacement_mm": 11.75735704600811
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 744,
+      "actual_tick": 813,
+      "position_error_mm": 14.698395505547523,
+      "orientation_error_deg": 1.2052780762593034,
+      "original_wrist_displacement_mm": 0.2900231920648366,
+      "actual_wrist_displacement_mm": 3.0752066522836685
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 745,
+      "actual_tick": 814,
+      "position_error_mm": 14.936239458620548,
+      "orientation_error_deg": 1.2031307806526215,
+      "original_wrist_displacement_mm": 0.04058748163515702,
+      "actual_wrist_displacement_mm": 1.3497594045475125
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 746,
+      "actual_tick": 815,
+      "position_error_mm": 1.5918448334559798,
+      "orientation_error_deg": 0.09453620678399767,
+      "original_wrist_displacement_mm": 13.426579535007477,
+      "actual_wrist_displacement_mm": 0.32181310234591365
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 747,
+      "actual_tick": 816,
+      "position_error_mm": 0.23495100322179496,
+      "orientation_error_deg": 0.024192728205441147,
+      "original_wrist_displacement_mm": 14.789242297410965,
+      "actual_wrist_displacement_mm": 13.431483879685402
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 748,
+      "actual_tick": 817,
+      "position_error_mm": 0.023396512915496714,
+      "orientation_error_deg": 0.0016123238855880147,
+      "original_wrist_displacement_mm": 1.606652862392366,
+      "actual_wrist_displacement_mm": 1.39867071993649
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 749,
+      "actual_tick": 818,
+      "position_error_mm": 0.0035727068734558998,
+      "orientation_error_deg": 0.0005947365003558016,
+      "original_wrist_displacement_mm": 0.21121406462043524,
+      "actual_wrist_displacement_mm": 0.19083385996054858
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 750,
+      "actual_tick": 819,
+      "position_error_mm": 0.0011734132385754492,
+      "orientation_error_deg": 0.00033677983320930526,
+      "original_wrist_displacement_mm": 0.02732033135544043,
+      "actual_wrist_displacement_mm": 0.025030885808519088
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 751,
+      "actual_tick": 820,
+      "position_error_mm": 0.0011756817457353463,
+      "orientation_error_deg": 0.00022301874318113635,
+      "original_wrist_displacement_mm": 9.189059026539326,
+      "actual_wrist_displacement_mm": 9.189828298985958
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 752,
+      "actual_tick": 821,
+      "position_error_mm": 0.07615419599460438,
+      "orientation_error_deg": 0.024113896456687073,
+      "original_wrist_displacement_mm": 26.30835585296154,
+      "actual_wrist_displacement_mm": 26.378419250249863
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 753,
+      "actual_tick": 822,
+      "position_error_mm": 0.013091168511891738,
+      "orientation_error_deg": 0.004391284054752988,
+      "original_wrist_displacement_mm": 12.011838145554066,
+      "actual_wrist_displacement_mm": 11.94186694920063
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 754,
+      "actual_tick": 823,
+      "position_error_mm": 0.0018853355641113012,
+      "orientation_error_deg": 0.0004817086897875521,
+      "original_wrist_displacement_mm": 1.3180184178054333,
+      "actual_wrist_displacement_mm": 1.3153707841411233
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 755,
+      "actual_tick": 824,
+      "position_error_mm": 0.0003686343745812337,
+      "orientation_error_deg": 0.000227163149336208,
+      "original_wrist_displacement_mm": 0.15854644880164415,
+      "actual_wrist_displacement_mm": 0.15946889470797032
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 756,
+      "actual_tick": 825,
+      "position_error_mm": 0.00024439722778879513,
+      "orientation_error_deg": 0.0005198887401455209,
+      "original_wrist_displacement_mm": 0.01853505636972841,
+      "actual_wrist_displacement_mm": 0.018835262380889617
+    },
+    {
+      "condition": "earlier",
+      "nominal_tick": 757,
+      "actual_tick": 826,
+      "position_error_mm": 0.0053141184253036045,
+      "orientation_error_deg": 0.0013210768342049519,
+      "original_wrist_displacement_mm": 11.757761240005493,
+      "actual_wrist_displacement_mm": 11.758117936551571
+    }
+  ]
+}

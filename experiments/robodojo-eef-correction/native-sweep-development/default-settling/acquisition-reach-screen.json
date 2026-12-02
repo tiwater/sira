@@ -1,0 +1,111 @@
+{
+  "evidence": "zero-actuation active-arm kinematic screening only",
+  "observation_tick": 300,
+  "closure_frame": 317,
+  "fixed_grasp_anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "results": [
+    {
+      "pinch_axis_degrees": 0,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 36,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 282,
+      "error": "IK unreachable or local solve failed: position=0.00119791, angle=0.0113931"
+    },
+    {
+      "pinch_axis_degrees": -10,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 33,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 271,
+      "error": "IK unreachable or local solve failed: position=0.00196747, angle=0.0185324"
+    },
+    {
+      "pinch_axis_degrees": 10,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 14,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 236,
+      "error": "IK unreachable or local solve failed: position=0.00368732, angle=0.0258173"
+    },
+    {
+      "pinch_axis_degrees": -20,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 29,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 266,
+      "error": "IK unreachable or local solve failed: position=0.000986472, angle=0.00934687"
+    },
+    {
+      "pinch_axis_degrees": 20,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 12,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 236,
+      "error": "IK unreachable or local solve failed: position=0.000969151, angle=0.00599345"
+    },
+    {
+      "pinch_axis_degrees": -30,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 27,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 266,
+      "error": "IK unreachable or local solve failed: position=0.00101749, angle=0.00992293"
+    },
+    {
+      "pinch_axis_degrees": 30,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 11,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 236,
+      "error": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+    },
+    {
+      "pinch_axis_degrees": -45,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 27,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 266,
+      "error": "IK unreachable or local solve failed: position=0.000493896, angle=0.00528204"
+    },
+    {
+      "pinch_axis_degrees": 45,
+      "evidence_source": "zero-actuation kinematic preview",
+      "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+      "arm": "left",
+      "checked_knots": 11,
+      "collision_margin_m": 0.001,
+      "passed": false,
+      "frame": 236,
+      "error": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "trace_sha256": "929b57aefe85d1cf94b1301f451b3d60ce6b78e6cfce25b4a95e7625ee2ccf0e",
+  "episode_id": "febe10b776784f3f8a52789eae5a8a0a",
+  "task": "pack_objects_into_box",
+  "layout": 10,
+  "skill_sha256": "7486ea230e68048346360e7d67ce8e3187575026c540bdfbac59f875d36b717f",
+  "model_calls_used": 0,
+  "settling_checks_used": 1,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 240,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_motion": {
+    "status": "finger_stability_timeout",
+    "error": "finger_stability_timeout: executed 8 native ACK steps; require min_steps=3, stable_transitions=2, both-finger delta<0.0001m, timeout=8 steps; EEF arrival <= 0.005m / 0.05rad",
+    "executed_steps": 10
+  },
+  "disposition": {
+    "abstain": true,
+    "reason": "Host reported finger_stability_timeout after the previous EEF command"
+  }
+}

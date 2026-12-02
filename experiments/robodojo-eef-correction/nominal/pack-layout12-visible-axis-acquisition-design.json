@@ -1,0 +1,37 @@
+{
+  "donor_sha256": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "observation_sha256": "3c9c81e79b31693d6b0bcff944cd8c1a77c17edaa47b562b469396974db09d0d",
+  "calibration_sha256": "cc7d36f3787890c28938d34177a8e3f6e1e079a425ff4d12ce4ad2657e1fd208",
+  "donor_frames": [
+    523,
+    553,
+    564
+  ],
+  "donor_arm": "left",
+  "donor_view_tick": 0,
+  "source_pixels": [
+    [
+      203.014,
+      259.016
+    ],
+    [
+      202.028,
+      206.016
+    ]
+  ],
+  "target_pixels": [
+    [
+      192.972,
+      217.978
+    ],
+    [
+      162.018,
+      255.954
+    ]
+  ],
+  "source_episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "layout": 12,
+  "task": "pack_objects_into_box",
+  "control_dt": 0.04,
+  "criteria": "Independent development reset. Bounded pickup only. Inspect bilateral contact and change in contact height across the lift, as well as unintended scene contact. No full-task score. Compare with abstention under the full handle-end requirement."
+}

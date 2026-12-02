@@ -1,0 +1,11 @@
+{
+  "carry_start": 155,
+  "release_start": 276,
+  "withdrawal_start": 283,
+  "end": 409,
+  "design_sha256": "f5393e411423980420e3a6bf6d1b26354880dd8d43b88dda3a0448930a54c6a0",
+  "scope": "Development-only fresh simulator test. Use ESI v2 on the staging segment, then replay all 918 previously acknowledged three-item commands. Keep the native 1300-tick horizon. Inspect staged shoe and terminal RGB. This tests a proposed composition before claiming a reusable skill.",
+  "source_frames": 1327,
+  "three_item_start": 409,
+  "sha256": "b2bc32261a692ba41a8089eccd064919bc41be64845b553703c225be583d91f6"
+}

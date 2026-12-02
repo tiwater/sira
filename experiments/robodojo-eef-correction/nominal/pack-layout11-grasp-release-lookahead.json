@@ -1,0 +1,21 @@
+{
+  "evidence": "Recorded midpoint state only. All variants retain the observed pickup point and directed object heading. A jaw swap rotates the gripper about its approach axis while preserving its fingertip center. Downstream screen uses modeled joint state, not verified contact.",
+  "rows": [
+    {
+      "arm": "right",
+      "swap": true,
+      "grasp_ticks": 198,
+      "carry_ticks": 220
+    },
+    {
+      "arm": "left",
+      "swap": true,
+      "reason": "Unresolved approach at demonstration frame 18"
+    },
+    {
+      "arm": "left",
+      "swap": false,
+      "reason": "Unresolved approach at demonstration frame 18"
+    }
+  ]
+}

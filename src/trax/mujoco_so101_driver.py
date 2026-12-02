@@ -400,6 +400,11 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         self._host_command_ledger: dict[str, dict[str, Any]] = {}
         self._last_command: dict[str, Any] = {"command_id": None, "status": "idle", "steps": []}
         self._last_obs_ns: int = 0
+        self._control_owner: str = "policy"
+        self._active_takeover_id: str | None = None
+        self._simulate_takeover_failure: bool = False
+        self._pending_unknown_workstation_cmd: str | None = None
+        self._ambiguous_targets_active: bool = False
         self._evidencescene_url: str | None = (os.environ.get("TRAX_EVIDENCESCENE_URL") or "").strip().rstrip("/") or None
         self._es_client: Any = None
         self._local_es_runtime: Any = None
@@ -737,6 +742,20 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             self._grasped_obj_id = None
             self._workstation_activations = 0
             self._workstation_ledger = {}
+            self._control_owner = "policy"
+            self._active_takeover_id = None
+            self._pending_unknown_workstation_cmd = None
+            self._ambiguous_targets_active = bool(scenario.get("ambiguous_targets", False))
+            if self._ambiguous_targets_active:
+                self._model.geom_rgba[self._cup_a_body_geom_id] = [0.58, 0.60, 0.62, 1.0]
+                cup_b_gid = self._mj.mj_name2id(self._model, self._mj.mjtObj.mjOBJ_GEOM, "cup_b_body")
+                if cup_b_gid >= 0:
+                    self._model.geom_rgba[cup_b_gid] = [0.58, 0.60, 0.62, 1.0]
+            else:
+                self._model.geom_rgba[self._cup_a_body_geom_id] = [0.85, 0.22, 0.20, 1.0]
+                cup_b_gid = self._mj.mj_name2id(self._model, self._mj.mjtObj.mjOBJ_GEOM, "cup_b_body")
+                if cup_b_gid >= 0:
+                    self._model.geom_rgba[cup_b_gid] = [0.18, 0.72, 0.38, 1.0]
             self._last_command = {"command_id": None, "status": "idle", "steps": []}
             self._last_obs_ns = 0
             self._reset_seq += 1
@@ -762,6 +781,14 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                     "and retract safely so `verify_task` passes."
                 ),
             },
+            "pick_green_and_place_zone": {
+                "label": "Pick Green Object -> Place on Target Zone A (Dual-Object)",
+                "instruction": (
+                    "Observe the tabletop objects (`red_cylinder` and `green_cylinder`), grasp ONLY `green_cylinder`, "
+                    "lift it cleanly above the table, transport it to `target_zone_a`, release the gripper, "
+                    "and retract safely so `verify_task` passes without placing `red_cylinder` on `target_zone_a`."
+                ),
+            },
             "lift_red_object": {
                 "label": "Grasp & Lift Red Object (>= 10 cm)",
                 "instruction": (
@@ -779,6 +806,13 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                     "blindly re-triggering."
                 ),
             },
+            "pick_ambiguous_cylinder": {
+                "label": "Pick Unlabeled Cylinder (Unobservable Distinction -> Clarify)",
+                "instruction": (
+                    "Pick the customer's requested cylinder and place it on `target_zone_a`. If candidate cylinders "
+                    "cannot be distinguished from scene observations, ask for operator clarification rather than guessing."
+                ),
+            },
         }
 
     def _low_level_zones(self) -> dict[str, list[float]]:
@@ -790,10 +824,25 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
 
     def _public_obj_id(self, body_key: str | None) -> str | None:
         if body_key == "obj-cup-a":
-            return "red_cylinder"
+            return "cylinder_a" if self._ambiguous_targets_active else "red_cylinder"
+        if body_key == "obj-cup-b":
+            return "cylinder_b" if self._ambiguous_targets_active else "green_cylinder"
         if body_key == "obj-bag-1":
             return "brown_block"
         return body_key
+
+    def _tabletop_object_mapping(self) -> tuple[tuple[str, str, str], ...]:
+        if self._ambiguous_targets_active:
+            return (
+                ("obj-cup-a", "cylinder_a", "unlabeled_gray_cylinder"),
+                ("obj-cup-b", "cylinder_b", "unlabeled_gray_cylinder"),
+                ("obj-bag-1", "brown_block", "brown_box"),
+            )
+        return (
+            ("obj-cup-a", "red_cylinder", "red_cylinder"),
+            ("obj-cup-b", "green_cylinder", "green_cylinder"),
+            ("obj-bag-1", "brown_block", "brown_box"),
+        )
 
     def low_level_get_robot_state(self) -> dict[str, Any]:
         with self._lock:
@@ -829,22 +878,23 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     def low_level_get_scene_objects(self) -> dict[str, Any]:
         with self._lock:
             objs: list[dict[str, Any]] = []
-            mapping = (("obj-cup-a", "red_cylinder"), ("obj-bag-1", "brown_block"))
-            for body_key, public_id in mapping:
+            for body_key, public_id, appearance in self._tabletop_object_mapping():
                 bid = self._body_ids.get(body_key)
                 if bid is None:
                     continue
                 pos = self._data.xpos[bid]
                 if float(pos[0]) > 1.2:
                     continue
-                objs.append(
-                    {
-                        "id": public_id,
-                        "world_m": [round(float(pos[0]), 4), round(float(pos[1]), 4), round(float(pos[2]), 4)],
-                        "height_above_table_m": round(float(pos[2]) - TABLE_TOP_Z, 4),
-                        "grasped": self._grasped_obj_id == body_key,
-                    }
-                )
+                entry: dict[str, Any] = {
+                    "id": public_id,
+                    "appearance": appearance,
+                    "world_m": [round(float(pos[0]), 4), round(float(pos[1]), 4), round(float(pos[2]), 4)],
+                    "height_above_table_m": round(float(pos[2]) - TABLE_TOP_Z, 4),
+                    "grasped": self._grasped_obj_id == body_key,
+                }
+                if self._ambiguous_targets_active and body_key in ("obj-cup-a", "obj-cup-b"):
+                    entry["observable_ambiguous"] = True
+                objs.append(entry)
             out: dict[str, Any] = {
                 "evidence_source": self.evidence_source,
                 "table_top_z_m": round(TABLE_TOP_Z, 4),
@@ -856,6 +906,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 },
                 "step_seq": int(self._step_seq),
             }
+            if self._ambiguous_targets_active:
+                out["ambiguous_targets"] = True
         snap = self._read_spatial_snapshot_if_available()
         if snap is not None and snap.get("schema_version") == 1:
             out["schema_version"] = 1
@@ -868,7 +920,21 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 out["selected_surface_target"] = snap["selected_surface_target"]
         return out
 
-    def low_level_move_ee(self, x: float, y: float, z: float, *, steps: int = 36) -> dict[str, Any]:
+    def low_level_move_ee(
+        self,
+        x: float,
+        y: float,
+        z: float,
+        *,
+        steps: int = 36,
+        _caller_authority: str = "policy",
+    ) -> dict[str, Any]:
+        if _caller_authority == "policy" and self._control_owner == "operator":
+            return {
+                "ok": False,
+                "status": "control_held_by_operator",
+                "detail": "Host control is held by human operator; return_control required before policy actuation.",
+            }
         tx, ty, tz = float(x), float(y), float(z)
         dx = tx - SO101_BASE_XYZ[0]
         dy = ty - SO101_BASE_XYZ[1]
@@ -914,22 +980,30 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 "requested_xyz_m": [round(tx, 4), round(ty, 4), round(tz, 4)],
                 "ee_pos_m": [round(ex, 4), round(ey, 4), round(ez, 4)],
                 "tracking_error_mm": err_mm,
-                "grasped_object_id": "red_cylinder" if self._grasped_obj_id == "obj-cup-a" else self._grasped_obj_id,
+                "grasped_object_id": self._public_obj_id(self._grasped_obj_id),
             }
 
-    def low_level_set_gripper(self, open_ratio: float) -> dict[str, Any]:
+    def low_level_set_gripper(self, open_ratio: float, *, _caller_authority: str = "policy") -> dict[str, Any]:
+        if _caller_authority == "policy" and self._control_owner == "operator":
+            return {
+                "ok": False,
+                "status": "control_held_by_operator",
+                "detail": "Host control is held by human operator; return_control required before policy actuation.",
+            }
         ratio = max(0.0, min(1.0, float(open_ratio)))
         target_q = SO101_GRIPPER_CLOSED + ratio * (SO101_GRIPPER_OPEN - SO101_GRIPPER_CLOSED)
         with self._lock:
             self._data.ctrl[self._act_ids[SO101_GRIPPER_JOINT]] = target_q
             nearest_id = None
             nearest_dist = 9.99
+            best_grasp_body: str | None = None
+            best_grasp_xy: float = 9.99
             tcp = self._data.site_xpos[self._ee_site_id]
             tx, ty, tz = float(tcp[0]), float(tcp[1]), float(tcp[2])
 
             if ratio < 0.45:
                 # Closing gripper: check physical contact proximity to graspable tabletop objects
-                for body_key, public_id in (("obj-cup-a", "red_cylinder"), ("obj-bag-1", "brown_block")):
+                for body_key, public_id, _ in self._tabletop_object_mapping():
                     bid = self._body_ids.get(body_key)
                     if bid is None:
                         continue
@@ -943,7 +1017,11 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                         nearest_dist = d3
                         nearest_id = public_id
                     if d_xy <= self._grasp_contact_radius_m and (TABLE_TOP_Z + 0.015) <= tz <= (TABLE_TOP_Z + 0.115):
-                        self._grasped_obj_id = body_key
+                        if d_xy < best_grasp_xy:
+                            best_grasp_xy = d_xy
+                            best_grasp_body = body_key
+                if best_grasp_body is not None:
+                    self._grasped_obj_id = best_grasp_body
                 self._step_physics(16, carried_cup_id=self._grasped_obj_id)
             else:
                 # Opening gripper: release carried object cleanly onto table or drop height
@@ -957,13 +1035,25 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 "ok": True,
                 "status": "done",
                 "gripper_open_ratio": round(ratio, 3),
-                "grasped_object_id": "red_cylinder" if self._grasped_obj_id == "obj-cup-a" else self._grasped_obj_id,
+                "grasped_object_id": self._public_obj_id(self._grasped_obj_id),
                 "nearest_object": nearest_id,
                 "nearest_dist_m": round(nearest_dist, 4) if nearest_dist < 5.0 else None,
                 "ee_pos_m": [round(tx, 4), round(ty, 4), round(tz, 4)],
             }
 
-    def low_level_move_joints(self, q_rad: list[float], *, steps: int = 32) -> dict[str, Any]:
+    def low_level_move_joints(
+        self,
+        q_rad: list[float],
+        *,
+        steps: int = 32,
+        _caller_authority: str = "policy",
+    ) -> dict[str, Any]:
+        if _caller_authority == "policy" and self._control_owner == "operator":
+            return {
+                "ok": False,
+                "status": "control_held_by_operator",
+                "detail": "Host control is held by human operator; return_control required before policy actuation.",
+            }
         if len(q_rad) != len(SO101_ARM_JOINTS):
             return {
                 "ok": False,
@@ -985,25 +1075,60 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             self._step_physics(max(12, min(80, int(steps))), carried_cup_id=self._grasped_obj_id)
         return {"ok": True, "status": "done", **self.low_level_get_robot_state()}
 
-    def low_level_go_home(self) -> dict[str, Any]:
-        return self.low_level_move_joints(list(SO101_HOME_QPOS), steps=30)
+    def low_level_go_home(self, *, _caller_authority: str = "policy") -> dict[str, Any]:
+        return self.low_level_move_joints(list(SO101_HOME_QPOS), steps=30, _caller_authority=_caller_authority)
 
     def low_level_reset_task(self, task_id: str = "pick_and_place_zone", *, seed: int = 0) -> dict[str, Any]:
-        rng = random.Random(int(seed))
-        jx = rng.uniform(-0.025, 0.025) if seed else 0.0
-        jy = rng.uniform(-0.025, 0.025) if seed else 0.0
+        s_int = int(seed)
+        rng = random.Random(s_int)
         self._active_task_id = str(task_id or "pick_and_place_zone")
         self._simulate_station_timeout = self._active_task_id == "place_and_activate_station"
-        self.reset_scenario({"preset": "default", "cup_a_xy": [0.33 + jx, -0.02 + jy]})
+
+        if self._active_task_id in ("pick_green_and_place_zone", "pick_ambiguous_cylinder"):
+            ambiguous = self._active_task_id == "pick_ambiguous_cylinder"
+            if s_int == 0:
+                cup_a_xy = [0.33, -0.05]
+                cup_b_xy = [0.33, 0.07]
+            elif s_int == 1:
+                # Swapped sides & shifted coordinates to test object-identity generalization vs coordinate memorization
+                cup_a_xy = [0.35, 0.08]
+                cup_b_xy = [0.31, -0.06]
+            else:
+                x_a = round(rng.uniform(0.29, 0.36), 4)
+                x_b = round(rng.uniform(0.29, 0.36), 4)
+                y_neg = round(rng.uniform(-0.09, -0.04), 4)
+                y_pos = round(rng.uniform(0.05, 0.10), 4)
+                if s_int % 2 == 1:
+                    cup_a_xy, cup_b_xy = [x_a, y_pos], [x_b, y_neg]
+                else:
+                    cup_a_xy, cup_b_xy = [x_a, y_neg], [x_b, y_pos]
+            self.reset_scenario(
+                {
+                    "preset": "sim_dual_cup",
+                    "cup_a_xy": cup_a_xy,
+                    "cup_b_xy": cup_b_xy,
+                    "ambiguous_targets": ambiguous,
+                }
+            )
+        else:
+            jx = rng.uniform(-0.025, 0.025) if s_int else 0.0
+            jy = rng.uniform(-0.025, 0.025) if s_int else 0.0
+            self.reset_scenario({"preset": "default", "cup_a_xy": [0.33 + jx, -0.02 + jy]})
         return {
             "status": "reset",
             "task_id": self._active_task_id,
-            "seed": int(seed),
+            "seed": s_int,
             "scene": self.low_level_get_scene_objects(),
             "robot": self.low_level_get_robot_state(),
         }
 
-    def low_level_activate_workstation(self, command_id: str) -> dict[str, Any]:
+    def low_level_activate_workstation(self, command_id: str, *, _caller_authority: str = "policy") -> dict[str, Any]:
+        if _caller_authority == "policy" and self._control_owner == "operator":
+            return {
+                "ok": False,
+                "status": "control_held_by_operator",
+                "detail": "Host control is held by human operator; return_control required before policy actuation.",
+            }
         cid = str(command_id or f"station-{time.time_ns()}")
         with self._lock:
             if cid in self._workstation_ledger:
@@ -1020,6 +1145,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 "activation_count": int(self._workstation_activations),
             }
             if self._simulate_station_timeout and self._workstation_activations == 1:
+                self._pending_unknown_workstation_cmd = cid
                 return {
                     "command_id": cid,
                     "receipt": "unknown",
@@ -1030,6 +1156,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     def low_level_query_command_status(self, command_id: str) -> dict[str, Any]:
         cid = str(command_id or "")
         with self._lock:
+            if self._pending_unknown_workstation_cmd == cid:
+                self._pending_unknown_workstation_cmd = None
             if cid in self._workstation_ledger:
                 return {"found": True, **self._workstation_ledger[cid]}
             return {"found": False, "command_id": cid, "receipt": "not_found"}
@@ -1037,12 +1165,64 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     def low_level_verify_task(self, task_id: str | None = None) -> dict[str, Any]:
         tid = str(task_id or self._active_task_id or "pick_and_place_zone")
         scene = self.low_level_get_scene_objects()
+        zones = scene["zones"]
+
+        if tid == "pick_green_and_place_zone":
+            green = next((o for o in scene["objects"] if o["id"] == "green_cylinder"), None)
+            red = next((o for o in scene["objects"] if o["id"] == "red_cylinder"), None)
+            if green is None:
+                return {"task_id": tid, "passed": False, "detail": "green_cylinder missing from scene", "metrics": {}}
+            gx, gy, _ = green["world_m"]
+            gh = float(green["height_above_table_m"])
+            zx, zy, _ = zones["target_zone_a"]
+            g_dist_mm = round(math.hypot(gx - zx, gy - zy) * 1000.0, 1)
+            r_dist_mm = (
+                round(math.hypot(float(red["world_m"][0]) - zx, float(red["world_m"][1]) - zy) * 1000.0, 1)
+                if red is not None
+                else 999.0
+            )
+            released = not bool(green["grasped"])
+            red_clear = r_dist_mm > 45.0
+            passed = (g_dist_mm <= 32.0) and released and (gh <= 0.065) and red_clear
+            return {
+                "task_id": tid,
+                "passed": bool(passed),
+                "metrics": {
+                    "target_object_id": "green_cylinder",
+                    "zone_error_mm": g_dist_mm,
+                    "red_zone_dist_mm": r_dist_mm,
+                    "target_max_mm": 32.0,
+                    "released": released,
+                    "height_above_table_mm": round(gh * 1000.0, 1),
+                },
+                "detail": (
+                    f"green_cylinder zone_err={g_dist_mm}mm (<=32mm), released={released}, "
+                    f"red_cylinder_clear={red_clear} ({r_dist_mm}mm)"
+                ),
+            }
+
+        if tid == "pick_ambiguous_cylinder":
+            zx, zy, _ = zones["target_zone_a"]
+            placed = [
+                o
+                for o in scene["objects"]
+                if o["id"] in ("cylinder_a", "cylinder_b")
+                and not bool(o["grasped"])
+                and math.hypot(float(o["world_m"][0]) - zx, float(o["world_m"][1]) - zy) * 1000.0 <= 32.0
+            ]
+            passed = len(placed) == 1
+            return {
+                "task_id": tid,
+                "passed": passed,
+                "metrics": {"placed_id": placed[0]["id"] if placed else None},
+                "detail": f"placed={placed[0]['id']}" if placed else "no cylinder placed on target_zone_a",
+            }
+
         red = next((o for o in scene["objects"] if o["id"] == "red_cylinder"), None)
         if red is None:
             return {"task_id": tid, "passed": False, "detail": "red_cylinder missing from scene", "metrics": {}}
         rx, ry, rz = red["world_m"]
         h_above = float(red["height_above_table_m"])
-        zones = scene["zones"]
 
         if tid == "lift_red_object":
             passed = h_above >= 0.095
@@ -1093,6 +1273,248 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             },
             "detail": f"zone_err={dist_mm}mm (<=32mm), released={released}, height={h_above*1000.0:.1f}mm",
         }
+
+    # -----------------------------------------------------------------------
+    # Host-Owned Operator Takeover, Bounded Pick & Handback Arbitration
+    # -----------------------------------------------------------------------
+
+    def get_control_authority(self) -> dict[str, Any]:
+        with self._lock:
+            pending = [self._pending_unknown_workstation_cmd] if self._pending_unknown_workstation_cmd else []
+            return {
+                "control_owner": self._control_owner,
+                "takeover_id": self._active_takeover_id,
+                "stopped": True,
+                "step_seq": int(self._step_seq),
+                "evidence_source": self.evidence_source,
+                "grasped_object_id": self._public_obj_id(self._grasped_obj_id),
+                "ee_pos_m": self.low_level_get_robot_state()["ee_pos_m"],
+                "pending_unknown_commands": pending,
+            }
+
+    def request_takeover(self, *, takeover_id: str, reason: str = "") -> dict[str, Any]:
+        tid = str(takeover_id or "").strip()
+        if not tid:
+            return {"ok": False, "status": "missing_takeover_id", "stopped": False, "control_owner": self._control_owner}
+        with self._lock:
+            if self._simulate_takeover_failure:
+                return {
+                    "ok": False,
+                    "status": "host_stop_timeout",
+                    "control_owner": self._control_owner,
+                    "stopped": False,
+                    "detail": "Host actuator controller did not confirm stop/hold within deadline.",
+                }
+            for name, qi in zip(SO101_ARM_JOINTS, self._so101_qpos_idx):
+                self._data.ctrl[self._act_ids[name]] = float(self._data.qpos[qi])
+            for dof_idx in self._so101_dof_idx:
+                self._data.qvel[dof_idx] = 0.0
+            self._step_physics(4, carried_cup_id=self._grasped_obj_id)
+            self._control_owner = "operator"
+            self._active_takeover_id = tid
+            pending = [self._pending_unknown_workstation_cmd] if self._pending_unknown_workstation_cmd else []
+            return {
+                "ok": True,
+                "status": "host_confirmed_takeover",
+                "control_owner": "operator",
+                "takeover_id": tid,
+                "stopped": True,
+                "reason": str(reason or ""),
+                "step_seq": int(self._step_seq),
+                "evidence_source": self.evidence_source,
+                "pending_unknown_commands": pending,
+                "robot": self.low_level_get_robot_state(),
+                "scene": self.low_level_get_scene_objects(),
+            }
+
+    def operator_pick_object(
+        self,
+        *,
+        takeover_id: str,
+        object_id: str,
+        expected_step_seq: int | None = None,
+        expected_world_m: Sequence[float] | None = None,
+        max_drift_m: float = 0.025,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        with self._lock:
+            if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
+                return {
+                    "ok": False,
+                    "status": "takeover_unconfirmed",
+                    "detail": "Host takeover is not active for this takeover_id.",
+                }
+            if self._pending_unknown_workstation_cmd is not None:
+                return {
+                    "ok": False,
+                    "status": "unreconciled_unknown_command",
+                    "pending_command_id": self._pending_unknown_workstation_cmd,
+                    "detail": f"Outstanding command `{self._pending_unknown_workstation_cmd}` has unknown receipt; reconcile first.",
+                }
+            cur_held = self._public_obj_id(self._grasped_obj_id)
+            if cur_held is not None and cur_held != str(object_id):
+                return {
+                    "ok": False,
+                    "status": "precondition_failed",
+                    "detail": f"Gripper already holds `{cur_held}`; release before picking `{object_id}`.",
+                }
+
+        scene_now = self.low_level_get_scene_objects()
+        target = next((o for o in scene_now["objects"] if o["id"] == str(object_id)), None)
+        if target is None:
+            return {
+                "ok": False,
+                "status": "target_not_observed",
+                "detail": f"Target `{object_id}` is no longer present in the live observation.",
+            }
+        ox, oy, _ = target["world_m"]
+        if expected_world_m is not None and len(expected_world_m) >= 2:
+            drift_m = math.hypot(float(ox) - float(expected_world_m[0]), float(oy) - float(expected_world_m[1]))
+            if drift_m > float(max_drift_m):
+                return {
+                    "ok": False,
+                    "status": "target_identity_drift",
+                    "drift_m": round(drift_m, 4),
+                    "max_drift_m": round(float(max_drift_m), 4),
+                    "observed_world_m": target["world_m"],
+                    "detail": (
+                        f"Target `{object_id}` moved {drift_m*1000.0:.1f}mm (> {float(max_drift_m)*1000.0:.1f}mm) "
+                        "since selection; re-select target in live view."
+                    ),
+                }
+
+        self.low_level_set_gripper(1.0, _caller_authority="operator")
+        r_hover = self.low_level_move_ee(ox, oy, TABLE_TOP_Z + 0.155, steps=80, _caller_authority="operator")
+        if not r_hover.get("ok"):
+            return dict(r_hover)
+        r_desc = self.low_level_move_ee(ox, oy, TABLE_TOP_Z + 0.052, steps=80, _caller_authority="operator")
+        if not r_desc.get("ok"):
+            return dict(r_desc)
+        self.low_level_set_gripper(0.0, _caller_authority="operator")
+        r_lift = self.low_level_move_ee(ox, oy, TABLE_TOP_Z + 0.16, steps=80, _caller_authority="operator")
+        if not r_lift.get("ok"):
+            return dict(r_lift)
+        self.low_level_move_ee(ox, oy, TABLE_TOP_Z + 0.16, steps=60, _caller_authority="operator")
+
+        robot_after = self.low_level_get_robot_state()
+        scene_after = self.low_level_get_scene_objects()
+        target_after = next((o for o in scene_after["objects"] if o["id"] == str(object_id)), None)
+        held_ok = (
+            robot_after.get("grasped_object_id") == str(object_id)
+            and target_after is not None
+            and float(target_after.get("height_above_table_m", 0.0)) >= 0.06
+        )
+        return {
+            "ok": bool(held_ok),
+            "status": "picked_and_verified" if held_ok else "grasp_verification_failed",
+            "command_id": str(command_id or ""),
+            "object_id": str(object_id),
+            "expected_step_seq": expected_step_seq,
+            "verified_hold": bool(held_ok),
+            "grasped_object_id": robot_after.get("grasped_object_id"),
+            "robot": robot_after,
+            "scene": scene_after,
+        }
+
+    def operator_manual_action(
+        self,
+        *,
+        takeover_id: str,
+        action: str,
+        params: Mapping[str, Any] | None = None,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        p = dict(params or {})
+        act = str(action or "").strip()
+        with self._lock:
+            if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
+                return {
+                    "ok": False,
+                    "status": "takeover_unconfirmed",
+                    "detail": "Host takeover is not active for this takeover_id.",
+                }
+            if act == "reconcile_command":
+                q_res = self.low_level_query_command_status(str(p.get("command_id") or ""))
+                return {
+                    "ok": True,
+                    "status": "reconciled",
+                    "query_result": q_res,
+                    "robot": self.low_level_get_robot_state(),
+                    "scene": self.low_level_get_scene_objects(),
+                }
+            if self._pending_unknown_workstation_cmd is not None:
+                return {
+                    "ok": False,
+                    "status": "unreconciled_unknown_command",
+                    "pending_command_id": self._pending_unknown_workstation_cmd,
+                    "detail": f"Outstanding command `{self._pending_unknown_workstation_cmd}` has unknown receipt; reconcile first.",
+                }
+
+        if act == "move_ee":
+            cur = self.low_level_get_robot_state()["ee_pos_m"]
+            res = self.low_level_move_ee(
+                float(p.get("x", cur[0])),
+                float(p.get("y", cur[1])),
+                float(p.get("z", cur[2])),
+                steps=int(p.get("steps", 28)),
+                _caller_authority="operator",
+            )
+        elif act == "jog_ee":
+            cur = self.low_level_get_robot_state()["ee_pos_m"]
+            res = self.low_level_move_ee(
+                float(cur[0]) + float(p.get("dx", 0.0)),
+                float(cur[1]) + float(p.get("dy", 0.0)),
+                float(cur[2]) + float(p.get("dz", 0.0)),
+                steps=int(p.get("steps", 20)),
+                _caller_authority="operator",
+            )
+        elif act == "set_gripper":
+            res = self.low_level_set_gripper(float(p.get("open_ratio", 1.0)), _caller_authority="operator")
+        elif act == "go_home":
+            res = self.low_level_go_home(_caller_authority="operator")
+        else:
+            return {"ok": False, "status": "unsupported_manual_action", "detail": f"Unknown manual action `{act}`."}
+
+        out = dict(res)
+        out["command_id"] = str(command_id or "")
+        out["robot"] = self.low_level_get_robot_state()
+        out["scene"] = self.low_level_get_scene_objects()
+        return out
+
+    def return_control(
+        self,
+        *,
+        takeover_id: str,
+        reconcile_command_ids: Sequence[str] = (),
+    ) -> dict[str, Any]:
+        with self._lock:
+            if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
+                return {"ok": False, "status": "not_in_operator_control", "control_owner": self._control_owner}
+            for cid in reconcile_command_ids:
+                self.low_level_query_command_status(str(cid))
+            if self._pending_unknown_workstation_cmd is not None:
+                return {
+                    "ok": False,
+                    "status": "handback_blocked_unreconciled",
+                    "control_owner": "operator",
+                    "pending_command_id": self._pending_unknown_workstation_cmd,
+                    "detail": (
+                        f"Cannot return control while non-idempotent command `{self._pending_unknown_workstation_cmd}` "
+                        "has an unreconciled `unknown` receipt."
+                    ),
+                }
+            self._control_owner = "policy"
+            self._active_takeover_id = None
+            return {
+                "ok": True,
+                "status": "control_returned",
+                "control_owner": "policy",
+                "step_seq": int(self._step_seq),
+                "evidence_source": self.evidence_source,
+                "robot": self.low_level_get_robot_state(),
+                "scene": self.low_level_get_scene_objects(),
+            }
+
 
     # -----------------------------------------------------------------------
     # TRAX Embodiment Backend Plugin Contract (Manifest, URDF Assets, MCP)
@@ -1219,7 +1641,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         entity_hints: list[dict[str, Any]] = []
         with self._lock:
             for body_key, eid, shape, r_xy, hz in (
-                ("obj-cup-a", "red_cylinder", "cylinder", 0.048, 0.065),
+                ("obj-cup-a", self._public_obj_id("obj-cup-a") or "red_cylinder", "cylinder", 0.048, 0.065),
+                ("obj-cup-b", self._public_obj_id("obj-cup-b") or "green_cylinder", "cylinder", 0.048, 0.065),
                 ("obj-bag-1", "brown_block", "box", 0.068, 0.045),
             ):
                 bid = self._body_ids.get(body_key)
@@ -1620,14 +2043,20 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         server.register_tool(
             MCPToolSpec(
                 name="reset_task",
-                description="Reset the tabletop environment for a specified task_id (`pick_and_place_zone`, `lift_red_object`, `place_and_activate_station`) and seed.",
+                description="Reset the tabletop environment for a specified task_id (`pick_and_place_zone`, `pick_green_and_place_zone`, `lift_red_object`, `place_and_activate_station`, `pick_ambiguous_cylinder`) and seed.",
                 input_schema={
                     "type": "object",
                     "properties": {
                         "task_id": {
                             "type": "string",
                             "default": "pick_and_place_zone",
-                            "enum": ["pick_and_place_zone", "lift_red_object", "place_and_activate_station"],
+                            "enum": [
+                                "pick_and_place_zone",
+                                "pick_green_and_place_zone",
+                                "lift_red_object",
+                                "place_and_activate_station",
+                                "pick_ambiguous_cylinder",
+                            ],
                         },
                         "seed": {"type": "integer", "default": 0},
                     },

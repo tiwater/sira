@@ -1,0 +1,28 @@
+{
+  "scope": "Native simulator development. Split turn changes transport waypoints. Demonstrated grip changes only active gripper openings on the timed reference. Each has one fresh evaluation.",
+  "rows": [
+    {
+      "condition": "split-turn",
+      "episode": "6e8654c561d44db4be47559dd348fdb2",
+      "native_score": 50.0,
+      "native_success": false,
+      "active": 1266,
+      "carry_ticks": 118,
+      "bilateral_carry_ticks": 80,
+      "bilateral_release_ticks": 0,
+      "item_pass": {
+        "car": true,
+        "electric_toothbrush": true,
+        "hammer": true,
+        "shoe": false
+      },
+      "shoe_checks": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "home": true
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "evidence": "recorded simulator RGB frames; no physics rollout",
+  "task": "sweep_blocks",
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "reference_episode": 0,
+  "development_episodes": [
+    1,
+    2
+  ],
+  "fresh_episodes": [
+    {
+      "episode": 3,
+      "prediction": {
+        "score": 0.664249062538147,
+        "pixel": [
+          204,
+          157
+        ],
+        "angle": 195
+      },
+      "first_close_frame": 49,
+      "proxy_pixel": [
+        158.99362975286135,
+        273.6207533601179
+      ],
+      "compute_seconds": 0.13661133401910774,
+      "error_px": 125.00389384776769,
+      "prior_error_px": 129.77901416288722,
+      "gemini_two_calls": {
+        "pixel": [
+          133.33333333333334,
+          320.0
+        ],
+        "error_px": 53.00457839867288,
+        "request_seconds": 5.193499062967021
+      },
+      "gemini_coarse_then_registration": {
+        "pixel": [
+          231,
+          238
+        ],
+        "error_px": 80.3352688805506,
+        "request_plus_compute_seconds": 2.8791137310035992,
+        "coarse_choice": "D3"
+      }
+    },
+    {
+      "episode": 4,
+      "prediction": {
+        "score": 0.9241262078285217,
+        "pixel": [
+          305,
+          251
+        ],
+        "angle": 345
+      },
+      "first_close_frame": 58,
+      "proxy_pixel": [
+        294.7723923976574,
+        249.84630544297158
+      ],
+      "compute_seconds": 0.13677338699926622,
+      "error_px": 10.292471442681421,
+      "prior_error_px": 8.080164036945623,
+      "gemini_two_calls": {
+        "pixel": [
+          320.0,
+          293.3333333333333
+        ],
+        "error_px": 50.27478274517824,
+        "request_seconds": 4.941888405010104
+      },
+      "gemini_coarse_then_registration": {
+        "pixel": [
+          305,
+          251
+        ],
+        "error_px": 10.292471442681421,
+        "request_plus_compute_seconds": 2.5465519550198223,
+        "coarse_choice": "D5"
+      }
+    },
+    {
+      "episode": 5,
+      "prediction": {
+        "score": 0.7707586288452148,
+        "pixel": [
+          179,
+          259
+        ],
+        "angle": 300
+      },
+      "first_close_frame": 46,
+      "proxy_pixel": [
+        172.8026853935107,
+        255.38126049657654
+      ],
+      "compute_seconds": 0.13696683099260554,
+      "error_px": 7.176488272507876,
+      "prior_error_px": 114.03591151227164,
+      "gemini_two_calls": {
+        "pixel": [
+          160.0,
+          320.0
+        ],
+        "error_px": 65.8748073871682,
+        "request_seconds": 5.404174700001022
+      },
+      "gemini_coarse_then_registration": {
+        "pixel": [
+          179,
+          259
+        ],
+        "error_px": 7.176488272507875,
+        "request_plus_compute_seconds": 2.7571771660004742,
+        "coarse_choice": "D3"
+      }
+    },
+    {
+      "episode": 6,
+      "prediction": {
+        "score": 0.7196808457374573,
+        "pixel": [
+          186,
+          177
+        ],
+        "angle": 270
+      },
+      "first_close_frame": 43,
+      "proxy_pixel": [
+        190.05200282444767,
+        185.0709366673905
+      ],
+      "compute_seconds": 0.1361730309727136,
+      "error_px": 9.030988073204412,
+      "prior_error_px": 116.90253774115354,
+      "gemini_two_calls": {
+        "pixel": [
+          133.33333333333334,
+          213.33333333333331
+        ],
+        "error_px": 63.37010757561769,
+        "request_seconds": 5.190946643007919
+      },
+      "gemini_coarse_then_registration": {
+        "pixel": [
+          186,
+          177
+        ],
+        "error_px": 9.030988073204412,
+        "request_plus_compute_seconds": 2.745395173027646,
+        "coarse_choice": "C3"
+      }
+    },
+    {
+      "episode": 7,
+      "prediction": {
+        "score": 0.7724248170852661,
+        "pixel": [
+          200,
+          250
+        ],
+        "angle": 315
+      },
+      "first_close_frame": 31,
+      "proxy_pixel": [
+        202.0772262612023,
+        240.74253138476678
+      ],
+      "compute_seconds": 0.1359050490136724,
+      "error_px": 9.487654826260101,
+      "prior_error_px": 85.26009147542159,
+      "gemini_two_calls": {
+        "pixel": [
+          186.66666666666669,
+          293.3333333333333
+        ],
+        "error_px": 54.80216963414937,
+        "request_seconds": 5.1383653370139655
+      },
+      "gemini_coarse_then_registration": {
+        "pixel": [
+          200,
+          250
+        ],
+        "error_px": 9.487654826260101,
+        "request_plus_compute_seconds": 2.563004538998939,
+        "coarse_choice": "D3"
+      }
+    }
+  ],
+  "matcher_sha256": "3c0b61f6c22befa5ee4d34b458036224d47408d8361dae17dad9607cccda7d07",
+  "gemini_protocol": "Released Google Gemini Decision 1, same two-stage prompt and grid as episodes 0\u20132. Only instruction and rendered RGB supplied. The coarse-region plus local matcher comparison is exploratory, designed after inspecting the episode-3 mismatch. Each reported time is an observed single call sequence."
+}

@@ -1,0 +1,98 @@
+{
+  "evidence": "Retrospective mutual feature matches inside object detection boxes, RANSAC similarity fit; object region may be occluded or truncated.",
+  "rows": [
+    {
+      "frame": 18,
+      "SIFT": {
+        "matches": 5,
+        "inliers": 2,
+        "encloses_contact": false,
+        "pixel": [
+          375.75007995412113,
+          198.5776403940062
+        ],
+        "delta_mm": [
+          16.20343546951311,
+          -50.58417975534932
+        ],
+        "hull_area_px2": 0.0
+      },
+      "ORB": {
+        "matches": 8,
+        "inliers": 5,
+        "encloses_contact": false,
+        "pixel": [
+          292.3593799227334,
+          250.694983313732
+        ],
+        "delta_mm": [
+          -4.1079827964272395,
+          4.640761285996331
+        ],
+        "hull_area_px2": 700.8133544921875
+      }
+    },
+    {
+      "frame": 25,
+      "SIFT": {
+        "matches": 6,
+        "inliers": 3,
+        "encloses_contact": false,
+        "pixel": [
+          439.31148032591153,
+          196.61968885907532
+        ],
+        "delta_mm": [
+          15.324203317195945,
+          -27.735661369985593
+        ],
+        "hull_area_px2": 837.6462232386693
+      },
+      "ORB": {
+        "matches": 6,
+        "inliers": 2,
+        "encloses_contact": false,
+        "pixel": [
+          6603.554167716931,
+          -345.4849300608039
+        ],
+        "delta_mm": [
+          244.07965893183095,
+          -2771.0340218263054
+        ],
+        "hull_area_px2": 0.0
+      }
+    },
+    {
+      "frame": 34,
+      "SIFT": {
+        "matches": 4,
+        "inliers": 3,
+        "encloses_contact": false,
+        "pixel": [
+          404.5835940959133,
+          409.51622036646864
+        ],
+        "delta_mm": [
+          -62.822116931127155,
+          -6.6370727458874565
+        ],
+        "hull_area_px2": 195.7120224663522
+      },
+      "ORB": {
+        "matches": 5,
+        "inliers": 2,
+        "encloses_contact": false,
+        "pixel": [
+          595.4370771637463,
+          28.538275784454328
+        ],
+        "delta_mm": [
+          73.64413395912537,
+          -36.35365155442008
+        ],
+        "hull_area_px2": 0.0
+      }
+    }
+  ]
+}

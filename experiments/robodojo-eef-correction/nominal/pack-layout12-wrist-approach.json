@@ -1,0 +1,253 @@
+{
+  "evidence": "Retrospective wrist image transfer; training target in green, projected overhead target in yellow, local match in red. No native contact ground truth.",
+  "rows": [
+    {
+      "variant": "complete-arm",
+      "source_frame": 20,
+      "tick": 180,
+      "training_point": [
+        310.36268406733524,
+        237.21502650102858
+      ],
+      "overhead_projection": [
+        234.6286305398692,
+        316.13835674243495
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.7013621926307678,
+          "pixel": [
+            264,
+            326
+          ],
+          "angle": 75
+        },
+        {
+          "score": 0.5700169801712036,
+          "pixel": [
+            132,
+            410
+          ],
+          "angle": 45
+        }
+      ]
+    },
+    {
+      "variant": "complete-arm",
+      "source_frame": 25,
+      "tick": 185,
+      "training_point": [
+        382.6197586190336,
+        229.11964233669875
+      ],
+      "overhead_projection": [
+        288.6508799187759,
+        320.07835480041547
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.6949695348739624,
+          "pixel": [
+            191,
+            437
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6492311358451843,
+          "pixel": [
+            350,
+            359
+          ],
+          "angle": 240
+        }
+      ]
+    },
+    {
+      "variant": "complete-arm",
+      "source_frame": 30,
+      "tick": 190,
+      "training_point": [
+        415.94190168507566,
+        250.8927388193086
+      ],
+      "overhead_projection": [
+        347.0846569100573,
+        324.9402409377387
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.9072287082672119,
+          "pixel": [
+            349,
+            378
+          ],
+          "angle": 285
+        },
+        {
+          "score": 0.8030829429626465,
+          "pixel": [
+            409,
+            415
+          ],
+          "angle": 150
+        }
+      ]
+    },
+    {
+      "variant": "complete-arm",
+      "source_frame": 35,
+      "tick": 195,
+      "training_point": [
+        406.7530940842818,
+        241.7532161362912
+      ],
+      "overhead_projection": [
+        394.5151857179116,
+        294.8890502493684
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.8965901732444763,
+          "pixel": [
+            575,
+            149
+          ],
+          "angle": 210
+        },
+        {
+          "score": 0.8836457133293152,
+          "pixel": [
+            608,
+            86
+          ],
+          "angle": 60
+        }
+      ]
+    },
+    {
+      "variant": "paced-arm",
+      "source_frame": 20,
+      "tick": 200,
+      "training_point": [
+        310.36268406733524,
+        237.21502650102858
+      ],
+      "overhead_projection": [
+        234.88080613710528,
+        316.485574062083
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.7264271378517151,
+          "pixel": [
+            265,
+            326
+          ],
+          "angle": 75
+        },
+        {
+          "score": 0.587319016456604,
+          "pixel": [
+            129,
+            412
+          ],
+          "angle": 45
+        }
+      ]
+    },
+    {
+      "variant": "paced-arm",
+      "source_frame": 25,
+      "tick": 210,
+      "training_point": [
+        382.6197586190336,
+        229.11964233669875
+      ],
+      "overhead_projection": [
+        289.57878478457,
+        320.260578609025
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.655073344707489,
+          "pixel": [
+            352,
+            359
+          ],
+          "angle": 240
+        },
+        {
+          "score": 0.6307001113891602,
+          "pixel": [
+            307,
+            391
+          ],
+          "angle": 75
+        }
+      ]
+    },
+    {
+      "variant": "paced-arm",
+      "source_frame": 30,
+      "tick": 220,
+      "training_point": [
+        415.94190168507566,
+        250.8927388193086
+      ],
+      "overhead_projection": [
+        347.70193319162894,
+        324.6604750627607
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.9148468375205994,
+          "pixel": [
+            350,
+            377
+          ],
+          "angle": 285
+        },
+        {
+          "score": 0.8014769554138184,
+          "pixel": [
+            411,
+            414
+          ],
+          "angle": 150
+        }
+      ]
+    },
+    {
+      "variant": "paced-arm",
+      "source_frame": 35,
+      "tick": 230,
+      "training_point": [
+        406.7530940842818,
+        241.7532161362912
+      ],
+      "overhead_projection": [
+        394.46700219084784,
+        293.23259253260943
+      ],
+      "wrist_candidates": [
+        {
+          "score": 0.8865195512771606,
+          "pixel": [
+            576,
+            152
+          ],
+          "angle": 210
+        },
+        {
+          "score": 0.868256688117981,
+          "pixel": [
+            611,
+            88
+          ],
+          "angle": 60
+        }
+      ]
+    }
+  ]
+}

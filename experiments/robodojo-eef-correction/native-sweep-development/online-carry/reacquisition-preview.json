@@ -1,0 +1,93 @@
+{
+  "evidence_source": "offline native simulator images",
+  "method": "Initial source grasp patch searched in public head RGB after the drop; no dispatch",
+  "rows": [
+    {
+      "view": "5090 dropped",
+      "candidates": [
+        {
+          "score": 0.6465583443641663,
+          "pixel": [
+            452,
+            200
+          ],
+          "angle": 240
+        },
+        {
+          "score": 0.6439027190208435,
+          "pixel": [
+            346,
+            171
+          ],
+          "angle": 30
+        },
+        {
+          "score": 0.6210498213768005,
+          "pixel": [
+            303,
+            146
+          ],
+          "angle": 150
+        }
+      ]
+    },
+    {
+      "view": "L4 dropped",
+      "candidates": [
+        {
+          "score": 0.6446567177772522,
+          "pixel": [
+            452,
+            200
+          ],
+          "angle": 240
+        },
+        {
+          "score": 0.6440449357032776,
+          "pixel": [
+            346,
+            171
+          ],
+          "angle": 30
+        },
+        {
+          "score": 0.6207659244537354,
+          "pixel": [
+            302,
+            146
+          ],
+          "angle": 150
+        }
+      ]
+    },
+    {
+      "view": "L4 receiver withdrew",
+      "candidates": [
+        {
+          "score": 0.8415899872779846,
+          "pixel": [
+            319,
+            284
+          ],
+          "angle": 345
+        },
+        {
+          "score": 0.6455503702163696,
+          "pixel": [
+            452,
+            200
+          ],
+          "angle": 240
+        },
+        {
+          "score": 0.6294819712638855,
+          "pixel": [
+            348,
+            172
+          ],
+          "angle": 30
+        }
+      ]
+    }
+  ]
+}

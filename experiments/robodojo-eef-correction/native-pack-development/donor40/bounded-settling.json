@@ -1,0 +1,517 @@
+{
+  "evidence_source": "native simulator",
+  "split": "standard development",
+  "gpu": "RTX 5090",
+  "trace_sha256": "b46747209c0ef1ea3a7d7f3b3d51f7898c48aa8c53ae630dfa438b490deb6527",
+  "controller": {
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "62d3891b80ed16ae2fb0d7181a4dfcb9dce6b57ab147661ac761cb8a07dea5c5",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null,
+    "settling_check_budget": 1,
+    "settling_adapter_sha256": "4bfafd1ab2aaa23dfd5c41f58ece40225c833e2f4784300b2dab8d9edf0453f6"
+  },
+  "model_calls": 0,
+  "settling_checks": 1,
+  "receipts": [
+    {
+      "decision": 18,
+      "request_id": "01355e50d694492a888a0ec7a4981757",
+      "start_tick": 47,
+      "end_tick": 57,
+      "status": "finger_stability_timeout",
+      "settings": {
+        "min_steps": 3,
+        "stable_transitions": 2,
+        "max_steps": 8,
+        "delta_m": 0.0001
+      },
+      "samples": [
+        {
+          "step_id": 50,
+          "finger_positions_m": [
+            [
+              0.035076744854450226,
+              0.035067908465862274
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 3.8843586790267086e-05,
+              "angle_rad": 0.00016213955108847802
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 51,
+          "finger_positions_m": [
+            [
+              0.02651192806661129,
+              0.026333654299378395
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 7.980356064866345e-05,
+              "angle_rad": 0.00019935244645106448
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 52,
+          "finger_positions_m": [
+            [
+              0.017941685393452644,
+              0.01783801056444645
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 1.8442128943549056e-05,
+              "angle_rad": 6.16848957768361e-05
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 53,
+          "finger_positions_m": [
+            [
+              0.013371562585234642,
+              0.01311617810279131
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.00028169544816688245,
+              "angle_rad": 0.00098638007248107
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 54,
+          "finger_positions_m": [
+            [
+              0.009185523726046085,
+              0.008641010150313377
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0005199653175593994,
+              "angle_rad": 0.0015543082413629803
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 55,
+          "finger_positions_m": [
+            [
+              0.005053780507296324,
+              0.004910084884613752
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 9.207841608900152e-05,
+              "angle_rad": 0.00035834755998234783
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 56,
+          "finger_positions_m": [
+            [
+              0.003221689723432064,
+              0.002757707145065069
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.000470180855104922,
+              "angle_rad": 0.0014350637859670682
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 57,
+          "finger_positions_m": [
+            [
+              0.0029947387520223856,
+              0.0027254612650722265
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0003622041056494902,
+              "angle_rad": 0.0010203262924419977
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        }
+      ],
+      "grip_setpoints": {
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "decision": 19,
+      "request_id": "a2a0a5a799e64ae492580159ebf92520",
+      "start_tick": 57,
+      "end_tick": 67,
+      "status": "finger_stability_timeout",
+      "settings": {
+        "min_steps": 3,
+        "stable_transitions": 2,
+        "max_steps": 8,
+        "delta_m": 0.0001
+      },
+      "samples": [
+        {
+          "step_id": 60,
+          "finger_positions_m": [
+            [
+              0.0024859546683728695,
+              0.0024139778688549995
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.00034970349597106753,
+              "angle_rad": 0.001089395898166092
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 61,
+          "finger_positions_m": [
+            [
+              0.0028606972191482782,
+              0.0022247598972171545
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0006913269243597769,
+              "angle_rad": 0.0020503954302976083
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 62,
+          "finger_positions_m": [
+            [
+              0.0026692142710089684,
+              0.001962142065167427
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0005939059656195968,
+              "angle_rad": 0.0017213418166318471
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 63,
+          "finger_positions_m": [
+            [
+              0.002654667478054762,
+              0.0021833579521626234
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0003739000513103619,
+              "angle_rad": 0.0010637678034663169
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 64,
+          "finger_positions_m": [
+            [
+              0.002608280861750245,
+              0.002299807034432888
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0003026484953640534,
+              "angle_rad": 0.000886720559877994
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 65,
+          "finger_positions_m": [
+            [
+              0.002170516876503825,
+              0.0019300983985885978
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.00028135205771947,
+              "angle_rad": 0.0008133555389370361
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 66,
+          "finger_positions_m": [
+            [
+              0.0020112546626478434,
+              0.0016691855853423476
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0003746010761707884,
+              "angle_rad": 0.001100824573254205
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        },
+        {
+          "step_id": 67,
+          "finger_positions_m": [
+            [
+              0.002306572161614895,
+              0.0020213054958730936
+            ],
+            [
+              0.04399974271655083,
+              0.043999988585710526
+            ]
+          ],
+          "stable_transitions": {
+            "left": 0
+          },
+          "pose_errors": {
+            "left": {
+              "position_m": 0.0003668102904681872,
+              "angle_rad": 0.0010788473063352753
+            },
+            "right": {
+              "position_m": 1.3601810552930245e-07,
+              "angle_rad": 8.450061978036693e-07
+            }
+          }
+        }
+      ],
+      "grip_setpoints": {
+        "left": true,
+        "right": false
+      }
+    }
+  ],
+  "final_decision": {
+    "abstain": true,
+    "reason": "Host reported finger_stability_timeout after the previous EEF command"
+  },
+  "native_evaluator": {
+    "server_summary": {
+      "episode_id": "b4a50d91001b42ee9e2ec085d0d2368a",
+      "step_id": 67,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 68,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 67,
+      "native_step_limit": 1300,
+      "original_native_step_limit": 1300,
+      "effective_step_limit": 1300,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  }
+}

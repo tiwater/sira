@@ -1,0 +1,74 @@
+{
+  "evidence_source": "retrospective native and recorded simulator wrist RGB",
+  "design": "Fixed temporal question. Visual references assigned before queries, comparing visible grasp after lift. Training episodes 0 through 6 included if first closed interval reached 5 cm.",
+  "rows": [
+    {
+      "case": "recorded-6",
+      "arm": "right",
+      "close": 46,
+      "lift": 68,
+      "opening": 0.12185470340428528,
+      "visual_reference": "held",
+      "response": {
+        "model": "gemini-decision-1",
+        "input_sha256": "f99ade841e0025d58f877600c43c108b293946bf132ee7c772ae4868f2f5a2ec",
+        "choice": "lost",
+        "status": "reviewed",
+        "elapsed_seconds": 2.2631055880046915,
+        "deadline_seconds": 5.0
+      },
+      "final_grasp": "empty"
+    },
+    {
+      "case": "native-translated",
+      "arm": "right",
+      "close": 40,
+      "lift": 66,
+      "opening": 0.0,
+      "visual_reference": "empty",
+      "response": {
+        "model": "gemini-decision-1",
+        "input_sha256": "0501692df45416c629e3a42f1a81b490d8a342f8aca33e61283407a9e8e30252",
+        "choice": "stayed_empty",
+        "status": "reviewed",
+        "elapsed_seconds": 2.122409798001172,
+        "deadline_seconds": 5.0
+      },
+      "final_grasp": "empty"
+    },
+    {
+      "case": "recorded-3",
+      "arm": "right",
+      "close": 41,
+      "lift": 59,
+      "opening": 0.136235962394211,
+      "visual_reference": "held",
+      "response": {
+        "model": "gemini-decision-1",
+        "input_sha256": "fd99957ee922468a5ec2a07d68d62e58194f4f6737216e240a779da841fba842",
+        "choice": "lost",
+        "status": "reviewed",
+        "elapsed_seconds": 2.2724815669935197,
+        "deadline_seconds": 5.0
+      },
+      "final_grasp": "empty"
+    },
+    {
+      "case": "recorded-4",
+      "arm": "right",
+      "close": 66,
+      "lift": 91,
+      "opening": 0.19822546558247672,
+      "visual_reference": "held",
+      "response": {
+        "model": "gemini-decision-1",
+        "input_sha256": "aea25aa66199f0690249fd8a06884a93463197788f65683c4791ba6501137466",
+        "choice": "maintained",
+        "status": "reviewed",
+        "elapsed_seconds": 2.3246273289842065,
+        "deadline_seconds": 5.0
+      },
+      "final_grasp": "held"
+    }
+  ]
+}

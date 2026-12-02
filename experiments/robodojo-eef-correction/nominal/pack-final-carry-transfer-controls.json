@@ -1,0 +1,29 @@
+{
+  "scope": "Recorded training demonstrations 1,5,9, final completed interval with commanded opening below .9 for more than 25 frames, both arms considered. Reference at start, review through last frame before first opening increment above .025 in final 15-frame window. Native success and carton position labels unavailable. Evaluate registration availability and pre-release disposition only.",
+  "records": [
+    {
+      "demo": 1,
+      "arm": "right",
+      "anchor": 873,
+      "opening": 973,
+      "image": "transfer-control-1.png",
+      "image_sha256": "4d4038e1c17f13eba214fb27e7956128c377e6098119051298f97dffecdefb66"
+    },
+    {
+      "demo": 5,
+      "arm": "left",
+      "anchor": 840,
+      "opening": 931,
+      "image": "transfer-control-5.png",
+      "image_sha256": "99b60b88c01adb1844c7195f2e8f84a9dd4a4689f18dbb4c773a879132865686"
+    },
+    {
+      "demo": 9,
+      "arm": "right",
+      "anchor": 846,
+      "opening": 913,
+      "image": "transfer-control-9.png",
+      "image_sha256": "273c860a05acd9ccd4d7b2f5fccbefa597f73b0e38211097739429e639555ff1"
+    }
+  ]
+}

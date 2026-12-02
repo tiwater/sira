@@ -1,0 +1,174 @@
+{
+  "scope": "Offline review of simulator reset RGB only. Same two-stage full-frame and model crop procedure for all three views. No model control actions.",
+  "cases": [
+    "donor",
+    "layout11",
+    "layout12"
+  ],
+  "inputs": [
+    {
+      "case": "layout11",
+      "episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+      "tick": 0
+    },
+    {
+      "case": "layout12",
+      "episode": "3a9b9452a5884164b4d1349640db96c9",
+      "tick": 0
+    }
+  ],
+  "donor": "episode_0000004.hdf5",
+  "donor_tick": 0,
+  "prompt": "For each simulator RGB image identify the electric toothbrush. Return a JSON array in input order. Each entry has bbox [left,top,right,bottom], base [x,y] at the center of the visible blunt end of its handle opposite the brush head, neck [x,y] on its visible longitudinal centerline as far toward the brush head as you can clearly see, confidence clear or unclear, and evidence. Use 0..1000 coordinates separately for each image. Mark a hidden base or ambiguous direction null. Do not extend through occlusion. Other white objects and the wooden hammer are distractors.",
+  "model": "gpt-6-astra",
+  "full": {
+    "stage": "full",
+    "sha256": [
+      "c65fa20e3cafae0a7a5500a3133ef7aabfe954bc65c90512105e512c4d2bb572",
+      "69a25c2c32ccee02368acd45584d77e87c31adbfa061b18e6515d2212ec2b87c",
+      "090b221ad95246b0d47ced81405adf162018300e18d85f9cb9a5945b0b0eb577"
+    ],
+    "elapsed_s": 24.969359284999882,
+    "rows": [
+      {
+        "bbox": [
+          548,
+          494,
+          684,
+          585
+        ],
+        "base": [
+          557,
+          511
+        ],
+        "neck": [
+          675,
+          575
+        ],
+        "confidence": "clear",
+        "evidence": "White handle with a blunt left end; narrow shaft and small brush head point down-right."
+      },
+      {
+        "bbox": [
+          181,
+          429,
+          239,
+          573
+        ],
+        "base": [
+          228,
+          562
+        ],
+        "neck": [
+          187,
+          442
+        ],
+        "confidence": "clear",
+        "evidence": "White toothbrush beside the left gripper; visible blunt handle end is at the bottom, with the narrow neck pointing up-left."
+      },
+      {
+        "bbox": [
+          467,
+          470,
+          594,
+          552
+        ],
+        "base": [
+          474,
+          486
+        ],
+        "neck": [
+          584,
+          542
+        ],
+        "confidence": "clear",
+        "evidence": "White toothbrush between the red shoe and box; blunt handle end is on the left and narrow neck extends down-right."
+      }
+    ]
+  },
+  "crops": {
+    "donor": [
+      328,
+      226,
+      460,
+      292
+    ],
+    "layout11": [
+      106,
+      188,
+      163,
+      293
+    ],
+    "layout12": [
+      278,
+      215,
+      401,
+      275
+    ]
+  },
+  "refined": {
+    "stage": "automatic-crop",
+    "sha256": [
+      "e218eb0e3e70c03f777417901177c5e1785896482a425dff80d55adc7d7ee428",
+      "ca5e1709947a70c074a7546c314da8ea7be9f540dfdd6311c09308f6f8d960de",
+      "b89feac1f132f9847aab5f8ff09bf15901713838a4d3b920997eb3ba03495055"
+    ],
+    "elapsed_s": 25.683261624000806,
+    "rows": [
+      {
+        "bbox": [
+          182,
+          182,
+          818,
+          818
+        ],
+        "base": [
+          202,
+          280
+        ],
+        "neck": [
+          763,
+          739
+        ],
+        "confidence": "clear",
+        "evidence": "White toothbrush lies diagonally; blunt handle end is upper left, with the exposed narrow neck leading toward the small head at lower right."
+      },
+      {
+        "bbox": [
+          193,
+          181,
+          772,
+          819
+        ],
+        "base": [
+          632,
+          781
+        ],
+        "neck": [
+          263,
+          260
+        ],
+        "confidence": "clear",
+        "evidence": "White toothbrush angles upward left. Its blunt handle end is visible near the bottom beside the dark object; the exposed neck leads toward the small upper-left head."
+      },
+      {
+        "bbox": [
+          179,
+          183,
+          821,
+          817
+        ],
+        "base": [
+          206,
+          285
+        ],
+        "neck": [
+          762,
+          724
+        ],
+        "confidence": "clear",
+        "evidence": "White toothbrush runs from the blunt upper-left handle end toward an exposed thin neck and small lower-right head."
+      }
+    ]
+  }
+}

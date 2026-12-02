@@ -1,0 +1,14 @@
+{
+  "scope": "Repeated native reset, identical executed action sequence including 19 final parked ticks. Original host and post-verdict-only diagnostics host.",
+  "episodes": [
+    "ac91ee047cb24585943fddcd3aa897ec",
+    "14f9c4eb408f4406b9898512619106a4"
+  ],
+  "scores": [
+    50.0,
+    50.0
+  ],
+  "identical_commands": 1300,
+  "command_stream_sha256": "d2fdb7dc8f8bdf6bd4677c00df95015031d3c113887b6ee7b604d0413ee3cbee",
+  "policy_sha256": "fb958e9bc56cfd63fd0b30a5bae9310d4c8c1f3ee5a53e301e903aa3ac4ec52a"
+}

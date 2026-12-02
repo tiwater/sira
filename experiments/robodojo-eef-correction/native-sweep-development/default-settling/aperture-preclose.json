@@ -1,0 +1,121 @@
+{
+  "trace_sha256": "bb819a13467f88f73e274a7a792002b12745e498eba683729ed2a0b61e7f244a",
+  "skill_sha256": "26f7014c0efbc665cd6dfeb865004d9550be736539bd8c6d2069f11734a2d930",
+  "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+  "task": "sweep_blocks",
+  "layout": 10,
+  "model_calls_used": 0,
+  "settling_checks_used": 1,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "grip_events": [
+    {
+      "tick": 2,
+      "grips": [
+        false,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 0"
+    },
+    {
+      "tick": 59,
+      "grips": [
+        true,
+        false
+      ],
+      "status": "finger_stability_timeout",
+      "reason": "Track recorded robot waypoint at training frame 70"
+    },
+    {
+      "tick": 64,
+      "grips": [
+        true,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Maintain acknowledged grip setpoints at the reached poses for a fresh settling check"
+    },
+    {
+      "tick": 175,
+      "grips": [
+        true,
+        true
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 155"
+    },
+    {
+      "tick": 185,
+      "grips": [
+        false,
+        true
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 166"
+    },
+    {
+      "tick": 398,
+      "grips": [
+        true,
+        true
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 317"
+    },
+    {
+      "tick": 837,
+      "grips": [
+        true,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 671"
+    },
+    {
+      "tick": 844,
+      "grips": [
+        false,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 677"
+    }
+  ],
+  "preclose_acks": [
+    {
+      "arm": "left",
+      "requested": 0.8800000000000002,
+      "native_acks": [
+        0.8799999952316284,
+        0.8799999952316284
+      ]
+    },
+    {
+      "arm": "left",
+      "requested": 0.5207219261372529,
+      "native_acks": [
+        0.5207219123840332,
+        0.5207219123840332
+      ]
+    }
+  ],
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 890,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

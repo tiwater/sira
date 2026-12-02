@@ -1,0 +1,87 @@
+{
+  "evidence": "Matched simulator development runs. Previous reset detector boxes initialize a fixed-camera color-component diagnostic on each fresh reset. Same-color identity is assigned by minimum distance and may be ambiguous. Camera images are retained separately for visual inspection.",
+  "first_791_joint_and_eef_matches": 791,
+  "runs": [
+    {
+      "episode": "5b121b533fca4e18bd84ea4ec2c94262",
+      "reset_centers": [
+        [
+          407.5432098765432,
+          196.08641975308643
+        ],
+        [
+          447.8943089430894,
+          230.5528455284553
+        ],
+        [
+          390.50442477876106,
+          235.00884955752213
+        ],
+        [
+          452.5,
+          197.86206896551724
+        ],
+        [
+          467.3452380952381,
+          188.67857142857142
+        ]
+      ],
+      "terminal_centers": [
+        [
+          310.16,
+          233.52
+        ],
+        [
+          355.27927927927925,
+          234.06306306306305
+        ],
+        [
+          368.58715596330273,
+          237.69724770642202
+        ],
+        [
+          452.5593220338983,
+          197.91525423728814
+        ],
+        [
+          456.8705882352941,
+          187.8
+        ]
+      ],
+      "displacement_px": [
+        104.33006515842388,
+        92.6815264589913,
+        22.081534297599667,
+        0.07967293667974867,
+        10.511430799064694
+      ]
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "reset_centers": [
+        [
+          407.5432098765432,
+          196.08641975308643
+        ],
+        [
+          447.8943089430894,
+          230.5528455284553
+        ],
+        [
+          390.5913043478261,
+          235.03478260869565
+        ],
+        [
+          452.5,
+          197.86206896551724
+        ],
+        [
+          467.3452380952381,
+          188.67857142857142
+        ]
+      ],
+      "terminal_centers": null,
+      "displacement_px": null
+    }
+  ]
+}

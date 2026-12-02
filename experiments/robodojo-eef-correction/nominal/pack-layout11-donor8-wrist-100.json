@@ -1,0 +1,84 @@
+{
+  "evidence": "Recorded native public observation, no actuation. Camera mount derived separately for each arm from training; footprint projected at demonstrated grasp height.",
+  "episode": "b2ce33e8e4644e10967a06478c2a1b13",
+  "tick": 100,
+  "detector_revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+  "rows": [
+    {
+      "side": "left",
+      "projected_overhead_footprint": [
+        [
+          1105.4118141137196,
+          489.3674917917659
+        ],
+        [
+          1327.5052313866304,
+          489.4358200388376
+        ],
+        [
+          3920.2602663884786,
+          1821.5831322794888
+        ],
+        [
+          3196.710169218409,
+          1820.7426778257409
+        ]
+      ],
+      "detections": [
+        {
+          "label": "toy car",
+          "score": 0.4135276973247528,
+          "box": [
+            120.22525024414062,
+            285.11102294921875,
+            232.21148681640625,
+            478.08929443359375
+          ]
+        }
+      ],
+      "fits": [
+        {
+          "reason": "truncated detection"
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "projected_overhead_footprint": [
+        [
+          213.85928519330423,
+          114.5376060563498
+        ],
+        [
+          287.45251118049504,
+          243.71445621871666
+        ],
+        [
+          77.12931138072834,
+          332.6588748621673
+        ],
+        [
+          31.693953888181827,
+          223.83130489079966
+        ]
+      ],
+      "detections": [
+        {
+          "label": "toy car",
+          "score": 0.6478907465934753,
+          "box": [
+            1.4805126190185547,
+            119.18031311035156,
+            225.27981567382812,
+            295.01336669921875
+          ]
+        }
+      ],
+      "fits": [
+        {
+          "reason": "Incomplete detector-guided foreground"
+        }
+      ]
+    }
+  ]
+}

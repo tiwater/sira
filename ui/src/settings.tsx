@@ -1,8 +1,8 @@
 import { ProviderLogo } from "./components/provider-logo"
-import { useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { LoadingState } from "./components/loading-state"
-import { IconCheck, IconRefresh, IconCpu, IconFlask2, IconInfoCircle, IconPalette } from "@tabler/icons-react"
-import { agentLabel, modelLabel, base, request, useRead, type ModelCatalog, type ScenarioDefinition } from "./lib/api"
+import { IconCheck, IconRefresh, IconCpu, IconFlask2, IconGitPullRequest, IconInfoCircle, IconPalette } from "@tabler/icons-react"
+import { agentLabel, modelLabel, base, invalidateReadCache, request, seedReadCache, useRead, type ModelCatalog, type ScenarioDefinition } from "./lib/api"
 import { Checkbox } from "./components/ui/checkbox"
 import { Input } from "./components/ui/input"
 import { EmptyState } from "./components/empty-state"
@@ -15,6 +15,7 @@ import { useWorkspace } from "./workspace"
 const sections = [
   { id: "scenario", label: "Scenario", icon: IconFlask2 },
   { id: "models", label: "Models", icon: IconCpu },
+  { id: "review", label: "Policy review", icon: IconGitPullRequest },
   { id: "appearance", label: "Appearance", icon: IconPalette },
   { id: "about", label: "About", icon: IconInfoCircle },
 ]
@@ -49,6 +50,14 @@ function ScenarioSettings() {
   const [removing, setRemoving] = useState<ScenarioDefinition | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const opener = useRef<HTMLButtonElement | null>(null)
+  const addButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (editor || removing || !opener.current) return
+    const target = opener.current.isConnected ? opener.current : addButton.current
+    target?.focus()
+    opener.current = null
+  }, [editor, removing])
   if (!evo) return evolutionLoading ? <LoadingState label="Loading scenarios" /> : null
   const profiles = evo.task_profiles
   const records = evo.scenarios ?? []
@@ -62,6 +71,7 @@ function ScenarioSettings() {
       })
       const result = await response.json()
       if (!response.ok || !result.ok) throw new Error(result.error || "Could not save the scenario.")
+      if (operation === "delete") opener.current = addButton.current
       refreshWorkspace()
       setEditor(null)
       setRemoving(null)
@@ -72,17 +82,18 @@ function ScenarioSettings() {
     }
   }
 
-  function edit(record: ScenarioDefinition) {
+  function edit(record: ScenarioDefinition, trigger: HTMLButtonElement) {
+    opener.current = trigger
     setRemoving(null)
     setError("")
     setEditor({ ...record })
   }
 
   return <>
-    <Button size="sm" disabled={!!editor || !!removing || saving} onClick={() => edit({
+    <Button ref={addButton} size="sm" disabled={!!editor || !!removing || saving} onClick={event => edit({
       id: crypto.randomUUID(), revision: 0, name: "", instruction: "", rounds: 2,
       task_id: Object.keys(profiles)[0] ?? "",
-    })}>Add scenario</Button>
+    }, event.currentTarget)}>Add scenario</Button>
     {error && <p role="alert" className="notice notice-error">{error}</p>}
     {editor && <form className="space-y-3" onSubmit={event => {
       event.preventDefault()
@@ -113,9 +124,9 @@ function ScenarioSettings() {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-sm font-medium">{record.name.replaceAll("->", "→")}</h3>
           <div className="flex gap-1">
-            <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving} onClick={() => edit(record)}>Edit</Button>
+            <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving} onClick={event => edit(record, event.currentTarget)}>Edit</Button>
             <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving}
-              onClick={() => { setError(""); setRemoving(record) }}>Delete</Button>
+              onClick={event => { opener.current = event.currentTarget; setError(""); setRemoving(record) }}>Delete</Button>
           </div>
         </div>
         <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{record.instruction}</p>
@@ -131,13 +142,26 @@ function ScenarioSettings() {
 }
 
 function ModelSettings() {
-  const [scan, setScan] = useState(0)
   const [revision, refresh] = useState(0)
-  const result = useRead<ModelCatalog>(scan ? `settings/models?refresh=${scan}` : "settings/models", revision)
+  const result = useRead<ModelCatalog>("settings/models", revision, 0, undefined, { staleTime: 30_000 })
   const [change, setChange] = useState<{key: string; enabled: boolean}>()
+  const [scanning, setScanning] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
-  const checking = !result || result.revision !== revision
+  const checking = scanning || !result || result.revision < revision
+  async function rescan() {
+    setChange(undefined)
+    setError("")
+    setScanning(true)
+    try {
+      const fresh = await request<ModelCatalog>(`settings/models?refresh=${Date.now()}`)
+      seedReadCache("settings/models", fresh, undefined, revision)
+    } catch (cause) {
+      setError(String(cause))
+    } finally {
+      setScanning(false)
+    }
+  }
   async function toggle(key: string, enabled: boolean) {
     setChange({key, enabled})
     setSaving(true)
@@ -146,7 +170,7 @@ function ModelSettings() {
       await request("settings/models", {
         method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key, enabled}),
       })
-      setScan(0)
+      invalidateReadCache("settings/models")
       refresh(value => value + 1)
     } catch (cause) { setChange(undefined); setError(String(cause)) }
     finally { setSaving(false) }
@@ -157,9 +181,10 @@ function ModelSettings() {
         These models are available through coding agents on this host. Enable the ones you want to use in{" "}
         <Link className="text-foreground underline underline-offset-2" to="/train">Training</Link>.
       </p>
-      <Button size="xs" variant="ghost" disabled={saving || checking} onClick={() => {
-        setChange(undefined); setError(""); setScan(value => value + 1)
-      }}><IconRefresh size={14} />Rescan host</Button>
+      <Button size="xs" variant="ghost" disabled={saving || checking} onClick={() => void rescan()}>
+        <IconRefresh size={14} className={scanning ? "animate-spin" : undefined} />
+        {scanning ? "Rescanning…" : "Rescan host"}
+      </Button>
     </div>
     {checking && !result?.data && <LoadingState label="Checking local coding agents" />}
     {(result?.error || error) && <p role="alert">{error || result?.error}</p>}
@@ -188,6 +213,46 @@ function ModelSettings() {
       </div>
     })}
   </div>
+}
+
+function PolicyReviewSettings() {
+  type Settings = { max_review_rounds: number }
+  const result = useRead<Settings>("settings/review")
+  const [input, setInput] = useState<string>()
+  const [saving, setSaving] = useState(false)
+  const [feedback, setFeedback] = useState("")
+  const [error, setError] = useState("")
+  if (result?.error) return <p role="alert">{result.error}</p>
+  if (!result?.data) return <LoadingState label="Loading policy review settings" />
+  const current = result.data.max_review_rounds
+  const value = input ?? String(current)
+  const valid = Number.isSafeInteger(Number(value)) && Number(value) > 0
+  return <form className="space-y-3" onSubmit={async event => {
+    event.preventDefault()
+    if (!valid || saving) return
+    setSaving(true)
+    setError("")
+    try {
+      const saved = await request<Settings>("settings/review", { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({max_review_rounds: Number(value)}) })
+      seedReadCache("settings/review", saved)
+      setInput(undefined)
+      setFeedback("Saved for new policy reviews.")
+    } catch (cause) { setError(String(cause)) }
+    finally { setSaving(false) }
+  }}>
+    <div>
+      <label htmlFor="review-rounds" className="text-sm font-semibold">Maximum review rounds</label>
+      <p id="review-rounds-hint" className="mt-1 max-w-prose text-sm text-muted-foreground">Applies to new author–reviewer runs across this host account’s TRAX workspaces. Review ends earlier when both agents agree or the time budget runs out.</p>
+    </div>
+    <div className="flex items-center gap-2">
+      <Input id="review-rounds" aria-describedby="review-rounds-hint" type="number" min={1} step={1} required
+        className="w-24" value={value} disabled={saving} onChange={e => {setInput(e.target.value); setFeedback(""); setError("")}} />
+      <Button size="sm" type="submit" disabled={!valid || saving || Number(value) === current}>{saving ? "Saving…" : "Save"}</Button>
+    </div>
+    {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+    <p role="status" className="text-xs text-muted-foreground">{feedback}</p>
+  </form>
 }
 
 function AppearanceSettings() {
@@ -249,9 +314,9 @@ function AboutSettings() {
       <dt className="text-muted-foreground">License</dt><dd>Apache 2.0</dd>
     </dl>
     <div className="flex flex-wrap gap-4 text-sm underline underline-offset-4">
-      <a href="https://tiwater.github.io/trax/">Project site</a>
-      <a href="https://github.com/tiwater/trax/tree/main/docs">Documentation</a>
-      <a href="https://github.com/tiwater/trax">Source code</a>
+      <a href="https://tiwater.github.io/trax/" target="_blank" rel="noopener noreferrer">Project site</a>
+      <a href="https://github.com/tiwater/trax/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
+      <a href="https://github.com/tiwater/trax" target="_blank" rel="noopener noreferrer">Source code</a>
     </div>
   </>
 }
@@ -269,7 +334,7 @@ export function WorkspaceSettings() {
         </NavLink>)}
       </nav>
       <section aria-label={current.label} className="min-w-0 space-y-5 p-3 lg:p-5">
-        {section === "scenario" ? <ScenarioSettings /> : section === "models" ? <ModelSettings /> : section === "appearance" ? <AppearanceSettings /> : <AboutSettings />}
+        {section === "scenario" ? <ScenarioSettings /> : section === "models" ? <ModelSettings /> : section === "review" ? <PolicyReviewSettings /> : section === "appearance" ? <AppearanceSettings /> : <AboutSettings />}
       </section>
   </div>
 }

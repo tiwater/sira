@@ -499,6 +499,144 @@ class FixtureHostDriver:
             kinematics_notes="Deterministic in-memory protocol state machine (no rigid-body physics).",
         )
 
+    def get_control_authority(self) -> dict[str, Any]:
+        return {
+            "control_owner": str(self._state.get("control_owner", "policy")),
+            "takeover_id": self._state.get("takeover_id"),
+            "stopped": True,
+            "step_seq": int(self._state.get("step_seq", 0)),
+            "evidence_source": self.evidence_source,
+            "grasped_object_id": self._state.get("grasped_object_id"),
+            "ee_pos_m": list(self._state.get("ee_pos_m", [0.24, 0.0, 1.22])),
+            "pending_unknown_commands": list(self._state.get("pending_unknown_commands", [])),
+        }
+
+    def request_takeover(self, *, takeover_id: str, reason: str = "") -> dict[str, Any]:
+        tid = str(takeover_id or "").strip()
+        if not tid:
+            return {"ok": False, "status": "missing_takeover_id", "stopped": False, "control_owner": self._state.get("control_owner", "policy")}
+        if bool(self._state.get("simulate_takeover_failure", False)):
+            return {
+                "ok": False,
+                "status": "host_stop_timeout",
+                "control_owner": str(self._state.get("control_owner", "policy")),
+                "stopped": False,
+                "detail": "Fixture simulated host stop confirmation timeout.",
+            }
+        self._state["control_owner"] = "operator"
+        self._state["takeover_id"] = tid
+        self._state["step_seq"] = int(self._state.get("step_seq", 0)) + 1
+        snap = self.observe_scene().raw_snapshot or {}
+        return {
+            "ok": True,
+            "status": "host_confirmed_takeover",
+            "control_owner": "operator",
+            "takeover_id": tid,
+            "stopped": True,
+            "reason": str(reason or ""),
+            "step_seq": int(self._state["step_seq"]),
+            "evidence_source": self.evidence_source,
+            "pending_unknown_commands": list(self._state.get("pending_unknown_commands", [])),
+            "robot": {"grasped_object_id": self._state.get("grasped_object_id"), "ee_pos_m": list(self._state.get("ee_pos_m", [0.24, 0.0, 1.22]))},
+            "scene": snap,
+        }
+
+    def operator_pick_object(
+        self,
+        *,
+        takeover_id: str,
+        object_id: str,
+        expected_step_seq: int | None = None,
+        expected_world_m: Sequence[float] | None = None,
+        max_drift_m: float = 0.025,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        if self._state.get("control_owner") != "operator" or self._state.get("takeover_id") != str(takeover_id):
+            return {"ok": False, "status": "takeover_unconfirmed", "detail": "Takeover not confirmed for this takeover_id."}
+        if self._state.get("pending_unknown_commands"):
+            return {"ok": False, "status": "unreconciled_unknown_command", "detail": "Reconcile unknown command before pick."}
+        objs = self._state.get("objects") or []
+        target = next((o for o in objs if o.get("object_id") == str(object_id) or o.get("id") == str(object_id)), None)
+        if target is None:
+            return {"ok": False, "status": "target_not_observed", "detail": f"Object `{object_id}` not in fixture scene."}
+        pos = list(target.get("center_world_m") or [0.33, 0.0, 1.035])
+        if expected_world_m is not None and len(expected_world_m) >= 2:
+            drift = math.hypot(float(pos[0]) - float(expected_world_m[0]), float(pos[1]) - float(expected_world_m[1]))
+            if drift > float(max_drift_m):
+                return {"ok": False, "status": "target_identity_drift", "drift_m": round(drift, 4), "detail": "Target drifted since selection."}
+        target["center_world_m"] = [pos[0], pos[1], 1.155]
+        self._state["grasped_object_id"] = str(object_id)
+        self._state["ee_pos_m"] = [pos[0], pos[1], 1.155]
+        self._state["step_seq"] = int(self._state.get("step_seq", 0)) + 1
+        return {
+            "ok": True,
+            "status": "picked_and_verified",
+            "command_id": str(command_id or ""),
+            "object_id": str(object_id),
+            "expected_step_seq": expected_step_seq,
+            "verified_hold": True,
+            "grasped_object_id": str(object_id),
+            "robot": {"grasped_object_id": str(object_id), "ee_pos_m": list(self._state["ee_pos_m"])},
+            "scene": self.observe_scene().raw_snapshot or {},
+        }
+
+    def operator_manual_action(
+        self,
+        *,
+        takeover_id: str,
+        action: str,
+        params: Mapping[str, Any] | None = None,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        if self._state.get("control_owner") != "operator" or self._state.get("takeover_id") != str(takeover_id):
+            return {"ok": False, "status": "takeover_unconfirmed", "detail": "Takeover not confirmed for this takeover_id."}
+        p = dict(params or {})
+        ee = list(self._state.get("ee_pos_m", [0.24, 0.0, 1.22]))
+        if action == "jog_ee":
+            ee = [round(ee[0] + float(p.get("dx", 0.0)), 4), round(ee[1] + float(p.get("dy", 0.0)), 4), round(ee[2] + float(p.get("dz", 0.0)), 4)]
+            self._state["ee_pos_m"] = ee
+        elif action == "move_ee":
+            ee = [round(float(p.get("x", ee[0])), 4), round(float(p.get("y", ee[1])), 4), round(float(p.get("z", ee[2])), 4)]
+            self._state["ee_pos_m"] = ee
+        elif action == "set_gripper" and float(p.get("open_ratio", 1.0)) >= 0.45:
+            self._state["grasped_object_id"] = None
+        elif action == "go_home":
+            self._state["ee_pos_m"] = [0.24, 0.0, 1.22]
+        self._state["step_seq"] = int(self._state.get("step_seq", 0)) + 1
+        return {
+            "ok": True,
+            "status": "done",
+            "command_id": str(command_id or ""),
+            "grasped_object_id": self._state.get("grasped_object_id"),
+            "robot": {"grasped_object_id": self._state.get("grasped_object_id"), "ee_pos_m": list(self._state.get("ee_pos_m", ee))},
+            "scene": self.observe_scene().raw_snapshot or {},
+        }
+
+    def return_control(
+        self,
+        *,
+        takeover_id: str,
+        reconcile_command_ids: Sequence[str] = (),
+    ) -> dict[str, Any]:
+        if self._state.get("control_owner") != "operator" or self._state.get("takeover_id") != str(takeover_id):
+            return {"ok": False, "status": "not_in_operator_control"}
+        pending = [c for c in self._state.get("pending_unknown_commands", []) if c not in set(reconcile_command_ids)]
+        self._state["pending_unknown_commands"] = pending
+        if pending:
+            return {"ok": False, "status": "handback_blocked_unreconciled", "pending_command_id": pending[0]}
+        self._state["control_owner"] = "policy"
+        self._state["takeover_id"] = None
+        self._state["step_seq"] = int(self._state.get("step_seq", 0)) + 1
+        return {
+            "ok": True,
+            "status": "control_returned",
+            "control_owner": "policy",
+            "step_seq": int(self._state["step_seq"]),
+            "evidence_source": self.evidence_source,
+            "robot": {"grasped_object_id": self._state.get("grasped_object_id"), "ee_pos_m": list(self._state.get("ee_pos_m", [0.24, 0.0, 1.22]))},
+            "scene": self.observe_scene().raw_snapshot or {},
+        }
+
     def register_mcp(self, server: Any, lock: Any) -> None:
         import json as _json
         from .mcp_protocol import MCPResourceSpec, MCPToolSpec
@@ -933,6 +1071,76 @@ class HttpHostDriver:
 
     def reconcile_command(self, command_id: str, *, journal: Journal | None = None) -> ReconciliationResult:
         return self.adapter.reconcile_command(command_id, journal=journal)
+
+    def get_control_authority(self) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/takeover/status"
+        try:
+            return self.adapter.transport.get_json(url, self.config.host.timeout_s)
+        except Exception as exc:  # noqa: BLE001
+            return {"control_owner": "unknown", "stopped": False, "detail": str(exc)}
+
+    def request_takeover(self, *, takeover_id: str, reason: str = "") -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/takeover/request"
+        try:
+            return self.adapter.transport.post_json(
+                url,
+                {"takeover_id": takeover_id, "reason": reason},
+                self.config.host.timeout_s,
+            )
+        except Exception as exc:  # noqa: BLE001
+            return {"ok": False, "status": "host_takeover_unreachable", "stopped": False, "detail": str(exc)}
+
+    def operator_pick_object(
+        self,
+        *,
+        takeover_id: str,
+        object_id: str,
+        expected_step_seq: int | None = None,
+        expected_world_m: Sequence[float] | None = None,
+        max_drift_m: float = 0.025,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/takeover/pick"
+        return self.adapter.transport.post_json(
+            url,
+            {
+                "takeover_id": takeover_id,
+                "object_id": object_id,
+                "expected_step_seq": expected_step_seq,
+                "expected_world_m": list(expected_world_m) if expected_world_m is not None else None,
+                "max_drift_m": float(max_drift_m),
+                "command_id": command_id,
+            },
+            max(self.config.host.timeout_s, 15.0),
+        )
+
+    def operator_manual_action(
+        self,
+        *,
+        takeover_id: str,
+        action: str,
+        params: Mapping[str, Any] | None = None,
+        command_id: str = "",
+    ) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/takeover/manual"
+        return self.adapter.transport.post_json(
+            url,
+            {"takeover_id": takeover_id, "action": action, "params": dict(params or {}), "command_id": command_id},
+            max(self.config.host.timeout_s, 15.0),
+        )
+
+    def return_control(
+        self,
+        *,
+        takeover_id: str,
+        reconcile_command_ids: Sequence[str] = (),
+    ) -> dict[str, Any]:
+        url = f"{self.config.host.normalized_base_url}/takeover/return"
+        return self.adapter.transport.post_json(
+            url,
+            {"takeover_id": takeover_id, "reconcile_command_ids": list(reconcile_command_ids)},
+            self.config.host.timeout_s,
+        )
 
 
 # Compatibility alias

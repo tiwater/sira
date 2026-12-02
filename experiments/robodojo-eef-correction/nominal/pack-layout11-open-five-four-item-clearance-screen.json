@@ -1,0 +1,16 @@
+[
+  {
+    "method": "high-release-donor-peak",
+    "refusal": "No supported carrying arc: [('during transfer', -2.97, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('during transfer', 3.31, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('before transfer', -2.97, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('before transfer', 3.31, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('after transfer', -2.97, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('after transfer', 3.31, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('during lift', -2.97, 'Self-collision cooked clearance 0.000568 m; required > 0.001000 m'), ('during lift', 3.31, 'Unresolved jaw heading along carry at [ 0.318 -0.084  0.931]'), ('during descent', -2.97, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m'), ('during descent', 3.31, 'Self-collision cooked clearance 0.000000 m; required > 0.001000 m')]"
+  },
+  {
+    "method": "high-release-mid",
+    "skill": "pack-layout11-open-five-four-item-high-release-mid.npz",
+    "sha256": "fb958e9bc56cfd63fd0b30a5bae9310d4c8c1f3ee5a53e301e903aa3ac4ec52a",
+    "carry_start": 1152,
+    "release_start": 1456,
+    "withdrawal_start": 1463,
+    "end": 1694,
+    "design_sha256": "0b3b10e253128eec53568bc51af43a22ac94d7c4a5232d6da2d7857535efc606"
+  }
+]

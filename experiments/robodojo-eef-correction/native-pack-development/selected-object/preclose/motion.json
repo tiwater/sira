@@ -1,0 +1,67 @@
+{
+  "evidence_source": "native simulator",
+  "confirmed_openings": [
+    {
+      "arm": "right",
+      "end_tick": 58,
+      "request": 0.7734415042179602,
+      "native_acks": [
+        0.7734414935112,
+        0.7734414935112,
+        0.7734414935112,
+        0.7734414935112,
+        0.7734414935112
+      ]
+    },
+    {
+      "arm": "right",
+      "end_tick": 63,
+      "request": 0.5801786530017851,
+      "native_acks": [
+        0.5801786780357361,
+        0.5801786780357361,
+        0.5801786780357361,
+        0.5801786780357361,
+        0.5801786780357361
+      ]
+    },
+    {
+      "arm": "right",
+      "end_tick": 220,
+      "request": 0.533639000000001,
+      "native_acks": [
+        0.5336390137672424,
+        0.5336390137672424,
+        0.5336390137672424,
+        0.5336390137672424,
+        0.5336390137672424
+      ]
+    }
+  ],
+  "first_lift": {
+    "close_tick": 68,
+    "lift_tick": 98,
+    "rise_m": 0.05828845500946045,
+    "opening": 0.19781014323234558
+  },
+  "trace_sha256": "08c08467bad7aeb3b512061a2753aed4d45845f25b71db9b9f5d4aba4693eca7",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 288,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "model_calls_used": 0
+}

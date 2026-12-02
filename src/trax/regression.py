@@ -78,6 +78,18 @@ class RegressionCase:
     last_seen_utc: str
     notes: str = ""
     extra_scenario: Mapping[str, Any] = field(default_factory=dict)
+    requires_unassisted_replay: bool = False
+
+    def replay_outcome(self, trial: Mapping[str, Any]) -> str:
+        if not trial.get("task_passed", False):
+            return "failed"
+        if self.requires_unassisted_replay or self.attribution_code == "unexpected_human_intervention":
+            count = trial.get("human_interventions")
+            if type(count) is not int or count < 0:
+                return "assistance_unmeasured"
+            if count > 0:
+                return "assisted"
+        return "passed"
 
     def to_scenario_dict(self) -> dict[str, Any]:
         merged = self.scenario.to_dict()
@@ -100,6 +112,8 @@ class RegressionCase:
         }
         if self.extra_scenario:
             d["extra_scenario"] = dict(self.extra_scenario)
+        if self.requires_unassisted_replay:
+            d["requires_unassisted_replay"] = True
         return d
 
     @classmethod
@@ -117,6 +131,7 @@ class RegressionCase:
             last_seen_utc=str(data["last_seen_utc"]),
             notes=str(data.get("notes", "")),
             extra_scenario=dict(data.get("extra_scenario") or {}),
+            requires_unassisted_replay=data.get("requires_unassisted_replay") is True,
         )
 
 
@@ -188,6 +203,8 @@ class RegressionSuite:
             existing = dict(self._state["cases"][fp])
             existing["hit_count"] = int(existing.get("hit_count", 1)) + 1
             existing["last_seen_utc"] = now
+            if unexpected_intervention:
+                existing["requires_unassisted_replay"] = True
             self._state["cases"][fp] = existing
             self._save()
             return RegressionCase.from_dict(existing)
@@ -223,6 +240,7 @@ class RegressionSuite:
             last_seen_utc=now,
             notes=notes or attr.summary,
             extra_scenario=extra_scen,
+            requires_unassisted_replay=unexpected_intervention,
         )
         self._state["cases"][fp] = case.to_dict()
         self._save()
@@ -255,8 +273,10 @@ class RegressionSuite:
             driver.reset_scenario(scen_dict)
             cmd_id = f"reg-gate-{policy_id}-{case.case_id}-{time.time_ns()}"
             res = driver.run_policy_scenario(policy_source, command_id=cmd_id, scenario=scen_dict)
-            results.append({"case_id": case.case_id, "scenario_label": case.scenario.label, **res})
-            if not res.get("task_passed"):
+            outcome = case.replay_outcome(res)
+            results.append({"case_id": case.case_id, "scenario_label": case.scenario.label, **res,
+                            "regression_outcome": outcome})
+            if outcome != "passed":
                 failed_ids.append(case.case_id)
         return {
             "passed": len(failed_ids) == 0,

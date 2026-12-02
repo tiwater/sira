@@ -1,0 +1,52 @@
+{
+  "image_sha256": "69a25c2c32ccee02368acd45584d77e87c31adbfa061b18e6515d2212ec2b87c",
+  "prompt": "Inspect this overhead simulator RGB at reset. The acquisition target is the white electric toothbrush. Mark the visible outer silhouette of the open cardboard carton, including raised side flaps, as an ordered polygon (4 to 12 vertices in clockwise order). Mark only visible boundaries; if a large section is occluded, abstain. Return JSON with polygon as an array of [x,y] points normalized 0..1000 over the whole image, confidence clear or unclear, and evidence. This is a two-dimensional silhouette; do not infer depth or actuation.",
+  "model": "gpt-6-astra",
+  "elapsed_s": 16.705919942000037,
+  "review": {
+    "polygon": [
+      [
+        503,
+        213
+      ],
+      [
+        550,
+        331
+      ],
+      [
+        506,
+        406
+      ],
+      [
+        506,
+        469
+      ],
+      [
+        375,
+        513
+      ],
+      [
+        347,
+        456
+      ],
+      [
+        286,
+        419
+      ],
+      [
+        275,
+        273
+      ],
+      [
+        333,
+        329
+      ],
+      [
+        466,
+        292
+      ]
+    ],
+    "confidence": "clear",
+    "evidence": "The carton\u2019s visible outer boundary, including both raised side flaps, is unobstructed. Vertices follow the silhouette clockwise."
+  }
+}

@@ -296,10 +296,12 @@ class EdgeHostAdapter:
         """Read GET /edge-scene verbatim; validate clock-domain freshness, cursor continuity, and bindings without inference."""
         url = self._base + self.config.host.scene_path
         scope = self.config.budget.deployment_scope
+        t_req_start_ns = time.monotonic_ns()
         try:
             snapshot = self.transport.get_json(url, self.config.host.timeout_s)
         except TransportError as exc:
             return SceneObservationResult(status="disconnected", evidence_source=scope, detail=str(exc))
+        rtt_ns = max(0, time.monotonic_ns() - t_req_start_ns)
 
         snap_hash = digest(snapshot)
         meta = parse_spatial_snapshot_meta(snapshot)
@@ -366,9 +368,22 @@ class EdgeHostAdapter:
                 **base_meta,
             )
 
-        current_ns = time.time_ns() if now_ns is None else int(now_ns)
-        ref_clock = str(reference_clock_id or "").strip() or LEGACY_WALL_CLOCK_ID
-        ref_ts = ClockTimestamp(clock_id=ref_clock, ns=current_ns) if current_ns > 0 else None
+        if (
+            now_ns is None
+            and reference_clock_id is None
+            and meta.published_at is not None
+            and meta.published_at.clock_id == obs_ts.clock_id
+        ):
+            # Remote host published an observation & publication reference in the same host clock domain;
+            # add local monotonic HTTP round-trip latency conservatively rather than subtracting across NTP-skewed hosts.
+            ref_ts: ClockTimestamp | None = ClockTimestamp(
+                clock_id=meta.published_at.clock_id,
+                ns=meta.published_at.ns + rtt_ns,
+            )
+        else:
+            current_ns = time.time_ns() if now_ns is None else int(now_ns)
+            ref_clock = str(reference_clock_id or "").strip() or LEGACY_WALL_CLOCK_ID
+            ref_ts = ClockTimestamp(clock_id=ref_clock, ns=current_ns) if current_ns > 0 else None
         fresh = evaluate_freshness(obs_ts, ref_ts, self.config.host.max_evidence_age_ms)
 
         if fresh.status == "unknown":

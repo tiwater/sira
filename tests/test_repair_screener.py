@@ -423,3 +423,27 @@ def test_engine_api_repair_screen_endpoint(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_screen_rejects_a_candidate_that_repeats_the_operators_correction(tmp_path, monkeypatch):
+    cfg = _fixture_config()
+    driver = create_host_driver("fixture", cfg)
+    suite = RegressionSuite(tmp_path / "reg.json")
+    assisted = {"task_passed": True, "human_interventions": 1, "evidence_source": "fixture"}
+    case = suite.capture_failure(assisted)
+    original = builtin_reference_policy_source()
+    revised = "# revised\n" + original
+
+    def replay(source, **kwargs):
+        return dict(assisted, human_interventions=int(source.strip() != revised.strip()))
+
+    monkeypatch.setattr(driver, "run_policy_scenario", replay)
+    hypotheses = [RepairHypothesis("again", "still assisted", "diagnosis", "strategy"),
+                  RepairHypothesis("fixed", "unassisted", "diagnosis", "strategy")]
+    report = RepairScreener(tmp_path / "ws", cfg, driver, regression_suite=suite).screen_repair(
+        baseline_source=original, case=case, hypotheses=hypotheses,
+        candidate_sources={"again": original, "fixed": revised}, max_candidates=2)
+    candidates = {c["hypothesis_id"]: c for c in report["candidates"]}
+    assert report["alignment"]["reproduction_status"] == "reproduced_exact"
+    assert "target_failure_not_fixed" in candidates["again"]["rejection_reasons"]
+    assert report["recommended_candidate_id"] == candidates["fixed"]["candidate_id"]

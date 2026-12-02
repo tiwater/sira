@@ -1,0 +1,95 @@
+{
+  "episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+  "method": "Evaluator-only per-finger median world Z of native nonzero-impulse hammer contact points. Contact positions may move on the object. This does not measure its center of mass.",
+  "samples": [
+    {
+      "tick": 978,
+      "height_m": {}
+    },
+    {
+      "tick": 979,
+      "height_m": {
+        "link8": 0.7724881172180176
+      }
+    },
+    {
+      "tick": 980,
+      "height_m": {}
+    },
+    {
+      "tick": 981,
+      "height_m": {
+        "link7": 0.7724429965019226,
+        "link8": 0.7724034786224365
+      }
+    },
+    {
+      "tick": 982,
+      "height_m": {
+        "link8": 0.7724063992500305,
+        "link7": 0.7724155187606812
+      }
+    },
+    {
+      "tick": 983,
+      "height_m": {
+        "link8": 0.7724784016609192,
+        "link7": 0.7724821269512177
+      }
+    },
+    {
+      "tick": 984,
+      "height_m": {
+        "link8": 0.7726250290870667,
+        "link7": 0.7727968990802765
+      }
+    },
+    {
+      "tick": 985,
+      "height_m": {
+        "link8": 0.7741205096244812,
+        "link7": 0.7744752168655396
+      }
+    },
+    {
+      "tick": 986,
+      "height_m": {
+        "link8": 0.7781972885131836,
+        "link7": 0.7786588668823242
+      }
+    },
+    {
+      "tick": 987,
+      "height_m": {
+        "link8": 0.7838453352451324,
+        "link7": 0.7851318418979645
+      }
+    },
+    {
+      "tick": 988,
+      "height_m": {
+        "link8": 0.7923549711704254,
+        "link7": 0.793649822473526
+      }
+    },
+    {
+      "tick": 989,
+      "height_m": {
+        "link8": 0.8020058870315552,
+        "link7": 0.8033018410205841
+      }
+    }
+  ],
+  "continuous_bilateral_endpoint_ticks": 9,
+  "contact_height_change_m": {
+    "link7": 0.0308588445186615,
+    "link8": 0.029602408409118652
+  },
+  "compiled": {
+    "carry_start": 989,
+    "release_start": 1262,
+    "withdrawal_start": 1274,
+    "end": 1414,
+    "design_sha256": "8c04c4d0344ea2c64e3e0d0d983fa884b5855dba72bc0bc48f543c8d390046c4"
+  }
+}

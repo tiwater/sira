@@ -1,0 +1,15 @@
+{
+  "scope": "Paired ESI-v2 selection on the same brush segment, including held motion. Keep all previously qualified car and hammer commands dense, preserve the horizon. Test whether command savings leave enough room for a fourth skill while retaining each object. Compare native success, score, active ticks, unintended contact, and carry contacts against dense and free-motion-only selection. Development layout 11.",
+  "skill_sha256": "752d05e57e4a11e86dce6fe2cdd67c259be78093b3e7fa66ad2cdc7992f6025d",
+  "parent_sha256": "c48f3adbd73978b9298a144e087dd22db95e66a2b076f5472670abf10c7523ad",
+  "protected_source_intervals": [
+    [
+      0,
+      347
+    ],
+    [
+      980,
+      1293
+    ]
+  ]
+}

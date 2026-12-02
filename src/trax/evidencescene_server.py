@@ -7,6 +7,7 @@ import base64
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import threading
 import time
@@ -464,7 +465,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8895, help="Bind port (default 8895)")
     parser.add_argument("--frame-id", default="sim_world", help="Canonical scene coordinate frame ID")
-    parser.add_argument("--sensor-host", default=None, help="Optional calibrated RGB-D & robot kinematics host URL (e.g. http://127.0.0.1:8880)")
+    parser.add_argument("--sensor-host", default=os.environ.get("TRAX_SENSOR_HOST_URL"), help="Optional calibrated RGB-D & robot kinematics host URL (e.g. http://127.0.0.1:8880)")
     parser.add_argument("--voxel-size-m", type=float, default=0.009, help="Surfel fusion voxel size in meters")
     parser.add_argument("--planar-cell-size-m", type=float, default=0.020, help="Persistent planar surface mesh cell size in meters")
     args = parser.parse_args(argv)

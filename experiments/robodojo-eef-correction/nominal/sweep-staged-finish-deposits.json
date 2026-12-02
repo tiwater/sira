@@ -1,0 +1,129 @@
+{
+  "episode": "5291ed3ad3814d02a8aa33c616f00f20",
+  "evidence": "Visible cyan regions in the head camera. Merged regions are recorded as single components; individual cube identity is not inferred. Local image difference around the rim is measured against the scored staging-only parent before the finishing revision.",
+  "rows": [
+    {
+      "tick": 820,
+      "cyan_regions": [
+        {
+          "center": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "area": 124,
+          "signed_distance_px": 7.556367561898062
+        }
+      ]
+    },
+    {
+      "tick": 830,
+      "cyan_regions": [
+        {
+          "center": [
+            352.57307692307694,
+            232.53076923076924
+          ],
+          "area": 260,
+          "signed_distance_px": 4.304078555727014
+        }
+      ]
+    },
+    {
+      "tick": 858,
+      "cyan_regions": [
+        {
+          "center": [
+            355.3605150214592,
+            234.39484978540773
+          ],
+          "area": 233,
+          "signed_distance_px": null
+        }
+      ],
+      "cut_neighborhood_mean_absolute_rgb_difference": 3.993034490506685
+    },
+    {
+      "tick": 865,
+      "cyan_regions": [
+        {
+          "center": [
+            355.2801724137931,
+            234.44827586206895
+          ],
+          "area": 232,
+          "signed_distance_px": null
+        }
+      ],
+      "cut_neighborhood_mean_absolute_rgb_difference": 1.3327715986967756
+    },
+    {
+      "tick": 880,
+      "cyan_regions": [
+        {
+          "center": [
+            351.8360655737705,
+            228.0983606557377
+          ],
+          "area": 61,
+          "signed_distance_px": null
+        }
+      ]
+    },
+    {
+      "tick": 892,
+      "cyan_regions": []
+    },
+    {
+      "tick": 897,
+      "cyan_regions": []
+    },
+    {
+      "tick": 902,
+      "cyan_regions": []
+    },
+    {
+      "tick": 907,
+      "cyan_regions": []
+    },
+    {
+      "tick": 916,
+      "cyan_regions": []
+    },
+    {
+      "tick": 940,
+      "cyan_regions": [
+        {
+          "center": [
+            345.0264317180617,
+            225.55506607929516
+          ],
+          "area": 227,
+          "signed_distance_px": -4.074822587280874
+        }
+      ]
+    },
+    {
+      "tick": 1000,
+      "cyan_regions": [
+        {
+          "center": [
+            346.82959641255604,
+            222.91479820627802
+          ],
+          "area": 223,
+          "signed_distance_px": -1.245279682784285
+        }
+      ]
+    }
+  ],
+  "terminal_region": {
+    "pixel_count": 223,
+    "inside_rim_line_px": 141,
+    "outside_rim_line_px": 82,
+    "signed_range_px": [
+      -8.888209697501855,
+      5.97426337261337
+    ],
+    "interpretation": "Merged cyan image region spans both sides of the projected opening. Neither a per-cube center nor full physical deposit is established."
+  }
+}

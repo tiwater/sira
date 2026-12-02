@@ -1,0 +1,20 @@
+{
+  "episode": "18ecfc776a774bad80e7b64127c85f86",
+  "tick": 692,
+  "end": 882,
+  "shift_xy": [
+    0.007190627544402922,
+    0.11188995659836554
+  ],
+  "projection_height_from_training_grasp": 0.7695359543083309,
+  "peak_weight": 0.9999998222977771,
+  "peak_tick": 736,
+  "rows": [
+    {
+      "scale": 1.0,
+      "accepted": true,
+      "max_joint_step": 0.10680791735649109
+    }
+  ],
+  "evidence": "Recorded observed RGB and proprioception plus frozen nominal commands. The training grasp plane approximates lateral scale. Active-arm IK and continuous self-collision checks are simulator development screens only."
+}

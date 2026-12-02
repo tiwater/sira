@@ -1,0 +1,15 @@
+{
+  "scope": "Native simulator development, Pack layout 11, one fresh reset per condition.",
+  "skill": "pack-layout11-car-then-hammer-alternative-deposit.npz",
+  "sha256": "81213e007306d3501f40a9c1e175c85e6efcdd0584f1c9f58fe442eaefc59aae",
+  "selectors": [
+    "esi-v2",
+    "dense"
+  ],
+  "native_tick_limit": 1300,
+  "source_commands": 1414,
+  "finish_at_rest": true,
+  "model_calls": 0,
+  "comparison": "Native terminal score and success for the same frozen skill. Inspect acknowledged source-frame boundaries, hammer retention during carry, release and settled orientation, and whether the previously scored car remains in place. Source frames past the native horizon receive no credit.",
+  "baseline": "Previously observed car-only rotated deposit scored 10/100. A second object contribution requires native score and terminal scene evidence."
+}

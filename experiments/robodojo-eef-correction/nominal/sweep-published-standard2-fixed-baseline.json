@@ -1,0 +1,132 @@
+{
+  "evidence_source": "native simulator",
+  "split": "published_panel",
+  "evaluation_case": {
+    "panel_id": "trax_primary_sweep_blocks_published20",
+    "panel_sha256": "aac3af75a544cfcec9ba690fade3a1fc21169ceda78768f9b3300d7f7024674a",
+    "case_id": "sweep_blocks__standard__g0__l2__pseed0",
+    "task": "sweep_blocks",
+    "runtime_task": "sweep_blocks",
+    "variant": "standard",
+    "eval_seed": 0,
+    "layout_id": 2,
+    "reset_seed": 2,
+    "simulator_initial_seed": 0,
+    "policy_rng_seed": 0,
+    "layout_sha256": "b81b50e5aa444a4d8af3e2f24d122d6b1a3fc0cf0fec8f3ac0241317a1aae942"
+  },
+  "reset_record": {
+    "layout_sha256": "b81b50e5aa444a4d8af3e2f24d122d6b1a3fc0cf0fec8f3ac0241317a1aae942",
+    "initial_observation": {
+      "cam_high": {
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "523d46a81bc74bd6b9bf5a233b643569d72b6fff4b5ff0713065dec40312302a"
+      },
+      "cam_left_wrist": {
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ed9d744d0b36374a56eac107db0da5b259d65a49c763e62f30cd9a5a4fd5d84e"
+      },
+      "cam_right_wrist": {
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ee109828fb22f339ac045f5097a9f80f027d2079bc001e5187467d7b0a9c6997"
+      },
+      "states": {
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "sha256": "ddfcc0b5d73e70d6e59d8a55e360cc1973e22ac06e59c3b280c89b285dfaea40"
+      },
+      "eef_positions": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "e7cbb986a51583043ceef3b4b433963b4498034a810cd3d945e0eefcb7cc4943"
+      },
+      "eef_quaternions_wxyz": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "90e4a2607e97c483e40025f62b7eb4e04f0847029223dd22e87da85ea82b9899"
+      },
+      "instruction": {
+        "shape": [],
+        "dtype": "<U92",
+        "sha256": "9e5f4948415d7eb4982f5d4d3e5741a76ac7f27ebd6b0b5c3b8654c7f453c3e1"
+      },
+      "remaining_steps": {
+        "shape": [],
+        "dtype": "int64",
+        "sha256": "921ac7f259f864606624eb7fc29124712ff65b425e9500a35dd32b71ddb9332c"
+      },
+      "finger_positions_available": {
+        "shape": [],
+        "dtype": "bool",
+        "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "finger_positions_m": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "7b128ce7bbc77404ccf942e9207a34b77bd1b324ea29804f9751b0baf8812868"
+      },
+      "finger_positions_step_id": {
+        "shape": [],
+        "dtype": "int64",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "gripper_contact_valid": {
+        "shape": [],
+        "dtype": "bool",
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "gripper_contact_step_id": {
+        "shape": [],
+        "dtype": "int64",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      }
+    }
+  },
+  "valid_for_official_success_rate": true,
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "sweep_blocks",
+  "layout": 2,
+  "episode_id": "69c4a7a6048a403e96f5734857e7cdc5",
+  "mode": "first",
+  "chosen_source": "bce5edd0c62c71c674c5b93b137f8feee03af7399480aa738d583c62e4f5f033",
+  "prefix_sha256": "71ccd7b5b3fd4cb9a83a87f25469ddc21fae6c8e12c9f0162e5e38e06b1a24c7",
+  "bank_sha256": "d77ea3109c62abd153330c47f7db61d0a4fa6506ad826d2c11ac68dd378f9bb1",
+  "contact_registration": null,
+  "model_calls": 0,
+  "native_ticks": 1000,
+  "active_skill_ticks": 431,
+  "stationary_ticks": 569,
+  "disposition": "terminal",
+  "wall_seconds": 202.51571969297947,
+  "native_horizon": 1000,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

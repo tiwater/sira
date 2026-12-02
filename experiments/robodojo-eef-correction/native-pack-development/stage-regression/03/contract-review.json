@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "contract_sha256": "aa115705d9b86aa785538b28289db6788e9bf45f9e3480e26a6978da0a23cb2a",
+  "reference_sha256": "7a323ad9216a52276d118ce49782cd132a5985db9e46fd2cafa7de221fdb0baa",
+  "observation_sha256": "532143f04f5c6f0b66a67e47685b8e8adb586a4ce93fb1e6d07dd6008542bcf7",
+  "verdict": {
+    "object": "White electric toothbrush",
+    "training_release_location": "On the tabletop to the right of the open cardboard box, outside it.",
+    "held_at_lift": "no",
+    "staged_after_release": "unclear",
+    "evidence": "At the measured lift, the replay toothbrush remains on the tabletop beside the fingers while the hand moves away; it does not follow the hand. Later views show it outside the box near its lower-right area, but do not clearly establish the demonstrated release position to the right of the box."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "scope": "Offline review of simulator demonstration and post-placement RGB. Same two-stage full-frame and model crop procedure for all three views. No model control actions.",
+  "cases": [
+    "donor",
+    "layout11"
+  ],
+  "inputs": [
+    {
+      "case": "layout11",
+      "episode": "1ad70027be4645bb881435af844cbc47",
+      "tick": 1293
+    }
+  ],
+  "donor": "episode_0000004.hdf5",
+  "donor_tick": 715,
+  "prompt": "For each overhead simulator RGB, locate the sneaker. Give bbox [left,top,right,bottom] around its visible part, base [x,y] at the center of the foremost visible edge of the toe cap, and neck [x,y] at the midpoint of the first pair of lace eyelets nearest the toe. Use the same physical features across images. Look for the wide rounded toe opposite the narrower heel collar. Use normalized 0..1000 coordinates. If a feature is occluded or you cannot distinguish toe from heel, return null for that feature and confidence unclear. Include evidence, especially any obstruction. Return one JSON object per image in input order in an array, with bbox, base, neck, confidence, evidence.",
+  "model": "gpt-6-astra",
+  "full": {
+    "stage": "full",
+    "sha256": [
+      "1f035074ce236450a86dbebeb1af053417d8ded51508ebdff372c2a59cb3f688",
+      "86b6ca37f9a149bb4ccddff3a6cab83a6238fd6c6ee838e5ed71afa456104e84"
+    ],
+    "elapsed_s": 30.588383959000566,
+    "rows": [
+      {
+        "bbox": [
+          245,
+          375,
+          320,
+          531
+        ],
+        "base": [
+          269,
+          522
+        ],
+        "neck": [
+          277,
+          464
+        ],
+        "confidence": "high",
+        "evidence": "Sneaker is unobstructed left of the box. The wide rounded toe points downward; the narrower heel collar is at the top. Neck marks the lowest lace-eyelet pair nearest the toe."
+      },
+      {
+        "bbox": [
+          625,
+          396,
+          720,
+          498
+        ],
+        "base": [
+          712,
+          408
+        ],
+        "neck": [
+          683,
+          436
+        ],
+        "confidence": "medium",
+        "evidence": "Sneaker protrudes from behind the box's right flap. The rounded toe points upper-right; the heel and much of the shoe are occluded. The toe-side eyelet pair is visible but small, making neck placement approximate."
+      }
+    ]
+  },
+  "crops": {
+    "donor": [
+      144,
+      161,
+      217,
+      274
+    ],
+    "layout11": [
+      384,
+      177,
+      476,
+      252
+    ]
+  },
+  "refined": {
+    "stage": "automatic-crop",
+    "sha256": [
+      "f879c4feeb39b5972239f94bfaf5eb1f23d9181289c1c14a23c7cad5617e8035",
+      "092b2dbb990c0fe8dc36a6a5a272dbf922db3b1066187e8b92bf6f47b4e8deb2"
+    ],
+    "elapsed_s": 17.999114468999323,
+    "rows": [
+      {
+        "bbox": [
+          178,
+          168,
+          822,
+          832
+        ],
+        "base": [
+          370,
+          805
+        ],
+        "neck": [
+          418,
+          582
+        ],
+        "confidence": "medium",
+        "evidence": "Sneaker is fully visible. The wide rounded toe points toward the lower left; the narrower open heel collar is at the top. Neck marks the toe-most lace-eyelet pair."
+      },
+      {
+        "bbox": [
+          304,
+          187,
+          837,
+          827
+        ],
+        "base": [
+          810,
+          293
+        ],
+        "neck": [
+          639,
+          427
+        ],
+        "confidence": "medium",
+        "evidence": "The wide rounded toe points toward the upper right. A beige vertical obstruction hides the heel collar and much of the rear shoe. The toe edge and toe-most lace-eyelet pair remain visible, though the eyelets are small."
+      }
+    ]
+  }
+}

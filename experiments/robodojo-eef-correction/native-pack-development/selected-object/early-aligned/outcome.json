@@ -1,0 +1,47 @@
+{
+  "trace_sha256": "9260ed2ce93f039df7a078cc0c7321f39a3357e66d07685ea1c6626b6d71d39a",
+  "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+  "task": "pack_objects_into_box",
+  "layout": 10,
+  "skill_sha256": "72b682713e232c992115b2192fdcbc4963d2209a467a97f37548ff1b28365700",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 184,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_motion": {
+    "status": "arrival_not_reached",
+    "final_errors": {
+      "left": {
+        "position_m": 1.0743923027194645e-07,
+        "angle_rad": 5.10456439670672e-07
+      },
+      "right": {
+        "position_m": 0.00515310846955456,
+        "angle_rad": 0.013220090333385002
+      }
+    },
+    "executed_steps": 2
+  },
+  "disposition": {
+    "abstain": true,
+    "reason": "Host reported arrival_not_reached after the previous EEF command"
+  }
+}

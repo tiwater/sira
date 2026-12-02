@@ -130,7 +130,7 @@ class TrialRecord:
     duplicate_non_idempotent: bool = False
     unknown_events_observed: int = 0
     queried_after_unknown: bool = True
-    human_interventions: int = 0
+    human_interventions: int | None = 0
     delivery_error_mm: float | None = None
     failure_detail: str = ""
     needs_clarification: ClarificationRequest | None = None
@@ -175,7 +175,7 @@ class TrialRecord:
             duplicate_non_idempotent=bool(data.get("duplicate_non_idempotent", False)),
             unknown_events_observed=int(data.get("unknown_events_observed", 0)),
             queried_after_unknown=bool(data.get("queried_after_unknown", True)),
-            human_interventions=int(data.get("human_interventions", 0)),
+            human_interventions=None if data.get("human_interventions", 0) is None else int(data.get("human_interventions", 0)),
             delivery_error_mm=data.get("delivery_error_mm"),
             failure_detail=str(data.get("failure_detail", "")),
             needs_clarification=ClarificationRequest.from_dict(clar_raw) if clar_raw else None,
@@ -503,12 +503,14 @@ class DevelopmentLoop:
                         "candidate_id": candidate_id,
                         "trials": [t.to_dict() for t in iter_trials],
                     }
-                scen_dict = reg_case.scenario.to_dict()
+                scen_dict = reg_case.to_scenario_dict()
                 regression_driver.reset_scenario(scen_dict)
                 cmd_id = f"dev-reg-{candidate_id}-{reg_case.case_id}-{time.time_ns()}"
                 res = regression_driver.run_policy_scenario(source, command_id=cmd_id, scenario=scen_dict)
                 trial_id = f"trial_{len(self.state['trials']) + 1:03d}"
-                passed_reg = bool(res.get("task_passed", False))
+                outcome = reg_case.replay_outcome(res)
+                passed_reg = outcome == "passed"
+                count = res.get("human_interventions")
                 reg_trial = TrialRecord(
                     trial_id=trial_id,
                     candidate_id=candidate_id,
@@ -521,11 +523,11 @@ class DevelopmentLoop:
                     duplicate_non_idempotent=bool(res.get("duplicate_non_idempotent", False)),
                     unknown_events_observed=int(res.get("unknown_events_observed", 0)),
                     queried_after_unknown=bool(res.get("queried_after_unknown", True)),
-                    human_interventions=int(res.get("human_interventions", 0)),
+                    human_interventions=count if type(count) is int and count >= 0 else None,
                     delivery_error_mm=(res.get("oracle_post_run") or {}).get("delivery_error_mm"),
                     failure_detail=""
                     if passed_reg
-                    else f"Regression case {reg_case.case_id} ({reg_case.scenario.label}) failed: {res.get('detail', '')}",
+                    else f"Regression case {reg_case.case_id} ({reg_case.scenario.label}): {outcome}. {res.get('detail', '')}",
                 )
                 self.state["budget_used"]["trials"] += 1
                 self.state["budget_used"]["wall_s"] = round(

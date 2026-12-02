@@ -1,0 +1,40 @@
+{
+  "layout": 11,
+  "skill_sha256": "674ad169531f8a84a4dfff8e771ee3e985ab95ba2228e48d70fec1e614113dce",
+  "regions": [
+    [
+      269,
+      241,
+      15,
+      15
+    ],
+    [
+      373,
+      241,
+      15,
+      15
+    ],
+    [
+      367,
+      169,
+      15,
+      15
+    ],
+    [
+      275,
+      168,
+      15,
+      15
+    ]
+  ],
+  "channel_delta": 20,
+  "changed_fraction": 0.01,
+  "changed_regions": 3,
+  "consecutive": 3,
+  "reference_tick": 1098,
+  "review_interval": [
+    1165,
+    1242
+  ],
+  "scope": "Development replay of frozen native actions. Acquire reference after three deposits; inspect each tick from carry onset through the last tick before opening. A stale view yields dispatch. No corrective actuation."
+}

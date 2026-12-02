@@ -1,0 +1,42 @@
+{
+  "evidence": "Retrospective independently calibrated wrist views; training grasp height prior; no contact force or live scene poses supplied to matching.",
+  "episode": "4a0642db094a4e43b1d0f226a18ba9a0",
+  "rows": [
+    {
+      "frame": 18,
+      "hit": {
+        "pixel": [
+          329.85378258820464,
+          215.73038004275887
+        ],
+        "world_yaw_rad": -2.641434847434456,
+        "score": 0.8126836011750476,
+        "mask_iou": 0.8126836011750476,
+        "end_contrast": [
+          23.325854575396765,
+          12.794987833808303
+        ],
+        "initial": {
+          "pixel": [
+            319.29410552978516,
+            210.37697219848633
+          ],
+          "source": "detector"
+        }
+      },
+      "delta_from_head_mm": [
+        11.329051372918647,
+        -20.978257997590706
+      ],
+      "yaw_delta_deg": -2.5700739738683143
+    },
+    {
+      "frame": 25,
+      "abstain": "truncated detection"
+    },
+    {
+      "frame": 34,
+      "abstain": "truncated detection"
+    }
+  ]
+}

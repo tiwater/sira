@@ -1,0 +1,86 @@
+[
+  {
+    "episode_id": "659ae54356fe4f89b4fc6773a601635f",
+    "task": "sweep_blocks",
+    "layout": 10,
+    "preset": "dense",
+    "source_frames": 300,
+    "prefix_sha256": "c17f39b57bf1cd729b308c61f49414ecb8cde18a83af842670786cc849fcec53",
+    "source_episode": "e7537c86dfe640f6a21d309dafad8798",
+    "selection_config": null,
+    "model_calls": 0,
+    "evidence_source": "native simulator development",
+    "native_ticks": 300,
+    "loop_wall_seconds": 65.74590608300059,
+    "snapshots": [
+      {
+        "native_tick": 64,
+        "source_tick": 64
+      },
+      {
+        "native_tick": 185,
+        "source_tick": 185
+      },
+      {
+        "native_tick": 218,
+        "source_tick": 218
+      },
+      {
+        "native_tick": 300,
+        "source_tick": 300
+      }
+    ],
+    "native_verdict": {
+      "native_success": null,
+      "raw_native_score": null,
+      "native_score_100": null
+    }
+  },
+  {
+    "episode_id": "a6c582785ed1479eaa6522c1b06ea6dd",
+    "task": "sweep_blocks",
+    "layout": 10,
+    "preset": "esi-v2",
+    "source_frames": 300,
+    "prefix_sha256": "c17f39b57bf1cd729b308c61f49414ecb8cde18a83af842670786cc849fcec53",
+    "source_episode": "e7537c86dfe640f6a21d309dafad8798",
+    "selection_config": {
+      "position_error_m": 0.002,
+      "rotation_error_rad": 0.02,
+      "max_skipped": 3,
+      "max_joint_jump_rad": 0.15,
+      "gripper_epsilon": 0.005,
+      "gripper_guard": 1,
+      "closing_hold_ticks": 15,
+      "gripper_reconstruction_error": 0.002,
+      "max_gripper_jump": 0.01
+    },
+    "model_calls": 0,
+    "evidence_source": "native simulator development",
+    "native_ticks": 202,
+    "loop_wall_seconds": 45.17001796202385,
+    "snapshots": [
+      {
+        "native_tick": 54,
+        "source_tick": 64
+      },
+      {
+        "native_tick": 132,
+        "source_tick": 185
+      },
+      {
+        "native_tick": 153,
+        "source_tick": 218
+      },
+      {
+        "native_tick": 202,
+        "source_tick": 300
+      }
+    ],
+    "native_verdict": {
+      "native_success": null,
+      "raw_native_score": null,
+      "native_score_100": null
+    }
+  }
+]

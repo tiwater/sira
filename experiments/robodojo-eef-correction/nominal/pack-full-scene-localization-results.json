@@ -1,0 +1,125 @@
+[
+  {
+    "case": "training-2",
+    "frame_size": [
+      640,
+      480
+    ],
+    "crop": [
+      175,
+      181,
+      233,
+      287
+    ],
+    "reference": {
+      "head": [
+        508,
+        750
+      ],
+      "handle_end": [
+        505,
+        427
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head meets the yellow neck near the lower center; the free handle end is at the top."
+    },
+    "reference_crop": [
+      131,
+      127,
+      273,
+      304
+    ],
+    "errors_px": {
+      "direct": {
+        "head": 1.4524035251953726,
+        "handle_end": 0.49134611019116753
+      },
+      "refined": {
+        "head": 0.7440698891905033,
+        "handle_end": 0.6299245986624153
+      }
+    }
+  },
+  {
+    "case": "training-8",
+    "frame_size": [
+      640,
+      480
+    ],
+    "crop": [
+      92,
+      191,
+      198,
+      264
+    ],
+    "reference": {
+      "head": [
+        298,
+        650
+      ],
+      "handle_end": [
+        735,
+        331
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head is at lower left; the wooden handle extends toward the upper right to a visible free end."
+    },
+    "reference_crop": [
+      80,
+      175,
+      210,
+      270
+    ],
+    "errors_px": {
+      "direct": {
+        "head": 1.7941293152947309,
+        "handle_end": 0.47468410548490153
+      },
+      "refined": {
+        "head": 1.9264155834087202,
+        "handle_end": 0.18928285712128073
+      }
+    }
+  },
+  {
+    "case": "development",
+    "frame_size": [
+      640,
+      480
+    ],
+    "crop": [
+      459,
+      169,
+      565,
+      250
+    ],
+    "reference": {
+      "head": [
+        597,
+        658
+      ],
+      "handle_end": [
+        261,
+        367
+      ],
+      "confidence": "clear",
+      "evidence": "Metal head is at the lower-right end of the diagonal wooden handle; the free handle end is upper-left."
+    },
+    "reference_crop": [
+      440,
+      139,
+      602,
+      270
+    ],
+    "errors_px": {
+      "direct": {
+        "head": 1.836703568897251,
+        "handle_end": 1.0095211736263965
+      },
+      "refined": {
+        "head": 0.3217343624793082,
+        "handle_end": 0.9209131337970993
+      }
+    }
+  }
+]

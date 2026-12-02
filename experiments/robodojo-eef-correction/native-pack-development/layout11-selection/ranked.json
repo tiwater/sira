@@ -1,0 +1,806 @@
+{
+  "reset_fingertip_pixels": {
+    "left": [
+      124.92191150407174,
+      244.48709958934757
+    ],
+    "right": [
+      515.6320455575013,
+      244.48709958934757
+    ]
+  },
+  "candidates": [
+    {
+      "episode": 12,
+      "arm": "right",
+      "tick": 58,
+      "pixel": [
+        481.6859005822502,
+        282.4790615448207
+      ],
+      "source_sha256": "544d354877604da7868483231b1591ac4f6263d6cf097f7368887a856b4d1173",
+      "match": {
+        "score": 0.7607260346412659,
+        "pixel": [
+          482,
+          282
+        ],
+        "angle": 0
+      },
+      "reach_px": {
+        "left": 359.0431436208265,
+        "right": 50.38186365748465
+      },
+      "nearest_arm": "right",
+      "shift_px": 0.5728511219826197
+    },
+    {
+      "episode": 40,
+      "arm": "left",
+      "tick": 43,
+      "pixel": [
+        316.02263101877884,
+        176.83154051384653
+      ],
+      "source_sha256": "3c87a8f6352b9a58a5b00a5b1e6292661c4738f5633352f602cadeace01435aa",
+      "match": {
+        "score": 0.7847323417663574,
+        "pixel": [
+          297,
+          174
+        ],
+        "angle": 180
+      },
+      "reach_px": {
+        "left": 185.95510143292955,
+        "right": 229.71374045358266
+      },
+      "nearest_arm": "left",
+      "shift_px": 19.23221548751368
+    },
+    {
+      "episode": 84,
+      "arm": "left",
+      "tick": 233,
+      "pixel": [
+        179.88972255785592,
+        151.323397540485
+      ],
+      "source_sha256": "3aadec04dfe796f4e93f0c1795023fea73886778a63826011ced1450fd43f444",
+      "match": {
+        "score": 0.8192886710166931,
+        "pixel": [
+          195,
+          177
+        ],
+        "angle": 45
+      },
+      "reach_px": {
+        "left": 97.29052933469767,
+        "right": 327.65746939352704
+      },
+      "nearest_arm": "left",
+      "shift_px": 29.79275747967181
+    },
+    {
+      "episode": 92,
+      "arm": "right",
+      "tick": 62,
+      "pixel": [
+        352.0360024200188,
+        212.37369180138225
+      ],
+      "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+      "match": {
+        "score": 0.5383195281028748,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      },
+      "reach_px": {
+        "left": 314.532395105036,
+        "right": 92.20798830850767
+      },
+      "nearest_arm": "right",
+      "shift_px": 85.18542073390383
+    },
+    {
+      "episode": 44,
+      "arm": "left",
+      "tick": 50,
+      "pixel": [
+        302.4526425650472,
+        176.21005315090534
+      ],
+      "source_sha256": "4ee9b71dd2766ce81a887c029fd63cffb6f5a4a8405872bafd2c09e8a05a5b8d",
+      "match": {
+        "score": 0.8633448481559753,
+        "pixel": [
+          213,
+          181
+        ],
+        "angle": 45
+      },
+      "reach_px": {
+        "left": 108.5742210995055,
+        "right": 309.21960935973203
+      },
+      "nearest_arm": "left",
+      "shift_px": 89.58079511082298
+    },
+    {
+      "episode": 5,
+      "arm": "right",
+      "tick": 65,
+      "pixel": [
+        412.0026981517418,
+        214.14169709192055
+      ],
+      "source_sha256": "f555e826b9dd1318cd53459e984667b7275dabc1a938ff77a7a7f189aa4151a0",
+      "match": {
+        "score": 0.7545047402381897,
+        "pixel": [
+          502,
+          196
+        ],
+        "angle": 60
+      },
+      "reach_px": {
+        "left": 380.1826977261464,
+        "right": 50.3669682695822
+      },
+      "nearest_arm": "right",
+      "shift_px": 91.80760052055328
+    },
+    {
+      "episode": 3,
+      "arm": "right",
+      "tick": 41,
+      "pixel": [
+        417.8743692164131,
+        248.09488151107027
+      ],
+      "source_sha256": "a074d81db190d609f25b7acecab9e3c9825c44a79c6fff29d0feefd37007f18b",
+      "match": {
+        "score": 0.671180009841919,
+        "pixel": [
+          503,
+          202
+        ],
+        "angle": 60
+      },
+      "reach_px": {
+        "left": 380.45787497730953,
+        "right": 44.325187043958735
+      },
+      "nearest_arm": "right",
+      "shift_px": 96.8044994709604
+    },
+    {
+      "episode": 20,
+      "arm": "right",
+      "tick": 46,
+      "pixel": [
+        427.70406070276084,
+        216.45564902738778
+      ],
+      "source_sha256": "42a110de84f8820ab0e1f62f4f795415c910ac3a169e3a65c6314827200df14c",
+      "match": {
+        "score": 0.8010916113853455,
+        "pixel": [
+          337,
+          173
+        ],
+        "angle": 90
+      },
+      "reach_px": {
+        "left": 223.80241515181214,
+        "right": 192.40533544513397
+      },
+      "nearest_arm": "right",
+      "shift_px": 100.57643889282237
+    },
+    {
+      "episode": 72,
+      "arm": "right",
+      "tick": 126,
+      "pixel": [
+        443.90900223530525,
+        148.5169470378914
+      ],
+      "source_sha256": "e3d42a336c0752b398cc032e4ee4d76d57007a8941a8f8a4f6884d8d1e2fc09c",
+      "match": {
+        "score": 0.9811686277389526,
+        "pixel": [
+          326,
+          152
+        ],
+        "angle": 345
+      },
+      "reach_px": {
+        "left": 221.32840139400602,
+        "right": 210.98382945802305
+      },
+      "nearest_arm": "right",
+      "shift_px": 117.96043602014224
+    },
+    {
+      "episode": 28,
+      "arm": "left",
+      "tick": 41,
+      "pixel": [
+        136.62823064660142,
+        165.21722502288378
+      ],
+      "source_sha256": "260df77d17457017d4bec19986bf0299b6da4f1aa5a7121b3ba4a2b1a902ca89",
+      "match": {
+        "score": 0.9311596155166626,
+        "pixel": [
+          260,
+          159
+        ],
+        "angle": 120
+      },
+      "reach_px": {
+        "left": 159.85660508065612,
+        "right": 269.54737415176476
+      },
+      "nearest_arm": "left",
+      "shift_px": 123.52832614576039
+    },
+    {
+      "episode": 9,
+      "arm": "right",
+      "tick": 72,
+      "pixel": [
+        384.7865208426969,
+        293.29780176925703
+      ],
+      "source_sha256": "d01fc34c31b461922c7bbb12df5413986ecfc1b2c5a67736de43cf4bdacbc2f9",
+      "match": {
+        "score": 0.6022781133651733,
+        "pixel": [
+          404,
+          432
+        ],
+        "angle": 195
+      },
+      "reach_px": {
+        "left": 336.2226454285261,
+        "right": 218.2264910953006
+      },
+      "nearest_arm": "right",
+      "shift_px": 140.02663166472453
+    },
+    {
+      "episode": 64,
+      "arm": "left",
+      "tick": 78,
+      "pixel": [
+        273.0579946366256,
+        274.92418764318086
+      ],
+      "source_sha256": "8ea624370165b6c41563731104fde464df094510b7e0c5a8e2ba0fdef16e02ca",
+      "match": {
+        "score": 0.7032060623168945,
+        "pixel": [
+          130,
+          233
+        ],
+        "angle": 345
+      },
+      "reach_px": {
+        "left": 12.559476093693872,
+        "right": 385.8030948785123
+      },
+      "nearest_arm": "left",
+      "shift_px": 149.0745697260047
+    },
+    {
+      "episode": 6,
+      "arm": "right",
+      "tick": 46,
+      "pixel": [
+        312.0652336728462,
+        273.084380082535
+      ],
+      "source_sha256": "ddf29c681037a57d72734bd060f78455d9cd896ab602c793ea4f72e81f37c727",
+      "match": {
+        "score": 0.7445101737976074,
+        "pixel": [
+          435,
+          187
+        ],
+        "angle": 45
+      },
+      "reach_px": {
+        "left": 315.3619945150085,
+        "right": 99.02673068410637
+      },
+      "nearest_arm": "right",
+      "shift_px": 150.07823715018196
+    },
+    {
+      "episode": 36,
+      "arm": "right",
+      "tick": 41,
+      "pixel": [
+        326.26394105422304,
+        217.01585974724927
+      ],
+      "source_sha256": "eb423fbdb0d6792ce2eb33eb2181b4d17bb7f0add18bdecaefefa998a75712c2",
+      "match": {
+        "score": 0.8730173707008362,
+        "pixel": [
+          505,
+          197
+        ],
+        "angle": 15
+      },
+      "reach_px": {
+        "left": 383.0331290921547,
+        "right": 48.66276831567844
+      },
+      "nearest_arm": "right",
+      "shift_px": 179.85331080880832
+    },
+    {
+      "episode": 48,
+      "arm": "left",
+      "tick": 37,
+      "pixel": [
+        238.33779947062794,
+        269.5239090775377
+      ],
+      "source_sha256": "e09fc8be69215545c9d487b43ad1fa7b1e76dfeba63da327962b2574a753d9d3",
+      "match": {
+        "score": 0.6281293630599976,
+        "pixel": [
+          219,
+          77
+        ],
+        "angle": 285
+      },
+      "reach_px": {
+        "left": 192.10053426240057,
+        "right": 340.6501122566666
+      },
+      "nearest_arm": "left",
+      "shift_px": 193.4926511650048
+    },
+    {
+      "episode": 32,
+      "arm": "right",
+      "tick": 70,
+      "pixel": [
+        312.8297400651257,
+        285.84809896467647
+      ],
+      "source_sha256": "0db3771d2d2ead26e3b0f3758b999847a83d67ece84931c41255edb728caef7b",
+      "match": {
+        "score": 0.8796548247337341,
+        "pixel": [
+          495,
+          203
+        ],
+        "angle": 90
+      },
+      "reach_px": {
+        "left": 372.3962553747507,
+        "right": 46.334228559707924
+      },
+      "nearest_arm": "right",
+      "shift_px": 200.124489023209
+    },
+    {
+      "episode": 52,
+      "arm": "right",
+      "tick": 195,
+      "pixel": [
+        531.8728277940814,
+        145.45662778586376
+      ],
+      "source_sha256": "1d24474f354d247e609f977060281a5d6b779c5f979b2122ef01af5e83981be1",
+      "match": {
+        "score": 0.9793661832809448,
+        "pixel": [
+          323,
+          154
+        ],
+        "angle": 165
+      },
+      "reach_px": {
+        "left": 217.76786800236002,
+        "right": 212.826267569959
+      },
+      "nearest_arm": "right",
+      "shift_px": 209.04747642457988
+    },
+    {
+      "episode": 60,
+      "arm": "left",
+      "tick": 34,
+      "pixel": [
+        289.6913064316466,
+        216.46527366501772
+      ],
+      "source_sha256": "2af9d6002656727c768ba66129ce69534111019471ae4f7f47daffb778dfe82f",
+      "match": {
+        "score": 0.812637448310852,
+        "pixel": [
+          90,
+          97
+        ],
+        "angle": 120
+      },
+      "reach_px": {
+        "left": 151.56511619886794,
+        "right": 450.4609669557852
+      },
+      "nearest_arm": "left",
+      "shift_px": 232.69845181314668
+    },
+    {
+      "episode": 16,
+      "arm": "left",
+      "tick": 80,
+      "pixel": [
+        305.4787838612978,
+        257.4218341310838
+      ],
+      "source_sha256": "6f1531cfac293531256f895727501023fea072505783e65190e14f674416aca0",
+      "match": {
+        "score": 0.7641475200653076,
+        "pixel": [
+          86,
+          150
+        ],
+        "angle": 75
+      },
+      "reach_px": {
+        "left": 102.18966280372041,
+        "right": 439.89942777722524
+      },
+      "nearest_arm": "left",
+      "shift_px": 244.35708914070892
+    },
+    {
+      "episode": 68,
+      "arm": "left",
+      "tick": 42,
+      "pixel": [
+        362.5071743401932,
+        201.71845607648788
+      ],
+      "source_sha256": "d6d07a0a877a71e8b14d953011708bffb2c790bcc7410f395bb567640dba068f",
+      "match": {
+        "score": 0.7700678706169128,
+        "pixel": [
+          112,
+          174
+        ],
+        "angle": 165
+      },
+      "reach_px": {
+        "left": 71.66175413313341,
+        "right": 409.74047811932303
+      },
+      "nearest_arm": "left",
+      "shift_px": 252.03602362196588
+    },
+    {
+      "episode": 96,
+      "arm": "right",
+      "tick": 33,
+      "pixel": [
+        337.1694089365018,
+        164.09014350752318
+      ],
+      "source_sha256": "d7684a02dd2db6a05d8c2a0a228cffc92761324a87cc45cb77fb98fdce54eb7f",
+      "match": {
+        "score": 0.9686887264251709,
+        "pixel": [
+          279,
+          185
+        ],
+        "angle": 285
+      },
+      "reach_px": {
+        "left": 165.16286620215834,
+        "right": 243.99475404664
+      },
+      "nearest_arm": "left",
+      "shift_px": 61.813447036692175
+    },
+    {
+      "episode": 8,
+      "arm": "right",
+      "tick": 43,
+      "pixel": [
+        412.6966656998151,
+        162.6378797870262
+      ],
+      "source_sha256": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+      "match": {
+        "score": 0.9784377813339233,
+        "pixel": [
+          269,
+          194
+        ],
+        "angle": 75
+      },
+      "reach_px": {
+        "left": 152.66775301151594,
+        "right": 251.74652553872934
+      },
+      "nearest_arm": "left",
+      "shift_px": 147.07927902154486
+    },
+    {
+      "episode": 56,
+      "arm": "right",
+      "tick": 40,
+      "pixel": [
+        437.1835269097109,
+        147.8468097531233
+      ],
+      "source_sha256": "b901dcb65214b577749ddfe46345bf8f399a175a5381d320d3706665f13de591",
+      "match": {
+        "score": 0.97481769323349,
+        "pixel": [
+          253,
+          205
+        ],
+        "angle": 330
+      },
+      "reach_px": {
+        "left": 134.0269666401127,
+        "right": 265.5839272013585
+      },
+      "nearest_arm": "left",
+      "shift_px": 192.84724198260105
+    },
+    {
+      "episode": 7,
+      "arm": "left",
+      "tick": 76,
+      "pixel": [
+        295.64882387440474,
+        271.26814160754145
+      ],
+      "source_sha256": "16ada3d128c260b088c3baf6c1817c07d283674708be98b0427632c85871eb6d",
+      "match": {
+        "score": 0.6978898644447327,
+        "pixel": [
+          497,
+          197
+        ],
+        "angle": 60
+      },
+      "reach_px": {
+        "left": 375.0961590928284,
+        "right": 51.01154525267215
+      },
+      "nearest_arm": "right",
+      "shift_px": 214.61139994184444
+    },
+    {
+      "episode": 24,
+      "arm": "right",
+      "tick": 30,
+      "pixel": [
+        433.88640151227554,
+        292.3969778528787
+      ],
+      "source_sha256": "cf55e5003020dd0aa3158c0fc36615ad1d3bfd32e5d53eb822dcc995e56ec39e",
+      "match": {
+        "score": 0.8686848878860474,
+        "pixel": [
+          306,
+          117
+        ],
+        "angle": 105
+      },
+      "reach_px": {
+        "left": 221.45481411575466,
+        "right": 245.3539383957929
+      },
+      "nearest_arm": "left",
+      "shift_px": 217.06918604832464
+    },
+    {
+      "episode": 2,
+      "arm": "right",
+      "tick": 133,
+      "pixel": [
+        504.3846344593717,
+        174.3053139080007
+      ],
+      "source_sha256": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+      "match": {
+        "score": 0.9755235314369202,
+        "pixel": [
+          254,
+          208
+        ],
+        "angle": 120
+      },
+      "reach_px": {
+        "left": 134.13598087838196,
+        "right": 264.1640318041906
+      },
+      "nearest_arm": "left",
+      "shift_px": 252.64163759006857
+    },
+    {
+      "episode": 80,
+      "arm": "right",
+      "tick": 48,
+      "pixel": [
+        380.91503891924145,
+        287.30114312406613
+      ],
+      "source_sha256": "12f7cec112d3e506a5b12c290a5061003144289912907e4e113b7599929a197c",
+      "match": {
+        "score": 0.7983531355857849,
+        "pixel": [
+          130,
+          244
+        ],
+        "angle": 180
+      },
+      "reach_px": {
+        "left": 5.10139674818784,
+        "right": 385.6323531900205
+      },
+      "nearest_arm": "left",
+      "shift_px": 254.62393004526365
+    },
+    {
+      "episode": 4,
+      "arm": "right",
+      "tick": 66,
+      "pixel": [
+        386.157272957636,
+        261.3448876714147
+      ],
+      "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+      "match": {
+        "score": 0.6969786882400513,
+        "pixel": [
+          131,
+          242
+        ],
+        "angle": 315
+      },
+      "reach_px": {
+        "left": 6.567253926236463,
+        "right": 384.6400864888046
+      },
+      "nearest_arm": "left",
+      "shift_px": 255.88954379223316
+    },
+    {
+      "episode": 76,
+      "arm": "left",
+      "tick": 48,
+      "pixel": [
+        366.78462860416363,
+        167.68426376267357
+      ],
+      "source_sha256": "ff09d970c421709a0bd0a6fe1c2c4a6b758937fbec3da72062559e24f7ee2e46",
+      "match": {
+        "score": 0.8058322668075562,
+        "pixel": [
+          537,
+          375
+        ],
+        "angle": 15
+      },
+      "reach_px": {
+        "left": 432.2522043807977,
+        "right": 132.2505449919114
+      },
+      "nearest_arm": "right",
+      "shift_px": 268.2407261230986
+    },
+    {
+      "episode": 1,
+      "arm": "right",
+      "tick": 164,
+      "pixel": [
+        421.78950720322723,
+        238.0444270625754
+      ],
+      "source_sha256": "c3f5f209f32545760b198a83684338eb881c59aff142a1f22835a25063a8d4a5",
+      "match": {
+        "score": 0.6829462051391602,
+        "pixel": [
+          131,
+          239
+        ],
+        "angle": 270
+      },
+      "reach_px": {
+        "left": 8.18849324770764,
+        "right": 384.67118261139757
+      },
+      "nearest_arm": "left",
+      "shift_px": 290.79107726877464
+    },
+    {
+      "episode": 0,
+      "arm": "right",
+      "tick": 65,
+      "pixel": [
+        392.0183478803018,
+        223.0419197258573
+      ],
+      "source_sha256": "170bb151cadea1c235bf78f57a01b695c6f04941a47f9c1ad83868bcb03897aa",
+      "match": {
+        "score": 0.8154215812683105,
+        "pixel": [
+          86,
+          150
+        ],
+        "angle": 195
+      },
+      "reach_px": {
+        "left": 102.18966280372041,
+        "right": 439.89942777722524
+      },
+      "nearest_arm": "left",
+      "shift_px": 314.61460753853754
+    },
+    {
+      "episode": 88,
+      "arm": "right",
+      "tick": 58,
+      "pixel": [
+        464.4978576422651,
+        230.42138710680956
+      ],
+      "source_sha256": "17444ec4c9ccbb4850db2e5d7fd169bf2d943dd4d8e05364b35bb716d06812b0",
+      "match": {
+        "score": 0.7179242968559265,
+        "pixel": [
+          133,
+          241
+        ],
+        "angle": 345
+      },
+      "reach_px": {
+        "left": 8.798600871392928,
+        "right": 382.6479349886313
+      },
+      "nearest_arm": "left",
+      "shift_px": 331.666604698386
+    },
+    {
+      "episode": 10,
+      "arm": "right",
+      "tick": 46,
+      "pixel": [
+        392.3300599973457,
+        227.31441204849457
+      ],
+      "source_sha256": "6aaeffa66165ec016c96d0547d3bc8e571140e08803f67d90d9ce338036e4770",
+      "match": {
+        "score": 0.6367282867431641,
+        "pixel": [
+          84,
+          380
+        ],
+        "angle": 270
+      },
+      "reach_px": {
+        "left": 141.55687556192558,
+        "right": 452.40465175532876
+      },
+      "nearest_arm": "left",
+      "shift_px": 344.0644048227943
+    }
+  ]
+}

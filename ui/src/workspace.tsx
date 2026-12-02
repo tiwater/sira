@@ -1,4 +1,5 @@
 import { useTrainingLogs } from "./lib/training-log"
+import { PaneResizer } from "./components/pane-resizer"
 import { RobotSwitcher } from "./components/robot-switcher"
 import { RobotArmIcon } from "./components/robot-arm-icon"
 import { useScenario } from "./scenario"
@@ -12,6 +13,7 @@ import {
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarLeftExpand,
   IconMcp,
+  IconPlayerPlay,
   IconSettings,
   IconShieldCheck,
   IconX,
@@ -21,10 +23,11 @@ import { LiveContext } from "./components/live-context"
 import { TraxLogo } from "./components/trax-logo"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./components/ui/tooltip"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "./components/ui/sidebar"
-import { base, request, useRead, type Evolution, type Host } from "./lib/api"
+import { base, invalidateReadCache, prefetchRead, request, useRead, type Evolution, type Host } from "./lib/api"
 
 const navItems = [
   {to:"/train", label:"Train", title:"Training", icon:RobotArmIcon},
+  {to:"/execution", label:"Execution", title:"Live Execution & HITL", icon:IconPlayerPlay},
   {to:"/skills", label:"Skills", icon:IconComponents},
   {to:"/knowledge", label:"Knowledge", icon:IconBook2},
   {to:"/diagnostics", label:"Diagnostics", icon:IconActivityHeartbeat},
@@ -34,6 +37,7 @@ const navItems = [
 ]
 
 interface Context {
+  runProfile: string; setRunProfile: (id: string) => void
   refreshWorkspace: () => void
   trainingLogs: ReturnType<typeof useTrainingLogs>
   evolutionLoading: boolean; hostLoading: boolean
@@ -77,7 +81,11 @@ function useTheme() {
   return {mode,chooseTheme}
 }
 
-type SidebarProps = Pick<Context, "host" | "evo" | "pending" | "command" | "revision">
+type SidebarProps = Pick<Context, "host" | "evo" | "pending" | "command" | "revision"> & {
+  unreconciledCount: number
+  syncDegraded: boolean
+  lastSyncAt?: number
+}
 
 type NoticeItem = { id: number; text: string; tone: "info" | "warning" }
 
@@ -94,7 +102,7 @@ function WorkspaceToast({ notice, onDismiss }: { notice: NoticeItem | null; onDi
   }, [notice?.id, notice?.tone, paused])
 
   if (!notice) return null
-  const leftOffset = isMobile ? "left-3 right-3" : open ? "left-[calc(11.75rem+0.75rem)]" : "left-[calc(3rem+0.75rem)]"
+  const leftOffset = isMobile ? "left-3 right-3" : open ? "left-[calc(var(--sidebar-width)+0.75rem)]" : "left-[calc(3rem+0.75rem)]"
   return (
     <div
       role="status"
@@ -135,12 +143,36 @@ export function Workspace() {
   }, [pageTitle])
 
   const isSkillsPage = Boolean(matchPath({path:"/skills",end:false},pathname))
-  const showContextScene = isSkillsPage || Boolean(matchPath({path:"/train",end:false},pathname))
+  const isExecutionPage = Boolean(matchPath({path:"/execution",end:false},pathname))
+  const showContextScene = isSkillsPage || isExecutionPage || Boolean(matchPath({path:"/train",end:false},pathname))
+  const [contextMounted, setContextMounted] = useState(showContextScene)
+  useEffect(() => {
+    if (showContextScene) setContextMounted(true)
+  }, [showContextScene])
+
+  // Idle-prefetch common route chunk & lightweight read endpoints so first sidebar navigation is instant.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void import("./research")
+      prefetchRead("settings/models", undefined, 30_000)
+      prefetchRead("embodiments", undefined, 30_000)
+      prefetchRead("kb/state", undefined, 20_000)
+      prefetchRead("audit/ledger", undefined, 20_000)
+      prefetchRead("mcp/state", undefined, 30_000)
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [])
   const theme = useTheme()
+  const [runProfile, setRunProfile] = useState("")
   const [hostEpoch,setHostEpoch] = useState(0)
   const [revision, setRevision] = useState(0)
   const evolution = useRead<Evolution>("evolve/state", revision, 1800, hostEpoch)
   const host = useRead<Host>("state", revision, 5000, hostEpoch)
+  const auditSummary = useRead<{ journal_entries?: { status: string }[] }>("audit/ledger", revision, 0, undefined, { staleTime: 20_000 })
+  const unreconciledCount = (auditSummary?.data?.journal_entries ?? []).filter((row) =>
+    /unknown|pending|timeout|unreconciled/i.test(row.status)
+  ).length
+  const lastSyncAt = Math.max(host?.fetchedAt ?? 0, evolution?.fetchedAt ?? 0) || undefined
   const [pending, setPending] = useState(false)
   const [notice, setNotice] = useState<NoticeItem | null>(null)
   const noticeSeq = useRef(0)
@@ -189,16 +221,23 @@ export function Workspace() {
       else if (path === "evolve/select" && reply.active_iter_index !== undefined) showNotice("Revision selected.")
       else if (reply.status === "switched") {
         scenario.reset()
+        setRunProfile("")
+        invalidateReadCache(undefined, true)
+        if (!showContextScene) setContextMounted(false)
         setHostEpoch(value=>value+1)
         showNotice("Active host switched.")
       }
       else if (path === "kb/rollback" && reply.rollback) showNotice("Policy restored as a draft revision.")
       else if (path === "evolve/reset" && reply.phase === "idle") {
         scenario.selectTask("")
+        setRunProfile("")
         showNotice("Ready for a new run.")
       }
       else if (reply.status !== "started" && !reply.aborted) showNotice(reply.detail || reply.status || "Request declined.", "warning")
       else showNotice(reply.aborted ? "Stop requested." : "Request accepted.")
+      invalidateReadCache("kb/")
+      invalidateReadCache("audit/ledger")
+      invalidateReadCache("diagnostics/traces")
       setRevision(value => value + 1)
     } catch (err) {
       recordUnconfirmed({ path, detail: String(err) })
@@ -213,7 +252,7 @@ export function Workspace() {
   const hasBlockingAlerts = Boolean(errorMessage || unconfirmed)
   const outletContext = {
     evolutionLoading: !evolution, hostLoading: !host,
-    scenario, theme, trainingLogs, refreshWorkspace: () => setRevision(value => value + 1),
+    scenario, theme, trainingLogs, runProfile, setRunProfile, refreshWorkspace: () => setRevision(value => value + 1),
     evo,
     host: host?.data,
     pending: pending || !ready || Boolean(unconfirmed),
@@ -268,106 +307,201 @@ export function Workspace() {
     </div>
   ) : null
 
+  const isSettingsPage = Boolean(matchPath("/settings/*", pathname))
   return <SidebarProvider
     style={{"--sidebar-width":"11.75rem"} as React.CSSProperties}
     className={showContextScene ? "min-[960px]:h-dvh min-[960px]:min-h-0 min-[960px]:overflow-hidden" : undefined}
     defaultOpen={!document.cookie.split("; ").includes("sidebar_state=false")}
   >
-    <WorkspaceSidebar {...outletContext}/>
+    <WorkspaceSidebar
+      {...outletContext}
+      unreconciledCount={unreconciledCount}
+      syncDegraded={Boolean(errorMessage && (host?.data || evolution?.data))}
+      lastSyncAt={lastSyncAt}
+    />
     <SidebarInset className={"min-w-0 bg-background" + (showContextScene ? " min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" : "")}>
-      <div className={"w-full min-w-0" + (matchPath("/settings/*", pathname) ? " flex flex-1 flex-col" : " mx-auto max-w-[120rem] p-2") + (showContextScene ? " min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" : "")}>
+      <div className={"w-full min-w-0" + (isSettingsPage ? " flex flex-1 flex-col" : " mx-auto max-w-[120rem] p-2") + (showContextScene ? " min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" : "")}>
         <div className="mb-1.5 flex items-center md:hidden">
           <SidebarTrigger aria-label="Toggle navigation"/>
         </div>
-        {showContextScene ? (
+        <div
+          className={
+            showContextScene
+              ? "grid items-start gap-2 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:gap-x-0 min-[960px]:grid-cols-[minmax(0,1fr)_0.625rem_var(--context-width,48%)]" +
+                (hasBlockingAlerts
+                  ? " min-[960px]:grid-rows-[auto_minmax(0,1fr)]"
+                  : " min-[960px]:grid-rows-[minmax(0,1fr)]")
+              : isSettingsPage
+                ? "flex min-w-0 flex-1 flex-col"
+                : "min-w-0"
+          }
+        >
+          {blockingBanners && (
+            <div className={showContextScene ? "min-w-0 min-[960px]:col-start-1 min-[960px]:row-start-1" : "mb-2"}>
+              {blockingBanners}
+            </div>
+          )}
+          {showContextScene && <PaneResizer pane="context"/>}
+          {contextMounted && (
+            <aside id="live-context"
+              aria-label="Live robot observation"
+              aria-hidden={!showContextScene || undefined}
+              className={
+                showContextScene
+                  ? "min-w-0 min-[960px]:col-start-3 min-[960px]:row-start-1 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" +
+                    (hasBlockingAlerts ? " min-[960px]:row-span-2" : "")
+                  : "hidden"
+              }
+            >
+              <LiveContext key={hostEpoch} host={host?.data} active={showContextScene}/>
+            </aside>
+          )}
           <div
             className={
-              "grid items-start gap-2 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:grid-cols-[minmax(0,1fr)_minmax(21rem,0.92fr)] xl:grid-cols-[minmax(0,1fr)_minmax(24rem,0.96fr)] min-[1440px]:grid-cols-[minmax(0,1.08fr)_minmax(28rem,1fr)]" +
-              (hasBlockingAlerts
-                ? " min-[960px]:grid-rows-[auto_minmax(0,1fr)]"
-                : " min-[960px]:grid-rows-[minmax(0,1fr)]")
+              showContextScene
+                ? "work-column min-w-0 min-[960px]:col-start-1 min-[960px]:h-full min-[960px]:min-h-0 " +
+                  (hasBlockingAlerts ? "min-[960px]:row-start-2" : "min-[960px]:row-start-1")
+                : isSettingsPage
+                  ? "flex min-w-0 flex-1 flex-col"
+                  : "min-w-0"
             }
           >
-            {blockingBanners && (
-              <div className="min-w-0 min-[960px]:col-start-1 min-[960px]:row-start-1">
-                {blockingBanners}
-              </div>
-            )}
-            <aside
-              aria-label="Live robot observation"
-              className={
-                "min-w-0 min-[960px]:col-start-2 min-[960px]:row-start-1 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" +
-                (hasBlockingAlerts ? " min-[960px]:row-span-2" : "")
-              }
-            >
-              <LiveContext key={hostEpoch} host={host?.data}/>
-            </aside>
-            <div
-              className={
-                "work-column min-w-0 min-[960px]:col-start-1 min-[960px]:h-full min-[960px]:min-h-0 " +
-                (hasBlockingAlerts ? "min-[960px]:row-start-2" : "min-[960px]:row-start-1")
-              }
-            >
-              <Outlet context={outletContext}/>
-            </div>
-          </div>
-        ) : (
-          <>
-            {blockingBanners && <div className="mb-2">{blockingBanners}</div>}
             <Outlet context={outletContext}/>
-          </>
-        )}
+          </div>
+        </div>
       </div>
     </SidebarInset>
     <WorkspaceToast notice={notice} onDismiss={() => setNotice(null)}/>
   </SidebarProvider>
 }
 
-function WorkspaceSidebar({host, evo, pending, command, revision}: SidebarProps) {
+function prefetchRoute(to: string, evo?: Evolution) {
+  if (to === "/execution") {
+    prefetchRead("execution/state", undefined, 5_000)
+  } else if (to === "/skills") {
+    const first = evo?.available_skills?.[0]
+    if (first?.skill_py_path) prefetchRead("kb/file?" + new URLSearchParams({ path: first.skill_py_path }), undefined, 30_000)
+    if (first?.skill_md_path) prefetchRead("kb/file?" + new URLSearchParams({ path: first.skill_md_path }), undefined, 30_000)
+  } else if (to === "/knowledge") {
+    prefetchRead("kb/state", undefined, 20_000)
+  } else if (to === "/diagnostics") {
+    void import("./research")
+    prefetchRead("diagnostics/traces", undefined, 20_000)
+  } else if (to === "/mcp") {
+    void import("./research")
+    prefetchRead("mcp/state", undefined, 30_000)
+  } else if (to === "/benchmarks") {
+    void import("./research")
+    prefetchRead("embodiments", undefined, 30_000)
+  } else if (to === "/governance") {
+    void import("./research")
+    prefetchRead("audit/ledger", undefined, 20_000)
+  } else if (to === "/settings") {
+    prefetchRead("settings/models", undefined, 30_000)
+  }
+}
+
+function WorkspaceSidebar({host, evo, pending, command, revision, unreconciledCount, syncDegraded, lastSyncAt}: SidebarProps) {
   const {isMobile,open,setOpenMobile,toggleSidebar} = useSidebar()
   const {pathname} = useLocation()
+  const [nowMs, setNowMs] = useState(() => Date.now())
+  useEffect(() => {
+    if (!syncDegraded) return
+    const timer = setInterval(() => setNowMs(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [syncDegraded])
+  const staleSec = syncDegraded && lastSyncAt ? Math.max(1, Math.round((nowMs - lastSyncAt) / 1000)) : null
+  const onTrain = Boolean(matchPath({ path: "/train", end: false }, pathname))
+  const activeStage = evo?.pending_llm_call
+    ? "LLM synthesis"
+    : evo?.phase === "exploring"
+      ? "Exploring"
+      : evo?.phase === "executing"
+        ? "Executing"
+        : evo?.phase === "verifying"
+          ? "Verifying"
+          : evo?.phase || "Running"
+
   return <Sidebar collapsible="icon" className="border-r-0">
-    <SidebarHeader className="flex-row items-center justify-between px-2 py-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-      <Link to="/train" aria-label="TRAX home" onClick={()=>setOpenMobile(false)} className="flex min-w-0 items-center gap-2 px-1.5 py-1 group-data-[collapsible=icon]:hidden">
-        <TraxLogo className="size-6 shrink-0"/>
-        <span className="font-mono text-sm font-semibold tracking-[0.18em] text-foreground">TRAX</span>
-      </Link>
-      {!isMobile && (open ? (
-        <Button type="button" variant="ghost" size="icon-xs" className="shrink-0 text-muted-foreground"
-          aria-label="Collapse navigation" aria-expanded={true}
-          aria-controls="workspace-navigation" onClick={toggleSidebar}>
-          <IconLayoutSidebarLeftCollapse className="size-4" aria-hidden/>
-        </Button>
-      ) : (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-xs"
-              className="group/brand relative size-7 shrink-0 rounded-md p-0 hover:bg-sidebar-accent"
-              aria-label="Expand navigation" aria-expanded={false}
-              aria-controls="workspace-navigation" onClick={toggleSidebar}>
-              <TraxLogo className="size-6 transition-opacity duration-150 group-hover/brand:opacity-0 group-focus-visible/brand:opacity-0"/>
-              <IconLayoutSidebarLeftExpand aria-hidden className="absolute size-4 text-foreground opacity-0 transition-opacity duration-150 group-hover/brand:opacity-100 group-focus-visible/brand:opacity-100"/>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Expand navigation</TooltipContent>
-        </Tooltip>
-      ))}
+    {!isMobile && open && <PaneResizer pane="sidebar"/>}
+    <SidebarHeader className="gap-2 p-2">
+      <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
+        <Link to="/train" aria-label="TRAX home" onClick={()=>setOpenMobile(false)} className="flex min-w-0 items-center gap-2 px-1.5 py-1 group-data-[collapsible=icon]:hidden">
+          <TraxLogo className="size-6 shrink-0"/>
+          <span className="font-mono text-sm font-semibold tracking-[0.18em] text-foreground">TRAX</span>
+        </Link>
+        {!isMobile && (open ? (
+          <Button type="button" variant="ghost" size="icon-xs" className="shrink-0 text-muted-foreground"
+            aria-label="Collapse navigation" aria-expanded={true}
+            aria-controls="workspace-navigation" onClick={toggleSidebar}>
+            <IconLayoutSidebarLeftCollapse className="size-4" aria-hidden/>
+          </Button>
+        ) : (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button type="button" variant="ghost" size="icon-xs"
+                className="group/brand relative size-7 shrink-0 rounded-md p-0 hover:bg-sidebar-accent"
+                aria-label="Expand navigation" aria-expanded={false}
+                aria-controls="workspace-navigation" onClick={toggleSidebar}>
+                <TraxLogo className="size-6 transition-opacity duration-150 group-hover/brand:opacity-0 group-focus-visible/brand:opacity-0"/>
+                <IconLayoutSidebarLeftExpand aria-hidden className="absolute size-4 text-foreground opacity-0 transition-opacity duration-150 group-hover/brand:opacity-100 group-focus-visible/brand:opacity-100"/>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">Expand navigation</TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+      <RobotSwitcher host={host} busy={!!evo?.busy} pending={pending} revision={revision} command={command} />
     </SidebarHeader>
     <SidebarContent id="workspace-navigation" className="px-2">
       <SidebarGroup className="p-0">
         <SidebarMenu className="gap-0.5">{navItems.map(({to,label,icon:Icon})=><SidebarMenuItem key={to}>
           <SidebarMenuButton asChild isActive={Boolean(matchPath({path:to,end:false},pathname))} tooltip={label}
             className="h-8 rounded-lg px-2.5 text-sm font-medium">
-            <NavLink to={to} onClick={()=>setOpenMobile(false)}><Icon aria-hidden/><span>{label}</span></NavLink>
+            <NavLink to={to} onClick={()=>setOpenMobile(false)} onMouseEnter={()=>prefetchRoute(to, evo)} onFocus={()=>prefetchRoute(to, evo)}>
+              <Icon aria-hidden/>
+              <span className="min-w-0 flex-1 truncate">{label}</span>
+              {to === "/train" && evo?.busy && (
+                <span className="status-dot ml-auto shrink-0 group-data-[collapsible=icon]:hidden" data-busy={true} title={evo.busy_detail || activeStage} aria-label="Run active" />
+              )}
+              {to === "/governance" && unreconciledCount > 0 && (
+                <span
+                  className="ml-auto shrink-0 rounded bg-warning/20 px-1.5 py-0.25 font-mono text-2xs font-medium text-foreground ring-1 ring-warning/40 tabular-nums group-data-[collapsible=icon]:hidden"
+                  title={`${unreconciledCount} unreconciled SQLite intent-journal receipt(s)`}
+                >
+                  {unreconciledCount}
+                </span>
+              )}
+            </NavLink>
           </SidebarMenuButton>
         </SidebarMenuItem>)}</SidebarMenu>
       </SidebarGroup>
     </SidebarContent>
 
     <SidebarFooter className="gap-1.5 p-2">
-      <RobotSwitcher host={host} busy={!!evo?.busy} pending={pending} revision={revision} command={command} />
+      {evo?.busy && !onTrain && (
+        <Link
+          to="/train"
+          onClick={() => setOpenMobile(false)}
+          title={evo.busy_detail || activeStage}
+          className="flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 text-2xs text-foreground transition-colors hover:bg-primary/15 group-data-[collapsible=icon]:hidden"
+        >
+          <span className="status-dot shrink-0" data-busy={true} aria-hidden />
+          <span className="min-w-0 flex-1 truncate font-medium">{activeStage}</span>
+        </Link>
+      )}
+      {syncDegraded && (
+        <div
+          role="status"
+          className="flex items-center gap-1.5 rounded-lg border border-warning/35 bg-warning/10 px-2.5 py-1 text-2xs text-foreground tabular-nums group-data-[collapsible=icon]:hidden"
+          title="Live polling degraded — showing last cached workspace state"
+        >
+          <span className="size-1.5 shrink-0 rounded-full bg-warning" aria-hidden />
+          <span className="truncate">Cached{staleSec ? ` · ${staleSec}s ago` : ""}</span>
+        </div>
+      )}
       <SidebarMenu>
-        <SidebarMenuItem><SidebarMenuButton asChild aria-label="Settings" tooltip="Settings" isActive={pathname.startsWith("/settings")} className="h-8"><NavLink to="/settings" onClick={()=>setOpenMobile(false)}><IconSettings aria-hidden/><span>Settings</span></NavLink></SidebarMenuButton></SidebarMenuItem>
+        <SidebarMenuItem><SidebarMenuButton asChild aria-label="Settings" tooltip="Settings" isActive={pathname.startsWith("/settings")} className="h-8"><NavLink to="/settings" onClick={()=>setOpenMobile(false)} onMouseEnter={()=>prefetchRoute("/settings")} onFocus={()=>prefetchRoute("/settings")}><IconSettings aria-hidden/><span>Settings</span></NavLink></SidebarMenuButton></SidebarMenuItem>
       </SidebarMenu>
     </SidebarFooter>
   </Sidebar>

@@ -1,0 +1,204 @@
+{
+  "rows": [
+    {
+      "episode": 0,
+      "local": {
+        "score": 0.5605607032775879,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 1,
+      "local": {
+        "score": 0.5714833736419678,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 2,
+      "local": {
+        "score": 0.5575891733169556,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 3,
+      "local": {
+        "score": 0.6360013484954834,
+        "pixel": [
+          198,
+          275
+        ],
+        "angle": 135
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 4,
+      "local": {
+        "score": 0.5623734593391418,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 5,
+      "local": {
+        "score": 0.5736991167068481,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 6,
+      "local": {
+        "score": 0.554914653301239,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "No foreground component at proposed grasp"
+      }
+    },
+    {
+      "episode": 7,
+      "local": {
+        "score": 0.5689287185668945,
+        "pixel": [
+          282,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 8,
+      "local": {
+        "score": 0.5604338645935059,
+        "pixel": [
+          304,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 9,
+      "local": {
+        "score": 0.6538112163543701,
+        "pixel": [
+          291,
+          254
+        ],
+        "angle": 30
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    },
+    {
+      "episode": 10,
+      "local": {
+        "score": 0.5697356462478638,
+        "pixel": [
+          303,
+          74
+        ],
+        "angle": 285
+      },
+      "whole": {
+        "abstain": "Object component touches the search boundary"
+      }
+    }
+  ],
+  "cards": {
+    "A": [
+      4,
+      "local"
+    ],
+    "B": [
+      6,
+      "local"
+    ],
+    "C": [
+      5,
+      "local"
+    ],
+    "D": [
+      8,
+      "local"
+    ],
+    "E": [
+      7,
+      "local"
+    ],
+    "F": [
+      2,
+      "local"
+    ],
+    "G": [
+      9,
+      "local"
+    ],
+    "H": [
+      0,
+      "local"
+    ],
+    "I": [
+      3,
+      "local"
+    ],
+    "J": [
+      10,
+      "local"
+    ],
+    "K": [
+      1,
+      "local"
+    ]
+  }
+}

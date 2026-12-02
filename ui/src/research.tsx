@@ -2,8 +2,10 @@ import { EmptyState } from "./components/empty-state"
 import { LoadingState } from "./components/loading-state"
 import { IntentJournal, type JournalEntry } from "./components/intent-journal"
 import { CodeView, type CodeLanguage } from "./components/code-view"
+import { EventLogView } from "./components/event-log-view"
+import { EvidenceBadge } from "./components/evidence-badge"
 import { useSearchParams } from "react-router"
-import { IconAlertTriangle, IconCheck, IconLock, IconRefresh, IconShieldCheck } from "@tabler/icons-react"
+import { IconAlertTriangle, IconCheck, IconCopy, IconLock, IconRefresh, IconShieldCheck } from "@tabler/icons-react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,13 +20,15 @@ import {
 import { Checkbox } from "./components/ui/checkbox"
 import { Input } from "./components/ui/input"
 import { Textarea } from "./components/ui/textarea"
-import { useEffect, useId, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react"
 import { ItemSwitcher } from "./components/item-switcher"
 import { HostControls } from "./components/host-controls"
 import { Button } from "./components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
-import { agentLabel, base, request, useRead } from "./lib/api"
+import { agentLabel, base, prefetchRead, request, seedReadCache, useRead } from "./lib/api"
 import { useWorkspace } from "./workspace"
+
+const ReviewRounds = lazy(() => import("./components/review-rounds"))
 
 function RecordView({
   value,
@@ -212,23 +216,34 @@ function PersistedJournalTable({ rows }: { rows: PersistedJournalRow[] }) {
 }
 
 export function Diagnostics() {
+  const { evo, evolutionLoading, revision, trainingLogs, host } = useWorkspace()
   const [params, setParams] = useSearchParams()
-  const state = useRead<{
-    llm_calls: ModelCall[]
-    pending_llm_call?: ModelCall
-    executed_runs: DiagnosticRun[]
-    event_log: unknown[]
-  }>("evolve/state", 0, 1800)
-  const persisted = useRead<{ llm_calls: ModelCall[]; journal_entries: PersistedJournalRow[] }>("diagnostics/traces")
-  const runs = state?.data?.executed_runs ?? []
-  const liveCalls = [...(state?.data?.llm_calls ?? [])]
-  const pending = state?.data?.pending_llm_call
+  const [modelFilter, setModelFilter] = useState("all")
+  const [copiedBundle, setCopiedBundle] = useState(false)
+  const persisted = useRead<{ llm_calls: ModelCall[]; journal_entries: PersistedJournalRow[] }>(
+    "diagnostics/traces",
+    revision,
+    0,
+    undefined,
+    { staleTime: 20_000 }
+  )
+  const runs = (evo?.executed_runs ?? []) as DiagnosticRun[]
+  const liveCalls = [...((evo?.llm_calls ?? []) as ModelCall[])]
+  const pending = evo?.pending_llm_call as ModelCall | undefined
   if (pending && !liveCalls.some((item) => item.call_id === pending.call_id)) liveCalls.push(pending)
   const persistedCalls = persisted?.data?.llm_calls ?? []
   const calls: (ModelCall & { key: string })[] = [
     ...persistedCalls.map((item, idx) => ({ ...item, key: `p-${idx}-${item.call_id}` })),
     ...liveCalls.map((item) => ({ ...item, key: `live-${item.call_id}` })),
   ]
+  const filteredCalls = calls.filter((item) => {
+    if (modelFilter === "all") return true
+    if (modelFilter === "errors") return Boolean(item.status && !/ok|success|pass|running/i.test(item.status))
+    if (modelFilter === "live") return !item.persisted
+    return item.origin === modelFilter
+  })
+  const errorCallsCount = calls.filter((item) => Boolean(item.status && !/ok|success|pass|running/i.test(item.status))).length
+  const origins = [...new Set(calls.map((c) => c.origin).filter(Boolean) as string[])]
   const journalRows = persisted?.data?.journal_entries ?? []
   const defaultTab = runs.length ? "runs" : calls.length ? "model" : journalRows.length ? "journal" : "events"
   const rawTab = params.has("model") ? "model" : params.get("tab")
@@ -238,10 +253,38 @@ export function Diagnostics() {
   const run = runId ? runs.find((item) => String(item.run_index) === runId) : runs.at(-1)
   const model = modelId
     ? calls.find((item) => item.key === modelId || String(item.call_id) === modelId)
-    : calls.at(-1)
+    : filteredCalls.at(-1) ?? calls.at(-1)
 
-  if (state?.error) return <p role="alert" className="notice notice-error">{state.error}</p>
-  if (!state) return <LoadingState label="Loading diagnostics" />
+  async function copyTraceBundle() {
+    const bundle = {
+      task_id: evo?.task_id ?? null,
+      evidence_source: host?.evidence_source ?? null,
+      phase: evo?.phase ?? null,
+      selected_run: run ?? null,
+      selected_model_meta: model
+        ? {
+            call_id: model.call_id,
+            origin: model.origin,
+            status: model.status,
+            provider: model.provider,
+            model: model.model,
+            wall_s: model.wall_s,
+            prompt_chars: model.prompt_chars,
+            response_chars: model.response_chars,
+            recorded_utc: model.recorded_utc,
+          }
+        : null,
+      journal_entries: journalRows.slice(0, 20),
+      recent_events: trainingLogs.slice(-40),
+    }
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(bundle, null, 2))
+      setCopiedBundle(true)
+      setTimeout(() => setCopiedBundle(false), 1500)
+    } catch {}
+  }
+
+  if (!evo && evolutionLoading) return <LoadingState label="Loading diagnostics" />
   return (
     <>
       <h1 className="sr-only">Diagnostics</h1>
@@ -259,7 +302,7 @@ export function Diagnostics() {
                 Intent journal{journalRows.length ? ` (${journalRows.length})` : ""}
               </TabsTrigger>
               <TabsTrigger value="events" className="text-xs">
-                Events{state?.data?.event_log?.length ? ` (${state.data.event_log.length})` : ""}
+                Events{trainingLogs.length ? ` (${trainingLogs.length})` : ""}
               </TabsTrigger>
             </TabsList>
             {tab === "runs" && (
@@ -269,9 +312,9 @@ export function Diagnostics() {
               />
             )}
             {tab === "model" && (
-              <ItemSwitcher value={model ? model.key : ""} onValueChange={(value) => setParams({ model: value })} disabled={!calls.length}
-                label="Model exchange" className="h-7 min-w-48 flex-1 font-mono text-xs" placeholder="No model calls"
-                options={[...calls].reverse().map(item => ({
+              <ItemSwitcher value={model ? model.key : ""} onValueChange={(value) => setParams({ model: value })} disabled={!filteredCalls.length}
+                label="Model exchange" className="h-7 min-w-48 flex-1 font-mono text-xs" placeholder="No matching model calls"
+                options={[...filteredCalls].reverse().map(item => ({
                   value: item.key,
                   label: [
                     item.persisted ? (item.recorded_utc?.slice(0, 19).replace("T", " ") || "trace") : "live",
@@ -283,6 +326,17 @@ export function Diagnostics() {
                 }))}
               />
             )}
+            <Button
+              type="button"
+              size="xs"
+              variant="outline"
+              className="ml-auto"
+              title="Copy correlated JSON debug trace bundle"
+              onClick={() => void copyTraceBundle()}
+            >
+              {copiedBundle ? <IconCheck size={12} /> : <IconCopy size={12} />}
+              {copiedBundle ? "Copied trace" : "Copy trace"}
+            </Button>
           </div>
 
           <TabsContent value="runs" className="mt-2 space-y-2">
@@ -311,25 +365,65 @@ export function Diagnostics() {
           </TabsContent>
 
           <TabsContent value="model" className="mt-2 space-y-2">
+            {calls.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter model calls">
+                {[
+                  { id: "all", label: `All (${calls.length})` },
+                  ...(liveCalls.length ? [{ id: "live", label: `Live (${liveCalls.length})` }] : []),
+                  ...(errorCallsCount ? [{ id: "errors", label: `Errors (${errorCallsCount})` }] : []),
+                  ...origins.slice(0, 5).map((origin) => ({ id: origin, label: origin })),
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={modelFilter === opt.id}
+                    onClick={() => setModelFilter(opt.id)}
+                    className={`rounded px-1.5 py-0.5 font-mono text-2xs transition-colors ${
+                      modelFilter === opt.id
+                        ? "bg-primary text-primary-foreground font-medium"
+                        : opt.id === "errors"
+                          ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
+                          : "bg-muted text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {model ? (
               <>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
-                  {model.persisted && <span className="tag">persisted trace</span>}
+                  {model.persisted ? <span className="tag">persisted trace</span> : <span className="tag">live session</span>}
+                  {model.status && (
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-2xs font-medium ${
+                        !/ok|success|pass|running/i.test(model.status)
+                          ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
+                          : model.status === "running"
+                            ? "bg-info/15 text-foreground ring-1 ring-info/30"
+                            : "bg-secondary text-secondary-foreground"
+                      }`}
+                    >
+                      {model.status}
+                    </span>
+                  )}
                   <span className="font-mono">
                     {[
                       model.provider && agentLabel(model.provider),
                       model.model,
                       model.reasoning_effort,
                       model.origin,
-                      model.status,
                       typeof model.wall_s === "number" ? `${model.wall_s.toFixed(1)}s` : null,
+                      typeof model.prompt_chars === "number" ? `in ${model.prompt_chars.toLocaleString()}c` : null,
+                      typeof model.response_chars === "number" ? `out ${model.response_chars.toLocaleString()}c` : null,
                       model.recorded_utc,
                     ].filter(Boolean).join(" · ")}
                   </span>
                 </div>
                 <div className="grid gap-2 lg:grid-cols-2">
-                  <CopyRecord key={`prompt-${model.key}`} label="Prompt" text={model.prompt} className="max-h-[calc(100dvh-12rem)]" />
-                  <CopyRecord key={`response-${model.key}`} label="Response" text={model.raw_response} lang="fenced" className="max-h-[calc(100dvh-12rem)]" />
+                  <CopyRecord key={`prompt-${model.key}`} label="Prompt" text={model.prompt} className="max-h-[calc(100dvh-13.5rem)]" />
+                  <CopyRecord key={`response-${model.key}`} label="Response" text={model.raw_response} lang="fenced" className="max-h-[calc(100dvh-13.5rem)]" />
                 </div>
               </>
             ) : (
@@ -342,7 +436,7 @@ export function Diagnostics() {
           </TabsContent>
 
           <TabsContent value="events" className="mt-2">
-            {state.data?.event_log?.length ? <RecordView value={state.data.event_log} className="max-h-[calc(100dvh-7rem)]" /> : <EmptyState message="No events recorded." />}
+            <EventLogView events={trainingLogs} searchable />
           </TabsContent>
         </Tabs>
       </section>
@@ -354,10 +448,17 @@ interface AuditRecord {
   recorded_utc?: string
   git_sha?: string
   suite?: string
+  evidence_source?: string
   passed?: number
   total?: number
   accuracy?: number
+  p50_ms?: number
   p95_ms?: number
+  duplicate_non_idempotent?: number
+  unreconciled_unknown?: number
+  bottleneck_tool?: string | null
+  hard_check_timings_ms?: Record<string, number>
+  optimization_hints?: string[]
   decision?: { accepted?: boolean; reason_code?: string; detail?: string }
 }
 
@@ -369,7 +470,7 @@ export function Governance() {
     records: AuditRecord[]
     journal_entries?: PersistedJournalRow[]
     mcp_safety?: McpSafetySummary | null
-  }>("audit/ledger", revision + hostRevision)
+  }>("audit/ledger", revision + hostRevision, 0, undefined, { staleTime: 20_000 })
   const capability = host?.capability_check
   const discovered = capability?.discovered
   const rows = result?.data?.records
@@ -530,11 +631,11 @@ export function Governance() {
 
           <TabsContent value="ledger" className="mt-2">
             {rows?.length ? (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto rounded-lg border bg-card">
                 <table className="w-full text-left text-xs tabular-nums">
                   <thead className="bg-muted/70 text-muted-foreground">
                     <tr>
-                      {["UTC", "Git SHA", "Suite", "Accuracy", "p95 (ms)", "Decision"].map((label) => (
+                      {["UTC", "Git SHA", "Suite", "Accuracy", "p95 (ms)", "Safety (dup/unk)", "Bottleneck", "Decision"].map((label) => (
                         <th key={label} scope="col" className="px-2.5 py-1.5 font-medium">
                           {label}
                         </th>
@@ -542,24 +643,75 @@ export function Governance() {
                     </tr>
                   </thead>
                   <tbody>
-                    {[...rows].reverse().map((row, index) => (
-                      <tr key={index} className="border-t align-top">
-                        <td className="px-2.5 py-1.5 font-mono">{row.recorded_utc || "—"}</td>
-                        <td className="px-2.5 py-1.5">
-                          <code title={row.git_sha}>{row.git_sha?.slice(0, 10) || "—"}</code>
-                        </td>
-                        <td className="px-2.5 py-1.5">{row.suite || "—"}</td>
-                        <td className="px-2.5 py-1.5 font-mono">
-                          {row.passed != null && row.total != null ? `${row.passed}/${row.total}` : "—"}
-                          {row.accuracy != null && ` (${Math.round(row.accuracy * 100)}%)`}
-                        </td>
-                        <td className="px-2.5 py-1.5 font-mono">{row.p95_ms?.toFixed(1) ?? "—"}</td>
-                        <td className="px-2.5 py-1.5">
-                          <span className="tag">{row.decision?.reason_code || "—"}</span>
-                          {row.decision?.detail && <p className="muted mt-0.5">{row.decision.detail}</p>}
-                        </td>
-                      </tr>
-                    ))}
+                    {[...rows].reverse().map((row, index) => {
+                      const safetyIssue = (row.duplicate_non_idempotent ?? 0) > 0 || (row.unreconciled_unknown ?? 0) > 0
+                      const hasTimings = Boolean(row.hard_check_timings_ms && Object.keys(row.hard_check_timings_ms).length)
+                      const hasHints = Boolean(row.optimization_hints?.length)
+                      return (
+                        <tr key={index} className="border-t align-top">
+                          <td className="px-2.5 py-1.5 font-mono">{row.recorded_utc || "—"}</td>
+                          <td className="px-2.5 py-1.5">
+                            <code title={row.git_sha}>{row.git_sha?.slice(0, 10) || "—"}</code>
+                          </td>
+                          <td className="px-2.5 py-1.5">
+                            <div>{row.suite || "—"}</div>
+                            {row.evidence_source && <EvidenceBadge source={row.evidence_source} compact className="mt-0.5" />}
+                          </td>
+                          <td className="px-2.5 py-1.5 font-mono">
+                            {row.passed != null && row.total != null ? `${row.passed}/${row.total}` : "—"}
+                            {row.accuracy != null && ` (${Math.round(row.accuracy * 100)}%)`}
+                          </td>
+                          <td className="px-2.5 py-1.5 font-mono">{row.p95_ms?.toFixed(1) ?? "—"}</td>
+                          <td className="px-2.5 py-1.5 font-mono">
+                            {row.duplicate_non_idempotent != null || row.unreconciled_unknown != null ? (
+                              <span
+                                className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-2xs font-medium ${
+                                  safetyIssue
+                                    ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
+                                    : "bg-success/15 text-foreground ring-1 ring-success/30"
+                                }`}
+                              >
+                                {row.duplicate_non_idempotent ?? 0} / {row.unreconciled_unknown ?? 0}
+                              </span>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                          <td className="px-2.5 py-1.5 font-mono text-2xs text-muted-foreground">
+                            {row.bottleneck_tool || "—"}
+                          </td>
+                          <td className="px-2.5 py-1.5">
+                            <span className="tag">{row.decision?.reason_code || "—"}</span>
+                            {row.decision?.detail && <p className="muted mt-0.5">{row.decision.detail}</p>}
+                            {(hasTimings || hasHints) && (
+                              <details className="mt-1">
+                                <summary className="cursor-pointer text-2xs text-muted-foreground hover:text-foreground">
+                                  Timings &amp; hints
+                                </summary>
+                                <div className="mt-1 space-y-1">
+                                  {hasTimings && (
+                                    <div className="flex flex-wrap gap-1 font-mono text-2xs text-muted-foreground">
+                                      {Object.entries(row.hard_check_timings_ms!).map(([k, v]) => (
+                                        <span key={k} className="tag font-mono">
+                                          {k}: {typeof v === "number" ? `${v.toFixed(1)}ms` : String(v)}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                  {hasHints && (
+                                    <ul className="list-disc pl-4 text-2xs text-muted-foreground">
+                                      {row.optimization_hints!.map((hint, hi) => (
+                                        <li key={hi}>{hint}</li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              </details>
+                            )}
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -605,9 +757,10 @@ function classifyTool(annotations?: unknown) {
 interface Catalog {
   catalog_id?: string | null
   endpoint_label?: string
+  server_info?: { name?: string; evidence_source?: string; execution_authority?: string; perception_owner?: string } | null
   tools?: { name: string; description?: string; inputSchema?: ToolSchema; annotations?: ToolAnnotations }[]
   resources?: { uri: string; name?: string }[]
-  wire_log?: { method: string; t: string; request: unknown; response: unknown; journal_id?: string }[]
+  wire_log?: { method: string; t: string; ok?: boolean; latency_ms?: number; request: unknown; response: unknown; journal_id?: string }[]
   prompt_contract_preview?: string
 }
 interface ResourceContent {
@@ -671,16 +824,21 @@ export function Mcp() {
   const [filter, setFilter] = useState("")
   const [transport, setTransport] = useState("auto")
   const [confirmation, setConfirmation] = useState<{ tool_name: string; arguments: object; use_journal: boolean }>()
-  const [args, setArgs] = useState("{}")
   const [journal, setJournal] = useState(true)
   const [result, setResult] = useState<{ kind: string; reply: InspectorReply }>()
   const [catalog, setCatalog] = useState<Catalog>()
-  const [selection, select] = useState("")
+  const saved = useRead<Catalog>("mcp/state", 0, 0, undefined, { staleTime: 30_000 })
+  const data = catalog ?? saved?.data
+  const initialTool = (() => {
+    const list = saved?.data?.tools
+    if (!list?.length) return undefined
+    return list.find((t) => classifyTool(t.annotations).journaled) ?? list[0]
+  })()
+  const [selection, select] = useState(() => initialTool?.name ?? "")
+  const [args, setArgs] = useState(() => JSON.stringify(schemaDefaults(initialTool?.inputSchema), null, 2))
   const [status, setStatus] = useState("")
   const [pending, setPending] = useState(false)
-  const saved = useRead<Catalog>("mcp/state")
-  const data = catalog ?? saved?.data
-  const autoDiscovered = useRef(false)
+  const autoDiscovered = useRef(Boolean(saved?.data?.tools?.length))
 
   function pickTool(toolName: string, toolsList?: Catalog["tools"]) {
     select(toolName)
@@ -700,6 +858,7 @@ export function Mcp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transport }),
       })
+      seedReadCache("mcp/state", next)
       setCatalog(next)
       setFilter("")
       setResult(undefined)
@@ -735,7 +894,9 @@ export function Mcp() {
     setPending(true)
     setStatus("")
     try {
-      setCatalog(await request<Catalog>("mcp/state"))
+      const next = await request<Catalog>("mcp/state")
+      seedReadCache("mcp/state", next)
+      setCatalog(next)
       setTab("wire")
       setReviewedWire(true)
     } catch (err) {
@@ -758,11 +919,13 @@ export function Mcp() {
         body: JSON.stringify({ ...body, catalog_id: data?.catalog_id }),
       })
       if ("status" in reply) {
+        seedReadCache("mcp/state", {})
         setCatalog({})
         select("")
         setStatus("MCP connection changed. Run Discover again.")
         return
       }
+      seedReadCache("mcp/state", reply.state)
       setCatalog(reply.state)
       setResult({ kind: path, reply })
       if (reply.outcome_unconfirmed) {
@@ -1011,15 +1174,47 @@ export function Mcp() {
 
           <TabsContent value="wire" className="mt-2 space-y-1.5">
             {data?.wire_log?.length ? (
-              [...data.wire_log].reverse().map((entry, index) => (
-                <details className="border-b py-1.5 text-xs" key={index}>
-                  <summary className="font-mono">
-                    {entry.method} · {entry.t}
-                    {entry.journal_id ? " · journaled" : ""}
-                  </summary>
-                  <RecordView value={entry} className="mt-1.5 max-h-72" />
-                </details>
-              ))
+              <div className="divide-y rounded-lg border bg-card px-3">
+                {[...data.wire_log].reverse().map((entry, index) => {
+                  const failed = entry.ok === false
+                  const slow = typeof entry.latency_ms === "number" && entry.latency_ms >= 250
+                  return (
+                    <details className="py-1.5 text-xs" key={index}>
+                      <summary className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-2xs font-medium ${
+                            failed
+                              ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
+                              : "bg-secondary text-secondary-foreground"
+                          }`}
+                        >
+                          {failed ? <IconAlertTriangle size={11} aria-hidden /> : <IconCheck size={11} aria-hidden />}
+                          {entry.method}
+                        </span>
+                        <span className="text-2xs text-muted-foreground">{entry.t}</span>
+                        {typeof entry.latency_ms === "number" && (
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-2xs ${
+                              slow
+                                ? "bg-warning/15 font-medium text-foreground ring-1 ring-warning/35"
+                                : "text-muted-foreground"
+                            }`}
+                          >
+                            {entry.latency_ms.toFixed(1)} ms
+                          </span>
+                        )}
+                        {entry.journal_id && (
+                          <span className="inline-flex items-center gap-1 rounded bg-warning/15 px-1.5 py-0.5 text-2xs text-foreground ring-1 ring-warning/35">
+                            <IconLock size={10} aria-hidden />
+                            journaled
+                          </span>
+                        )}
+                      </summary>
+                      <RecordView value={entry} className="mt-1.5 max-h-72" />
+                    </details>
+                  )
+                })}
+              </div>
             ) : (
               <EmptyState message="No wire exchanges recorded." />
             )}
@@ -1029,7 +1224,10 @@ export function Mcp() {
         <AlertDialog open={Boolean(confirmation)} onOpenChange={(open) => { if (!open) setConfirmation(undefined) }}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Call {confirmation?.tool_name}?</AlertDialogTitle>
+              <AlertDialogTitle className="flex flex-wrap items-center gap-2">
+                <span>Call {confirmation?.tool_name}?</span>
+                <EvidenceBadge source={data?.server_info?.evidence_source} />
+              </AlertDialogTitle>
               <AlertDialogDescription>Submit arguments to {data?.endpoint_label || "active host"}.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -1148,7 +1346,13 @@ function BenchmarkComparator({ catalog, initialSuite = "" }: { catalog: Record<s
     right: resolvedRight,
   }
   const ready = Boolean(suite && selection.task && selection.left && selection.right)
-  const result = useRead<Comparison>(ready ? "compare/policy?" + new URLSearchParams(selection) : null)
+  const result = useRead<Comparison>(
+    ready ? "compare/policy?" + new URLSearchParams(selection) : null,
+    0,
+    0,
+    undefined,
+    { staleTime: 300_000, keepPrevious: true }
+  )
   const choices = [
     { key: "suite", label: "Suite", values: Object.entries(catalog).map(([key, item]) => [key, item.label]) },
     { key: "task", label: "Task", values: suite?.tasks.map((item) => [item.task_key, item.language || item.task_key]) },
@@ -1406,10 +1610,9 @@ function isTraxMethod(id: string, row: ArchiveMethod) {
 }
 
 function ArchiveSummaries() {
-  const result = useRead<{ m1_archive?: Record<string, ArchiveSummary> }>("evolve/state")
-  if (result?.error) return <p role="alert" className="notice notice-error">{result.error}</p>
-  if (!result?.data) return <LoadingState label="Loading benchmarks" />
-  const suites = Object.entries(result.data.m1_archive ?? {})
+  const { evo, evolutionLoading } = useWorkspace()
+  if (!evo) return evolutionLoading ? <LoadingState label="Loading benchmarks" /> : null
+  const suites = Object.entries((evo.m1_archive ?? {}) as Record<string, ArchiveSummary>)
   if (!suites.length) return <EmptyState message="No benchmark archives." />
   return (
     <div className="space-y-3">
@@ -1510,10 +1713,70 @@ function ArchiveSummaries() {
   )
 }
 
+const comparisonEvidence = [
+  ["LIBERO-Spatial and Robosuite v4", "Development episodes on the same tasks, followed by held-out initial states.", "Task-specific development"],
+  ["Blind LIBERO-Object", "Framework frozen before the suite. TRAX used 33 development model calls and 171 simulator resets on its ten tasks.", "Task-specific development"],
+  ["CafeBench and Sim2Sim", "Known workflows used for repair, regression testing or target calibration.", "Known workflows"],
+  ["RoboDojo Sweep vs ESI", "The TRAX pilot used a Sweep-trained ACT checkpoint on published layouts.", "Task-trained checkpoint"],
+  ["Local RAX-Protocol adaptation", "The adapted protocol and TRAX used host state and task-specific development on LIBERO-Object.", "Local adaptation on known tasks"],
+  ["Published RAX results vs TRAX", "Different observation interfaces and evaluation budgets. No shared sealed task set.", "Unmatched conditions"],
+]
+
+function UnseenTaskComparison() {
+  return <div className="space-y-4 py-2">
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm tabular-nums">
+        <caption className="pb-2 text-left font-medium">TRAX and RAX · unseen task families in simulation</caption>
+        <thead><tr className="text-xs text-muted-foreground">
+          {["Measure", "TRAX replay", "TRAX + recovery", "RAX"].map(label =>
+            <th key={label} scope="col" className="px-2 py-1.5">{label}</th>)}
+        </tr></thead>
+        <tbody>
+          <tr className="align-top"><th scope="row" className="px-2 py-2">Evidence needed</th>
+            <td className="px-2 py-2">Frozen skills and sealed cases</td>
+            <td className="px-2 py-2">Same skills plus frozen recovery policy</td>
+            <td className="px-2 py-2">Verified RAX implementation and matched camera, goal-image and interaction budgets</td>
+          </tr>
+          {["Autonomous completions / assigned trials", "Human handoffs / assigned trials", "Completion time per success (p95)", "Model cost per assigned trial"].map(metric =>
+            <tr key={metric}><th scope="row" className="px-2 py-1.5 font-medium">{metric}</th>
+              {["replay", "recovery", "rax"].map(method =>
+                <td key={method} className="px-2 py-1.5 text-muted-foreground"><span aria-hidden>—</span><span className="sr-only">Unmeasured</span></td>)}
+            </tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p className="max-w-prose text-xs text-muted-foreground">A dash means unmeasured. No qualifying head-to-head results yet. Report timeouts and failed trials in the completion denominator. Count all model calls, including exploration and recovery.</p>
+    <details>
+      <summary className="cursor-pointer py-1 text-sm font-medium">Why existing results are excluded</summary>
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <caption className="sr-only">Eligibility of the current benchmark evidence for unseen-task comparison</caption>
+        <thead className="text-xs text-muted-foreground"><tr>
+          <th scope="col" className="py-2 pr-4">Evidence</th><th scope="col" className="py-2 pr-4">Evaluation conditions</th><th scope="col" className="py-2">Reason excluded</th>
+        </tr></thead>
+        <tbody>{comparisonEvidence.map(([suite, conditions, reason]) => <tr key={suite} className="align-top">
+          <th scope="row" className="py-2 pr-4 font-medium">{suite}</th>
+          <td className="py-2 pr-4">{conditions}</td><td className="py-2 text-muted-foreground">{reason}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    </details>
+    <details>
+      <summary className="cursor-pointer py-1 text-sm font-medium">Evaluation protocol</summary>
+      <ol className="ml-5 max-w-prose list-decimal space-y-2 py-2 text-sm text-muted-foreground">
+        <li>An independent evaluator holds back entire task families and their variants. Freeze the model, prompts, skills, recovery policy and budgets before revealing the instructions. Record training and demonstration provenance for each entry.</li>
+        <li>Give every method the same cases, initial states, observations, actions, scorer and wall-clock limit. Permit online correction within the declared budget. Reset learned state between episodes. Keep all assigned outcomes.</li>
+        <li>Compare paired outcomes by family, with uncertainty intervals. For the two TRAX arms, count both failed replays recovered and successful replays lost. Report physical trials separately.</li>
+        <li>Retire revealed cases to regression testing. Use fresh private families to evaluate any subsequent change.</li>
+      </ol>
+    </details>
+  </div>
+}
+
 export function Benchmarks() {
   const { revision } = useWorkspace()
   const [params, setParams] = useSearchParams()
-  const tab = params.get("view") || "coverage"
+  const tab = params.get("view") || "comparison"
   const setTab = (view: string) => setParams({ view })
   const [selection, select] = useState<CoverageRow>()
   const result = useRead<{
@@ -1522,7 +1785,22 @@ export function Benchmarks() {
     active_id: string
     targets: Parameters<typeof HostControls>[0]["targets"]
     custom_hosts_enabled?: boolean
-  }>("embodiments", revision)
+  }>("embodiments", revision, 0, undefined, { staleTime: 30_000 })
+
+  // Warm default flagship policy comparison so switching to the Comparator tab is instant.
+  const experimentCatalog = result?.data?.experiment_catalog
+  useEffect(() => {
+    if (!experimentCatalog) return
+    const suiteKey = experimentCatalog.libero_spatial ? "libero_spatial" : Object.keys(experimentCatalog)[0] || ""
+    const suite = experimentCatalog[suiteKey]
+    if (!suite) return
+    const left = (suite.methods.includes(suite.default_left) ? suite.default_left : suite.methods[0]) || ""
+    const right = (suite.methods.includes(suite.default_right) ? suite.default_right : suite.methods[1] ?? suite.methods[0]) || ""
+    const task = pickDefaultTask(suite, left, right)
+    if (suiteKey && task && left && right) {
+      prefetchRead("compare/policy?" + new URLSearchParams({ suite: suiteKey, task, left, right }), undefined, 300_000)
+    }
+  }, [experimentCatalog])
 
   return (
     <>
@@ -1531,12 +1809,14 @@ export function Benchmarks() {
         {result?.error && <p role="alert" className="notice notice-error">{result.error}</p>}
         <Tabs value={tab} onValueChange={setTab}>
           <div className="flex flex-wrap items-center gap-1.5">
-            <TabsList className="h-7 max-w-full flex-wrap justify-start">
+            <TabsList aria-label="Benchmark views" className="h-auto max-w-full flex-wrap justify-start">
+              <TabsTrigger value="comparison" className="text-xs">Unseen tasks</TabsTrigger>
+              <TabsTrigger value="reviews" className="text-xs">Review rounds</TabsTrigger>
               <TabsTrigger value="coverage" className="text-xs">
                 Coverage
               </TabsTrigger>
               <TabsTrigger value="archive" className="text-xs">
-                Comparator
+                Policy traces
               </TabsTrigger>
               <TabsTrigger value="summaries" className="text-xs">
                 Archives
@@ -1546,9 +1826,15 @@ export function Benchmarks() {
               </TabsTrigger>
             </TabsList>
             <Button asChild size="xs" variant="ghost" className="ml-auto">
-              <a href={base + "benchmark_report.html"}>HTML report</a>
+              <a href={base + "benchmark_report.html"} target="_blank" rel="noopener noreferrer">
+                HTML report
+              </a>
             </Button>
           </div>
+          <TabsContent value="comparison" className="mt-2"><UnseenTaskComparison /></TabsContent>
+          <TabsContent value="reviews" className="mt-2">
+            <Suspense fallback={<LoadingState label="Loading review rounds" />}><ReviewRounds /></Suspense>
+          </TabsContent>
           <TabsContent value="coverage" className="mt-2">
             {result?.data ? (
               <Coverage

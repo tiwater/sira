@@ -1,0 +1,67 @@
+{
+  "evidence_source": "native simulator",
+  "split": "standard development",
+  "gpu": "Colab L4",
+  "task": "pack_objects_into_box",
+  "layout": 10,
+  "trace_sha256": "050b48decea28eaac3408f3a3dd3153d96393dcc41102e2437f8ae03475ef8ea",
+  "controller": {
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "62d3891b80ed16ae2fb0d7181a4dfcb9dce6b57ab147661ac761cb8a07dea5c5",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null
+  },
+  "model_calls": 0,
+  "controller_wall_seconds": 272.9104971879997,
+  "verdict": {
+    "server_summary": {
+      "episode_id": "3c90b042382c4179885184c63c9babf6",
+      "step_id": 57,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 58,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 57,
+      "native_step_limit": 1300,
+      "original_native_step_limit": 1300,
+      "effective_step_limit": 1300,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  },
+  "last_decision": {
+    "abstain": true,
+    "reason": "Host did not confirm arrival at the previous EEF target"
+  },
+  "training_first_carry": {
+    "episode": 40,
+    "close_frame": 43,
+    "peak_frame": 59,
+    "rise_m": 0.05909085273742676
+  }
+}

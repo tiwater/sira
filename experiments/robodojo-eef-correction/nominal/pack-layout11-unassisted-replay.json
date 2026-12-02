@@ -1,0 +1,38 @@
+{
+  "evidence": "Native fresh-reset unassisted stage replay; exact source command sequence checked against every native action. Evaluation-only contact telemetry.",
+  "episode": "520ba70bfbd74b52a7c8e11c698603cf",
+  "training_episode": "e823d14a336248de9cabd280f49b9e90",
+  "prefix_sha256": "02d62f80a7e752ec36e8c7b39e42dbb37acf70aa8c2e4d5166fcbdcf237bfadc",
+  "ticks_verified": 376,
+  "online_model_calls": 0,
+  "preset": "dense",
+  "frames": [
+    {
+      "tick": 366,
+      "center": [
+        0.05271474869109065,
+        -0.19422171828603307,
+        0.7688804256280302
+      ],
+      "opening": 0.4460105299949646
+    },
+    {
+      "tick": 376,
+      "center": [
+        0.0525472461915547,
+        -0.19431195072932994,
+        0.8014158389185887
+      ],
+      "opening": 0.454562783241272
+    }
+  ],
+  "rise_m": 0.032535413290558535,
+  "both_fingers_on_car": 11,
+  "closure_to_lift_windows": 11,
+  "wall_seconds": 76.66917489600019,
+  "native": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null
+  }
+}

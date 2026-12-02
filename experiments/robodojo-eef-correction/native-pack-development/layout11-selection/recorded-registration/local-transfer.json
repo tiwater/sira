@@ -1,0 +1,117 @@
+{
+  "design": "Leave one episode out among six non-abstaining training labels; native development layout excluded from all source sets. Highest grayscale correlation across rotating whole object crops.",
+  "rows": [
+    {
+      "scene": 12,
+      "donor": 40,
+      "angle": 130,
+      "score": 0.35387742138700456,
+      "prediction": [
+        259.320533002213,
+        271.9028038381847
+      ],
+      "teacher": [
+        272.356,
+        275.96
+      ],
+      "error_px": 13.652261371137127,
+      "center_error_px": 5.563482362693368
+    },
+    {
+      "scene": 24,
+      "donor": 52,
+      "angle": 320,
+      "score": 0.42481441580982143,
+      "prediction": [
+        446.7374605941022,
+        205.5112964755684
+      ],
+      "teacher": [
+        463.59000000000003,
+        198.415
+      ],
+      "error_px": 18.285664004801816,
+      "center_error_px": 12.165332917762699
+    },
+    {
+      "scene": 28,
+      "donor": 52,
+      "angle": 10,
+      "score": 0.17682637331732026,
+      "prediction": [
+        247.18881404276976,
+        303.9173949420695
+      ],
+      "teacher": [
+        242.27,
+        303.34000000000003
+      ],
+      "error_px": 4.952586849968038,
+      "center_error_px": 11.317177209887637
+    },
+    {
+      "scene": 40,
+      "donor": 52,
+      "angle": 350,
+      "score": 0.44723079382426995,
+      "prediction": [
+        507.1744376702134,
+        241.96852735124116
+      ],
+      "teacher": [
+        525.96,
+        235.07999999999998
+      ],
+      "error_px": 20.008727123810143,
+      "center_error_px": 13.396193489196886
+    },
+    {
+      "scene": 44,
+      "donor": 40,
+      "angle": 90,
+      "score": 0.38074869656661137,
+      "prediction": [
+        149.15999999999997,
+        218.31624999999997
+      ],
+      "teacher": [
+        157.17000000000002,
+        228.07
+      ],
+      "error_px": 12.62124158165516,
+      "center_error_px": 3.610235449385555
+    },
+    {
+      "scene": 52,
+      "donor": 40,
+      "angle": 10,
+      "score": 0.4501212660037836,
+      "prediction": [
+        264.032035801789,
+        228.7430831618039
+      ],
+      "teacher": [
+        247.41,
+        239.01
+      ],
+      "error_px": 19.537186480104797,
+      "center_error_px": 6.348873915900361
+    },
+    {
+      "scene": "native11",
+      "donor": 52,
+      "angle": 350,
+      "score": 0.6015960367939587,
+      "prediction": [
+        421.3165851382985,
+        214.63243731566342
+      ],
+      "teacher": [
+        430.11,
+        208.57999999999998
+      ],
+      "error_px": 10.67502423369749,
+      "center_error_px": 5.133078998028397
+    }
+  ]
+}

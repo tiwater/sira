@@ -1,0 +1,443 @@
+{
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "task": "sweep_blocks",
+  "evidence": "recorded simulator initial head RGB, no actuation",
+  "threshold": 0.7,
+  "deadline_seconds": 5,
+  "model": "gemini-decision-1",
+  "model_input": "task instruction and initial RGB with numbered grasp candidates",
+  "matcher_sha256": "773f36a0ca7bb09d02b127910a984aad56255c6c2b7ba133e19864e70cd06bfc",
+  "runner_sha256": "bebf058d4ec66a1acbc0aab2821d222966d85054336961b5277dfcc9acbc78f7",
+  "cases": [
+    {
+      "episode": 3,
+      "points": [
+        {
+          "score": 0.664249062538147,
+          "pixel": [
+            204,
+            157
+          ],
+          "angle": 195
+        },
+        {
+          "score": 0.6573397517204285,
+          "pixel": [
+            273,
+            194
+          ],
+          "angle": 285
+        },
+        {
+          "score": 0.6492794156074524,
+          "pixel": [
+            226,
+            217
+          ],
+          "angle": 210
+        }
+      ],
+      "choice": "none",
+      "called": true,
+      "elapsed_seconds": 3.4144853329926264,
+      "proxy_errors_px": [
+        125.0,
+        139.06,
+        87.73
+      ],
+      "closure_frame": 49,
+      "proxy_pixel": [
+        158.99362975286135,
+        273.6207533601179
+      ],
+      "split": "development"
+    },
+    {
+      "episode": 4,
+      "points": [
+        {
+          "score": 0.9241262078285217,
+          "pixel": [
+            305,
+            251
+          ],
+          "angle": 345
+        },
+        {
+          "score": 0.6460649967193604,
+          "pixel": [
+            313,
+            211
+          ],
+          "angle": 75
+        },
+        {
+          "score": 0.640623927116394,
+          "pixel": [
+            169,
+            165
+          ],
+          "angle": 210
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14573864499107003,
+      "proxy_errors_px": [
+        10.29,
+        42.91,
+        151.72
+      ],
+      "closure_frame": 58,
+      "proxy_pixel": [
+        294.7723923976574,
+        249.84630544297158
+      ],
+      "split": "development"
+    },
+    {
+      "episode": 5,
+      "points": [
+        {
+          "score": 0.7707586288452148,
+          "pixel": [
+            179,
+            259
+          ],
+          "angle": 300
+        },
+        {
+          "score": 0.6843730807304382,
+          "pixel": [
+            296,
+            242
+          ],
+          "angle": 240
+        },
+        {
+          "score": 0.6732524633407593,
+          "pixel": [
+            376,
+            227
+          ],
+          "angle": 345
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14598932498483919,
+      "proxy_errors_px": [
+        7.18,
+        123.92,
+        205.17
+      ],
+      "closure_frame": 46,
+      "proxy_pixel": [
+        172.8026853935107,
+        255.38126049657654
+      ],
+      "split": "development"
+    },
+    {
+      "episode": 6,
+      "points": [
+        {
+          "score": 0.7196808457374573,
+          "pixel": [
+            186,
+            177
+          ],
+          "angle": 270
+        },
+        {
+          "score": 0.6743314266204834,
+          "pixel": [
+            185,
+            261
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6474606394767761,
+          "pixel": [
+            276,
+            271
+          ],
+          "angle": 270
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14689310200628825,
+      "proxy_errors_px": [
+        9.03,
+        76.1,
+        121.54
+      ],
+      "closure_frame": 43,
+      "proxy_pixel": [
+        190.05200282444767,
+        185.0709366673905
+      ],
+      "split": "development"
+    },
+    {
+      "episode": 7,
+      "points": [
+        {
+          "score": 0.7724248170852661,
+          "pixel": [
+            200,
+            250
+          ],
+          "angle": 315
+        },
+        {
+          "score": 0.6966886520385742,
+          "pixel": [
+            295,
+            240
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6415969133377075,
+          "pixel": [
+            374,
+            248
+          ],
+          "angle": 270
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.1438985800195951,
+      "proxy_errors_px": [
+        9.49,
+        92.93,
+        172.08
+      ],
+      "closure_frame": 31,
+      "proxy_pixel": [
+        202.0772262612023,
+        240.74253138476678
+      ],
+      "split": "development"
+    },
+    {
+      "episode": 8,
+      "points": [
+        {
+          "score": 0.8377107977867126,
+          "pixel": [
+            303,
+            252
+          ],
+          "angle": 315
+        },
+        {
+          "score": 0.7250009179115295,
+          "pixel": [
+            136,
+            225
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6463989019393921,
+          "pixel": [
+            219,
+            232
+          ],
+          "angle": 270
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14360374602256343,
+      "proxy_errors_px": [
+        2.75,
+        166.63,
+        83.74
+      ],
+      "closure_frame": 71,
+      "proxy_pixel": [
+        300.65585566919856,
+        250.5616006019737
+      ],
+      "split": "fresh"
+    },
+    {
+      "episode": 9,
+      "points": [
+        {
+          "score": 0.803861141204834,
+          "pixel": [
+            276,
+            279
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.7230005264282227,
+          "pixel": [
+            193,
+            185
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6362960934638977,
+          "pixel": [
+            261,
+            157
+          ],
+          "angle": 0
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14400545100215822,
+      "proxy_errors_px": [
+        18.92,
+        118.67,
+        127.41
+      ],
+      "closure_frame": 49,
+      "proxy_pixel": [
+        257.8633802675466,
+        284.3734117298319
+      ],
+      "split": "fresh"
+    },
+    {
+      "episode": 10,
+      "points": [
+        {
+          "score": 0.8464124202728271,
+          "pixel": [
+            319,
+            178
+          ],
+          "angle": 330
+        },
+        {
+          "score": 0.6378955841064453,
+          "pixel": [
+            266,
+            258
+          ],
+          "angle": 270
+        },
+        {
+          "score": 0.6371903419494629,
+          "pixel": [
+            251,
+            214
+          ],
+          "angle": 0
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14514213599613868,
+      "proxy_errors_px": [
+        3.53,
+        99.42,
+        80.34
+      ],
+      "closure_frame": 56,
+      "proxy_pixel": [
+        321.5455511571694,
+        175.54836847220213
+      ],
+      "split": "fresh"
+    },
+    {
+      "episode": 11,
+      "points": [
+        {
+          "score": 0.7975650429725647,
+          "pixel": [
+            280,
+            171
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6570069193840027,
+          "pixel": [
+            335,
+            309
+          ],
+          "angle": 255
+        },
+        {
+          "score": 0.6473343372344971,
+          "pixel": [
+            344,
+            251
+          ],
+          "angle": 345
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14384125199285336,
+      "proxy_errors_px": [
+        6.6,
+        143.41,
+        96.32
+      ],
+      "closure_frame": 51,
+      "proxy_pixel": [
+        285.69356527166036,
+        174.3364351421225
+      ],
+      "split": "fresh"
+    },
+    {
+      "episode": 12,
+      "points": [
+        {
+          "score": 0.8433910012245178,
+          "pixel": [
+            292,
+            211
+          ],
+          "angle": 285
+        },
+        {
+          "score": 0.678860604763031,
+          "pixel": [
+            158,
+            208
+          ],
+          "angle": 90
+        },
+        {
+          "score": 0.6501697897911072,
+          "pixel": [
+            238,
+            169
+          ],
+          "angle": 15
+        }
+      ],
+      "choice": "1",
+      "called": false,
+      "elapsed_seconds": 0.14384410800994374,
+      "proxy_errors_px": [
+        12.58,
+        146.04,
+        76.37
+      ],
+      "closure_frame": 41,
+      "proxy_pixel": [
+        304.0394802285334,
+        207.35841523015048
+      ],
+      "split": "fresh"
+    }
+  ]
+}

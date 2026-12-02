@@ -1,0 +1,63 @@
+{
+  "evidence": "Archived development state. Calibrated right-wrist registration of the detected car, transferred to head coordinates. Screened the existing open approach on both arms.",
+  "rows": [
+    {
+      "tick": 88,
+      "arm": "left",
+      "fit": {
+        "pixel": [
+          258.73959257331154,
+          337.97532054672257
+        ],
+        "world_yaw_rad": 2.0440049143343724,
+        "score": 0.8578225068618481,
+        "mask_iou": 0.8578225068618481,
+        "end_contrast": [
+          23.325854575396765,
+          28.420570521025795
+        ],
+        "initial": {
+          "pixel": [
+            270.2119903564453,
+            352.0420379638672
+          ],
+          "source": "detector"
+        },
+        "head_pixel": [
+          375.20117284079333,
+          315.0967748184603
+        ]
+      },
+      "reason": "Unresolved approach at demonstration frame 18"
+    },
+    {
+      "tick": 88,
+      "arm": "right",
+      "fit": {
+        "pixel": [
+          258.73959257331154,
+          337.97532054672257
+        ],
+        "world_yaw_rad": 2.0440049143343724,
+        "score": 0.8578225068618481,
+        "mask_iou": 0.8578225068618481,
+        "end_contrast": [
+          23.325854575396765,
+          28.420570521025795
+        ],
+        "initial": {
+          "pixel": [
+            270.2119903564453,
+            352.0420379638672
+          ],
+          "source": "detector"
+        },
+        "head_pixel": [
+          375.20117284079333,
+          315.0967748184603
+        ]
+      },
+      "open_view_ticks": 97
+    }
+  ]
+}

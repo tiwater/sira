@@ -29,7 +29,6 @@ http = "trax.host_driver:HttpHostDriver"
 recorded = "trax.recorded_driver:RecordedDataHostDriver"
 mujoco_so101 = "trax.mujoco_so101_driver:create_so101_backend"
 mujoco_cafe = "trax.mujoco_cafe_driver:MuJoCoCafeHostDriver"
-gazebo_cafe = "trax.gazebo_cafe_driver:GazeboCafeHostDriver"
 
 [project.urls]
 Homepage = "https://tiwater.github.io/trax/"

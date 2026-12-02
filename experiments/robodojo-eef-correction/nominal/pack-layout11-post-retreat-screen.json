@@ -1,0 +1,51 @@
+{
+  "remaining_native_ticks": 63,
+  "source_episode": "b31fe53a28d94d269709bb7f9a949047",
+  "release_xyz": [
+    -0.014042884021585975,
+    -0.07964030747718766,
+    0.862625120492914
+  ],
+  "yaw_delta_rad": -2.0173460227429287,
+  "dense_plan": {
+    "carry_start": 1237,
+    "release_start": 1454,
+    "withdrawal_start": 1461,
+    "end": 1641,
+    "design_sha256": "17995da736e820c9543f473d6e5caff53aa95175643386d9a522a8224d92a438"
+  },
+  "horizon_screen": {
+    "selector": {
+      "position_error_m": 0.002,
+      "rotation_error_rad": 0.02,
+      "max_skipped": 3,
+      "max_joint_jump_rad": 0.15,
+      "gripper_epsilon": 0.005,
+      "gripper_guard": 1,
+      "closing_hold_ticks": 15,
+      "gripper_reconstruction_error": 0.002,
+      "max_gripper_jump": 0.01
+    },
+    "source_chunk_size": 15,
+    "complete_preopening_chunk_starts": [
+      1245,
+      1260,
+      1275,
+      1290,
+      1305,
+      1320,
+      1335,
+      1350,
+      1365,
+      1380,
+      1395,
+      1410,
+      1425
+    ],
+    "minimum_retained_per_complete_chunk": 5,
+    "minimum_commands_from_complete_chunks": 65,
+    "available_commands": 63,
+    "opening_reachable": false,
+    "explanation": "Each 15-frame ESI v2 chunk retains both endpoints and skips at most three consecutive source frames. This conservative lower bound omits partial chunks, opening and withdrawal."
+  }
+}

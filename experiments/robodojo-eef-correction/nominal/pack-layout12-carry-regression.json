@@ -1,0 +1,20 @@
+{
+  "evidence": "Recorded-state planning only",
+  "episode": "ff59aacf929c421bb4e86a21783f974f",
+  "tick": 260,
+  "reference_sha256": "abbe98c8bf717e33a929cf120c4409b69528904520121384b992ea900b5d60f1",
+  "candidate_sha256": "8604a72507231b90d01cfac154c11a613c46e903370594401f36a529b5641745",
+  "observation_sha256": "b8b4464b4fe1f6705729a6a15be95bfdf22ed284231549ffba6b75ddea0ea106",
+  "reference_commands": 64,
+  "candidate": {
+    "accepted": false,
+    "reason": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m",
+    "first_rejected_frame": 62,
+    "link_pair": [
+      "link2",
+      "link6"
+    ],
+    "clearance_m": 0.0
+  },
+  "dispatched": 0
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "carbon",
+  "incumbent": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "policy": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "calls": [],
+  "rounds": [],
+  "consensus": false,
+  "max_rounds": 2,
+  "selection": "incumbent_after_error",
+  "error": "agy_cli exceeded its generation deadline"
+}

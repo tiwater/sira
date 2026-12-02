@@ -1,0 +1,77 @@
+{
+  "evidence": "Native simulator matched development handover, partial skill endpoint. Each selected action was matched to original source, native execution, controller intent and receipt. Dense comparison uses same source actions. FK time counts the selector preview RPC only.",
+  "episode": "9992358dd89d4a83aafd69d0f9538c40",
+  "dense_episode": "7e989e703566400dabdd6a455c5057cb",
+  "mode": "esi-v2",
+  "selector": {
+    "position_error_m": 0.002,
+    "rotation_error_rad": 0.02,
+    "max_skipped": 3,
+    "max_joint_jump_rad": 0.15,
+    "gripper_epsilon": 0.005,
+    "gripper_guard": 1,
+    "closing_hold_ticks": 15,
+    "gripper_reconstruction_error": 0.002,
+    "max_gripper_jump": 0.01
+  },
+  "source_ticks": 255,
+  "executed": 180,
+  "fk_seconds": 1.0851770156878047,
+  "wall_seconds": 40.89272596599767,
+  "verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "prefix_exhausted",
+    "native_control_steps": 180,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "rows": [
+    {
+      "method": "dense",
+      "source_tick": 100,
+      "native_tick": 100,
+      "grips": [
+        0.15274232625961304,
+        1.0
+      ]
+    },
+    {
+      "method": "esi-v2",
+      "source_tick": 100,
+      "native_tick": 76,
+      "grips": [
+        0.15251006186008453,
+        1.0
+      ]
+    },
+    {
+      "method": "dense",
+      "source_tick": 250,
+      "native_tick": 250,
+      "grips": [
+        1.0,
+        0.11172987520694733
+      ]
+    },
+    {
+      "method": "esi-v2",
+      "source_tick": 251,
+      "native_tick": 176,
+      "grips": [
+        1.0,
+        0.10991107672452927
+      ]
+    }
+  ]
+}

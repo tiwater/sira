@@ -1,0 +1,73 @@
+{
+  "evidence": "Matched fixed-camera SIFT features inside the observed car footprint. The unmodified endpoint is native, half-turn and shift are synthetic image controls. Transform is fitted from mutual ratio-test matches.",
+  "rows": [
+    {
+      "mode": "crossview",
+      "rotation": 0,
+      "shift": 0,
+      "features": [
+        17,
+        24
+      ],
+      "mutual": 2
+    },
+    {
+      "mode": "crossview",
+      "rotation": 180,
+      "shift": 0,
+      "features": [
+        17,
+        30
+      ],
+      "mutual": 2
+    },
+    {
+      "mode": "crossview",
+      "rotation": 0,
+      "shift": 15,
+      "features": [
+        17,
+        20
+      ],
+      "mutual": 1
+    },
+    {
+      "mode": "raised",
+      "rotation": 0,
+      "shift": 0,
+      "features": [
+        15,
+        28
+      ],
+      "mutual": 2
+    },
+    {
+      "mode": "raised",
+      "rotation": 180,
+      "shift": 0,
+      "features": [
+        15,
+        30
+      ],
+      "mutual": 3,
+      "inliers": 2,
+      "yaw_deg": -114.32692997603789,
+      "scale": 0.34407626322339807,
+      "span": 58.50353240966797,
+      "residual_px": [
+        5.684341886080802e-14,
+        5.684341886080802e-14
+      ]
+    },
+    {
+      "mode": "raised",
+      "rotation": 0,
+      "shift": 15,
+      "features": [
+        15,
+        23
+      ],
+      "mutual": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "evaluation_case": null,
+  "complete": false,
+  "valid_for_success_rate": false,
+  "native_success": null,
+  "native_score": null,
+  "status": "incomplete",
+  "reason": "server_close",
+  "native_control_steps": 160,
+  "native_step_limit": 1300,
+  "original_native_step_limit": 1300,
+  "effective_step_limit": 1300,
+  "step_limit_overridden": false,
+  "budget_protocol": "native",
+  "valid_for_official_success_rate": false,
+  "success_within_original_limit": false,
+  "success_after_original_limit": false
+}

@@ -1,0 +1,15 @@
+{
+  "suffix_start": 980,
+  "commands": 1293,
+  "observed": {
+    "max_state_delta": 0.0001287151826545596,
+    "max_eef_position_delta_m": 2.8492593628470786e-05,
+    "changed_pixel_fraction_above_20": 0.006183155080213904,
+    "max_landmark_displacement_px": 0.13547509950140002
+  },
+  "direct": {
+    "max_state_delta": 0.0001287151826545596,
+    "max_eef_position_delta_m": 2.8492593628470786e-05,
+    "changed_pixel_fraction_above_20": 0.017546791443850268
+  }
+}

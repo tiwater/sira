@@ -1,0 +1,82 @@
+{
+  "scope": "Development tabletop-colour screen at reset and after three placements. Staged silhouette is translated in the camera plane. A matching pixel does not measure support height. Proposed sites still require fresh native execution.",
+  "sample_box": [
+    388,
+    285,
+    445,
+    338
+  ],
+  "reference_hsv_min": [
+    5,
+    86,
+    94
+  ],
+  "reference_hsv_max": [
+    10,
+    174,
+    173
+  ],
+  "footprint_pixels": 2312,
+  "rows": [
+    {
+      "delta": [
+        0,
+        25
+      ],
+      "visible_support_fraction": [
+        0.9783737024221453,
+        0.9878892733564014
+      ]
+    },
+    {
+      "delta": [
+        15,
+        22
+      ],
+      "visible_support_fraction": [
+        1.0,
+        0.9913494809688581
+      ]
+    },
+    {
+      "delta": [
+        30,
+        8
+      ],
+      "visible_support_fraction": [
+        0.9299307958477508,
+        0.9251730103806228
+      ]
+    },
+    {
+      "delta": [
+        0,
+        45
+      ],
+      "visible_support_fraction": [
+        0.9974048442906575,
+        1.0
+      ]
+    },
+    {
+      "delta": [
+        -15,
+        46
+      ],
+      "visible_support_fraction": [
+        0.8905709342560554,
+        1.0
+      ]
+    },
+    {
+      "delta": [
+        15,
+        45
+      ],
+      "visible_support_fraction": [
+        0.9632352941176471,
+        0.96280276816609
+      ]
+    }
+  ]
+}

@@ -4,13 +4,16 @@ import { EmptyState } from "./components/empty-state"
 import { LoadingState } from "./components/loading-state"
 import { IntentJournal } from "./components/intent-journal"
 import { CodeView } from "./components/code-view"
+import { EventLogView } from "./components/event-log-view"
+import { EvidenceBadge } from "./components/evidence-badge"
+import { PerformanceConvergence, PerformanceScorecard } from "./components/iteration-timeline"
 import { Link, Navigate, useLocation, useSearchParams } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import { useEffect, useId, useRef, useState } from "react"
 import {
   IconAdjustmentsHorizontal,
-  IconArrowRight,
   IconCheck,
+  IconCopy,
   IconAlertTriangle,
   IconLock,
   IconPlayerPlay,
@@ -66,19 +69,43 @@ function ResetScenario() {
   )
 }
 
-function TrainToolbar({ evo }: { evo: Evolution }) {
-  const { pending, canStop, command, scenario } = useWorkspace()
+function ScenarioInstruction({ text }: { text: string }) {
+  const id = useId()
+  const paragraph = useRef<HTMLParagraphElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [long, setLong] = useState(false)
+  useEffect(() => {
+    const element = paragraph.current
+    if (!element) return
+    const measure = () => setLong(element.offsetHeight > parseFloat(getComputedStyle(element).lineHeight) * 2 + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return <div className="text-xs leading-relaxed">
+    <div id={id} className={expanded ? undefined : "max-h-[2lh] overflow-hidden"}>
+      <p ref={paragraph} className="whitespace-pre-wrap wrap-anywhere text-muted-foreground">{text}</p>
+    </div>
+    {long && <button type="button" aria-controls={id} aria-expanded={expanded}
+      className="mt-1 rounded-sm font-medium text-foreground hover:underline focus-visible:outline-ring"
+      onClick={() => setExpanded(value => !value)}>
+      {expanded ? "Show less" : "Show full instruction"}
+    </button>}
+  </div>
+}
+
+function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }) {
+  const { pending, canStop, command, scenario, runProfile, setRunProfile } = useWorkspace()
   const [params, setParams] = useSearchParams()
   const { task, instruction, rounds, active } = scenario
-  const catalog = useRead<ModelCatalog>("settings/models")
-  const [choice, setChoice] = useState("")
-  useEffect(() => { if (active) setChoice("") }, [active])
+  const catalog = useRead<ModelCatalog>("settings/models", 0, 0, undefined, { staleTime: 30_000 })
   const models = (catalog?.data?.providers ?? []).flatMap(agent =>
     agent.models.filter(model => model.enabled || (active && model.profiles.some(p => p.id === evo.model_profile)))
       .map(model => ({...model, provider: agent.provider, providerName: agentLabel(agent.provider, agent.label)})))
   const profiles = models.flatMap(model => model.profiles)
   const profile = active ? profiles.find(p => p.id === evo.model_profile)
-    : profiles.find(p => p.id === choice) ?? profiles.find(p => p.id === catalog?.data?.preferred)
+    : profiles.find(p => p.id === runProfile) ?? profiles.find(p => p.id === catalog?.data?.preferred)
       ?? profiles.find(p => p.reasoning_effort === "medium") ?? profiles[0]
   const model = models.find(item => item.profiles.some(p => p.id === profile?.id))
   const setup = {
@@ -87,7 +114,6 @@ function TrainToolbar({ evo }: { evo: Evolution }) {
     ...(!active && scenario.selected ? { scenario_id: scenario.selected.id, scenario_revision: scenario.selected.revision } : {}),
   }
 
-  const probes = evo.exploration_findings ?? []
   const pinned = params.has("revision") || params.has("probe")
   const promotedSkill = evo.available_skills?.find(
     (s) => s.skill_name === task && ["active", "advisory_sim_prior", "candidate"].includes(s.status)
@@ -179,77 +205,54 @@ function TrainToolbar({ evo }: { evo: Evolution }) {
             options={models.map(m => ({value: m.key, label: modelLabel(m.provider, m.label), description: m.providerName, icon: <ProviderLogo provider={m.provider} />}))} value={model.key}
             onValueChange={key => {
               const choices = models.find(m => m.key === key)!.profiles
-              setChoice((choices.find(p => p.reasoning_effort === profile.reasoning_effort)
+              setRunProfile((choices.find(p => p.reasoning_effort === profile.reasoning_effort)
                 ?? choices.find(p => p.reasoning_effort === "medium") ?? choices[0]).id)
             }} />
           {profile.reasoning_effort !== "default" && <ItemSwitcher label="Reasoning effort" className="h-7"
             disabled={active || pending || model.profiles.length < 2} value={profile.id}
-            options={model.profiles.map(p => ({value: p.id, label: p.reasoning_effort}))} onValueChange={setChoice} />}
+            options={model.profiles.map(p => ({value: p.id, label: p.reasoning_effort}))} onValueChange={setRunProfile} />}
         </> : active && evo.model_profile ? <span className="muted">{evo.model_profile.split("/").map((part, i) => i === 0 ? agentLabel(part) : part).join(" · ")}</span>
           : !catalog ? <LoadingState label="Checking models" />
           : <Link className="text-xs underline" to="/settings/models">{catalog.error || "Enable models in Settings"}</Link>}
-        {promotedSkill && (
-          <Link
-            to={"/skills/" + encodeURIComponent(promotedSkill.skill_py_path)}
-            className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md bg-secondary/75 px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
-            title="Replay the promoted 0-LLM skill in Skills"
+        {pinned && (
+          <Button
+            size="xs"
+            variant="outline"
+            className="ml-auto h-6 px-2 text-2xs"
+            onClick={() =>
+              setParams((current) => {
+                current.delete("revision")
+                current.delete("probe")
+                current.delete("evidence")
+                return current
+              })
+            }
           >
-            <span>Verified skill (0 LLM)</span>
-            <IconArrowRight size={12} aria-hidden />
-          </Link>
+            Follow latest
+          </Button>
         )}
       </div>
 
       {instruction.trim() && (
-        <p
-          className="line-clamp-2 border-b pb-2 text-xs leading-relaxed text-muted-foreground"
-          title={instruction}
-        >
-          {instruction}
-        </p>
+        <ScenarioInstruction key={instruction} text={instruction} />
       )}
 
-      {(probes.length > 0 || evo.iterations.length > 0 || pinned) && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs">
-          <div className="ml-auto flex flex-wrap items-center gap-1 tabular-nums">
-            {probes.map((probe) => (
-              <Button key={`p-${probe.round}`} size="xs" variant="ghost" className="h-5 px-1.5 font-mono text-2xs" asChild>
-                <Link to={`?probe=${probe.round}#exploration`}>P{probe.round}</Link>
-              </Button>
-            ))}
-            {evo.iterations.map((item) => (
-              <Button key={`r-${item.iter_index}`} size="xs" variant="ghost" className="h-5 px-1.5 font-mono text-2xs" asChild>
-                <Link to={`?revision=${item.iter_index}#policy-revisions`}>
-                  R{item.iter_index}:{item.execution ? (item.execution.task_passed ? "ok" : "fail") : "draft"}
-                </Link>
-              </Button>
-            ))}
-            {pinned && (
-              <Button
-                size="xs"
-                variant="ghost"
-                className="h-5 px-1.5 text-2xs"
-                onClick={() =>
-                  setParams((current) => {
-                    current.delete("revision")
-                    current.delete("probe")
-                    current.delete("evidence")
-                    return current
-                  })
-                }
-              >
-                Follow
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
+      <PerformanceScorecard evo={evo} promotedSkill={promotedSkill} elapsedSec={elapsedSec} />
     </section>
   )
 }
 
 function ProbeEvidence({ evo }: { evo: Evolution }) {
   const [params] = useSearchParams()
+  const probe = params.get("probe")
+  const { hash } = useLocation()
+  const selectedSummary = useRef<HTMLElement>(null)
+  const exists = evo.exploration_findings?.some(finding => String(finding.round) === probe)
+  useEffect(() => {
+    if (exists && (hash === "#exploration" || hash === `#probe-${probe}`)) {
+      selectedSummary.current?.focus()
+    }
+  }, [exists, hash, probe])
   if (!evo.exploration_findings?.length) return null
   return (
     <div id="exploration" className="space-y-1.5">
@@ -265,7 +268,8 @@ function ProbeEvidence({ evo }: { evo: Evolution }) {
               undefined
             }
           >
-            <summary className="text-xs font-medium tabular-nums">
+            <summary id={`probe-${finding.round}`} ref={String(finding.round) === probe ? selectedSummary : undefined}
+              className="text-xs font-medium tabular-nums">
               Probe {finding.round} · {finding.methods_called.length} calls · {finding.wall_s}s · syntax{" "}
               {finding.ast_compliant ? "ok" : "blocked"}
             </summary>
@@ -370,7 +374,10 @@ function PolicyEditor({ source, taskId, disabled }: { source: string; taskId: st
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Execute policy?</AlertDialogTitle>
+              <AlertDialogTitle className="flex flex-wrap items-center gap-2">
+                <span>Execute policy?</span>
+                <EvidenceBadge source={host?.evidence_source} />
+              </AlertDialogTitle>
               <AlertDialogDescription>
                 Runs AST check and dispatches to the active host ({host?.evidence_source || "unavailable"}).
               </AlertDialogDescription>
@@ -498,9 +505,15 @@ function StructuredVerification({
   selected: Evolution["iterations"][number]
   evo: Evolution
 }) {
-  const ast = selected.ast_check as { compliant?: boolean; violations?: string[] } | undefined
-  const verify = selected.execution?.verify_result as { passed?: boolean; status?: string; detail?: string } | undefined
-  const attr = selected.attribution as { layer?: string; code?: string; summary?: string } | undefined
+  const ast = selected.ast_check
+  const exec = selected.execution
+  const verify = exec?.verify_result
+  const metrics = verify?.metrics && typeof verify.metrics === "object" ? Object.entries(verify.metrics) : []
+  const profile = exec?.profile
+  const topTools = profile?.by_tool?.slice(0, 5) ?? []
+  const totalMcpMs = profile?.total_mcp_ms ?? 0
+  const refusals = exec?.limit_refusals ?? []
+  const attr = selected.attribution
   const journalCount = selected.journal_entries?.length ?? 0
 
   return (
@@ -526,7 +539,7 @@ function StructuredVerification({
         <div className="rounded-lg border bg-card px-2.5 py-2">
           <div className="text-2xs text-muted-foreground">Independent verifier</div>
           <div className="mt-0.5 font-medium text-foreground">
-            {selected.execution ? (selected.execution.task_passed ? "Pass" : "Fail") : "Not executed"}
+            {exec ? (exec.task_passed ? "Pass" : "Fail") : "Not executed"}
           </div>
           {verify?.detail && <p className="mt-0.5 line-clamp-2 text-2xs text-muted-foreground">{verify.detail}</p>}
         </div>
@@ -540,7 +553,64 @@ function StructuredVerification({
         </div>
       </div>
 
-      {selected.execution && (
+      {metrics.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 rounded-lg border bg-card px-2.5 py-2 font-mono text-2xs tabular-nums">
+          {metrics.map(([key, val]) => (
+            <span key={key} className="tag font-mono">
+              <span className="text-muted-foreground">{key.replaceAll("_", " ")}:</span>{" "}
+              <strong className="font-medium text-foreground">{typeof val === "number" ? String(val) : String(val)}</strong>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {(topTools.length > 0 || refusals.length > 0) && (
+        <div className="space-y-2 rounded-lg border bg-card px-2.5 py-2 text-xs tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-medium text-foreground">MCP execution profile</span>
+            <span className="font-mono text-2xs text-muted-foreground">
+              {profile?.total_calls ?? exec?.methods?.length ?? 0} calls · {totalMcpMs.toFixed(0)} ms
+              {typeof profile?.p95_call_ms === "number" ? ` · p95 ${profile.p95_call_ms.toFixed(0)} ms` : ""}
+              {refusals.length > 0 ? ` · ${refusals.length} limit refusal(s)` : ""}
+            </span>
+          </div>
+          {topTools.length > 0 && (
+            <div className="space-y-1">
+              {topTools.map((row) => {
+                const share = totalMcpMs > 0 ? Math.min(100, Math.round((row.total_ms / totalMcpMs) * 100)) : 0
+                const isBottleneck = profile?.bottleneck_tool === row.tool && share >= 45
+                return (
+                  <div key={row.tool} className="space-y-0.5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-2xs">
+                      <span className={isBottleneck ? "font-medium text-warning" : "text-foreground"}>
+                        {row.tool}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {row.calls}× · {row.total_ms.toFixed(0)} ms ({share}%)
+                      </span>
+                    </div>
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-secondary">
+                      <div
+                        className={`h-full rounded-full ${isBottleneck ? "bg-warning" : "bg-primary"}`}
+                        style={{ width: `${Math.max(4, share)}%` }}
+                      />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {Boolean(profile?.optimization_hints?.length) && (
+            <ul className="list-disc space-y-0.5 pl-4 text-2xs text-muted-foreground">
+              {profile!.optimization_hints!.map((hint, idx) => (
+                <li key={idx}>{hint}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {exec && (
         <div className="space-y-1.5">
           {journalCount > 0 && (
             <div className="flex items-center gap-1.5 text-2xs font-medium text-foreground">
@@ -554,7 +624,7 @@ function StructuredVerification({
 
       <details className="rounded-lg border bg-card px-2.5 py-1.5">
         <summary className="cursor-pointer text-2xs text-muted-foreground hover:text-foreground">
-          Raw verification &amp; method trace JSON ({selected.execution?.methods?.length ?? 0} calls)
+          Raw verification &amp; method trace JSON ({exec?.methods?.length ?? 0} calls)
         </summary>
         <CodeView
           lang="json"
@@ -562,9 +632,11 @@ function StructuredVerification({
           code={JSON.stringify(
             {
               syntax: selected.ast_check,
-              verifier: selected.execution?.verify_result,
+              verifier: exec?.verify_result,
               attribution: selected.attribution,
-              methods: selected.execution?.methods,
+              profile: exec?.profile,
+              limit_refusals: exec?.limit_refusals,
+              methods: exec?.methods,
             },
             null,
             2
@@ -576,8 +648,9 @@ function StructuredVerification({
 }
 
 function RevisionEvidence({ evo }: { evo: Evolution }) {
-  const { pending, command } = useWorkspace()
+  const { pending, command, host, trainingLogs } = useWorkspace()
   const [params, setParams] = useSearchParams()
+  const [copiedTrace, setCopiedTrace] = useState(false)
   const selected =
     evo.iterations.find((item) => String(item.iter_index) === params.get("revision")) ??
     evo.iterations[evo.active_iter_index] ??
@@ -600,6 +673,35 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
   const disabled = pending || evo.busy
   const attr = selected.attribution as { layer?: string; code?: string } | undefined
   const journalCount = selected.journal_entries?.length ?? 0
+  const matchedCallId =
+    selected.llm_meta?.call_id ??
+    evo.llm_calls?.find((c) => c.iter_index === selected.iter_index)?.call_id
+  const matchedRun = evo.executed_runs
+    ?.filter((r) => r.iter_index === selected.iter_index || r.stage?.includes(`iter_${selected.iter_index}`))
+    .at(-1)
+
+  async function copyDebugBundle() {
+    const bundle = {
+      task_id: evo.task_id,
+      evidence_source: host?.evidence_source ?? null,
+      kb_branch: evo.kb_branch ?? null,
+      iter_index: selected!.iter_index,
+      origin: selected!.origin,
+      source_sha256: selected!.source_sha256 ?? null,
+      llm_call_id: matchedCallId ?? null,
+      ast_check: selected!.ast_check ?? null,
+      attribution: selected!.attribution ?? null,
+      execution: selected!.execution ?? null,
+      journal_entries: selected!.journal_entries ?? [],
+      recent_events: trainingLogs.slice(-25),
+    }
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(bundle, null, 2))
+      setCopiedTrace(true)
+      setTimeout(() => setCopiedTrace(false), 1500)
+    } catch {}
+  }
+
   return (
     <div ref={section} id="policy-revisions" tabIndex={-1} className="space-y-2">
       <Tabs defaultValue="policy" className="space-y-2">
@@ -636,7 +738,28 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
               Verify
             </TabsTrigger>
           </TabsList>
-          <div className="ml-auto flex flex-wrap gap-1">
+          <div className="ml-auto flex flex-wrap items-center gap-1">
+            {matchedCallId != null && (
+              <Button asChild size="xs" variant="ghost" className="font-mono text-2xs" title="Inspect LLM prompt and response for this revision">
+                <Link to={`/diagnostics?model=${matchedCallId}`}>Model #{matchedCallId}</Link>
+              </Button>
+            )}
+            {matchedRun && (
+              <Button asChild size="xs" variant="ghost" className="font-mono text-2xs" title="Inspect full execution snapshot">
+                <Link to={`/diagnostics?run=${matchedRun.run_index}`}>Run #{matchedRun.run_index}</Link>
+              </Button>
+            )}
+            <Button
+              type="button"
+              size="xs"
+              variant="ghost"
+              className="text-2xs text-muted-foreground"
+              title="Copy JSON debug trace bundle for this revision"
+              onClick={() => void copyDebugBundle()}
+            >
+              {copiedTrace ? <IconCheck size={12} /> : <IconCopy size={12} />}
+              {copiedTrace ? "Copied" : "Trace"}
+            </Button>
             {active ? (
               <>
                 <Button
@@ -716,31 +839,61 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
   )
 }
 
-function EventList({ events, compact = false }: { events: Evolution["event_log"]; compact?: boolean }) {
-  return (
-    <ol className={`${compact ? "max-h-56" : "max-h-[calc(100dvh-16rem)]"} divide-y overflow-auto font-mono text-2xs`}>
-      {events
-        .slice()
-        .reverse()
-        .map((event, i) => (
-          <li key={i} className="flex flex-wrap items-baseline gap-x-2 py-1">
-            <time className="text-muted-foreground tabular-nums">{event.t}</time>
-            <strong className="font-sans text-2xs">{event.tag}</strong>
-            <span className="wrap-anywhere font-sans text-xs">{event.msg}</span>
-          </li>
-        ))}
-    </ol>
-  )
+function useElapsedSeconds(active: boolean, startedIso?: string) {
+  const [elapsed, setElapsed] = useState(0)
+  const fallbackStart = useRef<number>(Date.now())
+
+  useEffect(() => {
+    if (!active) {
+      setElapsed(0)
+      return
+    }
+    const parsed = startedIso ? Date.parse(startedIso) : NaN
+    const anchor = Number.isFinite(parsed) ? parsed : Date.now()
+    fallbackStart.current = anchor
+    const tick = () => setElapsed(Math.max(0, Math.floor((Date.now() - fallbackStart.current) / 1000)))
+    tick()
+    const timer = setInterval(tick, 1000)
+    return () => clearInterval(timer)
+  }, [active, startedIso])
+
+  return elapsed
 }
 
-function RunEvidence({ evo }: { evo: Evolution }) {
+function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }) {
   const { trainingLogs } = useWorkspace()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const probes = evo.exploration_findings ?? []
   const runs = evo.executed_runs ?? []
   const latestRun = runs.at(-1)
+  const selectedIter =
+    evo.iterations.find((item) => String(item.iter_index) === params.get("revision")) ??
+    evo.iterations[evo.active_iter_index] ??
+    evo.iterations.at(-1)
   const activeIter = evo.iterations[evo.active_iter_index] ?? evo.iterations.at(-1)
+  const pendingLlm = evo.pending_llm_call ?? null
+  const completedLlmCount = evo.llm_calls?.length ?? 0
+  const summary = evo.step_value_summary
+  const mcpCallsCount =
+    (summary.explore_mcp_calls ?? probes.reduce((acc, p) => acc + p.methods_called.length, 0)) +
+    runs.reduce((acc, r) => acc + (r.methods?.length ?? 0), 0)
+  const refusalsCount = summary.explore_refusals_found ?? probes.reduce((acc, p) => acc + (p.limit_refusals?.length ?? 0), 0)
+  const astBlocksCount = summary.ast_blocked_iters ?? 0
   const hasArtifacts = probes.length > 0 || evo.iterations.length > 0
+  const hasBudgetActivity = evo.busy || hasArtifacts || completedLlmCount > 0 || runs.length > 0
+  const stageKind = pendingLlm
+    ? "LLM synthesis"
+    : evo.phase === "exploring"
+      ? "Host exploration"
+      : evo.phase === "executing"
+        ? "MCP actuation"
+        : evo.phase === "verifying"
+          ? "Verification"
+          : evo.phase === "synthesizing"
+            ? "Policy compile"
+            : evo.busy
+              ? evo.phase
+              : ""
   const runningScript = evo.busy
     ? evo.busy_detail ||
       (evo.phase === "exploring"
@@ -764,31 +917,26 @@ function RunEvidence({ evo }: { evo: Evolution }) {
       className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-0.5"
       aria-label="Training workflow artifacts and activity"
     >
-      {/* 1. Exploration probes (appears vertically first once probing starts) */}
-      {probes.length > 0 && (
-        <details
-          className="rounded-lg border bg-card px-3 py-2"
-          open={evo.iterations.length === 0 || params.has("probe") || undefined}
-        >
-          <summary className="flex cursor-pointer items-center justify-between gap-2 text-xs font-semibold text-foreground">
-            <span>Exploration probes ({probes.length})</span>
-            <span className="font-mono text-2xs font-normal text-muted-foreground tabular-nums">
-              {probes.reduce((acc, p) => acc + p.methods_called.length, 0)} MCP calls ·{" "}
-              {probes.reduce((acc, p) => acc + (p.limit_refusals?.length ?? 0), 0)} refusals
-            </span>
-          </summary>
-          <div className="mt-1.5">
-            <ProbeEvidence evo={evo} />
-          </div>
-        </details>
-      )}
+      {/* 1. Performance convergence across autonomous iterations */}
+      <PerformanceConvergence
+        evo={evo}
+        selectedIterIndex={selectedIter?.iter_index}
+        elapsedSec={elapsedSec}
+        onSelectIter={(iterIndex) =>
+          setParams((current) => {
+            current.delete("probe")
+            current.set("revision", String(iterIndex))
+            return current
+          })
+        }
+      />
 
-      {/* 2. Compiled / Repaired Policy & Structured Verification + Hardening */}
+      {/* 2. Selected revision inspector: Python, Diff, Subroutines, Verify + Hardening */}
       {evo.iterations.length > 0 && (
         <div className="rounded-lg border bg-card p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-xs font-semibold text-foreground">
-              Policy revisions ({evo.iterations.length})
+              Policy revision inspector
             </h2>
             {evo.kb_branch && (
               <span className="truncate font-mono text-2xs text-muted-foreground" title={evo.kb_branch}>
@@ -800,7 +948,39 @@ function RunEvidence({ evo }: { evo: Evolution }) {
         </div>
       )}
 
-      {/* 3. Closed-loop trace & execution log (bottom vertical section; open when idle/no artifacts yet, collapsible once code is shown) */}
+      {/* 3. Exploration probes (collapsible evidence; auto-expanded before first revision or when probe selected) */}
+      {probes.length > 0 && (
+        <details
+          className="rounded-lg border bg-card px-3 py-2"
+          open={evo.iterations.length === 0 || params.has("probe") || undefined}
+        >
+          <summary className="flex cursor-pointer items-center justify-between gap-2 text-xs font-semibold text-foreground">
+            <span>Exploration probes ({probes.length})</span>
+            <span className="flex items-center gap-1.5 font-mono text-2xs font-normal text-muted-foreground tabular-nums">
+              {probes.map((p) => (
+                <Link
+                  key={p.round}
+                  to={`?probe=${p.round}#probe-${p.round}`}
+                  aria-label={`Inspect probe ${p.round}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="rounded border border-border/70 px-1 py-0.25 hover:bg-accent hover:text-foreground"
+                >
+                  R{p.round}
+                </Link>
+              ))}
+              <span>
+                {probes.reduce((acc, p) => acc + p.methods_called.length, 0)} MCP calls ·{" "}
+                {probes.reduce((acc, p) => acc + (p.limit_refusals?.length ?? 0), 0)} refusals
+              </span>
+            </span>
+          </summary>
+          <div className="mt-1.5">
+            <ProbeEvidence evo={evo} />
+          </div>
+        </details>
+      )}
+
+      {/* 4. Closed-loop trace & execution log */}
       <details
         className="rounded-lg border bg-card px-3 py-2"
         open={!hasArtifacts || evo.busy || undefined}
@@ -813,12 +993,39 @@ function RunEvidence({ evo }: { evo: Evolution }) {
             </span>
           </span>
           <span className="shrink-0 font-mono text-2xs font-normal text-muted-foreground tabular-nums">
-            {!hasArtifacts && !evo.busy
-              ? "Explore → Compile → Verify → Repair"
-              : `${trainingLogs.length} events${runs.length ? ` · ${runs.length} runs` : ""}`}
+            {evo.busy
+              ? `${stageKind} · ${elapsedSec}s`
+              : !hasArtifacts
+                ? "Ready"
+                : `${trainingLogs.length} events${runs.length ? ` · ${runs.length} runs` : ""}`}
           </span>
         </summary>
         <div className="mt-2 space-y-2">
+          {hasBudgetActivity && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b pb-1.5 font-mono text-2xs text-muted-foreground tabular-nums">
+              <span>
+                LLM <strong className="font-medium text-foreground">{completedLlmCount}</strong>
+                {pendingLlm ? <span className="text-primary"> (+1 live)</span> : null}
+              </span>
+              <span>
+                MCP <strong className="font-medium text-foreground">{mcpCallsCount}</strong>
+              </span>
+              <span>
+                Runs <strong className="font-medium text-foreground">{runs.length}</strong>
+              </span>
+              {refusalsCount > 0 && (
+                <span className="text-warning">
+                  Refusals <strong>{refusalsCount}</strong>
+                </span>
+              )}
+              {astBlocksCount > 0 && (
+                <span className="text-warning">
+                  AST blocked <strong>{astBlocksCount}</strong>
+                </span>
+              )}
+            </div>
+          )}
+
           {latestRun && (
             <div className="flex flex-wrap items-center gap-1.5 border-b pb-1.5 text-2xs">
               <span className="text-muted-foreground">Snapshots:</span>
@@ -833,11 +1040,11 @@ function RunEvidence({ evo }: { evo: Evolution }) {
               ))}
             </div>
           )}
-          {trainingLogs.length ? (
-            <EventList events={trainingLogs} compact={hasArtifacts} />
-          ) : (
-            <EmptyState compact message="Ready to explore or run the selected scenario." />
-          )}
+          <EventLogView
+            events={trainingLogs}
+            compact={hasArtifacts}
+            emptyMessage="Ready to explore or run the selected scenario."
+          />
         </div>
       </details>
     </section>
@@ -846,17 +1053,18 @@ function RunEvidence({ evo }: { evo: Evolution }) {
 
 export function Train() {
   const { evo, evolutionLoading, trainingLogs } = useWorkspace()
+  const elapsedSec = useElapsedSeconds(Boolean(evo?.busy), evo?.pending_llm_call?.started_utc)
   return (
     <>
       <h1 className="sr-only">Train</h1>
       {evo ? (
         <div className="work-stack gap-3">
-          <TrainToolbar evo={evo} />
-          <RunEvidence evo={evo} />
+          <TrainToolbar evo={evo} elapsedSec={elapsedSec} />
+          <RunEvidence evo={evo} elapsedSec={elapsedSec} />
         </div>
       ) : evolutionLoading ? (
         <LoadingState label="Loading training workspace" />
-      ) : trainingLogs.length > 0 ? <EventList events={trainingLogs} /> : null}
+      ) : trainingLogs.length > 0 ? <EventLogView events={trainingLogs} /> : null}
     </>
   )
 }

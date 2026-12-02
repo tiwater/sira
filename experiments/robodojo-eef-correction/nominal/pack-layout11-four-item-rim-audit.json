@@ -1,0 +1,228 @@
+{
+  "scope": "Post-run grayscale template matches in the overhead image. Each initial 21-pixel square is searched independently. A close runner-up or disagreement between corners makes a match ambiguous. No value was supplied to the controller.",
+  "episode": "25c289c6882f493d8596265b7265728a",
+  "rows": [
+    {
+      "tick": 1098,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 1.0,
+          "next_distinct": 0.834
+        },
+        "front_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 1.0,
+          "next_distinct": 0.792
+        },
+        "rear_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 1.0,
+          "next_distinct": 0.773
+        },
+        "rear_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 1.0,
+          "next_distinct": 0.927
+        }
+      }
+    },
+    {
+      "tick": 1165,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.997,
+          "next_distinct": 0.825
+        },
+        "front_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.997,
+          "next_distinct": 0.79
+        },
+        "rear_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.999,
+          "next_distinct": 0.863
+        },
+        "rear_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.999,
+          "next_distinct": 0.927
+        }
+      }
+    },
+    {
+      "tick": 1203,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.996,
+          "next_distinct": 0.821
+        },
+        "front_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.997,
+          "next_distinct": 0.788
+        },
+        "rear_right": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.998,
+          "next_distinct": 0.933
+        },
+        "rear_left": {
+          "displacement_px": [
+            0,
+            0
+          ],
+          "correlation": 0.999,
+          "next_distinct": 0.927
+        }
+      }
+    },
+    {
+      "tick": 1242,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            -75,
+            -21
+          ],
+          "correlation": 0.86,
+          "next_distinct": 0.857
+        },
+        "front_right": {
+          "displacement_px": [
+            -76,
+            -32
+          ],
+          "correlation": 0.773,
+          "next_distinct": 0.745
+        },
+        "rear_right": {
+          "displacement_px": [
+            -62,
+            54
+          ],
+          "correlation": 0.941,
+          "next_distinct": 0.827
+        },
+        "rear_left": {
+          "displacement_px": [
+            -71,
+            -14
+          ],
+          "correlation": 0.944,
+          "next_distinct": 0.944
+        }
+      }
+    },
+    {
+      "tick": 1248,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            -75,
+            -21
+          ],
+          "correlation": 0.862,
+          "next_distinct": 0.851
+        },
+        "front_right": {
+          "displacement_px": [
+            -76,
+            -32
+          ],
+          "correlation": 0.786,
+          "next_distinct": 0.767
+        },
+        "rear_right": {
+          "displacement_px": [
+            -55,
+            59
+          ],
+          "correlation": 0.956,
+          "next_distinct": 0.82
+        },
+        "rear_left": {
+          "displacement_px": [
+            -71,
+            -14
+          ],
+          "correlation": 0.947,
+          "next_distinct": 0.944
+        }
+      }
+    },
+    {
+      "tick": 1300,
+      "corners": {
+        "front_left": {
+          "displacement_px": [
+            -75,
+            -21
+          ],
+          "correlation": 0.862,
+          "next_distinct": 0.846
+        },
+        "front_right": {
+          "displacement_px": [
+            -78,
+            -31
+          ],
+          "correlation": 0.822,
+          "next_distinct": 0.719
+        },
+        "rear_right": {
+          "displacement_px": [
+            -74,
+            -23
+          ],
+          "correlation": 0.931,
+          "next_distinct": 0.832
+        },
+        "rear_left": {
+          "displacement_px": [
+            -71,
+            -14
+          ],
+          "correlation": 0.951,
+          "next_distinct": 0.924
+        }
+      }
+    }
+  ]
+}

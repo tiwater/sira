@@ -1,0 +1,21 @@
+{
+  "scope": "Two native Pack development episodes. Budget prediction covers command selection only. Exact source-index agreement does not establish identical contact outcomes.",
+  "rows": [
+    {
+      "condition": "original four-item",
+      "episode": "25c289c6882f493d8596265b7265728a",
+      "native_score": 50.0,
+      "predicted_full_replay_ticks": 1329,
+      "verified_selected_ticks": 1300,
+      "all_acknowledged_indices_match": true
+    },
+    {
+      "condition": "one retimed carry",
+      "episode": "11134f29ee794eb4911811fd00884a93",
+      "native_score": 25.0,
+      "predicted_full_replay_ticks": 1048,
+      "verified_selected_ticks": 1048,
+      "all_acknowledged_indices_match": true
+    }
+  ]
+}

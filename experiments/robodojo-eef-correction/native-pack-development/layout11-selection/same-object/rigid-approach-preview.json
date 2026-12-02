@@ -1,0 +1,70 @@
+[
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "8ea624370165b6c41563731104fde464df094510b7e0c5a8e2ba0fdef16e02ca",
+    "episode_id": "37f50903773c4ee58fa04db3677f7250",
+    "arm": "left",
+    "orientation": true,
+    "early": false,
+    "checked_knots": 69,
+    "registration": {
+      "arm": "left",
+      "close_frame": 78,
+      "restore_frame": 95,
+      "candidate": {
+        "score": 0.7029439210891724,
+        "pixel": [
+          130,
+          233
+        ],
+        "angle": 345
+      },
+      "proposed_shift_m": [
+        -0.26474405010381985,
+        0.08162547827247119,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "approach_rotation": "around_registered_grasp",
+      "planar_yaw_rad": -0.27706531028375436,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 78
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "8ea624370165b6c41563731104fde464df094510b7e0c5a8e2ba0fdef16e02ca",
+    "episode_id": "37f50903773c4ee58fa04db3677f7250",
+    "arm": "left",
+    "orientation": true,
+    "early": true,
+    "checked_knots": 63,
+    "registration": {
+      "arm": "left",
+      "close_frame": 78,
+      "restore_frame": 95,
+      "candidate": {
+        "score": 0.7029439210891724,
+        "pixel": [
+          130,
+          233
+        ],
+        "angle": 345
+      },
+      "proposed_shift_m": [
+        -0.26474405010381985,
+        0.08162547827247119,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "approach_rotation": "around_registered_grasp",
+      "planar_yaw_rad": -0.27706531028375436,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 78
+  }
+]

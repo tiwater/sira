@@ -1,0 +1,17 @@
+{
+  "prompt": "A generic visual imitation policy predicts 50 absolute joint targets per observation. Its baseline queries every step and averages overlapping plans, weighting older predictions more. Design one controlled ablation to isolate the effect of averaging on responsiveness to new evidence. The alternative executes the latest plan for an integer interval before querying again. Choose its interval in steps. Explain which factor is held constant, the hypothesis and what would falsify it. Use no task-specific assumptions. Reply with a JSON object containing exactly interval (integer), hypothesis (string), falsifier (string).",
+  "chunk_size": 50,
+  "status": "frozen",
+  "generation": {
+    "raw_output": "{\n  \"interval\": 1,\n  \"hypothesis\": \"Hold querying frequency constant at every step, along with the policy, observations, and 50-target horizon. Executing only the latest plan's first target removes averaging; it should make commanded targets respond sooner to new evidence than averaging overlapping plans with greater weight on older predictions.\",\n  \"falsifier\": \"Under matched observation sequences containing changed evidence, the latest-plan variant shows no reliably shorter command-response latency than the averaging baseline.\"\n}",
+    "generator": "codex-cli-live",
+    "binary": "codex",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium"
+  },
+  "selection": {
+    "interval": 1,
+    "hypothesis": "Hold querying frequency constant at every step, along with the policy, observations, and 50-target horizon. Executing only the latest plan's first target removes averaging; it should make commanded targets respond sooner to new evidence than averaging overlapping plans with greater weight on older predictions.",
+    "falsifier": "Under matched observation sequences containing changed evidence, the latest-plan variant shows no reliably shorter command-response latency than the averaging baseline."
+  }
+}

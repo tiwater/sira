@@ -1,0 +1,44 @@
+[
+  {
+    "selector": "dense",
+    "episode": "f84ee008522d411bbb1cb9d0a58e75c2",
+    "first_carry_tick": 385,
+    "last_carry_tick": 605,
+    "last_bilateral_tick": 605,
+    "source_frame_at_last_bilateral": 604,
+    "missing_bilateral_ticks": [],
+    "missing_bilateral_source_frames": [],
+    "first_dispatched_release_tick": 606,
+    "scope": "Native per-tick contact report. Absence of reported contact alone does not establish the object trajectory."
+  },
+  {
+    "selector": "esi-v2",
+    "episode": "9837773be9f74d7b8da62ff66552c715",
+    "first_carry_tick": 202,
+    "last_carry_tick": 280,
+    "last_bilateral_tick": 272,
+    "source_frame_at_last_bilateral": 584,
+    "missing_bilateral_ticks": [
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280
+    ],
+    "missing_bilateral_source_frames": [
+      585,
+      588,
+      592,
+      595,
+      599,
+      600,
+      603,
+      604
+    ],
+    "first_dispatched_release_tick": 281,
+    "scope": "Native per-tick contact report. Absence of reported contact alone does not establish the object trajectory."
+  }
+]

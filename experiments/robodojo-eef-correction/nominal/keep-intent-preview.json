@@ -1,0 +1,394 @@
+{
+  "evidence_source": "retrospective native simulator receipts; no alternative actions executed",
+  "rows": [
+    {
+      "run": "pack-preclose-oriented",
+      "decisions": 54,
+      "eligible": [
+        {
+          "decision": 14,
+          "start_tick": 68,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 15,
+          "start_tick": 74,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 16,
+          "start_tick": 79,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 17,
+          "start_tick": 85,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 18,
+          "start_tick": 91,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 19,
+          "start_tick": 98,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 20,
+          "start_tick": 103,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 21,
+          "start_tick": 109,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 22,
+          "start_tick": 114,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 23,
+          "start_tick": 119,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 24,
+          "start_tick": 125,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 25,
+          "start_tick": 130,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 26,
+          "start_tick": 136,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 27,
+          "start_tick": 141,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 28,
+          "start_tick": 146,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 29,
+          "start_tick": 151,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 30,
+          "start_tick": 159,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 31,
+          "start_tick": 164,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 46,
+          "start_tick": 230,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 47,
+          "start_tick": 235,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 48,
+          "start_tick": 241,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 49,
+          "start_tick": 247,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 50,
+          "start_tick": 252,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 51,
+          "start_tick": 257,
+          "arms": [
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 52,
+          "start_tick": 268,
+          "arms": [
+            "right"
+          ],
+          "next_status": "finger_stability_timeout"
+        }
+      ]
+    },
+    {
+      "run": "sweep-aperture-baseline",
+      "decisions": 44,
+      "eligible": [
+        {
+          "decision": 21,
+          "start_tick": 64,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 22,
+          "start_tick": 69,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 23,
+          "start_tick": 74,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 24,
+          "start_tick": 84,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 25,
+          "start_tick": 89,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 26,
+          "start_tick": 94,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 27,
+          "start_tick": 99,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 28,
+          "start_tick": 104,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 29,
+          "start_tick": 110,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 30,
+          "start_tick": 116,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 31,
+          "start_tick": 121,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 32,
+          "start_tick": 127,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 33,
+          "start_tick": 132,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 34,
+          "start_tick": 138,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 35,
+          "start_tick": 143,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 36,
+          "start_tick": 148,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 37,
+          "start_tick": 153,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 38,
+          "start_tick": 161,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 39,
+          "start_tick": 166,
+          "arms": [
+            "left"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 40,
+          "start_tick": 172,
+          "arms": [
+            "left"
+          ],
+          "next_status": "finger_stability_timeout"
+        },
+        {
+          "decision": 42,
+          "start_tick": 187,
+          "arms": [
+            "left",
+            "right"
+          ],
+          "next_status": "targets_reached_not_grasp_verified"
+        },
+        {
+          "decision": 43,
+          "start_tick": 192,
+          "arms": [
+            "right"
+          ],
+          "next_status": "finger_stability_timeout"
+        }
+      ]
+    }
+  ]
+}

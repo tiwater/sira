@@ -1,0 +1,57 @@
+{
+  "tick": 105,
+  "episode": "b2ce33e8e4644e10967a06478c2a1b13",
+  "evidence": "Recorded-state planning. Both directed interpretations of the undirected silhouette evaluated for open observation only.",
+  "rows": [
+    {
+      "half_turn": false,
+      "fit": {
+        "inspection_only": true,
+        "pixel": [
+          386.70725620394364,
+          309.8553972714479
+        ],
+        "world_yaw_rad": -1.045287352952925,
+        "score": 0.7512278050623347,
+        "mask_iou": 0.7512278050623347,
+        "end_contrast": [
+          17.25362044157881,
+          1.1680662722161301
+        ],
+        "initial": {
+          "pixel": [
+            388.61187744140625,
+            308.39210510253906
+          ],
+          "source": "detector"
+        }
+      },
+      "reason": "Unresolved approach at demonstration frame 18"
+    },
+    {
+      "half_turn": true,
+      "fit": {
+        "inspection_only": true,
+        "pixel": [
+          388.6305092259591,
+          308.81377240909916
+        ],
+        "world_yaw_rad": 2.0963053006368684,
+        "score": 0.7479260935143288,
+        "mask_iou": 0.7479260935143288,
+        "end_contrast": [
+          17.25362044157881,
+          1.1680662722161301
+        ],
+        "initial": {
+          "pixel": [
+            388.61187744140625,
+            308.39210510253906
+          ],
+          "source": "detector"
+        }
+      },
+      "reason": "Unresolved approach at demonstration frame 18"
+    }
+  ]
+}

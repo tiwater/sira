@@ -1,0 +1,60 @@
+{
+  "phase_registration": {
+    "episode_id": "67007f2283164c65901e99a2cd86d2e7",
+    "tick": 300,
+    "reference_sha256": "6b3728e813f8225bcc4bd61138affa86e329554f45ca10e5a3bf29e18da61ce2",
+    "seconds": 0.04668692097766325,
+    "status": "abstained",
+    "reason": "Tool rotation exceeds the translation-only acquisition envelope"
+  },
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "sweep_blocks",
+  "layout": 15,
+  "episode_id": "67007f2283164c65901e99a2cd86d2e7",
+  "mode": "registered_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": {
+    "grasp_yaw_deg": 3.2368539784075065,
+    "candidate": {
+      "pixel": [
+        163.7467001075908,
+        249.37132351616037
+      ],
+      "angle_deg": 357,
+      "score": 0.7674418604651163,
+      "alternative": 0.0
+    },
+    "shift_m": [
+      -0.16268144886487043,
+      0.020352170719334747,
+      0.0
+    ],
+    "changed_arm": "left",
+    "apex": 28,
+    "close": 51,
+    "restore": 180,
+    "max_center_error_m": 0.002673048106491315,
+    "max_axis_error_deg": 2.7201552419532677,
+    "planning_seconds": 4.489418761979323,
+    "reference_sha256": "24d0d221b2046d7bbaf7961bf33892f7fc8f65b079aaa352095fda457460aadf",
+    "registered_actions_sha256": "1b670b5fa2ceab5cd8342f0b6b1da72c32727bd1e7d8f039a70a62c9e43f2ac1"
+  },
+  "model_calls": 0,
+  "native_ticks": 300,
+  "active_skill_ticks": 300,
+  "stationary_ticks": 0,
+  "disposition": "unresolved_phase_registration",
+  "wall_seconds": 47.51901435601758,
+  "native_horizon": 1000,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

@@ -1,0 +1,25 @@
+{
+  "observed_server_overrides": [
+    "temporal_agg=False"
+  ],
+  "checkpoint_sha256": "86de31cfa75bf54038fc71970b4b616c8562639a9ab219d9f87addec8c0c39d8",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "layout_sha256": "1eebf38dc48de8c80a3010a112082c0b6bc6a4e0a45d0c38c05f8c719774ba9e",
+  "observer_sha256": "28ce76fbc4b70854bb54737b563034c9fcd91efcec3d6e205b63dfec4ee542c9",
+  "evidence_source": "diagnostic simulator replay",
+  "task": "sweep_blocks",
+  "split": "standard",
+  "layout_id": 0,
+  "seed": 0,
+  "gpu": "Colab Tesla T4 (high RAM)",
+  "action_budget": 1000,
+  "act_chunk_size": 50,
+  "arms": {
+    "aggregated": {
+      "temporal_agg": true
+    },
+    "chunked": {
+      "temporal_agg": false
+    }
+  }
+}

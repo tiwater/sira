@@ -1,0 +1,35 @@
+{
+  "evidence": "Native simulator development. Final cyan check is a projected overhead-image measure of the tracked color subset. Timing in linked scores covers simulator observation RPC plus local classification.",
+  "runs": [
+    {
+      "episode": "d1c94366426a45419b992e56b6c101ab",
+      "profile": "sweep-order-gates.json",
+      "profile_sha256": "1d70fd565edf0e3fb70095a2b70de8ae588944f66c3bc2f3d43c0b6a51ddb56a",
+      "final_observed_tick": 1000,
+      "last_dispatched_chunk_start": 990,
+      "last_camera_sha256": "ef18f2d975fc8a086be9c8c04b36e83f6f2b4bc85949da79cbefd1decb7c0bba",
+      "final_cyan_check": {
+        "step": "verify",
+        "enclosed": 2,
+        "edge_method": "outline",
+        "visible_regions": 2
+      },
+      "score_file": "sweep-order-gates-score.json"
+    },
+    {
+      "episode": "e6ad9338a13d4dd3959e8c1659e21d6f",
+      "profile": "sweep-order-handoff-gates.json",
+      "profile_sha256": "3f9586d939f4e2d5d8d5b6bfeb13b134680742bca3c4470ce553182d870cce2d",
+      "final_observed_tick": 870,
+      "last_dispatched_chunk_start": 855,
+      "last_camera_sha256": "4b8283fc0b4830a9e5c98e758b07e8a7295bbcf46e7f982c1f0cd38d789ef357",
+      "final_cyan_check": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination",
+        "edge_method": "outline",
+        "visible_regions": 1
+      },
+      "score_file": "sweep-order-handoff-gates-score.json"
+    }
+  ]
+}

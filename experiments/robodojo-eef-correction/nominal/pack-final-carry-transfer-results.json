@@ -1,0 +1,44 @@
+{
+  "scope": "RGB-only recorded simulator demonstrations. No task score, independent position ground truth, dispatch or prior camera coordinates.",
+  "rows": [
+    {
+      "demo": 1,
+      "anchor": 873,
+      "opening": 973,
+      "visible_corners": 4,
+      "first_motion_handoff": null,
+      "first_appearance_handoff": 953,
+      "final_geometry": "stationary",
+      "evidence_counts": {
+        "reference": 1,
+        "stationary": 99
+      }
+    },
+    {
+      "demo": 5,
+      "anchor": 840,
+      "opening": 931,
+      "visible_corners": 4,
+      "first_motion_handoff": null,
+      "first_appearance_handoff": 917,
+      "final_geometry": "stationary",
+      "evidence_counts": {
+        "reference": 1,
+        "stationary": 90
+      }
+    },
+    {
+      "demo": 9,
+      "anchor": 846,
+      "opening": 913,
+      "visible_corners": 4,
+      "first_motion_handoff": null,
+      "first_appearance_handoff": 909,
+      "final_geometry": "stationary",
+      "evidence_counts": {
+        "reference": 1,
+        "stationary": 66
+      }
+    }
+  ]
+}

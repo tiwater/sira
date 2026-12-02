@@ -1,0 +1,103 @@
+{
+  "evidence": "Robot-only forward path screen from recorded post-release state to demonstrated grasp and 3 cm lift. Scene and peer collisions, dynamics and object retention untested.",
+  "episode_id": "0189c8a60fe44fcdb1ca1075e32f01c6",
+  "tick": 159,
+  "rows": [
+    {
+      "donor": 10,
+      "arm": "left",
+      "sign": -1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 56,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.009214503090510265,
+      "final_axis_error_deg": 0.00013336674695893993
+    },
+    {
+      "donor": 10,
+      "arm": "left",
+      "sign": 1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 22,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.0922403415981199,
+      "final_axis_error_deg": 0.13268691405563282
+    },
+    {
+      "donor": 10,
+      "arm": "right",
+      "sign": -1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 56,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.002499567925440648,
+      "final_axis_error_deg": 0.001124476384097588
+    },
+    {
+      "donor": 10,
+      "arm": "right",
+      "sign": 1,
+      "close": 46,
+      "lift": 56,
+      "last_frame": 56,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.002207394334026825,
+      "final_axis_error_deg": 0.0016483612960366057
+    },
+    {
+      "donor": 9,
+      "arm": "left",
+      "sign": -1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 34,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.004205346968021982,
+      "final_axis_error_deg": 0.0016491724290200315
+    },
+    {
+      "donor": 9,
+      "arm": "left",
+      "sign": 1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 65,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.0032529186370949125,
+      "final_axis_error_deg": 0.0006996706394068031
+    },
+    {
+      "donor": 9,
+      "arm": "right",
+      "sign": -1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 30,
+      "passed": false,
+      "reason": "self_collision",
+      "worst_center_mm": 0.000999287397276148,
+      "final_axis_error_deg": 0.001751381133070903
+    },
+    {
+      "donor": 9,
+      "arm": "right",
+      "sign": 1,
+      "close": 72,
+      "lift": 85,
+      "last_frame": 85,
+      "passed": true,
+      "reason": null,
+      "worst_center_mm": 0.0015103707969376487,
+      "final_axis_error_deg": 0.0002458845296748
+    }
+  ]
+}

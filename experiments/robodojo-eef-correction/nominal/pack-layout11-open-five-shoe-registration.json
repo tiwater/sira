@@ -1,0 +1,49 @@
+{
+  "scope": "Two visible directed landmarks from training and physical staging in the simulator. Reacquire from the actual staged reference at the post-deposit handoff; no proposed target is used as an observation.",
+  "episode": "922690d2d34145899238357049843dde",
+  "tick": 1009,
+  "source_pixels": [
+    [
+      188.251,
+      192.23
+    ],
+    [
+      168.22899999999998,
+      252.65
+    ]
+  ],
+  "staged_pixels": [
+    [
+      477.612,
+      228.376
+    ],
+    [
+      529.234,
+      227.255
+    ]
+  ],
+  "terminal": {
+    "pixels": [
+      [
+        462.74914374788375,
+        232.84791553369575
+      ],
+      [
+        514.4061429255275,
+        229.43572430245857
+      ]
+    ],
+    "matched_angles": [
+      -16,
+      -12,
+      -8,
+      -4,
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ]
+  }
+}

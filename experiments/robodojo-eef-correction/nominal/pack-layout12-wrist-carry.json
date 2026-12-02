@@ -1,0 +1,163 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "70e5b103885e4a30a9a5cb86d32b5a1e",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 0.9706113101995825,
+      "cleared_distance": 0.1272283476832187,
+      "compared_pixels": 724
+    },
+    "dispatched": 0,
+    "skill_sha256": "8604a72507231b90d01cfac154c11a613c46e903370594401f36a529b5641745",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6227652430534363,
+        "box": [
+          392.0294494628906,
+          102.160888671875,
+          581.6655883789062,
+          261.2822265625
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5921070575714111,
+        "box": [
+          170.3856201171875,
+          266.4674072265625,
+          255.7878875732422,
+          312.1382751464844
+        ]
+      },
+      {
+        "label": "electric toothbrush hammer",
+        "score": 0.3833635449409485,
+        "box": [
+          299.42181396484375,
+          225.99789428710938,
+          379.4639892578125,
+          263.2580871582031
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2792847752571106,
+        "box": [
+          490.28369140625,
+          392.03369140625,
+          639.7197265625,
+          479.5303649902344
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2735275626182556,
+        "box": [
+          524.577880859375,
+          124.43785095214844,
+          639.7820434570312,
+          241.3572998046875
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.40713176131248474,
+        "box": [
+          158.4373321533203,
+          206.33233642578125,
+          208.62283325195312,
+          262.6692810058594
+        ]
+      },
+      {
+        "label": "toy",
+        "score": 0.2519533038139343,
+        "box": [
+          0.5852508544921875,
+          240.6668243408203,
+          170.63682556152344,
+          409.4968566894531
+        ]
+      }
+    ],
+    "proposal_checks": [
+      {
+        "box": [
+          170.3856201171875,
+          266.4674072265625,
+          255.7878875732422,
+          312.1382751464844
+        ],
+        "fit": {
+          "pixel": [
+            212.44974560558893,
+            287.1589496765285
+          ],
+          "world_yaw_rad": -2.600293024952326,
+          "score": 0.8237570129618882,
+          "mask_iou": 0.8237570129618882,
+          "end_contrast": [
+            17.25362044157881,
+            21.76757481890925
+          ],
+          "initial": {
+            "pixel": [
+              213.08675384521484,
+              289.30284118652344
+            ],
+            "source": "detector"
+          }
+        }
+      },
+      {
+        "box": [
+          490.28369140625,
+          392.03369140625,
+          639.7197265625,
+          479.5303649902344
+        ],
+        "abstain": "truncated detection"
+      }
+    ],
+    "match": {
+      "pixel": [
+        212.44974560558893,
+        287.1589496765285
+      ],
+      "world_yaw_rad": -2.600293024952326,
+      "score": 0.8237570129618882,
+      "mask_iou": 0.8237570129618882,
+      "end_contrast": [
+        17.25362044157881,
+        21.76757481890925
+      ],
+      "initial": {
+        "pixel": [
+          213.08675384521484,
+          289.30284118652344
+        ],
+        "source": "detector"
+      }
+    },
+    "reason": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m",
+    "local_detector_calls": 1,
+    "planning_seconds": 6.53842195897596,
+    "review_and_execution_seconds": 6.612289726996096,
+    "end_tick": 160
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": []
+}

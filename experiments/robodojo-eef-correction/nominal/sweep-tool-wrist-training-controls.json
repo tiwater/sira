@@ -1,0 +1,346 @@
+{
+  "evidence": "Retrospective 2-D measurement. Three phases defined as fractions of the longest simultaneous closed-gripper interval in each stored training demonstration. Center pixel must match the donor handle hue in every row, and each color span must have two visible boundaries. This is an appearance diagnostic, not a metric tool pose.",
+  "fractions": [
+    0.16666666666666666,
+    0.576271186440678,
+    0.7401129943502824
+  ],
+  "rows": [
+    {
+      "file": "episode_0000003.hdf5",
+      "frames": [
+        369,
+        596,
+        687
+      ],
+      "widths": [
+        [
+          147,
+          143,
+          141
+        ],
+        [
+          172,
+          164,
+          158
+        ],
+        [
+          186,
+          176,
+          168
+        ]
+      ],
+      "late_to_early_ratio": 1.231
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "frames": [
+        315,
+        497,
+        570
+      ],
+      "widths": [
+        [
+          123,
+          131,
+          142
+        ],
+        [
+          266,
+          244,
+          221
+        ],
+        [
+          294,
+          264,
+          236
+        ]
+      ],
+      "late_to_early_ratio": 2.015
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "frames": [
+        331,
+        499,
+        566
+      ],
+      "widths": [
+        [
+          113,
+          115,
+          116
+        ],
+        [
+          194,
+          174,
+          154
+        ],
+        [
+          166,
+          153,
+          143
+        ]
+      ],
+      "late_to_early_ratio": 1.33
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "frames": [
+        288,
+        407,
+        455
+      ],
+      "widths": [
+        [
+          166,
+          169,
+          168
+        ],
+        [
+          203,
+          198,
+          192
+        ],
+        [
+          370,
+          341,
+          310
+        ]
+      ],
+      "late_to_early_ratio": 2.018
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "frames": [
+        246,
+        344,
+        383
+      ],
+      "widths": [
+        [
+          173,
+          171,
+          171
+        ],
+        null,
+        [
+          378,
+          342,
+          310
+        ]
+      ]
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "frames": [
+        373,
+        482,
+        525
+      ],
+      "widths": [
+        [
+          148,
+          146,
+          144
+        ],
+        [
+          192,
+          179,
+          167
+        ],
+        [
+          361,
+          307,
+          258
+        ]
+      ],
+      "late_to_early_ratio": 2.103
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "frames": [
+        260,
+        391,
+        444
+      ],
+      "widths": [
+        [
+          182,
+          186,
+          190
+        ],
+        [
+          370,
+          342,
+          315
+        ],
+        [
+          236,
+          225,
+          216
+        ]
+      ],
+      "late_to_early_ratio": 1.21
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "frames": [
+        271,
+        391,
+        440
+      ],
+      "widths": [
+        [
+          177,
+          181,
+          185
+        ],
+        [
+          236,
+          233,
+          230
+        ],
+        [
+          238,
+          233,
+          230
+        ]
+      ],
+      "late_to_early_ratio": 1.287
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "frames": [
+        308,
+        527,
+        615
+      ],
+      "widths": [
+        [
+          350,
+          332,
+          318
+        ],
+        [
+          598,
+          525,
+          454
+        ],
+        null
+      ]
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "frames": [
+        237,
+        341,
+        382
+      ],
+      "widths": [
+        [
+          260,
+          256,
+          254
+        ],
+        [
+          429,
+          411,
+          390
+        ],
+        [
+          456,
+          434,
+          411
+        ]
+      ],
+      "late_to_early_ratio": 1.695
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "frames": [
+        436,
+        691,
+        793
+      ],
+      "widths": [
+        [
+          135,
+          142,
+          149
+        ],
+        [
+          218,
+          208,
+          199
+        ],
+        [
+          260,
+          243,
+          226
+        ]
+      ],
+      "late_to_early_ratio": 1.711
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "frames": [
+        394,
+        712,
+        839
+      ],
+      "widths": [
+        [
+          130,
+          131,
+          132
+        ],
+        [
+          168,
+          159,
+          150
+        ],
+        [
+          223,
+          202,
+          180
+        ]
+      ],
+      "late_to_early_ratio": 1.542
+    },
+    {
+      "file": "sweep_blocks.hdf5",
+      "frames": [
+        376,
+        521,
+        579
+      ],
+      "widths": [
+        [
+          212,
+          209,
+          209
+        ],
+        [
+          247,
+          240,
+          234
+        ],
+        [
+          276,
+          264,
+          254
+        ]
+      ],
+      "late_to_early_ratio": 1.263
+    }
+  ],
+  "native_late_to_early_ratio": 1.6990740740740742,
+  "valid_training_count": 11,
+  "total_training_count": 13,
+  "training_range": [
+    1.21,
+    2.103
+  ],
+  "training_median": 1.542
+}

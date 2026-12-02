@@ -1,0 +1,52 @@
+{
+  "evidence": "Retrospective blinded TRAX Codex CLI image review, one request with four development episodes. Native scores and arm aperture telemetry withheld from reviewer.",
+  "image_sha256": "240bb4d43d8669e3ed4333b43b0c6e0218f3ddc887ac9e850950273fa5c58568",
+  "prompt": "Task instruction: Pick up the broom, hand it over to the right hand, then use the dustpan to sweep the blocks. Inspect the supplied simulator RGB rows independently. The first two columns show the lift at tick 100, overhead then left wrist. The last two show the result after donor withdrawal at 250, overhead then right wrist. Does the left hand visibly hold the broom during the first lift? Does the right hand visibly retain the broom after donor withdrawal? Distinguish the broom from the dustpan. Use yes/no/unclear and a short image-based reason. Return a JSON array of four objects with row, lift, retained, evidence. This offline assessment has no execution authority.",
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "elapsed_seconds": 21.570696495997254,
+  "key": {
+    "A": {
+      "run": "transfer14-instance",
+      "episode": "b85c349645c44147aaad22fcd733ea50"
+    },
+    "B": {
+      "run": "transfer13-yaw",
+      "episode": "ca30b03af25b468e9cd1d51b5dccfe01"
+    },
+    "C": {
+      "run": "transfer13-instance",
+      "episode": "29246c87cbd94d58823e95f764773d45"
+    },
+    "D": {
+      "run": "transfer14-yaw",
+      "episode": "7e989e703566400dabdd6a455c5057cb"
+    }
+  },
+  "verdicts": [
+    {
+      "row": "A",
+      "lift": "yes",
+      "retained": "no",
+      "evidence": "At 100, the broom is visible between the left gripper fingers. At 250, it lies on the table beside the dustpan; the right wrist view shows empty fingers."
+    },
+    {
+      "row": "B",
+      "lift": "yes",
+      "retained": "yes",
+      "evidence": "At 100, the left hand holds the bristled broom. At 250, the right gripper holds it, with its yellow handle between the wrist-view fingers; the dustpan remains separate."
+    },
+    {
+      "row": "C",
+      "lift": "yes",
+      "retained": "yes",
+      "evidence": "At 100, the broom is held by the left gripper. At 250, its bristles and handle are visible at the right gripper, and the handle fills the gap between its fingers; the dustpan is separate."
+    },
+    {
+      "row": "D",
+      "lift": "yes",
+      "retained": "yes",
+      "evidence": "At 100, the left gripper holds the broom near its bristled head. At 250, the broom remains in the right gripper, with its handle between the wrist-view fingers; the broad dustpan is separate."
+    }
+  ]
+}

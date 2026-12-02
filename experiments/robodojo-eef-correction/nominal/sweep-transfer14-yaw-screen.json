@@ -1,0 +1,27 @@
+{
+  "layout": 14,
+  "evidence": "Recorded native reset, development kinematic screen. No dispatch. Match measured tool axis on grasp plane during approach and restore donor attitude on the original release schedule. Fresh paired comparison uses the measured lift at 100 and receiver retention after donor release at 250, then native full-horizon score.",
+  "screen": {
+    "grasp_yaw_deg": 17.297662479874443,
+    "candidate": {
+      "pixel": [
+        180.98886748215304,
+        237.63640688063495
+      ],
+      "angle_deg": 18,
+      "score": 0.8485013623978201,
+      "alternative": 0.0
+    },
+    "shift_m": [
+      -0.13310573878441792,
+      0.04920087100744264,
+      0.0
+    ],
+    "changed_arm": "left",
+    "apex": 28,
+    "close": 51,
+    "restore": 180,
+    "max_center_error_m": 0.00032970505594625616,
+    "max_axis_error_deg": 0.4163047168266547
+  }
+}

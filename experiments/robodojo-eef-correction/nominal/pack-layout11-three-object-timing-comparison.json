@@ -1,0 +1,84 @@
+{
+  "scope": "Fixed-camera development diagnostic. Source boundaries before hammer replay, after hammer lift, during late carry, and final active command. Rectangular differences measure appearance, not object state. No fresh runtime dispatch depends on these evaluator images.",
+  "source_boundaries": [
+    980,
+    1071,
+    1211,
+    1293
+  ],
+  "rows": [
+    {
+      "selector": "dense",
+      "episode": "1ad70027be4645bb881435af844cbc47",
+      "native_score_100": 50.0,
+      "active_ticks": 1293,
+      "appearance_change_fraction_vs_dense": [
+        {
+          "carton_interior": 0.0,
+          "hammer_pickup": 0.0
+        },
+        {
+          "carton_interior": 0.0,
+          "hammer_pickup": 0.0
+        },
+        {
+          "carton_interior": 0.0,
+          "hammer_pickup": 0.0
+        },
+        {
+          "carton_interior": 0.0,
+          "hammer_pickup": 0.0
+        }
+      ]
+    },
+    {
+      "selector": "free-motion",
+      "episode": "e161300765c1439681468a4869056a91",
+      "native_score_100": 25.0,
+      "active_ticks": 1144,
+      "first_missing_bilateral_hammer_source": 1211,
+      "appearance_change_fraction_vs_dense": [
+        {
+          "carton_interior": 0.0819376026272578,
+          "hammer_pickup": 0.0
+        },
+        {
+          "carton_interior": 0.08292282430213464,
+          "hammer_pickup": 0.008355614973262033
+        },
+        {
+          "carton_interior": 0.01986863711001642,
+          "hammer_pickup": 0.001002673796791444
+        },
+        {
+          "carton_interior": 0.2996715927750411,
+          "hammer_pickup": 0.0
+        }
+      ]
+    },
+    {
+      "selector": "esi-v2",
+      "episode": "f5c6e33ba6214e07a58b0427a714b04b",
+      "native_score_100": 50.0,
+      "active_ticks": 918,
+      "appearance_change_fraction_vs_dense": [
+        {
+          "carton_interior": 0.12380952380952381,
+          "hammer_pickup": 0.0
+        },
+        {
+          "carton_interior": 0.1270935960591133,
+          "hammer_pickup": 0.005848930481283422
+        },
+        {
+          "carton_interior": 0.010509031198686371,
+          "hammer_pickup": 0.0021724598930481284
+        },
+        {
+          "carton_interior": 0.22610837438423645,
+          "hammer_pickup": 0.0
+        }
+      ]
+    }
+  ]
+}

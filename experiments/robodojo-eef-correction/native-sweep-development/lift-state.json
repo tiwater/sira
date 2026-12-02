@@ -1,0 +1,127 @@
+{
+  "task": "sweep_blocks",
+  "arm": "left",
+  "rise_m": 0.05,
+  "calibration_episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "held_out_episodes": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "reference_range": [
+    0.176925031758017,
+    0.19967565555815342
+  ],
+  "demonstration_samples": [
+    {
+      "close_tick": 70,
+      "lift_tick": 81,
+      "rise_m": 0.050088465213775635,
+      "opening": 0.18345142992006408
+    },
+    null,
+    {
+      "close_tick": 55,
+      "lift_tick": 69,
+      "rise_m": 0.053666889667510986,
+      "opening": 0.19860854960150187
+    },
+    {
+      "close_tick": 49,
+      "lift_tick": 65,
+      "rise_m": 0.05081772804260254,
+      "opening": 0.1980471690495809
+    },
+    {
+      "close_tick": 58,
+      "lift_tick": 73,
+      "rise_m": 0.05045652389526367,
+      "opening": 0.176925031758017
+    },
+    null,
+    {
+      "close_tick": 43,
+      "lift_tick": 53,
+      "rise_m": 0.06534147262573242,
+      "opening": 0.19967565555815342
+    },
+    null,
+    {
+      "close_tick": 71,
+      "lift_tick": 86,
+      "rise_m": 0.05488467216491699,
+      "opening": 0.16017198736468952
+    },
+    null,
+    {
+      "close_tick": 56,
+      "lift_tick": 69,
+      "rise_m": 0.05180436372756958,
+      "opening": 0.19693172055262106
+    },
+    {
+      "close_tick": 51,
+      "lift_tick": 63,
+      "rise_m": 0.05811727046966553,
+      "opening": 0.15694409230792963
+    },
+    {
+      "close_tick": 41,
+      "lift_tick": 52,
+      "rise_m": 0.05573362112045288,
+      "opening": 0.15826493192602087
+    }
+  ],
+  "native_nominal": {
+    "close_tick": 59,
+    "lift_tick": 75,
+    "rise_m": 0.05583852529525757,
+    "opening": 0.0
+  },
+  "scope": "Public robot-state anomaly at the first 5 cm rise before the first release. Null indicates the first closure segment did not satisfy the trigger. Zero opening is not proof of an empty grasp. The native nominal observation motivated this retrospective diagnostic.",
+  "shadow_reviews": [
+    {
+      "case": "early-native-small",
+      "decision": "empty",
+      "elapsed_seconds": 2.364629515010165,
+      "image_sha256": "56471adb63ac544c8b5e3e635a2838286e466ac73f4a73cb0ea37036f0a909ac",
+      "model": "gemini-decision-1",
+      "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+    },
+    {
+      "case": "early-8",
+      "decision": "target",
+      "elapsed_seconds": 2.3264436490135267,
+      "image_sha256": "67fe0d4784efc97e2866a78ef25c0cc7d2187bdef759bad19d751e64755009d3",
+      "model": "gemini-decision-1",
+      "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+    },
+    {
+      "case": "early-11",
+      "decision": "target",
+      "elapsed_seconds": 2.724514386005467,
+      "image_sha256": "6448d7f95f7686b01c1bcff0f3603d2f51f0025125c6ea5d6466003922eab428",
+      "model": "gemini-decision-1",
+      "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+    },
+    {
+      "case": "early-12",
+      "decision": "target",
+      "elapsed_seconds": 2.7146314900019206,
+      "image_sha256": "fe87811c0b89c46ef1087f1a92a07e5ccbd0bee3651fac53b167738de11f18b7",
+      "model": "gemini-decision-1",
+      "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden."
+    }
+  ]
+}

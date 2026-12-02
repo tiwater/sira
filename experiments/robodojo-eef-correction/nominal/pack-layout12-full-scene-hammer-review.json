@@ -1,0 +1,27 @@
+{
+  "episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "tick": 0,
+  "scope": "Archived native layout-12 reset. One full RGB frame. Same direct prompt as the layout-11 recorded-image check. No crop provided.",
+  "image_sha256": "f5726e724c670f90f5318e298a35c85cff27f83e5a61cca071540f546fa26b82",
+  "observation_sha256": "3c9c81e79b31693d6b0bcff944cd8c1a77c17edaa47b562b469396974db09d0d",
+  "camera_wh": [
+    640,
+    480
+  ],
+  "model": "gpt-6-astra",
+  "elapsed_s": 20.1982001639999,
+  "review": {
+    "bbox": [
+      245,
+      431,
+      325,
+      560
+    ],
+    "head": [
+      300,
+      456
+    ],
+    "handle_end": null,
+    "confidence": "clear"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "episode_id": "b4915ea100da4648b9f06c9a485d8df5",
+  "mode": "registered_replay",
+  "chosen_source": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+  "prefix_sha256": "e42af12ddf01681cf24ca16769ae3fa498dd28cea9808373878619c6350efd5e",
+  "bank_sha256": null,
+  "contact_registration": {
+    "status": "abstained",
+    "reason": "No matching planar surface"
+  },
+  "model_calls": 0,
+  "native_ticks": 0,
+  "active_skill_ticks": 0,
+  "stationary_ticks": 0,
+  "disposition": "unresolved_contact_registration",
+  "wall_seconds": 0.5287520640413277,
+  "native_horizon": 1300,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

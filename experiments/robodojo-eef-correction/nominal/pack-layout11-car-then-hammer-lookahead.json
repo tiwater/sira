@@ -1,0 +1,16 @@
+{
+  "evidence": "Frozen same-layout development probe. Native score pending. Offline RGB from the completed dense car placement locates the hammer. Screened against a measured benchmark home pose. A fresh trial must establish actual approach clearance and object pickup.",
+  "parent": "pack-layout11-car-deposit-lookahead.npz",
+  "parent_sha256": "3d17b6e7ec313d172ba7542d6cb7426b174af29fbe9abb67436ff97a0ae67a18",
+  "skill_sha256": "32673fb1d557cd96afae7a3cd1c920c24624ce8d3270a6cf89a15ef34af30c2a",
+  "chosen_training_recording": "episode_0000002.hdf5",
+  "selection": "Jaw polarity selected by screening the subsequent held carry against the demonstrated tilt limit.",
+  "selector": "dense",
+  "source_action_count": 989,
+  "car_commands": 784,
+  "hammer_commands": 205,
+  "hammer_contact_assessment": "At closure and through lift, check native valid contact windows for both right fingers on the hammer, all other contacts, tool height and fresh camera evidence of a retained object. End at the lift endpoint. An incomplete episode is ineligible as a full-task score.",
+  "compiler": "benchmarks.robodojo_trax.closure_path",
+  "design": "pack-next-hammer-lookahead-compile-design.json",
+  "open_bridge_commands": 164
+}

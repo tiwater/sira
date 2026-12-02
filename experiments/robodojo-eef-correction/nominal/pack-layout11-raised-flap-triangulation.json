@@ -1,0 +1,21 @@
+{
+  "scope": "Pre-carry simulator overhead and right wrist RGB. Calibrated rays. Four-pixel per-view limit inherited from the rim reconstruction. One point cannot establish the height of the entire flap.",
+  "episode": "7692d955ab554f42af32c31e4cf802b1",
+  "tick": 347,
+  "rows": [
+    {
+      "corner": "Far corner of the shoe-adjoining flap\u2019s free edge",
+      "xyz_m": [
+        0.17490101541155215,
+        -0.0019736480364451786,
+        0.9441032581667756
+      ],
+      "reprojection_errors_px": [
+        0.0668272094828349,
+        0.113912533270427
+      ],
+      "positive_depth": true,
+      "admitted": true
+    }
+  ]
+}

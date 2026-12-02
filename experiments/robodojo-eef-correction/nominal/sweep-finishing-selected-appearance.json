@@ -1,0 +1,21 @@
+{
+  "evidence": "Pre-cut wrist images from first native finishing run (tick 790); overlaps with the exact selected recorded anchor in each donor. Color mask overlap describes appearance only. No pose labels, simulator score or contact data enter.",
+  "rows": [
+    {
+      "source": "episode_0000006.hdf5",
+      "frame": 419,
+      "view_iou": {
+        "left": 0.33208295211954864,
+        "right": 0.5186996835823287
+      }
+    },
+    {
+      "source": "episode_0000011.hdf5",
+      "frame": 597,
+      "view_iou": {
+        "left": 0.7709197650188595,
+        "right": 0.5387354583060014
+      }
+    }
+  ]
+}

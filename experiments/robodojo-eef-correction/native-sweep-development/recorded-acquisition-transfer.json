@@ -1,0 +1,287 @@
+{
+  "evidence": "recorded RoboDojo training episodes, held out from template compilation",
+  "label": "same-episode measured finger anchor at subsequent demonstrated closure, projected into earlier apex camera",
+  "reference_source": "bce5edd0c62c71c674c5b93b137f8feee03af7399480aa738d583c62e4f5f033",
+  "admission": {
+    "minimum_peak": 0.6,
+    "minimum_margin": 0.1
+  },
+  "cases": [
+    {
+      "file": "episode_0000003.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 164,
+        "observe": 222,
+        "close": 277
+      },
+      "peak": 0.6641554236412048,
+      "separated_runner": 0.4237721860408783,
+      "grasp_pixel": [
+        200.59400723051783,
+        188.67849049632332
+      ],
+      "admitted": true,
+      "closure_proxy": [
+        208.35139670988485,
+        173.86013992928488
+      ],
+      "candidate_error_px": 16.726045709080267,
+      "unshifted_error_px": 29.009778536224815
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 139,
+        "observe": 196,
+        "close": 241
+      },
+      "peak": 0.8779727220535278,
+      "separated_runner": 0.4782012104988098,
+      "grasp_pixel": [
+        171.59400723051783,
+        189.67849049632332
+      ],
+      "admitted": true,
+      "closure_proxy": [
+        172.46452281445727,
+        179.78172268093047
+      ],
+      "candidate_error_px": 9.934979143092207,
+      "unshifted_error_px": 7.433245163535125
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 193,
+        "observe": 224,
+        "close": 263
+      },
+      "peak": 0.5182043313980103,
+      "separated_runner": 0.4136430025100708,
+      "grasp_pixel": [
+        307.59400723051783,
+        243.67849049632332
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        297.7088523029519,
+        243.053787274672
+      ],
+      "candidate_error_px": 9.904874661353473,
+      "unshifted_error_px": 135.000170575234
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 149,
+        "observe": 188,
+        "close": 240
+      },
+      "peak": 0.45343905687332153,
+      "separated_runner": 0.43935444951057434,
+      "grasp_pixel": [
+        214.59400723051783,
+        226.67849049632332
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        169.26522041838615,
+        275.9117093057274
+      ],
+      "candidate_error_px": 66.92240841597338,
+      "unshifted_error_px": 98.77473925385343
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 137,
+        "observe": 176,
+        "close": 206
+      },
+      "peak": 0.43510493636131287,
+      "separated_runner": 0.4329780042171478,
+      "grasp_pixel": [
+        465.59400723051783,
+        363.6784904963233
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        274.64920137919216,
+        249.66105166785675
+      ],
+      "candidate_error_px": 222.3958076012306,
+      "unshifted_error_px": 119.23497409508555
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 202,
+        "observe": 256,
+        "close": 329
+      },
+      "peak": 0.5975058078765869,
+      "separated_runner": 0.4149444103240967,
+      "grasp_pixel": [
+        149.59400723051783,
+        209.67849049632332
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        123.44513760871384,
+        243.2848855477459
+      ],
+      "candidate_error_px": 42.581136326434304,
+      "unshifted_error_px": 86.35331279950802
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 145,
+        "observe": 176,
+        "close": 207
+      },
+      "peak": 0.4739667475223541,
+      "separated_runner": 0.46414509415626526,
+      "grasp_pixel": [
+        136.59400723051783,
+        44.67849049632329
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        180.8008904716103,
+        196.42865900740455
+      ],
+      "candidate_error_px": 158.0580974484798,
+      "unshifted_error_px": 18.788969805488883
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 149,
+        "observe": 187,
+        "close": 222
+      },
+      "peak": 0.45686161518096924,
+      "separated_runner": 0.4331294596195221,
+      "grasp_pixel": [
+        124.59400723051783,
+        127.67849049632332
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        159.75512848241038,
+        282.3904290723542
+      ],
+      "candidate_error_px": 158.65714098534565,
+      "unshifted_error_px": 106.57472116000389
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 139,
+        "observe": 174,
+        "close": 219
+      },
+      "peak": 0.49404552578926086,
+      "separated_runner": 0.4451996982097626,
+      "grasp_pixel": [
+        273.59400723051783,
+        278.6784904963233
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        243.05570453979794,
+        277.11520314363395
+      ],
+      "candidate_error_px": 30.578289660756177,
+      "unshifted_error_px": 117.96205681268243
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 120,
+        "observe": 154,
+        "close": 195
+      },
+      "peak": 0.4181494116783142,
+      "separated_runner": 0.4135100543498993,
+      "grasp_pixel": [
+        224.59400723051783,
+        44.67849049632329
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        163.14085393909653,
+        220.43310008245123
+      ],
+      "candidate_error_px": 186.18854110882114,
+      "unshifted_error_px": 45.811165605049084
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 184,
+        "observe": 238,
+        "close": 332
+      },
+      "peak": 0.4899342954158783,
+      "separated_runner": 0.47625061869621277,
+      "grasp_pixel": [
+        183.59400723051783,
+        286.6784904963233
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        179.19879607858803,
+        270.4533268403347
+      ],
+      "candidate_error_px": 16.80993208593249,
+      "unshifted_error_px": 92.77567811939025
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "phase": {
+        "arm": "left",
+        "peer": "right",
+        "release": 172,
+        "observe": 228,
+        "close": 265
+      },
+      "peak": 0.4338456690311432,
+      "separated_runner": 0.4331778287887573,
+      "grasp_pixel": [
+        135.59400723051783,
+        44.67849049632329
+      ],
+      "admitted": false,
+      "closure_proxy": [
+        189.31741888151151,
+        261.5959588773712
+      ],
+      "candidate_error_px": 223.4712353934283,
+      "unshifted_error_px": 84.47890999307964
+    }
+  ]
+}

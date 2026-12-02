@@ -138,3 +138,29 @@ def test_robosuite_parity_benchmark_end_to_end(tmp_path: Path) -> None:
     )
     assert calls_on_resume["n"] == 0
     assert rep2["summary_by_method"]["craft_full"]["passed"] == 2
+
+
+def test_same_seed_replays_door_observations():
+    policy = 'def run_policy(sdk):\n    sdk.set_gripper("close", steps=2)\n    return {}'
+    first, repeated = [run_robosuite_rollout("Door", 301, policy, horizon=10, capture_operations=True) for _ in range(2)]
+    assert first["final_state"] == repeated["final_state"]
+    assert first["operation_samples"] == repeated["operation_samples"]
+    assert first["operation_samples"][0]["step"] == 2
+
+
+def test_paired_evidence_requires_observed_mixed_outcomes():
+    from benchmarks.robosuite_bench import _paired_operation_evidence
+    from benchmarks.paired_repair import paired_counts
+
+    samples = [{"step": 1, "op": "move_to", "hinge": None}]
+    passed = {"seed": 2, "success": True, "operation_samples": samples}
+    failed = {"seed": 3, "success": False, "operation_samples": samples}
+    assert not _paired_operation_evidence("Door", [passed])
+    assert not _paired_operation_evidence("Door", [passed, {**failed, "operation_samples": []}])
+    pair = _paired_operation_evidence("Door", [passed, failed])
+    assert "PASS seed=2" in pair and "FAIL seed=3" in pair and '"hinge":null' in pair
+    assert paired_counts({2: True, 3: False}, {2: False, 3: True}) == {
+        "fixed": [3], "broken": [2], "passed": 1, "total": 2,
+    }
+    with pytest.raises(ValueError):
+        paired_counts({2: True}, {3: False})

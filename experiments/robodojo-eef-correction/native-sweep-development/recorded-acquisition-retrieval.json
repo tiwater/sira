@@ -1,0 +1,405 @@
+{
+  "evidence": "retrospective recorded leave-one-episode-out",
+  "crop_size_px": 81,
+  "anchor": "future closure proxy projected into training reset",
+  "cases": [
+    {
+      "file": "episode_0000003.hdf5",
+      "reset": {
+        "uv": [
+          206,
+          171
+        ],
+        "donor": "episode_0000004.hdf5",
+        "peak": 0.8338316679000854,
+        "runner": 0.7535548806190491,
+        "admit": false,
+        "seconds": 0.10199283200199716,
+        "error_px": 3.7026297279564764
+      },
+      "apex": {
+        "uv": [
+          206,
+          171
+        ],
+        "donor": "episode_0000004.hdf5",
+        "peak": 0.8356097340583801,
+        "runner": 0.7511325478553772,
+        "admit": false,
+        "seconds": 0.10106553699006326,
+        "error_px": 3.7026297279564764
+      }
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "reset": {
+        "uv": [
+          174,
+          182
+        ],
+        "donor": "episode_0000003.hdf5",
+        "peak": 0.8196955919265747,
+        "runner": 0.784141480922699,
+        "admit": false,
+        "seconds": 0.09835722402203828,
+        "error_px": 2.697859234952877
+      },
+      "apex": {
+        "uv": [
+          174,
+          182
+        ],
+        "donor": "episode_0000003.hdf5",
+        "peak": 0.8113906979560852,
+        "runner": 0.752169132232666,
+        "admit": false,
+        "seconds": 0.10090025700628757,
+        "error_px": 2.697859234952877
+      }
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "reset": {
+        "uv": [
+          284,
+          249
+        ],
+        "donor": "episode_0000011.hdf5",
+        "peak": 0.9057474136352539,
+        "runner": 0.7508419752120972,
+        "admit": true,
+        "seconds": 0.09798405200126581,
+        "error_px": 14.94289387096766
+      },
+      "apex": {
+        "uv": [
+          284,
+          249
+        ],
+        "donor": "episode_0000011.hdf5",
+        "peak": 0.9098033905029297,
+        "runner": 0.751736581325531,
+        "admit": true,
+        "seconds": 0.09947196999564767,
+        "error_px": 14.94289387096766
+      }
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "reset": {
+        "uv": [
+          160,
+          282
+        ],
+        "donor": "episode_0000010.hdf5",
+        "peak": 0.8673864603042603,
+        "runner": 0.7513488531112671,
+        "admit": true,
+        "seconds": 0.09900554301566444,
+        "error_px": 11.086550093660597
+      },
+      "apex": {
+        "uv": [
+          597,
+          40
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.7518978714942932,
+        "runner": 0.7261583805084229,
+        "admit": false,
+        "seconds": 0.09867020297679119,
+        "error_px": 488.4786343856626
+      }
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "reset": {
+        "uv": [
+          280,
+          253
+        ],
+        "donor": "episode_0000009.hdf5",
+        "peak": 0.859488844871521,
+        "runner": 0.7541304230690002,
+        "admit": true,
+        "seconds": 0.09881560600479133,
+        "error_px": 6.307108834098331
+      },
+      "apex": {
+        "uv": [
+          597,
+          40
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.7526019811630249,
+        "runner": 0.7096503376960754,
+        "admit": false,
+        "seconds": 0.09906940298969857,
+        "error_px": 384.535816222552
+      }
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "reset": {
+        "uv": [
+          598,
+          40
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.7523882389068604,
+        "runner": 0.7194237112998962,
+        "admit": false,
+        "seconds": 0.0984967939730268,
+        "error_px": 516.2625902691117
+      },
+      "apex": {
+        "uv": [
+          124,
+          236
+        ],
+        "donor": "episode_0000009.hdf5",
+        "peak": 0.8630455136299133,
+        "runner": 0.7514328956604004,
+        "admit": true,
+        "seconds": 0.09761299102683552,
+        "error_px": 7.305985882618491
+      }
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "reset": {
+        "uv": [
+          185,
+          202
+        ],
+        "donor": "episode_0000012.hdf5",
+        "peak": 0.8459880948066711,
+        "runner": 0.7723668813705444,
+        "admit": false,
+        "seconds": 0.09778439300134778,
+        "error_px": 6.976557982786901
+      },
+      "apex": {
+        "uv": [
+          597,
+          40
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.7533978223800659,
+        "runner": 0.7090911865234375,
+        "admit": false,
+        "seconds": 0.09850314501090907,
+        "error_px": 444.62526258758555
+      }
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "reset": {
+        "uv": [
+          169,
+          276
+        ],
+        "donor": "episode_0000006.hdf5",
+        "peak": 0.8462311029434204,
+        "runner": 0.7532642483711243,
+        "admit": false,
+        "seconds": 0.09770401299465448,
+        "error_px": 11.238560099297846
+      },
+      "apex": {
+        "uv": [
+          166,
+          280
+        ],
+        "donor": "episode_0000012.hdf5",
+        "peak": 0.7907215356826782,
+        "runner": 0.7533222436904907,
+        "admit": false,
+        "seconds": 0.09802642901195213,
+        "error_px": 6.686745951593961
+      }
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "reset": {
+        "uv": [
+          257,
+          271
+        ],
+        "donor": "episode_0000005.hdf5",
+        "peak": 0.9340063333511353,
+        "runner": 0.7830044627189636,
+        "admit": true,
+        "seconds": 0.09774123202078044,
+        "error_px": 15.226263013928342
+      },
+      "apex": {
+        "uv": [
+          257,
+          272
+        ],
+        "donor": "episode_0000005.hdf5",
+        "peak": 0.8672846555709839,
+        "runner": 0.7531658411026001,
+        "admit": true,
+        "seconds": 0.09734120001667179,
+        "error_px": 14.852901369161996
+      }
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "reset": {
+        "uv": [
+          158,
+          214
+        ],
+        "donor": "episode_0000009.hdf5",
+        "peak": 0.8541495203971863,
+        "runner": 0.7689477801322937,
+        "admit": false,
+        "seconds": 0.09768671001074836,
+        "error_px": 8.234874370259595
+      },
+      "apex": {
+        "uv": [
+          159,
+          214
+        ],
+        "donor": "episode_0000009.hdf5",
+        "peak": 0.8669865131378174,
+        "runner": 0.7512024641036987,
+        "admit": true,
+        "seconds": 0.0976895359926857,
+        "error_px": 7.6505848152781954
+      }
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "reset": {
+        "uv": [
+          189,
+          261
+        ],
+        "donor": "sweep-transfer2.hdf5",
+        "peak": 0.797654390335083,
+        "runner": 0.6961160898208618,
+        "admit": true,
+        "seconds": 0.10012169799301773,
+        "error_px": 13.617231240575062
+      },
+      "apex": {
+        "uv": [
+          147,
+          281
+        ],
+        "donor": "episode_0000011.hdf5",
+        "peak": 0.8480494022369385,
+        "runner": 0.7851763367652893,
+        "admit": false,
+        "seconds": 0.0984112290025223,
+        "error_px": 33.882071714216366
+      }
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "reset": {
+        "uv": [
+          179,
+          270
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.811345100402832,
+        "runner": 0.7541403770446777,
+        "admit": false,
+        "seconds": 0.09849061799468473,
+        "error_px": 13.307029704911862
+      },
+      "apex": {
+        "uv": [
+          597,
+          40
+        ],
+        "donor": "sweep-transfer.hdf5",
+        "peak": 0.7524885535240173,
+        "runner": 0.7035113573074341,
+        "admit": false,
+        "seconds": 0.0984805199841503,
+        "error_px": 464.0149307276809
+      }
+    }
+  ],
+  "native_development": [
+    {
+      "tick": 0,
+      "uv": [
+        280,
+        182
+      ],
+      "donor": "episode_0000004.hdf5",
+      "peak": 0.8147294521331787,
+      "runner": 0.7808125615119934,
+      "admit": false,
+      "seconds": 0.10808987999917008
+    },
+    {
+      "tick": 185,
+      "uv": [
+        598,
+        40
+      ],
+      "donor": "sweep-transfer.hdf5",
+      "peak": 0.7351870536804199,
+      "runner": 0.6972842216491699,
+      "admit": false,
+      "seconds": 0.10683073199470527
+    },
+    {
+      "tick": 270,
+      "uv": [
+        280,
+        181
+      ],
+      "donor": "episode_0000004.hdf5",
+      "peak": 0.8017538189888,
+      "runner": 0.7347584366798401,
+      "admit": false,
+      "seconds": 0.10667760600335896
+    },
+    {
+      "tick": 300,
+      "uv": [
+        280,
+        181
+      ],
+      "donor": "episode_0000004.hdf5",
+      "peak": 0.8040207028388977,
+      "runner": 0.7352414727210999,
+      "admit": false,
+      "seconds": 0.10787285299738869
+    },
+    {
+      "tick": 377,
+      "uv": [
+        280,
+        181
+      ],
+      "donor": "episode_0000004.hdf5",
+      "peak": 0.8135436177253723,
+      "runner": 0.7355284094810486,
+      "admit": false,
+      "seconds": 0.10835153301013634
+    },
+    {
+      "tick": 415,
+      "uv": [
+        280,
+        181
+      ],
+      "donor": "episode_0000004.hdf5",
+      "peak": 0.8141200542449951,
+      "runner": 0.736264705657959,
+      "admit": false,
+      "seconds": 0.1080871959857177
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "target_m": [
+    0.2217085182796527,
+    -0.01819377335808667,
+    0.7839351383202822
+  ],
+  "rotation_rad": -3.0818845554305065,
+  "length_ratio": 0.9853508631554313,
+  "source_episode": "f5c6e33ba6214e07a58b0427a714b04b",
+  "candidates": [
+    {
+      "arm": "left",
+      "polarity": 1,
+      "refusals": [
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "left",
+      "polarity": -1,
+      "refusals": [
+        "Projected open tool intersects obstacle on 179 commands",
+        "Projected open tool intersects obstacle on 179 commands",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": 1,
+      "refusals": [
+        "Self-collision cooked clearance 0.000000 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000713 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": -1,
+      "refusals": [
+        "Self-collision cooked clearance 0.000971 m; required > 0.001000 m",
+        "Unresolved vertical grasp at source frame 0",
+        "Raised transfer phase 2 step 87/107: position 0.00131 m, attitude 0.0263 rad, joint step 0.0094 rad"
+      ]
+    }
+  ]
+}

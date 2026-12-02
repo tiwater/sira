@@ -1,0 +1,55 @@
+{
+  "scope": "Offline appearance check on previously executed successful transport phases in the three-object 50-point simulator development run. Landmarks registered independently in the pre-carry RGB. One episode, no dispatch.",
+  "rows": [
+    {
+      "object": "toothbrush",
+      "reference_tick": 603,
+      "release_tick": 729,
+      "first_review_tick": 707,
+      "region_centers": [
+        [
+          277,
+          248
+        ],
+        [
+          381,
+          248
+        ],
+        [
+          284,
+          175
+        ],
+        [
+          374,
+          176
+        ]
+      ],
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9"
+    },
+    {
+      "object": "hammer",
+      "reference_tick": 876,
+      "release_tick": 1040,
+      "first_review_tick": 997,
+      "region_centers": [
+        [
+          277,
+          248
+        ],
+        [
+          381,
+          248
+        ],
+        [
+          284,
+          176
+        ],
+        [
+          374,
+          176
+        ]
+      ],
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9"
+    }
+  ]
+}

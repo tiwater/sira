@@ -1,0 +1,75 @@
+{
+  "episode": "ac91ee047cb24585943fddcd3aa897ec",
+  "ticks": [
+    1078,
+    1132,
+    1146,
+    1156,
+    1300
+  ],
+  "crop": [
+    210,
+    100,
+    560,
+    300
+  ],
+  "prompt": "For each simulator camera crop, separately identify the visible heel collar center and toe tip on the white shoe. Return JSON array in input order. Each row gives heel and toe as crop-normalized [x,y] coordinates 0..1000, or null if obscured or ambiguous. Include short visual evidence. The arm may hide the heel or toe. Do not infer invisible positions.",
+  "image_sha256": [
+    "9f0fad2c5c139d2e72372011b73c2edf690709474c8b5d10b8f1acc1cb5c1e7e",
+    "5b2c3da121879bcd39aa3e1ce90fcf3cc952edd5bde20fc2884a25841181db54",
+    "5fb6d2433d94b388ef2b172c9703fdd65b66b64a0a5c8e3a10285851cf0548db",
+    "80914aa368461caf8b705f3e8144ebee2fec7d6af86bf239bf4e826db02a602d",
+    "0d0fbbdfe17eb290c89d5995061d7133196a4a235477319a7c2c5e02945350f8"
+  ],
+  "rows": [
+    {
+      "heel": null,
+      "toe": [
+        658,
+        610
+      ],
+      "evidence": "The arm obscures the heel collar center; the rounded toe is visible at the left end."
+    },
+    {
+      "heel": [
+        373,
+        294
+      ],
+      "toe": [
+        598,
+        459
+      ],
+      "evidence": "The dark heel opening is visible on the left; the rounded toe projects right beneath the gripper."
+    },
+    {
+      "heel": [
+        376,
+        303
+      ],
+      "toe": [
+        608,
+        498
+      ],
+      "evidence": "The heel opening is visible at upper left; the white toe tip is exposed at the right end."
+    },
+    {
+      "heel": null,
+      "toe": [
+        474,
+        713
+      ],
+      "evidence": "The gripper hides the heel collar; the rounded toe is visible at the bottom."
+    },
+    {
+      "heel": [
+        389,
+        458
+      ],
+      "toe": [
+        421,
+        733
+      ],
+      "evidence": "The small heel opening is visible at the top of the shoe; the toe points downward near the box front."
+    }
+  ]
+}

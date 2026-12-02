@@ -1,0 +1,134 @@
+[
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1f2ad9d0730f4c4e9a57f079930e07a1",
+    "arm": "right",
+    "orientation": false,
+    "early": false,
+    "checked_knots": 33,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.6969786882400513,
+        "pixel": [
+          131,
+          242
+        ],
+        "angle": 315
+      },
+      "proposed_shift_m": [
+        -0.545181603054044,
+        0.0462153614679387,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 49,
+    "error": "IK unreachable or local solve failed: position=0.00763479, angle=0.0713092"
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1f2ad9d0730f4c4e9a57f079930e07a1",
+    "arm": "right",
+    "orientation": true,
+    "early": false,
+    "checked_knots": 32,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.6969786882400513,
+        "pixel": [
+          131,
+          242
+        ],
+        "angle": 315
+      },
+      "proposed_shift_m": [
+        -0.545181603054044,
+        0.0462153614679387,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": -0.6957764118939694,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 49,
+    "error": "IK unreachable or local solve failed: position=0.00477325, angle=0.0479418"
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1f2ad9d0730f4c4e9a57f079930e07a1",
+    "arm": "right",
+    "orientation": false,
+    "early": true,
+    "checked_knots": 29,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.6969786882400513,
+        "pixel": [
+          131,
+          242
+        ],
+        "angle": 315
+      },
+      "proposed_shift_m": [
+        -0.545181603054044,
+        0.0462153614679387,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 20,
+    "error": "IK unreachable or local solve failed: position=0.0056829, angle=0.0541124"
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1f2ad9d0730f4c4e9a57f079930e07a1",
+    "arm": "right",
+    "orientation": true,
+    "early": true,
+    "checked_knots": 23,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.6969786882400513,
+        "pixel": [
+          131,
+          242
+        ],
+        "angle": 315
+      },
+      "proposed_shift_m": [
+        -0.545181603054044,
+        0.0462153614679387,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": -0.6957764118939694,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": false,
+    "frame": 14,
+    "error": "Self-collision cooked clearance 0.000916 m; required > 0.001000 m"
+  }
+]

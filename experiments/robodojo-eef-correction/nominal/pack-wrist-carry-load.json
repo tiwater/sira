@@ -1,0 +1,29 @@
+{
+  "evidence": "Read-only native PhysX finger normal-contact telemetry; no force gating or additional physics steps",
+  "episode": "70e5b103885e4a30a9a5cb86d32b5a1e",
+  "start": 160,
+  "end": 160,
+  "stop": "Self-collision cooked clearance 0.000000 m; required > 0.001000 m",
+  "tracking_error_m": null,
+  "bridge_ticks": null,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "pickup_development_probe",
+    "native_control_steps": 160,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "valid_windows": 0,
+  "rows": []
+}

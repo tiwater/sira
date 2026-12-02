@@ -1,0 +1,31 @@
+{
+  "trace_sha256": "d840d06eafce742a82ad79ae6ca018fe4ec9014abed4fa7b303e93865cac19a9",
+  "episode_id": "cea2703a2454434aae0017bfd72b954c",
+  "task": "sweep_blocks",
+  "layout": 10,
+  "skill_sha256": "297fa799618c3689691cb42c6029ab7dd7015b15c4976dc4442382f9545755a3",
+  "control_ticks": 885,
+  "abstentions": 1,
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 885,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

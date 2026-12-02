@@ -1,0 +1,140 @@
+{
+  "evidence_source": "online native simulator on RTX 5090",
+  "split": "standard development",
+  "controller": {
+    "task": "sweep_blocks",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "923c75be23a8ceb2d43765c31bd3928450c0213f05f8752e8436447e88ff918f",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null,
+    "settling_check_budget": 2,
+    "settling_adapter_sha256": "4bfafd1ab2aaa23dfd5c41f58ece40225c833e2f4784300b2dab8d9edf0453f6",
+    "carry_review_budget": 1,
+    "carry_review_model": "gemini-decision-1",
+    "carry_adapter_sha256": "12d403f5983e3abc2f1f379b2121ef0e78d47a4993b6da8a098402140540a3d9"
+  },
+  "trace_sha256": "77bbfba3d5852bbb243f7ab0c60b2a11b0654d75644e0fef598f54ee0da11154",
+  "model_calls": 0,
+  "settling_checks": 2,
+  "wall_seconds": 173.44525876600528,
+  "stages": [
+    {
+      "decision": 19,
+      "request_id": "724a4c7d94c84648b24c6882ef7d138a",
+      "reconciled_request_id": null,
+      "tick": 59,
+      "status": "finger_stability_timeout",
+      "left_opening": 0.18434877693653107,
+      "right_opening": 1.0,
+      "setpoints": {
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "decision": 20,
+      "request_id": "b3c6bef4b3ae460f81d2eaebf5ed8e9d",
+      "reconciled_request_id": "724a4c7d94c84648b24c6882ef7d138a",
+      "tick": 64,
+      "status": "targets_reached_not_grasp_verified",
+      "left_opening": 0.17791230976581573,
+      "right_opening": 1.0,
+      "setpoints": {
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "decision": 40,
+      "request_id": "3a54206d4fa145b1bbfab9460f702ec7",
+      "reconciled_request_id": null,
+      "tick": 182,
+      "status": "finger_stability_timeout",
+      "left_opening": 0.14176379144191742,
+      "right_opening": 0.08036842197179794,
+      "setpoints": {
+        "left": true,
+        "right": true
+      }
+    },
+    {
+      "decision": 41,
+      "request_id": "0c2ed30b6e7149b98fc20e291dacf1bd",
+      "reconciled_request_id": "3a54206d4fa145b1bbfab9460f702ec7",
+      "tick": 187,
+      "status": "targets_reached_not_grasp_verified",
+      "left_opening": 0.13997432589530945,
+      "right_opening": 0.07667229324579239,
+      "setpoints": {
+        "left": true,
+        "right": true
+      }
+    },
+    {
+      "decision": 42,
+      "request_id": "520acb96f4e94617bef75d2b0f303190",
+      "reconciled_request_id": null,
+      "tick": 192,
+      "status": "targets_reached_not_grasp_verified",
+      "left_opening": 0.14070415496826172,
+      "right_opening": 0.08038342744112015,
+      "setpoints": {
+        "left": true,
+        "right": true
+      }
+    },
+    {
+      "decision": 43,
+      "request_id": "ff986ed481b6464a85f959e585c793e0",
+      "reconciled_request_id": null,
+      "tick": 202,
+      "status": "finger_stability_timeout",
+      "left_opening": 1.0,
+      "right_opening": 0.1075032651424408,
+      "setpoints": {
+        "left": false,
+        "right": true
+      }
+    }
+  ],
+  "native_evaluator": {
+    "server_summary": {
+      "episode_id": "ee559de767604705ae4bfdd1cb17105c",
+      "step_id": 202,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 203,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 202,
+      "native_step_limit": 1000,
+      "original_native_step_limit": 1000,
+      "effective_step_limit": 1000,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  }
+}

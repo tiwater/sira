@@ -1,0 +1,53 @@
+{
+  "scope": "Native development, one fresh reset per condition. Compare with 50/100 at 1098 active ticks. Staging and three deposits only. The score does not establish the current location of the fourth object.",
+  "rows": [
+    {
+      "condition": "carry-budget",
+      "episode": "11134f29ee794eb4911811fd00884a93",
+      "score": 25.0,
+      "active_ticks": 1048,
+      "left_in_horizon": 252,
+      "changed_overhead_fraction": 0.008264973958333333,
+      "hammer_carry": {
+        "acknowledged": 113,
+        "bilateral": 60
+      },
+      "brush_carry": {
+        "acknowledged": 125,
+        "bilateral": 125
+      }
+    },
+    {
+      "condition": "reserve-budget",
+      "episode": "d8956fa73b654d109cb59b22537dc394",
+      "score": 25.0,
+      "active_ticks": 1004,
+      "left_in_horizon": 296,
+      "changed_overhead_fraction": 0.03013671875,
+      "hammer_carry": {
+        "acknowledged": 113,
+        "bilateral": 63
+      },
+      "brush_carry": {
+        "acknowledged": 125,
+        "bilateral": 125
+      }
+    },
+    {
+      "condition": "open-five-budget",
+      "episode": "922690d2d34145899238357049843dde",
+      "score": 50.0,
+      "active_ticks": 1009,
+      "left_in_horizon": 291,
+      "changed_overhead_fraction": 0.032958984375,
+      "hammer_carry": {
+        "acknowledged": 163,
+        "bilateral": 163
+      },
+      "brush_carry": {
+        "acknowledged": 125,
+        "bilateral": 125
+      }
+    }
+  ]
+}

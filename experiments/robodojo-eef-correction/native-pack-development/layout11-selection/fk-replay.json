@@ -1,0 +1,35 @@
+{
+  "evidence_source": "recorded public simulator telemetry; base calibrated only at reset",
+  "rows": [
+    {
+      "run": "early-oriented",
+      "predictions": 90,
+      "max_position_error_m": 3.4034862561688434e-07,
+      "max_angle_error_rad": 1.083595263910664e-06
+    },
+    {
+      "run": "transfer11-original",
+      "predictions": 30,
+      "max_position_error_m": 4.345825463712942e-07,
+      "max_angle_error_rad": 1.6201848898116034e-06
+    },
+    {
+      "run": "transfer11-early",
+      "predictions": 20,
+      "max_position_error_m": 3.076882046215708e-07,
+      "max_angle_error_rad": 8.897336262772713e-07
+    },
+    {
+      "run": "reach92-oriented",
+      "predictions": 24,
+      "max_position_error_m": 2.6196701767983223e-07,
+      "max_angle_error_rad": 9.873832450422233e-07
+    },
+    {
+      "run": "left64-oriented",
+      "predictions": 24,
+      "max_position_error_m": 2.406855858504971e-07,
+      "max_angle_error_rad": 1.051369451140653e-06
+    }
+  ]
+}

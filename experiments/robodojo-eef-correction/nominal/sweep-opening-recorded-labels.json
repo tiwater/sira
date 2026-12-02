@@ -1,0 +1,13 @@
+{
+  "evidence": "Approximate human image coordinates at the two ends of the visible pan opening, top to bottom in the final 640 by 480 training head view. Marked before running the rotation consensus comparison on these seven files. This is a recorded-image screen, separate from execution.",
+  "endpoint_tolerance_px": 5,
+  "episodes": {
+    "episode_0000006.hdf5": [[372,197],[408,261]],
+    "episode_0000007.hdf5": [[419,215],[446,291]],
+    "episode_0000008.hdf5": [[336,194],[370,257]],
+    "episode_0000009.hdf5": [[358,197],[394,261]],
+    "episode_0000010.hdf5": [[423,185],[455,249]],
+    "episode_0000011.hdf5": [[353,198],[402,254]],
+    "episode_0000012.hdf5": [[364,177],[401,235]]
+  }
+}

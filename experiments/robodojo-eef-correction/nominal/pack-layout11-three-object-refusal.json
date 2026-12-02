@@ -1,0 +1,15 @@
+{
+  "scope": "Before native execution",
+  "observed": {
+    "max_state_delta": 0.0001287151826545596,
+    "max_eef_position_delta_m": 2.8492593628470786e-05,
+    "changed_pixel_fraction_above_20": 0.017546791443850268
+  },
+  "limits": {
+    "max_state_delta": 0.001,
+    "max_eef_position_delta_m": 0.001,
+    "changed_pixel_fraction_above_20": 0.01
+  },
+  "disposition": "withheld",
+  "reason": "Pickup region changed above the registered pixel limit; cause undetermined."
+}

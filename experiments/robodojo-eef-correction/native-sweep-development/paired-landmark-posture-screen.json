@@ -1,0 +1,135 @@
+{
+  "tick": 300,
+  "evidence": "native development image and active-arm kinematic screening",
+  "rows": [
+    {
+      "file": "episode_0000003.hdf5",
+      "peak": 0.5842463970184326,
+      "separated_runner": 0.4288009703159332,
+      "grasp_pixel": [
+        289.35139670988485,
+        173.86013992928486
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "peak": 0.6751435995101929,
+      "separated_runner": 0.4121275544166565,
+      "grasp_pixel": [
+        282.46452281445727,
+        179.78172268093044
+      ],
+      "disposition": "unreachable",
+      "delta": [
+        0.25448067693528653,
+        -0.006820348133217594
+      ],
+      "preview": {
+        "evidence_source": "zero-actuation kinematic preview",
+        "episode_id": "e7537c86dfe640f6a21d309dafad8798",
+        "arm": "left",
+        "checked_knots": 28,
+        "collision_margin_m": 0.001,
+        "passed": false,
+        "frame": 266,
+        "error": "IK unreachable or local solve failed: position=0.00152424, angle=0.0142584"
+      }
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "peak": 0.5797860622406006,
+      "separated_runner": 0.41941162943840027,
+      "grasp_pixel": [
+        269.708852302952,
+        190.053787274672
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "disposition": "Incomplete detector-guided foreground"
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "peak": 0.5690909624099731,
+      "separated_runner": 0.4927557408809662,
+      "grasp_pixel": [
+        256.64920137919216,
+        215.66105166785678
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "peak": 0.6497833728790283,
+      "separated_runner": 0.5815881490707397,
+      "grasp_pixel": [
+        252.44513760871382,
+        223.2848855477459
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "peak": 0.6848325133323669,
+      "separated_runner": 0.6389582753181458,
+      "grasp_pixel": [
+        451.8008904716103,
+        398.4286590074046
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "peak": 0.5936150550842285,
+      "separated_runner": 0.4994756579399109,
+      "grasp_pixel": [
+        251.75512848241038,
+        234.3904290723542
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "peak": 0.5313124656677246,
+      "separated_runner": 0.4265650510787964,
+      "grasp_pixel": [
+        253.05570453979794,
+        192.11520314363395
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "peak": 0.49303966760635376,
+      "separated_runner": 0.48697587847709656,
+      "grasp_pixel": [
+        264.14085393909653,
+        232.43310008245123
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "peak": 0.514443039894104,
+      "separated_runner": 0.5030972957611084,
+      "grasp_pixel": [
+        271.19879607858803,
+        178.45332684033468
+      ],
+      "disposition": "weak correspondence"
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "peak": 0.5530233979225159,
+      "separated_runner": 0.431715190410614,
+      "grasp_pixel": [
+        278.3174188815115,
+        167.59595887737117
+      ],
+      "disposition": "weak correspondence"
+    }
+  ],
+  "ranked_files": []
+}

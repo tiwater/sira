@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "contract_sha256": "aa115705d9b86aa785538b28289db6788e9bf45f9e3480e26a6978da0a23cb2a",
+  "reference_sha256": "7a323ad9216a52276d118ce49782cd132a5985db9e46fd2cafa7de221fdb0baa",
+  "observation_sha256": "946c8827c0ebe538ee4106189a5f22d1570319717f24e116e62838af8d1a5576",
+  "verdict": {
+    "object": "White electric toothbrush",
+    "training_release_location": "On the tabletop to the right of the open cardboard box, outside it.",
+    "held_at_lift": "yes",
+    "staged_after_release": "yes",
+    "evidence": "In the replay, the toothbrush remains between the fingers in the measured-lift wrist view and follows the hand away from its initial position. After release, it is visible outside the fingers on the tabletop to the right of the open cardboard box, matching the demonstrated intermediate release relation."
+  }
+}

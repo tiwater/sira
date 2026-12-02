@@ -1,0 +1,33 @@
+{
+  "scope": "Offline registration between the observed reset shoe silhouette and a fresh camera view. Local RGB patches propose transforms at multiple sampled rotations. Require a majority consensus before using landmarks.",
+  "episode": "fdc243973ab94446b7d6ca6edd23dda1",
+  "source_landmarks": [
+    [
+      458.008,
+      197.025
+    ],
+    [
+      437.506,
+      206.025
+    ]
+  ],
+  "measurements": [
+    {
+      "tick": 172,
+      "pixels": [
+        [
+          449.22645161616737,
+          240.80184394034802
+        ],
+        [
+          426.92848358312494,
+          247.2084160896183
+        ]
+      ],
+      "matched_angles": [
+        -10,
+        0
+      ]
+    }
+  ]
+}

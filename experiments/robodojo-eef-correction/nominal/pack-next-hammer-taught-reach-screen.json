@@ -1,0 +1,79 @@
+{
+  "evidence": "Offline robot-only kinematic screen using the recorded donor wrist attitude. RGB comes from the layout-11 terminal development frame. Robot start pose is a measured home reset from development layout 12, used only to screen transfer; replan from a fresh measured state before dispatch. Passing measures self-collision and pose feasibility; object contact and open-hand scene clearance require native trials.",
+  "robot_observation_episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "robot_observation_tick": 0,
+  "rows": [
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "right",
+      "swapped": false,
+      "begin": 522,
+      "close": 553,
+      "end": 564,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "right",
+      "swapped": true,
+      "begin": 522,
+      "close": 553,
+      "end": 564,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "left",
+      "swapped": false,
+      "begin": 522,
+      "close": 553,
+      "end": 564,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "arm": "left",
+      "swapped": true,
+      "begin": 522,
+      "close": 553,
+      "end": 564,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "right",
+      "swapped": false,
+      "begin": 552,
+      "close": 569,
+      "end": 584,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "right",
+      "swapped": true,
+      "begin": 552,
+      "close": 569,
+      "end": 584,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "left",
+      "swapped": false,
+      "begin": 552,
+      "close": 569,
+      "end": 584,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "arm": "left",
+      "swapped": true,
+      "begin": 552,
+      "close": 569,
+      "end": 584,
+      "refusal": "Unresolved approach at demonstration frame 1"
+    }
+  ]
+}

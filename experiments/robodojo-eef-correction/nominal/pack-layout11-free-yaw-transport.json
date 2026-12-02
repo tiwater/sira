@@ -1,0 +1,63 @@
+{
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "tick": 376,
+  "grid": "E4",
+  "pixel": [
+    334.5,
+    145.5
+  ],
+  "evidence": "Recorded-state held-arm path with free wrist yaw and three transit heights; task release and transit heights from a training demonstration. Surface depth, item yaw, swept volume and retention unverified. Zero dispatch.",
+  "rows": [
+    {
+      "transit_height_m": 0.9679643989253051,
+      "projection_height_m": 0.7687015889044986,
+      "release_goal": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "checked_segments": 22,
+      "stop": {
+        "leg": 0,
+        "reason": "unresolved pose",
+        "position_error_m": 0.0026508300665365483,
+        "tilt_deg": 3.12370117541958
+      },
+      "max_accepted_position_error_m": 0.0019442531565337614
+    },
+    {
+      "transit_height_m": 0.9057056162323709,
+      "projection_height_m": 0.7687015889044986,
+      "release_goal": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "checked_segments": 24,
+      "stop": {
+        "leg": 1,
+        "reason": "unresolved pose",
+        "position_error_m": 0.0025608151410431716,
+        "tilt_deg": 3.1825207619900895
+      },
+      "max_accepted_position_error_m": 0.0020475225391379257
+    },
+    {
+      "transit_height_m": 0.8434468335394367,
+      "projection_height_m": 0.7687015889044986,
+      "release_goal": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "checked_segments": 24,
+      "stop": {
+        "leg": 1,
+        "reason": "unresolved pose",
+        "position_error_m": 0.002702575067655408,
+        "tilt_deg": 3.625647153996769
+      },
+      "max_accepted_position_error_m": 0.002151806503790385
+    }
+  ]
+}

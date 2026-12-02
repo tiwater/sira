@@ -1,0 +1,569 @@
+{
+  "evidence": "Two separate fresh native development replays. RGB comparisons are observational. Single-arm wrist tracking is proprioception. Color components can merge or be occluded. Relative edge measurement with the prior reference tests a single local object relation, including before intervention.",
+  "prefix_max_abs_joint_state_difference": 0.0,
+  "prefix_exact_joint_states": 791,
+  "prefix_count": 791,
+  "changed_command_columns": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "first_changed_command": 791,
+  "last_changed_command": 896,
+  "rows": [
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 790,
+      "wrists_m": [
+        [
+          -0.11762169003486633,
+          -0.0075125303119421005,
+          0.9319936037063599
+        ],
+        [
+          0.12273695319890976,
+          -0.20539672672748566,
+          0.9995474815368652
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.557083161464904,
+        "center_px": [
+          355.7,
+          233.4625
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 800,
+      "wrists_m": [
+        [
+          -0.11762114614248276,
+          -0.007512048818171024,
+          0.9319931268692017
+        ],
+        [
+          0.17940591275691986,
+          -0.1835750788450241,
+          1.018068552017212
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.371639459615139,
+        "center_px": [
+          355.61842105263156,
+          232.96052631578948
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 810,
+      "wrists_m": [
+        [
+          -0.11760977655649185,
+          -0.007518217898905277,
+          0.9319788217544556
+        ],
+        [
+          0.2651994526386261,
+          -0.17502117156982422,
+          0.9544259905815125
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.7864660205628935,
+        "center_px": [
+          355.8144329896907,
+          234.02061855670104
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 820,
+      "wrists_m": [
+        [
+          -0.11758558452129364,
+          -0.007511868141591549,
+          0.9320052862167358
+        ],
+        [
+          0.22564071416854858,
+          -0.16552498936653137,
+          0.9308528900146484
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.539253177966162,
+        "center_px": [
+          355.4035087719298,
+          234.75438596491227
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 825,
+      "wrists_m": [
+        [
+          -0.11758112907409668,
+          -0.0075173708610236645,
+          0.9320101737976074
+        ],
+        [
+          0.18743884563446045,
+          -0.15421554446220398,
+          0.9295978546142578
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Expected one visible object near the reference position",
+        "candidates": 0
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 840,
+      "wrists_m": [
+        [
+          -0.11763327568769455,
+          -0.007502893917262554,
+          0.9320196509361267
+        ],
+        [
+          0.08332093060016632,
+          -0.14060477912425995,
+          0.9395133852958679
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Insufficient shape support"
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 865,
+      "wrists_m": [
+        [
+          -0.1176053136587143,
+          -0.007519109174609184,
+          0.9319728016853333
+        ],
+        [
+          0.13929085433483124,
+          -0.22035327553749084,
+          0.9960957169532776
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Insufficient shape support"
+      }
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "tick": 1000,
+      "wrists_m": [
+        [
+          -0.29946842789649963,
+          -0.35229191184043884,
+          0.9219369292259216
+        ],
+        [
+          0.30048301815986633,
+          -0.3522837460041046,
+          0.9216017127037048
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          352.70303450012597,
+          208.16551246537426
+        ],
+        [
+          340.5249937043565,
+          263.752140518761
+        ]
+      ],
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Expected one visible object near the reference position",
+        "candidates": 0
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 790,
+      "wrists_m": [
+        [
+          -0.11762169003486633,
+          -0.0075125303119421005,
+          0.9319936037063599
+        ],
+        [
+          0.12273695319890976,
+          -0.20539672672748566,
+          0.9995474815368652
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Expected one visible object near the reference position",
+        "candidates": 0
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 800,
+      "wrists_m": [
+        [
+          -0.11762114614248276,
+          -0.007512048818171024,
+          0.9319931268692017
+        ],
+        [
+          0.16944445669651031,
+          -0.17994271218776703,
+          1.0080288648605347
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.371639459615139,
+        "center_px": [
+          355.61842105263156,
+          232.96052631578948
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 810,
+      "wrists_m": [
+        [
+          -0.11760977655649185,
+          -0.007518217898905277,
+          0.9319788217544556
+        ],
+        [
+          0.16344960033893585,
+          -0.16028068959712982,
+          0.9375534057617188
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ],
+      "nearby_object": {
+        "status": "same_side",
+        "signed_center_distance_px": 7.404938702806668,
+        "center_px": [
+          355.5882352941176,
+          233.25882352941176
+        ],
+        "edge_px": [
+          [
+            355.5,
+            198.5
+          ],
+          [
+            341.5,
+            263.5
+          ]
+        ]
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 820,
+      "wrists_m": [
+        [
+          -0.11758558452129364,
+          -0.007511868141591549,
+          0.9320052862167358
+        ],
+        [
+          0.09350408613681793,
+          -0.14980782568454742,
+          0.925482451915741
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Fewer than four distinct patch matches"
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 825,
+      "wrists_m": [
+        [
+          -0.11758112907409668,
+          -0.0075173708610236645,
+          0.9320101737976074
+        ],
+        [
+          0.08776310086250305,
+          -0.14924030005931854,
+          0.9250308871269226
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Fewer than four distinct patch matches"
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 840,
+      "wrists_m": [
+        [
+          -0.11764112859964371,
+          -0.007503609172999859,
+          0.9320283532142639
+        ],
+        [
+          0.0363396555185318,
+          -0.149954691529274,
+          0.9523036479949951
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Fewer than four distinct patch matches"
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 865,
+      "wrists_m": [
+        [
+          -0.11760614812374115,
+          -0.0075255995616316795,
+          0.9319925308227539
+        ],
+        [
+          0.08527377247810364,
+          -0.19559738039970398,
+          0.9912832379341125
+        ]
+      ],
+      "observed_centers": null,
+      "rim_px": null,
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Fewer than four distinct patch matches"
+      }
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 1000,
+      "wrists_m": [
+        [
+          -0.29946842789649963,
+          -0.35229191184043884,
+          0.9219369292259216
+        ],
+        [
+          0.30048301815986633,
+          -0.3522837460041046,
+          0.9216017127037048
+        ]
+      ],
+      "observed_centers": [
+        [
+          309.8732394366197,
+          232.35211267605635
+        ],
+        [
+          447.97478991596637,
+          230.41176470588235
+        ],
+        [
+          309.6509433962264,
+          217.1509433962264
+        ],
+        [
+          452.63793103448273,
+          197.93103448275863
+        ],
+        [
+          456.8488372093023,
+          187.84883720930233
+        ]
+      ],
+      "rim_px": [
+        [
+          353.46295682897204,
+          195.46135585734788
+        ],
+        [
+          340.50960582974494,
+          262.03477972838687
+        ]
+      ],
+      "nearby_object": {
+        "status": "unknown",
+        "reason": "Expected one visible object near the reference position",
+        "candidates": 0
+      }
+    }
+  ]
+}

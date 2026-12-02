@@ -1,0 +1,18 @@
+{
+  "evidence": "Retrospective independently calibrated wrist views; training grasp height prior; no contact force or live scene poses supplied to matching.",
+  "episode": "4a0642db094a4e43b1d0f226a18ba9a0",
+  "rows": [
+    {
+      "frame": 18,
+      "abstain": "Insufficient silhouette agreement"
+    },
+    {
+      "frame": 25,
+      "abstain": "truncated detection"
+    },
+    {
+      "frame": 34,
+      "abstain": "truncated detection"
+    }
+  ]
+}

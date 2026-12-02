@@ -1,0 +1,78 @@
+{
+  "trace_sha256": "fe1f049ff2295a193dc6a8d2fa0bd4e1f17658f574d356c7eada0afe4cdb5677",
+  "skill_sha256": "da7e84f6d98d1842a5679ae4d1806a5ba76b889034cb81e720cb6bdd01560601",
+  "episode_id": "c8df96383fda4b62a8649f5b6788b40e",
+  "layout": 11,
+  "task": "pack_objects_into_box",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "reset_registration": {
+    "arm": "right",
+    "close_frame": 62,
+    "restore_frame": 99,
+    "candidate": {
+      "pixel": [
+        411.46250668054313,
+        212.03931679587183
+      ],
+      "world_yaw_rad": 2.2690428364035053,
+      "score": 0.801348062160644,
+      "mask_iou": 0.801348062160644,
+      "end_contrast": [
+        11.997399940223346,
+        84.93099695969612
+      ],
+      "initial": {
+        "score": 0.5384416580200195,
+        "pixel": [
+          436,
+          198
+        ],
+        "angle": 120
+      }
+    },
+    "proposed_shift_m": [
+      0.1367517717907326,
+      0.0009402040143917864,
+      0.0
+    ],
+    "height_source": "training_closure_proxy",
+    "planar_yaw_rad": 2.2690428364035053,
+    "orientation_source": "segmented_object_axis"
+  },
+  "last_waypoint": "Track recorded robot waypoint at training frame 33",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 54,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_motion": {
+    "status": "arrival_not_reached",
+    "executed_steps": 3,
+    "final_errors": {
+      "left": {
+        "position_m": 1.0743929243501779e-07,
+        "angle_rad": 5.10457617554914e-07
+      },
+      "right": {
+        "position_m": 0.009760084741329285,
+        "angle_rad": 0.022692560617584456
+      }
+    }
+  }
+}

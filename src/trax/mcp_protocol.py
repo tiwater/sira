@@ -44,6 +44,7 @@ class MCPToolSpec:
     idempotent: bool = True
     destructive: bool = False
     requires_reconciliation: bool = False
+    initial_observation: bool = False
 
     def to_mcp_dict(self) -> dict[str, Any]:
         return {
@@ -56,6 +57,7 @@ class MCPToolSpec:
                 "destructiveHint": self.destructive,
                 "openWorldHint": False,
                 "traxReconciliationRequired": self.requires_reconciliation,
+                **({"traxInitialObservation": True} if self.initial_observation else {}),
             },
         }
 
@@ -599,8 +601,18 @@ class MCPClient:
                 },
                 method="POST",
             )
-            with self._opener.open(http_req, timeout=self.timeout_s) as resp:
-                body = resp.read().decode("utf-8", errors="replace").strip()
+            body = ""
+            for attempt, delay_s in enumerate((0.6, 1.5, 3.0, 0.0)):
+                try:
+                    with self._opener.open(http_req, timeout=self.timeout_s) as resp:
+                        body = resp.read().decode("utf-8", errors="replace").strip()
+                    break
+                except urllib.error.URLError as exc:
+                    # Only retry pre-connect TCP SYN refusal (zero bytes transmitted); never retry timeouts/resets.
+                    if isinstance(exc.reason, ConnectionRefusedError) and delay_s > 0.0:
+                        time.sleep(delay_s)
+                        continue
+                    raise
             if body.startswith("data:") or "\ndata:" in body:
                 data_lines = [ln[5:].strip() for ln in body.splitlines() if ln.startswith("data:")]
                 body = data_lines[-1] if data_lines else "{}"

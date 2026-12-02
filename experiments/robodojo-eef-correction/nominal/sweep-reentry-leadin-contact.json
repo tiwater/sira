@@ -1,0 +1,566 @@
+{
+  "evidence": "Offline RGB video comparison at corresponding suffix indices. Frames preceding the join show the return. Light broom backing and visible cyan region are segmented in a fixed image region for evaluation only. Pixel centers do not establish 3-D contact or force.",
+  "runs": [
+    {
+      "run": "original",
+      "observations": [
+        {
+          "tick": 745,
+          "nominal_index": 745,
+          "light_head_center": [
+            484.23202614379085,
+            194.7549019607843
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.3524590163934,
+              230.6311475409836
+            ],
+            "area": 122
+          }
+        },
+        {
+          "tick": 746,
+          "nominal_index": 746,
+          "light_head_center": [
+            477.62582781456956,
+            198.68211920529802
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.4112903225806,
+              230.53225806451613
+            ],
+            "area": 124
+          }
+        },
+        {
+          "tick": 747,
+          "nominal_index": 747,
+          "light_head_center": [
+            469.64686468646863,
+            202.1947194719472
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.4112903225806,
+              230.53225806451613
+            ],
+            "area": 124
+          }
+        },
+        {
+          "tick": 748,
+          "nominal_index": 748,
+          "light_head_center": [
+            468.0352564102564,
+            202.67628205128204
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.448,
+              230.552
+            ],
+            "area": 125
+          }
+        },
+        {
+          "tick": 749,
+          "nominal_index": 749,
+          "light_head_center": [
+            467.94249201277955,
+            202.66773162939296
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.448,
+              230.552
+            ],
+            "area": 125
+          }
+        },
+        {
+          "tick": 750,
+          "nominal_index": 750,
+          "light_head_center": [
+            467.7452830188679,
+            202.4811320754717
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.5,
+              230.50746268656718
+            ],
+            "area": 134
+          }
+        },
+        {
+          "tick": 751,
+          "nominal_index": 751,
+          "light_head_center": [
+            463.31935483870967,
+            204.05806451612904
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.5,
+              230.50746268656718
+            ],
+            "area": 134
+          }
+        },
+        {
+          "tick": 752,
+          "nominal_index": 752,
+          "light_head_center": [
+            450.44956772334297,
+            207.13832853025937
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              443.1404958677686,
+              230.6776859504132
+            ],
+            "area": 121
+          }
+        },
+        {
+          "tick": 753,
+          "nominal_index": 753,
+          "light_head_center": [
+            443.2156334231806,
+            208.43396226415095
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              423.46153846153845,
+              230.13846153846154
+            ],
+            "area": 130
+          }
+        },
+        {
+          "tick": 754,
+          "nominal_index": 754,
+          "light_head_center": [
+            442.3351498637602,
+            209.0217983651226
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              402.5391304347826,
+              231.3913043478261
+            ],
+            "area": 115
+          }
+        },
+        {
+          "tick": 755,
+          "nominal_index": 755,
+          "light_head_center": [
+            442.2330623306233,
+            209.07046070460706
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              382.23214285714283,
+              233.5
+            ],
+            "area": 112
+          }
+        },
+        {
+          "tick": 756,
+          "nominal_index": 756,
+          "light_head_center": [
+            442.16711590296495,
+            209.01617250673854
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              371.2352941176471,
+              233.5
+            ],
+            "area": 34
+          }
+        },
+        {
+          "tick": 757,
+          "nominal_index": 757,
+          "light_head_center": [
+            436.04709141274236,
+            210.98891966759004
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 758,
+          "nominal_index": 758,
+          "light_head_center": [
+            427.6675675675676,
+            212.14054054054054
+          ],
+          "visible_cyan_component": null
+        }
+      ]
+    },
+    {
+      "run": "later",
+      "observations": [
+        {
+          "tick": 805,
+          "nominal_index": 745,
+          "light_head_center": [
+            457.5893271461717,
+            190.15313225058006
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.3089430894309,
+              230.53658536585365
+            ],
+            "area": 123
+          }
+        },
+        {
+          "tick": 806,
+          "nominal_index": 746,
+          "light_head_center": [
+            454.5474452554745,
+            194.95863746958636
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.25,
+              230.75
+            ],
+            "area": 120
+          }
+        },
+        {
+          "tick": 807,
+          "nominal_index": 747,
+          "light_head_center": [
+            452.2,
+            199.20759493670886
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              446.27,
+              231.2
+            ],
+            "area": 100
+          }
+        },
+        {
+          "tick": 808,
+          "nominal_index": 748,
+          "light_head_center": [
+            450.65671641791045,
+            201.94776119402985
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              445.5853658536585,
+              231.09756097560975
+            ],
+            "area": 82
+          }
+        },
+        {
+          "tick": 809,
+          "nominal_index": 749,
+          "light_head_center": [
+            449.3910891089109,
+            203.78960396039605
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              445.2307692307692,
+              230.18461538461537
+            ],
+            "area": 65
+          }
+        },
+        {
+          "tick": 810,
+          "nominal_index": 750,
+          "light_head_center": [
+            448.90570719602977,
+            204.8411910669975
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              445.1864406779661,
+              229.6271186440678
+            ],
+            "area": 59
+          }
+        },
+        {
+          "tick": 811,
+          "nominal_index": 751,
+          "light_head_center": [
+            448.45137157107234,
+            205.34663341645884
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              444.7719298245614,
+              230.35087719298247
+            ],
+            "area": 57
+          }
+        },
+        {
+          "tick": 812,
+          "nominal_index": 752,
+          "light_head_center": [
+            448.55086848635233,
+            205.47642679900744
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              444.80357142857144,
+              230.26785714285714
+            ],
+            "area": 56
+          }
+        },
+        {
+          "tick": 813,
+          "nominal_index": 753,
+          "light_head_center": [
+            443.3367609254499,
+            207.03856041131104
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 814,
+          "nominal_index": 754,
+          "light_head_center": [
+            442.7040816326531,
+            207.17857142857144
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 815,
+          "nominal_index": 755,
+          "light_head_center": [
+            442.7040816326531,
+            207.17857142857144
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 816,
+          "nominal_index": 756,
+          "light_head_center": [
+            442.7040816326531,
+            207.17857142857144
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 817,
+          "nominal_index": 757,
+          "light_head_center": [
+            436.21065989847716,
+            209.08375634517768
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 818,
+          "nominal_index": 758,
+          "light_head_center": [
+            427.97971014492754,
+            210.9072463768116
+          ],
+          "visible_cyan_component": null
+        }
+      ]
+    },
+    {
+      "run": "earlier",
+      "observations": [
+        {
+          "tick": 814,
+          "nominal_index": 745,
+          "light_head_center": [
+            477.1958762886598,
+            195.3943298969072
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.6209677419355,
+              230.44354838709677
+            ],
+            "area": 124
+          }
+        },
+        {
+          "tick": 815,
+          "nominal_index": 746,
+          "light_head_center": [
+            477.2077922077922,
+            195.4909090909091
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.6209677419355,
+              230.44354838709677
+            ],
+            "area": 124
+          }
+        },
+        {
+          "tick": 816,
+          "nominal_index": 747,
+          "light_head_center": [
+            470.31283422459893,
+            199.4625668449198
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.6209677419355,
+              230.44354838709677
+            ],
+            "area": 124
+          }
+        },
+        {
+          "tick": 817,
+          "nominal_index": 748,
+          "light_head_center": [
+            469.4371727748691,
+            200.07068062827224
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.73809523809524,
+              230.42857142857144
+            ],
+            "area": 126
+          }
+        },
+        {
+          "tick": 818,
+          "nominal_index": 749,
+          "light_head_center": [
+            469.4435695538058,
+            200.10498687664042
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.73809523809524,
+              230.42857142857144
+            ],
+            "area": 126
+          }
+        },
+        {
+          "tick": 819,
+          "nominal_index": 750,
+          "light_head_center": [
+            469.4435695538058,
+            200.10498687664042
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.73809523809524,
+              230.42857142857144
+            ],
+            "area": 126
+          }
+        },
+        {
+          "tick": 820,
+          "nominal_index": 751,
+          "light_head_center": [
+            464.3844155844156,
+            201.14285714285714
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              447.73809523809524,
+              230.42857142857144
+            ],
+            "area": 126
+          }
+        },
+        {
+          "tick": 821,
+          "nominal_index": 752,
+          "light_head_center": [
+            450.0802139037433,
+            205.57754010695186
+          ],
+          "visible_cyan_component": {
+            "xy": [
+              445.5945945945946,
+              230.43243243243245
+            ],
+            "area": 74
+          }
+        },
+        {
+          "tick": 822,
+          "nominal_index": 753,
+          "light_head_center": [
+            443.45477386934675,
+            206.91959798994975
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 823,
+          "nominal_index": 754,
+          "light_head_center": [
+            442.79040404040404,
+            207.1161616161616
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 824,
+          "nominal_index": 755,
+          "light_head_center": [
+            442.5777777777778,
+            207.12345679012344
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 825,
+          "nominal_index": 756,
+          "light_head_center": [
+            442.5777777777778,
+            207.12345679012344
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 826,
+          "nominal_index": 757,
+          "light_head_center": [
+            436.1496259351621,
+            208.85536159600997
+          ],
+          "visible_cyan_component": null
+        },
+        {
+          "tick": 827,
+          "nominal_index": 758,
+          "light_head_center": [
+            428.1292134831461,
+            210.98876404494382
+          ],
+          "visible_cyan_component": null
+        }
+      ]
+    }
+  ]
+}

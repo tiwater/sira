@@ -1,0 +1,38 @@
+{
+  "evidence": "Native measured fingertip midpoint, with held-object interpretation from paired camera and native evaluation-only contacts",
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "frames": [
+    {
+      "donor_frame": 46,
+      "tick": 366,
+      "opening": 0.4460105299949646,
+      "wrist_xyz": [
+        0.052795521914958954,
+        -0.19433145225048065,
+        0.9264504313468933
+      ],
+      "center": [
+        0.05271474869109065,
+        -0.19422171828603307,
+        0.76888042562803
+      ]
+    },
+    {
+      "donor_frame": 56,
+      "tick": 376,
+      "opening": 0.454562783241272,
+      "wrist_xyz": [
+        0.0528397262096405,
+        -0.19427068531513214,
+        0.9589856266975403
+      ],
+      "center": [
+        0.052547246191554695,
+        -0.19431195072932994,
+        0.8014158389185887
+      ]
+    }
+  ],
+  "tip_rise_m": 0.032535413290558646,
+  "displacement_m": 0.032535969587037576
+}

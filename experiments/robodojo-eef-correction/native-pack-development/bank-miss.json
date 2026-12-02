@@ -1,0 +1,55 @@
+{
+  "evidence_source": "native simulator reset RGB",
+  "detector_revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+  "skill": {
+    "file": "episode-04.json",
+    "sha256": "e7003a57541e91fdcc829bf118192ea55769785e5a60dadfeda902ff8ca04dab",
+    "episode": 4,
+    "arm": "right",
+    "object_label": "electric toothbrush",
+    "destination_label": "box",
+    "destination_pixel": [
+      426.47007751464844,
+      176.7740592956543
+    ],
+    "source_box": [
+      352,
+      238,
+      436,
+      283
+    ],
+    "grasp_pixel": [
+      386,
+      261
+    ]
+  },
+  "multi_label_categories": [
+    "box",
+    "hammer",
+    "toy",
+    "toy car"
+  ],
+  "single_label_proposals": [
+    {
+      "label": "electric",
+      "score": 0.25509679317474365,
+      "box": [
+        292.2259826660156,
+        195.23443603515625,
+        332.8631896972656,
+        248.32867431640625
+      ]
+    },
+    {
+      "label": "electric",
+      "score": 0.2523103952407837,
+      "box": [
+        454.08917236328125,
+        240.47463989257812,
+        639.4319458007812,
+        412.41204833984375
+      ]
+    }
+  ],
+  "candidates": []
+}

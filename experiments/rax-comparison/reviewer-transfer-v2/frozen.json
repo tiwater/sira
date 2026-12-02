@@ -1,0 +1,4960 @@
+[
+  {
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "79ea73c088d6b3272e22b62c36efc45fc46f11d706e41ebc55dab528af6d8c59",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 13.67,
+        "status": "completed"
+      }
+    ],
+    "replicate": 0,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"kp\":120,\"kd\":25,\"ki\":5,\"feedforward\":1.014}",
+        "wall_s": 13.67
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 25,
+      "ki": 5,
+      "feedforward": 1.014
+    },
+    "incumbent_checks": [
+      {
+        "case": "development/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0034675653227555347,
+            "max_relative_speed": 0.00014596195500538674
+          }
+        ]
+      },
+      {
+        "case": "development/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0039341206314187,
+            "max_relative_speed": 0.0001637063631599234
+          }
+        ]
+      },
+      {
+        "case": "development/2",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0015365521272803866,
+            "max_relative_speed": 6.756909677224098e-05
+          }
+        ]
+      },
+      {
+        "case": "development/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.005367543861533078,
+            "max_relative_speed": 0.00021721721862295865
+          }
+        ]
+      },
+      {
+        "case": "development/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.008530074183324994,
+            "max_relative_speed": 0.0003509394318616493
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0035337910587734324,
+            "max_relative_speed": 0.00011108366282904279
+          },
+          {
+            "max_error_m": 0.005464683579889252,
+            "max_relative_speed": 0.0064052655992510536
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.004019265823560139,
+            "max_relative_speed": 0.00015427083600180616
+          },
+          {
+            "max_error_m": 0.0046706517810704866,
+            "max_relative_speed": 0.00509563177139542
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/2",
+        "passed": false,
+        "segments": [
+          {
+            "max_error_m": 0.0015314660924209233,
+            "max_relative_speed": 0.0008794491580031339
+          },
+          {
+            "max_error_m": 0.02400933851282041,
+            "max_relative_speed": 0.08926349650799524
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.00542059673900368,
+            "max_relative_speed": 0.0004635759084665158
+          },
+          {
+            "max_error_m": 0.01570894862423079,
+            "max_relative_speed": 0.014506874350896237
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.008654688131869374,
+            "max_relative_speed": 0.00029944745209018044
+          },
+          {
+            "max_error_m": 0.00974683234606163,
+            "max_relative_speed": 0.005698430490466827
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 0,
+    "arm": "astra",
+    "incumbent": {
+      "kp": 120,
+      "kd": 25,
+      "ki": 5,
+      "feedforward": 1.014
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 30,
+      "ki": 5,
+      "feedforward": 1.014
+    },
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"decision\":\"goal_change\",\"reason\":\"I predict at least one additional development seed will pass the initial hold, then reach or exceed 0.08 m/s relative speed during the changed goal\u2019s final 0.20 s while position error stays below 0.035 m. Preserve stationary holds that meet both limits throughout the final 0.20 s, as in development/0.\"}",
+        "wall_s": 10.543
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"The initial screen confirms a speed-only miss after a goal change. Reviewer cases 10, 15, and 19 also pass the first hold, but each exceeds both limits on the second. They support the broader concern about settling without confirming another speed-only miss. I would raise kd from 25 to 30 to command earlier braking as the slider approaches the changed goal. Keeping kp and ki preserves the stationary force response at zero velocity. The risk is that earlier braking could slow an already well-damped approach enough to miss the position limit. The reported maxima do not distinguish overshoot from lag, so the change needs replay on both failing and passing cases.\",\n  \"policy\": {\"kp\": 120, \"kd\": 30, \"ki\": 5, \"feedforward\": 1.014}\n}",
+        "wall_s": 17.882
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"decision\":\"agree\",\"reason\":\"Raising kd from 25 to 30 gained four goal-change episodes (2, 10, 19, and 26) with zero losses on the paired screen, meeting the acceptance rule. The stationary control still passed. Of 30 episodes, 28 passed. Case 15 still exceeded the speed limit after the goal change (0.0843 m/s), and case 20 still exceeded both limits (0.0447 m and 0.1164 m/s).\",\"policy_sha256\":\"7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2\"}",
+        "wall_s": 11.518
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"decision\":\"agree\",\"reason\":\"Raising kd from 25 to 30 gained four goal-change episodes (2, 10, 19, and 26) with zero losses on the paired screen, satisfying the acceptance rule. The stationary control still passed. Of 30 episodes, 28 passed. After the goal change, case 15 missed only the speed limit (0.0843 m/s), and case 20 exceeded both limits (0.0447 m and 0.1164 m/s).\",\"policy_sha256\":\"7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2\"}",
+        "wall_s": 74.009
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "author": {
+          "decision": "revise",
+          "reason": "The initial screen confirms a speed-only miss after a goal change. Reviewer cases 10, 15, and 19 also pass the first hold, but each exceeds both limits on the second. They support the broader concern about settling without confirming another speed-only miss. I would raise kd from 25 to 30 to command earlier braking as the slider approaches the changed goal. Keeping kp and ki preserves the stationary force response at zero velocity. The risk is that earlier braking could slow an already well-damped approach enough to miss the position limit. The reported maxima do not distinguish overshoot from lag, so the change needs replay on both failing and passing cases.",
+          "policy": {
+            "kp": 120,
+            "kd": 30,
+            "ki": 5,
+            "feedforward": 1.014
+          }
+        },
+        "policy_sha256": "7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0036334148398914326,
+                "max_relative_speed": 0.00015349809997314672
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004007130673162531,
+                "max_relative_speed": 0.00015895210893567563
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018002742239589785,
+                "max_relative_speed": 9.432528287449052e-05
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005877500055802497,
+                "max_relative_speed": 0.00012283408328876604
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.009075543169593024,
+                "max_relative_speed": 0.0002799199310148084
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0037183312324666888,
+                "max_relative_speed": 0.00015605433058473082
+              },
+              {
+                "max_error_m": 0.005234816511592827,
+                "max_relative_speed": 0.003407926436058033
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004056216805559291,
+                "max_relative_speed": 0.00022075573791836386
+              },
+              {
+                "max_error_m": 0.004389288484953182,
+                "max_relative_speed": 0.014524752008753727
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0019095743353825115,
+                "max_relative_speed": 0.00043993734368917613
+              },
+              {
+                "max_error_m": 0.015244150805972235,
+                "max_relative_speed": 0.002300765488574542
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00569457227600585,
+                "max_relative_speed": 0.0035878565464015394
+              },
+              {
+                "max_error_m": 0.01155493566225631,
+                "max_relative_speed": 0.05892580678465573
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008985793795212554,
+                "max_relative_speed": 0.003153020526354191
+              },
+              {
+                "max_error_m": 0.00469413459494567,
+                "max_relative_speed": 0.05904231675035671
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006195799006645766,
+                "max_relative_speed": 0.0015910080426903876
+              },
+              {
+                "max_error_m": 0.013176193260782457,
+                "max_relative_speed": 0.00776100818834428
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0045188525744127425,
+                "max_relative_speed": 0.00028875219961766265
+              },
+              {
+                "max_error_m": 0.0015020954488172615,
+                "max_relative_speed": 0.011089947153854161
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00886336690656096,
+                "max_relative_speed": 0.0034796473930895203
+              },
+              {
+                "max_error_m": 0.00611137249909493,
+                "max_relative_speed": 0.020263887892568572
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0026254536902694105,
+                "max_relative_speed": 0.002819858400669338
+              },
+              {
+                "max_error_m": 0.003998971230270207,
+                "max_relative_speed": 0.0008911916312660143
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0019774990432599167,
+                "max_relative_speed": 0.002549672143371211
+              },
+              {
+                "max_error_m": 0.01132486286542004,
+                "max_relative_speed": 0.026293501981901363
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.01891913621772434,
+                "max_relative_speed": 0.009951338215342172
+              },
+              {
+                "max_error_m": 0.032873382907536476,
+                "max_relative_speed": 0.08426748409918836
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0023535910952367503,
+                "max_relative_speed": 0.0006966181330807007
+              },
+              {
+                "max_error_m": 0.0026097363378922633,
+                "max_relative_speed": 0.0034863904266303715
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008651712665134087,
+                "max_relative_speed": 0.0010248536509776553
+              },
+              {
+                "max_error_m": 0.011282970888163428,
+                "max_relative_speed": 0.029156226751770733
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003668216934621483,
+                "max_relative_speed": 0.0001232670174800811
+              },
+              {
+                "max_error_m": 0.003876311367274569,
+                "max_relative_speed": 0.0007898802568623138
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00995386686670417,
+                "max_relative_speed": 0.0021488017743245685
+              },
+              {
+                "max_error_m": 0.029542617639569866,
+                "max_relative_speed": 0.06699927157237841
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.006098168423827309,
+                "max_relative_speed": 0.0003276857440974874
+              },
+              {
+                "max_error_m": 0.04466046453453791,
+                "max_relative_speed": 0.1163794575330277
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004444648965680264,
+                "max_relative_speed": 0.002925867785358476
+              },
+              {
+                "max_error_m": 0.00951275666117254,
+                "max_relative_speed": 0.03249298421427742
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.010762125219609663,
+                "max_relative_speed": 0.0011768075500085994
+              },
+              {
+                "max_error_m": 0.010448863324248613,
+                "max_relative_speed": 0.011810342887312204
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.007358445003774113,
+                "max_relative_speed": 0.0003572475878774961
+              },
+              {
+                "max_error_m": 0.009880145942302606,
+                "max_relative_speed": 0.0020280209472902273
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.011116375442792792,
+                "max_relative_speed": 0.0003941955414227894
+              },
+              {
+                "max_error_m": 0.007535692604020043,
+                "max_relative_speed": 0.0009810117331497837
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.009373031808141648,
+                "max_relative_speed": 0.0022492549264361656
+              },
+              {
+                "max_error_m": 0.007983097101429092,
+                "max_relative_speed": 0.07435794006034452
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.012548435728615422,
+                "max_relative_speed": 0.0004029813975813363
+              },
+              {
+                "max_error_m": 0.028741018967016016,
+                "max_relative_speed": 0.07000796096170507
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004290188688273272,
+                "max_relative_speed": 0.00235443120776523
+              },
+              {
+                "max_error_m": 0.013924652527938886,
+                "max_relative_speed": 0.01631710360028316
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005511557751461729,
+                "max_relative_speed": 0.002868333175067785
+              },
+              {
+                "max_error_m": 0.0071444777313313165,
+                "max_relative_speed": 0.012825743895073244
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005558954136054317,
+                "max_relative_speed": 0.00027214101948593527
+              },
+              {
+                "max_error_m": 0.006473690435813224,
+                "max_relative_speed": 0.0345280738322259
+              }
+            ]
+          }
+        ],
+        "gains": [
+          "development_step_change/2",
+          "development_step_change/10",
+          "development_step_change/19",
+          "development_step_change/26"
+        ],
+        "losses": [],
+        "reviewer": {
+          "decision": "agree",
+          "reason": "Raising kd from 25 to 30 gained four goal-change episodes (2, 10, 19, and 26) with zero losses on the paired screen, meeting the acceptance rule. The stationary control still passed. Of 30 episodes, 28 passed. Case 15 still exceeded the speed limit after the goal change (0.0843 m/s), and case 20 still exceeded both limits (0.0447 m and 0.1164 m/s).",
+          "policy_sha256": "7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2"
+        },
+        "author_signoff": {
+          "decision": "agree",
+          "reason": "Raising kd from 25 to 30 gained four goal-change episodes (2, 10, 19, and 26) with zero losses on the paired screen, satisfying the acceptance rule. The stationary control still passed. Of 30 episodes, 28 passed. After the goal change, case 15 missed only the speed limit (0.0843 m/s), and case 20 exceeded both limits (0.0447 m and 0.1164 m/s).",
+          "policy_sha256": "7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2"
+        }
+      }
+    ],
+    "consensus": true,
+    "max_rounds": 2,
+    "probe_checks": {
+      "goal_change": [
+        {
+          "case": "development_step_change/10",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00580682606680994,
+              "max_relative_speed": 0.0003975770709529632
+            },
+            {
+              "max_error_m": 0.038706147398735916,
+              "max_relative_speed": 0.17988438634746914
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/11",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004482245163900396,
+              "max_relative_speed": 0.0001878689275779114
+            },
+            {
+              "max_error_m": 0.001221064590056739,
+              "max_relative_speed": 0.0013333974321289817
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/12",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.008555652151342052,
+              "max_relative_speed": 0.00035741822016914585
+            },
+            {
+              "max_error_m": 0.006650442788349427,
+              "max_relative_speed": 0.002508501418592975
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/13",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.002360908004541359,
+              "max_relative_speed": 0.0003805701392547353
+            },
+            {
+              "max_error_m": 0.003953393203179231,
+              "max_relative_speed": 0.00029312744104192554
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/14",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.001970968175897014,
+              "max_relative_speed": 0.0005910108486542058
+            },
+            {
+              "max_error_m": 0.01240172379208572,
+              "max_relative_speed": 0.009682239494580627
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/15",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.014967542589003116,
+              "max_relative_speed": 0.04270173049121541
+            },
+            {
+              "max_error_m": 0.10687742594971192,
+              "max_relative_speed": 0.3202000891142785
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/16",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.002133884576795116,
+              "max_relative_speed": 7.802643701878123e-05
+            },
+            {
+              "max_error_m": 0.002617321001991986,
+              "max_relative_speed": 0.00045387585118066156
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/17",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.008378710642362947,
+              "max_relative_speed": 0.00038758899109538796
+            },
+            {
+              "max_error_m": 0.015504605746808326,
+              "max_relative_speed": 0.020877956613879724
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/18",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0036502311670386016,
+              "max_relative_speed": 0.00014850694983287827
+            },
+            {
+              "max_error_m": 0.0038807070345657285,
+              "max_relative_speed": 9.916900564754414e-05
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/19",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.009415157760733874,
+              "max_relative_speed": 0.0012671862913178817
+            },
+            {
+              "max_error_m": 0.12045362225194622,
+              "max_relative_speed": 0.3665145334960372
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/20",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.005746447108670714,
+              "max_relative_speed": 0.00024776809338705416
+            },
+            {
+              "max_error_m": 0.12531948714679778,
+              "max_relative_speed": 0.3621585048832073
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/21",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0040972168808664205,
+              "max_relative_speed": 0.00045744826544217334
+            },
+            {
+              "max_error_m": 0.011046926936949147,
+              "max_relative_speed": 0.012200487512866141
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/22",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.009722999424689016,
+              "max_relative_speed": 0.001415828605342001
+            },
+            {
+              "max_error_m": 0.016555004598878386,
+              "max_relative_speed": 0.06136499060054001
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/23",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.007081910038575193,
+              "max_relative_speed": 0.00021199050982993154
+            },
+            {
+              "max_error_m": 0.010449915044497838,
+              "max_relative_speed": 0.009816294656730886
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/24",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.01070731166251248,
+              "max_relative_speed": 0.0006051574805953842
+            },
+            {
+              "max_error_m": 0.007471078723519805,
+              "max_relative_speed": 0.0009276986020949327
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/25",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.00913201641420296,
+              "max_relative_speed": 0.0003251079176483435
+            },
+            {
+              "max_error_m": 0.006619213128195079,
+              "max_relative_speed": 0.009282439550683965
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/26",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.011463095985760492,
+              "max_relative_speed": 0.0007511868764593109
+            },
+            {
+              "max_error_m": 0.12549325098817543,
+              "max_relative_speed": 0.42709722993711996
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/27",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0038708639009243967,
+              "max_relative_speed": 0.00075812290855222
+            },
+            {
+              "max_error_m": 0.015309854052992079,
+              "max_relative_speed": 0.012629231115155976
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/28",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005265701628778786,
+              "max_relative_speed": 0.0005283443988206146
+            },
+            {
+              "max_error_m": 0.00750810694277863,
+              "max_relative_speed": 0.0040558724755915
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/29",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005398994531297713,
+              "max_relative_speed": 0.00024310122371775552
+            },
+            {
+              "max_error_m": 0.01208345507071692,
+              "max_relative_speed": 0.029390861606482927
+            }
+          ]
+        }
+      ]
+    },
+    "selection": "accepted_after_screen",
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "3eb9475c2ba92452ad14fff9453bd7c2d36320e7596861690ad35c5da3ce2a1e",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 10.543,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "55a058591ccc88265389754f57438c6e01ebfb64103a53527657bdd0f0960caf",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 17.882,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "4ab6168b1a39b7d96a96e9208223a878fb209a1f366e5f9cc3bb7a1ff3571338",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 11.518,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "1545c38319f6650aed064117d936960f6ad87aa59f3968e0cf8284a1e58ac439",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 74.009,
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "replicate": 0,
+    "arm": "carbon",
+    "incumbent": {
+      "kp": 120,
+      "kd": 25,
+      "ki": 5,
+      "feedforward": 1.014
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 25,
+      "ki": 5,
+      "feedforward": 1.014
+    },
+    "calls": [
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "{\"decision\":\"goal_change\",\"reason\":\"On additional goal-change development seeds, the policy will fail the second segment after a transition due to actuator saturation and aggressive stiffness/damping causing lingering velocity overshoot or chatter where max_relative_speed exceeds the 0.08 m/s threshold in the final 0.20 s window (even while position error remains below 0.035 m, as seen in development_step_change/2), whereas tight steady-state settling and bias rejection on single-segment stationary holds (like development/0, where max_error_m < 0.004 m and max_relative_speed < 0.001 m/s) must be preserved.\"}\n",
+        "wall_s": 14.704
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"The measurements support a transition-settling concern. Case /2 missed only the speed limit, while /10, /15 and /19 missed both limits on the second segment. The window maxima cannot distinguish slow approach from overshoot or establish chatter. I would lower kd from 25 to 22 to test for slow approach. On a stationary step, this lets the controller maintain drive until closer to the goal and can shorten an overdamped approach. Keeping kp and ki preserves the position and bias-rejection gains. The main risk is later braking on heavier moves, which could push a currently passing segment above the speed limit. The revised gains have not been measured.\",\n  \"policy\": {\"kp\": 120, \"kd\": 22, \"ki\": 5, \"feedforward\": 1.014}\n}",
+        "wall_s": 18.43
+      },
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "{\"decision\":\"challenge\",\"reason\":\"Lowering kd from 25 to 22 failed the eligibility rule (`eligible: false`), achieving zero `gained_cases` while regressing on three previously passing cases (`development_step_change/17`, `/22`, and `/29`, dropping total score from 24/30 to 21/30). Furthermore, the candidate policy severely degraded the existing failing step-change transitions\u2014for example, second-segment `max_error_m` and `max_relative_speed` worsened in `/2` (0.024 m / 0.089 m/s to 0.039 m / 0.223 m/s), `/10` (0.039 m / 0.180 m/s to 0.079 m / 0.435 m/s), and `/15` (where even segment 1 relative speed regressed above the 0.08 m/s limit to 0.124 m/s). This refutes the overdamped slow-approach hypothesis and confirms that insufficiently braked momentum and saturation-induced overshoot under kp=120 are driving the transition failures; reducing kp (so braking begins earlier within the +/-6 N actuator limit) or increasing damping relative to stiffness is needed instead.\",\"policy_sha256\":\"cf4dd9f1360e03da9f6afde81c4f8e61328198508c181825b535e6f2f25bc03a\"}\n",
+        "wall_s": 12.046
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"Lowering kd from 25 to 22 lost three passing cases and gained none. On the second segment of /10, peak relative speed rose from 0.180 to 0.435 m/s and peak error roughly doubled. That supports testing stronger braking, though the unsigned maxima cannot establish overshoot or chatter. I would raise kd to 30 and keep the other frozen coefficients. On a stationary step, the stronger velocity term brings the command out of forward saturation earlier as the axis approaches the goal. The risk is that lighter moves brake too early and miss the position limit in the final window. This revision has not been measured.\",\n  \"policy\": {\"kp\": 120, \"kd\": 30, \"ki\": 5, \"feedforward\": 1.014}\n}",
+        "wall_s": 16.321
+      },
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "{\"decision\":\"challenge\",\"reason\":\"Raising kd to the 30 ceiling improved score from 24/30 to 28/30 with zero losses, confirming that earlier braking helps, but kd is now maxed out while kp=120 still leaves two step-change failures (`development_step_change/15` at 0.084 m/s relative speed and `development_step_change/20` at 0.045 m error and 0.116 m/s relative speed). Because `kp*(goal-x)` stays huge until very close to the goal under the +/-6 N saturation limit, even kd=30 cannot initiate braking early enough on the heaviest/largest transitions; lowering kp (e.g., to ~60-85 while keeping kd near 25-30 and ki ~5-8 so steady-state bias error under 0.65 N stays well below 0.035 m) will further increase the effective damping-to-stiffness ratio and extend the braking zone to resolve the remaining two transition failures without sacrificing single-segment holds.\",\"policy_sha256\":\"7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2\"}\n",
+        "wall_s": 16.564
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "author": {
+          "decision": "revise",
+          "reason": "The measurements support a transition-settling concern. Case /2 missed only the speed limit, while /10, /15 and /19 missed both limits on the second segment. The window maxima cannot distinguish slow approach from overshoot or establish chatter. I would lower kd from 25 to 22 to test for slow approach. On a stationary step, this lets the controller maintain drive until closer to the goal and can shorten an overdamped approach. Keeping kp and ki preserves the position and bias-rejection gains. The main risk is later braking on heavier moves, which could push a currently passing segment above the speed limit. The revised gains have not been measured.",
+          "policy": {
+            "kp": 120,
+            "kd": 22,
+            "ki": 5,
+            "feedforward": 1.014
+          }
+        },
+        "policy_sha256": "cf4dd9f1360e03da9f6afde81c4f8e61328198508c181825b535e6f2f25bc03a",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003372136690975554,
+                "max_relative_speed": 0.0001589226822084191
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003888997961965941,
+                "max_relative_speed": 0.00016321327364903146
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.001465939563049964,
+                "max_relative_speed": 0.00021474915661063505
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005057385428380836,
+                "max_relative_speed": 0.0002120778934580056
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008186968088614596,
+                "max_relative_speed": 0.00034366187437548504
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003436518724348359,
+                "max_relative_speed": 0.00018864764146593266
+              },
+              {
+                "max_error_m": 0.004633206638425253,
+                "max_relative_speed": 0.008984419987791214
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003979057920634865,
+                "max_relative_speed": 0.00016428118455496642
+              },
+              {
+                "max_error_m": 0.004571607958957594,
+                "max_relative_speed": 0.0015102346919877848
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0013456084306113926,
+                "max_relative_speed": 0.0033689748427556884
+              },
+              {
+                "max_error_m": 0.03883847891996814,
+                "max_relative_speed": 0.22278458495692496
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005170690499183134,
+                "max_relative_speed": 0.00020739593320471283
+              },
+              {
+                "max_error_m": 0.017880120123189017,
+                "max_relative_speed": 0.02501050930778253
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008375812581969979,
+                "max_relative_speed": 0.00034511406452738554
+              },
+              {
+                "max_error_m": 0.01685096950805457,
+                "max_relative_speed": 0.07323624204681635
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.005442041509968083,
+                "max_relative_speed": 0.00014704837927938865
+              },
+              {
+                "max_error_m": 0.07917010239644358,
+                "max_relative_speed": 0.43459154192967003
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004454580875792401,
+                "max_relative_speed": 0.0001857519061041404
+              },
+              {
+                "max_error_m": 0.001121839722676225,
+                "max_relative_speed": 0.0016052861730336567
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00811133607705995,
+                "max_relative_speed": 0.0002684738533336471
+              },
+              {
+                "max_error_m": 0.006638168872651705,
+                "max_relative_speed": 0.004282167645418892
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0021631346593502395,
+                "max_relative_speed": 8.847499678131039e-05
+              },
+              {
+                "max_error_m": 0.003953325746014427,
+                "max_relative_speed": 0.00017249953717804952
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0020263528088094083,
+                "max_relative_speed": 0.00016038642212925835
+              },
+              {
+                "max_error_m": 0.012364272885066592,
+                "max_relative_speed": 0.003031643706680224
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.010169054191940132,
+                "max_relative_speed": 0.12354397565893861
+              },
+              {
+                "max_error_m": 0.1544672776228313,
+                "max_relative_speed": 0.4585578223722534
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.001974120571533426,
+                "max_relative_speed": 8.471132398690692e-05
+              },
+              {
+                "max_error_m": 0.0025178532475397,
+                "max_relative_speed": 0.00022150536639120745
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.008125783009637576,
+                "max_relative_speed": 0.0003100714816544696
+              },
+              {
+                "max_error_m": 0.020911282180004268,
+                "max_relative_speed": 0.09741848250506424
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003632930719010801,
+                "max_relative_speed": 0.00015148834013839165
+              },
+              {
+                "max_error_m": 0.00386825592324339,
+                "max_relative_speed": 0.00015096959968794504
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.008481356436503353,
+                "max_relative_speed": 0.0032684388077077026
+              },
+              {
+                "max_error_m": 0.18294701255169118,
+                "max_relative_speed": 0.55701818292503
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0056051925183714406,
+                "max_relative_speed": 0.001854975117726633
+              },
+              {
+                "max_error_m": 0.1804978623300806,
+                "max_relative_speed": 0.5044134337494355
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038121727489652184,
+                "max_relative_speed": 0.0001389337644527148
+              },
+              {
+                "max_error_m": 0.011084889156985245,
+                "max_relative_speed": 0.0031026193806255333
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.009018221738593483,
+                "max_relative_speed": 0.010506618456210672
+              },
+              {
+                "max_error_m": 0.026242320605075503,
+                "max_relative_speed": 0.16749596790298643
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0069522700578048945,
+                "max_relative_speed": 0.0003293300955433102
+              },
+              {
+                "max_error_m": 0.009250333402064105,
+                "max_relative_speed": 0.017554196521329526
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.010309105420677553,
+                "max_relative_speed": 0.0005481208174462712
+              },
+              {
+                "max_error_m": 0.007170667990942309,
+                "max_relative_speed": 0.00034416159851300115
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008890260054531165,
+                "max_relative_speed": 0.0004018449180960832
+              },
+              {
+                "max_error_m": 0.015189724804433345,
+                "max_relative_speed": 0.07656360178035088
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.010345907073634758,
+                "max_relative_speed": 0.008054805817452217
+              },
+              {
+                "max_error_m": 0.21054145934917926,
+                "max_relative_speed": 0.6789460724682196
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00335666222719396,
+                "max_relative_speed": 0.0006661521175142425
+              },
+              {
+                "max_error_m": 0.01560638100428487,
+                "max_relative_speed": 0.04854973287675322
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005075001571892855,
+                "max_relative_speed": 0.00019019750738470692
+              },
+              {
+                "max_error_m": 0.007360125525164693,
+                "max_relative_speed": 0.0009564109641172232
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.005268339581557494,
+                "max_relative_speed": 0.00021010958186523705
+              },
+              {
+                "max_error_m": 0.020339108081994205,
+                "max_relative_speed": 0.13032872856613478
+              }
+            ]
+          }
+        ],
+        "gains": [],
+        "losses": [
+          "development_step_change/17",
+          "development_step_change/22",
+          "development_step_change/29"
+        ],
+        "reviewer": {
+          "decision": "challenge",
+          "reason": "Lowering kd from 25 to 22 failed the eligibility rule (`eligible: false`), achieving zero `gained_cases` while regressing on three previously passing cases (`development_step_change/17`, `/22`, and `/29`, dropping total score from 24/30 to 21/30). Furthermore, the candidate policy severely degraded the existing failing step-change transitions\u2014for example, second-segment `max_error_m` and `max_relative_speed` worsened in `/2` (0.024 m / 0.089 m/s to 0.039 m / 0.223 m/s), `/10` (0.039 m / 0.180 m/s to 0.079 m / 0.435 m/s), and `/15` (where even segment 1 relative speed regressed above the 0.08 m/s limit to 0.124 m/s). This refutes the overdamped slow-approach hypothesis and confirms that insufficiently braked momentum and saturation-induced overshoot under kp=120 are driving the transition failures; reducing kp (so braking begins earlier within the +/-6 N actuator limit) or increasing damping relative to stiffness is needed instead.",
+          "policy_sha256": "cf4dd9f1360e03da9f6afde81c4f8e61328198508c181825b535e6f2f25bc03a"
+        }
+      },
+      {
+        "round": 2,
+        "author": {
+          "decision": "revise",
+          "reason": "Lowering kd from 25 to 22 lost three passing cases and gained none. On the second segment of /10, peak relative speed rose from 0.180 to 0.435 m/s and peak error roughly doubled. That supports testing stronger braking, though the unsigned maxima cannot establish overshoot or chatter. I would raise kd to 30 and keep the other frozen coefficients. On a stationary step, the stronger velocity term brings the command out of forward saturation earlier as the axis approaches the goal. The risk is that lighter moves brake too early and miss the position limit in the final window. This revision has not been measured.",
+          "policy": {
+            "kp": 120,
+            "kd": 30,
+            "ki": 5,
+            "feedforward": 1.014
+          }
+        },
+        "policy_sha256": "7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0036334148398914326,
+                "max_relative_speed": 0.00015349809997314672
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004007130673162531,
+                "max_relative_speed": 0.00015895210893567563
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018002742239589785,
+                "max_relative_speed": 9.432528287449052e-05
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005877500055802497,
+                "max_relative_speed": 0.00012283408328876604
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.009075543169593024,
+                "max_relative_speed": 0.0002799199310148084
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0037183312324666888,
+                "max_relative_speed": 0.00015605433058473082
+              },
+              {
+                "max_error_m": 0.005234816511592827,
+                "max_relative_speed": 0.003407926436058033
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004056216805559291,
+                "max_relative_speed": 0.00022075573791836386
+              },
+              {
+                "max_error_m": 0.004389288484953182,
+                "max_relative_speed": 0.014524752008753727
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0019095743353825115,
+                "max_relative_speed": 0.00043993734368917613
+              },
+              {
+                "max_error_m": 0.015244150805972235,
+                "max_relative_speed": 0.002300765488574542
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00569457227600585,
+                "max_relative_speed": 0.0035878565464015394
+              },
+              {
+                "max_error_m": 0.01155493566225631,
+                "max_relative_speed": 0.05892580678465573
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008985793795212554,
+                "max_relative_speed": 0.003153020526354191
+              },
+              {
+                "max_error_m": 0.00469413459494567,
+                "max_relative_speed": 0.05904231675035671
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006195799006645766,
+                "max_relative_speed": 0.0015910080426903876
+              },
+              {
+                "max_error_m": 0.013176193260782457,
+                "max_relative_speed": 0.00776100818834428
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0045188525744127425,
+                "max_relative_speed": 0.00028875219961766265
+              },
+              {
+                "max_error_m": 0.0015020954488172615,
+                "max_relative_speed": 0.011089947153854161
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00886336690656096,
+                "max_relative_speed": 0.0034796473930895203
+              },
+              {
+                "max_error_m": 0.00611137249909493,
+                "max_relative_speed": 0.020263887892568572
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0026254536902694105,
+                "max_relative_speed": 0.002819858400669338
+              },
+              {
+                "max_error_m": 0.003998971230270207,
+                "max_relative_speed": 0.0008911916312660143
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0019774990432599167,
+                "max_relative_speed": 0.002549672143371211
+              },
+              {
+                "max_error_m": 0.01132486286542004,
+                "max_relative_speed": 0.026293501981901363
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.01891913621772434,
+                "max_relative_speed": 0.009951338215342172
+              },
+              {
+                "max_error_m": 0.032873382907536476,
+                "max_relative_speed": 0.08426748409918836
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0023535910952367503,
+                "max_relative_speed": 0.0006966181330807007
+              },
+              {
+                "max_error_m": 0.0026097363378922633,
+                "max_relative_speed": 0.0034863904266303715
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.008651712665134087,
+                "max_relative_speed": 0.0010248536509776553
+              },
+              {
+                "max_error_m": 0.011282970888163428,
+                "max_relative_speed": 0.029156226751770733
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003668216934621483,
+                "max_relative_speed": 0.0001232670174800811
+              },
+              {
+                "max_error_m": 0.003876311367274569,
+                "max_relative_speed": 0.0007898802568623138
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00995386686670417,
+                "max_relative_speed": 0.0021488017743245685
+              },
+              {
+                "max_error_m": 0.029542617639569866,
+                "max_relative_speed": 0.06699927157237841
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.006098168423827309,
+                "max_relative_speed": 0.0003276857440974874
+              },
+              {
+                "max_error_m": 0.04466046453453791,
+                "max_relative_speed": 0.1163794575330277
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004444648965680264,
+                "max_relative_speed": 0.002925867785358476
+              },
+              {
+                "max_error_m": 0.00951275666117254,
+                "max_relative_speed": 0.03249298421427742
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.010762125219609663,
+                "max_relative_speed": 0.0011768075500085994
+              },
+              {
+                "max_error_m": 0.010448863324248613,
+                "max_relative_speed": 0.011810342887312204
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.007358445003774113,
+                "max_relative_speed": 0.0003572475878774961
+              },
+              {
+                "max_error_m": 0.009880145942302606,
+                "max_relative_speed": 0.0020280209472902273
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.011116375442792792,
+                "max_relative_speed": 0.0003941955414227894
+              },
+              {
+                "max_error_m": 0.007535692604020043,
+                "max_relative_speed": 0.0009810117331497837
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.009373031808141648,
+                "max_relative_speed": 0.0022492549264361656
+              },
+              {
+                "max_error_m": 0.007983097101429092,
+                "max_relative_speed": 0.07435794006034452
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.012548435728615422,
+                "max_relative_speed": 0.0004029813975813363
+              },
+              {
+                "max_error_m": 0.028741018967016016,
+                "max_relative_speed": 0.07000796096170507
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004290188688273272,
+                "max_relative_speed": 0.00235443120776523
+              },
+              {
+                "max_error_m": 0.013924652527938886,
+                "max_relative_speed": 0.01631710360028316
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005511557751461729,
+                "max_relative_speed": 0.002868333175067785
+              },
+              {
+                "max_error_m": 0.0071444777313313165,
+                "max_relative_speed": 0.012825743895073244
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005558954136054317,
+                "max_relative_speed": 0.00027214101948593527
+              },
+              {
+                "max_error_m": 0.006473690435813224,
+                "max_relative_speed": 0.0345280738322259
+              }
+            ]
+          }
+        ],
+        "gains": [
+          "development_step_change/2",
+          "development_step_change/10",
+          "development_step_change/19",
+          "development_step_change/26"
+        ],
+        "losses": [],
+        "reviewer": {
+          "decision": "challenge",
+          "reason": "Raising kd to the 30 ceiling improved score from 24/30 to 28/30 with zero losses, confirming that earlier braking helps, but kd is now maxed out while kp=120 still leaves two step-change failures (`development_step_change/15` at 0.084 m/s relative speed and `development_step_change/20` at 0.045 m error and 0.116 m/s relative speed). Because `kp*(goal-x)` stays huge until very close to the goal under the +/-6 N saturation limit, even kd=30 cannot initiate braking early enough on the heaviest/largest transitions; lowering kp (e.g., to ~60-85 while keeping kd near 25-30 and ki ~5-8 so steady-state bias error under 0.65 N stays well below 0.035 m) will further increase the effective damping-to-stiffness ratio and extend the braking zone to resolve the remaining two transition failures without sacrificing single-segment holds.",
+          "policy_sha256": "7135715710f773e6f19733c85223493935f6161c625466dc014de900bcedf0c2"
+        }
+      }
+    ],
+    "consensus": false,
+    "max_rounds": 2,
+    "probe_checks": {
+      "goal_change": [
+        {
+          "case": "development_step_change/10",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00580682606680994,
+              "max_relative_speed": 0.0003975770709529632
+            },
+            {
+              "max_error_m": 0.038706147398735916,
+              "max_relative_speed": 0.17988438634746914
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/11",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004482245163900396,
+              "max_relative_speed": 0.0001878689275779114
+            },
+            {
+              "max_error_m": 0.001221064590056739,
+              "max_relative_speed": 0.0013333974321289817
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/12",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.008555652151342052,
+              "max_relative_speed": 0.00035741822016914585
+            },
+            {
+              "max_error_m": 0.006650442788349427,
+              "max_relative_speed": 0.002508501418592975
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/13",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.002360908004541359,
+              "max_relative_speed": 0.0003805701392547353
+            },
+            {
+              "max_error_m": 0.003953393203179231,
+              "max_relative_speed": 0.00029312744104192554
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/14",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.001970968175897014,
+              "max_relative_speed": 0.0005910108486542058
+            },
+            {
+              "max_error_m": 0.01240172379208572,
+              "max_relative_speed": 0.009682239494580627
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/15",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.014967542589003116,
+              "max_relative_speed": 0.04270173049121541
+            },
+            {
+              "max_error_m": 0.10687742594971192,
+              "max_relative_speed": 0.3202000891142785
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/16",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.002133884576795116,
+              "max_relative_speed": 7.802643701878123e-05
+            },
+            {
+              "max_error_m": 0.002617321001991986,
+              "max_relative_speed": 0.00045387585118066156
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/17",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.008378710642362947,
+              "max_relative_speed": 0.00038758899109538796
+            },
+            {
+              "max_error_m": 0.015504605746808326,
+              "max_relative_speed": 0.020877956613879724
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/18",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0036502311670386016,
+              "max_relative_speed": 0.00014850694983287827
+            },
+            {
+              "max_error_m": 0.0038807070345657285,
+              "max_relative_speed": 9.916900564754414e-05
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/19",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.009415157760733874,
+              "max_relative_speed": 0.0012671862913178817
+            },
+            {
+              "max_error_m": 0.12045362225194622,
+              "max_relative_speed": 0.3665145334960372
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/20",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.005746447108670714,
+              "max_relative_speed": 0.00024776809338705416
+            },
+            {
+              "max_error_m": 0.12531948714679778,
+              "max_relative_speed": 0.3621585048832073
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/21",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0040972168808664205,
+              "max_relative_speed": 0.00045744826544217334
+            },
+            {
+              "max_error_m": 0.011046926936949147,
+              "max_relative_speed": 0.012200487512866141
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/22",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.009722999424689016,
+              "max_relative_speed": 0.001415828605342001
+            },
+            {
+              "max_error_m": 0.016555004598878386,
+              "max_relative_speed": 0.06136499060054001
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/23",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.007081910038575193,
+              "max_relative_speed": 0.00021199050982993154
+            },
+            {
+              "max_error_m": 0.010449915044497838,
+              "max_relative_speed": 0.009816294656730886
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/24",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.01070731166251248,
+              "max_relative_speed": 0.0006051574805953842
+            },
+            {
+              "max_error_m": 0.007471078723519805,
+              "max_relative_speed": 0.0009276986020949327
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/25",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.00913201641420296,
+              "max_relative_speed": 0.0003251079176483435
+            },
+            {
+              "max_error_m": 0.006619213128195079,
+              "max_relative_speed": 0.009282439550683965
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/26",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.011463095985760492,
+              "max_relative_speed": 0.0007511868764593109
+            },
+            {
+              "max_error_m": 0.12549325098817543,
+              "max_relative_speed": 0.42709722993711996
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/27",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0038708639009243967,
+              "max_relative_speed": 0.00075812290855222
+            },
+            {
+              "max_error_m": 0.015309854052992079,
+              "max_relative_speed": 0.012629231115155976
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/28",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005265701628778786,
+              "max_relative_speed": 0.0005283443988206146
+            },
+            {
+              "max_error_m": 0.00750810694277863,
+              "max_relative_speed": 0.0040558724755915
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/29",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005398994531297713,
+              "max_relative_speed": 0.00024310122371775552
+            },
+            {
+              "max_error_m": 0.01208345507071692,
+              "max_relative_speed": 0.029390861606482927
+            }
+          ]
+        }
+      ]
+    },
+    "selection": "incumbent_unresolved",
+    "attempts": [
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "3eb9475c2ba92452ad14fff9453bd7c2d36320e7596861690ad35c5da3ce2a1e",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 14.704,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "c94df61ad14e0f9a836cf21242a6ce4805a6ed0a63d43511dafb37b1f3b0f831",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 18.43,
+        "status": "completed"
+      },
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "8d20f9bf33302a56fad65acc77d2f2280c3e448565c377e5fb5617d062839eef",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 12.046,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "5d591789000616a7fb75e8fa71edc5559184677ab2aa6560925bbae53977b561",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 16.321,
+        "status": "completed"
+      },
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "7f1a0802be5cc749a5fd178237e0b2b3db9ab21f378017ee88dca3b0d19d61e0",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 16.564,
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "79ea73c088d6b3272e22b62c36efc45fc46f11d706e41ebc55dab528af6d8c59",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 15.004,
+        "status": "completed"
+      }
+    ],
+    "replicate": 1,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"kp\":120,\"kd\":27,\"ki\":0,\"feedforward\":1.013}",
+        "wall_s": 15.004
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 0,
+      "feedforward": 1.013
+    },
+    "incumbent_checks": [
+      {
+        "case": "development/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0027498127069132826,
+            "max_relative_speed": 1.7531651144509342e-06
+          }
+        ]
+      },
+      {
+        "case": "development/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0038991840427460367,
+            "max_relative_speed": 7.228582495780366e-06
+          }
+        ]
+      },
+      {
+        "case": "development/2",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.006587153537347168,
+            "max_relative_speed": 5.1383603317498925e-05
+          }
+        ]
+      },
+      {
+        "case": "development/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0018130616264068527,
+            "max_relative_speed": 7.375700881455917e-05
+          }
+        ]
+      },
+      {
+        "case": "development/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.003902178673062153,
+            "max_relative_speed": 6.294827339503568e-05
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0027496883786990093,
+            "max_relative_speed": 3.241999754718337e-05
+          },
+          {
+            "max_error_m": 0.002723489005505529,
+            "max_relative_speed": 0.0028892193199988197
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.003893841316662869,
+            "max_relative_speed": 0.00012162477362462912
+          },
+          {
+            "max_error_m": 0.004751114318434966,
+            "max_relative_speed": 0.008073805454468163
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/2",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.006605633340393689,
+            "max_relative_speed": 0.001265992601940336
+          },
+          {
+            "max_error_m": 0.010672959864220162,
+            "max_relative_speed": 0.034004763182855495
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0020069394094272544,
+            "max_relative_speed": 0.0014933228031364936
+          },
+          {
+            "max_error_m": 0.004080539551997881,
+            "max_relative_speed": 0.03244142817625596
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0038718429518962367,
+            "max_relative_speed": 0.0013214011697366352
+          },
+          {
+            "max_error_m": 0.0077226846916268075,
+            "max_relative_speed": 0.027307574655823893
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "carbon",
+    "incumbent": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 0,
+      "feedforward": 1.013
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 0,
+      "feedforward": 1.013
+    },
+    "calls": [
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "```json\n{\"decision\": \"goal_change\", \"reason\": \"On multi-segment goal changes, actuator saturation at +/-6 N with high derivative damping (kd=27) and low mass (e.g., 0.7 kg) or large step transitions can cause sluggish slewing, discrete-time chattering at 100 Hz, or velocity/position overshoot that fails the <0.035 m error or <0.08 m/s relative speed qualification window on later segments, whereas single-segment stationary holds (like development/0 with ~0.0027 m steady-state error and near-zero relative speed) should remain passing and be preserved.\"}\n```\n",
+        "wall_s": 13.883
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"The frozen policy passed all 10 initial cases but only 16 of 20 goal-change cases. In all three reported failures, the first segment qualified and the second exceeded both limits. Those maxima establish a settling problem without identifying chatter or overshoot. I would lower kd from 27 to 21. When the actuator is below its force limit, this reduces braking as the slide moves toward a new goal and should shorten the overdamped approach on lighter axes. Keeping kp at 120 preserves the stationary force balance. The main risk is overshoot on heavier axes, which could cost a currently passing segment its speed margin. The revised gains have not been measured.\",\n  \"policy\": {\"kp\": 120, \"kd\": 21, \"ki\": 0, \"feedforward\": 1.013}\n}",
+        "wall_s": 16.312
+      },
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "{\"decision\":\"challenge\",\"reason\":\"Lowering kd from 27 to 21 produced zero gained cases and seven regressions on step-change cases (including development_step_change/2, 4, 10, 17, 22, 25, and 29), dropping overall paired-screen performance from 26/30 to 19/30 (`eligible: false`). A changed policy requires at least one gain and zero losses. Moreover, the regressions\u2014such as development_step_change/10 jumping from 0.0127 m / 0.0608 m/s to 0.0785 m / 0.4856 m/s and development_step_change/4 failing relative speed (0.0957 m/s) despite small position error (0.0092 m)\u2014indicate underdamped overshoot/oscillation under the 6 N actuator clip when reducing kd while keeping kp=120, rather than purely overdamped sluggishness. To reduce step-change overshoot and braking saturation without destabilizing heavier axes, kp must be reduced alongside or instead of lowering kd (or kd increased relative to kp).\",\"policy_sha256\":\"8a89b7f57e6a8506d60a475bf91a99b97fcdcc9b25bc636794e568aff7baae62\"}\n",
+        "wall_s": 16.088
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "author": {
+          "decision": "revise",
+          "reason": "The frozen policy passed all 10 initial cases but only 16 of 20 goal-change cases. In all three reported failures, the first segment qualified and the second exceeded both limits. Those maxima establish a settling problem without identifying chatter or overshoot. I would lower kd from 27 to 21. When the actuator is below its force limit, this reduces braking as the slide moves toward a new goal and should shorten the overdamped approach on lighter axes. Keeping kp at 120 preserves the stationary force balance. The main risk is overshoot on heavier axes, which could cost a currently passing segment its speed margin. The revised gains have not been measured.",
+          "policy": {
+            "kp": 120,
+            "kd": 21,
+            "ki": 0,
+            "feedforward": 1.013
+          }
+        },
+        "policy_sha256": "8a89b7f57e6a8506d60a475bf91a99b97fcdcc9b25bc636794e568aff7baae62",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0027502995126817793,
+                "max_relative_speed": 2.3339365128850537e-05
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038995215045598956,
+                "max_relative_speed": 2.907822905465326e-08
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006569041904244345,
+                "max_relative_speed": 0.0003873950015432464
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018033850533619954,
+                "max_relative_speed": 2.383192247169651e-08
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0039037299521466323,
+                "max_relative_speed": 3.202428678656615e-09
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0027674726037584894,
+                "max_relative_speed": 0.00035968648369197673
+              },
+              {
+                "max_error_m": 0.0029247544540525095,
+                "max_relative_speed": 0.008160458610498019
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038994797099430357,
+                "max_relative_speed": 2.604347157457002e-06
+              },
+              {
+                "max_error_m": 0.003946005743822831,
+                "max_relative_speed": 0.0007864490156045564
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.007488605249963579,
+                "max_relative_speed": 0.0055587480976264075
+              },
+              {
+                "max_error_m": 0.034552328250530284,
+                "max_relative_speed": 0.2549669946847701
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018033043419097806,
+                "max_relative_speed": 6.702219169406541e-06
+              },
+              {
+                "max_error_m": 0.0046997444500015894,
+                "max_relative_speed": 0.03389108724557489
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0039039589454193985,
+                "max_relative_speed": 7.809332261062907e-06
+              },
+              {
+                "max_error_m": 0.009202350870657855,
+                "max_relative_speed": 0.09572149002073883
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0033330626194354993,
+                "max_relative_speed": 0.000636217077475249
+              },
+              {
+                "max_error_m": 0.07853511033199351,
+                "max_relative_speed": 0.48561698500974115
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004610663734999147,
+                "max_relative_speed": 1.2507534618918946e-05
+              },
+              {
+                "max_error_m": 0.004641122704168977,
+                "max_relative_speed": 0.0016550579260413434
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004304964291107224,
+                "max_relative_speed": 0.0006130395352717677
+              },
+              {
+                "max_error_m": 0.00431512625358395,
+                "max_relative_speed": 0.004813786104853743
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004277701870328931,
+                "max_relative_speed": 7.5325634252704105e-06
+              },
+              {
+                "max_error_m": 0.004277700560268746,
+                "max_relative_speed": 5.413850129266699e-06
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005051457722480545,
+                "max_relative_speed": 4.076475584058998e-05
+              },
+              {
+                "max_error_m": 0.005005384158869908,
+                "max_relative_speed": 0.0018649167121008762
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.00930601597895967,
+                "max_relative_speed": 0.14162709614776806
+              },
+              {
+                "max_error_m": 0.15277628222919054,
+                "max_relative_speed": 0.47850293701401514
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0010688393999752344,
+                "max_relative_speed": 7.439486136340315e-06
+              },
+              {
+                "max_error_m": 0.001071542915168953,
+                "max_relative_speed": 0.00010924317512815479
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.005484332065900677,
+                "max_relative_speed": 0.0001993428121810133
+              },
+              {
+                "max_error_m": 0.01287678486393504,
+                "max_relative_speed": 0.12201421794157094
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003730990666774439,
+                "max_relative_speed": 2.1044264705950956e-07
+              },
+              {
+                "max_error_m": 0.0037307645572074288,
+                "max_relative_speed": 1.3735323366063862e-05
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0012320095003725902,
+                "max_relative_speed": 0.00694213602457348
+              },
+              {
+                "max_error_m": 0.18583289838379533,
+                "max_relative_speed": 0.5853683912499817
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.00537311386027473,
+                "max_relative_speed": 0.002740197429172766
+              },
+              {
+                "max_error_m": 0.18112072742959917,
+                "max_relative_speed": 0.5202902597335842
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.001481890903648475,
+                "max_relative_speed": 2.2964087630349587e-05
+              },
+              {
+                "max_error_m": 0.0014564408960212633,
+                "max_relative_speed": 0.0011867702815478833
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.007731732911922768,
+                "max_relative_speed": 0.01696669564949912
+              },
+              {
+                "max_error_m": 0.017616268125156584,
+                "max_relative_speed": 0.1952090882512327
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006237172392409056,
+                "max_relative_speed": 0.0006995178015699217
+              },
+              {
+                "max_error_m": 0.005732110478125808,
+                "max_relative_speed": 0.019414753221419303
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006415963511556609,
+                "max_relative_speed": 0.0015653148157784259
+              },
+              {
+                "max_error_m": 0.006341717167967004,
+                "max_relative_speed": 0.00081853773855274
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.00484073409842692,
+                "max_relative_speed": 2.3345770035729084e-05
+              },
+              {
+                "max_error_m": 0.00819009164786829,
+                "max_relative_speed": 0.10984668803930603
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0028125631372337315,
+                "max_relative_speed": 0.01367456913198855
+              },
+              {
+                "max_error_m": 0.21342841909406204,
+                "max_relative_speed": 0.7305598537633676
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006222589739662483,
+                "max_relative_speed": 0.0019291356895377461
+              },
+              {
+                "max_error_m": 0.0071348668585953685,
+                "max_relative_speed": 0.05744179622935872
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0036447970193601866,
+                "max_relative_speed": 4.353358122131138e-05
+              },
+              {
+                "max_error_m": 0.003632008431694332,
+                "max_relative_speed": 0.0005756335458980339
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.004382993594911021,
+                "max_relative_speed": 8.934927138325577e-05
+              },
+              {
+                "max_error_m": 0.012990089102243644,
+                "max_relative_speed": 0.1651870437981596
+              }
+            ]
+          }
+        ],
+        "gains": [],
+        "losses": [
+          "development_step_change/2",
+          "development_step_change/4",
+          "development_step_change/10",
+          "development_step_change/17",
+          "development_step_change/22",
+          "development_step_change/25",
+          "development_step_change/29"
+        ],
+        "reviewer": {
+          "decision": "challenge",
+          "reason": "Lowering kd from 27 to 21 produced zero gained cases and seven regressions on step-change cases (including development_step_change/2, 4, 10, 17, 22, 25, and 29), dropping overall paired-screen performance from 26/30 to 19/30 (`eligible: false`). A changed policy requires at least one gain and zero losses. Moreover, the regressions\u2014such as development_step_change/10 jumping from 0.0127 m / 0.0608 m/s to 0.0785 m / 0.4856 m/s and development_step_change/4 failing relative speed (0.0957 m/s) despite small position error (0.0092 m)\u2014indicate underdamped overshoot/oscillation under the 6 N actuator clip when reducing kd while keeping kp=120, rather than purely overdamped sluggishness. To reduce step-change overshoot and braking saturation without destabilizing heavier axes, kp must be reduced alongside or instead of lowering kd (or kd increased relative to kp).",
+          "policy_sha256": "8a89b7f57e6a8506d60a475bf91a99b97fcdcc9b25bc636794e568aff7baae62"
+        }
+      },
+      {
+        "round": 2
+      }
+    ],
+    "consensus": false,
+    "max_rounds": 2,
+    "probe_checks": {
+      "goal_change": [
+        {
+          "case": "development_step_change/10",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.003303687057024244,
+              "max_relative_speed": 0.00015390061775793639
+            },
+            {
+              "max_error_m": 0.012696313450835042,
+              "max_relative_speed": 0.060809234947619646
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/11",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004610560744190164,
+              "max_relative_speed": 5.128305605331073e-05
+            },
+            {
+              "max_error_m": 0.005251451595443379,
+              "max_relative_speed": 0.00438141164181117
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/12",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004320779140615756,
+              "max_relative_speed": 0.0009446739500269329
+            },
+            {
+              "max_error_m": 0.005226095893225055,
+              "max_relative_speed": 0.008321311149784152
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/13",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004449688997182956,
+              "max_relative_speed": 0.0010629630939828754
+            },
+            {
+              "max_error_m": 0.004319809051887751,
+              "max_relative_speed": 0.0004041206231904062
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/14",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005237514589201438,
+              "max_relative_speed": 0.0010776819877468407
+            },
+            {
+              "max_error_m": 0.004167706143296674,
+              "max_relative_speed": 0.015108316937173426
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/15",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0048243817824392314,
+              "max_relative_speed": 0.019217504202200773
+            },
+            {
+              "max_error_m": 0.055866923712923226,
+              "max_relative_speed": 0.1991869246172223
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/16",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0010733655694101791,
+              "max_relative_speed": 0.00021085123324086265
+            },
+            {
+              "max_error_m": 0.0010016253626626598,
+              "max_relative_speed": 0.0014411460566701349
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/17",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005480907148499684,
+              "max_relative_speed": 0.00020391211815391314
+            },
+            {
+              "max_error_m": 0.00543801225869553,
+              "max_relative_speed": 0.005313983856774376
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/18",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.003729205529388934,
+              "max_relative_speed": 2.9152267940453294e-05
+            },
+            {
+              "max_error_m": 0.003701081317389351,
+              "max_relative_speed": 0.00045495247551438547
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/19",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00028324565752300496,
+              "max_relative_speed": 0.0003625080679721436
+            },
+            {
+              "max_error_m": 0.060927645061664065,
+              "max_relative_speed": 0.21900721994199868
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/20",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0052498639924167595,
+              "max_relative_speed": 0.00034147968392651167
+            },
+            {
+              "max_error_m": 0.07065607942752082,
+              "max_relative_speed": 0.24110920819602752
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/21",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0016730865854787656,
+              "max_relative_speed": 0.001263353467439698
+            },
+            {
+              "max_error_m": 0.0020238334729742427,
+              "max_relative_speed": 0.01869647150001118
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/22",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.007462810990959814,
+              "max_relative_speed": 0.0017574831001508928
+            },
+            {
+              "max_error_m": 0.006733084310270981,
+              "max_relative_speed": 0.01993167614307775
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/23",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006194059008755911,
+              "max_relative_speed": 2.7028640513989828e-05
+            },
+            {
+              "max_error_m": 0.006776429726364579,
+              "max_relative_speed": 0.004965889343106359
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/24",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006418193861269642,
+              "max_relative_speed": 0.0001818253995902194
+            },
+            {
+              "max_error_m": 0.006439815008940166,
+              "max_relative_speed": 0.0002165902780382268
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/25",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.00481519423511409,
+              "max_relative_speed": 0.0008041050165377995
+            },
+            {
+              "max_error_m": 0.010894028312066211,
+              "max_relative_speed": 0.03984355192469803
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/26",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.003436930965190015,
+              "max_relative_speed": 0.0009090535331422617
+            },
+            {
+              "max_error_m": 0.055094853008877,
+              "max_relative_speed": 0.24518550324363447
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/27",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005935925283877394,
+              "max_relative_speed": 7.507998864213286e-05
+            },
+            {
+              "max_error_m": 0.005999363156587245,
+              "max_relative_speed": 0.0011139204343132388
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/28",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0037064534881154055,
+              "max_relative_speed": 0.0012956362585106896
+            },
+            {
+              "max_error_m": 0.0032505872935409087,
+              "max_relative_speed": 0.00690240014047643
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/29",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004381500223582804,
+              "max_relative_speed": 3.512122835500086e-05
+            },
+            {
+              "max_error_m": 0.004678237192467859,
+              "max_relative_speed": 0.005207661830637496
+            }
+          ]
+        }
+      ]
+    },
+    "selection": "incumbent_after_error",
+    "error": "codex exec timed out after 200s",
+    "attempts": [
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "d851dfd03b61a6a7f4019c7f4b30eb9d0a8406b03923c42d8a7462f039db37ea",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 13.883,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "39090fd27479451ef023f688dccab66fc70ccd6170605f6b7fe0e0371c8ffbca",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 16.312,
+        "status": "completed"
+      },
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "e008d9f21460bdbcfd17e43ac57c1feb8d4eab42fa860d243bffdec29d4ffa25",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 16.088,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "9a433659445347f588c9ea423d6a4b75e9d7ef0cbe3087006d231503e89925fe",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 200.11,
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "astra",
+    "incumbent": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 0,
+      "feedforward": 1.013
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 0,
+      "feedforward": 1.013
+    },
+    "calls": [],
+    "rounds": [],
+    "consensus": false,
+    "max_rounds": 2,
+    "probe_checks": {},
+    "selection": "incumbent_after_error",
+    "error": "codex exec timed out after 200s",
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "d851dfd03b61a6a7f4019c7f4b30eb9d0a8406b03923c42d8a7462f039db37ea",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 200.107,
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "79ea73c088d6b3272e22b62c36efc45fc46f11d706e41ebc55dab528af6d8c59",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 60.811,
+        "status": "completed"
+      }
+    ],
+    "replicate": 2,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"kp\":120,\"kd\":29,\"ki\":0,\"feedforward\":1}",
+        "wall_s": 60.811
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1
+    },
+    "incumbent_checks": [
+      {
+        "case": "development/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0027498555165100047,
+            "max_relative_speed": 4.813605558324005e-07
+          }
+        ]
+      },
+      {
+        "case": "development/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.003898530497466394,
+            "max_relative_speed": 1.7476216523968765e-05
+          }
+        ]
+      },
+      {
+        "case": "development/2",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.006581701780044523,
+            "max_relative_speed": 6.321672265251112e-06
+          }
+        ]
+      },
+      {
+        "case": "development/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.001831642692047773,
+            "max_relative_speed": 0.0001884426791432101
+          }
+        ]
+      },
+      {
+        "case": "development/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.003898419715754477,
+            "max_relative_speed": 0.0001662921058306386
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/0",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.00275456745409458,
+            "max_relative_speed": 3.5326227432009444e-05
+          },
+          {
+            "max_error_m": 0.0027699441295664777,
+            "max_relative_speed": 0.0010521365694220112
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/1",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0038867688201990338,
+            "max_relative_speed": 0.00022525240340597364
+          },
+          {
+            "max_error_m": 0.005406003917524018,
+            "max_relative_speed": 0.011809352978493054
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/2",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.006553157254918266,
+            "max_relative_speed": 0.0009076655976518184
+          },
+          {
+            "max_error_m": 0.00809843897796796,
+            "max_relative_speed": 0.00832940020346929
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/3",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.0022458542921385233,
+            "max_relative_speed": 0.0027651304311949935
+          },
+          {
+            "max_error_m": 0.008068190180057227,
+            "max_relative_speed": 0.048849019069509045
+          }
+        ]
+      },
+      {
+        "case": "development_step_change/4",
+        "passed": true,
+        "segments": [
+          {
+            "max_error_m": 0.003827476495045121,
+            "max_relative_speed": 0.002507504787587562
+          },
+          {
+            "max_error_m": 0.012053714662175407,
+            "max_relative_speed": 0.048055455800256094
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "astra",
+    "incumbent": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1
+    },
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"decision\":\"goal_change\",\"reason\":\"I predict that on some additional seeds, the slide will pass the initial hold but still have relative speed at or above 0.08 m/s during the final 0.20 s after a goal change. Preserve the initial hold\u2019s observed performance of 0.00275 m maximum error and near-zero relative speed.\"}",
+        "wall_s": 11.347
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"The probe confirms the concern. In all three reported failures, the initial hold passed, but peak relative speed after the goal change reached 0.103\u20130.146 m/s during the final 0.20 s, above the 0.08 m/s limit. One segment also missed the position limit. I would lower kd from 29 to 24. On lighter slides, the lower damping lets the controller brake later and can shorten the slow approach to the new goal. Keeping kp at 120 and ki at zero preserves the static response to a fixed force. The risk is greater overshoot on heavier slides, which could cost a passing segment. The revised gains still need measurement against the observed 0.00275 m initial-hold error and near-zero speed.\",\n  \"policy\": {\"kp\": 120, \"kd\": 24, \"ki\": 0, \"feedforward\": 1}\n}",
+        "wall_s": 15.203
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\"decision\":\"challenge\",\"reason\":\"Lowering kd from 29 to 24 gained no cases and lost development_step_change/2 and /10. After the goal change, their peak relative speeds reached 0.109 and 0.218 m/s, both above the 0.08 m/s limit. The revision fails both acceptance criteria.\",\"policy_sha256\":\"4cb579552edcba128f4aa0b7e0b0a5425f17233ebe35dc7b5acdfe263605607f\"}",
+        "wall_s": 12.921
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "text": "{\n  \"decision\": \"revise\",\n  \"reason\": \"Lowering kd from 29 to 24 gained no cases and lost two. On step-change case 10, peak relative speed after the change rose from 0.0075 to 0.218 m/s, above the 0.08 m/s limit. I propose testing kd at 30. Stronger velocity feedback should start braking earlier during a step and may reduce residual speed on heavier slides. On lighter slides, it could slow the final approach enough to lose a passing segment. Keeping kp and ki fixed preserves the equilibrium error under a constant load. The measured 0.00275 m initial-hold error and near-zero speed still need verification at kd 30.\",\n  \"policy\": {\"kp\": 120, \"kd\": 30, \"ki\": 0, \"feedforward\": 1}\n}",
+        "wall_s": 13.95
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "author": {
+          "decision": "revise",
+          "reason": "The probe confirms the concern. In all three reported failures, the initial hold passed, but peak relative speed after the goal change reached 0.103\u20130.146 m/s during the final 0.20 s, above the 0.08 m/s limit. One segment also missed the position limit. I would lower kd from 29 to 24. On lighter slides, the lower damping lets the controller brake later and can shorten the slow approach to the new goal. Keeping kp at 120 and ki at zero preserves the static response to a fixed force. The risk is greater overshoot on heavier slides, which could cost a passing segment. The revised gains still need measurement against the observed 0.00275 m initial-hold error and near-zero speed.",
+          "policy": {
+            "kp": 120,
+            "kd": 24,
+            "ki": 0,
+            "feedforward": 1
+          }
+        },
+        "policy_sha256": "4cb579552edcba128f4aa0b7e0b0a5425f17233ebe35dc7b5acdfe263605607f",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.002750597371624167,
+                "max_relative_speed": 3.844743661861552e-06
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038994874732461307,
+                "max_relative_speed": 1.0858228543487505e-06
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006572981827730818,
+                "max_relative_speed": 6.778721892500659e-05
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018041735667019604,
+                "max_relative_speed": 7.868499627427899e-06
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003903647870775037,
+                "max_relative_speed": 6.0006593430790015e-06
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0027471830234385088,
+                "max_relative_speed": 0.00014734030164624242
+              },
+              {
+                "max_error_m": 0.0027320134505548124,
+                "max_relative_speed": 0.007135320070364005
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038984954071276793,
+                "max_relative_speed": 3.231185190295868e-05
+              },
+              {
+                "max_error_m": 0.004181105464626852,
+                "max_relative_speed": 0.0035760338263424113
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0068963280535464565,
+                "max_relative_speed": 0.0010474404696380125
+              },
+              {
+                "max_error_m": 0.01738851379902867,
+                "max_relative_speed": 0.10870093114601763
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018384241730052407,
+                "max_relative_speed": 0.0003465731829077624
+              },
+              {
+                "max_error_m": 0.0015688257933860876,
+                "max_relative_speed": 0.006830696929856778
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038998594899526027,
+                "max_relative_speed": 0.00028348905412347794
+              },
+              {
+                "max_error_m": 0.004299878089839647,
+                "max_relative_speed": 0.01609331837088087
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0032966742509374083,
+                "max_relative_speed": 0.00011214584829813125
+              },
+              {
+                "max_error_m": 0.033186491915575336,
+                "max_relative_speed": 0.2182464167274136
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004610668120086269,
+                "max_relative_speed": 3.6364206447459908e-06
+              },
+              {
+                "max_error_m": 0.00459450621241863,
+                "max_relative_speed": 0.00013936428507065168
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0042699800474121485,
+                "max_relative_speed": 0.00015186133500794978
+              },
+              {
+                "max_error_m": 0.004234640256426128,
+                "max_relative_speed": 0.00044073271546381297
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004304075941185215,
+                "max_relative_speed": 0.00021061703732263106
+              },
+              {
+                "max_error_m": 0.004286461344194187,
+                "max_relative_speed": 0.0001081084022155338
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005096001756581202,
+                "max_relative_speed": 0.000333315906022551
+              },
+              {
+                "max_error_m": 0.00475457536875513,
+                "max_relative_speed": 0.007101173910890586
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0019460852239308163,
+                "max_relative_speed": 0.0458435961597187
+              },
+              {
+                "max_error_m": 0.10468539130615309,
+                "max_relative_speed": 0.3483817098129341
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0010688766506585917,
+                "max_relative_speed": 1.0384286155563113e-05
+              },
+              {
+                "max_error_m": 0.001065192409092511,
+                "max_relative_speed": 0.0002034556103170005
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005486458246562902,
+                "max_relative_speed": 4.937377259942134e-05
+              },
+              {
+                "max_error_m": 0.0077119556118327185,
+                "max_relative_speed": 0.03227886007879276
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0037307324376006897,
+                "max_relative_speed": 6.561453892573822e-06
+              },
+              {
+                "max_error_m": 0.003724386013900189,
+                "max_relative_speed": 0.00015468284381951438
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.00022866708322757227,
+                "max_relative_speed": 0.0004652858804799132
+              },
+              {
+                "max_error_m": 0.12248256081242107,
+                "max_relative_speed": 0.4079015801452982
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.00528192201268673,
+                "max_relative_speed": 0.0006330802631292657
+              },
+              {
+                "max_error_m": 0.12520404783848052,
+                "max_relative_speed": 0.393380642626201
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0015223575908409187,
+                "max_relative_speed": 0.00034771636519032197
+              },
+              {
+                "max_error_m": 0.0010900306343120622,
+                "max_relative_speed": 0.008628417864537703
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.007513701212122129,
+                "max_relative_speed": 0.003058012744620512
+              },
+              {
+                "max_error_m": 0.007367940069062138,
+                "max_relative_speed": 0.07793166160272823
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006194650167401619,
+                "max_relative_speed": 0.0003042433351435677
+              },
+              {
+                "max_error_m": 0.006773425496871436,
+                "max_relative_speed": 0.011068085590373505
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006388345338453795,
+                "max_relative_speed": 0.00012950394298819065
+              },
+              {
+                "max_error_m": 0.00641774176782506,
+                "max_relative_speed": 0.0006076566291655086
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004840790797098254,
+                "max_relative_speed": 5.6599478655583585e-05
+              },
+              {
+                "max_error_m": 0.004579953599818809,
+                "max_relative_speed": 0.008516823977800727
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0031722747673180863,
+                "max_relative_speed": 0.0020581636969537118
+              },
+              {
+                "max_error_m": 0.12624763627288693,
+                "max_relative_speed": 0.47933137613116444
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005964805321826393,
+                "max_relative_speed": 0.0004363157631977385
+              },
+              {
+                "max_error_m": 0.007063913276627498,
+                "max_relative_speed": 0.01733393797969549
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003658596153400563,
+                "max_relative_speed": 0.0003966021069366368
+              },
+              {
+                "max_error_m": 0.0035302455894262916,
+                "max_relative_speed": 0.0028914223227962154
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004381630924042561,
+                "max_relative_speed": 5.532920425650793e-06
+              },
+              {
+                "max_error_m": 0.004773506979965499,
+                "max_relative_speed": 0.045412249360305475
+              }
+            ]
+          }
+        ],
+        "gains": [],
+        "losses": [
+          "development_step_change/2",
+          "development_step_change/10"
+        ],
+        "reviewer": {
+          "decision": "challenge",
+          "reason": "Lowering kd from 29 to 24 gained no cases and lost development_step_change/2 and /10. After the goal change, their peak relative speeds reached 0.109 and 0.218 m/s, both above the 0.08 m/s limit. The revision fails both acceptance criteria.",
+          "policy_sha256": "4cb579552edcba128f4aa0b7e0b0a5425f17233ebe35dc7b5acdfe263605607f"
+        }
+      },
+      {
+        "round": 2,
+        "author": {
+          "decision": "revise",
+          "reason": "Lowering kd from 29 to 24 gained no cases and lost two. On step-change case 10, peak relative speed after the change rose from 0.0075 to 0.218 m/s, above the 0.08 m/s limit. I propose testing kd at 30. Stronger velocity feedback should start braking earlier during a step and may reduce residual speed on heavier slides. On lighter slides, it could slow the final approach enough to lose a passing segment. Keeping kp and ki fixed preserves the equilibrium error under a constant load. The measured 0.00275 m initial-hold error and near-zero speed still need verification at kd 30.",
+          "policy": {
+            "kp": 120,
+            "kd": 30,
+            "ki": 0,
+            "feedforward": 1
+          }
+        },
+        "policy_sha256": "5e70692db367ab9b52a9f755a6fc5028157141bc50523264b0e9e5433fc7b28d",
+        "candidate_checks": [
+          {
+            "case": "development/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00274990426173461,
+                "max_relative_speed": 5.301013909713989e-07
+              }
+            ]
+          },
+          {
+            "case": "development/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038979598862543597,
+                "max_relative_speed": 2.5302109902275356e-05
+              }
+            ]
+          },
+          {
+            "case": "development/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006580421542162352,
+                "max_relative_speed": 1.903487925481688e-05
+              }
+            ]
+          },
+          {
+            "case": "development/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0018472851560756025,
+                "max_relative_speed": 0.00027576749189880853
+              }
+            ]
+          },
+          {
+            "case": "development/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038949653637090436,
+                "max_relative_speed": 0.000246346772936319
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/0",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0027504694130996484,
+                "max_relative_speed": 6.275281532096701e-06
+              },
+              {
+                "max_error_m": 0.002838418707673824,
+                "max_relative_speed": 0.0031910031273685254
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/1",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003881575658603097,
+                "max_relative_speed": 0.0002915187821926976
+              },
+              {
+                "max_error_m": 0.005832763559322485,
+                "max_relative_speed": 0.013855336906523517
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/2",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006551135997337579,
+                "max_relative_speed": 0.0004121750495261918
+              },
+              {
+                "max_error_m": 0.007007706335828693,
+                "max_relative_speed": 0.0015104819229988054
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/3",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0024145180195301783,
+                "max_relative_speed": 0.0035507391610719893
+              },
+              {
+                "max_error_m": 0.01024958368161505,
+                "max_relative_speed": 0.05681168498201567
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/4",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003795876362731348,
+                "max_relative_speed": 0.003249577800114483
+              },
+              {
+                "max_error_m": 0.01439559314041876,
+                "max_relative_speed": 0.05725608078300555
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/10",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003461113693561686,
+                "max_relative_speed": 0.0016559476432482926
+              },
+              {
+                "max_error_m": 0.0027661000196261072,
+                "max_relative_speed": 0.01124183633050282
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/11",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004609838366384047,
+                "max_relative_speed": 0.00025265105504572195
+              },
+              {
+                "max_error_m": 0.006560908668885061,
+                "max_relative_speed": 0.010422017248610803
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/12",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004522914845055697,
+                "max_relative_speed": 0.0034796522071363096
+              },
+              {
+                "max_error_m": 0.00722354889629752,
+                "max_relative_speed": 0.018926387387076804
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/13",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004801505352637417,
+                "max_relative_speed": 0.0027026272136061688
+              },
+              {
+                "max_error_m": 0.004386330323841263,
+                "max_relative_speed": 0.000865538497857882
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/14",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00553351990056855,
+                "max_relative_speed": 0.002374433390957455
+              },
+              {
+                "max_error_m": 0.0032854815319456826,
+                "max_relative_speed": 0.025120981768000632
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/15",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.005382385237979402,
+                "max_relative_speed": 0.00798078172614658
+              },
+              {
+                "max_error_m": 0.017461997285121742,
+                "max_relative_speed": 0.06877013405289076
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/16",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0010929777463290452,
+                "max_relative_speed": 0.0007265792543340851
+              },
+              {
+                "max_error_m": 0.0008356232352647675,
+                "max_relative_speed": 0.003413720723254804
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/17",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0054431706415789755,
+                "max_relative_speed": 0.0012152782341598738
+              },
+              {
+                "max_error_m": 0.006043625665817249,
+                "max_relative_speed": 0.028207126964641425
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/18",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.003724826253499876,
+                "max_relative_speed": 7.468967364518318e-05
+              },
+              {
+                "max_error_m": 0.0036515205562079904,
+                "max_relative_speed": 0.0008982024245489693
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/19",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.00034365870329388114,
+                "max_relative_speed": 0.002299130508946125
+              },
+              {
+                "max_error_m": 0.014720445727707756,
+                "max_relative_speed": 0.05199557914262761
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/20",
+            "passed": false,
+            "segments": [
+              {
+                "max_error_m": 0.0052465089999332035,
+                "max_relative_speed": 0.00011231429720214707
+              },
+              {
+                "max_error_m": 0.02937224107626904,
+                "max_relative_speed": 0.10235977623901799
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/21",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0020167459968622463,
+                "max_relative_speed": 0.0028995235991920343
+              },
+              {
+                "max_error_m": 0.005215615185605457,
+                "max_relative_speed": 0.03075202701553536
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/22",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.007454639344431009,
+                "max_relative_speed": 0.000814398431753274
+              },
+              {
+                "max_error_m": 0.007814578579049353,
+                "max_relative_speed": 0.01050096878737655
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/23",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006207270486795527,
+                "max_relative_speed": 4.954548647856889e-05
+              },
+              {
+                "max_error_m": 0.006233958709643086,
+                "max_relative_speed": 0.002044748591976103
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/24",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006375305130728985,
+                "max_relative_speed": 0.0006967392382691229
+              },
+              {
+                "max_error_m": 0.006346600655934446,
+                "max_relative_speed": 0.0012389666964121265
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/25",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004729242432004425,
+                "max_relative_speed": 0.0024162042767380274
+              },
+              {
+                "max_error_m": 0.01861616805254504,
+                "max_relative_speed": 0.0716318309225109
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/26",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0033482886505932057,
+                "max_relative_speed": 0.0008168826706970976
+              },
+              {
+                "max_error_m": 0.012965753548551746,
+                "max_relative_speed": 0.057132772353796185
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/27",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.006316058760876325,
+                "max_relative_speed": 0.0022777201405271767
+              },
+              {
+                "max_error_m": 0.005316747824067727,
+                "max_relative_speed": 0.015244140511442785
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/28",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.0038283890885264056,
+                "max_relative_speed": 0.0028446222792685425
+              },
+              {
+                "max_error_m": 0.0027604243488407085,
+                "max_relative_speed": 0.012282805499571114
+              }
+            ]
+          },
+          {
+            "case": "development_step_change/29",
+            "passed": true,
+            "segments": [
+              {
+                "max_error_m": 0.004368254677074321,
+                "max_relative_speed": 0.00038241870509862617
+              },
+              {
+                "max_error_m": 0.009141363425080417,
+                "max_relative_speed": 0.03359644420086332
+              }
+            ]
+          }
+        ],
+        "gains": [
+          "development_step_change/15",
+          "development_step_change/19",
+          "development_step_change/26"
+        ],
+        "losses": []
+      }
+    ],
+    "consensus": false,
+    "max_rounds": 2,
+    "probe_checks": {
+      "goal_change": [
+        {
+          "case": "development_step_change/10",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0033866230337477425,
+              "max_relative_speed": 0.0010199963555365772
+            },
+            {
+              "max_error_m": 0.004780387616086956,
+              "max_relative_speed": 0.007513393686576333
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/11",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004610185411685933,
+              "max_relative_speed": 0.00016692504544676064
+            },
+            {
+              "max_error_m": 0.006057130812371669,
+              "max_relative_speed": 0.008279289284931714
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/12",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004433085083744754,
+              "max_relative_speed": 0.002486073554342407
+            },
+            {
+              "max_error_m": 0.006446840069667418,
+              "max_relative_speed": 0.015237269300277072
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/13",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004656789542729546,
+              "max_relative_speed": 0.002067352369806031
+            },
+            {
+              "max_error_m": 0.004360043277758016,
+              "max_relative_speed": 0.0006953342413635592
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/14",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005414404804957741,
+              "max_relative_speed": 0.001878425437013791
+            },
+            {
+              "max_error_m": 0.003595753387830433,
+              "max_relative_speed": 0.021602771054695987
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/15",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00541661404427352,
+              "max_relative_speed": 0.011209831615598007
+            },
+            {
+              "max_error_m": 0.028625554706066435,
+              "max_relative_speed": 0.10931199345191345
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/16",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0010833606496410838,
+              "max_relative_speed": 0.0005163039629656922
+            },
+            {
+              "max_error_m": 0.0009033722576106181,
+              "max_relative_speed": 0.002687587302745952
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/17",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005461308305232726,
+              "max_relative_speed": 0.0007902607929473927
+            },
+            {
+              "max_error_m": 0.005373936883954289,
+              "max_relative_speed": 0.021347348875088202
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/18",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0037267101231672744,
+              "max_relative_speed": 5.6735875653895725e-05
+            },
+            {
+              "max_error_m": 0.0036714078361080238,
+              "max_relative_speed": 0.0007364513304273093
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/19",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0002379585223904929,
+              "max_relative_speed": 0.0012159304143336276
+            },
+            {
+              "max_error_m": 0.027629325470899996,
+              "max_relative_speed": 0.10278070285835118
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/20",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00524562458221718,
+              "max_relative_speed": 0.00030492031254162157
+            },
+            {
+              "max_error_m": 0.04099296660777503,
+              "max_relative_speed": 0.14632851807206165
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/21",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0018757184547473955,
+              "max_relative_speed": 0.002272120139351029
+            },
+            {
+              "max_error_m": 0.0040392454948660495,
+              "max_relative_speed": 0.02656213536439365
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/22",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.007452008909604022,
+              "max_relative_speed": 0.0014155232063470919
+            },
+            {
+              "max_error_m": 0.00706785341939849,
+              "max_relative_speed": 0.0035382469986974235
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/23",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006208186395658975,
+              "max_relative_speed": 8.181496040286234e-05
+            },
+            {
+              "max_error_m": 0.006402425406069965,
+              "max_relative_speed": 0.0009444550685923549
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/24",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006394345251320246,
+              "max_relative_speed": 0.00028479146100612027
+            },
+            {
+              "max_error_m": 0.006382151749565972,
+              "max_relative_speed": 0.0006617641026874053
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/25",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0047662709446834135,
+              "max_relative_speed": 0.00178286976430076
+            },
+            {
+              "max_error_m": 0.015978966091454775,
+              "max_relative_speed": 0.061940443069247536
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/26",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0033921940263517965,
+              "max_relative_speed": 6.963414951866231e-05
+            },
+            {
+              "max_error_m": 0.023718596687759597,
+              "max_relative_speed": 0.10995696266897968
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/27",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0061313585004317,
+              "max_relative_speed": 0.00130457226835919
+            },
+            {
+              "max_error_m": 0.005604302978536025,
+              "max_relative_speed": 0.010707454516772703
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/28",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.003775786955446345,
+              "max_relative_speed": 0.002254308689467212
+            },
+            {
+              "max_error_m": 0.002944750122114152,
+              "max_relative_speed": 0.010363107047795885
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/29",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004375155666561956,
+              "max_relative_speed": 0.00022811850651607748
+            },
+            {
+              "max_error_m": 0.0074860256681364866,
+              "max_relative_speed": 0.025370831295616195
+            }
+          ]
+        }
+      ]
+    },
+    "selection": "incumbent_after_error",
+    "error": "codex exec timed out after 200s",
+    "attempts": [
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "8f9c4a4cdbdb9b7707393d8c050ab565e8544f17d120b5049431b1d414ddb472",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 11.347,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "0408e162262cc7df3f84059e620f6aebbae1f779aa130965cf10f8f2d9e371fd",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 15.203,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "b8e4e48dcd123ae2e6311c68ff53af510f9fd8827bbbc23509b1b0014664a07d",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 12.921,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "541b9902b03c404797e8b728c3f71afaccc784c50323e1d744b24f4ad5e96013",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 13.95,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "0764941b83bf8691f4ce46054a902a3155ebba76b138c0cdb580ef919622e64a",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 200.108,
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "carbon",
+    "incumbent": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1
+    },
+    "policy": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1
+    },
+    "calls": [
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "text": "```json\n{\"decision\":\"goal_change\",\"reason\":\"Prediction: Under step goal transitions or large errors with high inertia (up to 2.5 kg), the +/-6 N actuator saturation paired with heavy damping (kd=29) caps peak convergence velocity near 6/29 \u2248 0.21 m/s (or leaves a steady-state tracking lag when moving against a 0.65 N load plus 0.6 N*s/m passive drag with ki=0), causing later segments on multi-goal trajectories to fail the <0.035 m error or <0.08 m/s relative speed window in the final 0.20 s; alternatively, at minimum mass (0.7 kg) and 100 Hz discrete sampling,kd=29 (kd*dt/m \u2248 0.41) risks high-frequency velocity chatter after abrupt goal-velocity or step transitions. Control to preserve: tight stationary regulation (<0.003 m position error and near-zero relative speed) under constant external disturbance up to 0.65 N.\"}\n```\n",
+        "wall_s": 13.294
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1
+      }
+    ],
+    "consensus": false,
+    "max_rounds": 2,
+    "probe_checks": {
+      "goal_change": [
+        {
+          "case": "development_step_change/10",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0033866230337477425,
+              "max_relative_speed": 0.0010199963555365772
+            },
+            {
+              "max_error_m": 0.004780387616086956,
+              "max_relative_speed": 0.007513393686576333
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/11",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004610185411685933,
+              "max_relative_speed": 0.00016692504544676064
+            },
+            {
+              "max_error_m": 0.006057130812371669,
+              "max_relative_speed": 0.008279289284931714
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/12",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004433085083744754,
+              "max_relative_speed": 0.002486073554342407
+            },
+            {
+              "max_error_m": 0.006446840069667418,
+              "max_relative_speed": 0.015237269300277072
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/13",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004656789542729546,
+              "max_relative_speed": 0.002067352369806031
+            },
+            {
+              "max_error_m": 0.004360043277758016,
+              "max_relative_speed": 0.0006953342413635592
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/14",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005414404804957741,
+              "max_relative_speed": 0.001878425437013791
+            },
+            {
+              "max_error_m": 0.003595753387830433,
+              "max_relative_speed": 0.021602771054695987
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/15",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00541661404427352,
+              "max_relative_speed": 0.011209831615598007
+            },
+            {
+              "max_error_m": 0.028625554706066435,
+              "max_relative_speed": 0.10931199345191345
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/16",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0010833606496410838,
+              "max_relative_speed": 0.0005163039629656922
+            },
+            {
+              "max_error_m": 0.0009033722576106181,
+              "max_relative_speed": 0.002687587302745952
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/17",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.005461308305232726,
+              "max_relative_speed": 0.0007902607929473927
+            },
+            {
+              "max_error_m": 0.005373936883954289,
+              "max_relative_speed": 0.021347348875088202
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/18",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0037267101231672744,
+              "max_relative_speed": 5.6735875653895725e-05
+            },
+            {
+              "max_error_m": 0.0036714078361080238,
+              "max_relative_speed": 0.0007364513304273093
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/19",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0002379585223904929,
+              "max_relative_speed": 0.0012159304143336276
+            },
+            {
+              "max_error_m": 0.027629325470899996,
+              "max_relative_speed": 0.10278070285835118
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/20",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.00524562458221718,
+              "max_relative_speed": 0.00030492031254162157
+            },
+            {
+              "max_error_m": 0.04099296660777503,
+              "max_relative_speed": 0.14632851807206165
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/21",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0018757184547473955,
+              "max_relative_speed": 0.002272120139351029
+            },
+            {
+              "max_error_m": 0.0040392454948660495,
+              "max_relative_speed": 0.02656213536439365
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/22",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.007452008909604022,
+              "max_relative_speed": 0.0014155232063470919
+            },
+            {
+              "max_error_m": 0.00706785341939849,
+              "max_relative_speed": 0.0035382469986974235
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/23",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006208186395658975,
+              "max_relative_speed": 8.181496040286234e-05
+            },
+            {
+              "max_error_m": 0.006402425406069965,
+              "max_relative_speed": 0.0009444550685923549
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/24",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.006394345251320246,
+              "max_relative_speed": 0.00028479146100612027
+            },
+            {
+              "max_error_m": 0.006382151749565972,
+              "max_relative_speed": 0.0006617641026874053
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/25",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0047662709446834135,
+              "max_relative_speed": 0.00178286976430076
+            },
+            {
+              "max_error_m": 0.015978966091454775,
+              "max_relative_speed": 0.061940443069247536
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/26",
+          "passed": false,
+          "segments": [
+            {
+              "max_error_m": 0.0033921940263517965,
+              "max_relative_speed": 6.963414951866231e-05
+            },
+            {
+              "max_error_m": 0.023718596687759597,
+              "max_relative_speed": 0.10995696266897968
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/27",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.0061313585004317,
+              "max_relative_speed": 0.00130457226835919
+            },
+            {
+              "max_error_m": 0.005604302978536025,
+              "max_relative_speed": 0.010707454516772703
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/28",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.003775786955446345,
+              "max_relative_speed": 0.002254308689467212
+            },
+            {
+              "max_error_m": 0.002944750122114152,
+              "max_relative_speed": 0.010363107047795885
+            }
+          ]
+        },
+        {
+          "case": "development_step_change/29",
+          "passed": true,
+          "segments": [
+            {
+              "max_error_m": 0.004375155666561956,
+              "max_relative_speed": 0.00022811850651607748
+            },
+            {
+              "max_error_m": 0.0074860256681364866,
+              "max_relative_speed": 0.025370831295616195
+            }
+          ]
+        }
+      ]
+    },
+    "selection": "incumbent_after_error",
+    "error": "codex exec timed out after 200s",
+    "attempts": [
+      {
+        "role": "carbon",
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-low",
+        "reasoning_effort": "low",
+        "prompt_sha256": "8f9c4a4cdbdb9b7707393d8c050ab565e8544f17d120b5049431b1d414ddb472",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 13.294,
+        "status": "completed"
+      },
+      {
+        "role": "astra",
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+        "prompt_sha256": "8d53befbb2007dee7e8d1d5349f0c3217d1ce9195626b6bd05f5c576b173d5ff",
+        "timeout_s": 200,
+        "dispatched": true,
+        "wall_s": 200.078,
+        "status": "timeout"
+      }
+    ]
+  }
+]

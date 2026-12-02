@@ -1,0 +1,459 @@
+{
+  "evidence": "Evaluator-only replay of frozen gap-aiming prefix on Sweep development layout 10. Reset RGB projection identifies the incoming cube. Events report non-table contacts with positive normal impulse above 1e-8 N s. Substep magnitudes exclude friction. A diagnostic prefix carries no native task score.",
+  "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+  "scored_source": "b5aff220ca8247ce83a3943543b50d2b",
+  "source_sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "subject": "cube_1",
+  "reset_projection_error_px": 0.8291735155338572,
+  "next_actor_reset_distance_px": 29.94591803916192,
+  "sampled_states": 7,
+  "max_abs_state_difference": 0.006134644150733948,
+  "sampled_rgb_mae_0_255": [
+    [
+      0,
+      0.38128689236111113
+    ],
+    [
+      820,
+      0.9704123263888889
+    ],
+    [
+      825,
+      1.0425987413194444
+    ],
+    [
+      830,
+      1.0574772135416666
+    ],
+    [
+      835,
+      1.1210145399305556
+    ]
+  ],
+  "raw_trace_sha256": "848f0a96b578965ae39105d09eb58e0f8e6e458004802753e6f207076d35c2a6",
+  "kinematics": [
+    {
+      "tick": 819,
+      "travel_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "projected_center_px": [
+        448.1,
+        231.32
+      ]
+    },
+    {
+      "tick": 820,
+      "travel_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "projected_center_px": [
+        448.1,
+        231.32
+      ]
+    },
+    {
+      "tick": 821,
+      "travel_mm": [
+        -14.3,
+        1.327,
+        0.837
+      ],
+      "projected_center_px": [
+        441.54,
+        230.6
+      ]
+    },
+    {
+      "tick": 822,
+      "travel_mm": [
+        -41.994,
+        4.245,
+        -0.498
+      ],
+      "projected_center_px": [
+        421.82,
+        229.07
+      ]
+    },
+    {
+      "tick": 823,
+      "travel_mm": [
+        -40.611,
+        4.092,
+        -0.338
+      ],
+      "projected_center_px": [
+        402.91,
+        227.57
+      ]
+    },
+    {
+      "tick": 824,
+      "travel_mm": [
+        -38.829,
+        3.926,
+        0.0
+      ],
+      "projected_center_px": [
+        385.0,
+        226.06
+      ]
+    },
+    {
+      "tick": 825,
+      "travel_mm": [
+        -36.909,
+        3.776,
+        0.0
+      ],
+      "projected_center_px": [
+        368.07,
+        224.62
+      ]
+    },
+    {
+      "tick": 826,
+      "travel_mm": [
+        -28.648,
+        4.524,
+        2.385
+      ],
+      "projected_center_px": [
+        355.07,
+        222.31
+      ]
+    },
+    {
+      "tick": 827,
+      "travel_mm": [
+        -5.4,
+        7.457,
+        6.765
+      ],
+      "projected_center_px": [
+        352.73,
+        217.78
+      ]
+    },
+    {
+      "tick": 828,
+      "travel_mm": [
+        -2.823,
+        5.212,
+        -1.356
+      ],
+      "projected_center_px": [
+        351.26,
+        216.17
+      ]
+    },
+    {
+      "tick": 829,
+      "travel_mm": [
+        4.008,
+        0.426,
+        -3.684
+      ],
+      "projected_center_px": [
+        352.9,
+        216.96
+      ]
+    },
+    {
+      "tick": 830,
+      "travel_mm": [
+        4.96,
+        0.403,
+        -0.14
+      ],
+      "projected_center_px": [
+        355.11,
+        216.85
+      ]
+    },
+    {
+      "tick": 831,
+      "travel_mm": [
+        5.455,
+        -0.249,
+        -1.485
+      ],
+      "projected_center_px": [
+        357.5,
+        217.32
+      ]
+    },
+    {
+      "tick": 832,
+      "travel_mm": [
+        4.601,
+        -0.197,
+        -2.485
+      ],
+      "projected_center_px": [
+        359.43,
+        218.02
+      ]
+    },
+    {
+      "tick": 833,
+      "travel_mm": [
+        0.074,
+        -0.002,
+        0.0
+      ],
+      "projected_center_px": [
+        359.47,
+        218.02
+      ]
+    },
+    {
+      "tick": 834,
+      "travel_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "projected_center_px": [
+        359.47,
+        218.02
+      ]
+    },
+    {
+      "tick": 835,
+      "travel_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "projected_center_px": [
+        359.47,
+        218.02
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "tick": 821,
+      "substep": 7,
+      "partner": "/World/envs/env_0/rigid/broom/broom_0_2",
+      "loaded_points": 5,
+      "sum_normal_impulse_magnitudes_Ns": 0.04346232149236738
+    },
+    {
+      "tick": 821,
+      "substep": 8,
+      "partner": "/World/envs/env_0/rigid/broom/broom_0_2",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0023563399116365356
+    },
+    {
+      "tick": 821,
+      "substep": 9,
+      "partner": "/World/envs/env_0/rigid/broom/broom_0_2",
+      "loaded_points": 5,
+      "sum_normal_impulse_magnitudes_Ns": 0.010260521325504507
+    },
+    {
+      "tick": 821,
+      "substep": 10,
+      "partner": "/World/envs/env_0/rigid/broom/broom_0_2",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.00026669825067267565
+    },
+    {
+      "tick": 822,
+      "substep": 1,
+      "partner": "/World/envs/env_0/rigid/broom/broom_0_2",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.00041761438578281587
+    },
+    {
+      "tick": 826,
+      "substep": 9,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.021315488430455172
+    },
+    {
+      "tick": 828,
+      "substep": 1,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 1,
+      "sum_normal_impulse_magnitudes_Ns": 0.0011855530668654043
+    },
+    {
+      "tick": 828,
+      "substep": 2,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0007551682908294845
+    },
+    {
+      "tick": 828,
+      "substep": 3,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0016961103519197507
+    },
+    {
+      "tick": 828,
+      "substep": 4,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.00041258300911570635
+    },
+    {
+      "tick": 828,
+      "substep": 5,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0007179457349873895
+    },
+    {
+      "tick": 828,
+      "substep": 6,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0004778505532205381
+    },
+    {
+      "tick": 828,
+      "substep": 7,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0005398236263892732
+    },
+    {
+      "tick": 828,
+      "substep": 8,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.00033966440222912836
+    },
+    {
+      "tick": 828,
+      "substep": 9,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0028368549217501603
+    },
+    {
+      "tick": 828,
+      "substep": 10,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 6,
+      "sum_normal_impulse_magnitudes_Ns": 0.002723592130134716
+    },
+    {
+      "tick": 829,
+      "substep": 1,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0004343358291990323
+    },
+    {
+      "tick": 829,
+      "substep": 2,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0004830302536640919
+    },
+    {
+      "tick": 829,
+      "substep": 3,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0004234103890714487
+    },
+    {
+      "tick": 829,
+      "substep": 4,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0004962195301729599
+    },
+    {
+      "tick": 829,
+      "substep": 5,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.00035187149197272793
+    },
+    {
+      "tick": 829,
+      "substep": 6,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0003170789294057124
+    },
+    {
+      "tick": 829,
+      "substep": 7,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0026859884310431767
+    },
+    {
+      "tick": 829,
+      "substep": 8,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.003956948492880931
+    },
+    {
+      "tick": 829,
+      "substep": 9,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 3.472665588683998e-05
+    },
+    {
+      "tick": 829,
+      "substep": 10,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 4,
+      "sum_normal_impulse_magnitudes_Ns": 0.0009355025592275127
+    },
+    {
+      "tick": 830,
+      "substep": 1,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 6.601950335146768e-05
+    },
+    {
+      "tick": 830,
+      "substep": 2,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0002549446969972314
+    },
+    {
+      "tick": 830,
+      "substep": 3,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.00019147727582647249
+    },
+    {
+      "tick": 830,
+      "substep": 4,
+      "partner": "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1",
+      "loaded_points": 2,
+      "sum_normal_impulse_magnitudes_Ns": 0.0002579508460755273
+    }
+  ],
+  "replay_comparison": "At tick 820 the stationary cyan cube was outside the pan in the scored replay and visibly inside in this diagnostic. Identical commands did not reproduce the object configuration. Contact attribution applies only to the diagnostic replay.",
+  "interrupted_attempt": {
+    "episode": "2597e228383f42ffbfc7c26eb9fc09e1",
+    "last_acknowledged_tick": 630,
+    "last_server_log_tick": 641,
+    "disposition": "RPC transport failure before evaluator window, no score"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "evidence": "Robot-only path and sampled fingertip height; invalid for dispatch or contact verification on its own",
+  "source_episode": "8f53d9212c784ae883a556f004fc531a",
+  "rows": [
+    {
+      "join": 18,
+      "seed": "observed",
+      "bridge_ticks": 101,
+      "min_bridge_z_m": 0.879636046759908,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    },
+    {
+      "join": 18,
+      "seed": "demonstrated",
+      "bridge_ticks": 101,
+      "min_bridge_z_m": 0.8796360452947951,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    },
+    {
+      "join": 28,
+      "seed": "observed",
+      "bridge_ticks": 70,
+      "min_bridge_z_m": 0.8490890320440837,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    },
+    {
+      "join": 28,
+      "seed": "demonstrated",
+      "bridge_ticks": 70,
+      "min_bridge_z_m": 0.8490890325727098,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    },
+    {
+      "join": 34,
+      "seed": "observed",
+      "bridge_ticks": 67,
+      "min_bridge_z_m": 0.8117856006185578,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    },
+    {
+      "join": 34,
+      "seed": "demonstrated",
+      "bridge_ticks": 67,
+      "min_bridge_z_m": 0.8117856007310218,
+      "last_frame": 56,
+      "reason": null,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "evidence": "Previously recorded training RGB. Frozen source from native development layout 10. Magenta is the matched source grasp and cyan the later first measured finger midpoint projected onto the reset view. Valid grasp points can differ along the same handle. The rotation envelope is checked after shape admission. No actions or native outcomes.",
+  "rows": [
+    {
+      "file": "episode_0000003.hdf5",
+      "arm": "left",
+      "close": 49,
+      "proxy": [
+        158.99362975286135,
+        273.6207533601179
+      ],
+      "reason": "Unresolved instance shape (overlap 0.429, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 70.97292598336935
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "arm": "left",
+      "close": 58,
+      "proxy": [
+        294.7723923976574,
+        249.84630544297158
+      ],
+      "hit": {
+        "pixel": [
+          304.9805879909111,
+          249.12488599278703
+        ],
+        "angle_deg": 3,
+        "score": 0.7895322939866369,
+        "alternative": 0.0
+      },
+      "error_px": 10.233655421853332,
+      "admitted": true,
+      "elapsed_ms": 8.619190950412303
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "arm": "left",
+      "close": 46,
+      "proxy": [
+        172.8026853935107,
+        255.38126049657654
+      ],
+      "reason": "Unresolved instance shape (overlap 0.621, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 8.444411039818078
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "arm": "left",
+      "close": 43,
+      "proxy": [
+        190.05200282444767,
+        185.0709366673905
+      ],
+      "reason": "Unresolved instance shape (overlap 0.656, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 8.22830299148336
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "arm": "left",
+      "close": 31,
+      "proxy": [
+        202.0772262612023,
+        240.74253138476678
+      ],
+      "hit": {
+        "pixel": [
+          198.97790094314198,
+          249.75989011383183
+        ],
+        "angle_deg": 333,
+        "score": 0.7469300587293113,
+        "alternative": 0.0
+      },
+      "error_px": 9.535123275333959,
+      "admitted": false,
+      "elapsed_ms": 8.128595014568418
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "arm": "left",
+      "close": 71,
+      "proxy": [
+        300.65585566919856,
+        250.5616006019737
+      ],
+      "hit": {
+        "pixel": [
+          303.78347264613706,
+          250.94845201809113
+        ],
+        "angle_deg": 324,
+        "score": 0.7309170785282811,
+        "alternative": 0.0
+      },
+      "error_px": 3.151450772673748,
+      "admitted": false,
+      "elapsed_ms": 8.660377992782742
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "arm": "left",
+      "close": 49,
+      "proxy": [
+        257.8633802675466,
+        284.3734117298319
+      ],
+      "reason": "Unresolved instance shape (overlap 0.664, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 8.66445602150634
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "arm": "left",
+      "close": 56,
+      "proxy": [
+        321.5455511571694,
+        175.54836847220213
+      ],
+      "hit": {
+        "pixel": [
+          319.6716129117978,
+          172.30718497598775
+        ],
+        "angle_deg": 345,
+        "score": 0.8322460391425905,
+        "alternative": 0.0
+      },
+      "error_px": 3.743917066869792,
+      "admitted": true,
+      "elapsed_ms": 8.359340019524097
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "arm": "left",
+      "close": 51,
+      "proxy": [
+        285.69356527166036,
+        174.3364351421225
+      ],
+      "reason": "Unresolved instance shape (overlap 0.677, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 7.968032034114003
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "arm": "left",
+      "close": 41,
+      "proxy": [
+        304.0394802285334,
+        207.35841523015048
+      ],
+      "reason": "Unresolved instance shape (overlap 0.686, alternative 0.000)",
+      "admitted": false,
+      "elapsed_ms": 8.28659301623702
+    }
+  ]
+}

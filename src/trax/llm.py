@@ -4,7 +4,8 @@ from __future__ import annotations
 import re
 import time
 from contextvars import ContextVar
-from typing import Any, Callable, Mapping, TypeVar
+from pathlib import Path
+from typing import Any, Callable, Mapping, Sequence, TypeVar
 
 from .backends import invoke_backend
 from .sandbox import CancellationToken
@@ -46,8 +47,10 @@ def make_live_llm_fn(
     timeout_s: float = 180.0,
     max_retries: int = 3,
     retry_backoff_s: float = 8.0,
+    images: Sequence[Path] = (),
 ) -> LLMGenerateFn:
     """Create a retry-capable LLM invocation callable backed by TRAX's stdlib provider adapter."""
+    img_tuple = tuple(Path(p) for p in images) if provider == "codex_cli" else ()
 
     def _call(prompt: str) -> dict[str, Any]:
         last_exc: Exception | None = None
@@ -61,6 +64,7 @@ def make_live_llm_fn(
                     model=model,
                     reasoning_effort=reasoning_effort,
                     cancel_token=_model_cancel.get(),
+                    images=img_tuple,
                 )
                 return {
                     "raw_output": res["raw_output"],

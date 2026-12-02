@@ -1,0 +1,24 @@
+{
+  "criteria": "pack-layout11-shoe-lookahead-selection.json",
+  "choices": [
+    {
+      "source_commands": 578,
+      "offset": [
+        60,
+        -20
+      ]
+    }
+  ],
+  "selected_offset": [
+    60,
+    -20
+  ],
+  "stage_source_commands": 429,
+  "source_frames": 1347,
+  "skill_sha256": "b76761b010b29601cf80c921b1f17f3b344e4e3cf0b760adcd372a8601331bfc",
+  "carry_start": 155,
+  "release_start": 283,
+  "withdrawal_start": 290,
+  "end": 429,
+  "design_sha256": "b99c8db40d25cdad3c85ae98ea7acd5f2b83e7caf29b5260c37a50030d4b4fdb"
+}

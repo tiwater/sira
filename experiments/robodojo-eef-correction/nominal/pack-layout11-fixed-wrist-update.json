@@ -1,0 +1,124 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "e0d80dcfd0034351bd86a14badaacff9",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 1.222245776807679,
+      "cleared_distance": 0.3119317599130913,
+      "compared_pixels": 724
+    },
+    "dispatched": 0,
+    "skill_sha256": "abbe98c8bf717e33a929cf120c4409b69528904520121384b992ea900b5d60f1",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6130235195159912,
+        "box": [
+          266.638671875,
+          52.80970001220703,
+          402.374755859375,
+          201.14642333984375
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5179196000099182,
+        "box": [
+          317.3676452636719,
+          240.37677001953125,
+          388.1652526855469,
+          311.8989562988281
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.46478670835494995,
+        "box": [
+          393.83587646484375,
+          189.2971954345703,
+          460.95867919921875,
+          236.9609832763672
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.4868617355823517,
+        "box": [
+          478.3569641113281,
+          182.8126678466797,
+          545.287109375,
+          234.2045135498047
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.34120115637779236,
+        "box": [
+          523.8510131835938,
+          124.37079620361328,
+          639.7897338867188,
+          241.29949951171875
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.32150015234947205,
+        "box": [
+          490.31768798828125,
+          392.2212829589844,
+          639.7418823242188,
+          479.44183349609375
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.3012233078479767,
+        "box": [
+          116.20103454589844,
+          206.55213928222656,
+          148.13230895996094,
+          272.03302001953125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.26406943798065186,
+        "box": [
+          295.8713073730469,
+          424.6608581542969,
+          344.3255920410156,
+          479.12451171875
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.29528623819351196,
+        "box": [
+          32.42330551147461,
+          241.9905548095703,
+          116.27288055419922,
+          311.9438171386719
+        ]
+      }
+    ],
+    "reason": "Too many proposals for the bounded recovery screen",
+    "local_detector_calls": 1,
+    "planning_seconds": 4.046573838975746,
+    "review_and_execution_seconds": 4.120367775991326,
+    "end_tick": 160
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": []
+}

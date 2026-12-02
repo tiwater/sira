@@ -1,0 +1,125 @@
+{
+  "episode_id": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "native_score_100": 25.0,
+  "selector": "esi-v2",
+  "skill_sha256": "903cb4268ad6e5a53c1dfdc38ec5fe60d1e1840a70f18019af000874cb134a67",
+  "active_ticks": 660,
+  "last_source_frame": 1595,
+  "native_ticks": 1300,
+  "arm": "right",
+  "phases": {
+    "first_approach": {
+      "ticks": 201,
+      "valid_ticks": 201,
+      "any_finger": {
+        "/World/envs/env_0/rigid/box/box_0_5": 30,
+        "/World/envs/env_0/rigid/car/car_0_1": 20
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/box/box_0_5": 29,
+        "/World/envs/env_0/rigid/car/car_0_1": 11
+      },
+      "first_tick": 1,
+      "last_tick": 201
+    },
+    "car_carry": {
+      "ticks": 79,
+      "valid_ticks": 79,
+      "any_finger": {
+        "/World/envs/env_0/rigid/car/car_0_1": 69,
+        "/World/envs/env_0/rigid/box/box_0_5": 5
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/car/car_0_1": 69
+      },
+      "first_tick": 202,
+      "last_tick": 280
+    },
+    "car_release": {
+      "ticks": 9,
+      "valid_ticks": 9,
+      "any_finger": {
+        "/World/envs/env_0/rigid/box/box_0_5": 9
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/box/box_0_5": 6
+      },
+      "first_tick": 281,
+      "last_tick": 289
+    },
+    "car_withdrawal": {
+      "ticks": 58,
+      "valid_ticks": 58,
+      "any_finger": {
+        "/World/envs/env_0/rigid/box/box_0_5": 7
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/box/box_0_5": 7
+      },
+      "first_tick": 290,
+      "last_tick": 347
+    },
+    "hammer_open_transfer": {
+      "ticks": 57,
+      "valid_ticks": 57,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 348,
+      "last_tick": 404
+    },
+    "hammer_approach": {
+      "ticks": 22,
+      "valid_ticks": 22,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 8
+      },
+      "both_fingers": {},
+      "first_tick": 405,
+      "last_tick": 426
+    },
+    "hammer_close_and_lift": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 11
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 9
+      },
+      "first_tick": 427,
+      "last_tick": 438
+    },
+    "hammer_carry": {
+      "ticks": 163,
+      "valid_ticks": 163,
+      "any_finger": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 163
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 163
+      },
+      "first_tick": 439,
+      "last_tick": 601
+    },
+    "hammer_release": {
+      "ticks": 11,
+      "valid_ticks": 11,
+      "any_finger": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 3
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 3
+      },
+      "first_tick": 602,
+      "last_tick": 612
+    },
+    "hammer_withdrawal": {
+      "ticks": 48,
+      "valid_ticks": 48,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 613,
+      "last_tick": 660
+    }
+  }
+}

@@ -1,0 +1,4845 @@
+{
+  "evidence": "Read-only native PhysX finger normal-contact telemetry; no force gating or additional physics steps",
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "start": 160,
+  "end": 376,
+  "stop": "bounded_pickup_ended",
+  "tracking_error_m": 0.0019273895866476788,
+  "bridge_ticks": 136,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "pickup_development_probe",
+    "native_control_steps": 376,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "valid_windows": 216,
+  "rows": [
+    {
+      "tick": 161,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 162,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 163,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 164,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 165,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 166,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 167,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 168,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 169,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 170,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 171,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 172,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 173,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 174,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 175,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 176,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 177,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 178,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 179,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 180,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 181,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 182,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 183,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 184,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 185,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 186,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 187,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 188,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 189,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 190,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 191,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 192,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 193,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 194,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 195,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 196,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 197,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 198,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 199,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 200,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 201,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 202,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 203,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 204,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 205,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 206,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 207,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 208,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 209,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 210,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 211,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 212,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 213,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 214,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 215,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 216,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 217,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 218,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 219,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 220,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 221,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 222,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 223,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 224,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 225,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 226,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 227,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 228,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 229,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 230,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 231,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 232,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 233,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 234,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 235,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 236,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 237,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 238,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 239,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 240,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 241,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 242,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 243,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 244,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 245,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 246,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 247,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 248,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 249,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 250,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 251,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 252,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 253,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 254,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 255,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 256,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 257,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 258,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 259,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 260,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 261,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 262,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 263,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 264,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 265,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 266,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 267,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 268,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 269,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 270,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 271,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 272,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 273,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 274,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 275,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 276,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 277,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 278,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 279,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 280,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 281,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 282,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 283,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 284,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 285,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 286,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 287,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 288,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 289,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 290,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 291,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 292,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 293,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 294,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 295,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 296,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 297,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 298,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 299,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 300,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 301,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 302,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 303,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 304,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 305,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 306,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 307,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 308,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 309,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 310,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 311,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 312,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 313,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 314,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 315,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 316,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 317,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 318,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 319,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 320,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 321,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 322,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 323,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 324,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 325,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 326,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 327,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 328,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 329,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 330,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 331,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 332,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 333,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 334,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 335,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 336,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 337,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 338,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 339,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 340,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 341,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 342,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 343,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 344,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 345,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 346,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 347,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 348,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 349,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 350,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 351,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 352,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 353,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 354,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 355,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 356,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 357,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 358,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 359,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 360,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 361,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 362,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 363,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 8.377192614235797,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                0.6493558641523123,
+                0.5275823175907135,
+                -0.042040704283863306
+              ],
+              "force_magnitude_mean_N": 0.8377192614235798,
+              "force_magnitude_peak_N": 8.377192614235797,
+              "contact_ratio": 0.4,
+              "force_world_substeps_N": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  6.493558641523123,
+                  5.275823175907135,
+                  -0.42040704283863306
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 364,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 3.934351442255341,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                1.4328366320114583,
+                1.178323692874983,
+                -0.08765084530750755
+              ],
+              "force_magnitude_mean_N": 1.85720298047671,
+              "force_magnitude_peak_N": 3.934351442255341,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.2534427223727107,
+                  1.0242388816550374,
+                  -0.07270730566233397
+                ],
+                [
+                  2.5440456811338663,
+                  2.080334350466728,
+                  -0.14220268349163234
+                ],
+                [
+                  2.402813406661153,
+                  1.9691959023475647,
+                  -0.13780109293293208
+                ],
+                [
+                  3.036022186279297,
+                  2.494964748620987,
+                  -0.19194128981325775
+                ],
+                [
+                  2.150996821001172,
+                  1.7750157276168466,
+                  -0.13993617903906852
+                ],
+                [
+                  2.098781755194068,
+                  1.7387394327670336,
+                  -0.13688855688087642
+                ],
+                [
+                  0.842263747472316,
+                  0.7007478852756321,
+                  -0.05503134525497444
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 365,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "force_magnitude_mean_N": 0.0,
+              "force_magnitude_peak_N": 0.0,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 366,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 24.255273219757072,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                7.860163971781731,
+                6.793912686407566,
+                -0.009111947110795882
+              ],
+              "force_magnitude_mean_N": 10.389398305190998,
+              "force_magnitude_peak_N": 24.255273219757072,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  12.609639205038548,
+                  10.943151079118252,
+                  -0.011261967301834375
+                ],
+                [
+                  13.453175313770771,
+                  11.612710542976856,
+                  -0.013725168173550628
+                ],
+                [
+                  16.07723720371723,
+                  13.883674517273903,
+                  -0.02245914947707206
+                ],
+                [
+                  18.108272925019264,
+                  15.641668811440468,
+                  -0.023240634618559852
+                ],
+                [
+                  18.353315070271492,
+                  15.857921913266182,
+                  -0.0204325515369419
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 25.285093273745165,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -9.642501827329397,
+                -8.050147630274296,
+                -0.9442842507269233
+              ],
+              "force_magnitude_mean_N": 12.596654646327906,
+              "force_magnitude_peak_N": 25.285093273745165,
+              "contact_ratio": 0.9,
+              "force_world_substeps_N": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -8.176830597221851,
+                  -6.7949313670396805,
+                  -0.705481565091759
+                ],
+                [
+                  -5.737089551985264,
+                  -4.770878702402115,
+                  -0.5590192740783095
+                ],
+                [
+                  -11.487957090139389,
+                  -9.587930515408516,
+                  -1.1596283875405788
+                ],
+                [
+                  -14.805573038756847,
+                  -12.364639900624752,
+                  -1.465550041757524
+                ],
+                [
+                  -17.562178894877434,
+                  -14.673375524580479,
+                  -1.732233795337379
+                ],
+                [
+                  -19.311552867293358,
+                  -16.139088198542595,
+                  -1.9071375718340278
+                ],
+                [
+                  -19.34383623301983,
+                  -16.17063209414482,
+                  -1.9137918716296554
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 367,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 24.3930172647294,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                11.693873815238476,
+                10.105042578652501,
+                -0.01811166630432126
+              ],
+              "force_magnitude_mean_N": 15.455060660003511,
+              "force_magnitude_peak_N": 24.3930172647294,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.403912764042616,
+                  2.9412724543362856,
+                  -0.0038715497794328257
+                ],
+                [
+                  4.499129951000214,
+                  3.8872368168085814,
+                  -0.006063226464902982
+                ],
+                [
+                  6.6307722590863705,
+                  5.72940381243825,
+                  -0.009287559805670753
+                ],
+                [
+                  8.765025064349174,
+                  7.573855109512806,
+                  -0.01303848603129154
+                ],
+                [
+                  10.95060259103775,
+                  9.462621994316578,
+                  -0.016731528376112692
+                ],
+                [
+                  13.11935018748045,
+                  11.337069794535637,
+                  -0.020287068764446303
+                ],
+                [
+                  15.312837436795235,
+                  13.232643716037273,
+                  -0.023805392629583366
+                ],
+                [
+                  17.509227618575096,
+                  15.130673535168171,
+                  -0.027681700885295868
+                ],
+                [
+                  18.29136721789837,
+                  15.806496143341064,
+                  -0.02945894084405154
+                ],
+                [
+                  18.456513062119484,
+                  15.949152410030365,
+                  -0.03089120946242474
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 25.632291416696024,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -12.809576885774732,
+                -10.709739523008466,
+                -1.2619487242773175
+              ],
+              "force_magnitude_mean_N": 16.74444078667662,
+              "force_magnitude_peak_N": 25.632291416696024,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -4.025866277515888,
+                  -3.3656577579677105,
+                  -0.3982161870226264
+                ],
+                [
+                  -5.380804650485516,
+                  -4.497954156249762,
+                  -0.531097874045372
+                ],
+                [
+                  -7.631330285221338,
+                  -6.379763130098581,
+                  -0.7528631249442697
+                ],
+                [
+                  -9.906361810863018,
+                  -8.28209426254034,
+                  -0.9764810092747211
+                ],
+                [
+                  -12.14523147791624,
+                  -10.154136456549168,
+                  -1.1967014288529754
+                ],
+                [
+                  -14.383552595973015,
+                  -12.025943025946617,
+                  -1.4170105569064617
+                ],
+                [
+                  -16.59754477441311,
+                  -13.87715246528387,
+                  -1.6349991783499718
+                ],
+                [
+                  -18.811754882335663,
+                  -15.728486701846123,
+                  -1.8526322674006224
+                ],
+                [
+                  -19.608652219176292,
+                  -16.394758597016335,
+                  -1.9305470632389188
+                ],
+                [
+                  -19.604669883847237,
+                  -16.39144867658615,
+                  -1.928938552737236
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 368,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 24.6201298637109,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                11.657299636863172,
+                10.075930203311145,
+                -0.024020164573812508
+              ],
+              "force_magnitude_mean_N": 15.408361008377346,
+              "force_magnitude_peak_N": 24.6201298637109,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.4143587108701468,
+                  2.95052002184093,
+                  -0.006131652753538219
+                ],
+                [
+                  4.604971036314964,
+                  3.9794077165424824,
+                  -0.010269777703797445
+                ],
+                [
+                  6.615035235881805,
+                  5.716721061617136,
+                  -0.015177570276136976
+                ],
+                [
+                  8.711623027920723,
+                  7.528927177190781,
+                  -0.0205750602617627
+                ],
+                [
+                  10.831821709871292,
+                  9.361342526972294,
+                  -0.02666315413080156
+                ],
+                [
+                  12.96006515622139,
+                  11.202686466276646,
+                  -0.022433996491599828
+                ],
+                [
+                  15.084147453308105,
+                  13.038810342550278,
+                  -0.02753089393081609
+                ],
+                [
+                  17.227506265044212,
+                  14.891480095684528,
+                  -0.033116080885520205
+                ],
+                [
+                  18.4974055737257,
+                  15.98912850022316,
+                  -0.03773536445805803
+                ],
+                [
+                  18.62606219947338,
+                  16.10027812421322,
+                  -0.04056809484609403
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 25.548675368282552,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -12.639824533835053,
+                -10.56988942436874,
+                -1.2317025335505605
+              ],
+              "force_magnitude_mean_N": 16.522857810553276,
+              "force_magnitude_peak_N": 25.548675368282552,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -4.186622798442841,
+                  -3.5004657693207264,
+                  -0.41142740519717336
+                ],
+                [
+                  -5.427985917776823,
+                  -4.538448993116617,
+                  -0.5310913547873497
+                ],
+                [
+                  -7.591685280203819,
+                  -6.3479566015303135,
+                  -0.7423385395668447
+                ],
+                [
+                  -9.762807749211788,
+                  -8.163812570273876,
+                  -0.9540161117911339
+                ],
+                [
+                  -11.9093032553792,
+                  -9.958868846297264,
+                  -1.1626085033640265
+                ],
+                [
+                  -14.035697095096111,
+                  -11.737304739654064,
+                  -1.3687564060091972
+                ],
+                [
+                  -16.163472086191177,
+                  -13.516823761165142,
+                  -1.574772410094738
+                ],
+                [
+                  -18.27123388648033,
+                  -15.279502607882023,
+                  -1.778387580998242
+                ],
+                [
+                  -19.504841417074203,
+                  -16.31118915975094,
+                  -1.8962043104693294
+                ],
+                [
+                  -19.54459585249424,
+                  -16.344521194696426,
+                  -1.89742271322757
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 369,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 24.492726675677535,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                11.286858026869595,
+                9.757671225816011,
+                -0.03802170131166349
+              ],
+              "force_magnitude_mean_N": 14.920012494247814,
+              "force_magnitude_peak_N": 24.492726675677535,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.3196427393704653,
+                  2.8694849461317062,
+                  -0.007792405995132867
+                ],
+                [
+                  4.529074300080538,
+                  3.915021661669016,
+                  -0.012787349987775087
+                ],
+                [
+                  6.3270037062466145,
+                  5.469494499266148,
+                  -0.01821138539526146
+                ],
+                [
+                  8.33034422248602,
+                  7.2017633356153965,
+                  -0.02497074456186965
+                ],
+                [
+                  10.333295911550522,
+                  8.933383040130138,
+                  -0.032273674150928855
+                ],
+                [
+                  12.351472862064838,
+                  10.678237304091454,
+                  -0.04025446469313465
+                ],
+                [
+                  14.35615960508585,
+                  12.411310337483883,
+                  -0.04874050500802696
+                ],
+                [
+                  16.38685166835785,
+                  14.166916720569134,
+                  -0.05760542262578383
+                ],
+                [
+                  18.40631291270256,
+                  15.912789851427078,
+                  -0.06720834790030494
+                ],
+                [
+                  18.528422340750694,
+                  16.01831056177616,
+                  -0.07037271279841661
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 24.972676885463294,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.998152546584606,
+                -10.035682283341885,
+                -1.1509819771163166
+              ],
+              "force_magnitude_mean_N": 15.684239235047063,
+              "force_magnitude_peak_N": 24.972676885463294,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -4.06951829791069,
+                  -3.403241280466318,
+                  -0.39439904503524303
+                ],
+                [
+                  -5.074963439255953,
+                  -4.244248848408461,
+                  -0.4894646117463708
+                ],
+                [
+                  -7.14656850323081,
+                  -5.977126304060221,
+                  -0.688898260705173
+                ],
+                [
+                  -9.147747419774532,
+                  -7.65137979760766,
+                  -0.8807594422250986
+                ],
+                [
+                  -11.149427853524685,
+                  -9.32573713362217,
+                  -1.0721128201112151
+                ],
+                [
+                  -13.116725720465183,
+                  -10.971425101161003,
+                  -1.2595407897606492
+                ],
+                [
+                  -15.09819459170103,
+                  -12.628888711333275,
+                  -1.4477984514087439
+                ],
+                [
+                  -17.055705189704895,
+                  -14.266385696828365,
+                  -1.633501029573381
+                ],
+                [
+                  -19.018901512026787,
+                  -15.908647328615189,
+                  -1.818989054299891
+                ],
+                [
+                  -19.103772938251495,
+                  -15.979742631316185,
+                  -1.8243562662974
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 370,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.863745212923455,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                10.998695576563478,
+                9.510165080428123,
+                -0.05052541464465321
+              ],
+              "force_magnitude_mean_N": 14.540189312852851,
+              "force_magnitude_peak_N": 23.863745212923455,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.3081378787755966,
+                  2.859971718862653,
+                  -0.013101628610456828
+                ],
+                [
+                  4.296652507036924,
+                  3.7149644922465086,
+                  -0.017533762729726732
+                ],
+                [
+                  6.1715589836239815,
+                  5.3361267782747746,
+                  -0.025810182705754414
+                ],
+                [
+                  8.116332814097404,
+                  7.017801981419325,
+                  -0.034852106182370335
+                ],
+                [
+                  10.082310996949673,
+                  8.717740885913372,
+                  -0.04435482696862891
+                ],
+                [
+                  12.036948464810848,
+                  10.407989844679832,
+                  -0.054427877330454066
+                ],
+                [
+                  14.008665457367897,
+                  12.112943455576897,
+                  -0.06497062713606283
+                ],
+                [
+                  15.954289585351944,
+                  13.79529107362032,
+                  -0.07614336936967447
+                ],
+                [
+                  17.96080730855465,
+                  15.530398115515709,
+                  -0.0857788254506886
+                ],
+                [
+                  18.051251769065857,
+                  15.608422458171844,
+                  -0.08828093996271491
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 24.053838529006725,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.522076465189457,
+                -9.639768279157579,
+                -1.0914830898400396
+              ],
+              "force_magnitude_mean_N": 15.062361132139534,
+              "force_magnitude_peak_N": 24.053838529006725,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.850834909826517,
+                  -3.2211376819759607,
+                  -0.36712989094667137
+                ],
+                [
+                  -4.847957752645016,
+                  -4.055625293403864,
+                  -0.4616322985384613
+                ],
+                [
+                  -6.819458212703466,
+                  -5.70504367351532,
+                  -0.6486905622296035
+                ],
+                [
+                  -8.766856044530869,
+                  -7.334430702030659,
+                  -0.832980964332819
+                ],
+                [
+                  -10.669348761439323,
+                  -8.926189504563808,
+                  -1.0126488050445914
+                ],
+                [
+                  -12.600081041455269,
+                  -10.541715659201145,
+                  -1.1943925637751818
+                ],
+                [
+                  -14.499722979962826,
+                  -12.131194584071636,
+                  -1.3728177873417735
+                ],
+                [
+                  -16.440026462078094,
+                  -13.75467423349619,
+                  -1.554351532831788
+                ],
+                [
+                  -18.326232209801674,
+                  -15.332899987697601,
+                  -1.7326318193227053
+                ],
+                [
+                  -18.400246277451515,
+                  -15.394771471619606,
+                  -1.7375546740368009
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 371,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.94446115666313,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                11.167342704720795,
+                9.657855471596122,
+                -0.06468462615885073
+              ],
+              "force_magnitude_mean_N": 14.764413606464306,
+              "force_magnitude_peak_N": 23.94446115666313,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.3749130088835955,
+                  2.918202430009842,
+                  -0.01705879913060926
+                ],
+                [
+                  4.449734464287758,
+                  3.847816027700901,
+                  -0.02322752152394969
+                ],
+                [
+                  6.426886655390263,
+                  5.557797849178314,
+                  -0.03432970697758719
+                ],
+                [
+                  8.376860059797764,
+                  7.244218606501818,
+                  -0.04595245991367847
+                ],
+                [
+                  10.31234860420227,
+                  8.918201550841331,
+                  -0.05802455052617006
+                ],
+                [
+                  12.247390113770962,
+                  10.59182919561863,
+                  -0.07046246173558757
+                ],
+                [
+                  14.184354804456234,
+                  12.267165817320347,
+                  -0.08311862620757893
+                ],
+                [
+                  16.122834756970406,
+                  13.943870551884174,
+                  -0.09591918205842376
+                ],
+                [
+                  18.067704513669014,
+                  15.626166015863419,
+                  -0.10884298535529524
+                ],
+                [
+                  18.110400065779686,
+                  15.663286671042442,
+                  -0.10990996815962717
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 23.646041473283308,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.11304888036102,
+                -9.29969735443592,
+                -1.039607945131138
+              ],
+              "force_magnitude_mean_N": 14.528076969962552,
+              "force_magnitude_peak_N": 23.646041473283308,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.5540650133043528,
+                  -2.973583061248064,
+                  -0.3350422775838524
+                ],
+                [
+                  -4.478492774069309,
+                  -3.7473016418516636,
+                  -0.4214737273287028
+                ],
+                [
+                  -6.364940200001001,
+                  -5.325984675437212,
+                  -0.5982459988445044
+                ],
+                [
+                  -8.283745497465134,
+                  -6.931755226105452,
+                  -0.7774279220029712
+                ],
+                [
+                  -10.214774869382381,
+                  -8.547755889594555,
+                  -0.9572248090989888
+                ],
+                [
+                  -12.14597187936306,
+                  -10.164004750549793,
+                  -1.136688981205225
+                ],
+                [
+                  -14.074987731873989,
+                  -11.778419837355614,
+                  -1.315734232775867
+                ],
+                [
+                  -16.001081094145775,
+                  -13.390478678047657,
+                  -1.4943820424377918
+                ],
+                [
+                  -17.924880608916283,
+                  -15.000667423009872,
+                  -1.6727324109524488
+                ],
+                [
+                  -18.08754913508892,
+                  -15.137022361159325,
+                  -1.6871270490810275
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 372,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.733780198680634,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                10.996909462846816,
+                9.513347316533327,
+                -0.08024359703995287
+              ],
+              "force_magnitude_mean_N": 14.541054137895648,
+              "force_magnitude_peak_N": 23.733780198680634,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  3.394542960450053,
+                  2.9358786996454,
+                  -0.020510082322289236
+                ],
+                [
+                  4.424906801432371,
+                  3.8264088798314333,
+                  -0.028260337785468437
+                ],
+                [
+                  6.320358254015446,
+                  5.465644411742687,
+                  -0.04296228871680796
+                ],
+                [
+                  8.17923154681921,
+                  7.073601707816124,
+                  -0.05886245708097704
+                ],
+                [
+                  10.061724111437798,
+                  8.702310733497143,
+                  -0.0755613436922431
+                ],
+                [
+                  11.973760090768337,
+                  10.357029736042023,
+                  -0.09197652252623811
+                ],
+                [
+                  13.92445620149374,
+                  12.045715935528278,
+                  -0.10719726560637355
+                ],
+                [
+                  15.901852399110794,
+                  13.758089393377304,
+                  -0.12008501653326675
+                ],
+                [
+                  17.947034910321236,
+                  15.52994828671217,
+                  -0.13025612861383706
+                ],
+                [
+                  17.84122735261917,
+                  15.438845381140709,
+                  -0.1267645275220275
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 23.942902499432304,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.062847799621522,
+                -9.260562271811068,
+                -1.0184561862843111
+              ],
+              "force_magnitude_mean_N": 14.46312168125784,
+              "force_magnitude_peak_N": 23.942902499432304,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.1573011074215174,
+                  -2.642269479110837,
+                  -0.29458157951012254
+                ],
+                [
+                  -4.112761002033949,
+                  -3.4412951208651066,
+                  -0.38229094934649765
+                ],
+                [
+                  -6.147031672298908,
+                  -5.143643822520971,
+                  -0.568896415643394
+                ],
+                [
+                  -8.200990036129951,
+                  -6.862746551632881,
+                  -0.7557561038993299
+                ],
+                [
+                  -10.228745639324188,
+                  -8.560266345739365,
+                  -0.9394753724336624
+                ],
+                [
+                  -12.21812330186367,
+                  -10.226159356534481,
+                  -1.1201646411791444
+                ],
+                [
+                  -14.16750531643629,
+                  -11.859076097607613,
+                  -1.2987104710191488
+                ],
+                [
+                  -16.08312875032425,
+                  -13.464339077472687,
+                  -1.4767437241971493
+                ],
+                [
+                  -18.001584336161613,
+                  -15.07273968309164,
+                  -1.6582504613325
+                ],
+                [
+                  -18.311306834220886,
+                  -15.333087183535099,
+                  -1.6896921442821622
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 373,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.3093083703556,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                10.578186481143348,
+                9.19718987406668,
+                -0.10223271309328652
+              ],
+              "force_magnitude_mean_N": 14.017792201982738,
+              "force_magnitude_peak_N": 23.3093083703556,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  2.8286040760576725,
+                  2.448145765811205,
+                  -0.018299919247510843
+                ],
+                [
+                  3.911130130290985,
+                  3.387113567441702,
+                  -0.03897419446730055
+                ],
+                [
+                  5.7658604346215725,
+                  5.003747995942831,
+                  -0.09432814840693027
+                ],
+                [
+                  7.080989133100957,
+                  6.145690189441666,
+                  -0.008761276262703177
+                ],
+                [
+                  9.550808608764783,
+                  8.289020244774292,
+                  -0.017928873354833286
+                ],
+                [
+                  12.497193296439946,
+                  10.873615741729736,
+                  -0.13130440493114293
+                ],
+                [
+                  13.736891094595194,
+                  11.953122448176146,
+                  -0.1498483688919805
+                ],
+                [
+                  15.636841766536236,
+                  13.607914559543133,
+                  -0.17483959891251288
+                ],
+                [
+                  17.582393251359463,
+                  15.301770064979792,
+                  -0.19783108291449025
+                ],
+                [
+                  17.19115301966667,
+                  14.9617581628263,
+                  -0.19021126354346052
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 24.67894428177951,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -10.755403246730566,
+                -9.131177724339068,
+                -0.6511217914521694
+              ],
+              "force_magnitude_mean_N": 14.12432699491048,
+              "force_magnitude_peak_N": 24.67894428177951,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.1549232080578804,
+                  -2.6422396767884493,
+                  -0.29313075356185436
+                ],
+                [
+                  -3.568303771317005,
+                  -2.9903706163167953,
+                  -0.3192884905729443
+                ],
+                [
+                  -5.112410057336092,
+                  -4.293613135814667,
+                  -0.42556124390102923
+                ],
+                [
+                  -6.933893542736769,
+                  -5.8466605842113495,
+                  -0.517304870299995
+                ],
+                [
+                  -9.320979937911034,
+                  -7.903832010924816,
+                  -0.6002180161885917
+                ],
+                [
+                  -12.16210052371025,
+                  -10.348605923354626,
+                  -0.6725012208335102
+                ],
+                [
+                  -14.106924645602703,
+                  -12.00609840452671,
+                  -0.7747932686470449
+                ],
+                [
+                  -16.21159538626671,
+                  -13.799228705465794,
+                  -0.886110938154161
+                ],
+                [
+                  -18.20700615644455,
+                  -15.498064458370209,
+                  -0.9938526200130582
+                ],
+                [
+                  -18.77589523792267,
+                  -15.983063727617264,
+                  -1.0284564923495054
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 374,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.459538945998943,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                10.962662991369143,
+                9.5407007727772,
+                -0.12008338958366949
+              ],
+              "force_magnitude_mean_N": 14.533392711764288,
+              "force_magnitude_peak_N": 23.459538945998943,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  2.870479365810752,
+                  2.4982565082609653,
+                  -0.028894803108414635
+                ],
+                [
+                  4.637438338249922,
+                  4.035730380564928,
+                  -0.04306733171688393
+                ],
+                [
+                  6.827522534877062,
+                  5.942013114690781,
+                  -0.059710557252401486
+                ],
+                [
+                  8.584018796682358,
+                  7.4703628197312355,
+                  -0.08059643005253747
+                ],
+                [
+                  10.26238250778988,
+                  8.930935757234693,
+                  -0.10215758584308787
+                ],
+                [
+                  12.062326772138476,
+                  10.497587965801358,
+                  -0.13127944657753687
+                ],
+                [
+                  13.852321775630116,
+                  12.055768631398678,
+                  -0.15763928968226537
+                ],
+                [
+                  15.73042431846261,
+                  13.690081425011158,
+                  -0.18549101878306828
+                ],
+                [
+                  17.695602495223284,
+                  15.400357078760862,
+                  -0.21123857732163742
+                ],
+                [
+                  17.10411300882697,
+                  14.885914046317339,
+                  -0.20075885549886152
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 25.13878071421475,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.133364494889975,
+                -9.478345443494618,
+                -0.6103754145442508
+              ],
+              "force_magnitude_mean_N": 14.634326761478187,
+              "force_magnitude_peak_N": 25.13878071421475,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.52022354491055,
+                  -2.9966048896312714,
+                  -0.19630302267614752
+                ],
+                [
+                  -3.8384736981242895,
+                  -3.2673135865479708,
+                  -0.21702641970477998
+                ],
+                [
+                  -5.5809346958994865,
+                  -4.750875756144524,
+                  -0.31856950954534113
+                ],
+                [
+                  -7.93167669326067,
+                  -6.751819513738155,
+                  -0.44770390377379954
+                ],
+                [
+                  -9.955886751413345,
+                  -8.474884554743767,
+                  -0.5563735612668097
+                ],
+                [
+                  -12.243702076375484,
+                  -10.423333384096622,
+                  -0.6730871391482651
+                ],
+                [
+                  -14.355701394379139,
+                  -12.222602032124996,
+                  -0.7820005994290113
+                ],
+                [
+                  -16.37887954711914,
+                  -13.945120386779308,
+                  -0.8855421910993755
+                ],
+                [
+                  -18.40330846607685,
+                  -15.668177977204323,
+                  -0.9922314202412963
+                ],
+                [
+                  -19.12485808134079,
+                  -16.28272235393524,
+                  -1.034916378557682
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 375,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.475694596713687,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                11.013358435593545,
+                9.586967749055475,
+                -0.09636070972192101
+              ],
+              "force_magnitude_mean_N": 14.601831929567997,
+              "force_magnitude_peak_N": 23.475694596713687,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  2.5230192113667727,
+                  2.195787150412798,
+                  -0.02617612699395977
+                ],
+                [
+                  4.835191182792187,
+                  4.208079073578119,
+                  -0.04187519516563043
+                ],
+                [
+                  6.862422917038202,
+                  5.97337493672967,
+                  -0.044516553316498175
+                ],
+                [
+                  8.790446911007166,
+                  7.651743479073048,
+                  -0.05829295150761027
+                ],
+                [
+                  10.439784964546561,
+                  9.087840444408357,
+                  -0.07451644887623843
+                ],
+                [
+                  12.165752938017249,
+                  10.590326972305775,
+                  -0.09745936768013053
+                ],
+                [
+                  13.954564929008484,
+                  12.147634755820036,
+                  -0.12340350440354086
+                ],
+                [
+                  15.784830786287785,
+                  13.740691356360912,
+                  -0.15003333828644827
+                ],
+                [
+                  17.706220038235188,
+                  15.413208398967981,
+                  -0.17611248040338978
+                ],
+                [
+                  17.07135047763586,
+                  14.860990922898054,
+                  -0.1712211305857636
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 25.181005288869788,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -11.068770848214626,
+                -9.425904229283333,
+                -0.6306342140305787
+              ],
+              "force_magnitude_mean_N": 14.55208729594778,
+              "force_magnitude_peak_N": 25.181005288869788,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -3.8952466566115618,
+                  -3.3164385240525007,
+                  -0.21607156668324023
+                ],
+                [
+                  -3.6605934146791697,
+                  -3.1167177949100733,
+                  -0.2092958748107776
+                ],
+                [
+                  -5.533059127628803,
+                  -4.711593966931105,
+                  -0.3282851539552212
+                ],
+                [
+                  -7.654604967683554,
+                  -6.518228445202112,
+                  -0.45305758249014616
+                ],
+                [
+                  -9.848699904978275,
+                  -8.387289009988308,
+                  -0.578043342102319
+                ],
+                [
+                  -12.053817510604858,
+                  -10.265369899570942,
+                  -0.6970472168177366
+                ],
+                [
+                  -14.229477383196354,
+                  -12.117662467062473,
+                  -0.8109743939712644
+                ],
+                [
+                  -16.301536932587624,
+                  -13.882296159863472,
+                  -0.918413104955107
+                ],
+                [
+                  -18.35664175450802,
+                  -15.63200168311596,
+                  -1.0260824346914887
+                ],
+                [
+                  -19.154030829668045,
+                  -16.311444342136383,
+                  -1.0690714698284864
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 376,
+      "valid": true,
+      "reason": "ok",
+      "left": {
+        "link7": {
+          "force_magnitude_peak_N": 23.389814560693978,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                10.931539116427302,
+                9.516402671579272,
+                -0.08225593101087725
+              ],
+              "force_magnitude_mean_N": 14.49370328651525,
+              "force_magnitude_peak_N": 23.389814560693978,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  2.2176688071340322,
+                  1.9305378664284945,
+                  -0.019525237803463824
+                ],
+                [
+                  4.5210435055196285,
+                  3.9355382323265076,
+                  -0.030774219339946285
+                ],
+                [
+                  6.7891390062868595,
+                  5.911008454859257,
+                  -0.036153793189441785
+                ],
+                [
+                  8.663572371006012,
+                  7.541696424596012,
+                  -0.04855640418099938
+                ],
+                [
+                  10.458625387400389,
+                  9.104537079110742,
+                  -0.06230006238183705
+                ],
+                [
+                  12.152007082477212,
+                  10.578898480162024,
+                  -0.08033552330743987
+                ],
+                [
+                  13.949108775705099,
+                  12.14320259168744,
+                  -0.1042100448103156
+                ],
+                [
+                  15.767849516123533,
+                  13.726385310292244,
+                  -0.1298660718020983
+                ],
+                [
+                  17.641130834817886,
+                  15.357405412942171,
+                  -0.15500656445510685
+                ],
+                [
+                  17.155245877802372,
+                  14.934816863387823,
+                  -0.15583138883812353
+                ]
+              ]
+            }
+          }
+        },
+        "link8": {
+          "force_magnitude_peak_N": 24.719629061553,
+          "objects": {
+            "/World/envs/env_0/rigid/car/car_0_1": {
+              "force_world_mean_N": [
+                -10.947502846829593,
+                -9.323239396326244,
+                -0.6370026108925231
+              ],
+              "force_magnitude_mean_N": 14.39362968425308,
+              "force_magnitude_peak_N": 24.719629061553,
+              "contact_ratio": 1.0,
+              "force_world_substeps_N": [
+                [
+                  -4.0825847536325455,
+                  -3.476759186014533,
+                  -0.23284107737708837
+                ],
+                [
+                  -3.8650978822261095,
+                  -3.2914215698838234,
+                  -0.22809661459177732
+                ],
+                [
+                  -5.424409173429012,
+                  -4.620152525603771,
+                  -0.32812391873449087
+                ],
+                [
+                  -7.526122499257326,
+                  -6.409209221601486,
+                  -0.4531459417194128
+                ],
+                [
+                  -9.697481989860535,
+                  -8.25864914804697,
+                  -0.5805202526971698
+                ],
+                [
+                  -11.825324036180973,
+                  -10.071325115859509,
+                  -0.7002922939136624
+                ],
+                [
+                  -13.996158726513386,
+                  -11.919313110411167,
+                  -0.8167602936737239
+                ],
+                [
+                  -16.09782688319683,
+                  -13.709263876080513,
+                  -0.9272185270674527
+                ],
+                [
+                  -18.15793104469776,
+                  -15.463721007108688,
+                  -1.0359169682487845
+                ],
+                [
+                  -18.802091479301453,
+                  -16.012579202651978,
+                  -1.067110220901668
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

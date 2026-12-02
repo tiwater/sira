@@ -181,6 +181,15 @@
               <td>16–128 eps (4.9–14.2 h)</td>
               <td>No</td>
             </tr>
+            <tr>
+              <td>ESI (<code>2611.18176</code>)</td>
+              <td>LLM–VLA hybrid</td>
+              <td>No</td>
+              <td>Env reward only</td>
+              <td>Online teacher (&gt;0)</td>
+              <td>600 eps + VLA train</td>
+              <td>No</td>
+            </tr>
             <tr class="highlight-row">
               <td><strong>TRAX (Ours)</strong></td>
               <td><strong>Strict 3-Owner</strong></td>
@@ -195,7 +204,7 @@
       </div>
 
       <div class="claim-callout">
-        <strong>Design principle:</strong> While <strong>RAX</strong> scales online exploration, <strong>TRAX</strong> (<em>Transactional Robot Action Execution</em>) focuses on reliable deployment—absorbing SimEX's closed-loop simulator calibration and RAX's AST selective subroutine repair while enforcing strict ownership boundaries, crash reconciliation, and pure-Python-stdlib runtime verifiability.
+        <strong>Design principle:</strong> While <strong>RAX</strong> scales online exploration and <strong>ESI</strong> combines online frontier-LLM supervision with multi-round target-suite VLA post-training and human task briefs, <strong>TRAX</strong> (<em>Transactional Robot Action Execution</em>) targets zero-retraining, zero-task-brief, <code>O(1)</code>-amortized deployment—absorbing SimEX's simulator calibration and RAX's AST selective subroutine repair while enforcing strict ownership boundaries, crash reconciliation, and zero-online-LLM runtime verifiability.
       </div>
     </div>
   </section>
@@ -228,10 +237,12 @@
       </div>
 
 <pre class="code-snippet">git clone https://github.com/tiwater/trax.git &amp;&amp; cd trax
-python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]"
-make test           # Run full unit &amp; regression suite (110 tests, pure stdlib core)
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev,mujoco,robosuite]"
+make test           # Run full unit &amp; regression test suite
 make check-stdlib   # Verify zero third-party imports in src/trax/ core
+make check-arch     # Verify embodiment-agnostic core &amp; one-way UI boundary
 make demo           # Software fixture crash/lost-receipt reconciliation demo
+make reproduce      # Verify receipt SHA-256s &amp; replay frozen policies live in MuJoCo (0 LLM calls)
 make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile trax.pdf</pre>
     </div>
   </section>
@@ -649,7 +660,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
           <tbody>
             <tr>
               <td><span class="ev-badge">fixture</span></td>
-              <td>Deterministic AST sandbox, SHA-256 bundles, SQLite journal reconciliation, 4-layer attribution, rollback drills, 110 passing tests.</td>
+              <td>Deterministic AST sandbox, SHA-256 bundles, SQLite journal reconciliation, 4-layer attribution, rollback drills, and full pure-stdlib unit/contract test suite.</td>
               <td>Does not model physical contact, heat transfer, liquid dynamics, or hardware latency.</td>
             </tr>
             <tr>

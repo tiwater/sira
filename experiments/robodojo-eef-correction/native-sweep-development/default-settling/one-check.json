@@ -1,0 +1,98 @@
+{
+  "evidence_source": "online native simulator on RTX 5090",
+  "split": "standard development",
+  "controller": {
+    "task": "sweep_blocks",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "923c75be23a8ceb2d43765c31bd3928450c0213f05f8752e8436447e88ff918f",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null,
+    "settling_check_budget": 1,
+    "settling_adapter_sha256": "4bfafd1ab2aaa23dfd5c41f58ece40225c833e2f4784300b2dab8d9edf0453f6",
+    "carry_review_budget": 1,
+    "carry_review_model": "gemini-decision-1",
+    "carry_adapter_sha256": "12d403f5983e3abc2f1f379b2121ef0e78d47a4993b6da8a098402140540a3d9"
+  },
+  "trace_sha256": "2d9cf9e04d1716b9dc4e7537219c660d90993c776440aac66061ffff62b534cd",
+  "stages": [
+    {
+      "decision": 19,
+      "tick": 59,
+      "status": "finger_stability_timeout",
+      "left_opening": 0.18434877693653107,
+      "right_opening": 1.0,
+      "left_height": 0.9246125221252441
+    },
+    {
+      "decision": 20,
+      "tick": 64,
+      "status": "targets_reached_not_grasp_verified",
+      "left_opening": 0.17791230976581573,
+      "right_opening": 1.0,
+      "left_height": 0.9246475100517273
+    },
+    {
+      "decision": 23,
+      "tick": 84,
+      "status": "targets_reached_not_grasp_verified",
+      "left_opening": 0.17250408232212067,
+      "right_opening": 1.0,
+      "left_height": 0.9810631275177002
+    },
+    {
+      "decision": 40,
+      "tick": 182,
+      "status": "finger_stability_timeout",
+      "left_opening": 0.14176379144191742,
+      "right_opening": 0.08036842197179794,
+      "left_height": 1.0386574268341064
+    }
+  ],
+  "model_calls": 0,
+  "settling_checks": 1,
+  "wall_seconds": 160.77253119001398,
+  "last_decision": {
+    "abstain": true,
+    "reason": "Host reported finger_stability_timeout after the previous EEF command"
+  },
+  "native_evaluator": {
+    "server_summary": {
+      "episode_id": "a534401494a14d6584412158350aa8d9",
+      "step_id": 182,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 183,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 182,
+      "native_step_limit": 1000,
+      "original_native_step_limit": 1000,
+      "effective_step_limit": 1000,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source_protocol_sha256": "f932eb2c2bfd72477c74efd58ec79566d90ffc38ae853e228dd0115e9d58b1e7",
+  "source_frozen_sha256": "e153d52c03b1928487ef390ce4ec2f0df608e824e4d6d960698971a0e7bab00d",
+  "continuation_sha256": "1c58d6ec9d7ef665f5ad93666e30f6fc33271d4dc61bfff7573b0beb86108f59",
+  "old_cap": 2,
+  "new_cap": 5,
+  "layouts_per_family": 100,
+  "families": [
+    "return_to_station",
+    "track_moving_station",
+    "three_station_transfer"
+  ],
+  "seed_commitment": "f499b013c981a7e3243945e18a4036718020804bcc7e7b428620502bfab00de0",
+  "continuation_rule": "Continue only incumbent_unresolved at the previous cap; preserve signed and interrupted decisions.",
+  "budget": "Charge prior draft and reviewer call seconds. Apply the remaining arm deadline and original per-call limit."
+}

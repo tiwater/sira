@@ -1,0 +1,150 @@
+{
+  "source_episode": "18ecfc776a774bad80e7b64127c85f86",
+  "target_episode": "29246c87cbd94d58823e95f764773d45",
+  "evidence": "Post-exposure read-only plan on acknowledged layout-13 state at tick 300. An experimenter marked one visible pan-body material point in the successful layout-10 observation. Apply the matched transform to the demonstrated finger target, which lies off the unperturbed pan silhouette before approach. No simulator truth or contact used for planning. Additional IK costs only change preference for the donor wrist attitude.",
+  "source_seed": [
+    315,
+    193
+  ],
+  "cut": 300,
+  "apex": 327,
+  "close": 428,
+  "restore": 500,
+  "candidates": [
+    {
+      "weight": 0.01,
+      "status": "admitted",
+      "report": {
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.00030608916624699236,
+        "max_axis_error_deg": 0.4383477550614088
+      },
+      "seconds": 3.825290625973139
+    },
+    {
+      "weight": 0.03,
+      "status": "admitted",
+      "report": {
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.00032377338650950796,
+        "max_axis_error_deg": 0.4255903215058751
+      },
+      "seconds": 3.516265715996269
+    },
+    {
+      "weight": 0.06,
+      "status": "admitted",
+      "report": {
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.000326268446146456,
+        "max_axis_error_deg": 0.3499065352483937
+      },
+      "seconds": 3.4705297150067054
+    },
+    {
+      "weight": 0.1,
+      "status": "admitted",
+      "report": {
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.00032686841122829877,
+        "max_axis_error_deg": 0.24504261278172615
+      },
+      "seconds": 3.5660165570443496
+    },
+    {
+      "weight": 0.2,
+      "status": "admitted",
+      "report": {
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.00032759879087619924,
+        "max_axis_error_deg": 0.1563922660351277
+      },
+      "seconds": 3.5895280290278606
+    }
+  ]
+}

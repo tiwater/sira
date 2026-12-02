@@ -1,0 +1,30 @@
+{
+  "layout": 11,
+  "reference": "pack-layout11-hammer-handoff-camera.npz",
+  "reference_sha256": "3a3c8a3c40b1bb1abd2972944a71ade0c90a9ad163c0ee7bb07cff1b1369fafc",
+  "reference_episode": "1ad70027be4645bb881435af844cbc47",
+  "reference_tick": 980,
+  "skill_sha256": "7e7fe4f9f2fe5923af74d1bfebbe02a7c07f4869fefc8f60abc106d6e39086c4",
+  "tick": 831,
+  "regions": {
+    "pickup": [
+      472,
+      172,
+      560,
+      240
+    ],
+    "destination": [
+      286,
+      175,
+      373,
+      245
+    ]
+  },
+  "limits": {
+    "max_state_delta": 0.001,
+    "max_eef_position_delta_m": 0.001,
+    "pickup": 0.01,
+    "destination": 0.01
+  },
+  "scope": "Fresh development test, profile constructed after observing the timing regression. Check both the pickup and the previously occupied destination at the acknowledged handoff. Stop before dispatch if either differs. Record local decision and RPC time; same 1% changed-pixel guard per region."
+}

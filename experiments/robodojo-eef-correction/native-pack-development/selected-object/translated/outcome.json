@@ -1,0 +1,63 @@
+{
+  "evidence_source": "online native simulator",
+  "split": "standard development",
+  "gpu": "RTX 5090",
+  "trace_sha256": "f0456138d9ae86cb3f7bf7b0615e887176e37b70112a3deaf0a623c234ff293e",
+  "controller": {
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "3a5f8dc22e99d962698f3bff06b4fe6386b2571805fb4996588c6718df209e8d",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null,
+    "settling_check_budget": 2,
+    "settling_adapter_sha256": "4bfafd1ab2aaa23dfd5c41f58ece40225c833e2f4784300b2dab8d9edf0453f6"
+  },
+  "control_ticks": 161,
+  "settling_checks": 0,
+  "model_calls": 0,
+  "wall_seconds": 168.6603700639971,
+  "last_decision": {
+    "abstain": true,
+    "reason": "Host reported arrival_not_reached after the previous EEF command"
+  },
+  "native_evaluator": {
+    "server_summary": {
+      "episode_id": "a4c1fa3506c34002bdea0d1e54f5b6ca",
+      "step_id": 161,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "complete": false,
+      "reason": "abstained",
+      "video_frames": 162,
+      "control_dt": 0.04,
+      "no_rollback": true,
+      "evaluation_case": null
+    },
+    "evaluation_outcome": {
+      "evaluation_case": null,
+      "complete": false,
+      "valid_for_success_rate": false,
+      "native_success": null,
+      "native_score": null,
+      "status": "incomplete",
+      "reason": "abstained",
+      "native_control_steps": 161,
+      "native_step_limit": 1300,
+      "original_native_step_limit": 1300,
+      "effective_step_limit": 1300,
+      "step_limit_overridden": false,
+      "budget_protocol": "native",
+      "valid_for_official_success_rate": false,
+      "success_within_original_limit": false,
+      "success_after_original_limit": false
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "old_cap": 2,
+  "new_cap": 5,
+  "systems": {
+    "direct": [
+      {
+        "replicate": 0,
+        "old_passed": 280,
+        "new_passed": 280,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      },
+      {
+        "replicate": 1,
+        "old_passed": 286,
+        "new_passed": 286,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      },
+      {
+        "replicate": 2,
+        "old_passed": 291,
+        "new_passed": 291,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      }
+    ],
+    "astra": [
+      {
+        "replicate": 0,
+        "old_passed": 293,
+        "new_passed": 293,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      },
+      {
+        "replicate": 1,
+        "old_passed": 286,
+        "new_passed": 286,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      },
+      {
+        "replicate": 2,
+        "old_passed": 291,
+        "new_passed": 291,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      }
+    ],
+    "carbon": [
+      {
+        "replicate": 0,
+        "old_passed": 280,
+        "new_passed": 293,
+        "assigned": 300,
+        "wins": 13,
+        "losses": 0
+      },
+      {
+        "replicate": 1,
+        "old_passed": 286,
+        "new_passed": 286,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      },
+      {
+        "replicate": 2,
+        "old_passed": 291,
+        "new_passed": 291,
+        "assigned": 300,
+        "wins": 0,
+        "losses": 0
+      }
+    ]
+  }
+}

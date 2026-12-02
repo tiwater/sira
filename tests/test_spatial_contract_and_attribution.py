@@ -196,6 +196,33 @@ def test_edge_adapter_v3_semantics_clock_revision_three_state_and_observability(
     assert insuff.status == "insufficient_observability"
     assert insuff.observability_status == "insufficient"
 
+    # 7. Remote host-domain freshness via matching `published_at` clock (immune to cross-host NTP skew)
+    remote_fresh = dict(
+        base_v3,
+        observation_time={"clock_id": "remote-sim-time", "ns": 5_000_000_000},
+        published_at={"clock_id": "remote-sim-time", "ns": 5_050_000_000},
+        clock_id="remote-sim-time",
+    )
+    rf_res = EdgeHostAdapter(_make_cfg(max_age_ms=500.0), transport=_FakeTransport(remote_fresh)).observe_scene()
+    assert rf_res.status == "ok"
+    assert rf_res.freshness_status == "fresh"
+    assert rf_res.age_ms is not None and rf_res.age_ms >= 50.0
+
+    remote_stale = dict(
+        remote_fresh,
+        published_at={"clock_id": "remote-sim-time", "ns": 7_000_000_000},
+    )
+    rs_res = EdgeHostAdapter(_make_cfg(max_age_ms=500.0), transport=_FakeTransport(remote_stale)).observe_scene()
+    assert rs_res.status == "stale_evidence"
+    assert rs_res.freshness_status == "stale"
+
+    remote_inverted = dict(
+        remote_fresh,
+        published_at={"clock_id": "remote-sim-time", "ns": 4_900_000_000},
+    )
+    ri_res = EdgeHostAdapter(_make_cfg(max_age_ms=500.0), transport=_FakeTransport(remote_inverted)).observe_scene()
+    assert ri_res.status == "unknown_freshness"
+
 
 def test_mcp_proxy_cursor_pinning_and_perception_vs_policy_attribution(tmp_path: Path) -> None:
     state = {"obs_calls": 0, "act_calls": 0}

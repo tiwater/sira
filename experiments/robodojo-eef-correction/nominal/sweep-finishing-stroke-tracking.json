@@ -1,0 +1,254 @@
+{
+  "evidence": "Registered donor measured wrist poses versus actual simulator proprioception after each corresponding command. Widths are central hue spans normalized by camera width; they describe visible appearance and do not estimate tool pose or contact.",
+  "rows": [
+    {
+      "command": 825,
+      "after_tick": 826,
+      "source_frame": 414,
+      "position_error_mm": 0.022969797791021918,
+      "angle_error_deg": 0.005683409406090599
+    },
+    {
+      "command": 826,
+      "after_tick": 827,
+      "source_frame": 415,
+      "position_error_mm": 0.7743198344907416,
+      "angle_error_deg": 0.100435877683596
+    },
+    {
+      "command": 827,
+      "after_tick": 828,
+      "source_frame": 416,
+      "position_error_mm": 0.8476446293322879,
+      "angle_error_deg": 0.10271697575220429,
+      "donor_handle_width_fractions": [
+        0.359375,
+        0.3421875,
+        0.3265625
+      ],
+      "replay_handle_width_fractions": [
+        0.7171875,
+        0.6734375,
+        0.6328125
+      ]
+    },
+    {
+      "command": 828,
+      "after_tick": 829,
+      "source_frame": 417,
+      "position_error_mm": 0.8229784830171314,
+      "angle_error_deg": 0.09372782270480312
+    },
+    {
+      "command": 829,
+      "after_tick": 830,
+      "source_frame": 418,
+      "position_error_mm": 0.8213731270013396,
+      "angle_error_deg": 0.08770740638846969,
+      "donor_handle_width_fractions": [
+        0.3625,
+        0.346875,
+        0.3296875
+      ],
+      "replay_handle_width_fractions": [
+        0.7171875,
+        0.6734375,
+        0.6328125
+      ]
+    },
+    {
+      "command": 830,
+      "after_tick": 831,
+      "source_frame": 419,
+      "position_error_mm": 0.8418441068911373,
+      "angle_error_deg": 0.0829977016232634
+    },
+    {
+      "command": 831,
+      "after_tick": 832,
+      "source_frame": 420,
+      "position_error_mm": 0.8369868084282421,
+      "angle_error_deg": 0.07645845128066718
+    },
+    {
+      "command": 832,
+      "after_tick": 833,
+      "source_frame": 421,
+      "position_error_mm": 0.81322908854552,
+      "angle_error_deg": 0.07153071441898091,
+      "donor_handle_width_fractions": [
+        0.3734375,
+        0.35625,
+        0.340625
+      ],
+      "replay_handle_width_fractions": null
+    },
+    {
+      "command": 833,
+      "after_tick": 834,
+      "source_frame": 422,
+      "position_error_mm": 0.7724252307234757,
+      "angle_error_deg": 0.07157643354801035
+    },
+    {
+      "command": 834,
+      "after_tick": 835,
+      "source_frame": 423,
+      "position_error_mm": 0.7314267298850367,
+      "angle_error_deg": 0.07528552466964955,
+      "donor_handle_width_fractions": [
+        0.3828125,
+        0.365625,
+        0.35
+      ],
+      "replay_handle_width_fractions": null
+    },
+    {
+      "command": 835,
+      "after_tick": 836,
+      "source_frame": 424,
+      "position_error_mm": 0.6675868619350424,
+      "angle_error_deg": 0.07491187641226674
+    },
+    {
+      "command": 836,
+      "after_tick": 837,
+      "source_frame": 425,
+      "position_error_mm": 0.6571791840937211,
+      "angle_error_deg": 0.07595483428453788
+    },
+    {
+      "command": 837,
+      "after_tick": 838,
+      "source_frame": 426,
+      "position_error_mm": 0.8327773533484116,
+      "angle_error_deg": 0.0901375542611287,
+      "donor_handle_width_fractions": [
+        0.3703125,
+        0.35625,
+        0.34375
+      ],
+      "replay_handle_width_fractions": null
+    },
+    {
+      "command": 838,
+      "after_tick": 839,
+      "source_frame": 427,
+      "position_error_mm": 1.0358290714507417,
+      "angle_error_deg": 0.11076665526717898
+    },
+    {
+      "command": 839,
+      "after_tick": 840,
+      "source_frame": 428,
+      "position_error_mm": 1.1374679911021983,
+      "angle_error_deg": 0.13347675792204905,
+      "donor_handle_width_fractions": [
+        0.434375,
+        0.4078125,
+        0.3828125
+      ],
+      "replay_handle_width_fractions": null
+    },
+    {
+      "command": 840,
+      "after_tick": 841,
+      "source_frame": 429,
+      "position_error_mm": 1.1871785747745576,
+      "angle_error_deg": 0.16027896618839538
+    },
+    {
+      "command": 841,
+      "after_tick": 842,
+      "source_frame": 430,
+      "position_error_mm": 1.2258774119584381,
+      "angle_error_deg": 0.17913474483757197
+    },
+    {
+      "command": 842,
+      "after_tick": 843,
+      "source_frame": 431,
+      "position_error_mm": 1.188967022652531,
+      "angle_error_deg": 0.17527891448119123,
+      "donor_handle_width_fractions": [
+        0.41875,
+        0.3984375,
+        0.378125
+      ],
+      "replay_handle_width_fractions": [
+        0.71875,
+        0.675,
+        0.6328125
+      ]
+    },
+    {
+      "command": 843,
+      "after_tick": 844,
+      "source_frame": 432,
+      "position_error_mm": 1.0423319854349486,
+      "angle_error_deg": 0.15305476943712257
+    },
+    {
+      "command": 844,
+      "after_tick": 845,
+      "source_frame": 433,
+      "position_error_mm": 0.7720306287899136,
+      "angle_error_deg": 0.1269494399558756
+    },
+    {
+      "command": 845,
+      "after_tick": 846,
+      "source_frame": 434,
+      "position_error_mm": 0.7023129440820048,
+      "angle_error_deg": 0.17838722614458435,
+      "donor_handle_width_fractions": [
+        0.415625,
+        0.396875,
+        0.375
+      ],
+      "replay_handle_width_fractions": [
+        0.721875,
+        0.678125,
+        0.6359375
+      ]
+    },
+    {
+      "command": 846,
+      "after_tick": 847,
+      "source_frame": 435,
+      "position_error_mm": 0.9362626263136177,
+      "angle_error_deg": 0.22722421854432875
+    },
+    {
+      "command": 847,
+      "after_tick": 848,
+      "source_frame": 436,
+      "position_error_mm": 1.0412802674311834,
+      "angle_error_deg": 0.23878086990786346
+    },
+    {
+      "command": 848,
+      "after_tick": 849,
+      "source_frame": 437,
+      "position_error_mm": 1.014552578417949,
+      "angle_error_deg": 0.23225582603368977,
+      "donor_handle_width_fractions": [
+        0.415625,
+        0.3953125,
+        0.3734375
+      ],
+      "replay_handle_width_fractions": [
+        0.715625,
+        0.671875,
+        0.63125
+      ]
+    },
+    {
+      "command": 849,
+      "after_tick": 850,
+      "source_frame": 438,
+      "position_error_mm": 0.9507724191719171,
+      "angle_error_deg": 0.21938125666020983
+    }
+  ]
+}

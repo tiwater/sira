@@ -1,0 +1,47 @@
+{
+  "evidence_source": "native simulator",
+  "split": "standard development layout 10",
+  "question": "Does ESI v2 joint-target thinning retain the observed tool manipulation of the identical dense prefix?",
+  "arms": [
+    "dense",
+    "esi-v2"
+  ],
+  "source": "Acknowledged simulator joint and gripper commands from frozen VLA-free EEF replay",
+  "selector": "joint_fk_rdp_significant_gripper_v2",
+  "approved_prefix": 15,
+  "lookahead": 50,
+  "gripper_epsilon": 0.005,
+  "model_calls": 0,
+  "outcomes": [
+    "verified executed joint rows",
+    "wall time of the chunk loop",
+    "retention from paired overhead and wrist images"
+  ],
+  "disposition": "Stop at frozen prefix endpoint and archive native verdict. Each stage is a development diagnostic.",
+  "stages": [
+    {
+      "name": "sweep-handover",
+      "source_ticks": 300,
+      "artifact_sha256": "c17f39b57bf1cd729b308c61f49414ecb8cde18a83af842670786cc849fcec53",
+      "criterion": "Receiver holds the broom after the donor releases and the two hands separate.",
+      "source_ticks_for_visual_review": [
+        64,
+        185,
+        218,
+        300
+      ]
+    },
+    {
+      "name": "pack-flap",
+      "source_ticks": 268,
+      "artifact_sha256": "83d0604d5504b7f5f629b2821c39e9e1a07f931574644fe5667f0d33e4c8aacd",
+      "criterion": "Brush is staged outside the box and the right hand subsequently holds and displaces the box flap.",
+      "source_ticks_for_visual_review": [
+        98,
+        181,
+        230,
+        268
+      ]
+    }
+  ]
+}

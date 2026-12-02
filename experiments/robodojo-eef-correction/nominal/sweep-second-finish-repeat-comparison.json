@@ -1,0 +1,228 @@
+{
+  "evidence": "Same frozen skill on two fresh development resets. Independent terminal object-center estimates from reset appearance and cyan masks. Edge is registered separately at each tick. Absence of a second visible cyan component during a stroke can reflect occlusion.",
+  "skill_sha256": "a3a44d69f9fbff2f643dd378ca2043086ace496f8a16fa552147e2b31beb8f56",
+  "rows": [
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 810,
+      "cyan_regions": [
+        {
+          "pixel": [
+            448.9032258064516,
+            229.48387096774192
+          ],
+          "area": 93,
+          "signed_distance_px": 97.83313413979037
+        },
+        {
+          "pixel": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "area": 124,
+          "signed_distance_px": 7.556367561898062
+        }
+      ],
+      "reset_initialized_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 843,
+      "cyan_regions": [
+        {
+          "pixel": [
+            308.98148148148147,
+            216.80555555555554
+          ],
+          "area": 108,
+          "signed_distance_px": null
+        },
+        {
+          "pixel": [
+            447.6046511627907,
+            230.73643410852713
+          ],
+          "area": 129,
+          "signed_distance_px": null
+        }
+      ],
+      "reset_initialized_centers": null,
+      "rim_px": null
+    },
+    {
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 1000,
+      "cyan_regions": [
+        {
+          "pixel": [
+            309.71287128712873,
+            217.27722772277227
+          ],
+          "area": 101,
+          "signed_distance_px": -38.778099084401326
+        },
+        {
+          "pixel": [
+            447.618320610687,
+            230.75572519083968
+          ],
+          "area": 131,
+          "signed_distance_px": 99.16303339715581
+        }
+      ],
+      "reset_initialized_centers": [
+        [
+          309.8732394366197,
+          232.35211267605635
+        ],
+        [
+          447.97478991596637,
+          230.41176470588235
+        ],
+        [
+          309.6509433962264,
+          217.1509433962264
+        ],
+        [
+          452.63793103448273,
+          197.93103448275863
+        ],
+        [
+          456.8488372093023,
+          187.84883720930233
+        ]
+      ],
+      "rim_px": [
+        [
+          353.46295682897204,
+          195.46135585734788
+        ],
+        [
+          340.50960582974494,
+          262.03477972838687
+        ]
+      ]
+    },
+    {
+      "episode": "f6675dd76653424cb58acd01097d61da",
+      "tick": 810,
+      "cyan_regions": [
+        {
+          "pixel": [
+            448.9032258064516,
+            229.48387096774192
+          ],
+          "area": 93,
+          "signed_distance_px": 97.83313413979037
+        },
+        {
+          "pixel": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "area": 124,
+          "signed_distance_px": 7.556367561898062
+        }
+      ],
+      "reset_initialized_centers": null,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "f6675dd76653424cb58acd01097d61da",
+      "tick": 843,
+      "cyan_regions": [
+        {
+          "pixel": [
+            308.9357798165138,
+            216.8348623853211
+          ],
+          "area": 109,
+          "signed_distance_px": null
+        },
+        {
+          "pixel": [
+            447.6046511627907,
+            230.73643410852713
+          ],
+          "area": 129,
+          "signed_distance_px": null
+        }
+      ],
+      "reset_initialized_centers": null,
+      "rim_px": null
+    },
+    {
+      "episode": "f6675dd76653424cb58acd01097d61da",
+      "tick": 1000,
+      "cyan_regions": [
+        {
+          "pixel": [
+            309.69607843137254,
+            217.2156862745098
+          ],
+          "area": 102,
+          "signed_distance_px": -38.80633665803678
+        },
+        {
+          "pixel": [
+            447.618320610687,
+            230.75572519083968
+          ],
+          "area": 131,
+          "signed_distance_px": 99.16303339715581
+        }
+      ],
+      "reset_initialized_centers": [
+        [
+          309.972602739726,
+          232.36986301369862
+        ],
+        [
+          448.0083333333333,
+          230.43333333333334
+        ],
+        [
+          309.69158878504675,
+          217.16822429906543
+        ],
+        [
+          452.63793103448273,
+          197.93103448275863
+        ],
+        [
+          456.8705882352941,
+          187.8
+        ]
+      ],
+      "rim_px": [
+        [
+          353.46295682897204,
+          195.46135585734788
+        ],
+        [
+          340.50960582974494,
+          262.03477972838687
+        ]
+      ]
+    }
+  ]
+}

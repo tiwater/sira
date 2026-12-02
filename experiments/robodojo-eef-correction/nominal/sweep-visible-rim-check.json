@@ -1,0 +1,260 @@
+{
+  "evidence": "Retrospective recorded RGB. The scored gap-aiming tick 820 frame supplied manually initialized rim and stationary cyan object. Matching refers only to the side of this visible edge occupied by the center of a single compatible color component. A component closer than one quarter of the reference object width to the boundary is ambiguous. After tick 820 incoming objects can change identity.",
+  "reference_width_px": 13,
+  "reference_signed_distance_px": 7.539253177966162,
+  "rows": [
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "run": "clear-native",
+      "tick": 790,
+      "status": "same_side",
+      "signed_center_distance_px": 7.557083161464904,
+      "center_px": [
+        355.7,
+        233.4625
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "run": "clear-native",
+      "tick": 820,
+      "status": "same_side",
+      "signed_center_distance_px": 7.539253177966162,
+      "center_px": [
+        355.4035087719298,
+        234.75438596491227
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "run": "clear-native",
+      "tick": 825,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 0
+    },
+    {
+      "episode": "b5aff220ca8247ce83a3943543b50d2b",
+      "run": "clear-native",
+      "tick": 830,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 0
+    },
+    {
+      "episode": "5b121b533fca4e18bd84ea4ec2c94262",
+      "run": "aimed-native",
+      "tick": 790,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 0
+    },
+    {
+      "episode": "5b121b533fca4e18bd84ea4ec2c94262",
+      "run": "aimed-native",
+      "tick": 820,
+      "status": "same_side",
+      "signed_center_distance_px": 7.479226226490629,
+      "center_px": [
+        355.3421052631579,
+        234.75438596491227
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "5b121b533fca4e18bd84ea4ec2c94262",
+      "run": "aimed-native",
+      "tick": 825,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 0
+    },
+    {
+      "episode": "5b121b533fca4e18bd84ea4ec2c94262",
+      "run": "aimed-native",
+      "tick": 830,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 2
+    },
+    {
+      "episode": "9524b039fa454fc4a335326e5655c1e8",
+      "run": "engagement-retry",
+      "tick": 790,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 0
+    },
+    {
+      "episode": "9524b039fa454fc4a335326e5655c1e8",
+      "run": "engagement-retry",
+      "tick": 820,
+      "status": "same_side",
+      "signed_center_distance_px": 7.579430223251922,
+      "center_px": [
+        355.4347826086956,
+        234.8
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "9524b039fa454fc4a335326e5655c1e8",
+      "run": "engagement-retry",
+      "tick": 825,
+      "status": "same_side",
+      "signed_center_distance_px": 7.557459154457693,
+      "center_px": [
+        355.3931623931624,
+        234.88888888888889
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "9524b039fa454fc4a335326e5655c1e8",
+      "run": "engagement-retry",
+      "tick": 830,
+      "status": "same_side",
+      "signed_center_distance_px": 7.518094322867921,
+      "center_px": [
+        355.37391304347824,
+        234.7913043478261
+      ],
+      "edge_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    },
+    {
+      "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+      "run": "lip-contact",
+      "tick": 818,
+      "status": "opposite_side",
+      "signed_center_distance_px": -7.604765353191744,
+      "center_px": [
+        341.109243697479,
+        228.51260504201682
+      ],
+      "edge_px": [
+        [
+          355.53454671922094,
+          198.51066543009506
+        ],
+        [
+          341.15986552283795,
+          263.4930442847206
+        ]
+      ]
+    },
+    {
+      "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+      "run": "lip-contact",
+      "tick": 819,
+      "status": "opposite_side",
+      "signed_center_distance_px": -7.604765353191744,
+      "center_px": [
+        341.109243697479,
+        228.51260504201682
+      ],
+      "edge_px": [
+        [
+          355.53454671922094,
+          198.51066543009506
+        ],
+        [
+          341.15986552283795,
+          263.4930442847206
+        ]
+      ]
+    },
+    {
+      "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+      "run": "lip-contact",
+      "tick": 820,
+      "status": "opposite_side",
+      "signed_center_distance_px": -7.530808311497217,
+      "center_px": [
+        341.109243697479,
+        228.51260504201682
+      ],
+      "edge_px": [
+        [
+          355.5337040399456,
+          198.52837040399456
+        ],
+        [
+          341.0014752610078,
+          263.49092147072173
+        ]
+      ]
+    },
+    {
+      "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+      "run": "lip-contact",
+      "tick": 825,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 2
+    },
+    {
+      "episode": "ba643bca60124db5aed5ea5468d9ad4f",
+      "run": "lip-contact",
+      "tick": 830,
+      "status": "unknown",
+      "reason": "Expected one visible object near the reference position",
+      "candidates": 2
+    }
+  ]
+}

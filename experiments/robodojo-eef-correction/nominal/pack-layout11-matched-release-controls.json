@@ -1,0 +1,37 @@
+{
+  "scope": "Same development layout and synchronized renderer, separate complete resets, identical acquisition and release XY and yaw, distinct release heights. One observation per condition.",
+  "rows": {
+    "lookahead": {
+      "source": "pack-layout11-car-deposit-lookahead-camera-sync-result.json",
+      "episode": "d8dfef09b2ed4d2dad195de80937403d",
+      "native_score": 10.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_commands": 784,
+      "wall_seconds": 209.95786000799944,
+      "finger_box": {
+        "carry": 19,
+        "release": 12,
+        "withdrawal": 24
+      },
+      "both_fingers_car_carry": 221,
+      "all_right_windows_valid": true
+    },
+    "rim": {
+      "source": "pack-layout11-car-deposit-rim-camera-sync-result.json",
+      "episode": "f84ee008522d411bbb1cb9d0a58e75c2",
+      "native_score": 10.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_commands": 779,
+      "wall_seconds": 265.4264770809996,
+      "finger_box": {
+        "carry": 0,
+        "release": 0,
+        "withdrawal": 0
+      },
+      "both_fingers_car_carry": 221,
+      "all_right_windows_valid": true
+    }
+  }
+}

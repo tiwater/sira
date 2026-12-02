@@ -1,0 +1,49 @@
+{
+  "evidence_source": "native simulator",
+  "layout": 10,
+  "development": true,
+  "registration": {
+    "arm": "right",
+    "close_frame": 66,
+    "restore_frame": 132,
+    "candidate": {
+      "score": 0.6697673201560974,
+      "pixel": [
+        430,
+        458
+      ],
+      "angle": 120
+    },
+    "proposed_shift_m": [
+      0.028406353321878214,
+      -0.32829149824590886,
+      0.0
+    ],
+    "height_source": "training_closure_proxy",
+    "planar_yaw_rad": 2.05622156878285,
+    "orientation_source": "training_plane_and_rgb_template",
+    "observation_tick": 15
+  },
+  "last_decision": {
+    "abstain": true,
+    "reason": "Host reported arrival_not_reached after the previous EEF command"
+  },
+  "outcome": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 44,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

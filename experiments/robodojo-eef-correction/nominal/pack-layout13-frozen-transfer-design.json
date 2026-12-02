@@ -1,0 +1,15 @@
+{
+  "design": "Prospective next standard Pack development layout in index order, outside published panel. Fix nominal donor and recovery policy from the two prior development runs. Evaluate empty-site trigger, dispatch, grip through lift, measured finger displacement, table contact and elapsed review. Count abstention separately. No corrections for this layout before first run.",
+  "layout": 13,
+  "asset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "layout_sha256": "21c5081c7a9d68566b091253f6dd37b7b1fe02ba6ac13cac207eaa28de53c791",
+  "skill_sha256": "d4e44ebf19c9452ecaa611ad8e40747364a271a0abb883cc71e20d9dcd5f0554",
+  "policy_sources": {
+    "pickup_trial.py": "a262240f3b79646db52f27e8d0c2fe2c21db0728f1237876fdab802d72a13a46",
+    "object_registration.py": "1b8bf937aa441a822bbc8839a1e4b4135347bbe8d783ffbcecbff42dd664fe4a",
+    "crop_identity.py": "01d93e66934553e4e5c231bb234bb43b069ca6995a78f216c9570b9b8bc61146"
+  },
+  "identity_model": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "success": "Car between both fingers through lift endpoint on simulator camera and evaluation-only contact record, with fingertip rise >= 30 mm. Bounded unscored stage.",
+  "fixed_nominal_sha256": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d"
+}

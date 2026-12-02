@@ -1,0 +1,40 @@
+{
+  "scope": "Local CPU review of two recorded native RGB and robot observations, both at tick 980. 30 repeated calls per single observation, including first invocation. No RPC, model call or dispatch. Demonstrates observed rejection and admission cases only. No site latency claim.",
+  "rows": [
+    {
+      "label": "three-item replay before hammer dispatch",
+      "episode_id": "1ad70027be4645bb881435af844cbc47",
+      "tick": 980,
+      "admitted_count": 30,
+      "expected": true,
+      "attempts": 30,
+      "reason": "all checks passed",
+      "raw_metrics": {
+        "max_state_delta": 0.0001287151826545596,
+        "max_eef_position_delta_m": 2.8492593628470786e-05,
+        "changed_pixel_fraction_above_20": 0.0,
+        "max_landmark_displacement_px": 0.13547509950140002
+      },
+      "median_ms": 9.131046999755199,
+      "p95_ms": 10.30631124995125,
+      "max_ms": 21.925597000517882
+    },
+    {
+      "label": "hammer already deposited",
+      "episode_id": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+      "tick": 980,
+      "admitted_count": 0,
+      "expected": false,
+      "attempts": 30,
+      "reason": "Insufficient consistent tracks",
+      "raw_metrics": {
+        "max_state_delta": 0.0001287151826545596,
+        "max_eef_position_delta_m": 2.8492593628470786e-05,
+        "changed_pixel_fraction_above_20": 0.12165775401069519
+      },
+      "median_ms": 4.397747499751858,
+      "p95_ms": 5.422052250287379,
+      "max_ms": 5.451492999782204
+    }
+  ]
+}

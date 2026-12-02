@@ -1,0 +1,80 @@
+{
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": true,
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "episode_id": "d62b954616f645338570a0a2d3735018",
+  "mode": "registered_replay",
+  "chosen_source": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+  "prefix_sha256": "e42af12ddf01681cf24ca16769ae3fa498dd28cea9808373878619c6350efd5e",
+  "bank_sha256": null,
+  "contact_registration": {
+    "parent_detection": {
+      "label": "box",
+      "score": 0.7740669250488281,
+      "box": [
+        174.72265625,
+        100.99528503417969,
+        353.0477294921875,
+        246.8781280517578
+      ]
+    },
+    "candidate": {
+      "pixel": [
+        315.58163557303584,
+        155.7795502823051
+      ],
+      "cost": 0.2085708839643438,
+      "shape": 0.1529536300939989,
+      "area": 2318,
+      "yaw": 0.01351979155768157,
+      "polygon": [
+        [
+          322,
+          103
+        ],
+        [
+          300,
+          139
+        ],
+        [
+          321,
+          193
+        ],
+        [
+          347,
+          158
+        ]
+      ]
+    },
+    "shift_m": [
+      -0.19496020357844124,
+      0.0191114361793424,
+      0.0
+    ],
+    "changed_arm": "right",
+    "apex": 25,
+    "close": 43,
+    "restore": 77,
+    "max_center_error_m": 0.00012272419219767227,
+    "max_axis_error_deg": 0.15657584873868846,
+    "planning_seconds": 17.77099387400085,
+    "reference_sha256": "a17244dfe3f9362a907c4a2c0ce9851051f517f50bb06a687bc582e956eb5946",
+    "registered_actions_sha256": "4added6a12bfcd92c7f713a96d6a55a1f19ae1ca6afc4a648eec6f8354c675b0"
+  },
+  "model_calls": 0,
+  "native_ticks": 1300,
+  "active_skill_ticks": 717,
+  "stationary_ticks": 583,
+  "disposition": "terminal",
+  "wall_seconds": 199.57236378802918,
+  "native_horizon": 1300,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

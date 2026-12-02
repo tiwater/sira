@@ -1,0 +1,73 @@
+{
+  "evidence": "Recorded-state kinematic screen at the native development layout 11 reset. Only demonstrations whose first grasp is the reviewed flap closure qualify for this reset-state comparison.",
+  "source_incident": "e823d14a336248de9cabd280f49b9e90",
+  "rows": [
+    {
+      "source": "episode_0000001.hdf5",
+      "flap_close": 255,
+      "first_close": 164,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000002.hdf5",
+      "flap_close": 133,
+      "first_close": 133,
+      "shift_m": 0.3284949932302135,
+      "reason": "Translation is outside the development envelope"
+    },
+    {
+      "source": "episode_0000003.hdf5",
+      "flap_close": 262,
+      "first_close": 41,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000004.hdf5",
+      "flap_close": 185,
+      "first_close": 66,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000005.hdf5",
+      "flap_close": 267,
+      "first_close": 65,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000006.hdf5",
+      "flap_close": 158,
+      "first_close": 46,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000007.hdf5",
+      "flap_close": 319,
+      "first_close": 76,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000008.hdf5",
+      "flap_close": 43,
+      "first_close": 43,
+      "shift_m": 0.18363985383607734,
+      "reason": "admitted",
+      "max_center_error_m": 0.0001063996896001497,
+      "pixel": [
+        321.2061321633345,
+        164.82075809914983
+      ]
+    },
+    {
+      "source": "episode_0000009.hdf5",
+      "flap_close": 368,
+      "first_close": 72,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    },
+    {
+      "source": "episode_0000010.hdf5",
+      "flap_close": 221,
+      "first_close": 46,
+      "reason": "Prior acquisition precedes reviewed flap grasp"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "episode_id": "c1c911d55bd24e59919550a0a2ba7dc2",
+  "renderer": "isaaclab.python.headless.rendering.kit",
+  "renderer_overrides": {
+    "physics/updateToUsd": true,
+    "app/useFabricSceneDelegate": false,
+    "rtx/hydra/readTransformsFromFabricInRenderDelegate": false
+  },
+  "native_result": {
+    "episode_id": "c1c911d55bd24e59919550a0a2ba7dc2",
+    "native_ticks": 989,
+    "wall_seconds": 156.44804218900026,
+    "reason": "prefix_exhausted",
+    "last_skill_tick": 989,
+    "stationary_ticks": 0,
+    "result": {
+      "episode_id": "c1c911d55bd24e59919550a0a2ba7dc2",
+      "step_id": 989,
+      "success": false,
+      "terminated": false,
+      "truncated": false,
+      "video_frames": 990,
+      "control_dt": 0.04,
+      "reason": "prefix_exhausted",
+      "evaluation_case": null
+    }
+  },
+  "contact_audit": {
+    "episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+    "skill_sha256": "32673fb1d557cd96afae7a3cd1c920c24624ce8d3270a6cf89a15ef34af30c2a",
+    "scope": "Evaluator-only native right-finger contact windows; one count per object per control tick. Missing or sleeping finger windows excluded from positive counts.",
+    "native_ticks": 989,
+    "phase_counts": {
+      "carry": {
+        "ticks": 221,
+        "valid_finger_windows": 221,
+        "car_any_finger_ticks": 221,
+        "car_both_finger_ticks": 221,
+        "box_any_finger_ticks": 19
+      },
+      "release": {
+        "ticks": 12,
+        "valid_finger_windows": 12,
+        "car_any_finger_ticks": 7,
+        "car_both_finger_ticks": 5,
+        "box_any_finger_ticks": 12,
+        "box_both_finger_ticks": 9
+      },
+      "withdrawal": {
+        "ticks": 167,
+        "valid_finger_windows": 167,
+        "box_any_finger_ticks": 24,
+        "box_both_finger_ticks": 20
+      },
+      "second_open_transfer": {
+        "ticks": 164,
+        "valid_finger_windows": 164
+      },
+      "second_approach": {
+        "ticks": 29,
+        "valid_finger_windows": 29
+      },
+      "second_grasp_and_lift": {
+        "ticks": 12,
+        "valid_finger_windows": 12,
+        "hammer_any_finger_ticks": 11,
+        "hammer_both_finger_ticks": 9
+      }
+    },
+    "actors": {
+      "carry": {
+        "/World/envs/env_0/rigid/car/car_0_1": 221,
+        "/World/envs/env_0/rigid/box/box_0_5": 19
+      },
+      "release": {
+        "/World/envs/env_0/rigid/box/box_0_5": 12,
+        "/World/envs/env_0/rigid/car/car_0_1": 7
+      },
+      "withdrawal": {
+        "/World/envs/env_0/rigid/box/box_0_5": 24
+      },
+      "second_open_transfer": {},
+      "second_approach": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 8
+      },
+      "second_grasp_and_lift": {
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 11
+      }
+    }
+  },
+  "head_changed_fraction_reset_to_100": 0.20583984375,
+  "right_eef_displacement_reset_to_100_m": 0.2907885015010834,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "prefix_exhausted",
+    "native_control_steps": 989,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "first_closed_command_tick": 978,
+  "last_tick": 989,
+  "measured_closure_to_final_tip_rise_m": 0.03270672441951594
+}

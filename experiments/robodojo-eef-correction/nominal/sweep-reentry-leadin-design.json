@@ -1,0 +1,11 @@
+{
+  "split": "development",
+  "layout": 10,
+  "intervention": "Use the same cut at 790, stage at nominal 745 and resume command 746 before the visible target motion. Compare with cut 790 and resumption at command 752.",
+  "artifact_sha256": "6b639d012ef1b84b9a4505b93ca1ea8738700abf12ff3c9c70b0de3d5bd0465d",
+  "return_ticks": 25,
+  "removed_late_dwell_commands": 8,
+  "primary": "Native Score at the unmodified 1000-tick horizon",
+  "secondary": "Compare far cyan displacement and retention of the already collected yellow cube. A fresh reset replays the compiled commands without model calls.",
+  "retention": "Native video, complete state and RGB hashes, sampled full RGB archives."
+}

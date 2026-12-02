@@ -1,0 +1,1412 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 0.9643814036268764,
+      "cleared_distance": 0.13411045387292594,
+      "compared_pixels": 724
+    },
+    "dispatched": 164,
+    "skill_sha256": "abbe98c8bf717e33a929cf120c4409b69528904520121384b992ea900b5d60f1",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6245171427726746,
+        "box": [
+          392.0318298339844,
+          102.14128875732422,
+          581.6898193359375,
+          261.34405517578125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5945952534675598,
+        "box": [
+          170.39405822753906,
+          266.4969482421875,
+          255.75070190429688,
+          312.115478515625
+        ]
+      },
+      {
+        "label": "electric toothbrush hammer",
+        "score": 0.3794027864933014,
+        "box": [
+          299.4330139160156,
+          225.9865264892578,
+          379.48175048828125,
+          263.227783203125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2821270227432251,
+        "box": [
+          490.28839111328125,
+          392.05426025390625,
+          639.7109375,
+          479.52197265625
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2798880934715271,
+        "box": [
+          524.592041015625,
+          124.44818878173828,
+          639.7738037109375,
+          241.38839721679688
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.4116543233394623,
+        "box": [
+          158.42205810546875,
+          206.3503875732422,
+          208.43125915527344,
+          262.6347351074219
+        ]
+      }
+    ],
+    "proposal_checks": [
+      {
+        "box": [
+          170.39405822753906,
+          266.4969482421875,
+          255.75070190429688,
+          312.115478515625
+        ],
+        "fit": {
+          "pixel": [
+            211.68672920423256,
+            287.68119686437836
+          ],
+          "world_yaw_rad": -2.5812809850770604,
+          "score": 0.8239355581127733,
+          "mask_iou": 0.8239355581127733,
+          "end_contrast": [
+            17.25362044157881,
+            24.15605977392331
+          ],
+          "initial": {
+            "pixel": [
+              213.07238006591797,
+              289.30621337890625
+            ],
+            "source": "detector"
+          }
+        }
+      },
+      {
+        "box": [
+          490.28839111328125,
+          392.05426025390625,
+          639.7109375,
+          479.52197265625
+        ],
+        "abstain": "truncated detection"
+      }
+    ],
+    "match": {
+      "pixel": [
+        211.68672920423256,
+        287.68119686437836
+      ],
+      "world_yaw_rad": -2.5812809850770604,
+      "score": 0.8239355581127733,
+      "mask_iou": 0.8239355581127733,
+      "end_contrast": [
+        17.25362044157881,
+        24.15605977392331
+      ],
+      "initial": {
+        "pixel": [
+          213.07238006591797,
+          289.30621337890625
+        ],
+        "source": "detector"
+      }
+    },
+    "bridge_ticks": 100,
+    "planning_seconds": 9.68662511301227,
+    "reason": "bounded_pickup_ended",
+    "max_tip_tracking_error_m": 0.0024016614405962104,
+    "local_detector_calls": 2,
+    "wrist_fit": {
+      "pixel": [
+        327.75121899761825,
+        214.3320090332019
+      ],
+      "world_yaw_rad": -2.6357143959758567,
+      "score": 0.8161777469189376,
+      "mask_iou": 0.8161777469189376,
+      "end_contrast": [
+        23.325854575396765,
+        12.664567482603239
+      ],
+      "initial": {
+        "pixel": [
+          317.1459045410156,
+          209.2266387939453
+        ],
+        "source": "detector"
+      },
+      "delta_xy_m": [
+        0.012684471809136455,
+        -0.01979650553511561
+      ],
+      "yaw_delta_deg": -3.118804709002444
+    },
+    "wrist_bridge_ticks": 4,
+    "review_and_execution_seconds": 43.441885630978504,
+    "end_tick": 324
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": [
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-160",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 161,
+      "count": 1,
+      "tip_tracking_error_m": 2.0327348427910845e-07
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-161",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 162,
+      "count": 1,
+      "tip_tracking_error_m": 1.3974321783168318e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-162",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 163,
+      "count": 1,
+      "tip_tracking_error_m": 3.76853623249171e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-163",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 164,
+      "count": 1,
+      "tip_tracking_error_m": 7.253570998684336e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-164",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 165,
+      "count": 1,
+      "tip_tracking_error_m": 1.177433815596479e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-165",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 166,
+      "count": 1,
+      "tip_tracking_error_m": 1.7261159387409073e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-166",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 167,
+      "count": 1,
+      "tip_tracking_error_m": 2.3640247983860305e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-167",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 168,
+      "count": 1,
+      "tip_tracking_error_m": 3.0842454607515044e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-168",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 169,
+      "count": 1,
+      "tip_tracking_error_m": 3.8797906732359736e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-169",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 170,
+      "count": 1,
+      "tip_tracking_error_m": 4.74405704725368e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-170",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 171,
+      "count": 1,
+      "tip_tracking_error_m": 5.669113988942924e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-171",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 172,
+      "count": 1,
+      "tip_tracking_error_m": 6.649417705289005e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-172",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 173,
+      "count": 1,
+      "tip_tracking_error_m": 7.676927279890381e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-173",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 174,
+      "count": 1,
+      "tip_tracking_error_m": 8.746471612665882e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-174",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 175,
+      "count": 1,
+      "tip_tracking_error_m": 9.849164345706759e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-175",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 176,
+      "count": 1,
+      "tip_tracking_error_m": 0.00010980084767480891
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-176",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 177,
+      "count": 1,
+      "tip_tracking_error_m": 0.00012132697332423096
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-177",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 178,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001329782137635665
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-178",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 179,
+      "count": 1,
+      "tip_tracking_error_m": 0.00014473772151964013
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-179",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 180,
+      "count": 1,
+      "tip_tracking_error_m": 0.00015648971557717436
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-180",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 181,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001681871617769193
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-181",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 182,
+      "count": 1,
+      "tip_tracking_error_m": 0.00017977221209452432
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-182",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 183,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001911645325745026
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-183",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 184,
+      "count": 1,
+      "tip_tracking_error_m": 0.00020234173267581925
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-184",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 185,
+      "count": 1,
+      "tip_tracking_error_m": 0.00021316199310475692
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-185",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 186,
+      "count": 1,
+      "tip_tracking_error_m": 0.00022363167641397877
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-186",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 187,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002336963779564542
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-187",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 188,
+      "count": 1,
+      "tip_tracking_error_m": 0.00024328588534073046
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-188",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 189,
+      "count": 1,
+      "tip_tracking_error_m": 0.00025225986568593023
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-189",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 190,
+      "count": 1,
+      "tip_tracking_error_m": 0.00026069975088084175
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-190",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 191,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002684337592397737
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-191",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 192,
+      "count": 1,
+      "tip_tracking_error_m": 0.00027554141049475925
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-192",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 193,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002819235700735659
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-193",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 194,
+      "count": 1,
+      "tip_tracking_error_m": 0.00028746052452827847
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-194",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 195,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002922697972302437
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-195",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 196,
+      "count": 1,
+      "tip_tracking_error_m": 0.00029618085159158967
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-196",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 197,
+      "count": 1,
+      "tip_tracking_error_m": 0.00029927271464439824
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-197",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 198,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003015154320113922
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-198",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 199,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003029371260319929
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-199",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 200,
+      "count": 1,
+      "tip_tracking_error_m": 0.00030345010227593
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-200",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 201,
+      "count": 1,
+      "tip_tracking_error_m": 0.00030300149549767843
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-201",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 202,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003018735409863896
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-202",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 203,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002998298997711986
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-203",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 204,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002970292548292719
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-204",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 205,
+      "count": 1,
+      "tip_tracking_error_m": 0.00029345026383613274
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-205",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 206,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002893114859937699
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-206",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 207,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002845395071670746
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-207",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 208,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002791679008505613
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-208",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 209,
+      "count": 1,
+      "tip_tracking_error_m": 0.00027336169257317504
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-209",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 210,
+      "count": 1,
+      "tip_tracking_error_m": 0.00026708005979811866
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-210",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 211,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002605123205702401
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-211",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 212,
+      "count": 1,
+      "tip_tracking_error_m": 0.00025378600101369286
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-212",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 213,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002468259140812513
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-213",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 214,
+      "count": 1,
+      "tip_tracking_error_m": 0.00023985493309436418
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-214",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 215,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002329451009458243
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-215",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 216,
+      "count": 1,
+      "tip_tracking_error_m": 0.00022607207236052565
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-216",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 217,
+      "count": 1,
+      "tip_tracking_error_m": 0.00021942224256331176
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-217",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 218,
+      "count": 1,
+      "tip_tracking_error_m": 0.00021298752539825435
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-218",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 219,
+      "count": 1,
+      "tip_tracking_error_m": 0.00020674918229237515
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-219",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 220,
+      "count": 1,
+      "tip_tracking_error_m": 0.00020101825441863248
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-220",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 221,
+      "count": 1,
+      "tip_tracking_error_m": 0.00019554336958723897
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-221",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 222,
+      "count": 1,
+      "tip_tracking_error_m": 0.00019042482715502963
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-222",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 223,
+      "count": 1,
+      "tip_tracking_error_m": 0.00018580240610888973
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-223",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 224,
+      "count": 1,
+      "tip_tracking_error_m": 0.00018127804922473057
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-224",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 225,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001772225521675846
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-225",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 226,
+      "count": 1,
+      "tip_tracking_error_m": 0.00017342672327790335
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-226",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 227,
+      "count": 1,
+      "tip_tracking_error_m": 0.00016985796464287798
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-227",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 228,
+      "count": 1,
+      "tip_tracking_error_m": 0.00016626094248843294
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-228",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 229,
+      "count": 1,
+      "tip_tracking_error_m": 0.00016285574240293004
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-229",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 230,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001594567450366135
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-230",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 231,
+      "count": 1,
+      "tip_tracking_error_m": 0.00015600899453579344
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-231",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 232,
+      "count": 1,
+      "tip_tracking_error_m": 0.00015235714030800045
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-232",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 233,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001484376294399329
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-233",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 234,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001442702304318362
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-234",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 235,
+      "count": 1,
+      "tip_tracking_error_m": 0.00013991494729531133
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-235",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 236,
+      "count": 1,
+      "tip_tracking_error_m": 0.00013526924254614892
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-236",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 237,
+      "count": 1,
+      "tip_tracking_error_m": 0.0001302647376790733
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-237",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 238,
+      "count": 1,
+      "tip_tracking_error_m": 0.00012492327115904325
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-238",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 239,
+      "count": 1,
+      "tip_tracking_error_m": 0.00011909701447003466
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-239",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 240,
+      "count": 1,
+      "tip_tracking_error_m": 0.00011301655432484806
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-240",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 241,
+      "count": 1,
+      "tip_tracking_error_m": 0.00010651765504589784
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-241",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 242,
+      "count": 1,
+      "tip_tracking_error_m": 9.976793525200801e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-242",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 243,
+      "count": 1,
+      "tip_tracking_error_m": 9.27854603937706e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-243",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 244,
+      "count": 1,
+      "tip_tracking_error_m": 8.558898860649111e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-244",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 245,
+      "count": 1,
+      "tip_tracking_error_m": 7.821362325400349e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-245",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 246,
+      "count": 1,
+      "tip_tracking_error_m": 7.089218913633744e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-246",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 247,
+      "count": 1,
+      "tip_tracking_error_m": 6.339250533393666e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-247",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 248,
+      "count": 1,
+      "tip_tracking_error_m": 5.6177432846048264e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-248",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 249,
+      "count": 1,
+      "tip_tracking_error_m": 4.9045026922837666e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-249",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 250,
+      "count": 1,
+      "tip_tracking_error_m": 4.198834272379816e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-250",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 251,
+      "count": 1,
+      "tip_tracking_error_m": 3.5251145304432066e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-251",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 252,
+      "count": 1,
+      "tip_tracking_error_m": 2.8957787981527597e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-252",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 253,
+      "count": 1,
+      "tip_tracking_error_m": 2.314280403295306e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-253",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 254,
+      "count": 1,
+      "tip_tracking_error_m": 1.7771749898030042e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-254",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 255,
+      "count": 1,
+      "tip_tracking_error_m": 1.3073155849837845e-05
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-255",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 256,
+      "count": 1,
+      "tip_tracking_error_m": 8.949558508169781e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-256",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 257,
+      "count": 1,
+      "tip_tracking_error_m": 5.492622809822989e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-257",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 258,
+      "count": 1,
+      "tip_tracking_error_m": 2.7873688166669353e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-258",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 259,
+      "count": 1,
+      "tip_tracking_error_m": 1.0332912959958581e-06
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-259",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 260,
+      "count": 1,
+      "tip_tracking_error_m": 1.8951426260672995e-07
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-260",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 261,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002530548481315156
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-261",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 262,
+      "count": 1,
+      "tip_tracking_error_m": 0.0009980508978830608
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-262",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 263,
+      "count": 1,
+      "tip_tracking_error_m": 0.001085210289477073
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-263",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 264,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003795525006798729
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-264",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 265,
+      "count": 1,
+      "tip_tracking_error_m": 0.00019135416664737206
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-265",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 266,
+      "count": 1,
+      "tip_tracking_error_m": 0.00020995001770010894
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-266",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 267,
+      "count": 1,
+      "tip_tracking_error_m": 0.00014080835353687675
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-267",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 268,
+      "count": 1,
+      "tip_tracking_error_m": 0.00012957755495857125
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-268",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 269,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002678324288657517
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-269",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 270,
+      "count": 1,
+      "tip_tracking_error_m": 0.0002749709761571753
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-270",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 271,
+      "count": 1,
+      "tip_tracking_error_m": 0.00040776702088003193
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-271",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 272,
+      "count": 1,
+      "tip_tracking_error_m": 0.00041575368060223016
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-272",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 273,
+      "count": 1,
+      "tip_tracking_error_m": 0.000512654924494947
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-273",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 274,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005167131770774636
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-274",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 275,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005605525246670804
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-275",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 276,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005565045324378304
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-276",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 277,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005694678583000575
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-277",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 278,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005604180274802764
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-278",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 279,
+      "count": 1,
+      "tip_tracking_error_m": 0.000559327100839809
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-279",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 280,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005487432556948256
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-280",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 281,
+      "count": 1,
+      "tip_tracking_error_m": 0.00051795014663748
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-281",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 282,
+      "count": 1,
+      "tip_tracking_error_m": 0.0005058243480092187
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-282",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 283,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004606498525582006
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-283",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 284,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004486669748435685
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-284",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 285,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004062139599972535
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-285",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 286,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003960437381081048
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-286",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 287,
+      "count": 1,
+      "tip_tracking_error_m": 0.000375378164902636
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-287",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 288,
+      "count": 1,
+      "tip_tracking_error_m": 0.00036983115024522993
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-288",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 289,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003782773644946979
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-289",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 290,
+      "count": 1,
+      "tip_tracking_error_m": 0.00037625090152802764
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-290",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 291,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004219318136203099
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-291",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 292,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004259879463106639
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-292",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 293,
+      "count": 1,
+      "tip_tracking_error_m": 0.00047057593979425624
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-293",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 294,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004727192979431692
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-294",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 295,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004740294967390526
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-295",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 296,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004680729135882045
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-296",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 297,
+      "count": 1,
+      "tip_tracking_error_m": 0.000456715798175054
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-297",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 298,
+      "count": 1,
+      "tip_tracking_error_m": 0.00044927281624198727
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-298",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 299,
+      "count": 1,
+      "tip_tracking_error_m": 0.00043506875396119154
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-299",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 300,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004284344316246967
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-300",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 301,
+      "count": 1,
+      "tip_tracking_error_m": 0.00040354993110344045
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-301",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 302,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003963984149543398
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-302",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 303,
+      "count": 1,
+      "tip_tracking_error_m": 0.00037498017817026095
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-303",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 304,
+      "count": 1,
+      "tip_tracking_error_m": 0.00036910787768020036
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-304",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 305,
+      "count": 1,
+      "tip_tracking_error_m": 0.0003491000832216052
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-305",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 306,
+      "count": 1,
+      "tip_tracking_error_m": 0.000344108189754078
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-306",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 307,
+      "count": 1,
+      "tip_tracking_error_m": 0.000317028796220924
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-307",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 308,
+      "count": 1,
+      "tip_tracking_error_m": 0.00031047731992120837
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-308",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 309,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004974215521023303
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-309",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 310,
+      "count": 1,
+      "tip_tracking_error_m": 0.00041198421094041455
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-310",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 311,
+      "count": 1,
+      "tip_tracking_error_m": 0.0004140425652022291
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-311",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 312,
+      "count": 1,
+      "tip_tracking_error_m": 0.0006482032868621921
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-312",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 313,
+      "count": 1,
+      "tip_tracking_error_m": 0.0006984716207573135
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-313",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 314,
+      "count": 1,
+      "tip_tracking_error_m": 0.0011017846878414073
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-314",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 315,
+      "count": 1,
+      "tip_tracking_error_m": 0.0015674478107508445
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-315",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 316,
+      "count": 1,
+      "tip_tracking_error_m": 0.0014677126570144326
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-316",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 317,
+      "count": 1,
+      "tip_tracking_error_m": 0.0011472368166036823
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-317",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 318,
+      "count": 1,
+      "tip_tracking_error_m": 0.000893992781712051
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-318",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 319,
+      "count": 1,
+      "tip_tracking_error_m": 0.0006429027475073857
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-319",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 320,
+      "count": 1,
+      "tip_tracking_error_m": 0.0010825294054923567
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-320",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 321,
+      "count": 1,
+      "tip_tracking_error_m": 0.0016831349085821342
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-321",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 322,
+      "count": 1,
+      "tip_tracking_error_m": 0.002193335432386069
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-322",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 323,
+      "count": 1,
+      "tip_tracking_error_m": 0.0024015054740579816
+    },
+    {
+      "request_id": "ff59aacf929c421bb4e86a21783f974f-pickup-323",
+      "episode_id": "ff59aacf929c421bb4e86a21783f974f",
+      "end_tick": 324,
+      "count": 1,
+      "tip_tracking_error_m": 0.0024016614405962104
+    }
+  ],
+  "frames": [
+    {
+      "donor_frame": 0,
+      "tick": 160,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.2993285059928894,
+        -0.3519619405269623,
+        0.9231646060943604
+      ]
+    },
+    {
+      "donor_frame": 18,
+      "tick": 260,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.352872759103775,
+        -0.14938423037528992,
+        1.007020354270935
+      ]
+    },
+    {
+      "donor_frame": 25,
+      "tick": 278,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.29710790514945984,
+        -0.1953505575656891,
+        1.0031105279922485
+      ]
+    },
+    {
+      "donor_frame": 35,
+      "tick": 298,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.24943308532238007,
+        -0.22971083223819733,
+        0.9543158411979675
+      ]
+    },
+    {
+      "donor_frame": 40,
+      "tick": 308,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.23683416843414307,
+        -0.23819662630558014,
+        0.9292564988136292
+      ]
+    },
+    {
+      "donor_frame": 46,
+      "tick": 314,
+      "opening": 0.4823797345161438,
+      "wrist_xyz": [
+        -0.23171064257621765,
+        -0.244524747133255,
+        0.9227010011672974
+      ]
+    },
+    {
+      "donor_frame": 51,
+      "tick": 319,
+      "opening": 0.4824953079223633,
+      "wrist_xyz": [
+        -0.23556673526763916,
+        -0.2505399286746979,
+        0.9227606058120728
+      ]
+    },
+    {
+      "donor_frame": 56,
+      "tick": 324,
+      "opening": 0.46685487031936646,
+      "wrist_xyz": [
+        -0.2779961824417114,
+        -0.278000146150589,
+        0.957449197769165
+      ]
+    }
+  ]
+}

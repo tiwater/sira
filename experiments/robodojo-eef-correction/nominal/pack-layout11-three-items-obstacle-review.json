@@ -1,0 +1,52 @@
+{
+  "image_sha256": "86b6ca37f9a149bb4ccddff3a6cab83a6238fd6c6ee838e5ed71afa456104e84",
+  "prompt": "Inspect this overhead simulator RGB after placing three items. The acquisition target is the white sneaker. Mark the visible outer silhouette of the open cardboard carton, including raised side flaps, as an ordered polygon (4 to 12 vertices in clockwise order). Mark only visible boundaries; if a large section is occluded, abstain. Return JSON with polygon as an array of [x,y] points normalized 0..1000 over the whole image, confidence clear or unclear, and evidence. This is a two-dimensional silhouette; do not infer depth or actuation.",
+  "model": "gpt-6-astra",
+  "elapsed_s": 22.316606288000912,
+  "review": {
+    "polygon": [
+      [
+        406,
+        279
+      ],
+      [
+        448,
+        352
+      ],
+      [
+        589,
+        363
+      ],
+      [
+        652,
+        304
+      ],
+      [
+        664,
+        454
+      ],
+      [
+        600,
+        512
+      ],
+      [
+        584,
+        560
+      ],
+      [
+        436,
+        544
+      ],
+      [
+        427,
+        498
+      ],
+      [
+        370,
+        440
+      ]
+    ],
+    "confidence": "clear",
+    "evidence": "Visible carton outline includes both raised side flaps and the front wall. The white sneaker protrudes behind the right flap and is excluded."
+  }
+}

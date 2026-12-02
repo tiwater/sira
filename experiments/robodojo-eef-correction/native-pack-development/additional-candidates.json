@@ -1,0 +1,56 @@
+[
+  {
+    "episode": 40,
+    "source_sha256": "3c87a8f6352b9a58a5b00a5b1e6292661c4738f5633352f602cadeace01435aa",
+    "arm": "left",
+    "frame": 43,
+    "source_grasp": [
+      316.02263101877884,
+      176.83154051384653
+    ],
+    "registration": {
+      "score": 0.7700579762458801,
+      "pixel": [
+        399,
+        176
+      ],
+      "angle": 15
+    }
+  },
+  {
+    "episode": 60,
+    "source_sha256": "2af9d6002656727c768ba66129ce69534111019471ae4f7f47daffb778dfe82f",
+    "arm": "left",
+    "frame": 34,
+    "source_grasp": [
+      289.6913064316466,
+      216.46527366501772
+    ],
+    "registration": {
+      "score": 0.8106776475906372,
+      "pixel": [
+        79,
+        114
+      ],
+      "angle": 120
+    }
+  },
+  {
+    "episode": 80,
+    "source_sha256": "12f7cec112d3e506a5b12c290a5061003144289912907e4e113b7599929a197c",
+    "arm": "right",
+    "frame": 48,
+    "source_grasp": [
+      380.91503891924145,
+      287.30114312406613
+    ],
+    "registration": {
+      "score": 0.6956363320350647,
+      "pixel": [
+        279,
+        77
+      ],
+      "angle": 240
+    }
+  }
+]

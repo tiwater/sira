@@ -1,0 +1,130 @@
+[
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+    "arm": "right",
+    "orientation": false,
+    "early": false,
+    "checked_knots": 30,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.7829428911209106,
+        "pixel": [
+          467,
+          273
+        ],
+        "angle": 270
+      },
+      "proposed_shift_m": [
+        0.16124115282274482,
+        -0.026221995129116327,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 66
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+    "arm": "right",
+    "orientation": true,
+    "early": false,
+    "checked_knots": 28,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.7829428911209106,
+        "pixel": [
+          467,
+          273
+        ],
+        "angle": 270
+      },
+      "proposed_shift_m": [
+        0.16124115282274482,
+        -0.026221995129116327,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": -1.8205607414801914,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 66
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+    "arm": "right",
+    "orientation": false,
+    "early": true,
+    "checked_knots": 29,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.7829428911209106,
+        "pixel": [
+          467,
+          273
+        ],
+        "angle": 270
+      },
+      "proposed_shift_m": [
+        0.16124115282274482,
+        -0.026221995129116327,
+        0.0
+      ],
+      "height_source": "training_closure_proxy"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 66
+  },
+  {
+    "evidence_source": "zero-actuation kinematic preview",
+    "source_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+    "episode_id": "1375e7d43ba94c03bd6876124e4f2f69",
+    "arm": "right",
+    "orientation": true,
+    "early": true,
+    "checked_knots": 32,
+    "registration": {
+      "arm": "right",
+      "close_frame": 66,
+      "restore_frame": 132,
+      "candidate": {
+        "score": 0.7829428911209106,
+        "pixel": [
+          467,
+          273
+        ],
+        "angle": 270
+      },
+      "proposed_shift_m": [
+        0.16124115282274482,
+        -0.026221995129116327,
+        0.0
+      ],
+      "height_source": "training_closure_proxy",
+      "planar_yaw_rad": -1.8205607414801914,
+      "orientation_source": "training_plane_and_rgb_template"
+    },
+    "collision_margin_m": 0.001,
+    "passed": true,
+    "frame": 66
+  }
+]

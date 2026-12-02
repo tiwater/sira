@@ -1,0 +1,39 @@
+{
+  "evidence": "Registered camera points and robot finger bounds; prior tool attitude measured at sparse samples near release. Vertical clearance estimate only; exposed flaps and the carried object can still make contact.",
+  "rim_top_m": 0.8634457304454823,
+  "max_finger_overhang_m": 0.024520902957493762,
+  "height_tolerance_m": 0.01,
+  "pose_tolerance_m": 0.003,
+  "prior_release_m": 0.8434468335394367,
+  "new_release_m": 0.9009666334029761,
+  "measured_prior": [
+    {
+      "tick": 585,
+      "tip_z": 0.8517285835307911
+    },
+    {
+      "tick": 590,
+      "tip_z": 0.8475568137491569
+    },
+    {
+      "tick": 600,
+      "tip_z": 0.8476825087974282
+    },
+    {
+      "tick": 605,
+      "tip_z": 0.8475468939690887
+    },
+    {
+      "tick": 610,
+      "tip_z": 0.8478029724101043
+    },
+    {
+      "tick": 615,
+      "tip_z": 0.8484036351358808
+    },
+    {
+      "tick": 620,
+      "tip_z": 0.8486194863251341
+    }
+  ]
+}

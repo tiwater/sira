@@ -1,0 +1,204 @@
+{
+  "revision": "1767412c5300b9358059ae6a39740c3c28d2b8b9",
+  "kind": "simulator_diagnostic",
+  "scored_trials": 0,
+  "diagnostic": [
+    {
+      "task": "libero_spatial_0",
+      "collection": 1,
+      "startup_seconds": 23.17,
+      "reset": {
+        "episode_id": "libero_spatial_0_formal_0_20e25c72",
+        "step_id": 0,
+        "native_step_limit": 220
+      },
+      "observation": {
+        "state": [
+          -0.2112,
+          -0.0111,
+          1.1742,
+          3.1409,
+          -0.0028,
+          -0.0877,
+          0.0387,
+          -0.0387
+        ],
+        "cameras": [
+          "agentview",
+          "robot0_eye_in_hand"
+        ],
+        "image_shapes": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            256,
+            256,
+            3
+          ]
+        },
+        "depth": {
+          "agentview": {
+            "finite": 1.0,
+            "min_m": 0.6763526797294617,
+            "median_m": 1.0009288787841797
+          },
+          "robot0_eye_in_hand": {
+            "finite": 1.0,
+            "min_m": 0.041782625019550323,
+            "median_m": 0.35604870319366455
+          }
+        },
+        "instruction": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_from_file": "pick the akita black bowl between the plate and the ramekin and place it on the plate"
+      },
+      "success_at_start": false,
+      "object_projection": {
+        "akita_black_bowl_1": {
+          "agentview": {
+            "pixel": [
+              189.9,
+              158.7
+            ],
+            "valid": true,
+            "distance_m": 0.0708
+          },
+          "robot0_eye_in_hand": {
+            "pixel": [
+              30.3,
+              76.5
+            ],
+            "valid": true,
+            "distance_m": 0.0091
+          }
+        },
+        "akita_black_bowl_2": {
+          "agentview": {
+            "pixel": [
+              217.5,
+              134.0
+            ],
+            "valid": true,
+            "distance_m": 0.0598
+          },
+          "robot0_eye_in_hand": {
+            "visible": false
+          }
+        },
+        "cookies_1": {
+          "agentview": {
+            "pixel": [
+              137.0,
+              185.2
+            ],
+            "valid": true,
+            "distance_m": 0.0152
+          },
+          "robot0_eye_in_hand": {
+            "pixel": [
+              109.8,
+              15.6
+            ],
+            "valid": true,
+            "distance_m": 0.0113
+          }
+        },
+        "glazed_rim_porcelain_ramekin_1": {
+          "agentview": {
+            "pixel": [
+              180.5,
+              132.3
+            ],
+            "valid": true,
+            "distance_m": 0.0531
+          },
+          "robot0_eye_in_hand": {
+            "pixel": [
+              38.0,
+              137.5
+            ],
+            "valid": true,
+            "distance_m": 0.0089
+          }
+        },
+        "plate_1": {
+          "agentview": {
+            "pixel": [
+              197.3,
+              185.5
+            ],
+            "valid": true,
+            "distance_m": 0.0097
+          },
+          "robot0_eye_in_hand": {
+            "pixel": [
+              25.8,
+              20.0
+            ],
+            "valid": true,
+            "distance_m": 0.0053
+          }
+        }
+      },
+      "eef_pixel_agentview": [
+        124.3952329208224,
+        60.64828009444598,
+        0.9507328267307378
+      ],
+      "zero_rows": {
+        "step_id": 10,
+        "frames": 3,
+        "seconds_per_step": 0.2913,
+        "eef_drift_m": 0.00011
+      },
+      "down_rows": {
+        "step_id": 20,
+        "frames": 3,
+        "seconds_per_step": 0.2822,
+        "eef_z_drop_m": 0.0603,
+        "terminated": false
+      },
+      "operator_files": {
+        "operator_state": {
+          "episode_mode": "formal",
+          "step_id": 20,
+          "episode_step_limit": 220,
+          "cameras": [
+            "agentview",
+            "robot0_eye_in_hand"
+          ],
+          "collection_name": "official",
+          "suite_directory": "libero_spatial"
+        },
+        "reset_layout": {
+          "init_index": 0,
+          "kind": "init_state",
+          "seed": 0
+        },
+        "reward": {
+          "native_reward": 0.0,
+          "native_score_percent": 0.0,
+          "native_success": false,
+          "terminated": false,
+          "truncated": false,
+          "valid_for_success_rate": false
+        },
+        "outcome": {
+          "native_score": 0.0,
+          "native_success": null,
+          "status": "incomplete",
+          "reason": "doctor"
+        },
+        "modes": {
+          "reset.json": "0o600",
+          "operator_state.json": "0o600",
+          "private_initial_state.json": "0o600"
+        },
+        "live_npz": true,
+        "sensors_mp4_bytes": 29991
+      }
+    }
+  ]
+}

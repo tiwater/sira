@@ -1,0 +1,56 @@
+{
+  "episode": "aa6d06f91f7e49e0ba460deac12f30a9",
+  "ticks": [
+    603,
+    876
+  ],
+  "crop": [
+    140,
+    105,
+    490,
+    330
+  ],
+  "prompt": "For each of these two simulator camera crops, locate four corners of the carton's body rim. Ignore outer flap tips. Identify endpoints of the near front wall top edge and far rear wall top edge. Use normalized [x,y] in 0..1000 relative to each crop. Use null if occluded. Return JSON only, with rows in image order, each containing front_left,front_right,rear_right,rear_left.",
+  "sha256": [
+    "caeb557a93e4e725306f797514b246a0b5acc474a621025ca7ce48cfe045f3ad",
+    "a66a015564af472afecb509ca7f05e6eac8d79222939f0baea6a45142bfa102c"
+  ],
+  "rows": [
+    {
+      "front_left": [
+        391,
+        636
+      ],
+      "front_right": [
+        689,
+        636
+      ],
+      "rear_right": [
+        669,
+        316
+      ],
+      "rear_left": [
+        411,
+        311
+      ]
+    },
+    {
+      "front_left": [
+        391,
+        636
+      ],
+      "front_right": [
+        689,
+        636
+      ],
+      "rear_right": [
+        669,
+        316
+      ],
+      "rear_left": [
+        411,
+        316
+      ]
+    }
+  ]
+}

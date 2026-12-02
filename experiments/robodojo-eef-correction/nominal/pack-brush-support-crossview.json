@@ -1,0 +1,75 @@
+{
+  "scope": "Two archived camera views during and after open-hand withdrawal from this car-only state. Independent per-view 4 px reprojection and 10 mm spread gate; bottom below the previously measured rim.",
+  "episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "ticks": [
+    347,
+    320
+  ],
+  "crops": [
+    [
+      235,
+      125,
+      440,
+      280
+    ],
+    [
+      0,
+      0,
+      640,
+      480
+    ]
+  ],
+  "model": "gpt-6-astra",
+  "prompt": "Two simulator camera views of a cardboard box with one toy car inside. Match corners of the inner horizontal floor where TWO inner walls meet the flat cardboard floor. Do not mark rim corners. The car sits along one side. Locate both corners on the empty side of the box, plus any other unmistakable matches. Distinguish corners by relation to the CAR front/rear, not by screen-left/right because the camera rotated. Return JSON with points list, each {description,overhead:[x,y],wrist:[x,y]}, independently normalized to 0..1000. Exclude any ambiguous corner.",
+  "images": [
+    "7b0c1690efacc82807aa0fae49de4dcafb27df892382d2914a9e6a59d9a69acb",
+    "ae229db17306589ff6d540a4ea1d4e8d89fa1c83d0052acfc03b5e5631c0c338"
+  ],
+  "elapsed_s": 30.25842178700077,
+  "rows": [
+    {
+      "description": "Inner floor corner on the empty side, nearest the car\u2019s front",
+      "overhead": [
+        246,
+        723
+      ],
+      "wrist": [
+        236,
+        821
+      ],
+      "xyz": [
+        -0.061002872992262966,
+        -0.1301807104308634,
+        0.8305210016593434
+      ],
+      "error_px": [
+        3.0045991918833246,
+        5.581559479402395
+      ],
+      "positive_depth": true
+    },
+    {
+      "description": "Inner floor corner on the car side, nearest the car\u2019s front",
+      "overhead": [
+        276,
+        465
+      ],
+      "wrist": [
+        366,
+        373
+      ],
+      "xyz": [
+        -0.06653801775551542,
+        0.017916099812690055,
+        0.7689634307456797
+      ],
+      "error_px": [
+        0.29829331644085894,
+        0.47151045731650254
+      ],
+      "positive_depth": true
+    }
+  ],
+  "admitted": false,
+  "support_plane_z_m": null
+}

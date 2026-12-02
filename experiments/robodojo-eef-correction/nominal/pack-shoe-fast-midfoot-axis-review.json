@@ -1,0 +1,115 @@
+{
+  "scope": "Offline review of simulator demonstration and post-placement RGB. Same two-stage full-frame and model crop procedure for all three views. No model control actions.",
+  "cases": [
+    "donor",
+    "layout11"
+  ],
+  "inputs": [
+    {
+      "case": "layout11",
+      "episode": "f5c6e33ba6214e07a58b0427a714b04b",
+      "tick": 918
+    }
+  ],
+  "donor": "episode_0000003.hdf5",
+  "donor_tick": 740,
+  "prompt": "For each overhead simulator RGB, locate the sneaker. Give bbox [left,top,right,bottom] around its visible part, base [x,y] at the center of the foremost visible edge of the toe cap, and neck [x,y] at the midpoint of the first pair of lace eyelets nearest the toe. Use the same physical features across images. Look for the wide rounded toe opposite the narrower heel collar. Use normalized 0..1000 coordinates. If a feature is occluded or you cannot distinguish toe from heel, return null for that feature and confidence unclear. Include evidence, especially any obstruction. Return one JSON object per image in input order in an array, with bbox, base, neck, confidence, evidence.",
+  "model": "gpt-6-astra",
+  "full": {
+    "stage": "full",
+    "sha256": [
+      "8fcd05490a5d9ac3fd38849e36f4f021f2015e6fc29b21f664e040af6a4711bf",
+      "6a0310a0cd7ad2e47263844074e109826ebc3f4bbb65963ea7d1f4d308bf4378"
+    ],
+    "elapsed_s": 27.68552808700042,
+    "rows": [
+      {
+        "bbox": [
+          292,
+          525,
+          434,
+          625
+        ],
+        "base": null,
+        "neck": [
+          340,
+          577
+        ],
+        "confidence": "unclear",
+        "evidence": "Sneaker lies left of the box, with the heel collar at upper right and toe toward lower left. The robot gripper obstructs the foremost toe edge. The toe-side lace eyelets are visible; their midpoint is approximate."
+      },
+      {
+        "bbox": [
+          626,
+          394,
+          721,
+          496
+        ],
+        "base": [
+          709,
+          405
+        ],
+        "neck": [
+          685,
+          430
+        ],
+        "confidence": "moderate",
+        "evidence": "Sneaker protrudes from the right side of the box. The wide rounded toe points upper right; the box hides the heel and rear midfoot. The toe edge and toe-side lace eyelets appear visible."
+      }
+    ]
+  },
+  "crops": {
+    "donor": [
+      164,
+      240,
+      301,
+      312
+    ],
+    "layout11": [
+      385,
+      176,
+      477,
+      251
+    ]
+  },
+  "refined": {
+    "stage": "automatic-crop",
+    "sha256": [
+      "0e397e68b1c02c52918b49bffda35cb15c59fa6a27ef838ef9460de1ca9c95e2",
+      "3bc90bd6c4b66c0b78c3d3e40dc07921fa38876894ed5fcd0a355d0558a0ba8c"
+    ],
+    "elapsed_s": 35.5081809860003,
+    "rows": [
+      {
+        "bbox": [
+          168,
+          181,
+          825,
+          819
+        ],
+        "base": null,
+        "neck": null,
+        "confidence": "unclear",
+        "evidence": "Heel collar is visible at upper right; toe points lower left. Black gripper obstructs the foremost toe edge and the toe-side eyelet region, preventing reliable landmark placement."
+      },
+      {
+        "bbox": [
+          196,
+          200,
+          815,
+          827
+        ],
+        "base": [
+          793,
+          293
+        ],
+        "neck": [
+          620,
+          507
+        ],
+        "confidence": "medium",
+        "evidence": "Rounded toe is visible at upper right; base marks its leading curved edge. Neck is estimated between the toe-nearest eyelets. Beige obstruction hides the heel and much of the shoe's left side."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "same_side",
+  "signed_center_distance_px": 7.500228362639501,
+  "center_px": [
+    355.37168141592923,
+    234.71681415929203
+  ],
+  "edge_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "seconds": 0.10330124100437388,
+  "reference_signed_distance_px": 7.539253177966162,
+  "reference_width_px": 13,
+  "observation": "000820.npz",
+  "episode": "98aa705d19d248bb86079dcde53942e7",
+  "evidence": "Recorded simulator RGB. One local object-center relation. No actuation."
+}

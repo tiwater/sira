@@ -1,0 +1,228 @@
+{
+  "evidence": "Zero-actuation RoboDojo robot path planner, recorded terminal proprioception, rest boundary and URDF limits. Fingertip and jaw axis fixed. No held-object, inter-arm or scene clearance checks.",
+  "episode": "09763b2168cc41e6b2afa82ca0adc76b",
+  "tick": 435,
+  "original_error": "IK unreachable or local solve failed: position=0.000522128, angle=0.00490748",
+  "rows": [
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": 0,
+      "abstain": "IK unreachable or local solve failed: position=0.000522121, angle=0.00490741"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": 1,
+      "abstain": "IK unreachable or local solve failed: position=0.000534595, angle=0.00502072"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": -1,
+      "abstain": "IK unreachable or local solve failed: position=0.00058694, angle=0.00551605"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": 2,
+      "abstain": "IK unreachable or local solve failed: position=0.000524892, angle=0.0049259"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": -2,
+      "abstain": "IK unreachable or local solve failed: position=0.000540511, angle=0.00508394"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": 5,
+      "abstain": "IK unreachable or local solve failed: position=0.000533522, angle=0.0049796"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": -5,
+      "abstain": "IK unreachable or local solve failed: position=0.000552664, angle=0.00520203"
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": 10,
+      "commands": 3,
+      "pose": {
+        "position": [
+          -0.06382399729896149,
+          0.00017697648050821017,
+          0.9196350784338545
+        ],
+        "quaternion_wxyz": [
+          0.59525305343186,
+          0.19344953096860212,
+          0.7548481847251307,
+          -0.1961002278561913
+        ]
+      }
+    },
+    {
+      "arm": "left",
+      "grasp_axis_rotation_deg": -10,
+      "abstain": "IK unreachable or local solve failed: position=0.000611967, angle=0.00576253"
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": 0,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.2363070313348833,
+          -0.2230491508433889,
+          0.9666082259081024
+        ],
+        "quaternion_wxyz": [
+          0.5720551873871498,
+          -0.4803121052166936,
+          0.36874002289556973,
+          0.5532485333742291
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": 1,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.2360087432374957,
+          -0.22040858859026677,
+          0.9673163244825789
+        ],
+        "quaternion_wxyz": [
+          0.5688155823790199,
+          -0.4851217593693991,
+          0.37371804230514344,
+          0.5490360067288543
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": -1,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.2366108867002449,
+          -0.22567637437683133,
+          0.9658543580051515
+        ],
+        "quaternion_wxyz": [
+          0.5752512281779586,
+          -0.475465873437572,
+          0.3637339225056176,
+          0.5574189280017988
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": 2,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.23571611326952618,
+          -0.21775549195830696,
+          0.9679784380348957
+        ],
+        "quaternion_wxyz": [
+          0.5655326598620325,
+          -0.48989446962190325,
+          0.37866760163888724,
+          0.5447816688658877
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": -2,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.23692021677629266,
+          -0.22828945891285524,
+          0.9650549504091923
+        ],
+        "quaternion_wxyz": [
+          0.578403461360566,
+          -0.47058343309134715,
+          0.35870012236921345,
+          0.5615468730198658
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": 5,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.23487305474137038,
+          -0.2097290949910931,
+          0.9696869220986115
+        ],
+        "quaternion_wxyz": [
+          0.5554265037100237,
+          -0.5039873166075304,
+          0.39334176091286244,
+          0.5317710435865877
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": -5,
+      "commands": 2,
+      "pose": {
+        "position": [
+          0.2378801048536367,
+          -0.23603594181553883,
+          0.9623859934461504
+        ],
+        "quaternion_wxyz": [
+          0.5875949315015931,
+          -0.45572259243442137,
+          0.34343636728688254,
+          0.5736728831340017
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": 10,
+      "commands": 3,
+      "pose": {
+        "position": [
+          0.2335890885008333,
+          -0.196177147926557,
+          0.9715986512807007
+        ],
+        "quaternion_wxyz": [
+          0.5377405341147068,
+          -0.5267031594964384,
+          0.41719475053217325,
+          0.509281297393589
+        ]
+      }
+    },
+    {
+      "arm": "right",
+      "grasp_axis_rotation_deg": -10,
+      "commands": 3,
+      "pose": {
+        "position": [
+          0.2395803032583051,
+          -0.24859063058660605,
+          0.9570523584512449
+        ],
+        "quaternion_wxyz": [
+          0.6020161552672105,
+          -0.4302655857958714,
+          0.31747896103341766,
+          0.5930052139552935
+        ]
+      }
+    }
+  ]
+}

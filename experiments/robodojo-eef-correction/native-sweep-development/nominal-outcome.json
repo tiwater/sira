@@ -1,0 +1,60 @@
+{
+  "task": "sweep_blocks",
+  "layout": 10,
+  "split": "standard development",
+  "trace_sha256": "3c4a4085c4d71bd046e9bb5cb69979f75fbebfd8de429d455a8e67b397903be3",
+  "archive_sha256": "0375b129704addd922c64c0bfd2361337ce6576f6dc7114259b244e740492f08",
+  "controller": {
+    "task": "sweep_blocks",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "8486464919f25957425156e8cab3545baacc06831f30de4cde2209502e4ed852",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null
+  },
+  "server_summary": {
+    "episode_id": "f85fdba2d6374a97a1a2f4f76c9a2ee5",
+    "step_id": 883,
+    "success": false,
+    "terminated": false,
+    "truncated": false,
+    "complete": false,
+    "reason": "abstained",
+    "video_frames": 884,
+    "control_dt": 0.04,
+    "no_rollback": true,
+    "evaluation_case": null
+  },
+  "evaluation_outcome": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 883,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "verified_dispatches": 184,
+  "model_calls": 0,
+  "last_decision": {
+    "abstain": true,
+    "reason": "Demonstration exhausted before native completion"
+  },
+  "controller_wall_seconds": 2148.630013004,
+  "simulated_seconds": 35.32
+}

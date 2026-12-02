@@ -1,0 +1,38 @@
+{
+  "scope": "Development pickup diagnostic from an archived reset and a demonstrated first grasp. Assess on a fresh native reset using the unmodified budget. No expected scene state is added to the controller.",
+  "source_episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+  "layout": 11,
+  "control_dt": 0.04,
+  "task": "pack_objects_into_box",
+  "donor_frames": [
+    31,
+    66,
+    85
+  ],
+  "donor_arm": "right",
+  "donor_view_tick": 0,
+  "donor_sha256": "f5f13b649359935f244e6858961986ea2b34353aa254f0c7aa77a419b3864426",
+  "observation_sha256": "f23f4e365bf67c3be2c7cefdeac96a34eb3fcb75e6ebef6c2e4c071cc56dcd37",
+  "calibration_sha256": "cc7d36f3787890c28938d34177a8e3f6e1e079a425ff4d12ce4ad2657e1fd208",
+  "source_pixels": [
+    [
+      354.664,
+      244.48
+    ],
+    [
+      428.716,
+      274.774
+    ]
+  ],
+  "target_pixels": [
+    [
+      142.024,
+      270.005
+    ],
+    [
+      120.991,
+      215.3
+    ]
+  ],
+  "criteria": "Measure bilateral contact with the electric toothbrush through lift, contact heights, and unintended approach contacts."
+}

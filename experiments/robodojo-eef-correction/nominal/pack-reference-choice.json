@@ -1,0 +1,164 @@
+{
+  "source_episode": 0,
+  "task": "pack_objects_into_box",
+  "readout": "Locate the specific kind of tool the reference skill first acquired. The task permits other object orders. Manual midpoints approximate visible handles; null means the handle was obscured by a robot in the initial head view. Annotation preceded model calls. Exploratory shrinkage of the shape search to the expanded Gemini cell was scored afterwards.",
+  "cases": [
+    {
+      "episode": 6,
+      "manual_handle_midpoint_px": [
+        414,
+        222
+      ],
+      "patch": [
+        395,
+        242
+      ],
+      "whole_frame_shape": [
+        65,
+        283
+      ],
+      "model": {
+        "episode": 6,
+        "choice": "C6",
+        "point": [
+          440,
+          200
+        ],
+        "seconds": 2.8423921880021226
+      },
+      "refined": [
+        407,
+        233
+      ],
+      "refined_seconds": 0.5069524410064332,
+      "errors_px": {
+        "patch": 27.6,
+        "shape": 354.3,
+        "model": 34.1,
+        "refined": 13.0
+      }
+    },
+    {
+      "episode": 7,
+      "manual_handle_midpoint_px": null,
+      "patch": [
+        262,
+        111
+      ],
+      "whole_frame_shape": [
+        496,
+        272
+      ],
+      "model": {
+        "episode": 7,
+        "choice": "D7",
+        "point": [
+          520,
+          280
+        ],
+        "seconds": 3.1133985389897134
+      },
+      "refined": [
+        496,
+        272
+      ],
+      "refined_seconds": 0.537351334001869
+    },
+    {
+      "episode": 8,
+      "manual_handle_midpoint_px": [
+        148,
+        221
+      ],
+      "patch": [
+        106,
+        178
+      ],
+      "whole_frame_shape": [
+        153,
+        216
+      ],
+      "model": {
+        "episode": 8,
+        "choice": "C3",
+        "point": [
+          200,
+          200
+        ],
+        "seconds": 3.290833299019141
+      },
+      "refined": [
+        153,
+        216
+      ],
+      "refined_seconds": 0.5184769170009531,
+      "errors_px": {
+        "patch": 60.1,
+        "shape": 7.1,
+        "model": 56.1,
+        "refined": 7.1
+      }
+    },
+    {
+      "episode": 9,
+      "manual_handle_midpoint_px": null,
+      "patch": [
+        400,
+        174
+      ],
+      "whole_frame_shape": [
+        58,
+        283
+      ],
+      "model": {
+        "episode": 9,
+        "choice": "D7",
+        "point": [
+          520,
+          280
+        ],
+        "seconds": 3.072571599012008
+      },
+      "refined": [
+        566,
+        312
+      ],
+      "refined_seconds": 0.5306306429847609
+    },
+    {
+      "episode": 10,
+      "manual_handle_midpoint_px": [
+        234,
+        275
+      ],
+      "patch": [
+        234,
+        242
+      ],
+      "whole_frame_shape": [
+        234,
+        260
+      ],
+      "model": {
+        "episode": 10,
+        "choice": "D4",
+        "point": [
+          280,
+          280
+        ],
+        "seconds": 3.2093262410198804
+      },
+      "refined": [
+        234,
+        260
+      ],
+      "refined_seconds": 0.5339445040153805,
+      "errors_px": {
+        "patch": 33.0,
+        "shape": 15.0,
+        "model": 46.3,
+        "refined": 15.0
+      }
+    }
+  ]
+}

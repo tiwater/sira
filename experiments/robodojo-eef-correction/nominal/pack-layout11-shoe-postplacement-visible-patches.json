@@ -1,0 +1,57 @@
+{
+  "scope": "The second unassisted target crop review abstained on faint toe-side eyelets. Re-identify the two previously reviewed and native-tested reset landmarks from their actual local RGB patches in the new image. Bounds and thresholds chosen during development. Checks use two patch sizes; runner-up excludes a 3-pixel neighborhood.",
+  "checks": [
+    {
+      "point": [
+        458.008,
+        197.025
+      ],
+      "radius": 7,
+      "delta": [
+        0,
+        0
+      ],
+      "score": 0.9988569617271423,
+      "runner_up": 0.8391903042793274
+    },
+    {
+      "point": [
+        458.008,
+        197.025
+      ],
+      "radius": 9,
+      "delta": [
+        0,
+        0
+      ],
+      "score": 0.9990013837814331,
+      "runner_up": 0.828938901424408
+    },
+    {
+      "point": [
+        437.506,
+        206.025
+      ],
+      "radius": 7,
+      "delta": [
+        0,
+        0
+      ],
+      "score": 0.9760802984237671,
+      "runner_up": 0.8388312458992004
+    },
+    {
+      "point": [
+        437.506,
+        206.025
+      ],
+      "radius": 9,
+      "delta": [
+        0,
+        0
+      ],
+      "score": 0.9803829789161682,
+      "runner_up": 0.7474742531776428
+    }
+  ]
+}

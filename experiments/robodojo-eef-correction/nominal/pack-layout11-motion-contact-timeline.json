@@ -1,0 +1,23 @@
+{
+  "scope": "Post-run evaluator-only contact timeline. Box contact by other robot links or by the held object is outside the finger report.",
+  "rows": [
+    {
+      "condition": "low",
+      "episode": "25c289c6882f493d8596265b7265728a",
+      "first_finger_box_contact": 1212,
+      "last_bilateral_shoe_contact_in_carry": 1242,
+      "first_lost_bilateral": null,
+      "geometry_motion_signal": 1215,
+      "bilateral_at_signal": true
+    },
+    {
+      "condition": "elevated",
+      "episode": "07526832aae742879f1ad187df7c252c",
+      "first_finger_box_contact": 1254,
+      "last_bilateral_shoe_contact_in_carry": 1245,
+      "first_lost_bilateral": 1246,
+      "geometry_motion_signal": null,
+      "bilateral_at_signal": null
+    }
+  ]
+}

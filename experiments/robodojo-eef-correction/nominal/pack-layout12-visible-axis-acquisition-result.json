@@ -1,0 +1,128 @@
+{
+  "scope": "Fresh layout-12 native simulator reset. Offline full-scene visible-axis plan, zero online model calls, bounded prefix; evaluator-only contact and camera evidence.",
+  "episode": "3a9b9452a5884164b4d1349640db96c9",
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "prefix_exhausted",
+    "native_control_steps": 147,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "arm": "left",
+  "ticks": 147,
+  "closure_tick": 136,
+  "tip_rise_m": 0.03297843615220497,
+  "unintended_and_target_approach_contacts": {
+    "/World/envs/env_0/Table/material_0122/material_0122_0_8": 8
+  },
+  "continuous_bilateral_endpoint_ticks": 9,
+  "contact_height_change_m": {
+    "link7": 0.03220716118812561,
+    "link8": 0.031288325786590576
+  },
+  "grasp_ticks": [
+    {
+      "tick": 136,
+      "valid": true,
+      "nonzero_contact_height_m": {}
+    },
+    {
+      "tick": 137,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7712962627410889
+      }
+    },
+    {
+      "tick": 138,
+      "valid": true,
+      "nonzero_contact_height_m": {}
+    },
+    {
+      "tick": 139,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link7": 0.7723267376422882,
+        "link8": 0.7705527544021606
+      }
+    },
+    {
+      "tick": 140,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7705227732658386,
+        "link7": 0.7722789645195007
+      }
+    },
+    {
+      "tick": 141,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7705396413803101,
+        "link7": 0.7723202705383301
+      }
+    },
+    {
+      "tick": 142,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7709865570068359,
+        "link7": 0.7727369070053101
+      }
+    },
+    {
+      "tick": 143,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7729158997535706,
+        "link7": 0.7747365832328796
+      }
+    },
+    {
+      "tick": 144,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7772385478019714,
+        "link7": 0.7801074385643005
+      }
+    },
+    {
+      "tick": 145,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7830354571342468,
+        "link7": 0.7854176759719849
+      }
+    },
+    {
+      "tick": 146,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.7915040254592896,
+        "link7": 0.7949306964874268
+      }
+    },
+    {
+      "tick": 147,
+      "valid": true,
+      "nonzero_contact_height_m": {
+        "link8": 0.8018410801887512,
+        "link7": 0.8045338988304138
+      }
+    }
+  ],
+  "layout_id": 12,
+  "eval_seed": 0,
+  "initial_robot_state_hash": "ddfcc0b5d73e70d6e59d8a55e360cc1973e22ac06e59c3b280c89b285dfaea40"
+}

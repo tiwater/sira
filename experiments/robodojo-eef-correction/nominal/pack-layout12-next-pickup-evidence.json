@@ -1,0 +1,154 @@
+{
+  "evidence": "Recorded training and native simulator RGB; retrospective diagnostic; no dispatch",
+  "contact_pixel": [
+    503.32531842272294,
+    244.03327952254904
+  ],
+  "source": "episode_0000002.hdf5",
+  "training_reference": [
+    192,
+    347
+  ],
+  "training_checks": [
+    {
+      "frame": 178,
+      "state": "resembles_occupied",
+      "occupied_distance": 0.4934741226707175,
+      "cleared_distance": 1.3843940707269538,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 185,
+      "state": "resembles_occupied",
+      "occupied_distance": 0.41961781843183893,
+      "cleared_distance": 1.398289879524148,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 201,
+      "state": "resembles_occupied",
+      "occupied_distance": 0.06290337864026449,
+      "cleared_distance": 1.0291610295732019,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 215,
+      "state": "resembles_occupied",
+      "occupied_distance": 0.08046627232375556,
+      "cleared_distance": 1.2161977150271666,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 310,
+      "state": "resembles_cleared",
+      "occupied_distance": 1.003142605116419,
+      "cleared_distance": 0.02682209077458519,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 325,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.99882914302284,
+      "cleared_distance": 0.02682209077458519,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 333,
+      "state": "resembles_cleared",
+      "occupied_distance": 1.050687420220729,
+      "cleared_distance": 0.032850218116172863,
+      "compared_pixels": 724
+    },
+    {
+      "frame": 360,
+      "state": "resembles_cleared",
+      "occupied_distance": 1.0188862214043004,
+      "cleared_distance": 0.02682209077458519,
+      "compared_pixels": 724
+    }
+  ],
+  "runs": [
+    {
+      "tag": "full-joint",
+      "episode_id": "292ce05955fc40908ff0d894eef63361",
+      "observations": [
+        {
+          "tick": 149,
+          "state": "resembles_occupied",
+          "occupied_distance": 0.49384706503462156,
+          "cleared_distance": 1.3012165323178542,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 155,
+          "state": "unresolved",
+          "occupied_distance": 0.8593523728772868,
+          "cleared_distance": 1.020823794630944,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 159,
+          "state": "resembles_cleared",
+          "occupied_distance": 0.9443127601511815,
+          "cleared_distance": 0.1272283476832187,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 165,
+          "state": "resembles_cleared",
+          "occupied_distance": 0.959897164727963,
+          "cleared_distance": 0.14192916366470443,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 170,
+          "state": "resembles_cleared",
+          "occupied_distance": 0.9233190650697646,
+          "cleared_distance": 0.17485863869023952,
+          "compared_pixels": 724
+        }
+      ]
+    },
+    {
+      "tag": "registered-pack",
+      "episode_id": "0189c8a60fe44fcdb1ca1075e32f01c6",
+      "observations": [
+        {
+          "tick": 149,
+          "state": "unresolved",
+          "occupied_distance": 0.5101436862580868,
+          "cleared_distance": 1.3281675365823604,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 155,
+          "state": "unresolved",
+          "occupied_distance": 0.9402089330584152,
+          "cleared_distance": 1.0691043763087447,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 159,
+          "state": "resembles_cleared",
+          "occupied_distance": 1.1861005954108714,
+          "cleared_distance": 0.2688906239138301,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 165,
+          "state": "resembles_cleared",
+          "occupied_distance": 1.185493894219966,
+          "cleared_distance": 0.27221449082032545,
+          "compared_pixels": 724
+        },
+        {
+          "tick": 170,
+          "state": "resembles_cleared",
+          "occupied_distance": 1.1397810017239736,
+          "cleared_distance": 0.2910535100489962,
+          "compared_pixels": 724
+        }
+      ]
+    }
+  ]
+}

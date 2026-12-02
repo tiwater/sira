@@ -1,0 +1,29 @@
+{
+  "episode": "cce25186558d410ba3354dd367ef3df4",
+  "reference_episode": "25c289c6882f493d8596265b7265728a",
+  "identical_executed_commands": 1214,
+  "sha256": "b17e8888a14f6713a5603717811a309eee465a8e453c96c33483dd504d5c10ee",
+  "no_subsequent_dispatch": true,
+  "reviews": 51,
+  "review_latency_ms": {
+    "median": 37.2495550000167,
+    "p95": 38.58835899973201,
+    "max": 39.14545799852931
+  },
+  "terminal_review": {
+    "episode_id": "cce25186558d410ba3354dd367ef3df4",
+    "tick": 1214,
+    "elapsed_seconds": 0.036085963000004995,
+    "decision": {
+      "continue": false,
+      "changed_fractions": [
+        0.4266666666666667,
+        0.7511111111111111,
+        0.9688888888888889,
+        0.47555555555555556
+      ],
+      "consecutive_changed": 3
+    }
+  },
+  "native": "incomplete"
+}

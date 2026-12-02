@@ -1,0 +1,78 @@
+{
+  "episode_id": "9f06a272026842e7a62b5cd8a3b92ad8",
+  "native_score_100": 25.0,
+  "selector": "dense",
+  "skill_sha256": "8de4a3f1118cbfd7843c5aa9ebb2dffd4f89a2bc47833e6e0ffcf5d354fdd360",
+  "active_ticks": 980,
+  "last_source_frame": 979,
+  "native_ticks": 1300,
+  "arm": "left",
+  "phases": {
+    "car_prefix": {
+      "ticks": 347,
+      "valid_ticks": 347,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 1,
+      "last_tick": 347
+    },
+    "brush_open_approach": {
+      "ticks": 125,
+      "valid_ticks": 125,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 7
+      },
+      "both_fingers": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 7
+      },
+      "first_tick": 348,
+      "last_tick": 472
+    },
+    "brush_close_lift": {
+      "ticks": 20,
+      "valid_ticks": 20,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 12,
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 18
+      },
+      "both_fingers": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 12,
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 17
+      },
+      "first_tick": 473,
+      "last_tick": 492
+    },
+    "brush_carry": {
+      "ticks": 351,
+      "valid_ticks": 351,
+      "any_finger": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 351
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 351
+      },
+      "first_tick": 493,
+      "last_tick": 843
+    },
+    "brush_release": {
+      "ticks": 9,
+      "valid_ticks": 9,
+      "any_finger": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 4
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 3
+      },
+      "first_tick": 844,
+      "last_tick": 852
+    },
+    "brush_withdrawal": {
+      "ticks": 128,
+      "valid_ticks": 128,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 853,
+      "last_tick": 980
+    }
+  }
+}

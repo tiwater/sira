@@ -1,6 +1,6 @@
 {
   "scope": "CaP only; reconstruction excluded; discovery is not exhaustive",
-  "as_of": "2026-11-22",
+  "as_of": "2026-11-27",
   "entries": [
     {
       "key": "liang2022cap",
@@ -1654,6 +1654,31 @@
       "claim_status": "Prior-work summary only; no CRAFT novelty or superiority claim",
       "review_note": "notes/rax-full-text-review.md",
       "reading_scope": "arXiv v1 sections 1-6 and tables 1, 2, 4, 7, 8 text extracted from PDF; figure images and full appendices not independently audited; not reproduced"
+    },
+    {
+      "key": "cai2026esi",
+      "arxiv_id": "2611.18176",
+      "title": "ESI: An Embodied Self-Improvement Flywheel for LLM-VLA Agents",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2611.18176",
+      "category": "related_robot_policy_learning",
+      "relevance_zh": "局部执行经验和配对评估，为 TRAX 离线策略修复实验提供参照。",
+      "reading_status": "selected_sections_reviewed",
+      "reading_scope": "v2 methods, experiments and selected appendices A-C; pinned release evaluation, controller, annotation, window selection and training configs; synthetic window-selector check only; published training and evaluations not reproduced",
+      "full_text_reviewed": false,
+      "reproduced": false,
+      "checked_on": "2026-11-28",
+      "review_note": "notes/esi-methodology-review.md",
+      "authors": [
+        "Cai, Yundi",
+        "Wang, Zihan",
+        "Han, Chenxi",
+        "Cheng, Yi",
+        "Liu, Houde",
+        "Wang, Zilei"
+      ],
+      "metadata_status": "verified_primary_metadata",
+      "project_url": "https://github.com/ZERITH-ZLab/ESI"
     }
   ]
 }

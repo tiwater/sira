@@ -1,0 +1,1972 @@
+{
+  "evidence": "Fixed overhead RGB, eroded object silhouette and bidirectional sparse optical flow; displacement is a 2D rigid-fit proxy.",
+  "rows": [
+    {
+      "variant": "complete-arm",
+      "episode": "a9e67cc3515d440781c554bf6f1c7bc5",
+      "stop": 195,
+      "origin": [
+        212.44595239570188,
+        287.1604763448609
+      ],
+      "results": [
+        {
+          "tick": 161,
+          "displacement_px": 0.01092368645833024,
+          "pixel": [
+            212.45566929389977,
+            287.1554854716656
+          ],
+          "inliers": 45,
+          "initial_features": 45
+        },
+        {
+          "tick": 162,
+          "displacement_px": 0.04348340390809428,
+          "pixel": [
+            212.48483569622,
+            287.14101111030664
+          ],
+          "inliers": 45,
+          "initial_features": 45
+        },
+        {
+          "tick": 163,
+          "displacement_px": 0.08309535257080891,
+          "pixel": [
+            212.52085989626158,
+            287.12450824818114
+          ],
+          "inliers": 45,
+          "initial_features": 45
+        },
+        {
+          "tick": 164,
+          "displacement_px": 0.01779318320121724,
+          "pixel": [
+            212.45818728860255,
+            287.1475571821891
+          ],
+          "inliers": 43,
+          "initial_features": 45
+        },
+        {
+          "tick": 165,
+          "displacement_px": 0.04213645909624681,
+          "pixel": [
+            212.47212236181716,
+            287.12745189848107
+          ],
+          "inliers": 43,
+          "initial_features": 45
+        },
+        {
+          "tick": 166,
+          "displacement_px": 0.07667587823510486,
+          "pixel": [
+            212.5109901441799,
+            287.11986499698827
+          ],
+          "inliers": 42,
+          "initial_features": 45
+        },
+        {
+          "tick": 167,
+          "displacement_px": 0.14217169921612186,
+          "pixel": [
+            212.58562529932544,
+            287.1339382203725
+          ],
+          "inliers": 42,
+          "initial_features": 45
+        },
+        {
+          "tick": 168,
+          "displacement_px": 0.2549668646184785,
+          "pixel": [
+            212.69618195818813,
+            287.2093973844177
+          ],
+          "inliers": 42,
+          "initial_features": 45
+        },
+        {
+          "tick": 169,
+          "displacement_px": 0.1854643084106624,
+          "pixel": [
+            212.59533875240655,
+            287.2703887014217
+          ],
+          "inliers": 36,
+          "initial_features": 45
+        },
+        {
+          "tick": 170,
+          "displacement_px": 0.29636040450696516,
+          "pixel": [
+            212.61251082639023,
+            287.4056044308204
+          ],
+          "inliers": 30,
+          "initial_features": 45
+        },
+        {
+          "tick": 171,
+          "displacement_px": 0.41941547887992164,
+          "pixel": [
+            212.69917443042056,
+            287.49482338770264
+          ],
+          "inliers": 29,
+          "initial_features": 45
+        },
+        {
+          "tick": 172,
+          "displacement_px": 0.45954555933898483,
+          "pixel": [
+            212.74547417483242,
+            287.5090001244437
+          ],
+          "inliers": 23,
+          "initial_features": 45
+        },
+        {
+          "tick": 173,
+          "displacement_px": 0.7150247368767925,
+          "pixel": [
+            212.9738181466753,
+            287.6427813555077
+          ],
+          "inliers": 22,
+          "initial_features": 45
+        },
+        {
+          "tick": 174,
+          "displacement_px": 0.45610130206865246,
+          "pixel": [
+            212.70973902849295,
+            287.53255833865995
+          ],
+          "inliers": 19,
+          "initial_features": 45
+        },
+        {
+          "tick": 175,
+          "displacement_px": 0.4794723720218102,
+          "pixel": [
+            212.7498789360022,
+            287.53131649052114
+          ],
+          "inliers": 18,
+          "initial_features": 45
+        },
+        {
+          "tick": 176,
+          "displacement_px": 0.5036435244973445,
+          "pixel": [
+            212.8546132648723,
+            287.45484532042894
+          ],
+          "inliers": 17,
+          "initial_features": 45
+        },
+        {
+          "tick": 177,
+          "displacement_px": 0.6837328374243916,
+          "pixel": [
+            213.12314308511228,
+            287.25483397914815
+          ],
+          "inliers": 17,
+          "initial_features": 45
+        },
+        {
+          "tick": 178,
+          "displacement_px": 0.8131858531526593,
+          "pixel": [
+            213.25906502198845,
+            287.1713891236536
+          ],
+          "inliers": 15,
+          "initial_features": 45
+        },
+        {
+          "tick": 179,
+          "displacement_px": 0.588986071322549,
+          "pixel": [
+            213.03482850284288,
+            287.17185714669677
+          ],
+          "inliers": 15,
+          "initial_features": 45
+        },
+        {
+          "tick": 180,
+          "displacement_px": 0.5268833717623855,
+          "pixel": [
+            212.97281367678357,
+            287.1556516234537
+          ],
+          "inliers": 15,
+          "initial_features": 45
+        },
+        {
+          "tick": 181,
+          "displacement_px": 0.4953729577951398,
+          "pixel": [
+            212.93917519935164,
+            287.1143717542589
+          ],
+          "inliers": 15,
+          "initial_features": 45
+        },
+        {
+          "tick": 182,
+          "displacement_px": 0.48196203804064464,
+          "pixel": [
+            212.92597845604956,
+            287.11732095702376
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 183,
+          "displacement_px": 0.4637330059237915,
+          "pixel": [
+            212.90718332454907,
+            287.1123688500407
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 184,
+          "displacement_px": 0.4530581304999899,
+          "pixel": [
+            212.8964159706024,
+            287.11205902048215
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 185,
+          "displacement_px": 0.44448115210430206,
+          "pixel": [
+            212.8869837867521,
+            287.1052060392323
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 186,
+          "displacement_px": 0.4466574481098451,
+          "pixel": [
+            212.8882437915499,
+            287.0981770903646
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 187,
+          "displacement_px": 0.4260301247194891,
+          "pixel": [
+            212.86788298346002,
+            287.10151664436495
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 188,
+          "displacement_px": 0.40713345876240264,
+          "pixel": [
+            212.84951057360547,
+            287.10663908739946
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 189,
+          "displacement_px": 0.3139137098515922,
+          "pixel": [
+            212.75296748593,
+            287.0950274976211
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 190,
+          "displacement_px": 0.1668536302125397,
+          "pixel": [
+            212.47457610243518,
+            286.9960962447029
+          ],
+          "inliers": 14,
+          "initial_features": 45
+        },
+        {
+          "tick": 191,
+          "displacement_px": 0.6406430396058754,
+          "pixel": [
+            212.06782314260258,
+            286.6433286172762
+          ],
+          "inliers": 13,
+          "initial_features": 45
+        },
+        {
+          "tick": 192,
+          "displacement_px": 1.639442641398375,
+          "pixel": [
+            210.91108438933034,
+            286.58432325977645
+          ],
+          "inliers": 13,
+          "initial_features": 45
+        },
+        {
+          "tick": 193,
+          "displacement_px": 3.5717514533169146,
+          "pixel": [
+            208.91024009066686,
+            286.65436673193557
+          ],
+          "inliers": 12,
+          "initial_features": 45
+        },
+        {
+          "tick": 194,
+          "displacement_px": 5.987228818880511,
+          "pixel": [
+            206.46908244785726,
+            286.80843294386443
+          ],
+          "inliers": 11,
+          "initial_features": 45
+        },
+        {
+          "tick": 195,
+          "displacement_px": 7.801252721852111,
+          "pixel": [
+            204.70354734401937,
+            286.2040726404107
+          ],
+          "inliers": 11,
+          "initial_features": 45
+        }
+      ]
+    },
+    {
+      "variant": "paced-arm",
+      "episode": "8f53d9212c784ae883a556f004fc531a",
+      "stop": 230,
+      "origin": [
+        212.43741159349227,
+        287.16432808787414
+      ],
+      "results": [
+        {
+          "tick": 161,
+          "displacement_px": 0.004108990097963084,
+          "pixel": [
+            212.43999887606248,
+            287.1611359461907
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 162,
+          "displacement_px": 0.0102983906028244,
+          "pixel": [
+            212.44441326812134,
+            287.1567760417013
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 163,
+          "displacement_px": 0.02428448755072916,
+          "pixel": [
+            212.45584763943683,
+            287.1485214897097
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 164,
+          "displacement_px": 0.0398784032700754,
+          "pixel": [
+            212.46889786853276,
+            287.1398556231138
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 165,
+          "displacement_px": 0.0708809019190854,
+          "pixel": [
+            212.49530326409092,
+            287.12342996160703
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 166,
+          "displacement_px": 0.10049387997034519,
+          "pixel": [
+            212.5193450891395,
+            287.1061394102597
+          ],
+          "inliers": 41,
+          "initial_features": 41
+        },
+        {
+          "tick": 167,
+          "displacement_px": 0.03283490980429298,
+          "pixel": [
+            212.46275268534842,
+            287.14344842395457
+          ],
+          "inliers": 39,
+          "initial_features": 41
+        },
+        {
+          "tick": 168,
+          "displacement_px": 0.055142294915105715,
+          "pixel": [
+            212.48034187407944,
+            287.1297208097782
+          ],
+          "inliers": 39,
+          "initial_features": 41
+        },
+        {
+          "tick": 169,
+          "displacement_px": 0.03189311617585493,
+          "pixel": [
+            212.45981760555568,
+            287.1416313594134
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 170,
+          "displacement_px": 0.04826126176312066,
+          "pixel": [
+            212.47113430946044,
+            287.12980378028226
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 171,
+          "displacement_px": 0.1040484651903533,
+          "pixel": [
+            212.5187525649528,
+            287.099445659819
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 172,
+          "displacement_px": 0.15747008057643883,
+          "pixel": [
+            212.57808861643892,
+            287.0935693322914
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 173,
+          "displacement_px": 0.24055956976509515,
+          "pixel": [
+            212.66422575147112,
+            287.084176703944
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 174,
+          "displacement_px": 0.33105954779520064,
+          "pixel": [
+            212.75796299692902,
+            287.0815801456575
+          ],
+          "inliers": 38,
+          "initial_features": 41
+        },
+        {
+          "tick": 175,
+          "displacement_px": 0.3945032619338565,
+          "pixel": [
+            212.82732404585548,
+            287.10431889550694
+          ],
+          "inliers": 37,
+          "initial_features": 41
+        },
+        {
+          "tick": 176,
+          "displacement_px": 0.34545603544371,
+          "pixel": [
+            212.7776789180703,
+            287.22397723077654
+          ],
+          "inliers": 33,
+          "initial_features": 41
+        },
+        {
+          "tick": 177,
+          "displacement_px": 0.38656700156706464,
+          "pixel": [
+            212.8209165647419,
+            287.21288716248813
+          ],
+          "inliers": 33,
+          "initial_features": 41
+        },
+        {
+          "tick": 178,
+          "displacement_px": 0.36317276928481085,
+          "pixel": [
+            212.77047714041436,
+            287.30910999904916
+          ],
+          "inliers": 30,
+          "initial_features": 41
+        },
+        {
+          "tick": 179,
+          "displacement_px": 0.4916762170587962,
+          "pixel": [
+            212.88995334542145,
+            287.3565557268393
+          ],
+          "inliers": 30,
+          "initial_features": 41
+        },
+        {
+          "tick": 180,
+          "displacement_px": 0.5130623668552337,
+          "pixel": [
+            212.90945467051333,
+            287.3653463102312
+          ],
+          "inliers": 26,
+          "initial_features": 41
+        },
+        {
+          "tick": 181,
+          "displacement_px": 0.7433796576950071,
+          "pixel": [
+            213.11009136142425,
+            287.4807380202241
+          ],
+          "inliers": 24,
+          "initial_features": 41
+        },
+        {
+          "tick": 182,
+          "displacement_px": 0.8892956889263475,
+          "pixel": [
+            213.25496965187602,
+            287.5142504271364
+          ],
+          "inliers": 24,
+          "initial_features": 41
+        },
+        {
+          "tick": 183,
+          "displacement_px": 0.9685165223300706,
+          "pixel": [
+            213.3370008004402,
+            287.52316441932504
+          ],
+          "inliers": 21,
+          "initial_features": 41
+        },
+        {
+          "tick": 184,
+          "displacement_px": 2.583590123739124,
+          "pixel": [
+            215.0068702659218,
+            287.43418000682044
+          ],
+          "inliers": 17,
+          "initial_features": 41
+        },
+        {
+          "tick": 185,
+          "displacement_px": 5.107460284402206,
+          "pixel": [
+            217.52297995641018,
+            287.6367103301677
+          ],
+          "inliers": 12,
+          "initial_features": 41
+        },
+        {
+          "tick": 186,
+          "abstain": "Insufficient rigid support for the observed object"
+        }
+      ]
+    },
+    {
+      "variant": "open-bridge",
+      "episode": "4a0642db094a4e43b1d0f226a18ba9a0",
+      "stop": 293,
+      "origin": [
+        212.31360693833406,
+        287.1041801390379
+      ],
+      "results": [
+        {
+          "tick": 161,
+          "displacement_px": 0.002347761241161943,
+          "pixel": [
+            212.31134246116932,
+            287.10356036003225
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 162,
+          "displacement_px": 0.0020065445817994154,
+          "pixel": [
+            212.31177665373835,
+            287.1033577769173
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 163,
+          "displacement_px": 0.0027836249281574174,
+          "pixel": [
+            212.31108700731542,
+            287.10536272747095
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 164,
+          "displacement_px": 0.0036905170043948564,
+          "pixel": [
+            212.31027501370951,
+            287.1057670209037
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 165,
+          "displacement_px": 0.004204214653734267,
+          "pixel": [
+            212.31012757957868,
+            287.10654011435685
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 166,
+          "displacement_px": 0.003794395834717385,
+          "pixel": [
+            212.31091949171778,
+            287.10685877123274
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 167,
+          "displacement_px": 0.0047295219780007555,
+          "pixel": [
+            212.311261500294,
+            287.10828712072043
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 168,
+          "displacement_px": 0.005328490526138049,
+          "pixel": [
+            212.31166245249125,
+            287.10914116575566
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 169,
+          "displacement_px": 0.005389740093868831,
+          "pixel": [
+            212.31298565551208,
+            287.1095339513184
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 170,
+          "displacement_px": 0.005790167258755149,
+          "pixel": [
+            212.31396158401304,
+            287.1099594351306
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 171,
+          "displacement_px": 0.007091477378580645,
+          "pixel": [
+            212.31466704831098,
+            287.11119193041014
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 172,
+          "displacement_px": 0.0065410937654045275,
+          "pixel": [
+            212.3139484350986,
+            287.11071231230625
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 173,
+          "displacement_px": 0.005008093812555399,
+          "pixel": [
+            212.31425849900492,
+            287.10914566744157
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 174,
+          "displacement_px": 0.006407591379766386,
+          "pixel": [
+            212.31709979370325,
+            287.10955202778024
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 175,
+          "displacement_px": 0.008117855668631824,
+          "pixel": [
+            212.31709416202384,
+            287.1115108178328
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 176,
+          "displacement_px": 0.00877321691529074,
+          "pixel": [
+            212.31459424871878,
+            287.1128976245267
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 177,
+          "displacement_px": 0.012134948528919585,
+          "pixel": [
+            212.30947213532264,
+            287.115588924243
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 178,
+          "displacement_px": 0.015953692571089667,
+          "pixel": [
+            212.30536108469914,
+            287.1178375987023
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 179,
+          "displacement_px": 0.019166185861675983,
+          "pixel": [
+            212.30322854487642,
+            287.1202932278083
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 180,
+          "displacement_px": 0.022724615653582227,
+          "pixel": [
+            212.30210984880682,
+            287.1237817994014
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 181,
+          "displacement_px": 0.025022155320620645,
+          "pixel": [
+            212.29852014421954,
+            287.1241425261756
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 182,
+          "displacement_px": 0.025697047587737543,
+          "pixel": [
+            212.29885069458993,
+            287.1252179983703
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 183,
+          "displacement_px": 0.03032486224918274,
+          "pixel": [
+            212.29645005040013,
+            287.12918490792015
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 184,
+          "displacement_px": 0.033603591293787864,
+          "pixel": [
+            212.2946155707958,
+            287.1319025001723
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 185,
+          "displacement_px": 0.033817600735422663,
+          "pixel": [
+            212.29488769434136,
+            287.1323443010855
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 186,
+          "displacement_px": 0.0314981528661475,
+          "pixel": [
+            212.2980522122581,
+            287.1315696284578
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 187,
+          "displacement_px": 0.03267876515033526,
+          "pixel": [
+            212.2979479187895,
+            287.1328628306594
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 188,
+          "displacement_px": 0.032235350113514735,
+          "pixel": [
+            212.29842959721574,
+            287.132618952542
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 189,
+          "displacement_px": 0.032409984857595726,
+          "pixel": [
+            212.2968295692031,
+            287.1319096720941
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 190,
+          "displacement_px": 0.03367173745913069,
+          "pixel": [
+            212.29438382258317,
+            287.13182535063675
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 191,
+          "displacement_px": 0.03370555572304113,
+          "pixel": [
+            212.29620204987575,
+            287.13304420570137
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 192,
+          "displacement_px": 0.03437597601282269,
+          "pixel": [
+            212.2967682766093,
+            287.1341495767729
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 193,
+          "displacement_px": 0.035891461040317416,
+          "pixel": [
+            212.29484616175037,
+            287.13477801866355
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 194,
+          "displacement_px": 0.03640197467551754,
+          "pixel": [
+            212.29616080782418,
+            287.13612910287884
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 195,
+          "displacement_px": 0.04221965444266678,
+          "pixel": [
+            212.29428942788346,
+            287.14172122334895
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 196,
+          "displacement_px": 0.04540500207092205,
+          "pixel": [
+            212.29148251591204,
+            287.1438301597889
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 197,
+          "displacement_px": 0.048658186538066056,
+          "pixel": [
+            212.28788061853305,
+            287.14548117518314
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 198,
+          "displacement_px": 0.05262856850475762,
+          "pixel": [
+            212.28460067331616,
+            287.148093722501
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 199,
+          "displacement_px": 0.06151257245235941,
+          "pixel": [
+            212.2792704131143,
+            287.1552173764782
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 200,
+          "displacement_px": 0.06816777349241299,
+          "pixel": [
+            212.27312662665332,
+            287.159027105309
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 201,
+          "displacement_px": 0.0724007748767823,
+          "pixel": [
+            212.2698665823502,
+            287.1618746228398
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 202,
+          "displacement_px": 0.07931562131091276,
+          "pixel": [
+            212.2665542658472,
+            287.16803163702957
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 203,
+          "displacement_px": 0.08798814274851918,
+          "pixel": [
+            212.26090756789287,
+            287.1746406926792
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 204,
+          "displacement_px": 0.09415414150554116,
+          "pixel": [
+            212.25741021336677,
+            287.1797243675772
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 205,
+          "displacement_px": 0.09470899347856288,
+          "pixel": [
+            212.2577180388099,
+            287.1806407455991
+          ],
+          "inliers": 46,
+          "initial_features": 46
+        },
+        {
+          "tick": 206,
+          "displacement_px": 0.04651743282786715,
+          "pixel": [
+            212.2897726189304,
+            287.1441275641797
+          ],
+          "inliers": 45,
+          "initial_features": 46
+        },
+        {
+          "tick": 207,
+          "displacement_px": 0.05296573406015783,
+          "pixel": [
+            212.28835429055175,
+            287.15073841182067
+          ],
+          "inliers": 45,
+          "initial_features": 46
+        },
+        {
+          "tick": 208,
+          "displacement_px": 0.05499361167892418,
+          "pixel": [
+            212.2881674456197,
+            287.15293595444416
+          ],
+          "inliers": 45,
+          "initial_features": 46
+        },
+        {
+          "tick": 209,
+          "displacement_px": 0.02040338817402605,
+          "pixel": [
+            212.3021769812479,
+            287.12108145052514
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 210,
+          "displacement_px": 0.021550378460907033,
+          "pixel": [
+            212.30046813570422,
+            287.12126202058715
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 211,
+          "displacement_px": 0.02308609053109877,
+          "pixel": [
+            212.30038653368732,
+            287.1231060069701
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 212,
+          "displacement_px": 0.02163697604737532,
+          "pixel": [
+            212.30103666725802,
+            287.12179113042254
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 213,
+          "displacement_px": 0.019308158435630215,
+          "pixel": [
+            212.30121511600976,
+            287.11898715499854
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 214,
+          "displacement_px": 0.01882860374404445,
+          "pixel": [
+            212.3010870728299,
+            287.118243185888
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 215,
+          "displacement_px": 0.02155700547894409,
+          "pixel": [
+            212.3002166055959,
+            287.1210740277075
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 216,
+          "displacement_px": 0.02030706613270564,
+          "pixel": [
+            212.3007118828308,
+            287.11986753775426
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 217,
+          "displacement_px": 0.01896081063685708,
+          "pixel": [
+            212.29984031030872,
+            287.11721824828805
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 218,
+          "displacement_px": 0.016516173396254916,
+          "pixel": [
+            212.30207921382535,
+            287.1160078840177
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 219,
+          "displacement_px": 0.01520034954772034,
+          "pixel": [
+            212.30272668548744,
+            287.1147947857285
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 220,
+          "displacement_px": 0.015614858085628413,
+          "pixel": [
+            212.3017790190267,
+            287.1143744569598
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 221,
+          "displacement_px": 0.016095599236567035,
+          "pixel": [
+            212.29928983740515,
+            287.1115346570898
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 222,
+          "displacement_px": 0.016121679121021866,
+          "pixel": [
+            212.2987438195265,
+            287.1104248357474
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 223,
+          "displacement_px": 0.014852569234259951,
+          "pixel": [
+            212.29957915508606,
+            287.1090607240444
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 224,
+          "displacement_px": 0.013413843660811772,
+          "pixel": [
+            212.30061357154136,
+            287.10751234868724
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 225,
+          "displacement_px": 0.013207537990079742,
+          "pixel": [
+            212.3006969003988,
+            287.10139267060407
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 226,
+          "displacement_px": 0.017131079521079125,
+          "pixel": [
+            212.298181870546,
+            287.09672754423536
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 227,
+          "displacement_px": 0.017659387140709443,
+          "pixel": [
+            212.2990195535881,
+            287.09422714147644
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 228,
+          "displacement_px": 0.021403913290079405,
+          "pixel": [
+            212.2966896840538,
+            287.09106777800923
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 229,
+          "displacement_px": 0.026564066082812726,
+          "pixel": [
+            212.29417906135288,
+            287.08606364923287
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 230,
+          "displacement_px": 0.027079147685537933,
+          "pixel": [
+            212.29602563469905,
+            287.083584556942
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 231,
+          "displacement_px": 0.02885366097418061,
+          "pixel": [
+            212.2963698616163,
+            287.0810410608834
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 232,
+          "displacement_px": 0.03287114614506002,
+          "pixel": [
+            212.29534398731576,
+            287.0768492614634
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 233,
+          "displacement_px": 0.03995115271696802,
+          "pixel": [
+            212.29266257910626,
+            287.07015913934725
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 234,
+          "displacement_px": 0.03814905394011444,
+          "pixel": [
+            212.29561551178418,
+            287.07054000099976
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 235,
+          "displacement_px": 0.03501601337219646,
+          "pixel": [
+            212.29796853687571,
+            287.0728502556626
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 236,
+          "displacement_px": 0.0379598558801243,
+          "pixel": [
+            212.29617030280298,
+            287.0704619777625
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 237,
+          "displacement_px": 0.04651075060572942,
+          "pixel": [
+            212.29624896615027,
+            287.0610298119989
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 238,
+          "displacement_px": 0.05073170564047222,
+          "pixel": [
+            212.29788543976156,
+            287.05594591426103
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 239,
+          "displacement_px": 0.05062694480635998,
+          "pixel": [
+            212.29858575974373,
+            287.05583293917914
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 240,
+          "displacement_px": 0.05455986639774117,
+          "pixel": [
+            212.2963940310198,
+            287.05240664347184
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 241,
+          "displacement_px": 0.05866679093374032,
+          "pixel": [
+            212.29499953690242,
+            287.04854240929967
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 242,
+          "displacement_px": 0.06075770121462269,
+          "pixel": [
+            212.29233194165766,
+            287.04726904369346
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 243,
+          "displacement_px": 0.06200521877484209,
+          "pixel": [
+            212.29175867834644,
+            287.0461516917829
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 244,
+          "displacement_px": 0.06205733870915669,
+          "pixel": [
+            212.29497519386373,
+            287.0449857863879
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 245,
+          "displacement_px": 0.0641891151028243,
+          "pixel": [
+            212.29828924438706,
+            287.04184547171843
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 246,
+          "displacement_px": 0.06344609488820901,
+          "pixel": [
+            212.29973272817853,
+            287.0422696128802
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 247,
+          "displacement_px": 0.059481621861022245,
+          "pixel": [
+            212.30067693135666,
+            287.04612087398243
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 248,
+          "displacement_px": 0.06198971973333467,
+          "pixel": [
+            212.30071768104128,
+            287.04354522830937
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 249,
+          "displacement_px": 0.06522348228004042,
+          "pixel": [
+            212.2990282717412,
+            287.0406068339397
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 250,
+          "displacement_px": 0.06718287363873805,
+          "pixel": [
+            212.30102085617685,
+            287.0381867375019
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 251,
+          "displacement_px": 0.06670977448180236,
+          "pixel": [
+            212.3027731889515,
+            287.03835594982354
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 252,
+          "displacement_px": 0.06599224130806057,
+          "pixel": [
+            212.30340389023095,
+            287.03898141418637
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 253,
+          "displacement_px": 0.06811196537544234,
+          "pixel": [
+            212.29578937207813,
+            287.03843993703015
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 254,
+          "displacement_px": 0.07117351649725524,
+          "pixel": [
+            212.29144599726988,
+            287.03654462956445
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 255,
+          "displacement_px": 0.06720565213074164,
+          "pixel": [
+            212.29309562359714,
+            287.04018103243413
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 256,
+          "displacement_px": 0.06752772594541903,
+          "pixel": [
+            212.29340952153547,
+            287.0397436732284
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 257,
+          "displacement_px": 0.06731324781152008,
+          "pixel": [
+            212.29756078913115,
+            287.0388074044562
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 258,
+          "displacement_px": 0.06645705181420473,
+          "pixel": [
+            212.29804551463403,
+            287.0395706828549
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 259,
+          "displacement_px": 0.06470753534377892,
+          "pixel": [
+            212.29964634846556,
+            287.0409965410018
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 260,
+          "displacement_px": 0.06447989135862581,
+          "pixel": [
+            212.3005270226503,
+            287.0410408311915
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 261,
+          "displacement_px": 0.06494766311167224,
+          "pixel": [
+            212.30045453066063,
+            287.0405781491629
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 262,
+          "displacement_px": 0.06509340435683965,
+          "pixel": [
+            212.29853295337838,
+            287.0408561604175
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 263,
+          "displacement_px": 0.062463964676165114,
+          "pixel": [
+            212.3011381252497,
+            287.0429733127574
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 264,
+          "displacement_px": 0.06361601183955702,
+          "pixel": [
+            212.3020072484914,
+            287.04163060540316
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 265,
+          "displacement_px": 0.06411358524140033,
+          "pixel": [
+            212.30181663095942,
+            287.04115997984644
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 266,
+          "displacement_px": 0.06189715216832222,
+          "pixel": [
+            212.30306855520783,
+            287.0431866973607
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 267,
+          "displacement_px": 0.05721492075090869,
+          "pixel": [
+            212.30729560677904,
+            287.0473143826415
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 268,
+          "displacement_px": 0.05587741652872016,
+          "pixel": [
+            212.30950386719556,
+            287.0484535701039
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 269,
+          "displacement_px": 0.05591034444960453,
+          "pixel": [
+            212.31550908907278,
+            287.04830216091557
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 270,
+          "displacement_px": 0.05082948977219524,
+          "pixel": [
+            212.3257984265128,
+            287.05483437279105
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 271,
+          "displacement_px": 0.04930912751730795,
+          "pixel": [
+            212.32985729492108,
+            287.05762569814004
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 272,
+          "displacement_px": 0.05036696200990501,
+          "pixel": [
+            212.33556252788568,
+            287.0588504252781
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 273,
+          "displacement_px": 0.050007783572671154,
+          "pixel": [
+            212.33512711788129,
+            287.0590396883301
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 274,
+          "displacement_px": 0.0524976883721783,
+          "pixel": [
+            212.34311760515672,
+            287.0607620802593
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 275,
+          "displacement_px": 0.056437275659126665,
+          "pixel": [
+            212.35132400379925,
+            287.06219693934423
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 276,
+          "displacement_px": 0.06270762789355384,
+          "pixel": [
+            212.36162468869117,
+            287.0638497256173
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 277,
+          "displacement_px": 0.06745148802604534,
+          "pixel": [
+            212.36628427501716,
+            287.06205174674835
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 278,
+          "displacement_px": 0.06572218619783116,
+          "pixel": [
+            212.36944469214384,
+            287.06951674324205
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 279,
+          "displacement_px": 0.06751759482242081,
+          "pixel": [
+            212.37432060390688,
+            287.07464242715434
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 280,
+          "displacement_px": 0.06551438947154256,
+          "pixel": [
+            212.3742704129081,
+            287.07943992722727
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 281,
+          "displacement_px": 0.05846851915135075,
+          "pixel": [
+            212.3697316223173,
+            287.0877914972536
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 282,
+          "displacement_px": 0.04948964526843434,
+          "pixel": [
+            212.36231300575068,
+            287.11295191112816
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 283,
+          "displacement_px": 0.06895129272880092,
+          "pixel": [
+            212.34459320056706,
+            287.16577666752613
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 284,
+          "displacement_px": 0.13482813989783138,
+          "pixel": [
+            212.32816371137443,
+            287.23822016166906
+          ],
+          "inliers": 44,
+          "initial_features": 46
+        },
+        {
+          "tick": 285,
+          "displacement_px": 0.05694627667144676,
+          "pixel": [
+            212.33932410600286,
+            287.1549886591289
+          ],
+          "inliers": 40,
+          "initial_features": 46
+        },
+        {
+          "tick": 286,
+          "displacement_px": 0.10337160279289223,
+          "pixel": [
+            212.31888562848292,
+            287.2074168752043
+          ],
+          "inliers": 40,
+          "initial_features": 46
+        },
+        {
+          "tick": 287,
+          "displacement_px": 0.15082987922200314,
+          "pixel": [
+            212.31031248569496,
+            287.2549740349619
+          ],
+          "inliers": 40,
+          "initial_features": 46
+        },
+        {
+          "tick": 288,
+          "displacement_px": 0.22215345308233803,
+          "pixel": [
+            212.279886084931,
+            287.3237594203059
+          ],
+          "inliers": 40,
+          "initial_features": 46
+        },
+        {
+          "tick": 289,
+          "displacement_px": 0.16912684111124598,
+          "pixel": [
+            212.27406118386835,
+            287.2686186433123
+          ],
+          "inliers": 37,
+          "initial_features": 46
+        },
+        {
+          "tick": 290,
+          "displacement_px": 0.19043625706647133,
+          "pixel": [
+            212.28056457137092,
+            287.2917279195925
+          ],
+          "inliers": 36,
+          "initial_features": 46
+        },
+        {
+          "tick": 291,
+          "displacement_px": 0.17854811551485608,
+          "pixel": [
+            212.3233695693003,
+            287.28246115482625
+          ],
+          "inliers": 35,
+          "initial_features": 46
+        },
+        {
+          "tick": 292,
+          "displacement_px": 0.23027605611015126,
+          "pixel": [
+            212.42494618669033,
+            287.3057505579815
+          ],
+          "inliers": 35,
+          "initial_features": 46
+        },
+        {
+          "tick": 293,
+          "displacement_px": 0.31727241772278275,
+          "pixel": [
+            212.57943271649418,
+            287.27738072423676
+          ],
+          "inliers": 35,
+          "initial_features": 46
+        }
+      ]
+    }
+  ]
+}

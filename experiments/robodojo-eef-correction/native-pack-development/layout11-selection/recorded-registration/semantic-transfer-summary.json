@@ -1,0 +1,30 @@
+{
+  "evidence_source": "recorded simulator RGB reviewed by the same model in separate calls",
+  "recorded_episodes": 11,
+  "teacher_accepted": 6,
+  "teacher_abstentions": 5,
+  "second_review": {
+    "same_part": 6
+  },
+  "local_transfer_leave_one_out": {
+    "n": 6,
+    "median_error_px": 15.968962687969473,
+    "median_box_center_error_px": 8.833025562893999
+  },
+  "native_development": {
+    "scene": "native11",
+    "donor": 52,
+    "angle": 350,
+    "score": 0.6015960367939587,
+    "prediction": [
+      421.3165851382985,
+      214.63243731566342
+    ],
+    "teacher": [
+      430.11,
+      208.57999999999998
+    ],
+    "error_px": 10.67502423369749,
+    "center_error_px": 5.133078998028397
+  }
+}

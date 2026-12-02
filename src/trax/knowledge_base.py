@@ -417,10 +417,15 @@ class ExecutableKnowledgeBase:
         verified_seeds: Sequence[int] = (0,),
         min_verified_seeds: int = 1,
         spatial_requirements: Sequence[Mapping[str, Any]] = (),
+        human_interventions: int = 0,
     ) -> dict[str, Any]:
         """Stage a verified skill and merge `--no-ff` to `main` ONLY when the seed verification gate passes."""
         if not bool(verify_result.get("passed")):
             raise ValueError("Cannot promote unverified policy to main: independent verify_task did not pass.")
+        if type(human_interventions) is not int or human_interventions != 0:
+            raise ValueError(
+                "Cannot promote assisted run to ExecutableKnowledgeBase: requires verified completion with human_interventions == 0."
+            )
 
         unique_seeds = sorted({int(s) for s in verified_seeds})
         req_seeds = max(1, int(min_verified_seeds))

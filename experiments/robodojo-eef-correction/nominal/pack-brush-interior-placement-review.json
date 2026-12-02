@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6-astra",
+  "prompt": "Three overhead simulator images. Frames 1 and 2 are before and after the demonstrated placement of an electric toothbrush. Frame 3 is a separate scene with a car and hammer already placed. Return exactly three objects in one JSON array. Each object has top-level keys brush_base, brush_neck, front_left, front_right, rear_left, rear_right and evidence. For each image return a JSON array entry with brush_base (center of blunt handle end), brush_neck (visible neck along the longitudinal centerline), and box corners front_left, front_right, rear_left, rear_right of the body rim surrounding the carton interior, not the raised flaps. Front is the box wall nearest the camera. Use [x,y] in 0..1000 per whole image. Omit hidden features using null. Give a brief evidence field identifying visible occupied and free areas inside the box; do not predict hidden depth or clearance.",
+  "inputs": [
+    "placement-donor-451.png",
+    "placement-donor-580.png",
+    "placement-development-660.png"
+  ],
+  "sha256": [
+    "29dd619137caba28f82238a6cc0de1b07e29eec36f6fcb6d0002f52f4b162844",
+    "e77ecb6e7009d7d435d6e4dc507ed6ed550c8a46be347ab948bbd8a941d1c46d",
+    "3d54b71d5ac4b24eaed3cab0de7cdf445596c95febc282ed16b18dcb2fcb4f77"
+  ],
+  "elapsed_s": 26.113569574000394,
+  "rows": [
+    {
+      "brush_base": [
+        816,
+        406
+      ],
+      "brush_neck": [
+        781,
+        491
+      ],
+      "front_left": [
+        470,
+        504
+      ],
+      "front_right": [
+        633,
+        512
+      ],
+      "rear_left": [
+        480,
+        354
+      ],
+      "rear_right": [
+        622,
+        362
+      ],
+      "evidence": "A car occupies the front-center interior. Visible floor is free behind it and along either side."
+    },
+    {
+      "brush_base": [
+        604,
+        450
+      ],
+      "brush_neck": [
+        511,
+        422
+      ],
+      "front_left": [
+        470,
+        504
+      ],
+      "front_right": [
+        633,
+        512
+      ],
+      "rear_left": [
+        480,
+        354
+      ],
+      "rear_right": [
+        622,
+        362
+      ],
+      "evidence": "The toothbrush lies across the rear interior, and the car occupies the front-center. Exposed floor remains between them and beside the car."
+    },
+    {
+      "brush_base": [
+        226,
+        559
+      ],
+      "brush_neck": [
+        192,
+        459
+      ],
+      "front_left": [
+        432,
+        497
+      ],
+      "front_right": [
+        591,
+        507
+      ],
+      "rear_left": [
+        451,
+        350
+      ],
+      "rear_right": [
+        591,
+        362
+      ],
+      "evidence": "A car occupies the rear-center interior, with a hammer lying diagonally across the middle and front. Exposed floor is visible near the front rim and beside the objects."
+    }
+  ]
+}

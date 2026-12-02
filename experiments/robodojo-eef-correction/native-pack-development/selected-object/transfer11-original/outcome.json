@@ -1,0 +1,38 @@
+{
+  "trace_sha256": "21e4ce6ae565cccbdcb03e820e80214e08e77ed9b02c2a35045c67208f718cb4",
+  "episode_id": "1f2ad9d0730f4c4e9a57f079930e07a1",
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "skill_sha256": "3ffda4aaae91529dc03944be2fd3d634ab229d1d5e16659a76477818de4dc602",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "zero_progress",
+    "native_control_steps": 44,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_motion": {
+    "status": "planning_failed",
+    "error": "IK unreachable or local solve failed: position=0.000568477, angle=0.00574399",
+    "executed_steps": 0
+  },
+  "disposition": {
+    "reason": "Track recorded robot waypoint at training frame 49",
+    "verify": "Compare both observed arms and object motion with the intended manipulation."
+  }
+}

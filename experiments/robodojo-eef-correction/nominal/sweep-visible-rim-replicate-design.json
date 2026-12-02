@@ -1,0 +1,12 @@
+{
+  "split": "development",
+  "layout": 10,
+  "skill": "sweep-clear-opening.npz",
+  "sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "horizon": 1000,
+  "reference_episode": "b5aff220ca8247ce83a3943543b50d2b",
+  "reference_tick": 820,
+  "reference_object_pixel": [355,235],
+  "primary_measurement_tick": 820,
+  "rule": "Compare the visible neighboring object's center against the registered rim at tick 820 before the incoming cube starts to move. Retain same_side, opposite_side or unknown. Do not replace an unknown with an earlier tick, skip a trial, or change actions. Report native score regardless. One fresh repeat, without evaluator contact instrumentation. Inspect the terminal RGB separately."
+}

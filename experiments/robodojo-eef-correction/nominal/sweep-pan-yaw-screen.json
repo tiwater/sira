@@ -1,0 +1,37 @@
+{
+  "evidence": "Retrospective kinematic screen at tick 300, using the original marked support body and local public state. No dispatch.",
+  "rows": [
+    {
+      "layout": 13,
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "screen": {
+        "grasp_yaw_deg": 18.400117383678218,
+        "candidate": {
+          "pixel": [
+            168.31142848701484,
+            212.39176812863067
+          ],
+          "angle_deg": 15,
+          "score": 0.9353426502778243,
+          "alternative": 0.7152663781525144
+        },
+        "shift_m": [
+          -0.25362354163967116,
+          -0.06716302190694591,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.0003120338897324475,
+        "max_axis_error_deg": 0.4560374903867696
+      }
+    },
+    {
+      "layout": 14,
+      "episode": "b85c349645c44147aaad22fcd733ea50",
+      "reason": "Unresolved instance shape (overlap 0.541, alternative 0.531)"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "evidence": "Recorded-state development. Use the nearest recorded joint pose to the planned halfway sample on the horizontal transfer. The initial fixed view is from tick 88, two commands before the native review.",
+  "tick": 185,
+  "log": {
+    "local_detector_calls": 1,
+    "cross_view": {
+      "box": [
+        362.33123779296875,
+        265.77581787109375,
+        415.184326171875,
+        350.81268310546875
+      ]
+    },
+    "stationary_appearance": {
+      "matches_by_end": [
+        10,
+        3
+      ],
+      "supported": true
+    },
+    "wrist_fit": {
+      "pixel": [
+        297.6173562227798,
+        117.7201447850647
+      ],
+      "world_yaw_rad": 2.0994502208257964,
+      "score": 0.8522656734947238,
+      "mask_iou": 0.8522656734947238,
+      "end_contrast": [
+        23.325854575396765,
+        60.13058839889193
+      ],
+      "initial": {
+        "pixel": [
+          294.6007843017578,
+          129.4691390991211
+        ],
+        "source": "detector"
+      },
+      "direction_source": "initial wrist direction and current fixed-camera end features",
+      "delta_xy_m": [
+        0.009107600148699102,
+        0.008304889234000246
+      ],
+      "yaw_delta_deg": 3.355903615106938
+    }
+  },
+  "admitted": true,
+  "continuation_ticks": 182,
+  "open_ticks": 122
+}

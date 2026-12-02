@@ -1,0 +1,49 @@
+{
+  "source_episode": "b31fe53a28d94d269709bb7f9a949047",
+  "parent_sha256": "30709bc6ca30686d74bccde7b694b1ba716faad624d2abf06789d7225b62b0c2",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "arm": "right",
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "release_xyz": [
+    -0.014042884021585975,
+    -0.07964030747718766,
+    0.862625120492914
+  ],
+  "yaw_delta_rad": -2.0173460227429287,
+  "transit_height_m": 0.9094457304454824,
+  "demonstrated_tilt_limit_rad": 0.5835659019248368,
+  "preserve_jaw_inclination": true,
+  "opening": [
+    0.5999999999999999,
+    0.6999999999999996,
+    0.7999999999999995,
+    0.8999999999999994,
+    0.9999999999999991,
+    1.0,
+    1.0
+  ],
+  "rim_fit_errors_m": [
+    0.0020163810440618412,
+    0.002343506773543473,
+    0.00224634692812167,
+    0.0018004189325386436
+  ],
+  "fresh_rim_pixel_change": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_grasp_interval": [
+    765,
+    851
+  ],
+  "release_source_frame": 846,
+  "scope": "Planning-only post-retreat transfer. Apply measured planar carton displacement to the previously reviewed release point and jaw direction, assuming the held object did not rotate independently. Requires independent verification of object orientation, obstacle clearance and remaining budget before dispatch.",
+  "diagonal_final_descent": true,
+  "release_heading_source": "Carton-registered visible direction from toe-side eyelets to toe in donor frame 899; correct actual heel offset."
+}

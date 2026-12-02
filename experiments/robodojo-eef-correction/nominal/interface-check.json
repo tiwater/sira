@@ -1,0 +1,21 @@
+{
+  "evidence": "fixture: idealized target arrival with recorded starting robot state; zero actuation",
+  "tasks": {
+    "sweep_blocks": {
+      "training_frames": 702,
+      "waypoints": 152,
+      "native_validator_acceptances": 184,
+      "model_calls": 0,
+      "policy_sha256": "8486464919f25957425156e8cab3545baacc06831f30de4cde2209502e4ed852",
+      "source_sha256": "bce5edd0c62c71c674c5b93b137f8feee03af7399480aa738d583c62e4f5f033"
+    },
+    "pack_objects_into_box": {
+      "training_frames": 1156,
+      "waypoints": 265,
+      "native_validator_acceptances": 329,
+      "model_calls": 0,
+      "policy_sha256": "6d3682a1de85d2c110a757e5dcf16c08aff46b1507af98f36a597df030400cf3",
+      "source_sha256": "170bb151cadea1c235bf78f57a01b695c6f04941a47f9c1ad83868bcb03897aa"
+    }
+  }
+}

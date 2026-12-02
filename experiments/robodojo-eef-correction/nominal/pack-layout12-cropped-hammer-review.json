@@ -1,0 +1,26 @@
+{
+  "episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "tick": 0,
+  "scope": "Automatic crop from the first full-scene box. The full-scene review abstained on the handle end.",
+  "crop": [
+    144,
+    191,
+    221,
+    285
+  ],
+  "elapsed_s": 23.74717303199941,
+  "review": {
+    "bbox": [
+      169,
+      170,
+      805,
+      766
+    ],
+    "head": [
+      643,
+      282
+    ],
+    "handle_end": null,
+    "confidence": "unclear"
+  }
+}

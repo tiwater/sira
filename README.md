@@ -54,6 +54,8 @@
 
 All LLM-driven tracks use a matched real model backend (`gpt-6-astra`, `codex_cli`, `effort=medium`) and archived JSON receipts under [`experiments/`](experiments/).
 
+Our primary external comparison is RAX on previously unseen task families. The engineering question is whether frozen TRAX skills and runtime recovery improve autonomous completion at a matched interaction budget. We also track human handoffs, latency, and model cost. The table below records historical development and replay results. A qualifying direct comparison with RAX remains open.
+
 | Benchmark Track | Evidence Source | Strongest Baseline | **TRAX (Ours)** | Key Operational Metric |
 | :--- | :---: | :---: | :---: | :--- |
 | **CafeBench v2** *(n=30 held-out)* | `simulator` + `recorded_data` | ASPIRE / CaP-X: `23/30` (76.7%, 6 LLM) | **`30/30` (100.0%, 2 LLM)** | **+23.3 pp** (`p = 0.0156`), **0** dup, **0** false act |
@@ -93,13 +95,18 @@ make demo            # Run software fixture crash / lost-receipt reconciliation 
 
 ### Reproducing Paper Tables, Figures & Preprint PDF
 
+All physics tracks run on **MuJoCo** (native MuJoCo 3.3.0, Robosuite 1.5.2 / MuJoCo 3.3.0, and optional LIBERO / MuJoCo 3.1.6; Track C uses a pure-stdlib discrete-event multi-appliance interlock simulator) — no Gazebo, Isaac Sim, or PhysX is required:
+
 ```bash
+make check-stdlib    # Verify pure-Python-stdlib core invariant
+make check-arch      # Verify core purity & one-way UI boundary
+make reproduce       # Verify all receipt SHA-256s + replay frozen policies live in MuJoCo (0 LLM calls)
 make artifacts       # Deterministically regenerate LaTeX tables & SVG figures from archived JSON receipts
 make paper           # Compile papers/trax/main.tex via Tectonic -> papers/trax/trax.pdf & docs/assets/papers/trax.pdf
 make check-site      # Verify all local asset & document links in docs/index.html
 ```
 
-Optional simulation benchmarks require MuJoCo (`pip install mujoco robosuite pillow`) or an isolated LIBERO virtualenv (`.venv-libero`):
+Optional simulation benchmarks require MuJoCo (`pip install -e '.[dev,mujoco,robosuite]'`) or an isolated LIBERO virtualenv (`.venv-libero`):
 
 ```bash
 trax cafebench-v2 --help
@@ -117,17 +124,17 @@ trax libero-bench --help
 trax/
 ├── src/trax/                  # Headless pure-Python-stdlib core (agent_engine, mcp_protocol, knowledge_base,
 │                              # policy, journal, runtime, probing, repair_screener, skills — zero UI imports)
-│                              # + isolated optional sim drivers (mujoco_so101_driver, mujoco_cafe_driver, robosuite_bench, libero_bench)
-├── ui/               # Optional detached web research console (`trax-ui` CLI, React frontend and Python HTTP adapter)
+│                              # + isolated optional adapters (mujoco_so101_driver, mujoco_cafe_driver, evidencescene_server, visual_planning)
+├── benchmarks/                # Reproducible benchmark harnesses (cafebench_v2, sim2sim_bench, combo_bench, robosuite_bench, libero_bench)
+├── ui/                        # Optional React app and console distribution
 ├── papers/trax/               # Single-column technical report (trax.cls), auto-generated tables/ & trax.pdf
 ├── docs/                      # Academic project page (https://tiwater.github.io/trax/) & architecture docs
-├── tools/                     # Deterministic JSON-receipt -> LaTeX table & SVG figure generator
+├── tools/                     # Deterministic receipt verifier (reproduce_paper.py), architecture checker & paper artifact generator
 ├── experiments/               # Archived benchmark JSON receipts, HTML reports, frozen policies & logs
 ├── references/                # Versioned literature catalog (catalog.json, references.bib, honest notes)
 ├── examples/                  # Workstation & combo configuration templates
-├── sim/                       # Portable Gazebo Fortress / MuJoCo café scene assets
 ├── tests/                     # Unit, failure-injection, zero-leakage & integration test suite
-└── Makefile                   # Reproducible test, stdlib-check, artifacts, paper & site targets
+└── Makefile                   # Reproducible test, stdlib/arch checks, reproduce, artifacts, paper & site targets
 ```
 
 ---

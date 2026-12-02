@@ -32,7 +32,9 @@ from trax.benchmark import (
     render_benchmark_html,
 )
 from trax.config import SceneConfig
+from trax.review_settings import review_round_limit, save_review_round_limit
 from trax.embodiments import EmbodimentManager, load_archived_policy_comparison
+from trax.hitl import HITLSessionController
 from trax.host_driver import SceneHostDriver
 from trax.mcp_protocol import MCPClient, MCPInspectorController
 from trax.operations import run_continuous_shift
@@ -279,6 +281,12 @@ class TraxUIApp:
             self._resolve_active_mcp_client,
             on_wire=self.mcp.record_external_wire,
         )
+        self.hitl = HITLSessionController(
+            self.workspace_dir,
+            driver_getter=lambda: self.driver,
+            mcp_client_factory=self._resolve_active_mcp_client,
+            on_wire=self.mcp.record_external_wire,
+        )
 
     def close(self) -> None:
         self.mcp.close()
@@ -308,6 +316,146 @@ class TraxUIApp:
         st["scenarios"] = self.scenarios.records()
         st["m1_archive"] = self._m1_archive
         return st
+
+    def _starter_tabletop_policy_source(self) -> str:
+        return (
+            "def pick_and_place(mcp, obj, zone, table_z):\n"
+            "    ox, oy = obj['world_m'][0], obj['world_m'][1]\n"
+            "    zx, zy = zone[0], zone[1]\n"
+            "    mcp.set_gripper(open_ratio=1.0)\n"
+            "    mcp.move_ee(x=ox, y=oy, z=table_z + 0.155, steps=80)\n"
+            "    mcp.move_ee(x=ox, y=oy, z=table_z + 0.052, steps=80)\n"
+            "    mcp.set_gripper(open_ratio=0.0)\n"
+            "    mcp.move_ee(x=ox, y=oy, z=table_z + 0.16, steps=80)\n"
+            "    mcp.move_ee(x=zx, y=zy, z=table_z + 0.16, steps=80)\n"
+            "    mcp.move_ee(x=zx, y=zy, z=table_z + 0.055, steps=80)\n"
+            "    mcp.move_ee(x=zx, y=zy, z=table_z + 0.055, steps=80)\n"
+            "    mcp.set_gripper(open_ratio=1.0)\n"
+            "    mcp.move_ee(x=zx, y=zy, z=table_z + 0.16, steps=80)\n"
+            "    mcp.go_home()\n\n"
+            "def run_policy(mcp, params):\n"
+            "    scene = mcp.get_scene_objects()\n"
+            "    objs = scene.get('objects') or []\n"
+            "    if not objs:\n"
+            "        return {'status': 'no_objects'}\n"
+            "    target = objs[0]\n"
+            "    zone = (scene.get('zones') or {}).get('target_zone_a') or [0.38, -0.17, 1.0]\n"
+            "    table_z = scene.get('table_top_z_m') or 1.0\n"
+            "    pick_and_place(mcp, target, zone, table_z)\n"
+            "    return {'status': 'completed', 'picked': target.get('id')}\n"
+        )
+
+    def _list_executable_policies(self, agent_st: Mapping[str, Any]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for sk in agent_st.get("available_skills") or []:
+            if not isinstance(sk, Mapping) or not sk.get("skill_py_path"):
+                continue
+            out.append(
+                {
+                    "id": f"skill:{sk['skill_py_path']}",
+                    "label": f"Skill · {sk.get('skill_name')} ({sk.get('status')})",
+                    "kind": "skill",
+                    "skill_py_path": sk["skill_py_path"],
+                    "task_id": sk.get("skill_name"),
+                }
+            )
+        for it in reversed(list(agent_st.get("iterations") or [])):
+            if not isinstance(it, Mapping) or not (it.get("ast_check") or {}).get("compliant"):
+                continue
+            out.append(
+                {
+                    "id": f"iter:{it['iter_index']}",
+                    "label": f"Revision · {it.get('label')}",
+                    "kind": "iteration",
+                    "iter_index": it["iter_index"],
+                }
+            )
+        out.append(
+            {
+                "id": "builtin:starter_pick_first",
+                "label": "Baseline · Pick first tabletop object (v1)",
+                "kind": "builtin",
+            }
+        )
+        return out
+
+    def get_execution_state(self) -> dict[str, Any]:
+        hitl_st = self.hitl.get_state()
+        agent_st = self.agent.get_state()
+        telem = self._fetch_live_mcp_telemetry() or {}
+        scene = telem.get("scene") if isinstance(telem.get("scene"), Mapping) else telem
+        robot = telem.get("robot") if isinstance(telem.get("robot"), Mapping) else {}
+        tasks = telem.get("tasks") if isinstance(telem.get("tasks"), Mapping) else {}
+        task_profiles = dict(agent_st.get("task_profiles") or {})
+        task_instructions = dict(agent_st.get("task_instructions") or {})
+        for tid, meta in tasks.items():
+            if isinstance(meta, Mapping):
+                task_profiles.setdefault(str(tid), str(meta.get("label") or tid))
+                task_instructions.setdefault(str(tid), str(meta.get("instruction") or ""))
+        objs = list((scene or {}).get("objects") or []) if isinstance(scene, Mapping) else []
+        return {
+            **hitl_st,
+            "scene_objects": objs,
+            "scene_zones": dict((scene or {}).get("zones") or {}) if isinstance(scene, Mapping) else {},
+            "robot_state": dict(robot),
+            "executable_policies": self._list_executable_policies(agent_st),
+            "task_profiles": task_profiles,
+            "task_instructions": task_instructions,
+            "compiler_busy": bool(agent_st.get("busy")),
+            "compiler_busy_detail": str(agent_st.get("busy_detail") or ""),
+            "last_hitl_compile_report": agent_st.get("last_hitl_compile_report"),
+        }
+
+    def start_execution_job(self, body: Mapping[str, Any]) -> dict[str, Any]:
+        agent_st = self.agent.get_state()
+        sel_id = str(body.get("policy_ref") or "builtin:starter_pick_first").strip()
+        source = str(body.get("policy_source") or "").strip()
+        policy_id = sel_id
+        if not source:
+            if sel_id.startswith("skill:"):
+                rel = sel_id[len("skill:") :]
+                source = self.agent.kb.read_text_file(rel)
+            elif sel_id.startswith("iter:"):
+                idx = int(sel_id[len("iter:") :])
+                iters = list(agent_st.get("iterations") or [])
+                if 0 <= idx < len(iters):
+                    source = str(iters[idx].get("source") or "")
+            else:
+                source = self._starter_tabletop_policy_source()
+        if not source.strip():
+            return {"ok": False, "status": "missing_policy", "detail": "Selected policy source is empty."}
+
+        task_id = str(body.get("task_id") or "pick_green_and_place_zone").strip()
+        task_instruction = str(body.get("task_instruction") or "").strip()
+        if not task_instruction:
+            task_instruction = str((agent_st.get("task_instructions") or {}).get(task_id) or "")
+        seed = int(body.get("seed", 0))
+        step_delay_ms = int(body.get("step_delay_ms", 450))
+        pause_before_actuation = bool(body.get("pause_before_actuation", False))
+        return self.hitl.start_job(
+            policy_source=source,
+            policy_id=policy_id,
+            task_id=task_id,
+            task_instruction=task_instruction,
+            seed=seed,
+            step_delay_ms=step_delay_ms,
+            pause_before_actuation=pause_before_actuation,
+            reset_before_run=bool(body.get("reset_before_run", True)),
+        )
+
+    def reset_execution_task(self, body: Mapping[str, Any]) -> dict[str, Any]:
+        task_id = str(body.get("task_id") or "pick_green_and_place_zone").strip()
+        seed = int(body.get("seed", 0))
+        client, _ = self._resolve_active_mcp_client()
+        _, tools_resp, _ = client.rpc("tools/list", {})
+        tool_names = [str(t["name"]) for t in ((tools_resp.get("result") or {}).get("tools") or [])]
+        if "reset_task" in tool_names:
+            _, r_resp, _ = client.rpc("tools/call", {"name": "reset_task", "arguments": {"task_id": task_id, "seed": seed}})
+            sc = (r_resp.get("result") or {}).get("structuredContent")
+            if isinstance(sc, Mapping):
+                return {"ok": True, **dict(sc)}
+        with self._lock:
+            return {"ok": True, **self.driver.reset_scenario({"preset": "sim_dual_cup" if "green" in task_id else "default"})}
 
     def _fetch_live_mcp_telemetry(self) -> dict[str, Any] | None:
         try:
@@ -835,7 +983,7 @@ def ui_get(app: TraxUIApp, target: str, headers: Mapping[str, str]) -> UIRespons
             return _byte_response(asset[0], asset[1], cache_control="public, max-age=3600")
     if path == "/static/index.html":
         return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/trax/"})
-    if path in ("/", "/index.html", "/train", "/skills", "/knowledge", "/diagnostics", "/mcp", "/benchmarks", "/governance", "/settings") or path.startswith(("/skills/", "/settings/")):
+    if path in ("/", "/index.html", "/train", "/execution", "/skills", "/knowledge", "/diagnostics", "/mcp", "/benchmarks", "/governance", "/settings") or path.startswith(("/skills/", "/settings/")):
         asset = _read_static_asset("dist/index.html")
         if asset is None:
             return _json_response({"error": "Build the frontend with npm run build in ui/ or install the built console wheel."}, HTTPStatus.INTERNAL_SERVER_ERROR)
@@ -874,8 +1022,15 @@ def ui_get(app: TraxUIApp, target: str, headers: Mapping[str, str]) -> UIRespons
         return _json_response(app.get_live())
     if path == "/api/settings/models":
         return _json_response(app.agent.model_settings(refresh="refresh" in parsed.query))
+    if path == "/api/settings/review":
+        try:
+            return _json_response({"max_review_rounds": review_round_limit()})
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            return _json_response({"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
     if path == "/api/evolve/state":
         return _json_response(app.get_agent_state())
+    if path == "/api/execution/state":
+        return _json_response(app.get_execution_state())
     if path == "/api/embodiments":
         return _json_response({**app.embodiments.snapshot(), "custom_hosts_enabled": app.custom_hosts_enabled})
     if path == "/api/mcp/state":
@@ -1051,6 +1206,8 @@ def ui_post(app: TraxUIApp, target: str, raw: bytes) -> UIResponse:
         body = json.loads(raw) if raw.strip() else {}
         if path == "/api/settings/models":
             return _json_response(app.agent.set_model_availability(body.get("key"), body.get("enabled")))
+        if path == "/api/settings/review":
+            return _json_response({"max_review_rounds": save_review_round_limit(body.get("max_review_rounds"))})
         if path in ("/api/scenarios/create", "/api/scenarios/update", "/api/scenarios/delete"):
             try:
                 app.scenarios.change(path.rsplit("/", 1)[1], body)
@@ -1125,6 +1282,40 @@ def ui_post(app: TraxUIApp, target: str, raw: bytes) -> UIResponse:
                 explore_rounds=body.get("explore_rounds"),
             )
             return _json_response(state)
+        if path == "/api/execution/start":
+            return _json_response(app.start_execution_job(body))
+        if path == "/api/execution/reset_task":
+            return _json_response(app.reset_execution_task(body))
+        if path == "/api/execution/takeover":
+            return _json_response(app.hitl.request_takeover(reason=str(body.get("reason") or "Operator clicked Take over")))
+        if path == "/api/execution/select_target":
+            return _json_response(app.hitl.select_target(str(body.get("object_id") or "")))
+        if path == "/api/execution/pick_selected":
+            return _json_response(app.hitl.execute_selected_pick(max_drift_m=float(body.get("max_drift_m", 0.025))))
+        if path == "/api/execution/manual_action":
+            return _json_response(app.hitl.execute_manual_action(action=str(body.get("action") or ""), params=body.get("params") or {}))
+        if path == "/api/execution/return_control":
+            raw_disp = body.get("disposition")
+            return _json_response(
+                app.hitl.return_control(
+                    disposition=str(raw_disp) if raw_disp else None,
+                    operator_note=str(body.get("operator_note") or ""),
+                    destination_zone=str(body["destination_zone"]) if body.get("destination_zone") else None,
+                    reconcile_command_ids=list(body.get("reconcile_command_ids") or ()),
+                )
+            )
+        if path == "/api/execution/abort":
+            return _json_response(app.hitl.abort_job(str(body.get("reason") or "Aborted by operator")))
+        if path == "/api/execution/classify_correction":
+            rec = app.hitl.corrections.update_disposition(
+                str(body.get("correction_id") or ""),
+                str(body.get("disposition") or "skill_defect"),
+                operator_note=body.get("operator_note"),
+                regression_suite=app.hitl.regression_suite,
+            )
+            return _json_response({"ok": True, "correction": rec.to_dict()})
+        if path == "/api/execution/compile_correction":
+            return _json_response(app.agent.start_compile_from_corrections_async(body))
         return _json_response({"error": "Not found"}, HTTPStatus.NOT_FOUND)
     except Exception as exc:  # noqa: BLE001
         return _json_response({"error": str(exc)}, HTTPStatus.BAD_REQUEST)

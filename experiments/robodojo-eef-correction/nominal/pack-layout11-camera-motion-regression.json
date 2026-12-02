@@ -1,0 +1,173 @@
+{
+  "arm": "right",
+  "radius_px": 20,
+  "channel_delta": 20,
+  "rows": [
+    {
+      "episode": "484c9bc067b84179bf7f13cc9c07f911",
+      "rows": [
+        {
+          "ticks": [
+            0,
+            30
+          ],
+          "tip_displacement_mm": 344.4860162514575,
+          "projected_travel_px": 210.5242292276166,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 5.5338541666666664e-05
+        },
+        {
+          "ticks": [
+            30,
+            60
+          ],
+          "tip_displacement_mm": 77.92477411993937,
+          "projected_travel_px": 43.099513623546585,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 0.0
+        },
+        {
+          "ticks": [
+            60,
+            90
+          ],
+          "tip_displacement_mm": 194.27343772791875,
+          "projected_travel_px": 116.53006347186766,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 0.0
+        },
+        {
+          "ticks": [
+            90,
+            150
+          ],
+          "tip_displacement_mm": 81.30655504020515,
+          "projected_travel_px": 36.19611291369628,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 6.510416666666667e-06
+        },
+        {
+          "ticks": [
+            150,
+            225
+          ],
+          "tip_displacement_mm": 114.79365460608469,
+          "projected_travel_px": 66.66200499017539,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 6.510416666666667e-06
+        },
+        {
+          "ticks": [
+            225,
+            300
+          ],
+          "tip_displacement_mm": 84.40371171057669,
+          "projected_travel_px": 69.47335632183444,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0,
+          "changed_fraction_full_image": 0.0
+        },
+        {
+          "ticks": [
+            300,
+            384
+          ],
+          "tip_displacement_mm": 168.22677295865188,
+          "projected_travel_px": 46.2422045141904,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.0003980891719745223,
+          "changed_fraction_full_image": 6.510416666666667e-06
+        }
+      ]
+    },
+    {
+      "episode": "0e6a9b02648a4eee964a838d19becfe0",
+      "rows": [
+        {
+          "ticks": [
+            0,
+            30
+          ],
+          "tip_displacement_mm": 344.4860162514575,
+          "projected_travel_px": 210.5242292276166,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.9659000793021412,
+          "changed_fraction_full_image": 0.169111328125
+        },
+        {
+          "ticks": [
+            30,
+            60
+          ],
+          "tip_displacement_mm": 77.92477411993937,
+          "projected_travel_px": 43.099513623546585,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.9178245335450576,
+          "changed_fraction_full_image": 0.22573567708333334
+        },
+        {
+          "ticks": [
+            60,
+            90
+          ],
+          "tip_displacement_mm": 194.27343772791875,
+          "projected_travel_px": 116.53006347186766,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.655391961798647,
+          "changed_fraction_full_image": 0.22553059895833333
+        },
+        {
+          "ticks": [
+            90,
+            150
+          ],
+          "tip_displacement_mm": 81.30655504020515,
+          "projected_travel_px": 36.19611291369628,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.4521880064829822,
+          "changed_fraction_full_image": 0.06400716145833334
+        },
+        {
+          "ticks": [
+            150,
+            225
+          ],
+          "tip_displacement_mm": 114.79365460608469,
+          "projected_travel_px": 66.66200499017539,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.3974613248710829,
+          "changed_fraction_full_image": 0.08383138020833333
+        },
+        {
+          "ticks": [
+            225,
+            300
+          ],
+          "tip_displacement_mm": 84.40371171057669,
+          "projected_travel_px": 69.47335632183444,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.4908657664813344,
+          "changed_fraction_full_image": 0.18351236979166666
+        },
+        {
+          "ticks": [
+            300,
+            384
+          ],
+          "tip_displacement_mm": 168.22677295865188,
+          "projected_travel_px": 46.2422045141904,
+          "image_hash_changed": true,
+          "changed_fraction_at_arm": 0.7834394904458599,
+          "changed_fraction_full_image": 0.22443359375
+        }
+      ]
+    }
+  ],
+  "evidence": "Paired simulator recordings of the same first 384 acknowledged commands. Changes in any RGB channel greater than 20/255 are counted inside 20-pixel disks centered on the measured right fingertip projected into the fixed head view, and across the entire image. Diagnostic measurements only. Scene owners retain responsibility for live camera qualification.",
+  "compiler": "benchmarks.robodojo_trax.camera_motion_audit"
+}

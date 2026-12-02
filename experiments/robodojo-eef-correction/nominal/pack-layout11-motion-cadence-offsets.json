@@ -1,0 +1,181 @@
+{
+  "scope": "Post-run schedule sensitivity, identical recorded images. Count the reference. Every schedule samples each tick after an unresolved or displaced observation and always reviews the final pre-opening frame. No remote or site timing estimate.",
+  "rows": [
+    {
+      "case": "low diagonal",
+      "anchor": 1098,
+      "review_end": 1242,
+      "first_sample_offset": 0,
+      "stride_when_stationary": 4,
+      "observations": 16,
+      "last_review": 1215,
+      "terminal_evidence": "moved",
+      "handoff": true
+    },
+    {
+      "case": "low diagonal",
+      "anchor": 1098,
+      "review_end": 1242,
+      "first_sample_offset": 1,
+      "stride_when_stationary": 4,
+      "observations": 16,
+      "last_review": 1216,
+      "terminal_evidence": "moved",
+      "handoff": true
+    },
+    {
+      "case": "low diagonal",
+      "anchor": 1098,
+      "review_end": 1242,
+      "first_sample_offset": 2,
+      "stride_when_stationary": 4,
+      "observations": 41,
+      "last_review": 1242,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "low diagonal",
+      "anchor": 1098,
+      "review_end": 1242,
+      "first_sample_offset": 3,
+      "stride_when_stationary": 4,
+      "observations": 40,
+      "last_review": 1242,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "elevated vertical",
+      "anchor": 1098,
+      "review_end": 1276,
+      "first_sample_offset": 0,
+      "stride_when_stationary": 4,
+      "observations": 77,
+      "last_review": 1276,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "elevated vertical",
+      "anchor": 1098,
+      "review_end": 1276,
+      "first_sample_offset": 1,
+      "stride_when_stationary": 4,
+      "observations": 79,
+      "last_review": 1276,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "elevated vertical",
+      "anchor": 1098,
+      "review_end": 1276,
+      "first_sample_offset": 2,
+      "stride_when_stationary": 4,
+      "observations": 78,
+      "last_review": 1276,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "elevated vertical",
+      "anchor": 1098,
+      "review_end": 1276,
+      "first_sample_offset": 3,
+      "stride_when_stationary": 4,
+      "observations": 77,
+      "last_review": 1276,
+      "terminal_evidence": "unresolved",
+      "handoff": true
+    },
+    {
+      "case": "two deposits",
+      "anchor": 603,
+      "review_end": 728,
+      "first_sample_offset": 0,
+      "stride_when_stationary": 4,
+      "observations": 33,
+      "last_review": 728,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 603,
+      "review_end": 728,
+      "first_sample_offset": 1,
+      "stride_when_stationary": 4,
+      "observations": 35,
+      "last_review": 728,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 603,
+      "review_end": 728,
+      "first_sample_offset": 2,
+      "stride_when_stationary": 4,
+      "observations": 34,
+      "last_review": 728,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 603,
+      "review_end": 728,
+      "first_sample_offset": 3,
+      "stride_when_stationary": 4,
+      "observations": 33,
+      "last_review": 728,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 876,
+      "review_end": 1039,
+      "first_sample_offset": 0,
+      "stride_when_stationary": 4,
+      "observations": 60,
+      "last_review": 1039,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 876,
+      "review_end": 1039,
+      "first_sample_offset": 1,
+      "stride_when_stationary": 4,
+      "observations": 59,
+      "last_review": 1039,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 876,
+      "review_end": 1039,
+      "first_sample_offset": 2,
+      "stride_when_stationary": 4,
+      "observations": 61,
+      "last_review": 1039,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    },
+    {
+      "case": "two deposits",
+      "anchor": 876,
+      "review_end": 1039,
+      "first_sample_offset": 3,
+      "stride_when_stationary": 4,
+      "observations": 60,
+      "last_review": 1039,
+      "terminal_evidence": "stationary",
+      "handoff": false
+    }
+  ]
+}

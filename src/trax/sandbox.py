@@ -143,7 +143,7 @@ def check_sandbox_ast_compliance(source: str) -> dict[str, Any]:
             issues.append(f"Line {getattr(node, 'lineno', '?')}: forbidden construct `{type(node).__name__}`")
         elif isinstance(node, ast.FunctionDef) and node.name.startswith("_"):
             issues.append(f"Line {node.lineno}: function name `{node.name}` starts with `_`")
-        elif isinstance(node, ast.Name) and node.id.startswith("_"):
+        elif isinstance(node, ast.Name) and node.id.startswith("_") and node.id != "_":
             issues.append(f"Line {node.lineno}: identifier `{node.id}` starts with `_`")
         elif isinstance(node, ast.Attribute) and node.attr.startswith("_"):
             issues.append(f"Line {node.lineno}: attribute `.{node.attr}` starts with `_`")
@@ -174,9 +174,11 @@ def check_mcp_policy_ast(
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             violations.append(f"Line {getattr(node, 'lineno', '?')}: imports are forbidden inside TRAX AST sandbox")
+        elif isinstance(node, ast.ClassDef):
+            violations.append(f"Line {getattr(node, 'lineno', '?')}: class definitions are forbidden inside TRAX AST sandbox (use functions and ValueError)")
         elif isinstance(node, ast.Lambda):
             violations.append(f"Line {getattr(node, 'lineno', '?')}: lambda expressions are forbidden (use named def)")
-        elif isinstance(node, ast.Name) and node.id.startswith("_"):
+        elif isinstance(node, ast.Name) and node.id.startswith("_") and node.id != "_":
             violations.append(f"Line {getattr(node, 'lineno', '?')}: private/dunder name `{node.id}` is forbidden")
         elif isinstance(node, ast.Attribute) and node.attr.startswith("_"):
             violations.append(f"Line {getattr(node, 'lineno', '?')}: private/dunder attribute `.{node.attr}` is forbidden")
@@ -231,6 +233,7 @@ class GovernedMCPProxy:
         max_calls: int = 60,
         cancel_token: CancellationToken | None = None,
         on_wire: Callable[[dict[str, Any]], None] | None = None,
+        before_call: Callable[[str, Mapping[str, Any], list[dict[str, Any]], bool], None] | None = None,
     ) -> None:
         self._client = client
         self._tools_by_name: dict[str, dict[str, Any]] = {str(t["name"]): dict(t) for t in tools if t.get("name")}
@@ -239,6 +242,7 @@ class GovernedMCPProxy:
         self._max_calls = max_calls
         self._cancel_token = cancel_token
         self._on_wire = on_wire
+        self._before_call = before_call
 
         self.call_count: int = 0
         self.trace: list[dict[str, Any]] = []
@@ -269,11 +273,17 @@ class GovernedMCPProxy:
                 self._cancel_token.raise_if_cancelled()
             if self.call_count >= self._max_calls:
                 raise RuntimeError(f"Exceeded max MCP tool call budget ({self._max_calls})")
-            self.call_count += 1
             call_args: dict[str, Any] = {}
             for pos_val, prop_k in zip(args, prop_names):
                 call_args[prop_k] = pos_val
             call_args.update(kwargs)
+
+            if self._before_call is not None:
+                self._before_call(name, call_args, self.trace, is_read_only)
+            if self._cancel_token is not None:
+                self._cancel_token.raise_if_cancelled()
+
+            self.call_count += 1
 
             journal_id: str | None = None
             if is_non_idempotent:
@@ -380,6 +390,55 @@ class GovernedMCPProxy:
             compact_res = json.dumps(payload, ensure_ascii=False)
             if len(compact_res) > 280:
                 compact_res = compact_res[:277] + "..."
+            telemetry: dict[str, Any] = {}
+            if isinstance(payload, Mapping):
+                raw_arms = payload.get("arms")
+                if isinstance(raw_arms, Mapping):
+                    arms_snap: dict[str, Any] = {}
+                    for a_name, a_val in raw_arms.items():
+                        if isinstance(a_val, Mapping):
+                            tip = a_val.get("fingertip_xyz_m") or a_val.get("xyz_m")
+                            snap_a: dict[str, Any] = {}
+                            if isinstance(tip, Sequence) and len(tip) >= 3:
+                                snap_a["xy"] = [round(float(tip[0]), 4), round(float(tip[1]), 4)]
+                                snap_a["z"] = round(float(tip[2]), 4)
+                            if "finger_width_m" in a_val and a_val["finger_width_m"] is not None:
+                                snap_a["w"] = round(float(a_val["finger_width_m"]), 4)
+                            if "gripper_cmd" in a_val and a_val["gripper_cmd"] is not None:
+                                snap_a["g"] = round(float(a_val["gripper_cmd"]), 3)
+                            if snap_a:
+                                arms_snap[str(a_name)] = snap_a
+                    if arms_snap:
+                        telemetry["arms"] = arms_snap
+                raw_objs = payload.get("objects")
+                if isinstance(raw_objs, Sequence) and not isinstance(raw_objs, (str, bytes)):
+                    objs_snap: list[dict[str, Any]] = []
+                    for obj in list(raw_objs)[:6]:
+                        if isinstance(obj, Mapping):
+                            cxy = obj.get("center_xy_m")
+                            if isinstance(cxy, Sequence) and len(cxy) >= 2:
+                                objs_snap.append(
+                                    {
+                                        "q": str(obj.get("query") or obj.get("label") or ""),
+                                        "s": round(float(obj.get("score") or 0.0), 3),
+                                        "xy": [round(float(cxy[0]), 4), round(float(cxy[1]), 4)],
+                                        "ext": [
+                                            round(float(obj.get("extent_major_m") or 0.0), 3),
+                                            round(float(obj.get("extent_minor_m") or 0.0), 3),
+                                        ],
+                                    }
+                                )
+                    if objs_snap:
+                        telemetry["objects"] = objs_snap
+                if payload.get("remaining_steps") is not None:
+                    try:
+                        telemetry["rem"] = int(payload["remaining_steps"])
+                    except (TypeError, ValueError):
+                        pass
+                if status_str not in ("ok", "committed", "completed", "applied"):
+                    err_txt = str(payload.get("reason") or payload.get("detail") or "").strip()
+                    if err_txt:
+                        telemetry["err"] = err_txt[:160]
             entry = {
                 "step": self.call_count,
                 "action": name,
@@ -391,6 +450,8 @@ class GovernedMCPProxy:
                 "journal_id": journal_id,
                 "result_preview": compact_res,
             }
+            if telemetry:
+                entry["telemetry"] = telemetry
             self.trace.append(entry)
             self.journal_entries.append(entry)
             if journal_id is not None:

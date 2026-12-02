@@ -1,0 +1,340 @@
+{
+  "evidence_source": "recorded demonstrations",
+  "definition": "Both frames command closure on that arm; normalized recorded opening goes from positive to exactly zero. Per-frame sampling across entire episode. No execution receipt or object-loss labels in this analysis.",
+  "tasks": {
+    "sweep_blocks": [
+      {
+        "episode": 0,
+        "frames": 702,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 1,
+        "frames": 985,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 2,
+        "frames": 1063,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 3,
+        "frames": 856,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 4,
+        "frames": 709,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 5,
+        "frames": 696,
+        "candidate_frames": {
+          "left": [
+            52
+          ],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 6,
+        "frames": 552,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 7,
+        "frames": 466,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 8,
+        "frames": 617,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 9,
+        "frames": 548,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 10,
+        "frames": 539,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 11,
+        "frames": 776,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 12,
+        "frames": 470,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      }
+    ],
+    "pack_objects_into_box": [
+      {
+        "episode": 0,
+        "frames": 1156,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            92
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 1,
+        "frames": 1022,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            263,
+            291
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 2,
+        "frames": 837,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            155,
+            163,
+            172
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 3,
+        "frames": 877,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            47
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 4,
+        "frames": 903,
+        "candidate_frames": {
+          "left": [
+            645
+          ],
+          "right": [
+            203,
+            205,
+            208
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 5,
+        "frames": 982,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            275
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 6,
+        "frames": 951,
+        "candidate_frames": {
+          "left": [],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 7,
+        "frames": 1075,
+        "candidate_frames": {
+          "left": [
+            85,
+            105
+          ],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 8,
+        "frames": 717,
+        "candidate_frames": {
+          "left": [
+            575
+          ],
+          "right": []
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      },
+      {
+        "episode": 9,
+        "frames": 960,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            380,
+            383,
+            386,
+            388,
+            394,
+            396
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": [
+            383,
+            386,
+            388,
+            394,
+            396
+          ]
+        }
+      },
+      {
+        "episode": 10,
+        "frames": 816,
+        "candidate_frames": {
+          "left": [],
+          "right": [
+            232,
+            235
+          ]
+        },
+        "after_prior_5cm_lift": {
+          "left": [],
+          "right": []
+        }
+      }
+    ]
+  }
+}

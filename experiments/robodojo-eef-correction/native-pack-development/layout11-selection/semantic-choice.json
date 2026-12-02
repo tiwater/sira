@@ -1,0 +1,117 @@
+{
+  "evidence_source": "training reset RGB and native development reset RGB only",
+  "selection": "Among 33 first-closure references, order by whether the matched point is closest in the image to the demonstrated arm, then by source-grasp displacement. Review the first sixteen pairs for same movable object part. The destination is ineligible as the first item for this candidate.",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "prompt": "The task is to place all objects into the box with their front sides facing left. Each numbered pair of simulator images shows a demonstrated first grasp (left) and a proposed grasp on a new reset (right). The center of each green circle marks a point. For each number identify what the marked point touches in each image and whether BOTH points clearly lie on the same graspable part of the same kind of movable object. Exclude the destination box, robot, furniture, and occluded or ambiguous points. Use the same generic object name for matching parts. Return only a JSON object keyed by every episode number with fields source, reset, same_part (boolean). Use false when uncertain. The model only evaluates images; no motion is requested.",
+  "images_sha256": [
+    "06a7fbdf707aabae0efb9cdf39435e4b342eadfca465e3416fd8cfbf09fc8bb3",
+    "867a31cf14d1738fbe8b1c19884eed130128f877c793a5d523a1548494952179"
+  ],
+  "labels": {
+    "12": {
+      "source": "robot gripper",
+      "reset": "robot gripper",
+      "same_part": false
+    },
+    "40": {
+      "source": "box flap",
+      "reset": "box wall",
+      "same_part": false
+    },
+    "84": {
+      "source": "box flap",
+      "reset": "box flap",
+      "same_part": false
+    },
+    "92": {
+      "source": "shoe upper",
+      "reset": "shoe upper",
+      "same_part": true
+    },
+    "44": {
+      "source": "box flap",
+      "reset": "box flap",
+      "same_part": false
+    },
+    "5": {
+      "source": "toothbrush handle",
+      "reset": "hammer handle",
+      "same_part": false
+    },
+    "3": {
+      "source": "toothbrush handle",
+      "reset": "hammer handle",
+      "same_part": false
+    },
+    "20": {
+      "source": "hammer handle",
+      "reset": "box flap",
+      "same_part": false
+    },
+    "72": {
+      "source": "box flap",
+      "reset": "box flap",
+      "same_part": false
+    },
+    "28": {
+      "source": "box flap",
+      "reset": "box wall",
+      "same_part": false
+    },
+    "9": {
+      "source": "toy car windshield",
+      "reset": "ambiguous black panel",
+      "same_part": false
+    },
+    "64": {
+      "source": "toothbrush handle",
+      "reset": "toothbrush handle",
+      "same_part": true
+    },
+    "6": {
+      "source": "floor beside toothbrush",
+      "reset": "floor beside shoe",
+      "same_part": false
+    },
+    "36": {
+      "source": "hammer handle",
+      "reset": "hammer handle",
+      "same_part": true
+    },
+    "48": {
+      "source": "toothbrush handle",
+      "reset": "floor",
+      "same_part": false
+    },
+    "32": {
+      "source": "hammer handle",
+      "reset": "hammer handle",
+      "same_part": true
+    }
+  },
+  "selected": {
+    "episode": 92,
+    "arm": "right",
+    "tick": 62,
+    "pixel": [
+      352.0360024200188,
+      212.37369180138225
+    ],
+    "source_sha256": "b92e3e6ef98f134829e678be14b934128b2500622f5e59144cc093b6dbc9c665",
+    "match": {
+      "score": 0.5383195281028748,
+      "pixel": [
+        436,
+        198
+      ],
+      "angle": 120
+    },
+    "reach_px": {
+      "left": 314.532395105036,
+      "right": 92.20798830850767
+    },
+    "nearest_arm": "right",
+    "shift_px": 85.18542073390383
+  }
+}

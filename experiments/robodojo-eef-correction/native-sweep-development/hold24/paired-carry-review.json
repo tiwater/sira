@@ -1,0 +1,52 @@
+{
+  "evidence_source": "retrospective simulator camera pairs",
+  "model": "gemini-decision-1",
+  "prompt": "Compare earlier (left panel) and later (right panel) views from the same wrist camera. Follow the object relative to the two opposing black fingertips. In particular, an object beside closed tips has slipped, even when it is still visible. How did the grasp change?",
+  "options": {
+    "maintained": "Object stays between the fingers in both views.",
+    "lost": "Object was held earlier and is outside the fingers later.",
+    "acquired": "Object was outside the fingers earlier and is held later.",
+    "stayed_empty": "Neither view shows an object held between the fingertips.",
+    "unclear": "Views do not resolve the change."
+  },
+  "deadline_seconds": 5,
+  "design": "One native failure informed the prompt. Reversed pair is a direction control using the same images. References were assigned before querying.",
+  "rows": [
+    {
+      "first": "after",
+      "last": "before",
+      "visual_reference": "acquired",
+      "answer": "acquired",
+      "elapsed_seconds": 2.0589720779971685,
+      "within_deadline": true,
+      "input_sha256": "a4465fe7a59b42faea27ab4e8f60dbbeb99937ccb350d07642730aeda317df27"
+    },
+    {
+      "first": "lift",
+      "last": "before",
+      "visual_reference": "maintained",
+      "answer": "maintained",
+      "elapsed_seconds": 2.0732567209925037,
+      "within_deadline": true,
+      "input_sha256": "5b1b778576064d2bfdbc1436ca5713d91079bcdb2dd47d0ce0dcaf5060310d86"
+    },
+    {
+      "first": "before",
+      "last": "after",
+      "visual_reference": "lost",
+      "answer": "lost",
+      "elapsed_seconds": 2.0705792090157047,
+      "within_deadline": true,
+      "input_sha256": "04dff792da5cb246ae8595045740f2e9777ed058ea438a639b29ddceb981d43d"
+    },
+    {
+      "first": "miss1",
+      "last": "miss2",
+      "visual_reference": "stayed_empty",
+      "answer": "stayed_empty",
+      "elapsed_seconds": 1.9670724179886747,
+      "within_deadline": true,
+      "input_sha256": "7ae58b765dcec72748547c54b5a23b6a0b053fefb86b2863bf2c6fa0b1cc59a5"
+    }
+  ]
+}

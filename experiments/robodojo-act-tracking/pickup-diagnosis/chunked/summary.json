@@ -1,0 +1,110 @@
+{
+  "native": {
+    "success_rate": 0.0,
+    "eval_time": 1,
+    "score": 0.0,
+    "details": {
+      "0": {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0
+      }
+    }
+  },
+  "samples": 1001,
+  "objects": {
+    "broom": {
+      "start_xyz_m": [
+        -0.3135979175567627,
+        0.07534737884998322,
+        0.7784445881843567
+      ],
+      "max_origin_displacement_mm": 0.0,
+      "max_rise_mm": 0.0,
+      "min_height_change_mm": 0.0,
+      "step_at_max_rise": 0,
+      "end_height_change_mm": 0.0,
+      "samples_above_20mm": 0
+    },
+    "broom_shovel": {
+      "start_xyz_m": [
+        -0.14676369726657867,
+        -0.1260104477405548,
+        0.7888956665992737
+      ],
+      "max_origin_displacement_mm": 46.04025303692085,
+      "max_rise_mm": 4.340112209320068,
+      "min_height_change_mm": -0.0005364418029785156,
+      "step_at_max_rise": 278,
+      "end_height_change_mm": 0.0,
+      "samples_above_20mm": 0
+    },
+    "cube_0": {
+      "start_xyz_m": [
+        0.30620530247688293,
+        0.00623394176363945,
+        0.7746250033378601
+      ],
+      "max_origin_displacement_mm": 0.0,
+      "max_rise_mm": 0.0,
+      "min_height_change_mm": 0.0,
+      "step_at_max_rise": 0,
+      "end_height_change_mm": 0.0,
+      "samples_above_20mm": 0
+    },
+    "cube_1": {
+      "start_xyz_m": [
+        0.16086600720882416,
+        -0.1465277075767517,
+        0.7746250033378601
+      ],
+      "max_origin_displacement_mm": 0.0,
+      "max_rise_mm": 0.0,
+      "min_height_change_mm": 0.0,
+      "step_at_max_rise": 0,
+      "end_height_change_mm": 0.0,
+      "samples_above_20mm": 0
+    },
+    "cube_2": {
+      "start_xyz_m": [
+        0.33714595437049866,
+        -0.07281152158975601,
+        0.7746250033378601
+      ],
+      "max_origin_displacement_mm": 0.0,
+      "max_rise_mm": 0.0,
+      "min_height_change_mm": 0.0,
+      "step_at_max_rise": 0,
+      "end_height_change_mm": 0.0,
+      "samples_above_20mm": 0
+    }
+  },
+  "arms": {
+    "left_arm": {
+      "max_link_origin_travel_from_start_mm": 464.24263081203554,
+      "min_finger_joint_mm": [
+        0.0,
+        0.0
+      ],
+      "max_finger_joint_mm": [
+        43.99999976158142,
+        43.99999976158142
+      ],
+      "gripper_target_min": 0.1364772915840149,
+      "gripper_target_max": 1.0530471801757812
+    },
+    "right_arm": {
+      "max_link_origin_travel_from_start_mm": 212.44577180579716,
+      "min_finger_joint_mm": [
+        25.57450346648693,
+        25.574004277586937
+      ],
+      "max_finger_joint_mm": [
+        43.99999976158142,
+        43.99999976158142
+      ],
+      "gripper_target_min": 0.6521133780479431,
+      "gripper_target_max": 1.0573105812072754
+    }
+  }
+}

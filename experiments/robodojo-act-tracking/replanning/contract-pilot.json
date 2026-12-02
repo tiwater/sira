@@ -1,0 +1,134 @@
+{
+  "source": "native simulator",
+  "run": "trax_replan_81ab18f7bbe9",
+  "planned": 1,
+  "splits": {
+    "sweep_blocks": {
+      "native": {
+        "success_rate": 0.0,
+        "eval_time": 1,
+        "score": 0.0,
+        "details": {
+          "0": {
+            "layout_id": 0,
+            "success": false,
+            "score": 0.0
+          }
+        }
+      },
+      "result_sha256": "99b780f4e1842dfa81b413ccd2e5302e5827cc349fea4edf978e1bd847986ed3",
+      "client_exit": -11
+    }
+  },
+  "design_sha256": null,
+  "adapter_sha256": "5d28d5d6267696498233971b4b687fc8a77b01fd86b6150b8bea302d352a3b6c",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "online_trial": {
+    "steps": 1000,
+    "mode_steps": {
+      "fresh": 0,
+      "aggregate": 1000
+    },
+    "differing_proposals": 999,
+    "reviews": [
+      {
+        "step": 0,
+        "packet_sha256": "8e6e90f3fc7b15b55ea8d7c5fff4895688e299e4b89ea109a2a737f5defc2fc2",
+        "mode": "aggregate",
+        "review_after": 25,
+        "observation": "Broom and dustpan rest on the table; both grippers appear open and clear of the broom. Proposals are effectively identical: left arm changes most, including joint 2 by +0.158 rad; right changes are smaller, at most 0.054 rad. Both openings clip to 1, unchanged. Contact and resulting motion are unknown.",
+        "next_check": "Check left gripper alignment and distance to the broom handle; review sooner as grasp contact approaches."
+      },
+      {
+        "step": 25,
+        "packet_sha256": "c8690f330643ecf3185b467e9c836210899498162ac3bc9b17c1bc50f03688ab",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom rests on the table with its handle between the left fingers; contact is unknown. Both proposals keep grippers fully open after clipping. Aggregate advances the left shoulder/elbow about 0.049/0.043 rad with smaller wrist changes and less right-arm movement.",
+        "next_check": "Check left-finger alignment around the broom handle and clearance before closure; verify any contact or broom motion visually."
+      },
+      {
+        "step": 35,
+        "packet_sha256": "9bbaf896eca7ae12800762bc3bd323039513914a4ac73a091a34febf2447f3a0",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Left fingers are beside the broom handle; grasp is unknown. Aggregate makes smaller arm adjustments (largest about 0.030 rad) and slightly closes the left opening from 0.962 to 0.940; fresh moves up to 0.093 rad and opens fully. Right hand remains away from the broom.",
+        "next_check": "Check left-finger alignment around the handle and whether the broom visibly moves with the hand before attempting handover."
+      },
+      {
+        "step": 45,
+        "packet_sha256": "421269c3f3c94644e7358b1da95d9174fede6b1eac0d03d8c6cfd5334d2cbbbd",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Left gripper is beside the broom; grasp is unknown. Aggregate closes its opening from 0.477 to 0.407 with smaller arm changes (maximum 0.036 rad); fresh opens to 0.510 with changes up to 0.100 rad. Both keep the right gripper fully open.",
+        "next_check": "Check whether the broom is between the left fingers and moves with the hand before starting handover."
+      },
+      {
+        "step": 55,
+        "packet_sha256": "be7b19e7f30cd884362be24a601b09261b6345a39c7ba6fa2dc21b4638df444d",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Left gripper is near the broom; secure contact is unknown. Aggregate keeps its opening near 0.17, while fresh opens it to 0.28. Both make small arm changes and keep the right gripper open.",
+        "next_check": "Check whether the broom moves with the left gripper and whether its handle is secured before handover."
+      },
+      {
+        "step": 65,
+        "packet_sha256": "1d9b99a9f8d252870375dfcdbac5275ba815a5b64099a88654222d8eae6384a3",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Left gripper is near the partly occluded broom; secure contact is unknown. Aggregate keeps opening near 0.19 with smaller arm changes; fresh opens to 0.31 and moves farther. Right gripper remains commanded fully open.",
+        "next_check": "Check whether the broom moves with the left hand and becomes visibly secure before handover."
+      },
+      {
+        "step": 75,
+        "packet_sha256": "51ed1246ab9644d8c25e81a1ce67539fb7ac2d800121d038ac1437d093010bef",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom bristles are visible beside the gripper above the dustpan; grasp security is unknown. Aggregate changes arm angles less and keeps left opening near 0.239 versus 0.234; fresh opens to 0.342. Right remains commanded fully open.",
+        "next_check": "Check whether the broom moves with the gripper and whether the receiving hand approaches before handover."
+      },
+      {
+        "step": 85,
+        "packet_sha256": "168f319babee46aca1ff85678a3cd55b6a278f873b8229d4542723b40a5795fe",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom lies beside the dustpan; the left gripper is nearby, but grasp contact is unknown. Aggregate keeps arm changes below 0.011 rad and opens the left gripper by 0.006; fresh changes the left wrist by 0.088 rad and opens by 0.063. Right opening clips to 1 in both.",
+        "next_check": "Check left-gripper alignment with the broom and visible broom motion before proceeding to handover."
+      },
+      {
+        "step": 95,
+        "packet_sha256": "e64f05743c48c2d1dff24c28d30e842d7bf9f04a0112406d5a25ea424086524f",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom and dustpan remain visible on the table; a secured grasp is unknown. Aggregate makes smaller arm changes (maximum about 0.016 rad versus 0.106 rad) and opens the left gripper slightly (0.359 to 0.370 versus 0.393); right stays fully open after clipping.",
+        "next_check": "Check left gripper alignment with the broom handle and visible evidence of grasp or lift before handover."
+      },
+      {
+        "step": 105,
+        "packet_sha256": "e33b17d05aa2a47cda18160330a5c99b6497611812b5300f3df5415cb49826f4",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Left gripper is near the partly occluded broom; grasp is unknown. Aggregate makes smaller arm changes than fresh; both slightly open the left gripper (~0.008) and keep the right fully open after clipping.",
+        "next_check": "Check whether the broom moves with the left gripper and whether it clears the dustpan before handover."
+      },
+      {
+        "step": 115,
+        "packet_sha256": "e2697334da6d32392cd45a1c3a48b162306eeb1191b2855a5bb3bc61e35afea2",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom bristles are partly visible behind the left arm; grasp and contact are unknown. Dustpan and three blocks remain on the table. Aggregate makes smaller arm changes and barely opens the left gripper; fresh moves farther and opens it more. Both keep the right gripper fully open.",
+        "next_check": "Check left gripper alignment with the broom and visible broom motion before proceeding toward handover."
+      },
+      {
+        "step": 125,
+        "packet_sha256": "fdc4cbda03307e2e1c65100ce6b3e12a07476b6f719c427314e7b18a1b1ab94f",
+        "mode": "aggregate",
+        "review_after": 10,
+        "observation": "Broom is partly occluded by the left arm; grasp is unknown. Aggregate makes smaller left-arm changes (up to 0.021 rad versus 0.087) and slightly closes the gripper rather than opening it. Both right-gripper targets clip to fully open.",
+        "next_check": "Check left-gripper alignment with the broom and visible broom motion before proceeding to handover."
+      }
+    ]
+  },
+  "deploy_sha256": "e9935e02a154d013d48da2d8889cc7917c7cb87457f600d88a9a04c19602cca4",
+  "include_action_contract": true
+}

@@ -1,0 +1,215 @@
+{
+  "scope": "Bounded native simulator recovery probe after fresh camera and gripper review. No terminal task score. Contact records are evaluator-only.",
+  "episode": "b31fe53a28d94d269709bb7f9a949047",
+  "entry": {
+    "episode_id": "b31fe53a28d94d269709bb7f9a949047",
+    "tick": 1215,
+    "elapsed_seconds": 0.03772163699977682,
+    "decision": {
+      "continue": true,
+      "evidence": "moved",
+      "consecutive_displaced": 3,
+      "recovery_entry": true,
+      "observed_gripper_opening": 0.5359123945236206
+    }
+  },
+  "verified_executed_commands": 1237,
+  "dispatched_retreat_commands": 10,
+  "dispatched_hold_commands": 12,
+  "remaining_native_ticks": 63,
+  "bilateral_shoe_ticks_after_trigger": 22,
+  "bilateral_at_end": true,
+  "finger_box_contact_ticks_including_trigger": [
+    1215
+  ],
+  "landmark_observations": [
+    {
+      "tick": 1215,
+      "corner_offsets_px": [
+        [
+          -26,
+          -10
+        ],
+        [
+          -26,
+          -9
+        ],
+        [
+          -22,
+          -6
+        ],
+        [
+          -20,
+          -8
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.1794590950012207,
+        -0.14881667494773865,
+        1.0263036489486694
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1225,
+      "corner_offsets_px": [
+        null,
+        [
+          -55,
+          -8
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -37,
+          -16
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.29439476132392883,
+        -0.13431568443775177,
+        1.0399816036224365
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1233,
+      "corner_offsets_px": [
+        [
+          -52,
+          -19
+        ],
+        [
+          -55,
+          -8
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -37,
+          -16
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.29579612612724304,
+        -0.13415208458900452,
+        1.0401709079742432
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1234,
+      "corner_offsets_px": [
+        [
+          -52,
+          -19
+        ],
+        [
+          -55,
+          -9
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -36,
+          -14
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.29579612612724304,
+        -0.13415208458900452,
+        1.040170669555664
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1235,
+      "corner_offsets_px": [
+        [
+          -52,
+          -19
+        ],
+        [
+          -55,
+          -9
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -36,
+          -14
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.29579612612724304,
+        -0.13415217399597168,
+        1.040170669555664
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1236,
+      "corner_offsets_px": [
+        [
+          -52,
+          -19
+        ],
+        [
+          -55,
+          -9
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -36,
+          -14
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.29579633474349976,
+        -0.13415221869945526,
+        1.0401709079742432
+      ],
+      "gripper_opening": 0.5359123945236206
+    },
+    {
+      "tick": 1237,
+      "corner_offsets_px": [
+        [
+          -52,
+          -19
+        ],
+        [
+          -55,
+          -9
+        ],
+        [
+          -40,
+          -4
+        ],
+        [
+          -36,
+          -14
+        ]
+      ],
+      "wrist_xyz_m": [
+        0.2957960367202759,
+        -0.13415184617042542,
+        1.0401713848114014
+      ],
+      "gripper_opening": 0.5359123945236206
+    }
+  ],
+  "native_status": "incomplete",
+  "native_score": null
+}

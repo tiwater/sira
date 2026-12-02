@@ -1,0 +1,51 @@
+{
+  "episode": "7880d5a908194732bb9c4ec99e221b04",
+  "reference": "aa6d06f91f7e49e0ba460deac12f30a9",
+  "identical_executed_commands": 1098,
+  "command_sha256": "f1f2ef9c3136d3dad6b8d95347d25da401decbc167726544aefad1b5380e1eae",
+  "review_counts": {
+    "reference": 2,
+    "stationary": 257,
+    "unresolved": 31
+  },
+  "review_latency_ms": {
+    "median": 39.698957500149845,
+    "p95": 41.84460690012202,
+    "max": 59.9301549991651
+  },
+  "review_seconds_total": 11.550863583001046,
+  "final_review": {
+    "episode_id": "7880d5a908194732bb9c4ec99e221b04",
+    "tick": 1039,
+    "elapsed_seconds": 0.03757267800028785,
+    "decision": {
+      "continue": true,
+      "evidence": "stationary",
+      "consecutive_displaced": 0
+    }
+  },
+  "release_checks": [
+    {
+      "episode_id": "7880d5a908194732bb9c4ec99e221b04",
+      "tick": 728,
+      "elapsed_seconds": 0.035931076999986544,
+      "decision": {
+        "continue": true,
+        "evidence": "stationary",
+        "consecutive_displaced": 0
+      }
+    },
+    {
+      "episode_id": "7880d5a908194732bb9c4ec99e221b04",
+      "tick": 1039,
+      "elapsed_seconds": 0.03757267800028785,
+      "decision": {
+        "continue": true,
+        "evidence": "stationary",
+        "consecutive_displaced": 0
+      }
+    }
+  ],
+  "native_score": 50.0,
+  "disposition": "terminal"
+}

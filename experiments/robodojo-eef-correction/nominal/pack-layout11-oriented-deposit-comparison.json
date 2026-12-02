@@ -1,0 +1,55 @@
+{
+  "evidence": "Native development, same layout, separate fresh resets, zero online planner calls. Translation-only control keeps its original grasp polarity. The oriented candidate reverses jaw polarity during acquisition and rotates the held car before release. This compares complete policies.",
+  "rows": [
+    {
+      "mode": "translation",
+      "episode": "244bcd9a5628489ba8995579c802d541",
+      "native_score_100": 0.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_ticks": 710,
+      "stationary_ticks": 590,
+      "carry_ticks": 169,
+      "carry_valid_force_windows": 169,
+      "carry_both_fingers_car_ticks": 169,
+      "both_contact_first_last": [
+        367,
+        535
+      ],
+      "other_finger_object_counts": {},
+      "image_ticks": [
+        366,
+        450,
+        535,
+        560,
+        1300
+      ]
+    },
+    {
+      "mode": "lookahead",
+      "episode": "b7df6eb5f06d4664b8f4662669e5879f",
+      "native_score_100": 10.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_ticks": 784,
+      "stationary_ticks": 516,
+      "carry_ticks": 221,
+      "carry_valid_force_windows": 221,
+      "carry_both_fingers_car_ticks": 221,
+      "both_contact_first_last": [
+        385,
+        605
+      ],
+      "other_finger_object_counts": {
+        "/World/envs/env_0/rigid/box/box_0_5": 19
+      },
+      "image_ticks": [
+        385,
+        495,
+        605,
+        630,
+        1300
+      ]
+    }
+  ]
+}

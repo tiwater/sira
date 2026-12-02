@@ -2,7 +2,7 @@
 
 - TRAX separates four evidence sources strictly across every report, skill entry, and release artifact:
   - `fixture`: deterministic in-process software contract fixtures (no robot physics).
-  - `simulator`: MuJoCo (`mujoco_cafe` / Robosuite Panda), Gazebo Fortress (`gazebo_cafe`), or external HTTP simulation hosts.
+  - `simulator`: MuJoCo (`mujoco_so101` / `mujoco_cafe` / Robosuite Panda) or external HTTP simulation hosts.
   - `recorded_data`: zero-actuation offline shadow replay on recorded perception frames.
   - `physical_robot`: live physical-robot execution (not yet claimed by standalone repo benchmarks).
 - Simulation passes (including noisy/domain-randomized MuJoCo, Sim-to-Sim adaptation, Robosuite parity, and multi-appliance combo benchmarks) are **not** physical-robot approval, hardware safety certification, or food-quality certification.

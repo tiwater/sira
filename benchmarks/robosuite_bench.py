@@ -22,6 +22,7 @@ import ast
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import html
+import inspect
 import json
 import math
 import os
@@ -52,7 +53,7 @@ from trax.probing import (
 from trax.skills import SkillExperience, SkillExperienceStore, validate_skill_code_snippet
 
 
-ROBOSUITE_BENCH_VERSION = "TRAX-Robosuite-Parity-v3.0"
+ROBOSUITE_BENCH_VERSION = "TRAX-Robosuite-Parity-v3.1"
 DEFAULT_ROBOSUITE_TASKS: tuple[str, ...] = ("Lift", "PickPlaceCan", "NutAssemblySquare", "Door")
 DEFAULT_DEV_SEEDS: tuple[int, ...] = (101, 102, 103, 104, 105)
 DEFAULT_EVAL_SEEDS: tuple[int, ...] = tuple(range(1, 21))
@@ -223,13 +224,15 @@ def check_robosuite_ast_compliance(source: str) -> dict[str, Any]:
 class RobosuitePolicySDK:
     """Physics-faithful 6-DoF operational-space primitive SDK over Robosuite Panda."""
 
-    def __init__(self, env: Any, task_name: str, *, max_steps: int = 400) -> None:
+    def __init__(self, env: Any, task_name: str, *, max_steps: int = 400, capture_operations: bool = False) -> None:
         self._env = env
         self._task = task_name
         self._max_steps = max_steps
         self._steps_used = 0
         self._grip_cmd = -1.0  # -1 open, +1 close
         self._obs: dict[str, Any] = {}
+        self._capture_operations = capture_operations
+        self._operation_samples: list[dict[str, Any]] = []
         self.trace: list[dict[str, Any]] = []
         self.max_obj_z_seen: float = 0.0
         self.init_obj_pos: list[float] | None = None
@@ -307,8 +310,8 @@ class RobosuitePolicySDK:
             hpos = [round(float(x), 5) for x in obs["handle_pos"]]
             objects["door"] = {"pos": dpos, "quat": [0.0, 0.0, 0.0, 1.0], "yaw": 0.0}
             objects["handle"] = {"pos": hpos, "quat": [0.0, 0.0, 0.0, 1.0], "yaw": 0.0}
-            handle_qpos = round(float(obs.get("handle_qpos", 0.0)), 5)
-            hinge_qpos = round(float(obs.get("hinge_qpos", 0.0)), 5)
+            handle_qpos = round(float(obs["handle_qpos"]), 5) if "handle_qpos" in obs else None
+            hinge_qpos = round(float(obs["hinge_qpos"]), 5) if "hinge_qpos" in obs else None
             goal_pos = [round(dpos[0] - 0.15, 5), round(dpos[1] - 0.25, 5), round(hpos[2], 5)]
 
         return {
@@ -339,6 +342,21 @@ class RobosuitePolicySDK:
     def get_state(self) -> dict[str, Any]:
         return self._build_state()
 
+    def _sample_operation(self, op: str, state: Mapping[str, Any]) -> None:
+        """Simulator-owned observations after completed SDK operations for offline repair."""
+        if not self._capture_operations or self._task not in {"Door", "NutAssemblySquare"}:
+            return
+        if self._operation_samples and self._operation_samples[-1]["step"] == self._steps_used:
+            return
+        sample = {"op": op, "step": self._steps_used, "eef": state["eef_pos"]}
+        if self._task == "Door":
+            sample.update(hinge=state["hinge_qpos"], handle=state["handle_qpos"])
+        else:
+            nut = state["objects"]["nut"]["pos"]
+            goal = state["goal_pos"]
+            sample.update(nut=nut, goal_xy_m=round(math.dist(nut[:2], goal[:2]), 4))
+        self._operation_samples.append(sample)
+
     def set_gripper(self, action: str, steps: int = 15) -> dict[str, Any]:
         self._grip_cmd = 1.0 if str(action).lower() == "close" else -1.0
         n = max(1, min(40, int(steps)))
@@ -347,6 +365,7 @@ class RobosuitePolicySDK:
                 break
             self._step_env([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, self._grip_cmd])
         st = self._build_state()
+        self._sample_operation("gripper_" + str(action), st)
         w = st["gripper_width"]
         if self._grip_cmd > 0:
             self.ever_closed_gripper = True
@@ -395,7 +414,9 @@ class RobosuitePolicySDK:
             ]
             self._step_env(act)
             steps_done += 1
-        final_eef = self._build_state()["eef_pos"]
+        state = self._build_state()
+        self._sample_operation("move_to", state)
+        final_eef = state["eef_pos"]
         self.trace.append(
             {
                 "op": "move_to",
@@ -429,6 +450,7 @@ class RobosuitePolicySDK:
                 break
             self._step_env(vals)
         st = self._build_state()
+        self._sample_operation("step_raw", st)
         self.trace.append({"op": "step_raw", "steps": n, "eef": [round(x, 3) for x in st["eef_pos"]]})
         return {"eef_pos": st["eef_pos"], "steps_used": self._steps_used}
 
@@ -580,6 +602,10 @@ def _make_robosuite_env(task_name: str, seed: int, *, horizon: int = 400) -> Any
     import numpy as np
     import robosuite as suite
 
+    from robosuite.environments.base import MujocoEnv
+
+    # 1.4 uses the global RNG, while 1.5 also has a per-environment generator.
+    seed_kwargs = {"seed": seed} if "seed" in inspect.signature(MujocoEnv.__init__).parameters else {}
     np.random.seed(seed)
     env = suite.make(
         env_name=task_name,
@@ -590,6 +616,7 @@ def _make_robosuite_env(task_name: str, seed: int, *, horizon: int = 400) -> Any
         control_freq=20,
         horizon=horizon,
         ignore_done=True,
+        **seed_kwargs,
     )
     obs = env.reset()
     return env, obs
@@ -685,12 +712,13 @@ def run_robosuite_rollout(
     *,
     horizon: int = 400,
     online_regen_fn: Callable[[dict[str, Any]], Mapping[str, Any]] | None = None,
+    capture_operations: bool = False,
 ) -> dict[str, Any]:
     """Execute one seeded Robosuite rollout (with optional un-reset online Turn-2 for CaP-X)."""
     t0 = time.monotonic()
     env, obs = _make_robosuite_env(task_name, seed, horizon=horizon)
     try:
-        sdk = RobosuitePolicySDK(env, task_name, max_steps=horizon)
+        sdk = RobosuitePolicySDK(env, task_name, max_steps=horizon, capture_operations=capture_operations)
         sdk.bind_initial_obs(obs)
         ok_exec, err_msg, policy_ret = _execute_source_on_sdk(source, sdk)
         turn1_success = bool(env._check_success())
@@ -749,6 +777,8 @@ def run_robosuite_rollout(
             "final_state": final_st,
             "trace_tail": sdk.trace[-8:],
         }
+        if capture_operations:
+            rec["operation_samples"] = sdk._operation_samples
         rec["attribution"] = attribute_robosuite_failure(rec, task_name)
         return rec
     finally:
@@ -1024,6 +1054,29 @@ def _robo_craft_hypotheses(
     ]
 
 
+def _paired_operation_evidence(task: str, runs: Sequence[Mapping[str, Any]]) -> str:
+    """Align the common operation prefix up to a measured difference or a branch."""
+    if task not in {"Door", "NutAssemblySquare"}:
+        return ""
+    passed = next((r for r in runs if r["success"] and r.get("operation_samples")), None)
+    failed = next((r for r in runs if not r["success"] and r.get("operation_samples")), None)
+    if not passed or not failed:
+        return ""
+    a, b = passed["operation_samples"], failed["operation_samples"]
+    key, resolution = ("hinge", 0.05) if task == "Door" else ("goal_xy_m", 0.06)
+    index = 0
+    for index, (x, y) in enumerate(zip(a, b)):
+        if x["op"] != y["op"]:
+            break
+        if x.get(key) is not None and y.get(key) is not None and abs(x[key] - y[key]) >= resolution:
+            break
+    lines = ["Same-policy development operations (first differing operation/metric or end of common prefix):"]
+    for label, run, samples in (("PASS", passed, a), ("FAIL", failed, b)):
+        window = samples[max(0, index - 1):index + 2]
+        lines.append(f"{label} seed={run['seed']} " + json.dumps(window, separators=(",", ":")))
+    return "\n".join(lines)
+
+
 def _robo_craft_prompt(
     task_name: str,
     prev_src: str,
@@ -1032,6 +1085,7 @@ def _robo_craft_prompt(
     reg_seeds: Sequence[int],
     it: int,
     *,
+    paired_evidence: bool | None = None,
     hypothesis_title: str = "",
     hypothesis_strategy: str = "",
     skill_hints: Sequence[str] = (),
@@ -1074,6 +1128,12 @@ def _robo_craft_prompt(
         if failed_runs
         else []
     )
+    if paired_evidence and first_trace:
+        pair = _paired_operation_evidence(task_name, dev_runs)
+        if pair:
+            first_trace = [pair]
+    if paired_evidence is not None:
+        first_trace = [line[:1400] for line in first_trace]
     skill_block = (
         ["Verified Panda SDK SkillExperience (from earlier verified tasks):", *[f"- {s}" for s in skill_hints], ""]
         if skill_hints

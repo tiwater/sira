@@ -287,3 +287,138 @@ class AuditLedger:
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return entry
+
+
+def summarize_physical_execution_events(
+    trace: Sequence[Mapping[str, Any]],
+    *,
+    max_events: int = 16,
+) -> list[str]:
+    """Extract compact, domain-agnostic physical state & perception transitions across a full MCP trace.
+
+    Surfaces mid-episode causal events that would otherwise be hidden outside `trace[-12:]`:
+      - Grasp acquisition & mid-motion slip (`finger_width_m` collapsing while jaws stay commanded closed)
+      - Unheld object/receptacle displacement across observation calls (e.g. contact pushing an unbraced target)
+      - Cross-query spatial overlap across adjacent observation calls (false-positive category collisions)
+      - Non-OK tool refusals or execution faults anywhere in the episode
+    """
+    events: list[str] = []
+    last_arms: dict[str, dict[str, Any]] = {}
+    last_top_by_qsig: dict[str, tuple[int, dict[str, Any], dict[str, dict[str, Any]]]] = {}
+    recent_obs_batch: list[tuple[int, str, list[dict[str, Any]]]] = []
+    reported_overlaps: set[tuple[str, str]] = set()
+
+    for idx, step in enumerate(trace, start=1):
+        step_no = int(step.get("step") or idx)
+        action = str(step.get("action") or "unknown")
+        state_str = str(step.get("state") or "")
+        args = step.get("arguments") if isinstance(step.get("arguments"), Mapping) else {}
+        tel = step.get("telemetry") if isinstance(step.get("telemetry"), Mapping) else {}
+
+        if state_str not in ("ok", "committed", "completed", "applied") and not state_str.startswith("RECONCILED"):
+            err = str(tel.get("err") or "")
+            events.append(f"Step {step_no} ({action}): state={state_str}" + (f" ({err})" if err else ""))
+
+        arms = tel.get("arms") if isinstance(tel.get("arms"), Mapping) else {}
+        if arms and not step.get("read_only", False):
+            recent_obs_batch.clear()
+        for a_name, cur_a in arms.items():
+            if not isinstance(cur_a, Mapping):
+                continue
+            prev_a = last_arms.get(a_name)
+            cur_g = cur_a.get("g")
+            cur_w = cur_a.get("w")
+            if prev_a is not None and cur_g is not None and cur_w is not None:
+                prev_g = prev_a.get("g")
+                prev_w = prev_a.get("w")
+                if (
+                    prev_g is not None
+                    and prev_w is not None
+                    and float(prev_g) < 0.2
+                    and float(cur_g) < 0.2
+                    and float(prev_w) > 0.0055
+                    and float(cur_w) <= 0.0025
+                ):
+                    events.append(
+                        f"Step {step_no} ({action} arm={a_name}): held object slipped from '{a_name}' "
+                        f"(finger_width {float(prev_w):.4f}m -> {float(cur_w):.4f}m at xy={cur_a.get('xy')} while jaws commanded closed)."
+                    )
+                elif (
+                    (prev_g is None or float(prev_g) >= 0.35)
+                    and float(cur_g) < 0.2
+                    and float(cur_w) <= 0.0025
+                ):
+                    events.append(
+                        f"Step {step_no} ({action} arm={a_name}): empty closure (finger_width={float(cur_w):.4f}m at xy={cur_a.get('xy')})."
+                    )
+            last_arms[a_name] = dict(cur_a)
+
+        objs = tel.get("objects") if isinstance(tel.get("objects"), list) else []
+        if objs:
+            raw_q = args.get("queries")
+            qsig = ",".join(str(x) for x in raw_q) if isinstance(raw_q, Sequence) and not isinstance(raw_q, (str, bytes)) else str(objs[0].get("q") or action)
+            top = objs[0]
+            top_xy = top.get("xy")
+            top_ext = top.get("ext") or [0.0, 0.0]
+            if isinstance(top_xy, list) and len(top_xy) >= 2 and (float(top_ext[0]) >= 0.065 or len(objs) == 1):
+                if qsig in last_top_by_qsig:
+                    prev_step, prev_top, prev_arms = last_top_by_qsig[qsig]
+                    pxy = prev_top["xy"]
+                    shift = math.hypot(float(top_xy[0]) - float(pxy[0]), float(top_xy[1]) - float(pxy[1]))
+                    held_near = False
+                    for pa in list(prev_arms.values()) + list(last_arms.values()):
+                        axy = pa.get("xy")
+                        if (
+                            pa.get("g") is not None
+                            and float(pa["g"]) < 0.25
+                            and pa.get("w") is not None
+                            and float(pa["w"]) > 0.005
+                            and isinstance(axy, list)
+                            and len(axy) >= 2
+                            and (
+                                math.hypot(float(axy[0]) - float(pxy[0]), float(axy[1]) - float(pxy[1])) < 0.16
+                                or math.hypot(float(axy[0]) - float(top_xy[0]), float(axy[1]) - float(top_xy[1])) < 0.16
+                            )
+                        ):
+                            held_near = True
+                            break
+                    # Check if no effector is currently holding it (`cur_g >= 0.5` on nearby arm or all open/away)
+                    currently_braced = any(
+                        last_a.get("g") is not None
+                        and float(last_a["g"]) < 0.25
+                        and last_a.get("w") is not None
+                        and float(last_a["w"]) > 0.005
+                        and isinstance(last_a.get("xy"), list)
+                        and math.hypot(float(last_a["xy"][0]) - float(top_xy[0]), float(last_a["xy"][1]) - float(top_xy[1])) < 0.18
+                        for last_a in last_arms.values()
+                    )
+                    if shift >= 0.045 and not currently_braced and not held_near:
+                        events.append(
+                            f"Step {prev_step}->{step_no}: unbraced '{top.get('q') or qsig}' shifted {shift:.3f}m "
+                            f"({pxy} -> {top_xy}) while not held (contact pushed unstabilized object/receptacle)."
+                        )
+                last_top_by_qsig[qsig] = (step_no, top, {k: dict(v) for k, v in last_arms.items()})
+
+            for b_step, b_qsig, b_objs in recent_obs_batch:
+                if b_qsig == qsig:
+                    continue
+                pair_key = tuple(sorted((b_qsig, qsig)))
+                if pair_key in reported_overlaps:
+                    continue
+                for o1 in b_objs[:3]:
+                    for o2 in objs[:3]:
+                        xy1, xy2 = o1.get("xy"), o2.get("xy")
+                        if isinstance(xy1, list) and isinstance(xy2, list) and math.hypot(xy1[0] - xy2[0], xy1[1] - xy2[1]) < 0.032:
+                            reported_overlaps.add(pair_key)
+                            events.append(
+                                f"Step {b_step}/{step_no}: query [{b_qsig}] at {xy1} (ext={o1.get('ext')}, s={o1.get('s')}) "
+                                f"overlaps query [{qsig}] at {xy2} (ext={o2.get('ext')}, s={o2.get('s')})."
+                            )
+                            break
+                    if pair_key in reported_overlaps:
+                        break
+            recent_obs_batch.append((step_no, qsig, objs))
+            if len(recent_obs_batch) > 4:
+                recent_obs_batch = recent_obs_batch[-4:]
+
+    return events[:max_events]

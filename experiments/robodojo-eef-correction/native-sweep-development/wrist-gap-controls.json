@@ -1,0 +1,133 @@
+{
+  "task": "sweep_blocks",
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "protocol": "Same single-wrist gap question as grasp-review.json, frozen before evaluation, one request per frame. Randomized query order. No retry or replacement for connection timeout.",
+  "evidence": "Recorded simulator images. The initial open gripper has no acquired object, including views with a distant broom visible between fingers. These are pre-acquisition controls. The after views visually show a broom handle between the fingers. Physical grasp stability is unmeasured.",
+  "cases": [
+    {
+      "case": "case-1-initial",
+      "episode": 1,
+      "frame": 0,
+      "lift_m": 0.0,
+      "decision": "target",
+      "seconds": 2.161997341987444,
+      "image_sha256": "fa2f8eb43f15675e2e86df184a13b6e6f700accf406666323ef296e9577bd4c6"
+    },
+    {
+      "case": "case-1-after",
+      "episode": 1,
+      "frame": 55,
+      "lift_m": 0.0,
+      "decision": "target",
+      "seconds": 2.2657694640220143,
+      "image_sha256": "ae9b20bf6db1b8093bdc9294fbaaf56ba56e9bf1cfc53edc17ec72fc97c0f03e"
+    },
+    {
+      "case": "case-2-initial",
+      "episode": 2,
+      "frame": 0,
+      "lift_m": 0.11454415321350098,
+      "decision": "empty",
+      "seconds": 3.103163484018296,
+      "image_sha256": "a4834c3bc3bd4592490c714bcda66d4907151d806a7cea03bcf5ce1a93287ba7"
+    },
+    {
+      "case": "case-2-after",
+      "episode": 2,
+      "frame": 84,
+      "lift_m": 0.11454415321350098,
+      "decision": "target",
+      "seconds": 2.314009605004685,
+      "image_sha256": "c8bbeea07eb488c8086b6b8ca2bf81a2306966a588d4a70b60e42aeaf8c8b9eb"
+    },
+    {
+      "case": "case-3-initial",
+      "episode": 3,
+      "frame": 0,
+      "lift_m": 0.11518299579620361,
+      "decision": "empty",
+      "seconds": 2.376391614001477,
+      "image_sha256": "85eee41d780e4348faf29079d82e918474dfea07384d93fdf0b14cd3e9adf374"
+    },
+    {
+      "case": "case-3-after",
+      "episode": 3,
+      "frame": 70,
+      "lift_m": 0.11518299579620361,
+      "decision": "target",
+      "seconds": 2.6467918579874095,
+      "image_sha256": "ff3d35fa2113f060e8f47ea71523b62addde09f3ac104f4307bd65406aed4500"
+    },
+    {
+      "case": "case-4-initial",
+      "episode": 4,
+      "frame": 0,
+      "lift_m": 0.09105473756790161,
+      "decision": "target",
+      "seconds": 2.557474124012515,
+      "image_sha256": "78880528a063d014bab171b63f629b00f5391fbd4b2b898ee3629e0211874ab1"
+    },
+    {
+      "case": "case-4-after",
+      "episode": 4,
+      "frame": 138,
+      "lift_m": 0.09105473756790161,
+      "decision": "target",
+      "seconds": 2.457095583988121,
+      "image_sha256": "2385075f8d8775b221a9026cc3b7d5063437fd7b0a52dd90862142224c53952d"
+    },
+    {
+      "case": "case-5-initial",
+      "episode": 5,
+      "frame": 0,
+      "lift_m": 0.0048980712890625,
+      "decision": "target",
+      "seconds": 2.311872026999481,
+      "image_sha256": "c4594375111c4bc4a4ac9915ed81e6bfbc566e95ce299ea13273ecd568d5809d"
+    },
+    {
+      "case": "case-5-after",
+      "episode": 5,
+      "frame": 57,
+      "lift_m": 0.0048980712890625,
+      "decision": "target",
+      "seconds": 2.5290237959998194,
+      "image_sha256": "5d2b217e4113693889ed8628bf83a3061e1a90ff2707bdcd5ae83e4464f69a67"
+    },
+    {
+      "case": "case-6-initial",
+      "episode": 6,
+      "frame": 0,
+      "lift_m": 0.10816138982772827,
+      "decision": "transport_timeout",
+      "seconds": null
+    },
+    {
+      "case": "case-6-after",
+      "episode": 6,
+      "frame": 65,
+      "lift_m": 0.10816138982772827,
+      "decision": "target",
+      "seconds": 2.492036501993425,
+      "image_sha256": "439f854f64b6c9af74b86b425ef8be98ff30ec9fb45bf117022a2f0afca43737"
+    },
+    {
+      "case": "case-7-initial",
+      "episode": 7,
+      "frame": 0,
+      "lift_m": 0.0,
+      "decision": "target",
+      "seconds": 2.739830583013827,
+      "image_sha256": "4e15c211751ab3adf36906ba6db9d2d3e230598599a16ec5ddd2993f90e6ecee"
+    },
+    {
+      "case": "case-7-after",
+      "episode": 7,
+      "frame": 31,
+      "lift_m": 0.0,
+      "decision": "target",
+      "seconds": 2.464627687993925,
+      "image_sha256": "f682b4d21334e3b908e8974fda0988af282ab74878bfdb9009dbbfc9c010a09e"
+    }
+  ]
+}

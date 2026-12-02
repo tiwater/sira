@@ -1,0 +1,220 @@
+{
+  "evidence": "TRAX retrospective simulator RGB crop review only; no actuation",
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "tick": 376,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "box": [
+    266.58453369140625,
+    52.80450439453125,
+    402.3506164550781,
+    201.12124633789062
+  ],
+  "items": {
+    "A1": [
+      283.875,
+      71.5
+    ],
+    "A2": [
+      300.75,
+      71.5
+    ],
+    "A3": [
+      317.625,
+      71.5
+    ],
+    "A4": [
+      334.5,
+      71.5
+    ],
+    "A5": [
+      351.375,
+      71.5
+    ],
+    "A6": [
+      368.25,
+      71.5
+    ],
+    "A7": [
+      385.125,
+      71.5
+    ],
+    "B1": [
+      283.875,
+      90.0
+    ],
+    "B2": [
+      300.75,
+      90.0
+    ],
+    "B3": [
+      317.625,
+      90.0
+    ],
+    "B4": [
+      334.5,
+      90.0
+    ],
+    "B5": [
+      351.375,
+      90.0
+    ],
+    "B6": [
+      368.25,
+      90.0
+    ],
+    "B7": [
+      385.125,
+      90.0
+    ],
+    "C1": [
+      283.875,
+      108.5
+    ],
+    "C2": [
+      300.75,
+      108.5
+    ],
+    "C3": [
+      317.625,
+      108.5
+    ],
+    "C4": [
+      334.5,
+      108.5
+    ],
+    "C5": [
+      351.375,
+      108.5
+    ],
+    "C6": [
+      368.25,
+      108.5
+    ],
+    "C7": [
+      385.125,
+      108.5
+    ],
+    "D1": [
+      283.875,
+      127.0
+    ],
+    "D2": [
+      300.75,
+      127.0
+    ],
+    "D3": [
+      317.625,
+      127.0
+    ],
+    "D4": [
+      334.5,
+      127.0
+    ],
+    "D5": [
+      351.375,
+      127.0
+    ],
+    "D6": [
+      368.25,
+      127.0
+    ],
+    "D7": [
+      385.125,
+      127.0
+    ],
+    "E1": [
+      283.875,
+      145.5
+    ],
+    "E2": [
+      300.75,
+      145.5
+    ],
+    "E3": [
+      317.625,
+      145.5
+    ],
+    "E4": [
+      334.5,
+      145.5
+    ],
+    "E5": [
+      351.375,
+      145.5
+    ],
+    "E6": [
+      368.25,
+      145.5
+    ],
+    "E7": [
+      385.125,
+      145.5
+    ],
+    "F1": [
+      283.875,
+      164.0
+    ],
+    "F2": [
+      300.75,
+      164.0
+    ],
+    "F3": [
+      317.625,
+      164.0
+    ],
+    "F4": [
+      334.5,
+      164.0
+    ],
+    "F5": [
+      351.375,
+      164.0
+    ],
+    "F6": [
+      368.25,
+      164.0
+    ],
+    "F7": [
+      385.125,
+      164.0
+    ],
+    "G1": [
+      283.875,
+      182.5
+    ],
+    "G2": [
+      300.75,
+      182.5
+    ],
+    "G3": [
+      317.625,
+      182.5
+    ],
+    "G4": [
+      334.5,
+      182.5
+    ],
+    "G5": [
+      351.375,
+      182.5
+    ],
+    "G6": [
+      368.25,
+      182.5
+    ],
+    "G7": [
+      385.125,
+      182.5
+    ]
+  },
+  "review": {
+    "selected": "E4",
+    "other_bottom_points": [
+      "E3",
+      "E5"
+    ],
+    "justification": "E4 is nearest the center of the exposed interior bottom, away from the walls and front flap. E3 and E5 also appear on the bottom; depth and clearance cannot be verified."
+  },
+  "prompt": "Task: Place all objects into the box with their fronts facing left. This is a crop of the current simulator RGB image. Choose the grid dot nearest the center of the visibly exposed INTERIOR BOTTOM of the box, away from walls and flaps. Return JSON with selected (grid label or null), other_bottom_points (list), and a short visible justification. If no marked dot is on the bottom, select null. This is a retrospective perception check. The camera cannot verify depth or clearance."
+}

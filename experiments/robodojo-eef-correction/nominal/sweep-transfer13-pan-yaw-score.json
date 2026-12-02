@@ -1,0 +1,81 @@
+{
+  "phase_registration": {
+    "episode_id": "0202345e843a4cc9a9bae0454bb6d184",
+    "tick": 300,
+    "reference_sha256": "6b3728e813f8225bcc4bd61138affa86e329554f45ca10e5a3bf29e18da61ce2",
+    "seconds": 3.473238941980526,
+    "status": "admitted",
+    "grasp_yaw_deg": 18.39982239639523,
+    "candidate": {
+      "pixel": [
+        168.3678939958536,
+        212.3890258888935
+      ],
+      "angle_deg": 15,
+      "score": 0.935625210650489,
+      "alternative": 0.7150963117813949
+    },
+    "shift_m": [
+      -0.2534962385206153,
+      -0.06715534500820648,
+      0.0
+    ],
+    "changed_arm": "left",
+    "apex": 27,
+    "close": 128,
+    "restore": 200,
+    "max_center_error_m": 0.0003120354844069737,
+    "max_axis_error_deg": 0.45606942253827004,
+    "peer_gap": 0.10785764455795288,
+    "registered_actions_sha256": "09ad947712b5e7d2b59039f871b018734efc223b1dde17cdcbdfdf806157d63b"
+  },
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": true,
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "sweep_blocks",
+  "layout": 13,
+  "episode_id": "0202345e843a4cc9a9bae0454bb6d184",
+  "mode": "registered_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": {
+    "candidate": {
+      "pixel": [
+        286.06438953560314,
+        198.76577726350524
+      ],
+      "angle_deg": 342,
+      "score": 0.8913196894848271,
+      "alternative": 0.0
+    },
+    "shift_m": [
+      0.08855207596950056,
+      0.1553215133382754,
+      0.0
+    ],
+    "changed_arm": "left",
+    "apex": 28,
+    "close": 51,
+    "restore": 180,
+    "max_center_error_m": 0.000192398560630093,
+    "max_axis_error_deg": 0.28575753226510325,
+    "planning_seconds": 3.362315011967439,
+    "reference_sha256": "bc36927e813c7e850b32344df49937cec6b1b68030f25f41bebf094434455e1d",
+    "registered_actions_sha256": "902d382d19553ddc9a2dadcd97512fdd2f06db99c1eefc3b5dd4dfc4f854b1bc"
+  },
+  "model_calls": 0,
+  "native_ticks": 1000,
+  "active_skill_ticks": 1000,
+  "stationary_ticks": 0,
+  "disposition": "terminal",
+  "wall_seconds": 165.48271066503366,
+  "native_horizon": 1000,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

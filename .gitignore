@@ -16,9 +16,5 @@ dist/
 .beads-credential-key
 .beads/proxieddb/
 
-# Exported third-party Gazebo binary meshes/textures (re-generated via `craft gazebo-export`)
-sim/gazebo/models/*/meshes/
-sim/gazebo/models/*/textures/
-
 # Live local TRAX runtime workspace (Git-versioned knowledge/, SQLite runtime/, JSONL traces/)
 /workspace/

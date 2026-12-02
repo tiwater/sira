@@ -1,0 +1,45 @@
+{
+  "target_m": [
+    -0.32473897208163816,
+    -0.09545847643437912,
+    0.7741458449601232
+  ],
+  "rotation_rad": 2.4988654079309245,
+  "length_ratio": 0.7538497041968771,
+  "source_episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "candidates": [
+    {
+      "arm": "left",
+      "polarity": 1,
+      "commands": 210,
+      "open_transfer": 169
+    },
+    {
+      "arm": "left",
+      "polarity": -1,
+      "commands": 147,
+      "open_transfer": 106
+    },
+    {
+      "arm": "right",
+      "polarity": 1,
+      "refusals": [
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": -1,
+      "refusals": [
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    }
+  ],
+  "selected_arm": "left",
+  "selected_polarity": -1,
+  "commands": 147
+}

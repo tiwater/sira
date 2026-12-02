@@ -1,0 +1,22 @@
+{
+  "task": "sweep_blocks",
+  "layout": 10,
+  "scope": "Fresh synchronized native development replays of a single frozen skill. Compare timing preservation after the Pack result. No online model calls or policy access to object contacts.",
+  "skill": "sweep-staged-finish.npz",
+  "skill_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "layout_sha256": "b72372c607789d99c6cf9cfddfe3d41c9f99f62a8a26764b053880a15340c093",
+  "selectors": [
+    "dense",
+    "esi-v2",
+    "esi-v2-free-motion"
+  ],
+  "native_limit": 1000,
+  "primary": [
+    "Native success and score",
+    "Active commands",
+    "Right-hand broom contact during demonstrated closed working interval",
+    "Left-hand dustpan contact during the same interval",
+    "Terminal visible cube retention"
+  ],
+  "old_dense": "sweep-staged-finish-score.json"
+}

@@ -1,0 +1,131 @@
+{
+  "evidence": "development simulator workflow smoke test",
+  "incumbent_checks": [
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0027498883549118254,
+          "max_relative_speed": 1.8596586681649852e-06
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.00389934531358601,
+          "max_relative_speed": 4.229856808811479e-06
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.006586478544203553,
+          "max_relative_speed": 7.677271340780667e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0018083269303291185,
+          "max_relative_speed": 4.0692677576789445e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0039030176562109414,
+          "max_relative_speed": 3.39102264032088e-05
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0027467446539684967,
+          "max_relative_speed": 2.3058483414274114e-05
+        },
+        {
+          "max_error_m": 0.0027175338936487785,
+          "max_relative_speed": 0.0045638901988555745
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0038960312196397243,
+          "max_relative_speed": 8.362743248884616e-05
+        },
+        {
+          "max_error_m": 0.004512375063973239,
+          "max_relative_speed": 0.00640898778725049
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.006653111656588388,
+          "max_relative_speed": 0.0010865171855252325
+        },
+        {
+          "max_error_m": 0.012322282629621211,
+          "max_relative_speed": 0.05252070903019129
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0019294628934657836,
+          "max_relative_speed": 0.0010111501666762695
+        },
+        {
+          "max_error_m": 0.002261705565634314,
+          "max_relative_speed": 0.02383533068073609
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "segments": [
+        {
+          "max_error_m": 0.0038854787732020566,
+          "max_relative_speed": 0.000879689339284849
+        },
+        {
+          "max_error_m": 0.005894878608273926,
+          "max_relative_speed": 0.015464227283560344
+        }
+      ]
+    }
+  ],
+  "arm": "carbon",
+  "incumbent": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "policy": {
+    "kp": 120,
+    "kd": 26,
+    "ki": 0,
+    "feedforward": 1.01
+  },
+  "calls": [],
+  "selection": "incumbent_after_error",
+  "error": "agy_cli exceeded its generation deadline"
+}

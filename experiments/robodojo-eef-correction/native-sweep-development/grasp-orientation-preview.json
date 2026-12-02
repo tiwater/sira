@@ -1,0 +1,131 @@
+{
+  "evidence_source": "recorded demonstrations and native reset RGB",
+  "measure": "Geodesic orientation error relative to recorded commanded left wrist at first closure. Episode 0 is the source.",
+  "rows": [
+    {
+      "episode": 0,
+      "case": "sweep_blocks.hdf5",
+      "closure_tick": 70,
+      "source_orientation_error_deg": 0.0,
+      "yaw_orientation_error_deg": 0.0,
+      "estimated_yaw_deg": 0.0
+    },
+    {
+      "episode": 1,
+      "case": "sweep-transfer.hdf5",
+      "closure_tick": 55,
+      "source_orientation_error_deg": 46.61440905405663,
+      "yaw_orientation_error_deg": 24.432073172698626,
+      "estimated_yaw_deg": -56.47664225404762
+    },
+    {
+      "episode": 2,
+      "case": "sweep-transfer2.hdf5",
+      "closure_tick": 55,
+      "source_orientation_error_deg": 97.84942742341391,
+      "yaw_orientation_error_deg": 21.518288420402786,
+      "estimated_yaw_deg": -100.60154877566823
+    },
+    {
+      "episode": 3,
+      "case": "episode_0000003.hdf5",
+      "closure_tick": 49,
+      "source_orientation_error_deg": 47.05216177170695,
+      "yaw_orientation_error_deg": 114.97364331624952,
+      "estimated_yaw_deg": -158.14491051476892
+    },
+    {
+      "episode": 4,
+      "case": "episode_0000004.hdf5",
+      "closure_tick": 58,
+      "source_orientation_error_deg": 12.65877810533518,
+      "yaw_orientation_error_deg": 7.249402062450058,
+      "estimated_yaw_deg": -16.718254973581246
+    },
+    {
+      "episode": 5,
+      "case": "episode_0000005.hdf5",
+      "closure_tick": 46,
+      "source_orientation_error_deg": 48.53841928780638,
+      "yaw_orientation_error_deg": 11.270525177894196,
+      "estimated_yaw_deg": -52.63048973887089
+    },
+    {
+      "episode": 6,
+      "case": "episode_0000006.hdf5",
+      "closure_tick": 43,
+      "source_orientation_error_deg": 71.35633742305642,
+      "yaw_orientation_error_deg": 22.018808585349817,
+      "estimated_yaw_deg": -76.90953193114211
+    },
+    {
+      "episode": 7,
+      "case": "episode_0000007.hdf5",
+      "closure_tick": 31,
+      "source_orientation_error_deg": 30.782755796743555,
+      "yaw_orientation_error_deg": 19.416429417403293,
+      "estimated_yaw_deg": -42.49195941680708
+    },
+    {
+      "episode": 8,
+      "case": "episode_0000008.hdf5",
+      "closure_tick": 71,
+      "source_orientation_error_deg": 39.38772450131664,
+      "yaw_orientation_error_deg": 14.620166737484764,
+      "estimated_yaw_deg": -47.499431871892945
+    },
+    {
+      "episode": 9,
+      "case": "episode_0000009.hdf5",
+      "closure_tick": 49,
+      "source_orientation_error_deg": 75.08389639346959,
+      "yaw_orientation_error_deg": 26.974676238767753,
+      "estimated_yaw_deg": -99.86124840612334
+    },
+    {
+      "episode": 10,
+      "case": "episode_0000010.hdf5",
+      "closure_tick": 56,
+      "source_orientation_error_deg": 29.05328704414939,
+      "yaw_orientation_error_deg": 27.67883245681403,
+      "estimated_yaw_deg": -37.24332247750391
+    },
+    {
+      "episode": 11,
+      "case": "episode_0000011.hdf5",
+      "closure_tick": 51,
+      "source_orientation_error_deg": 84.15259021553327,
+      "yaw_orientation_error_deg": 27.92751927856124,
+      "estimated_yaw_deg": -97.43817803826867
+    },
+    {
+      "episode": 12,
+      "case": "episode_0000012.hdf5",
+      "closure_tick": 41,
+      "source_orientation_error_deg": 49.61701989779381,
+      "yaw_orientation_error_deg": 33.728355612442364,
+      "estimated_yaw_deg": -75.04245039092234
+    }
+  ],
+  "native_proposal": {
+    "arm": "left",
+    "close_frame": 70,
+    "restore_frame": 155,
+    "candidate": {
+      "score": 0.8621867299079895,
+      "pixel": [
+        239,
+        258
+      ],
+      "angle": 345
+    },
+    "proposed_shift_m": [
+      -0.09846166929175772,
+      -0.01701675239469988,
+      0.0
+    ],
+    "height_source": "training_closure_proxy",
+    "planar_yaw_rad": -0.2791183083060925,
+    "orientation_source": "training_plane_and_rgb_template"
+  }
+}

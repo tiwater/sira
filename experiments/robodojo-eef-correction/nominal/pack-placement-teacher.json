@@ -1,0 +1,57 @@
+{
+  "evidence": "TRAX offline Codex CLI review of a marked simulator RGB; no native pose truth or actuation",
+  "episode": "ff59aacf929c421bb4e86a21783f974f",
+  "tick": 324,
+  "items": [
+    {
+      "label": "A",
+      "xy": [
+        437,
+        237
+      ],
+      "visible_edge_distance_px": 10.984498977661133
+    },
+    {
+      "label": "B",
+      "xy": [
+        471,
+        213
+      ],
+      "visible_edge_distance_px": 14.984498977661133
+    },
+    {
+      "label": "C",
+      "xy": [
+        526,
+        143
+      ],
+      "visible_edge_distance_px": 23.99379539489746
+    },
+    {
+      "label": "D",
+      "xy": [
+        504,
+        192
+      ],
+      "visible_edge_distance_px": 13.999998092651367
+    }
+  ],
+  "prompt": "Task instruction: Place all the objects into the box with their front sides facing left. Inspect the marked simulator camera image. For each letter identify the visible surface under its magenta circle as inside_floor, inside_wall, outer_flap, outside, or unclear. Select a single letter on the visible interior bottom that could guide a placement attempt, or null if ambiguous. This is a retrospective perception label only. Do not infer pose, fit, force or clearance. Return JSON with keys surface_by_letter, selected and evidence.",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "review": {
+    "surface_by_letter": {
+      "A": "outside",
+      "B": "inside_floor",
+      "C": "outer_flap",
+      "D": "inside_wall"
+    },
+    "selected": "B",
+    "evidence": {
+      "A": "Circle lies on the exterior-facing front panel.",
+      "B": "Circle lies on the visible interior bottom.",
+      "C": "Circle lies on the flap extending outward above the opening.",
+      "D": "Circle lies on an interior vertical wall."
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "source": "episode_0000004 simulator demonstration frames 715,899 and layout-11 native terminal",
+  "crops": [
+    [
+      260,
+      140,
+      430,
+      270
+    ],
+    [
+      260,
+      140,
+      430,
+      270
+    ],
+    [
+      230,
+      125,
+      430,
+      275
+    ]
+  ],
+  "input_sha256": [
+    "b26641949eab39064793a92ab0fa41e16e00e7083c032c241741d0d00424dea0",
+    "cb353c573ad3dbce014ecd5979f7b896a190275abb0b20d1c22c3ccff782debd",
+    "fc9155742e553d642ac782ff3011fe392a767553afcbf18ffaa009b20b8066f6"
+  ],
+  "prompt": "Images 1 and 2 show the same simulated carton before and after placing a shoe. Image 3 shows a second carton before shoe placement. Describe what changes visibly between 1 and 2, especially shoe orientation and overlap with previously placed items. Return JSON with rows (one per image, each with front_left,front_right,rear_left,rear_right [x,y] of the carton body rim excluding flaps; toe and nearest toe-side eyelet-pair midpoint under keys toe and eyelets if shoe is inside, null otherwise; visible_items and evidence), and transfer_limits. Use normalized 0..1000 coordinates within each image. Return null for hidden landmarks. Describe overlap only in the image plane, avoid hidden support/contact claims.",
+  "model": "gpt-6-astra",
+  "review": {
+    "rows": [
+      {
+        "image": 1,
+        "front_left": [
+          231,
+          773
+        ],
+        "front_right": [
+          850,
+          817
+        ],
+        "rear_left": null,
+        "rear_right": [
+          813,
+          258
+        ],
+        "toe": null,
+        "eyelets": null,
+        "visible_items": [
+          "Orange-handled hammer",
+          "Long white brush",
+          "Silver-and-black toy vehicle",
+          "Robot gripper above the carton"
+        ],
+        "evidence": "No shoe is visible inside. The brush lies across the rear portion, the hammer runs roughly left to right below it, and the toy vehicle is near the front wall. The gripper obscures the rear-left body-rim corner."
+      },
+      {
+        "image": 2,
+        "front_left": [
+          231,
+          773
+        ],
+        "front_right": [
+          850,
+          817
+        ],
+        "rear_left": [
+          271,
+          235
+        ],
+        "rear_right": [
+          813,
+          258
+        ],
+        "toe": [
+          290,
+          523
+        ],
+        "eyelets": [
+          464,
+          465
+        ],
+        "visible_items": [
+          "White shoe with three black side stripes and a dark sole",
+          "Partly visible hammer head",
+          "Partly visible silver-and-black toy vehicle",
+          "Small exposed portions of the brush"
+        ],
+        "evidence": "A shoe now spans the carton approximately left to right, with its toe toward image-left and heel toward image-right. Its striped outer side faces the viewer, and its dark sole runs along the lower silhouette. In the image plane, the shoe obscures most of the brush and hammer handle; part of the hammer head remains visible below the toe. The toy vehicle remains visible in front of the shoe, with its lower portion hidden by the carton front wall. The robot gripper is no longer visible. Shoe landmarks are approximate because of blur."
+      },
+      {
+        "image": 3,
+        "front_left": [
+          219,
+          745
+        ],
+        "front_right": [
+          741,
+          797
+        ],
+        "rear_left": [
+          285,
+          290
+        ],
+        "rear_right": [
+          740,
+          327
+        ],
+        "toe": null,
+        "eyelets": null,
+        "visible_items": [
+          "Black toy pickup truck",
+          "Hammer with a brown handle",
+          "Long white brush",
+          "Partial gray-and-white object outside the carton at right"
+        ],
+        "evidence": "No shoe is visible inside. The truck occupies the rear portion. The hammer crosses diagonally in front of it, overlapping the truck's lower silhouette in the image plane. The white brush crosses the foreground below the hammer."
+      }
+    ],
+    "transfer_limits": [
+      "Coordinates are approximate normalized image positions; carton landmarks exclude the open flaps.",
+      "Images 1 and 2 establish the visible placement change, but do not establish hidden support, contact, or movement of obscured items.",
+      "Image 3 has different framing, carton geometry, and item arrangement. The shoe coordinates and exact occlusion pattern cannot be transferred directly.",
+      "A left-pointing toe and right-pointing heel can serve as an orientation reference for image 3, but its eventual shoe landmarks and overlaps are unobserved."
+    ]
+  }
+}

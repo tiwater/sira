@@ -1,0 +1,47 @@
+{
+  "evidence": "Offline development. Start from a supported closure pose; trace the recorded donor tip heights backward to the open pregrasp and forward through a 30 mm lift, with a fixed feasible wrist attitude. Connect the measured home pose to the open pregrasp via the existing raised bridge. Every solved joint segment is screened for self-collision. Scene clearance, finger contact and object lift remain unverified.",
+  "rows": [
+    {
+      "donor": "episode_0000002.hdf5",
+      "side": "right",
+      "swap": false,
+      "begin": 523,
+      "close": 553,
+      "end": 564,
+      "approach_lift_supported": true,
+      "open_bridge": 109,
+      "total_commands": 150,
+      "min_open_transfer_tip_z": 0.8449172851695135
+    },
+    {
+      "donor": "episode_0000002.hdf5",
+      "side": "right",
+      "swap": true,
+      "begin": 523,
+      "close": 553,
+      "end": 564,
+      "approach_lift_supported": true,
+      "open_bridge": 164,
+      "total_commands": 205,
+      "min_open_transfer_tip_z": 0.8449172856141277
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "side": "right",
+      "swap": false,
+      "begin": 553,
+      "close": 569,
+      "end": 584,
+      "refusal": "Vertical transfer at donor frame 559"
+    },
+    {
+      "donor": "episode_0000008.hdf5",
+      "side": "right",
+      "swap": true,
+      "begin": 553,
+      "close": 569,
+      "end": 584,
+      "refusal": "Vertical transfer at donor frame 559"
+    }
+  ]
+}

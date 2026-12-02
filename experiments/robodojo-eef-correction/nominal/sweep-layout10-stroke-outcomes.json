@@ -1,0 +1,253 @@
+{
+  "episode": "18ecfc776a774bad80e7b64127c85f86",
+  "evidence": "Retrospective simulator RGB. Tick 700 selected after inspecting footage for a clear view between passes. Workspace crop and color exemplars from manually annotated reset are for measurement only. Centers are connected components of reset-matched Lab colors. Same-color correspondence minimizes total image travel independently per interval and does not establish identity under occlusion. No controller receives these labels.",
+  "rows": [
+    {
+      "tick": 0,
+      "centers_px": {
+        "cyan": [
+          [
+            447.9,
+            230.5
+          ],
+          [
+            390.6,
+            235.0
+          ]
+        ],
+        "pink": [
+          [
+            452.6,
+            197.9
+          ]
+        ],
+        "yellow": [
+          [
+            467.2,
+            188.8
+          ],
+          [
+            407.5,
+            196.1
+          ]
+        ]
+      }
+    },
+    {
+      "tick": 700,
+      "centers_px": {
+        "cyan": [
+          [
+            448.0,
+            229.9
+          ],
+          [
+            355.7,
+            233.4
+          ]
+        ],
+        "pink": [
+          [
+            452.4,
+            197.8
+          ]
+        ],
+        "yellow": [
+          [
+            467.2,
+            188.9
+          ],
+          [
+            407.9,
+            195.7
+          ]
+        ]
+      }
+    },
+    {
+      "tick": 1000,
+      "centers_px": {
+        "cyan": [
+          [
+            342.1,
+            224.3
+          ],
+          [
+            353.5,
+            233.0
+          ]
+        ],
+        "pink": [
+          [
+            416.1,
+            197.5
+          ]
+        ],
+        "yellow": [
+          [
+            467.2,
+            188.8
+          ],
+          [
+            404.2,
+            195.8
+          ]
+        ]
+      }
+    }
+  ],
+  "intervals": [
+    {
+      "start_tick": 0,
+      "end_tick": 700,
+      "motions": {
+        "cyan": [
+          {
+            "start_px": [
+              447.9,
+              230.5
+            ],
+            "end_px": [
+              448.0,
+              229.9
+            ],
+            "travel_px": 0.6
+          },
+          {
+            "start_px": [
+              390.6,
+              235.0
+            ],
+            "end_px": [
+              355.7,
+              233.4
+            ],
+            "travel_px": 34.9
+          }
+        ],
+        "pink": [
+          {
+            "start_px": [
+              452.6,
+              197.9
+            ],
+            "end_px": [
+              452.4,
+              197.8
+            ],
+            "travel_px": 0.2
+          }
+        ],
+        "yellow": [
+          {
+            "start_px": [
+              467.2,
+              188.8
+            ],
+            "end_px": [
+              467.2,
+              188.9
+            ],
+            "travel_px": 0.1
+          },
+          {
+            "start_px": [
+              407.5,
+              196.1
+            ],
+            "end_px": [
+              407.9,
+              195.7
+            ],
+            "travel_px": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "start_tick": 700,
+      "end_tick": 1000,
+      "motions": {
+        "cyan": [
+          {
+            "start_px": [
+              448.0,
+              229.9
+            ],
+            "end_px": [
+              342.1,
+              224.3
+            ],
+            "travel_px": 106.0
+          },
+          {
+            "start_px": [
+              355.7,
+              233.4
+            ],
+            "end_px": [
+              353.5,
+              233.0
+            ],
+            "travel_px": 2.2
+          }
+        ],
+        "pink": [
+          {
+            "start_px": [
+              452.4,
+              197.8
+            ],
+            "end_px": [
+              416.1,
+              197.5
+            ],
+            "travel_px": 36.3
+          }
+        ],
+        "yellow": [
+          {
+            "start_px": [
+              467.2,
+              188.9
+            ],
+            "end_px": [
+              467.2,
+              188.8
+            ],
+            "travel_px": 0.1
+          },
+          {
+            "start_px": [
+              407.9,
+              195.7
+            ],
+            "end_px": [
+              404.2,
+              195.8
+            ],
+            "travel_px": 3.7
+          }
+        ]
+      }
+    }
+  ],
+  "visibility_screen": {
+    "start_tick": 600,
+    "end_tick": 800,
+    "stride": 2,
+    "total_frames": 101,
+    "frames_matching_reset_color_counts": 12,
+    "matching_ranges_inclusive": [
+      [
+        692,
+        706
+      ],
+      [
+        744,
+        750
+      ]
+    ],
+    "criterion": "Retrospective color component counts equal reset counts per color. A count match alone does not verify instance identity or grip/contact."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "evidence": "simulator",
+  "task": "sweep_blocks",
+  "comparison_scope": "published ESI task aggregate versus local ACT + frozen TRAX on the 20 manifest layouts",
+  "esi": {
+    "reference_file": "esi-sweep-reference.json",
+    "episodes": 20,
+    "successes": 2,
+    "success_rate_percent": 10.0,
+    "score_out_of_100": 10.0
+  },
+  "act_plus_trax": {
+    "episodes": 20,
+    "successes": 0,
+    "success_rate_percent": 0,
+    "score_out_of_100": 0.0,
+    "splits": {
+      "standard": {
+        "source_file": "sweep20.json",
+        "episodes": 10,
+        "successes": 0,
+        "success_rate_percent": 0,
+        "score_out_of_100": 0.0
+      },
+      "random": {
+        "source_file": "random-repeat.json",
+        "episodes": 10,
+        "successes": 0,
+        "success_rate_percent": 0,
+        "score_out_of_100": 0.0
+      }
+    },
+    "policy_counters": {
+      "standard": {
+        "last_logged_calls": 10000,
+        "last_logged_changed_proposals": 4,
+        "all_episodes_logged_at_budget": true
+      },
+      "random": {
+        "last_logged_calls": 10000,
+        "last_logged_changed_proposals": 78,
+        "all_episodes_logged_at_budget": true
+      }
+    }
+  },
+  "difference_trax_minus_esi": {
+    "success_rate_percentage_points": -10.0,
+    "score_points": -10.0
+  },
+  "random_recovery_overlap": {
+    "original_scored_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "different_native_outcomes_or_scores": [],
+    "included_source": "entire backup random split"
+  }
+}

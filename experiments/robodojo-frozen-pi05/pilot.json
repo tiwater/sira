@@ -1,0 +1,59 @@
+{
+  "evidence": "simulator experiment preparation",
+  "episodes_completed": 0,
+  "task": "imitate_sorting_sequence",
+  "split": "standard",
+  "layout": 0,
+  "layout_sha256": "3f49325bc7198569671b2e6a478460d9ea3a323edb38a5da4da389c7a29b2f27",
+  "esi_commit": "bc29d46f38378eb5058aeab40397f5a44c494eb2",
+  "robodojo_commit": "08b7ee46034c3d0c8a389b2b7bfc138f4d55ee4d",
+  "xpolicylab_commit": "bb9a0b5f5136a74503b679af830bfd0a3a837d5c",
+  "dataset": "RoboDojo-Benchmark/RoboDojo",
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "checkpoint_prefix": "ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999",
+  "checkpoint_identity_algorithm": "ESI pi05_server.checkpoint.checkpoint_identity",
+  "checkpoint_sha256": "d15fb8bd1d29cb30b69f01b71c66596cb0293c1a8a94111b343c1580dd3e3e5b",
+  "inference_files": 17,
+  "inference_bytes": 12440991976,
+  "esi_recipe": "configs/eval/baseline.json",
+  "policy_input": "task_only",
+  "student_downsampling": "off",
+  "teacher": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "native_success": null,
+  "checkpoint_restore_test": {
+    "host": "Google Colab L4",
+    "available_mib_before_test": 22564,
+    "checkpoint_identity_verified_on_host": true,
+    "jax": "0.11.1",
+    "orbax_checkpoint": "0.12.8",
+    "gpu_arrays": 51,
+    "gpu_array_bytes": 13413735488,
+    "policy_forward_passes": 0,
+    "native_episodes": 0
+  },
+  "recorded_observation_forward_test": {
+    "source": "previous native Sweep Blocks development episode, initial observation",
+    "checkpoint_sha256": "d15fb8bd1d29cb30b69f01b71c66596cb0293c1a8a94111b343c1580dd3e3e5b",
+    "host": "Google Colab L4",
+    "action_shape": [
+      50,
+      14
+    ],
+    "all_finite": true,
+    "first_forward_seconds": 44.82275547500001,
+    "executed_steps": 0
+  },
+  "trax_live_integration_attempt": {
+    "evidence": "native simulator",
+    "task": "imitate_sorting_sequence",
+    "checkpoint_sha256": "d15fb8bd1d29cb30b69f01b71c66596cb0293c1a8a94111b343c1580dd3e3e5b",
+    "initial_state_hash": "1a64a7ab1894d492080eda4c5ba8b7f9d1b36eea918d9f11eff7bb88f37ced4c",
+    "teacher": "gpt-6-astra",
+    "effort": "medium",
+    "acknowledged_decisions": 2,
+    "acknowledged_steps": 30,
+    "outcome": "controller stopped before dispatch of third draft due to argument envelope mismatch",
+    "native_terminal_result": null
+  }
+}

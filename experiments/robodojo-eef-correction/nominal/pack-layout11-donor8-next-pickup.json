@@ -1,0 +1,77 @@
+{
+  "source": "episode_0000008.hdf5",
+  "source_item": "toothbrush",
+  "training_occupied_frame": 87,
+  "training_cleared_frame": 200,
+  "source_closure": 129,
+  "pixel": [
+    480.3851287898598,
+    237.04082434868837
+  ],
+  "rows": [
+    {
+      "episode_id": "50432f6e154649f988503bea95eb7ca0",
+      "tick": 87,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8449326525194664,
+      "cleared_distance": 0.1993942760796324,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "50432f6e154649f988503bea95eb7ca0",
+      "tick": 100,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8493014911623964,
+      "cleared_distance": 0.1948888211299107,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "50432f6e154649f988503bea95eb7ca0",
+      "tick": 150,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.9014123886247278,
+      "cleared_distance": 0.13296486628144516,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "50432f6e154649f988503bea95eb7ca0",
+      "tick": 200,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8473819556565261,
+      "cleared_distance": 0.19049887013678765,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "d62b954616f645338570a0a2d3735018",
+      "tick": 87,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8459332246405769,
+      "cleared_distance": 0.20338465713380058,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "d62b954616f645338570a0a2d3735018",
+      "tick": 100,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8476552449839633,
+      "cleared_distance": 0.19532238967718907,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "d62b954616f645338570a0a2d3735018",
+      "tick": 150,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.8952685506946361,
+      "cleared_distance": 0.14099304474569066,
+      "compared_pixels": 638
+    },
+    {
+      "episode_id": "d62b954616f645338570a0a2d3735018",
+      "tick": 200,
+      "state": "resembles_cleared",
+      "occupied_distance": 0.849326387873518,
+      "cleared_distance": 0.1931448145050777,
+      "compared_pixels": 638
+    }
+  ]
+}

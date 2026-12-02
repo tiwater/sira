@@ -1,0 +1,40 @@
+{
+  "evidence": "Recorded simulator state, image-selected floor region and training insertion apex. Held wrist attitude, left arm only, no actuation. Position and robot self-clearance alone do not verify held-object or environment clearance.",
+  "episode": "ff59aacf929c421bb4e86a21783f974f",
+  "tick": 324,
+  "waypoints": [
+    [
+      -0.25255926523189653,
+      -0.27817464350584153,
+      0.8019459564472129
+    ],
+    [
+      -0.25255926523189653,
+      -0.27817464350584153,
+      0.9679643989253051
+    ],
+    [
+      0.2971973888712248,
+      -0.08042780378198722,
+      0.9679643989253051
+    ],
+    [
+      0.2971973888712248,
+      -0.08042780378198722,
+      0.8434468335394367
+    ]
+  ],
+  "checked_steps": 81,
+  "stop": {
+    "leg": "traverse",
+    "target": [
+      0.05036787070247645,
+      -0.16921209916820754,
+      0.9679643989253051
+    ],
+    "reason": "unresolved pose",
+    "position_error_m": 0.00303235574312385,
+    "angular_error_rad": 0.0656147303190823,
+    "links": null
+  }
+}

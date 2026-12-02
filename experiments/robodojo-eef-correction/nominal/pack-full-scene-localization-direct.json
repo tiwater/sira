@@ -1,0 +1,63 @@
+{
+  "prompt": "Inspect each independent simulator RGB image. Locate the hammer. For EACH image in order return a JSON array element with bbox [left,top,right,bottom] tightly enclosing the hammer, head [x,y] at the junction of the metal hammer head and handle, handle_end [x,y] at the opposite free end, and confidence clear or unclear. Use independent 0..1000 coordinates for each image. Use null for any occluded or ambiguous feature. Return only the JSON array.",
+  "image_sha256": [
+    "0248bd3098f67b09179d18bc1db50c410e38e41c97be005470dc63dd5c09521a",
+    "be8e3b883bfeb4be6f18de0ca9d78b1fe0c629013c941e75319952a8b66e90af",
+    "ecaec5440dcd6ebd4b3c445428ec62e736ca6099795ea803e08150f88fc8e51a"
+  ],
+  "model": "gpt-6-astra",
+  "batch_seconds": 18.32130036200033,
+  "review": [
+    {
+      "bbox": [
+        289,
+        415,
+        348,
+        560
+      ],
+      "head": [
+        319,
+        539
+      ],
+      "handle_end": [
+        317,
+        423
+      ],
+      "confidence": "clear"
+    },
+    {
+      "bbox": [
+        172,
+        423,
+        281,
+        523
+      ],
+      "head": [
+        188,
+        495
+      ],
+      "handle_end": [
+        274,
+        431
+      ],
+      "confidence": "clear"
+    },
+    {
+      "bbox": [
+        745,
+        381,
+        855,
+        492
+      ],
+      "head": [
+        837,
+        466
+      ],
+      "handle_end": [
+        752,
+        390
+      ],
+      "confidence": "clear"
+    }
+  ]
+}

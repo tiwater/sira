@@ -1,0 +1,69 @@
+{
+  "layout": 11,
+  "skill_sha256": "b0dad924888641f868b6219ca12482ec5c1f6f32be95fcc04eb3bfe952c00d19",
+  "motion_config": {
+    "template_radius": 10,
+    "minimum_match": 0.82,
+    "minimum_peak_margin": 0.035,
+    "stationary_correlation": 0.94,
+    "radius": 96,
+    "agreement_px": 6,
+    "minimum_separation_px": 25,
+    "motion_threshold_px": 8,
+    "persistence": 3
+  },
+  "finish_at_rest": true,
+  "phases": [
+    {
+      "reference_tick": 603,
+      "review_interval": [
+        604,
+        728
+      ],
+      "centers": [
+        [
+          277,
+          248
+        ],
+        [
+          381,
+          248
+        ],
+        [
+          284,
+          175
+        ],
+        [
+          374,
+          176
+        ]
+      ]
+    },
+    {
+      "reference_tick": 876,
+      "review_interval": [
+        877,
+        1039
+      ],
+      "centers": [
+        [
+          277,
+          248
+        ],
+        [
+          381,
+          248
+        ],
+        [
+          284,
+          176
+        ],
+        [
+          374,
+          176
+        ]
+      ]
+    }
+  ],
+  "scope": "Fresh simulator development replay. Register patch appearances at the last state before each carry from previously reviewed image locations. Withhold on persistent corroborated displacement or unresolved registration at the final pre-opening decision. Evaluate whether normal deposits and terminal score are preserved."
+}

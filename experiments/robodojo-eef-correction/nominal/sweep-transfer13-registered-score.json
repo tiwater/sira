@@ -1,0 +1,30 @@
+{
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "sweep_blocks",
+  "layout": 13,
+  "episode_id": "dbe45561e4204759945020923e85ec06",
+  "mode": "registered_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": {
+    "status": "abstained",
+    "reason": "Unresolved tool shape (score 0.497, separated alternative 0.493)"
+  },
+  "model_calls": 0,
+  "native_ticks": 0,
+  "active_skill_ticks": 0,
+  "stationary_ticks": 0,
+  "disposition": "unresolved_contact_registration",
+  "wall_seconds": 0.20546132599702105,
+  "native_horizon": 1000,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

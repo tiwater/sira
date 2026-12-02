@@ -1,0 +1,8 @@
+{
+  "evidence": "Development simulator executor ablation. Freeze all 255 executed commands from the successful yaw-registered handover. On a fresh reset use ESI joint_fk_rdp_significant_gripper_v2, the original lookahead and gripper epsilon 0.005. Compare cameras at corresponding source progress against dense execution. End at prefix exhaustion. An incomplete native episode has no full-task score.",
+  "layout": 14,
+  "task": "sweep_blocks",
+  "source_episode": "7e989e703566400dabdd6a455c5057cb",
+  "artifact_sha256": "b2fb0b50b46be6ccfd89a8e850d93cbf35b178d6ec452ea362b6b76f115a719b",
+  "criterion": "Broom held in donor after lift (source tick 100) and retained by receiver after donor withdrawal (source tick 250). Record native ticks, source frames, and selector overhead."
+}

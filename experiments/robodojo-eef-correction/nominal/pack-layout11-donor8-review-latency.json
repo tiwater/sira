@@ -1,0 +1,47 @@
+{
+  "evidence": "Local CPU repeated recorded reset, same image each time, concurrently with simulator. Times exclude image retrieval and actuation. Import and initial detector construction measured separately. Four timings cannot estimate a production tail.",
+  "episode_id": "50432f6e154649f988503bea95eb7ca0",
+  "import_and_detector_load_seconds": 2.9870696959551424,
+  "rows": [
+    {
+      "pass_number": 1,
+      "total_seconds": 6.506947237008717,
+      "detector_seconds": 2.3456221490050666,
+      "shift_m": [
+        -0.19174264101874686,
+        0.015735387147280497,
+        0.0
+      ]
+    },
+    {
+      "pass_number": 2,
+      "total_seconds": 6.463635709020309,
+      "detector_seconds": 2.3321314210188575,
+      "shift_m": [
+        -0.19174264101874686,
+        0.015735387147280497,
+        0.0
+      ]
+    },
+    {
+      "pass_number": 3,
+      "total_seconds": 6.616107392997947,
+      "detector_seconds": 2.3492793230107054,
+      "shift_m": [
+        -0.19174264101874686,
+        0.015735387147280497,
+        0.0
+      ]
+    },
+    {
+      "pass_number": 4,
+      "total_seconds": 131.91351725097047,
+      "detector_seconds": 127.45828800299205,
+      "shift_m": [
+        -0.19174264101874686,
+        0.015735387147280497,
+        0.0
+      ]
+    }
+  ]
+}

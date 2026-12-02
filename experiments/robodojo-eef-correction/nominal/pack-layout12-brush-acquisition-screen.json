@@ -1,0 +1,39 @@
+{
+  "target_m": [
+    0.027485422472575065,
+    -0.1160877140120338,
+    0.76749557605657
+  ],
+  "rotation_rad": 0.029358438515055863,
+  "length_ratio": 0.97964565561163,
+  "source_episode": "3a9b9452a5884164b4d1349640db96c9",
+  "candidates": [
+    {
+      "arm": "left",
+      "polarity": 1,
+      "commands": 201,
+      "open_transfer": 147
+    },
+    {
+      "arm": "left",
+      "polarity": -1,
+      "commands": 199,
+      "open_transfer": 145
+    },
+    {
+      "arm": "right",
+      "polarity": 1,
+      "commands": 181,
+      "open_transfer": 127
+    },
+    {
+      "arm": "right",
+      "polarity": -1,
+      "commands": 220,
+      "open_transfer": 166
+    }
+  ],
+  "selected_arm": "right",
+  "selected_polarity": 1,
+  "commands": 181
+}

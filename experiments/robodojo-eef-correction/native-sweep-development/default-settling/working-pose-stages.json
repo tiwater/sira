@@ -1,0 +1,66 @@
+{
+  "evidence": "Native simulator stage observations; waypoint arrival alone does not verify a grasp",
+  "episode": "17bcffc6f0a747cd87ec89544cc053cc",
+  "rows": [
+    {
+      "frame": 317,
+      "tick": 435,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 323,
+      "tick": 440,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 346,
+      "tick": 470,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 376,
+      "tick": 494,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 420,
+      "tick": 540,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 516,
+      "tick": 689,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 671,
+      "tick": 887,
+      "arrival": "targets_reached_not_grasp_verified"
+    },
+    {
+      "frame": 701,
+      "tick": 939,
+      "arrival": "targets_reached_not_grasp_verified"
+    }
+  ],
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 939,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "trace_sha256": "71e18509bcbe9526eb96e987ef78bba83b39ebb7a0a9d8079f63de3ce53435de",
+  "model_calls": 0
+}

@@ -1,0 +1,32 @@
+{
+  "libero-libero_spatial_t0": {
+    "applicability_notes": "",
+    "code_sha256": "56e0a7bb0b6166f4d51ddd2700342bf52d18e830a5c335c4b674259cea9ba535",
+    "code_snippet": "def remaining_steps(sdk):\n    state = sdk.get_state()\n    return max(0, min(450, state[\"max_steps\"]) - state[\"steps_used\"])\n\ndef move(sdk, position, yaw, grip, steps=35, tolerance=0.01):\n    budget = remaining_steps(sdk)\n    if budget <= 0:\n        return False\n    result = sdk.move_to(\n        position,\n        yaw=yaw,\n        gripper=grip,\n        max_steps=min(steps, budget),\n        tol=tolerance,\n    )\n    return result[\"reached\"]\n\ndef actuate(sdk, action, steps=12):\n    budget = remaining_steps(sdk)\n    if budget <= 0:\n        return False\n    sdk.set_gripper(action, steps=min(steps, budget))\n    return True",
+    "entry_functions": [
+      "remaining_steps",
+      "move",
+      "actuate"
+    ],
+    "evidence_source": "simulator",
+    "guidance": "Verified frozen policy for 'pick up the black bowl between the plate and the ramekin and place it on the plate' (10/10 held-out). ActiveProbe: Scanned 4 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0622m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=0.0 (jaw_rel_rad=1.571, clearance_m=0.1246, closed_width=0.0087m; 1/4 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.",
+    "known_failure_modes": [],
+    "measured_limits": {
+      "heldout_pass_rate": 1.0
+    },
+    "regression_case_ids": [],
+    "required_methods": [
+      "get_state",
+      "move_to",
+      "move_delta",
+      "set_gripper"
+    ],
+    "sdk_contract_sha256": "3a18fd13d82709549e18dd7d190649a393cbd876a83e2b207aa22ab62e9e1032",
+    "skill_id": "libero-libero_spatial_t0",
+    "task_name": "libero_spatial_t0",
+    "title": "LIBERO libero_spatial_t0 Verified Manipulation Skill",
+    "verification_report_id": "libero-libero_spatial_t0",
+    "verified": true,
+    "verified_at_utc": "2026-11-24T20:05:31.608063+00:00"
+  }
+}

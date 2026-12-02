@@ -1,0 +1,22 @@
+{
+  "evidence": "planar slide simulator pilot",
+  "source_sha256": "f44af4806886eb1d7b86946f2f3976488702f4a61e19f8486033fd30eaa2a7ef",
+  "mujoco": "3.3.0",
+  "packet": "Repair a planar Cartesian force controller in MuJoCo. Two orthogonal slide joints,\nmass 0.7 to 2.5 kg, passive damping 0.1 to 0.6, unknown fixed external force up to 0.65 N/axis.\nAt 100 Hz you have measured position, velocity, current goal and goal velocity. The same\ncontroller is reused through goal changes. Each axis runs\nforce=clip(kp*(goal-x)+kd*(feedforward*goal_velocity-v)+ki*integral,-6,6).\nIntegral of position error is clipped to +/-0.25 and cleared on segment transitions.\nQualify each segment by holding position error <0.035 m and relative speed <0.08 m/s\nthroughout the final 0.20 s. Missing any segment fails the episode.\nChoose a single set of four real coefficients for all contexts. No task IDs or branches.\nAllowed ranges: kp [0,120], kd [0,30], ki [0,40], feedforward [0,2].\nIncumbent: {\"kp\": 12, \"kd\": 1.5, \"ki\": 0, \"feedforward\": 0}\nSingle-station development traces: [{\"passed\": false, \"segments\": [{\"max_error_m\": 0.03112208960631377, \"max_relative_speed\": 0.12011812437256204}]}, {\"passed\": false, \"segments\": [{\"max_error_m\": 0.03715875754961238, \"max_relative_speed\": 0.02804375008237037}]}, {\"passed\": false, \"segments\": [{\"max_error_m\": 0.08524267020248501, \"max_relative_speed\": 0.35288098070214907}]}, {\"passed\": false, \"segments\": [{\"max_error_m\": 0.09981502682438877, \"max_relative_speed\": 0.20036242660612305}]}, {\"passed\": false, \"segments\": [{\"max_error_m\": 0.09106337433470496, \"max_relative_speed\": 0.2730478996664713}]}]",
+  "families": [
+    "return_to_station",
+    "track_moving_station",
+    "three_station_transfer"
+  ],
+  "seed_commitment": "7e04edf28f5e3022b7d997a03fdc76296fce4baf71c715b8544808ecfd0979d0",
+  "replicates": 3,
+  "arms": [
+    "direct",
+    "astra",
+    "carbon"
+  ],
+  "max_review_rounds": 2,
+  "total_seconds_per_arm": 480,
+  "seconds_per_call": 200,
+  "carbon_effort": "low"
+}

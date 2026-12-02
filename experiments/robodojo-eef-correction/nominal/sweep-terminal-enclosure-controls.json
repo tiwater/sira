@@ -1,0 +1,170 @@
+{
+  "evidence": "Retrospective fixed-camera same-layout terminal RGB diagnostic. An experimenter selected a pan material patch in the first scored isolated-deposit replay. Across views use its median hue plus/minus eight OpenCV units, saturation above 30 and value above 120. Select the connected pan region at the reference pixel, fill its external contour and count cyan pixels enclosed. No morphological closing, convex hull, depth or physical contact inference. A connected region may contain two touching cubes. Human inspection separately checks all colors.",
+  "reference_seed": [
+    303,
+    201
+  ],
+  "reference_hue": 28,
+  "rows": [
+    {
+      "replay": "clear",
+      "outer_contour_pixels": 6009,
+      "cyan_regions": [
+        {
+          "center": [
+            355.3391304347826,
+            234.43478260869566
+          ],
+          "pixels": 230,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "second-finish",
+      "outer_contour_pixels": 5980,
+      "cyan_regions": [
+        {
+          "center": [
+            309.71287128712873,
+            217.27722772277227
+          ],
+          "pixels": 101,
+          "enclosed_pixels": 101
+        },
+        {
+          "center": [
+            447.618320610687,
+            230.75572519083968
+          ],
+          "pixels": 131,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "second-finish-repeat",
+      "outer_contour_pixels": 5981,
+      "cyan_regions": [
+        {
+          "center": [
+            309.69607843137254,
+            217.2156862745098
+          ],
+          "pixels": 102,
+          "enclosed_pixels": 102
+        },
+        {
+          "center": [
+            447.618320610687,
+            230.75572519083968
+          ],
+          "pixels": 131,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "staged",
+      "outer_contour_pixels": 5812,
+      "cyan_regions": [
+        {
+          "center": [
+            346.82959641255604,
+            222.91479820627802
+          ],
+          "pixels": 223,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "late-single",
+      "outer_contour_pixels": 5976,
+      "cyan_regions": [
+        {
+          "center": [
+            339.9611650485437,
+            224.36893203883494
+          ],
+          "pixels": 103,
+          "enclosed_pixels": 103
+        },
+        {
+          "center": [
+            447.6136363636364,
+            230.74242424242425
+          ],
+          "pixels": 132,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "settled",
+      "outer_contour_pixels": 8039,
+      "cyan_regions": [
+        {
+          "center": [
+            447.66153846153844,
+            230.72307692307692
+          ],
+          "pixels": 130,
+          "enclosed_pixels": 0
+        },
+        {
+          "center": [
+            390.66153846153844,
+            235.4923076923077
+          ],
+          "pixels": 130,
+          "enclosed_pixels": 0
+        }
+      ]
+    },
+    {
+      "replay": "clear-first",
+      "outer_contour_pixels": 5973,
+      "cyan_regions": [
+        {
+          "center": [
+            310.13,
+            217.3
+          ],
+          "pixels": 100,
+          "enclosed_pixels": 100
+        },
+        {
+          "center": [
+            329.8484848484849,
+            216.14141414141415
+          ],
+          "pixels": 99,
+          "enclosed_pixels": 99
+        }
+      ]
+    },
+    {
+      "replay": "clear-first-repeat",
+      "outer_contour_pixels": 5973,
+      "cyan_regions": [
+        {
+          "center": [
+            310.13,
+            217.3
+          ],
+          "pixels": 100,
+          "enclosed_pixels": 100
+        },
+        {
+          "center": [
+            329.8484848484849,
+            216.14141414141415
+          ],
+          "pixels": 99,
+          "enclosed_pixels": 99
+        }
+      ]
+    }
+  ]
+}

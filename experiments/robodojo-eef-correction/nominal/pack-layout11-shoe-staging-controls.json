@@ -1,0 +1,35 @@
+{
+  "scope": "Native development comparison. One episode per condition. Each staged run ended with the exact same 918 acknowledged commands. The comparator includes the native receipt and checks every executed target against the frozen source.",
+  "baseline_episode": "f5c6e33ba6214e07a58b0427a714b04b",
+  "baseline_native_score": 50,
+  "baseline_active_commands": 918,
+  "three_item_commands_sha256": "773be14c62cce937a3ab93e2e4b92e865d5c451720edf4e090b796fdfa0f0c14",
+  "rows": [
+    {
+      "condition": "first stage",
+      "episode": "fdc243973ab94446b7d6ca6edd23dda1",
+      "score": 50.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "staging_commands": 172,
+      "active_commands": 1090,
+      "remaining_horizon": 210,
+      "unchanged_three_item_commands": 918,
+      "identical_suffix_commands": true,
+      "online_model_calls": 0
+    },
+    {
+      "condition": "lookahead stage",
+      "episode": "aa6d06f91f7e49e0ba460deac12f30a9",
+      "score": 50.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "staging_commands": 180,
+      "active_commands": 1098,
+      "remaining_horizon": 202,
+      "unchanged_three_item_commands": 918,
+      "identical_suffix_commands": true,
+      "online_model_calls": 0
+    }
+  ]
+}

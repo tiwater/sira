@@ -1,7 +1,10 @@
 """Tests for TRAX execution profiler, dual-gate Pareto evaluator, and self-audit ledger."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
+
+import pytest
 
 from trax.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
 
@@ -124,5 +127,67 @@ def test_agent_engine_zero_llm_skill_replay_and_multiseed_gate(tmp_path: Path) -
         assert replay["task_passed"] is True
         assert llm_calls["n"] == 1  # Strictly zero additional LLM calls!
         assert engine.get_state()["step_value_summary"]["last_skill_replay"]["llm_calls"] == 0
+
+        meta_path = (engine.kb.repo_dir / skills[0]["skill_py_path"]).with_name("meta.json")
+        metadata = json.loads(meta_path.read_text())
+        metadata["mcp_tools_sha256"] = "changed-contract"
+        meta_path.write_text(json.dumps(metadata))
+        with pytest.raises(RuntimeError, match="stale_contract"):
+            engine.run_skill_sync(skill_py_path=skills[0]["skill_py_path"], task_id="dispense_task")
+        engine.set_backend_changed("new host")
+        assert engine.get_state()["step_value_summary"]["last_skill_replay"] is None
     finally:
         client.close()
+
+
+def test_summarize_physical_execution_events_surfaces_slip_drift_and_overlap() -> None:
+    from trax.self_audit import summarize_physical_execution_events
+
+    trace = [
+        {
+            "step": 1,
+            "action": "detect_objects",
+            "arguments": {"queries": ["receptacle"]},
+            "state": "ok",
+            "read_only": True,
+            "telemetry": {
+                "arms": {"left": {"xy": [-0.30, -0.20], "z": 0.88, "w": 0.08, "g": 1.0}, "right": {"xy": [0.30, -0.20], "z": 0.88, "w": 0.023, "g": 0.0}},
+                "objects": [{"q": "receptacle", "s": 0.62, "xy": [0.08, -0.04], "ext": [0.18, 0.14]}],
+            },
+        },
+        {
+            "step": 2,
+            "action": "detect_objects",
+            "arguments": {"queries": ["item"]},
+            "state": "ok",
+            "read_only": True,
+            "telemetry": {
+                "objects": [{"q": "item", "s": 0.25, "xy": [0.075, -0.042], "ext": [0.18, 0.14]}],
+            },
+        },
+        {
+            "step": 3,
+            "action": "move_eef",
+            "arguments": {"arm": "right", "x": -0.08, "y": -0.15},
+            "state": "committed",
+            "read_only": False,
+            "telemetry": {
+                "arms": {"left": {"xy": [-0.30, -0.20], "z": 0.88, "w": 0.08, "g": 1.0}, "right": {"xy": [-0.08, -0.15], "z": 0.77, "w": 0.0002, "g": 0.0}},
+            },
+        },
+        {
+            "step": 4,
+            "action": "detect_objects",
+            "arguments": {"queries": ["receptacle"]},
+            "state": "ok",
+            "read_only": True,
+            "telemetry": {
+                "objects": [{"q": "receptacle", "s": 0.59, "xy": [-0.05, -0.04], "ext": [0.18, 0.14]}],
+            },
+        },
+    ]
+    events = summarize_physical_execution_events(trace)
+    joined = "\n".join(events)
+    assert "overlaps query" in joined
+    assert "slipped from 'right'" in joined
+    assert "unbraced 'receptacle' shifted" in joined

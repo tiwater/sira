@@ -1,0 +1,52 @@
+{
+  "scope": "Retrospective regional appearance gate evaluated at actual handoff on three recorded native runs. Dense is the reference itself; free-motion was known when the profile was constructed. Full ESI outcome is an additional control. Do not equate appearance changes with impending failure.",
+  "rows": [
+    {
+      "episode": "1ad70027be4645bb881435af844cbc47",
+      "selector": "dense",
+      "tick": 980,
+      "recorded_score": 50.0,
+      "decision": {
+        "continue": true,
+        "observed": {
+          "pickup": 0.0,
+          "max_state_delta": 0.0,
+          "max_eef_position_delta_m": 0.0,
+          "destination": 0.0
+        }
+      }
+    },
+    {
+      "episode": "e161300765c1439681468a4869056a91",
+      "selector": "esi-v2-free-motion",
+      "tick": 831,
+      "recorded_score": 25.0,
+      "decision": {
+        "continue": false,
+        "reason": "Composition observation exceeded destination limit",
+        "observed": {
+          "pickup": 0.0,
+          "max_state_delta": 0.00016230791516136378,
+          "max_eef_position_delta_m": 3.2996918889693916e-05,
+          "destination": 0.0819376026272578
+        }
+      }
+    },
+    {
+      "episode": "f5c6e33ba6214e07a58b0427a714b04b",
+      "selector": "esi-v2",
+      "tick": 605,
+      "recorded_score": 50.0,
+      "decision": {
+        "continue": false,
+        "reason": "Composition observation exceeded destination limit",
+        "observed": {
+          "pickup": 0.0,
+          "max_state_delta": 0.00016230795881710947,
+          "max_eef_position_delta_m": 3.2996918889693916e-05,
+          "destination": 0.12380952380952381
+        }
+      }
+    }
+  ]
+}

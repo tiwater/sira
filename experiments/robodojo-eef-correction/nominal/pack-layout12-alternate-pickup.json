@@ -1,0 +1,138 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": {
+    "candidate": {
+      "pixel": [
+        539.7279913182638,
+        191.84057493961248
+      ],
+      "cost": 0.12640818268639398,
+      "shape": 0.06111084421339357,
+      "area": 4408,
+      "yaw": 0.11210802535287905,
+      "polygon": [
+        [
+          562,
+          150
+        ],
+        [
+          524,
+          166
+        ],
+        [
+          512,
+          184
+        ],
+        [
+          513,
+          240
+        ],
+        [
+          580,
+          221
+        ]
+      ]
+    },
+    "shift_m": [
+      0.04804701478732326,
+      -0.04018031548957432,
+      0.0
+    ],
+    "changed_arm": "right",
+    "apex": 115,
+    "close": 133,
+    "restore": 178,
+    "max_center_error_m": 0.0008014678273000088,
+    "max_axis_error_deg": 0.6807612286926973,
+    "planning_seconds": 10.450274247006746,
+    "reference_sha256": "02a863ac4a7bd26ffff22083002fde1ec5cd5bcdb3841bfabf3506964d1cfbf7",
+    "registered_actions_sha256": "915324547dd062f73a392492e0e44ae20b47e60dd272c044d203d83314b91ea2"
+  },
+  "trial": {
+    "episode_id": "96bc1abf523b43aca1b52a8a5dee985a",
+    "start_tick": 161,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 1.1915462688763994,
+      "cleared_distance": 0.27320198076025665,
+      "compared_pixels": 724
+    },
+    "dispatched": 0,
+    "skill_sha256": "0057cf24d05cb1efdfb00dad26e934df97c2d244867cbe9d10d77f79647a5452",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6787114143371582,
+        "box": [
+          265.9136962890625,
+          165.47035217285156,
+          480.74609375,
+          311.6655578613281
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5947620868682861,
+        "box": [
+          170.37474060058594,
+          266.35186767578125,
+          255.87576293945312,
+          312.2422790527344
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2979038655757904,
+        "box": [
+          490.3612060546875,
+          392.0845947265625,
+          639.7058715820312,
+          479.5754699707031
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2803768217563629,
+        "box": [
+          523.1173706054688,
+          124.08866119384766,
+          639.8322143554688,
+          241.58657836914062
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.40861430764198303,
+        "box": [
+          158.4207000732422,
+          206.317626953125,
+          207.7635040283203,
+          263.0561218261719
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.25212839245796204,
+        "box": [
+          132.73265075683594,
+          206.2423858642578,
+          207.68409729003906,
+          294.18731689453125
+        ]
+      }
+    ],
+    "reason": "No unique object proposal",
+    "end_tick": 161
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": []
+}

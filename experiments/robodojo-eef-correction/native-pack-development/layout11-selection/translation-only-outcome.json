@@ -1,0 +1,44 @@
+{
+  "trace_sha256": "a311ca74cbe824bc4df90688af6d1c2bf29e97396603f11d01dc895cb8675df4",
+  "skill_sha256": "c18053ba4dd9ade747d34c4489e9437783d12d787f580de4d0f88060ce1ec0e6",
+  "episode_id": "c113ba43112448a2a29bb208a26cc8db",
+  "layout": 11,
+  "task": "pack_objects_into_box",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 61,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_waypoint": "Track recorded robot waypoint at training frame 55",
+  "last_motion": {
+    "status": "arrival_not_reached",
+    "executed_steps": 2,
+    "final_errors": {
+      "left": {
+        "position_m": 1.0743928659849575e-07,
+        "angle_rad": 5.104575064545117e-07
+      },
+      "right": {
+        "position_m": 0.010560469232331763,
+        "angle_rad": 0.026182541809050632
+      }
+    }
+  }
+}

@@ -10,8 +10,7 @@ import urllib.request
 
 import pytest
 
-import numpy as np
-
+np = pytest.importorskip("numpy")
 pytest.importorskip("evidencescene.spatial_runtime")
 from evidencescene.spatial_runtime import EvidenceSceneRuntime
 from trax.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server

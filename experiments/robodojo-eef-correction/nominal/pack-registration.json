@@ -1,0 +1,106 @@
+{
+  "task": "pack_objects_into_box",
+  "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "evidence": "recorded simulator RGB",
+  "reference_episode": 0,
+  "arm": "right",
+  "reference_choice": "Earliest gripper closure in the source demonstration",
+  "matcher_sha256": "773f36a0ca7bb09d02b127910a984aad56255c6c2b7ba133e19864e70cd06bfc",
+  "cases": [
+    {
+      "file": "episode_0000001.hdf5",
+      "prediction": {
+        "score": 0.8174400329589844,
+        "pixel": [
+          319,
+          116
+        ],
+        "angle": 285
+      },
+      "first_close_frame": 164,
+      "proxy_pixel": [
+        421.78950720322723,
+        238.0444270625754
+      ],
+      "compute_seconds": 0.1461146249785088,
+      "prior_error_px": 33.33762369784761,
+      "error_px": 159.5635452354785
+    },
+    {
+      "file": "episode_0000002.hdf5",
+      "prediction": {
+        "score": 0.8151182532310486,
+        "pixel": [
+          106,
+          178
+        ],
+        "angle": 195
+      },
+      "first_close_frame": 133,
+      "proxy_pixel": [
+        504.3846344593717,
+        174.3053139080007
+      ],
+      "compute_seconds": 0.14549521100707352,
+      "prior_error_px": 122.48036212477,
+      "error_px": 398.4017666610498
+    },
+    {
+      "file": "episode_0000003.hdf5",
+      "prediction": {
+        "score": 0.8214010000228882,
+        "pixel": [
+          238,
+          112
+        ],
+        "angle": 285
+      },
+      "first_close_frame": 41,
+      "proxy_pixel": [
+        417.8743692164131,
+        248.09488151107027
+      ],
+      "compute_seconds": 0.1461046060139779,
+      "prior_error_px": 36.00256565225293,
+      "error_px": 225.55843028917084
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "prediction": {
+        "score": 0.8449946641921997,
+        "pixel": [
+          261,
+          283
+        ],
+        "angle": 180
+      },
+      "first_close_frame": 66,
+      "proxy_pixel": [
+        386.157272957636,
+        261.3448876714147
+      ],
+      "compute_seconds": 0.1461213279981166,
+      "prior_error_px": 38.748800661278544,
+      "error_px": 127.01687629663961
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "prediction": {
+        "score": 0.8239873051643372,
+        "pixel": [
+          244,
+          111
+        ],
+        "angle": 285
+      },
+      "first_close_frame": 65,
+      "proxy_pixel": [
+        412.0026981517418,
+        214.14169709192055
+      ],
+      "compute_seconds": 0.1450122850073967,
+      "prior_error_px": 21.8766592217652,
+      "error_px": 197.13730307901335
+    }
+  ]
+}

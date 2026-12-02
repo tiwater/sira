@@ -1,0 +1,23 @@
+{
+  "episode_id": "61aac5ecff0746249a6576a5d83c6edf",
+  "review_tick": 186,
+  "candidates": [
+    {
+      "swap": false,
+      "pickup_ticks": 180,
+      "reason": "No supported carrying arc: [('during transfer', 1.69, 'Unresolved jaw heading along carry at [ 0.077 -0.189  0.968]'), ('during transfer', -4.59, 'Self-collision cooked clearance 0.000215 m; required > 0.001000 m'), ('before transfer', 1.69, 'Unresolved jaw heading along carry at [ 0.109 -0.254  0.968]'), ('before transfer', -4.59, 'Self-collision cooked clearance 0.000873 m; required > 0.001000 m'), ('after transfer', 1.69, 'Unresolved jaw heading along carry at [ 0.014 -0.065  0.968]'), ('after transfer', -4.59, 'Unresolved jaw heading along carry at [ 0.014 -0.065  0.968]'), ('during lift', 1.69, 'Unresolved jaw heading along carry at [ 0.109 -0.254  0.863]'), ('during lift', -4.59, 'Self-collision cooked clearance 0.000873 m; required > 0.001000 m'), ('during descent', 1.69, 'Unresolved jaw heading along carry at [ 0.014 -0.065  0.932]'), ('during descent', -4.59, 'Unresolved jaw heading along carry at [ 0.014 -0.065  0.946]')]"
+    },
+    {
+      "swap": true,
+      "pickup_ticks": 198,
+      "carry_ticks": 220
+    }
+  ],
+  "placement_sha256": "fbbf3f0e7c0610041a15bbe25bdc44f9499bda4b3d4a816743540138f40af87f",
+  "source_sha256": "d644229fad4b512855e9c22293a8ecc0c5488b5919f1950bb5dc6ea88a114c49",
+  "selected_swap": true,
+  "trial_sha256": "5bdf2c272379068a42606f14851b20d8922b996a7ad24f1aa6a101c3c2047770",
+  "native_trial_sha256": "cc7d36f3787890c28938d34177a8e3f6e1e079a425ff4d12ce4ad2657e1fd208",
+  "native_trial_array_fields": 38,
+  "all_native_trial_arrays_and_dtypes_match": true
+}

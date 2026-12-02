@@ -1,0 +1,23 @@
+{
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "episode_id": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "mode": "first",
+  "chosen_source": "170bb151cadea1c235bf78f57a01b695c6f04941a47f9c1ad83868bcb03897aa",
+  "prefix_sha256": "3066d2bc3f8245086fac2928ad6853fa0f454ea010bb6cf7d356526ea09cfe94",
+  "bank_sha256": "4dd344a857e351746bccc71fe555ca72c79b8de090dd952088f48ee6149021fd",
+  "model_calls": 0,
+  "native_ticks": 1300,
+  "active_skill_ticks": 808,
+  "stationary_ticks": 492,
+  "disposition": "terminal",
+  "wall_seconds": 275.45926648098975,
+  "native_horizon": 1300,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

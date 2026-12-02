@@ -1,0 +1,37 @@
+{
+  "evidence": "Native development incident and recorded training, EEF and overhead RGB. Candidate release target uses the reviewed floor center projected at the demonstrated pickup height; descent stops at the demonstrated car release height. No simulator object state.",
+  "arm": "right",
+  "parent_sha256": "35440241381875f2b65ccbcacb012b36751f7ba33f55970a316fe01adb7fe401",
+  "source_episode": "61aac5ecff0746249a6576a5d83c6edf",
+  "release_xyz": [
+    0.014404516023436174,
+    -0.06507530956418499,
+    0.8434468335394367
+  ],
+  "transit_height_m": 0.9679643989253052,
+  "yaw_delta_rad": 1.6892060848057426,
+  "reference_height_m": 0.7687015889044986,
+  "opening": [
+    0.5399999999999999,
+    0.6399999999999998,
+    0.7399999999999995,
+    0.8399999999999994,
+    0.9399999999999993,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "layout": 11,
+  "primary": "Native score and item deposit after withdrawal; report both-finger retention, unwanted contact, rest and native horizon. Same-layout development only.",
+  "demonstrated_tilt_limit_rad": 0.929899753378902
+}

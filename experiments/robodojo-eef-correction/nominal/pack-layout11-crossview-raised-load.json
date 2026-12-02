@@ -1,0 +1,3195 @@
+{
+  "evidence": "Read-only native PhysX finger normal-contact telemetry; no force gating or additional physics steps",
+  "episode": "7c2b7a8d48364835a4cda770a2dd2058",
+  "start": 90,
+  "end": 301,
+  "stop": "Object ends have insufficient contrast",
+  "tracking_error_m": 0.0008135628711969453,
+  "bridge_ticks": 211,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "pickup_development_probe",
+    "native_control_steps": 301,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "valid_windows": 211,
+  "rows": [
+    {
+      "tick": 91,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 92,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 93,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 94,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 95,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 96,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 97,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 98,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 99,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 100,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 101,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 102,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 103,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 104,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 105,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 106,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 107,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 108,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 109,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 110,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 111,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 112,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 113,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 114,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 115,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 116,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 117,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 118,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 119,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 120,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 121,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 122,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 123,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 124,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 125,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 126,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 127,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 128,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 129,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 130,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 131,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 132,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 133,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 134,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 135,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 136,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 137,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 138,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 139,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 140,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 141,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 142,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 143,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 144,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 145,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 146,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 147,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 148,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 149,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 150,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 151,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 152,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 153,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 154,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 155,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 156,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 157,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 158,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 159,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 160,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 161,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 162,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 163,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 164,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 165,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 166,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 167,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 168,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 169,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 170,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 171,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 172,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 173,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 174,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 175,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 176,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 177,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 178,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 179,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 180,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 181,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 182,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 183,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 184,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 185,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 186,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 187,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 188,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 189,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 190,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 191,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 192,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 193,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 194,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 195,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 196,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 197,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 198,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 199,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 200,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 201,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 202,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 203,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 204,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 205,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 206,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 207,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 208,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 209,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 210,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 211,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 212,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 213,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 214,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 215,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 216,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 217,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 218,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 219,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 220,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 221,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 222,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 223,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 224,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 225,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 226,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 227,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 228,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 229,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 230,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 231,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 232,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 233,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 234,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 235,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 236,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 237,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 238,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 239,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 240,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 241,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 242,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 243,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 244,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 245,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 246,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 247,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 248,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 249,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 250,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 251,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 252,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 253,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 254,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 255,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 256,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 257,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 258,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 259,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 260,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 261,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 262,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 263,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 264,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 265,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 266,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 267,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 268,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 269,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 270,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 271,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 272,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 273,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 274,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 275,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 276,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 277,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 278,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 279,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 280,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 281,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 282,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 283,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 284,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 285,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 286,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 287,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 288,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 289,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 290,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 291,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 292,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 293,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 294,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 295,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 296,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 297,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 298,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 299,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 300,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    },
+    {
+      "tick": 301,
+      "valid": true,
+      "reason": "ok",
+      "right": {
+        "link7": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        },
+        "link8": {
+          "force_magnitude_peak_N": 0.0,
+          "objects": {}
+        }
+      }
+    }
+  ]
+}

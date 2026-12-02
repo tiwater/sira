@@ -1,0 +1,16 @@
+{
+  "layout": 11,
+  "task": "pack_objects_into_box",
+  "selector": "dense",
+  "source_sha256": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+  "skill_sha256": "e42af12ddf01681cf24ca16769ae3fa498dd28cea9808373878619c6350efd5e",
+  "contrast": "Identical full donor replay with and without reset-image first-grasp registration. Donor selected on prior development reset. Score both through native horizon.",
+  "observer_ticks": [
+    0,
+    43,
+    77,
+    87
+  ],
+  "stage_criterion": "Apply frozen transport_effect to observed boxes against all ten training destinations; disclose donor overlap. Full task scored only by native evaluator.",
+  "arm": "right"
+}

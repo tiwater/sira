@@ -1,0 +1,62 @@
+{
+  "scope": "Two-stage camera registration using the observed stage endpoint as the source appearance for the second match. Direct reset to handoff result preserved separately. No projected target state is substituted for an observation.",
+  "episode": "fdc243973ab94446b7d6ca6edd23dda1",
+  "source_landmarks": [
+    [
+      458.008,
+      197.025
+    ],
+    [
+      437.506,
+      206.025
+    ]
+  ],
+  "measurements": [
+    {
+      "tick": 172,
+      "pixels": [
+        [
+          449.22645161616737,
+          240.80184394034802
+        ],
+        [
+          426.92848358312494,
+          247.2084160896183
+        ]
+      ],
+      "matched_angles": [
+        -10,
+        0
+      ]
+    },
+    {
+      "tick": 1090,
+      "pixels": [
+        [
+          449.0395986085629,
+          240.80184394034802
+        ],
+        [
+          426.9495709494296,
+          247.2084160896183
+        ]
+      ],
+      "matched_angles": [
+        -12,
+        -8,
+        -4,
+        0,
+        4,
+        8,
+        12
+      ]
+    }
+  ],
+  "direct_reset_to_handoff": {
+    "tick": 1090,
+    "pixels": null,
+    "matched_angles": [
+      0
+    ]
+  }
+}

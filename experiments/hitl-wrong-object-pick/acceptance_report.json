@@ -1,0 +1,441 @@
+{
+  "baseline_v1": {
+    "control_red_pick_seed0_passed": true,
+    "green_pick_seed0_detail": "green_cylinder zone_err=245.2mm (<=32mm), released=True, red_cylinder_clear=False (3.0mm)",
+    "green_pick_seed0_unassisted_passed": false,
+    "sha256": "2f215e80f7be9c64"
+  },
+  "compiler_model": {
+    "compile_and_verify_wall_s": 165.054,
+    "llm_calls_used_offline": 3,
+    "model": "gpt-6-astra",
+    "provider": "codex_cli",
+    "reasoning_effort": "medium"
+  },
+  "embodiment_id": "trax-mujoco-so101-sim",
+  "evidence_source": "simulator",
+  "experiment_id": "hitl-wrong-object-pick-so101-v1",
+  "hardware_approval": false,
+  "hitl_intervention": {
+    "correction_id": "corr-1796126658-839c15",
+    "host_confirmed_takeover": true,
+    "human_interventions": 1,
+    "job_completed_once": true,
+    "operator_selected_target": "green_cylinder",
+    "proposed_wrong_target": "red_cylinder",
+    "regression_case_id": "reg_001_d3661f",
+    "resumption_mode": "resume_from_grasp",
+    "verified_hold": true
+  },
+  "revised_v2_unaided_verification": {
+    "candidate_iter_index": 2,
+    "candidate_sha256": "9a603abd768f881430a2eb636c83ccd116cf8c6b855b1ff12676ded445e1fb0b",
+    "correction_id": "corr-1796126658-839c15",
+    "disposition": "skill_defect",
+    "evidence_source": "simulator",
+    "human_interventions": 0,
+    "ok": true,
+    "online_llm_calls_during_replay": 0,
+    "promotion": {
+      "branch": "main",
+      "commit": "67eba47",
+      "merged_from": "session/trax-mujoco-so101-sim/pick_green_and_place_zone-20261201-120703",
+      "promoted": true,
+      "required_seeds": 4,
+      "skill_path": "skills/trax-mujoco-so101-sim/pick_green_and_place_zone/SKILL.md",
+      "stage": "verified_main",
+      "tag": "verified/trax-mujoco-so101-sim/pick_green_and_place_zone-20261201-120703",
+      "verified_seeds": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "resolved": true,
+    "trials": [
+      {
+        "human_interventions": 0,
+        "limit_refusals": [],
+        "methods": [
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "get_robot_state",
+          "get_scene_objects",
+          "go_home",
+          "get_robot_state",
+          "get_scene_objects",
+          "verify_task"
+        ],
+        "online_llm_calls": 0,
+        "passed_unaided": true,
+        "return_value": {
+          "detail": "Target release was not established",
+          "status": "failed",
+          "task_id": "pick_green_and_place_zone",
+          "verification": {
+            "detail": "green_cylinder zone_err=10.1mm (<=32mm), released=True, red_cylinder_clear=True (130.0mm)",
+            "metrics": {
+              "height_above_table_mm": 35.1,
+              "red_zone_dist_mm": 130.0,
+              "released": true,
+              "target_max_mm": 32.0,
+              "target_object_id": "green_cylinder",
+              "zone_error_mm": 10.1
+            },
+            "passed": true,
+            "task_id": "pick_green_and_place_zone"
+          }
+        },
+        "role": "target_layout_seed",
+        "runtime_error": null,
+        "seed": 0,
+        "task_id": "pick_green_and_place_zone",
+        "task_passed": true,
+        "verify_result": {
+          "detail": "green_cylinder zone_err=10.1mm (<=32mm), released=True, red_cylinder_clear=True (130.0mm)",
+          "metrics": {
+            "height_above_table_mm": 35.1,
+            "red_zone_dist_mm": 130.0,
+            "released": true,
+            "target_max_mm": 32.0,
+            "target_object_id": "green_cylinder",
+            "zone_error_mm": 10.1
+          },
+          "passed": true,
+          "task_id": "pick_green_and_place_zone"
+        },
+        "wall_s": 0.026
+      },
+      {
+        "human_interventions": 0,
+        "limit_refusals": [],
+        "methods": [
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "get_robot_state",
+          "get_scene_objects",
+          "go_home",
+          "get_robot_state",
+          "get_scene_objects",
+          "verify_task"
+        ],
+        "online_llm_calls": 0,
+        "passed_unaided": true,
+        "return_value": {
+          "detail": "Target release was not established",
+          "status": "failed",
+          "task_id": "pick_green_and_place_zone",
+          "verification": {
+            "detail": "green_cylinder zone_err=9.5mm (<=32mm), released=True, red_cylinder_clear=True (251.8mm)",
+            "metrics": {
+              "height_above_table_mm": 35.1,
+              "red_zone_dist_mm": 251.8,
+              "released": true,
+              "target_max_mm": 32.0,
+              "target_object_id": "green_cylinder",
+              "zone_error_mm": 9.5
+            },
+            "passed": true,
+            "task_id": "pick_green_and_place_zone"
+          }
+        },
+        "role": "moved_objects_seed",
+        "runtime_error": null,
+        "seed": 1,
+        "task_id": "pick_green_and_place_zone",
+        "task_passed": true,
+        "verify_result": {
+          "detail": "green_cylinder zone_err=9.5mm (<=32mm), released=True, red_cylinder_clear=True (251.8mm)",
+          "metrics": {
+            "height_above_table_mm": 35.1,
+            "red_zone_dist_mm": 251.8,
+            "released": true,
+            "target_max_mm": 32.0,
+            "target_object_id": "green_cylinder",
+            "zone_error_mm": 9.5
+          },
+          "passed": true,
+          "task_id": "pick_green_and_place_zone"
+        },
+        "wall_s": 0.025
+      },
+      {
+        "human_interventions": 0,
+        "limit_refusals": [],
+        "methods": [
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "get_robot_state",
+          "get_scene_objects",
+          "go_home",
+          "get_robot_state",
+          "get_scene_objects",
+          "verify_task"
+        ],
+        "online_llm_calls": 0,
+        "passed_unaided": true,
+        "return_value": {
+          "detail": "Target release was not established",
+          "status": "failed",
+          "task_id": "pick_green_and_place_zone",
+          "verification": {
+            "detail": "green_cylinder zone_err=10.0mm (<=32mm), released=True, red_cylinder_clear=True (86.0mm)",
+            "metrics": {
+              "height_above_table_mm": 35.1,
+              "red_zone_dist_mm": 86.0,
+              "released": true,
+              "target_max_mm": 32.0,
+              "target_object_id": "green_cylinder",
+              "zone_error_mm": 10.0
+            },
+            "passed": true,
+            "task_id": "pick_green_and_place_zone"
+          }
+        },
+        "role": "moved_objects_seed",
+        "runtime_error": null,
+        "seed": 2,
+        "task_id": "pick_green_and_place_zone",
+        "task_passed": true,
+        "verify_result": {
+          "detail": "green_cylinder zone_err=10.0mm (<=32mm), released=True, red_cylinder_clear=True (86.0mm)",
+          "metrics": {
+            "height_above_table_mm": 35.1,
+            "red_zone_dist_mm": 86.0,
+            "released": true,
+            "target_max_mm": 32.0,
+            "target_object_id": "green_cylinder",
+            "zone_error_mm": 10.0
+          },
+          "passed": true,
+          "task_id": "pick_green_and_place_zone"
+        },
+        "wall_s": 0.024
+      },
+      {
+        "human_interventions": 0,
+        "limit_refusals": [],
+        "methods": [
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "get_robot_state",
+          "get_scene_objects",
+          "go_home",
+          "get_robot_state",
+          "get_scene_objects",
+          "verify_task"
+        ],
+        "online_llm_calls": 0,
+        "passed_unaided": true,
+        "return_value": {
+          "detail": "Target release was not established",
+          "status": "failed",
+          "task_id": "pick_green_and_place_zone",
+          "verification": {
+            "detail": "green_cylinder zone_err=9.5mm (<=32mm), released=True, red_cylinder_clear=True (260.7mm)",
+            "metrics": {
+              "height_above_table_mm": 35.1,
+              "red_zone_dist_mm": 260.7,
+              "released": true,
+              "target_max_mm": 32.0,
+              "target_object_id": "green_cylinder",
+              "zone_error_mm": 9.5
+            },
+            "passed": true,
+            "task_id": "pick_green_and_place_zone"
+          }
+        },
+        "role": "moved_objects_seed",
+        "runtime_error": null,
+        "seed": 3,
+        "task_id": "pick_green_and_place_zone",
+        "task_passed": true,
+        "verify_result": {
+          "detail": "green_cylinder zone_err=9.5mm (<=32mm), released=True, red_cylinder_clear=True (260.7mm)",
+          "metrics": {
+            "height_above_table_mm": 35.1,
+            "red_zone_dist_mm": 260.7,
+            "released": true,
+            "target_max_mm": 32.0,
+            "target_object_id": "green_cylinder",
+            "zone_error_mm": 9.5
+          },
+          "passed": true,
+          "task_id": "pick_green_and_place_zone"
+        },
+        "wall_s": 0.025
+      },
+      {
+        "human_interventions": 0,
+        "limit_refusals": [],
+        "methods": [
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "move_ee",
+          "get_robot_state",
+          "get_scene_objects",
+          "set_gripper",
+          "get_robot_state",
+          "get_scene_objects",
+          "get_robot_state",
+          "get_scene_objects",
+          "go_home",
+          "get_robot_state",
+          "get_scene_objects",
+          "verify_task"
+        ],
+        "online_llm_calls": 0,
+        "passed_unaided": true,
+        "return_value": {
+          "detail": "Target release was not established",
+          "status": "failed",
+          "task_id": "pick_and_place_zone",
+          "verification": {
+            "detail": "zone_err=7.8mm (<=32mm), released=True, height=35.0mm",
+            "metrics": {
+              "height_above_table_mm": 35.0,
+              "released": true,
+              "target_max_mm": 32.0,
+              "zone_error_mm": 7.8
+            },
+            "passed": true,
+            "task_id": "pick_and_place_zone"
+          }
+        },
+        "role": "control_preserved_pick",
+        "runtime_error": null,
+        "seed": 0,
+        "task_id": "pick_and_place_zone",
+        "task_passed": true,
+        "verify_result": {
+          "detail": "zone_err=7.8mm (<=32mm), released=True, height=35.0mm",
+          "metrics": {
+            "height_above_table_mm": 35.0,
+            "released": true,
+            "target_max_mm": 32.0,
+            "zone_error_mm": 7.8
+          },
+          "passed": true,
+          "task_id": "pick_and_place_zone"
+        },
+        "wall_s": 0.025
+      }
+    ]
+  },
+  "simulator_engine": "mujoco"
+}

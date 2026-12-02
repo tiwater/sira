@@ -1,0 +1,12 @@
+{
+  "evidence": "Post-exposure layout-13 revision. The reference material mask contained an adjacent object, lowering the full-window score. Compare separate complete connected components against the same tool footprint. The skill artifact, arm, projection, translation-only angle envelope, solver and native horizon stay fixed. No model calls. Evaluate donor lift at 100 and receiver retention at 250 from camera evidence; native completion is a separate endpoint.",
+  "layout": 13,
+  "asset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "layout_sha256": "8f7b45be71ba472ff7049c98d78886f79afdadac9e82d6191b1a42e7a81c4186",
+  "skill_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "reference_sha256": "bc36927e813c7e850b32344df49937cec6b1b68030f25f41bebf094434455e1d",
+  "minimum_score": 0.7,
+  "minimum_separated_margin": 0.08,
+  "max_image_rotation_deg": 24,
+  "criterion": "A visible donor lift and receiver retention at ticks 100 and 250, followed by a full native outcome. If localization or kinematic screening fails, withhold dispatch and count an unresolved episode. Preserve the full native budget for both runs."
+}

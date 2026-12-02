@@ -1,0 +1,86 @@
+{
+  "trace_sha256": "725e8f29f088a29e3189a132d80d5a2a8c09aed3ed6423f218b334e3a5366c98",
+  "skill_sha256": "61ce9ac9655e5e8f44c12637dbf677d3728448b9ac8db92d7e307a257b4f412f",
+  "episode_id": "80d0b085d59e490daf8e6f7958882cf9",
+  "task": "sweep_blocks",
+  "layout": 10,
+  "model_calls_used": 0,
+  "settling_checks_used": 2,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "grip_events": [
+    {
+      "tick": 2,
+      "grips": [
+        false,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Track recorded robot waypoint at training frame 0"
+    },
+    {
+      "tick": 59,
+      "grips": [
+        true,
+        false
+      ],
+      "status": "finger_stability_timeout",
+      "reason": "Track recorded robot waypoint at training frame 70"
+    },
+    {
+      "tick": 64,
+      "grips": [
+        true,
+        false
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Maintain acknowledged grip setpoints at the reached poses for a fresh settling check"
+    },
+    {
+      "tick": 182,
+      "grips": [
+        true,
+        true
+      ],
+      "status": "finger_stability_timeout",
+      "reason": "Track recorded robot waypoint at training frame 155"
+    },
+    {
+      "tick": 187,
+      "grips": [
+        true,
+        true
+      ],
+      "status": "targets_reached_not_grasp_verified",
+      "reason": "Maintain acknowledged grip setpoints at the reached poses for a fresh settling check"
+    },
+    {
+      "tick": 202,
+      "grips": [
+        false,
+        true
+      ],
+      "status": "finger_stability_timeout",
+      "reason": "Track recorded robot waypoint at training frame 166"
+    }
+  ],
+  "preclose_acks": [],
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 202,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

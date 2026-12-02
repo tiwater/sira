@@ -1,0 +1,55 @@
+{
+  "parent_sha256": "3d17b6e7ec313d172ba7542d6cb7426b174af29fbe9abb67436ff97a0ae67a18",
+  "observation_sha256": "3c9c81e79b31693d6b0bcff944cd8c1a77c17edaa47b562b469396974db09d0d",
+  "observation_episode": "217b5467b9294db5bc0b9bdf3bdd2112",
+  "observation_tick": 0,
+  "donor_sha256": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "donor_frames": [
+    523,
+    553,
+    564
+  ],
+  "donor_arm": "left",
+  "arm": "right",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "anchor_m": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "target_xyz_m": [
+    0.44827602485883755,
+    -0.004600931205822251,
+    0.7741458449601231
+  ],
+  "closure_candidates": [
+    [
+      -0.3859478048397649,
+      2.1919011758447344,
+      1.728320775893027,
+      -0.9043341760007305,
+      -0.16574817900698782,
+      -0.9901885782491068
+    ],
+    [
+      -0.38648859704235644,
+      2.191438032070463,
+      1.7272906534165506,
+      -0.9038558367786939,
+      -0.1658571177624006,
+      2.150867002102042
+    ]
+  ],
+  "carry_goal": {
+    "release_xyz": [
+      -0.014988205952319332,
+      -0.0824738478158501,
+      0.9009666334029761
+    ],
+    "yaw_delta_rad": -2.374279854446711,
+    "transit_height_m": 0.9347296492473584,
+    "demonstrated_tilt_limit_rad": 0.42544361838446026,
+    "preserve_jaw_inclination": true
+  },
+  "selection": "Minimize acquisition and transfer commands among kinematically feasible candidates."
+}

@@ -1,0 +1,119 @@
+{
+  "case_layouts": 36,
+  "draft_replicates": 3,
+  "systems": {
+    "direct": {
+      "passed": 100,
+      "assigned": 108,
+      "wins_vs_direct": 0,
+      "losses_vs_direct": 0,
+      "passed_by_family": {
+        "return_to_station": 36,
+        "track_moving_station": 36,
+        "three_station_transfer": 28
+      },
+      "attempted_model_calls": 3,
+      "total_model_wall_s": 89.485,
+      "median_model_wall_s_per_draft": 15.004,
+      "replicates": [
+        {
+          "replicate": 0,
+          "passed": 32,
+          "assigned": 36,
+          "attempted_model_calls": 1,
+          "model_wall_s": 13.67
+        },
+        {
+          "replicate": 1,
+          "passed": 33,
+          "assigned": 36,
+          "attempted_model_calls": 1,
+          "model_wall_s": 15.004
+        },
+        {
+          "replicate": 2,
+          "passed": 35,
+          "assigned": 36,
+          "attempted_model_calls": 1,
+          "model_wall_s": 60.811
+        }
+      ]
+    },
+    "astra": {
+      "passed": 103,
+      "assigned": 108,
+      "wins_vs_direct": 3,
+      "losses_vs_direct": 0,
+      "passed_by_family": {
+        "return_to_station": 36,
+        "track_moving_station": 36,
+        "three_station_transfer": 31
+      },
+      "attempted_model_calls": 13,
+      "total_model_wall_s": 657.073,
+      "median_model_wall_s_per_draft": 215.111,
+      "replicates": [
+        {
+          "replicate": 0,
+          "passed": 35,
+          "assigned": 36,
+          "attempted_model_calls": 5,
+          "model_wall_s": 127.622
+        },
+        {
+          "replicate": 1,
+          "passed": 33,
+          "assigned": 36,
+          "attempted_model_calls": 2,
+          "model_wall_s": 215.111
+        },
+        {
+          "replicate": 2,
+          "passed": 35,
+          "assigned": 36,
+          "attempted_model_calls": 6,
+          "model_wall_s": 314.34
+        }
+      ]
+    },
+    "carbon": {
+      "passed": 100,
+      "assigned": 108,
+      "wins_vs_direct": 0,
+      "losses_vs_direct": 0,
+      "passed_by_family": {
+        "return_to_station": 36,
+        "track_moving_station": 36,
+        "three_station_transfer": 28
+      },
+      "attempted_model_calls": 14,
+      "total_model_wall_s": 627.315,
+      "median_model_wall_s_per_draft": 261.397,
+      "replicates": [
+        {
+          "replicate": 0,
+          "passed": 32,
+          "assigned": 36,
+          "attempted_model_calls": 6,
+          "model_wall_s": 91.735
+        },
+        {
+          "replicate": 1,
+          "passed": 33,
+          "assigned": 36,
+          "attempted_model_calls": 5,
+          "model_wall_s": 261.397
+        },
+        {
+          "replicate": 2,
+          "passed": 35,
+          "assigned": 36,
+          "attempted_model_calls": 3,
+          "model_wall_s": 274.183
+        }
+      ]
+    }
+  },
+  "accounting": "Per-arm model time includes shared author generation and every recorded attempt, including failures. Summing across arms counts the common draft repeatedly.",
+  "interpretation": "Descriptive paired comparisons reuse the same family/seed cases across drafts."
+}

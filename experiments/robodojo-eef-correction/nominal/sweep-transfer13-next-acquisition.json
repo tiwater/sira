@@ -1,0 +1,25 @@
+{
+  "evidence": "Recorded head RGB at tick 300 of the held-broom runs on layouts 10 and 13. The next closure proxy is taken only from the source. Screen the same whole-component matching rule on the next acquisition. No dispatch.",
+  "reference_episode": "18ecfc776a774bad80e7b64127c85f86",
+  "target_episode": "29246c87cbd94d58823e95f764773d45",
+  "tick": 300,
+  "source_closure": 428,
+  "source_grasp": [
+    281.0323877580992,
+    189.5622919912757
+  ],
+  "checks": [
+    {
+      "radius": 60,
+      "reason": "No foreground component at proposed grasp"
+    },
+    {
+      "radius": 75,
+      "reason": "No foreground component at proposed grasp"
+    },
+    {
+      "radius": 90,
+      "reason": "No foreground component at proposed grasp"
+    }
+  ]
+}

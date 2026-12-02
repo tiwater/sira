@@ -1,0 +1,576 @@
+[libero_spatial_t0] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t0] Task: 'pick up the black bowl between the plate and the ramekin and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t0][Shared it=1] dev=0/5
+  [libero_spatial_t0][ASPIRE it=2] dev=5/5
+  [libero_spatial_t0][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t0][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t0][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t0][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t0][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0606m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.1118, closed_width=0.0084m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t0][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=3/5 regs=0 prog=0.055 attr=['approach_missed_object', 'approach_missed_object']
+  [libero_spatial_t0][TRAX it=3] (H-Subroutine2: Preserve Working Path + Add Closed-Loop Multi-Side Grasp Fallback) dev=5/5 regs=0 prog=0.133 attr=[]
+[libero_spatial_t0][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t0][EVAL] aspire_protocol  -> 10/10 (100.0%)
+[libero_spatial_t0][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t0][EVAL] craft_full       -> 9/10 (90.0%)
+[libero_spatial_t1] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t1] Task: 'pick up the black bowl next to the ramekin and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t1][Shared it=1] dev=0/5
+  [libero_spatial_t1][ASPIRE it=2] dev=0/5
+  [libero_spatial_t1][ASPIRE it=3] dev=5/5
+  [libero_spatial_t1][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t1][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t1][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t1][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t1][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0629m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.2391, closed_width=0.0094m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t1][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.010 attr=['never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort']
+  [libero_spatial_t1][TRAX it=3] AST blocked (0 resets wasted): ['Line 78: forbidden construct `Lambda`']
+  [libero_spatial_t1][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=5/5 regs=0 prog=0.132 attr=[]
+[libero_spatial_t1][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t1][EVAL] aspire_protocol  -> 9/10 (90.0%)
+[libero_spatial_t1][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t1][EVAL] craft_full       -> 10/10 (100.0%)
+[libero_spatial_t2] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t2] Task: 'pick up the black bowl from table center and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t2][Shared it=1] dev=0/5
+  [libero_spatial_t2][ASPIRE it=2] dev=0/5
+  [libero_spatial_t2][ASPIRE it=3] dev=5/5
+  [libero_spatial_t2][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t2][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t2][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t2][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t2][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0698m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=3.142, gripper_yaw_rad=4.712 (jaw_rel_rad=1.571, clearance_m=0.1922, closed_width=0.0044m; 1/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t2][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=5/5 regs=0 prog=0.134 attr=[]
+[libero_spatial_t2][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t2][EVAL] aspire_protocol  -> 10/10 (100.0%)
+[libero_spatial_t2][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t2][EVAL] craft_full       -> 10/10 (100.0%)
+[libero_spatial_t3] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t3] Task: 'pick up the black bowl on the cookie box and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t3][Shared it=1] dev=0/5
+  [libero_spatial_t3][ASPIRE it=2] dev=5/5
+  [libero_spatial_t3][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t3][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t3][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t3][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t3][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0622m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=6.283 (jaw_rel_rad=1.571, clearance_m=0.0401, closed_width=0.0085m; 2/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t3][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=5/5 regs=0 prog=0.126 attr=[]
+[libero_spatial_t3][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t3][EVAL] aspire_protocol  -> 10/10 (100.0%)
+[libero_spatial_t3][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t3][EVAL] craft_full       -> 10/10 (100.0%)
+[libero_spatial_t4] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t4] Task: 'pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t4][Shared it=1] dev=0/5
+  [libero_spatial_t4][ASPIRE it=2] dev=0/5
+  [libero_spatial_t4][ASPIRE it=3] dev=0/5
+  [libero_spatial_t4][ASPIRE it=4] dev=0/5
+  [libero_spatial_t4][ASPIRE it=5] dev=0/5
+  [libero_spatial_t4][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t4][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t4][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t4][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t4][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0473m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=3.142, gripper_yaw_rad=4.712 (jaw_rel_rad=1.571, clearance_m=0.1592, closed_width=0.0104m; 3/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t4][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=3/5 regs=0 prog=0.068 attr=['never_closed_gripper_early_abort', 'approach_missed_object']
+  [libero_spatial_t4][TRAX it=3] (H-Subroutine2: Preserve Working Path + Add Closed-Loop Multi-Side Grasp Fallback) dev=4/5 regs=0 prog=0.103 attr=['never_closed_gripper_early_abort']
+  [libero_spatial_t4][TRAX it=4] (H-Subroutine1: Selective Subroutine Repair (1 failing init state(s))) dev=4/5 regs=0 prog=0.102 attr=['never_closed_gripper_early_abort']
+  [libero_spatial_t4][TRAX it=5] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=5/5 regs=0 prog=0.133 attr=[]
+[libero_spatial_t4][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t4][EVAL] aspire_protocol  -> 0/10 (0.0%)
+[libero_spatial_t4][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t4][EVAL] craft_full       -> 9/10 (90.0%)
+[libero_spatial_t5] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t5] Task: 'pick up the black bowl on the ramekin and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t5][Shared it=1] dev=0/5
+  [libero_spatial_t5][ASPIRE it=2] dev=0/5
+  [libero_spatial_t5][ASPIRE it=3] dev=0/5
+  [libero_spatial_t5][ASPIRE it=4] dev=0/5
+  [libero_spatial_t5][ASPIRE it=5] dev=0/5
+  [libero_spatial_t5][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t5][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t5][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t5][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t5][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.068m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=3.142, gripper_yaw_rad=4.712 (jaw_rel_rad=1.571, clearance_m=0.0517, closed_width=0.0115m; 1/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t5][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.006 attr=['grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip']
+  [libero_spatial_t5][TRAX it=3] AST blocked (0 resets wasted): ['Line 67: forbidden construct `Lambda`']
+  [libero_spatial_t5][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=0/5 regs=0 prog=-0.033 attr=['approach_missed_object', 'approach_missed_object', 'approach_missed_object', 'approach_missed_object', 'approach_missed_object']
+  [libero_spatial_t5][TRAX it=5] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.019 attr=['never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort']
+[libero_spatial_t5][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t5][EVAL] aspire_protocol  -> 0/10 (0.0%)
+[libero_spatial_t5][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t5][EVAL] craft_full       -> 0/10 (0.0%)
+[libero_spatial_t6] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t6] Task: 'pick up the black bowl next to the cookie box and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t6][Shared it=1] dev=0/5
+  [libero_spatial_t6][ASPIRE it=2] dev=0/5
+  [libero_spatial_t6][ASPIRE it=3] dev=1/5
+  [libero_spatial_t6][ASPIRE it=4] dev=3/5
+  [libero_spatial_t6][ASPIRE it=5] dev=3/5
+  [libero_spatial_t6][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t6][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t6][SimEX-Protocol it=4] dev=1/5 regs=0
+  [libero_spatial_t6][SimEX-Protocol it=5] dev=3/5 regs=1
+  [libero_spatial_t6][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0758m at radius_m=0.0, z_offset_m=0.0, world_angle_rad=0.0, gripper_yaw_rad=0.001 (jaw_rel_rad=0.0, clearance_m=0.1217, closed_width=0.0058m; 1/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t6][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.058 attr=['never_closed_gripper_early_abort', 'approach_missed_object', 'approach_missed_object', 'approach_missed_object', 'never_closed_gripper_early_abort']
+  [libero_spatial_t6][TRAX it=3] (H-Ground2: Exact Spatial-Relation Grounding + Unblocked Approach) dev=0/5 regs=0 prog=-0.016 attr=['grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip']
+  [libero_spatial_t6][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=0/5 regs=0 prog=-0.018 attr=['never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort']
+  [libero_spatial_t6][TRAX it=5] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=0.000 attr=['approach_missed_object', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'insertion_or_release_precision_error', 'grasp_missed_or_slip']
+[libero_spatial_t6][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t6][EVAL] aspire_protocol  -> 4/10 (40.0%)
+[libero_spatial_t6][EVAL] simex_protocol   -> 2/10 (20.0%)
+[libero_spatial_t6][EVAL] craft_full       -> 0/10 (0.0%)
+[libero_spatial_t7] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t7] Task: 'pick up the black bowl on the stove and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t7][Shared it=1] dev=0/5
+  [libero_spatial_t7][ASPIRE it=2] dev=0/5
+  [libero_spatial_t7][ASPIRE it=3] dev=0/5
+  [libero_spatial_t7][ASPIRE it=4] dev=0/5
+  [libero_spatial_t7][ASPIRE it=5] dev=0/5
+  [libero_spatial_t7][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t7][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t7][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t7][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t7][TRAX ActiveProbe] +1 sim reset -> ['Scanned 4 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0675m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=0.0, gripper_yaw_rad=1.571 (jaw_rel_rad=1.571, clearance_m=0.3006, closed_width=0.0256m; 3/4 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t7][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.007 attr=['never_closed_gripper_early_abort', 'grasp_missed_or_slip', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort']
+  [libero_spatial_t7][TRAX it=3] (H-Ground2: Exact Spatial-Relation Grounding + Unblocked Approach) dev=0/5 regs=0 prog=0.017 attr=['insertion_or_release_precision_error', 'grasp_missed_or_slip', 'insertion_or_release_precision_error', 'insertion_or_release_precision_error', 'grasp_missed_or_slip']
+  [libero_spatial_t7][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=0/5 regs=0 prog=0.017 attr=['insertion_or_release_precision_error', 'grasp_missed_or_slip', 'insertion_or_release_precision_error', 'insertion_or_release_precision_error', 'grasp_missed_or_slip']
+  [libero_spatial_t7][TRAX it=5] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=0.017 attr=['insertion_or_release_precision_error', 'grasp_missed_or_slip', 'insertion_or_release_precision_error', 'insertion_or_release_precision_error', 'grasp_missed_or_slip']
+[libero_spatial_t7][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t7][EVAL] aspire_protocol  -> 0/10 (0.0%)
+[libero_spatial_t7][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t7][EVAL] craft_full       -> 0/10 (0.0%)
+[libero_spatial_t8] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t8] Task: 'pick up the black bowl next to the plate and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t8][Shared it=1] dev=0/5
+  [libero_spatial_t8][ASPIRE it=2] dev=0/5
+  [libero_spatial_t8][ASPIRE it=3] dev=1/5
+  [libero_spatial_t8][ASPIRE it=4] dev=2/5
+  [libero_spatial_t8][ASPIRE it=5] dev=0/5
+  [libero_spatial_t8][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t8][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t8][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t8][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t8][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.054m at radius_m=0.0, z_offset_m=0.0, world_angle_rad=0.0, gripper_yaw_rad=-0.001 (jaw_rel_rad=0.0, clearance_m=0.1194, closed_width=0.0116m; 1/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t8][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.013 attr=['never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort']
+  [libero_spatial_t8][TRAX it=3] (H-Ground2: Exact Spatial-Relation Grounding + Unblocked Approach) dev=0/5 regs=0 prog=-0.013 attr=['grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip']
+  [libero_spatial_t8][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=0/5 regs=0 prog=-0.019 attr=['grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip']
+  [libero_spatial_t8][TRAX it=5] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=1/5 regs=0 prog=0.019 attr=['grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip', 'grasp_missed_or_slip']
+[libero_spatial_t8][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t8][EVAL] aspire_protocol  -> 7/10 (70.0%)
+[libero_spatial_t8][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t8][EVAL] craft_full       -> 2/10 (20.0%)
+[libero_spatial_t9] Launching isolated worker subprocess (FD-leak safe)...
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/hugh/tc/trax/.venv-libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/hugh/tc/trax/.libero-src/libero/libero/../datasets does not exist!
+[libero_spatial_t9] Task: 'pick up the black bowl on the wooden cabinet and place it on the plate' (dev=[0, 1, 2, 3, 4], eval=5..14)
+  [libero_spatial_t9][Shared it=1] dev=0/5
+  [libero_spatial_t9][ASPIRE it=2] dev=0/5
+  [libero_spatial_t9][ASPIRE it=3] dev=5/5
+  [libero_spatial_t9][SimEX-Protocol it=2] dev=0/5 regs=0
+  [libero_spatial_t9][SimEX-Protocol it=3] dev=0/5 regs=0
+  [libero_spatial_t9][SimEX-Protocol it=4] dev=0/5 regs=0
+  [libero_spatial_t9][SimEX-Protocol it=5] dev=0/5 regs=0
+  [libero_spatial_t9][TRAX ActiveProbe] +1 sim reset -> ['Scanned 5 free-space radial/center grasps on `akita_black_bowl_1` (frame=world_free_space_radial, NOT random object yaw); best secure lift=0.0607m at radius_m=0.04, z_offset_m=0.02, world_angle_rad=4.712, gripper_yaw_rad=4.712 (jaw_rel_rad=0.0, clearance_m=0.3349, closed_width=0.0107m; 3/5 samples lifted >=0.03m). Prefer secure narrow pinch (closed_width<0.05m) over fragile wide outer-chord grasp.']
+  [libero_spatial_t9][TRAX it=2] (H-FreeSpace1: Max-Clearance Free-Space Contact & Probe-Grounded Jaw Alignment) dev=0/5 regs=0 prog=-0.012 attr=['never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'never_closed_gripper_early_abort', 'grasp_missed_or_slip', 'never_closed_gripper_early_abort']
+  [libero_spatial_t9][TRAX it=3] AST blocked (0 resets wasted): ['Line 83: forbidden construct `Lambda`']
+  [libero_spatial_t9][TRAX it=4] (H-Place3: High-Clearance Transport, Obstacle Avoidance & Precision Release) dev=1/5 regs=0 prog=0.130 attr=['insertion_or_release_precision_error', 'insertion_or_release_precision_error', 'insertion_or_release_precision_error', 'insertion_or_release_precision_error']
+  [libero_spatial_t9][TRAX it=5] (H-Subroutine2: Preserve Working Path + Add Closed-Loop Multi-Side Grasp Fallback) dev=5/5 regs=0 prog=0.130 attr=[]
+[libero_spatial_t9][EVAL] strong_zeroshot  -> 0/10 (0.0%)
+[libero_spatial_t9][EVAL] aspire_protocol  -> 10/10 (100.0%)
+[libero_spatial_t9][EVAL] simex_protocol   -> 0/10 (0.0%)
+[libero_spatial_t9][EVAL] craft_full       -> 7/10 (70.0%)
+{
+  "benchmark_version": "TRAX-LIBERO-v1.0",
+  "summary_by_method": {
+    "strong_zeroshot": {
+      "method_id": "strong_zeroshot",
+      "label": "Strong Zero-Shot",
+      "passed": 0,
+      "total_trials": 100,
+      "pass_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.037
+      ],
+      "by_task": {
+        "libero_spatial_t0": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t1": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t2": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t3": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t4": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t5": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t6": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t7": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t8": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t9": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        }
+      },
+      "dev_llm_calls": 10,
+      "dev_sim_resets": 0,
+      "eval_llm_calls": 0,
+      "mean_wall_s": 2.122,
+      "p95_wall_s": 4.256
+    },
+    "aspire_protocol": {
+      "method_id": "aspire_protocol",
+      "label": "ASPIRE-Protocol (Adapted)",
+      "passed": 60,
+      "total_trials": 100,
+      "pass_rate": 0.6,
+      "wilson_95_ci": [
+        0.502,
+        0.6906
+      ],
+      "by_task": {
+        "libero_spatial_t0": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t1": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "libero_spatial_t2": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t3": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t4": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t5": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t6": {
+          "passed": 4,
+          "total": 10,
+          "rate": 0.4
+        },
+        "libero_spatial_t7": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t8": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7
+        },
+        "libero_spatial_t9": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        }
+      },
+      "dev_llm_calls": 38,
+      "dev_sim_resets": 190,
+      "eval_llm_calls": 0,
+      "mean_wall_s": 4.159,
+      "p95_wall_s": 5.549
+    },
+    "simex_protocol": {
+      "method_id": "simex_protocol",
+      "label": "SimEX-Protocol (Adapted)",
+      "passed": 2,
+      "total_trials": 100,
+      "pass_rate": 0.02,
+      "wilson_95_ci": [
+        0.0055,
+        0.07
+      ],
+      "by_task": {
+        "libero_spatial_t0": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t1": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t2": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t3": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t4": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t5": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t6": {
+          "passed": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "libero_spatial_t7": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t8": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t9": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        }
+      },
+      "dev_llm_calls": 50,
+      "dev_sim_resets": 250,
+      "eval_llm_calls": 0,
+      "mean_wall_s": 3.593,
+      "p95_wall_s": 4.984
+    },
+    "craft_full": {
+      "method_id": "craft_full",
+      "label": "TRAX (ActiveProbe + SubroutineRepair + Skills)",
+      "passed": 57,
+      "total_trials": 100,
+      "pass_rate": 0.57,
+      "wilson_95_ci": [
+        0.4722,
+        0.6627
+      ],
+      "by_task": {
+        "libero_spatial_t0": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "libero_spatial_t1": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t2": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t3": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "libero_spatial_t4": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "libero_spatial_t5": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t6": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t7": {
+          "passed": 0,
+          "total": 10,
+          "rate": 0.0
+        },
+        "libero_spatial_t8": {
+          "passed": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "libero_spatial_t9": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7
+        }
+      },
+      "dev_llm_calls": 41,
+      "dev_sim_resets": 200,
+      "eval_llm_calls": 0,
+      "mean_wall_s": 4.026,
+      "p95_wall_s": 4.759
+    }
+  },
+  "paired_mcnemar_craft_vs": {
+    "strong_zeroshot": {
+      "n_a_only": 57,
+      "n_b_only": 0,
+      "discordant": 57,
+      "p_value": 0.0
+    },
+    "aspire_protocol": {
+      "n_a_only": 11,
+      "n_b_only": 14,
+      "discordant": 25,
+      "p_value": 0.690038
+    },
+    "simex_protocol": {
+      "n_a_only": 57,
+      "n_b_only": 2,
+      "discordant": 59,
+      "p_value": 0.0
+    }
+  }
+}

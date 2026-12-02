@@ -1,0 +1,42 @@
+{
+  "observation_reviews": [
+    {
+      "episode_id": "e6ad9338a13d4dd3959e8c1659e21d6f",
+      "tick": 870,
+      "elapsed_seconds": 0.1310198619903531,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination",
+        "edge_method": "outline",
+        "visible_regions": 1,
+        "continue": false,
+        "target_error_px": null
+      }
+    }
+  ],
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": false,
+  "native_success": null,
+  "raw_native_score": null,
+  "native_score_100": null,
+  "task": "sweep_blocks",
+  "layout": 10,
+  "episode_id": "e6ad9338a13d4dd3959e8c1659e21d6f",
+  "mode": "observation_gated_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "bank_sha256": null,
+  "contact_registration": null,
+  "model_calls": 0,
+  "native_ticks": 870,
+  "active_skill_ticks": 870,
+  "stationary_ticks": 0,
+  "disposition": "observation_review_handoff",
+  "wall_seconds": 138.00978655499057,
+  "native_horizon": 1000,
+  "native_status": "incomplete",
+  "success_during_stationary_hold": false
+}

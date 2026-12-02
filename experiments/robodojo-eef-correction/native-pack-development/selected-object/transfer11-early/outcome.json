@@ -1,0 +1,38 @@
+{
+  "trace_sha256": "48e1bd268646942e2a66052345b00b81b580f91070bd81bf247f2ee6795fcf90",
+  "episode_id": "32d4f58b35d541ca8da6eedb561778d7",
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "skill_sha256": "72b682713e232c992115b2192fdcbc4963d2209a467a97f37548ff1b28365700",
+  "model_calls_used": 0,
+  "settling_checks_used": 0,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "zero_progress",
+    "native_control_steps": 31,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "last_motion": {
+    "status": "self_collision",
+    "error": "Self-collision cooked clearance 0.000912 m; required > 0.001000 m",
+    "executed_steps": 0
+  },
+  "disposition": {
+    "reason": "Track recorded robot waypoint at training frame 14",
+    "verify": "Compare both observed arms and object motion with the intended manipulation."
+  }
+}

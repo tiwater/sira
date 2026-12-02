@@ -1,0 +1,23 @@
+{
+  "scope": "Same 660 acknowledged active commands, fresh reset; ESI-selected original versus dense replay of frozen selected commands. Image agreement at the segment boundary, with no independent native score during the bounded pickup replay.",
+  "original_episode": "fb608aa4e3bc449c8dfa4ae3f8fe8345",
+  "replay_episode": "ec4d2675735f4cbfb653ab5dfe868845",
+  "tick": 660,
+  "rows": [
+    {
+      "camera": "cam_high",
+      "fraction_pixels_changed_above_20": 1.953125e-05,
+      "mean_channel_absolute_difference": 0.40438151041666665
+    },
+    {
+      "camera": "cam_left_wrist",
+      "fraction_pixels_changed_above_20": 6.510416666666667e-06,
+      "mean_channel_absolute_difference": 0.42322808159722225
+    },
+    {
+      "camera": "cam_right_wrist",
+      "fraction_pixels_changed_above_20": 0.0040071614583333335,
+      "mean_channel_absolute_difference": 0.5729231770833333
+    }
+  ]
+}

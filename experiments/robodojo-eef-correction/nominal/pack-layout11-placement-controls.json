@@ -1,0 +1,83 @@
+{
+  "evidence": "Native simulator development, same layout 11, separate resets. Source phase indices mapped through actual acknowledged commands, including the ESI selector. Finger-box contact counts are distinct native ticks per phase, any active finger.",
+  "rows": [
+    {
+      "mode": "translation",
+      "episode": "244bcd9a5628489ba8995579c802d541",
+      "native_score_100": 0.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_ticks": 710,
+      "stationary_ticks": 590,
+      "carry_ticks": 169,
+      "valid_carry_windows": 169,
+      "both_fingers_car_ticks": 169,
+      "finger_box_ticks": {
+        "carry": 0,
+        "release": 0,
+        "withdrawal": 0
+      },
+      "final_camera_tick": 1300,
+      "image_ticks": [
+        366,
+        450,
+        535,
+        575,
+        1300
+      ],
+      "wall_seconds": 207.9255851940252
+    },
+    {
+      "mode": "lookahead",
+      "episode": "b7df6eb5f06d4664b8f4662669e5879f",
+      "native_score_100": 10.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_ticks": 784,
+      "stationary_ticks": 516,
+      "carry_ticks": 221,
+      "valid_carry_windows": 221,
+      "both_fingers_car_ticks": 221,
+      "finger_box_ticks": {
+        "carry": 19,
+        "release": 12,
+        "withdrawal": 24
+      },
+      "final_camera_tick": 1300,
+      "image_ticks": [
+        385,
+        495,
+        605,
+        645,
+        1300
+      ],
+      "wall_seconds": 214.22156082402216
+    },
+    {
+      "mode": "esi",
+      "episode": "85614b9d85c14e758eeddee47fe773fe",
+      "native_score_100": 10.0,
+      "native_success": false,
+      "native_ticks": 1300,
+      "active_ticks": 347,
+      "stationary_ticks": 953,
+      "carry_ticks": 79,
+      "valid_carry_windows": 79,
+      "both_fingers_car_ticks": 69,
+      "finger_box_ticks": {
+        "carry": 5,
+        "release": 9,
+        "withdrawal": 7
+      },
+      "final_camera_tick": 1300,
+      "image_ticks": [
+        200,
+        250,
+        300,
+        300,
+        1300
+      ],
+      "wall_seconds": 223.30055411695503
+    }
+  ]
+}

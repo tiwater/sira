@@ -1,0 +1,232 @@
+{
+  "evidence": "Offline simulator RGB only at tick 700. Material contour segments are visible proposals; the reviewer may abstain. Perspective projection cannot certify that the lip is on the table.",
+  "prompt": "Inspect each independent simulator image. Top is raw overhead RGB, bottom duplicates that view with numbered segments derived from current visible material contours. Identify the straight free opening of the yellow dustpan where a block can enter from the table. Use the straight floor-to-table lip, not the raised sides or the broom. Which numbered segment traces this opening? If the opening is occluded or none closely follows it, answer null. State briefly what is visible and which direction the free opening faces in image coordinates. Do not infer hidden endpoints. Return JSON array with image (one-based), segment (integer or null), explanation. Offline RGB-only review, no actuation.",
+  "rows": [
+    {
+      "tag": "reference",
+      "episode": "18ecfc776a774bad80e7b64127c85f86",
+      "image": "sweep-held-edge-700-reference.jpg",
+      "edges": [
+        [
+          [
+            269,
+            200
+          ],
+          [
+            275,
+            233
+          ]
+        ],
+        [
+          [
+            302,
+            255
+          ],
+          [
+            341,
+            263
+          ]
+        ],
+        [
+          [
+            341,
+            263
+          ],
+          [
+            355,
+            203
+          ]
+        ],
+        [
+          [
+            352,
+            195
+          ],
+          [
+            323,
+            182
+          ]
+        ],
+        [
+          [
+            295,
+            182
+          ],
+          [
+            282,
+            206
+          ]
+        ]
+      ],
+      "review": {
+        "image": 1,
+        "segment": 3,
+        "explanation": "The visible straight floor-to-table lip runs along the dustpan\u2019s right edge. The free opening faces right, slightly downward."
+      },
+      "edge_px": [
+        [
+          341,
+          263
+        ],
+        [
+          355,
+          203
+        ]
+      ]
+    },
+    {
+      "tag": "transfer13-two-acquisitions",
+      "episode": "5b618e6794ee42e68b952277c84a86ae",
+      "image": "sweep-held-edge-700-transfer13-two-acquisitions.jpg",
+      "edges": [
+        [
+          [
+            323,
+            180
+          ],
+          [
+            271,
+            152
+          ]
+        ],
+        [
+          [
+            297,
+            178
+          ],
+          [
+            281,
+            207
+          ]
+        ],
+        [
+          [
+            264,
+            214
+          ],
+          [
+            296,
+            209
+          ]
+        ],
+        [
+          [
+            296,
+            209
+          ],
+          [
+            323,
+            180
+          ]
+        ],
+        [
+          [
+            477,
+            164
+          ],
+          [
+            493,
+            193
+          ]
+        ],
+        [
+          [
+            234,
+            199
+          ],
+          [
+            206,
+            225
+          ]
+        ],
+        [
+          [
+            217,
+            232
+          ],
+          [
+            238,
+            212
+          ]
+        ]
+      ],
+      "review": {
+        "image": 2,
+        "segment": 1,
+        "explanation": "The visible straight lip runs diagonally down-right along the dustpan\u2019s upper-right boundary. The free opening faces upper-right; its leftward continuation is obscured by the gripper."
+      },
+      "edge_px": [
+        [
+          323,
+          180
+        ],
+        [
+          271,
+          152
+        ]
+      ]
+    },
+    {
+      "tag": "transfer13-held-edge",
+      "episode": "ecc9fb710f494bd28c7d60d9220056e9",
+      "image": "sweep-held-edge-700-transfer13-held-edge.jpg",
+      "edges": [
+        [
+          [
+            296,
+            252
+          ],
+          [
+            339,
+            261
+          ]
+        ],
+        [
+          [
+            339,
+            261
+          ],
+          [
+            355,
+            195
+          ]
+        ],
+        [
+          [
+            355,
+            195
+          ],
+          [
+            316,
+            178
+          ]
+        ],
+        [
+          [
+            477,
+            163
+          ],
+          [
+            491,
+            192
+          ]
+        ]
+      ],
+      "review": {
+        "image": 3,
+        "segment": 2,
+        "explanation": "The visible straight floor-to-table lip follows the dustpan\u2019s right edge. The free opening faces right, slightly downward."
+      },
+      "edge_px": [
+        [
+          339,
+          261
+        ],
+        [
+          355,
+          195
+        ]
+      ]
+    }
+  ]
+}

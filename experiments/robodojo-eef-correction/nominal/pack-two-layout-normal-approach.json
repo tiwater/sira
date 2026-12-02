@@ -1,0 +1,59 @@
+{
+  "evidence": "Recorded two-layout simulator kinematic screen. Plane-normal approach with projected training jaw axis, demonstrated heights and gripper schedule. No scene clearance, actuation or grasp verification.",
+  "rows": [
+    {
+      "layout": 11,
+      "arm": "left",
+      "swap_jaws": false,
+      "commands": 195,
+      "bridge": 135
+    },
+    {
+      "layout": 11,
+      "arm": "left",
+      "swap_jaws": true,
+      "commands": 195,
+      "bridge": 135
+    },
+    {
+      "layout": 11,
+      "arm": "right",
+      "swap_jaws": false,
+      "commands": 200,
+      "bridge": 140
+    },
+    {
+      "layout": 11,
+      "arm": "right",
+      "swap_jaws": true,
+      "commands": 112,
+      "bridge": 52
+    },
+    {
+      "layout": 12,
+      "arm": "left",
+      "swap_jaws": false,
+      "commands": 131,
+      "bridge": 71
+    },
+    {
+      "layout": 12,
+      "arm": "left",
+      "swap_jaws": true,
+      "commands": 161,
+      "bridge": 101
+    },
+    {
+      "layout": 12,
+      "arm": "right",
+      "swap_jaws": false,
+      "abstain": "Unresolved approach at demonstration frame 18"
+    },
+    {
+      "layout": 12,
+      "arm": "right",
+      "swap_jaws": true,
+      "abstain": "Unresolved approach at demonstration frame 18"
+    }
+  ]
+}

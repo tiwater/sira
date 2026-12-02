@@ -1,0 +1,166 @@
+{
+  "episode_id": "aa6d06f91f7e49e0ba460deac12f30a9",
+  "native_score_100": 50.0,
+  "selector": "esi-v2",
+  "skill_sha256": "b76761b010b29601cf80c921b1f17f3b344e4e3cf0b760adcd372a8601331bfc",
+  "active_ticks": 1098,
+  "last_source_frame": 1346,
+  "native_ticks": 1300,
+  "arm": "left",
+  "phases": {
+    "shoe_open_approach": {
+      "ticks": 60,
+      "valid_ticks": 60,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 1,
+      "last_tick": 60
+    },
+    "shoe_close_lift": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 61,
+      "last_tick": 72
+    },
+    "shoe_carry": {
+      "ticks": 52,
+      "valid_ticks": 52,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 73,
+      "last_tick": 124
+    },
+    "shoe_release": {
+      "ticks": 6,
+      "valid_ticks": 6,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 125,
+      "last_tick": 130
+    },
+    "shoe_withdrawal": {
+      "ticks": 50,
+      "valid_ticks": 50,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 131,
+      "last_tick": 180
+    },
+    "car_prefix": {
+      "ticks": 347,
+      "valid_ticks": 347,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 181,
+      "last_tick": 527
+    },
+    "brush_open_approach": {
+      "ticks": 56,
+      "valid_ticks": 56,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 7
+      },
+      "both_fingers": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 7
+      },
+      "first_tick": 528,
+      "last_tick": 583
+    },
+    "brush_close_lift": {
+      "ticks": 20,
+      "valid_ticks": 20,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 12,
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 18
+      },
+      "both_fingers": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 12,
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 17
+      },
+      "first_tick": 584,
+      "last_tick": 603
+    },
+    "brush_carry": {
+      "ticks": 125,
+      "valid_ticks": 125,
+      "any_finger": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 125
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 125
+      },
+      "first_tick": 604,
+      "last_tick": 728
+    },
+    "brush_release": {
+      "ticks": 9,
+      "valid_ticks": 9,
+      "any_finger": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 4
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/electric_toothbrush/electric_toothbrush_2_2": 4
+      },
+      "first_tick": 729,
+      "last_tick": 737
+    },
+    "brush_withdrawal": {
+      "ticks": 48,
+      "valid_ticks": 48,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 738,
+      "last_tick": 785
+    },
+    "hammer_open_transfer": {
+      "ticks": 57,
+      "valid_ticks": 57,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 786,
+      "last_tick": 842
+    },
+    "hammer_approach": {
+      "ticks": 22,
+      "valid_ticks": 22,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 843,
+      "last_tick": 864
+    },
+    "hammer_close_and_lift": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 865,
+      "last_tick": 876
+    },
+    "hammer_carry": {
+      "ticks": 163,
+      "valid_ticks": 163,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 877,
+      "last_tick": 1039
+    },
+    "hammer_release": {
+      "ticks": 11,
+      "valid_ticks": 11,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 1040,
+      "last_tick": 1050
+    },
+    "hammer_withdrawal": {
+      "ticks": 48,
+      "valid_ticks": 48,
+      "any_finger": {},
+      "both_fingers": {},
+      "first_tick": 1051,
+      "last_tick": 1098
+    }
+  }
+}

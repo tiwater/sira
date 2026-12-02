@@ -1,0 +1,44 @@
+{
+  "evidence": "Recorded native development state at tick 500 plus independently reviewed visible edges. First endpoint in each camera image is the corresponding exposed corner at the lip/side joint. The other endpoint supplies visible edge direction only. The rigid-grasp assumption and training grasp-height plane require a new native test.",
+  "cut": 500,
+  "arrive": 625,
+  "withdraw": 885,
+  "restore": 940,
+  "parent_sha256": "f6157a5b6d70365529967bb098772411fd31c72359cefe3f464dd9cc357b4071",
+  "observed_edge_px": [
+    [
+      322,
+      178
+    ],
+    [
+      271,
+      153
+    ]
+  ],
+  "desired_edge_px": [
+    [
+      342,
+      262
+    ],
+    [
+      356,
+      202
+    ]
+  ],
+  "screens": [
+    {
+      "fraction": 1.0,
+      "admitted": true,
+      "range_ticks": [
+        500,
+        940
+      ],
+      "yaw_deg": -71.05651780835836,
+      "corner_shift_m": [
+        0.040556601996738294,
+        -0.22899185947457132
+      ]
+    }
+  ],
+  "readout": "Compare the observed lip at tick 700 to the reviewed reference, using the corresponding exposed corner and directed edge. An incomplete view yields unknown. Require smaller corner error and angular error than the paired parent; independently report retention through tick 700, visible terminal deposits, and the native score."
+}

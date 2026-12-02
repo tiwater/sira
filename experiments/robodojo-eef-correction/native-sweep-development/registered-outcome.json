@@ -1,0 +1,307 @@
+{
+  "evidence_source": "simulator",
+  "split": "standard development",
+  "task": "sweep_blocks",
+  "layout": 10,
+  "variant": "registered",
+  "trace_sha256": "7ca92b045f3e76098449b6fe02797af25e3ddca4cc19faa9c831ef41017739a2",
+  "archive_sha256": "12c148e9a2d7851e9b151615804879f7b59b062d80fb9f21926c4f9b7cc6f59e",
+  "controller": {
+    "task": "sweep_blocks",
+    "layout": 10,
+    "mode": "frozen_replay",
+    "skill_sha256": "923c75be23a8ceb2d43765c31bd3928450c0213f05f8752e8436447e88ff918f",
+    "correction_adapter_sha256": "d8293d775d492194759e7dc8f6f6f1d2bf042dc3f0fde672d44c772a0d6a4842",
+    "native_client": "GPTOnlyTools",
+    "student": null,
+    "recovery_calls": 0,
+    "review_budget": 1000,
+    "nominal_head_axes": null,
+    "reviewer_model": null,
+    "reviewer_reasoning_effort": null
+  },
+  "server_summary": {
+    "episode_id": "3a2223a93a064505a00376d2266a5d5f",
+    "step_id": 59,
+    "success": false,
+    "terminated": false,
+    "truncated": false,
+    "complete": false,
+    "reason": "abstained",
+    "video_frames": 60,
+    "control_dt": 0.04,
+    "no_rollback": true,
+    "evaluation_case": null
+  },
+  "evaluation_outcome": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 59,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "verified_dispatches": 20,
+  "model_calls": 0,
+  "pi05_inference_calls": 0,
+  "controller_wall_seconds": 298.0250511960003,
+  "simulated_seconds": 2.36,
+  "last_decision": {
+    "abstain": true,
+    "reason": "Host did not confirm arrival at the previous EEF target"
+  },
+  "last_dispatch": {
+    "waypoint": "Track recorded robot waypoint at training frame 70",
+    "status": "finger_stability_timeout",
+    "receipt_sha256": "26c2bbebf9e30081ac5b9a67ec78d5ec5210a555306c7fed9ab55635beab33a5",
+    "hold": {
+      "min_steps": 3,
+      "stable_transitions": 2,
+      "max_steps": 8,
+      "delta_m": 0.0001
+    },
+    "events": [
+      {
+        "target_index": 0,
+        "status": "finger_stability_timeout",
+        "settings": {
+          "min_steps": 3,
+          "stable_transitions": 2,
+          "max_steps": 8,
+          "delta_m": 0.0001
+        },
+        "closing_arms": [
+          "left"
+        ],
+        "source": "PhysX robot_manager.get_end_effector_real_val",
+        "control_dt": 0.04,
+        "samples": [
+          {
+            "step_id": 52,
+            "finger_positions_m": [
+              [
+                0.030539853498339653,
+                0.030311422422528267
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.001209091059138272,
+                "angle_rad": 0.0020246488718580202
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 53,
+            "finger_positions_m": [
+              [
+                0.02191554754972458,
+                0.021776871755719185
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.00013706178569540114,
+                "angle_rad": 0.00020654701510423737
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 54,
+            "finger_positions_m": [
+              [
+                0.01354658417403698,
+                0.013593406416475773
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 5.06117944959243e-05,
+                "angle_rad": 0.00019335112111787032
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 55,
+            "finger_positions_m": [
+              [
+                0.011627446860074997,
+                0.011877849698066711
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.00016813573994708158,
+                "angle_rad": 0.0006739859359580784
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 56,
+            "finger_positions_m": [
+              [
+                0.011205979622900486,
+                0.011624769307672977
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.00020712753599144316,
+                "angle_rad": 0.000824728496304472
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 57,
+            "finger_positions_m": [
+              [
+                0.010956772603094578,
+                0.011442530900239944
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.0002010540978472475,
+                "angle_rad": 0.0007960129316179394
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 58,
+            "finger_positions_m": [
+              [
+                0.010741770267486572,
+                0.011264807544648647
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.00019547834674841965,
+                "angle_rad": 0.0007743499798763463
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          },
+          {
+            "step_id": 59,
+            "finger_positions_m": [
+              [
+                0.01052327360957861,
+                0.011061515659093857
+              ],
+              [
+                0.04399973899126053,
+                0.04399999976158142
+              ]
+            ],
+            "stable_transitions": {
+              "left": 0
+            },
+            "pose_errors": {
+              "left": {
+                "position_m": 0.00018319249316331007,
+                "angle_rad": 0.0007296752116846922
+              },
+              "right": {
+                "position_m": 1.360181162855428e-07,
+                "angle_rad": 8.474359535915693e-07
+              }
+            }
+          }
+        ],
+        "stability_semantics": "finger_motion_stopped_not_grasp_verified",
+        "executed_steps": 8,
+        "returned_ack_rows": 8,
+        "ack_rows_missing": 0,
+        "error": "finger_stability_timeout: executed 8 native ACK steps; require min_steps=3, stable_transitions=2, both-finger delta<0.0001m, timeout=8 steps; EEF arrival <= 0.005m / 0.05rad"
+      }
+    ],
+    "error": "finger_stability_timeout: executed 8 native ACK steps; require min_steps=3, stable_transitions=2, both-finger delta<0.0001m, timeout=8 steps; EEF arrival <= 0.005m / 0.05rad"
+  }
+}

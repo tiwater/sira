@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "front_left": [
+        478,
+        571
+      ],
+      "front_right": [
+        648,
+        571
+      ],
+      "rear_right": [
+        628,
+        406
+      ],
+      "rear_left": [
+        478,
+        406
+      ]
+    },
+    {
+      "front_left": [
+        506,
+        535
+      ],
+      "front_right": [
+        675,
+        521
+      ],
+      "rear_right": [
+        644,
+        369
+      ],
+      "rear_left": [
+        500,
+        377
+      ]
+    },
+    {
+      "front_left": [
+        419,
+        569
+      ],
+      "front_right": [
+        588,
+        542
+      ],
+      "rear_right": [
+        561,
+        383
+      ],
+      "rear_left": [
+        414,
+        404
+      ]
+    }
+  ],
+  "prompt": "These three independent simulator overhead images show a carton. In each image mark the two endpoints of the top edge of its front wall, and the corresponding two ends of the rear top edge. Ignore outer flap tips. Use normalized coordinates 0..1000 across the full image, [x,y], and null for an occluded corner. Output a JSON array in image order. Each entry has front_left, front_right, rear_right, rear_left.",
+  "images": [
+    "4d4038e1c17f13eba214fb27e7956128c377e6098119051298f97dffecdefb66",
+    "99b60b88c01adb1844c7195f2e8f84a9dd4a4689f18dbb4c773a879132865686",
+    "273c860a05acd9ccd4d7b2f5fccbefa597f73b0e38211097739429e639555ff1"
+  ]
+}

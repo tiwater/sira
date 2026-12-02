@@ -27,17 +27,47 @@ export interface LiveObservation {
     observability_status?: string
     resnapshot_required?: boolean
     bound_objects?: Record<string, SceneObject[]>
-    raw_snapshot?: { objects?: SceneObject[]; source?: string; simulator_engine?: string; render_engine?: string }
+    raw_snapshot?: {
+      objects?: SceneObject[]
+      source?: string
+      simulator_engine?: string
+      render_engine?: string
+      l2_pouring_safety?: {
+        safe_to_pour?: boolean
+        current_radial_offset_m?: number
+        safe_radius_m?: number
+        cup_tilt_deg?: number
+        blocker_reasons?: string[]
+      }
+    }
   }
   mcp_telemetry?: {
     scene?: { zones?: Record<string, unknown>; objects?: SceneObject[] }
     robot?: {
+      robot_model?: string
       base_pos_m?: unknown
       ee_pos_m?: unknown
       gripper_open_ratio?: number
       grasped_object_id?: string | null
       step_seq?: number
+      joint_names?: string[]
+      joint_pos_rad?: number[]
+      joint_limits_rad?: [number, number][]
+      workspace_bounds_m?: Record<string, [number, number]>
     }
+  } | null
+  live_runtime?: {
+    status?: string
+    command_id?: string | null
+    steps?: { name?: string; status?: string; detail?: string; latency_ms?: number }[]
+    updated_at_ms?: number | null
+  } | null
+  run_state?: {
+    running?: boolean
+    label?: string
+    elapsed_s?: number
+    last_result?: unknown
+    error?: string | null
   } | null
 }
 

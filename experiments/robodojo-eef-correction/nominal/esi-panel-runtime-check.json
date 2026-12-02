@@ -1,0 +1,17 @@
+{
+  "evidence": "Upstream read_panel and verify_assets with strict source verification on isolated runtime overlay; no simulator launched",
+  "tasks": [
+    {
+      "task": "pack_objects_into_box",
+      "layouts_verified": 20,
+      "source_files_verified": 170,
+      "panel_sha256": "049df8f64b089e77147aba2236c4ada23d68da3ac04bb9d8dc089d6b9e3f9514"
+    },
+    {
+      "task": "sweep_blocks",
+      "layouts_verified": 20,
+      "source_files_verified": 170,
+      "panel_sha256": "aac3af75a544cfcec9ba690fade3a1fc21169ceda78768f9b3300d7f7024674a"
+    }
+  ]
+}

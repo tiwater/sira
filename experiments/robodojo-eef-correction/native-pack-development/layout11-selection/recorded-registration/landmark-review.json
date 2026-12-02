@@ -1,0 +1,43 @@
+{
+  "prompt": "The one unlettered image shows a green ring on a source item part. Inspect each lettered image independently. Classify the point at the center of its green ring as same_part (the corresponding anatomical region of the same kind of object), other_part (same object category but different region), different_object, or unclear. Close proximity alone does not count. Return JSON keyed by every letter with fields category and description. No robot action is requested.",
+  "model": "gpt-6-astra",
+  "cards": {
+    "A": 12,
+    "B": 44,
+    "C": 24,
+    "D": "native11",
+    "E": 28,
+    "F": 40,
+    "G": 52
+  },
+  "verdicts": {
+    "A": {
+      "category": "same_part",
+      "description": "Upper lace area beside the tongue, just forward of the collar."
+    },
+    "B": {
+      "category": "same_part",
+      "description": "Lace-facing region beside the upper tongue."
+    },
+    "C": {
+      "category": "same_part",
+      "description": "Upper instep lace area near the tongue."
+    },
+    "D": {
+      "category": "same_part",
+      "description": "Upper lace area where the tongue meets the shoe opening."
+    },
+    "E": {
+      "category": "same_part",
+      "description": "Upper tongue and lace region just ahead of the opening."
+    },
+    "F": {
+      "category": "same_part",
+      "description": "Upper lace-facing region beside the tongue."
+    },
+    "G": {
+      "category": "same_part",
+      "description": "Upper lace and tongue junction just forward of the collar."
+    }
+  }
+}

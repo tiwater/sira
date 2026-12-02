@@ -1,0 +1,14 @@
+{
+  "evidence": "Development layout 11, same calibrated dense full skill and native 1300-tick horizon. Change only selector. No model calls in either replay. Reference was compiled using this layout.",
+  "skill_sha256": "3d17b6e7ec313d172ba7542d6cb7426b174af29fbe9abb67436ff97a0ae67a18",
+  "selectors": [
+    "dense",
+    "joint_fk_rdp_significant_gripper_v2"
+  ],
+  "criteria": [
+    "Native score, all-item success, terminal car placement",
+    "Acknowledged active and stationary controls",
+    "Whether the task reached the native evaluator at the standard horizon"
+  ],
+  "revision_status": "Frozen after seeing dense camera deposit, before its terminal native score and before the ESI-selector run."
+}

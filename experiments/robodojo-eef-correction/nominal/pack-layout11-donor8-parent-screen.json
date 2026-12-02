@@ -1,0 +1,164 @@
+{
+  "evidence": "Development RGB and joints. Fixed 0.05 perimeter approximation and require the whole candidate polygon inside a unique detected parent box. All three layout-11 resets previously inspected.",
+  "rows": [
+    {
+      "mode": "incident",
+      "episode_id": "e823d14a336248de9cabd280f49b9e90",
+      "parent_detection": {
+        "label": "box",
+        "score": 0.7664387226104736,
+        "box": [
+          174.71661376953125,
+          101.0016860961914,
+          353.101806640625,
+          246.896240234375
+        ]
+      },
+      "candidate": {
+        "pixel": [
+          321.5417710705613,
+          164.01578563049966
+        ],
+        "cost": 0.2241748009878341,
+        "shape": 0.13396054686805495,
+        "area": 1785,
+        "yaw": -0.050763754128821115,
+        "polygon": [
+          [
+            328,
+            117
+          ],
+          [
+            309,
+            159
+          ],
+          [
+            321,
+            194
+          ],
+          [
+            350,
+            159
+          ]
+        ]
+      },
+      "shift_m": [
+        -0.18286765606529384,
+        -0.003764926533950457,
+        0.0
+      ],
+      "changed_arm": "right",
+      "apex": 25,
+      "close": 43,
+      "restore": 77,
+      "max_center_error_m": 0.00010541295374844198,
+      "max_axis_error_deg": 0.15677036001284805
+    },
+    {
+      "mode": "baseline",
+      "episode_id": "676066d9f0994ac7aa298ca9233df0f4",
+      "parent_detection": {
+        "label": "box",
+        "score": 0.7749118208885193,
+        "box": [
+          174.7547607421875,
+          100.94109344482422,
+          353.06427001953125,
+          246.88047790527344
+        ]
+      },
+      "candidate": {
+        "pixel": [
+          316.43440574353707,
+          156.0174829584154
+        ],
+        "cost": 0.18684348067252163,
+        "shape": 0.133279313665891,
+        "area": 2358,
+        "yaw": 0.008513402131643102,
+        "polygon": [
+          [
+            322,
+            103
+          ],
+          [
+            300,
+            139
+          ],
+          [
+            321,
+            193
+          ],
+          [
+            351,
+            158
+          ]
+        ]
+      },
+      "shift_m": [
+        -0.19321708914307983,
+        0.01843783737278924,
+        0.0
+      ],
+      "changed_arm": "right",
+      "apex": 25,
+      "close": 43,
+      "restore": 77,
+      "max_center_error_m": 0.00012118748394766135,
+      "max_axis_error_deg": 0.15558456602639845
+    },
+    {
+      "mode": "registered",
+      "episode_id": "b4915ea100da4648b9f06c9a485d8df5",
+      "parent_detection": {
+        "label": "box",
+        "score": 0.774824857711792,
+        "box": [
+          174.72116088867188,
+          100.99790954589844,
+          353.0464172363281,
+          246.88656616210938
+        ]
+      },
+      "candidate": {
+        "pixel": [
+          317.5970399851685,
+          157.27268874282572
+        ],
+        "cost": 0.19460551787114092,
+        "shape": 0.13810495193707625,
+        "area": 2301,
+        "yaw": 0.02972123864458011,
+        "polygon": [
+          [
+            324,
+            107
+          ],
+          [
+            303,
+            140
+          ],
+          [
+            321,
+            194
+          ],
+          [
+            350,
+            159
+          ]
+        ]
+      },
+      "shift_m": [
+        -0.19083287010738975,
+        0.014897034120737798,
+        0.0
+      ],
+      "changed_arm": "right",
+      "apex": 25,
+      "close": 43,
+      "restore": 77,
+      "max_center_error_m": 0.0001174092674606168,
+      "max_axis_error_deg": 0.15524748310829412
+    }
+  ]
+}

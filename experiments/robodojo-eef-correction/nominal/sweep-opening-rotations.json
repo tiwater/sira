@@ -1,0 +1,141 @@
+{
+  "evidence": "Recorded training terminal RGB. Labels used only to measure endpoint error. Timings cover offline CPU image processing and exclude file I/O.",
+  "angles_deg": [
+    -45,
+    -40,
+    -35,
+    -30,
+    -25,
+    -20,
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "agreement_px": 4,
+  "endpoint_tolerance_px": 5,
+  "rows": [
+    {
+      "file": "episode_0000006.hdf5",
+      "angles_deg": [
+        35,
+        40
+      ],
+      "consensus": [
+        [
+          371.8633696157907,
+          196.86063515242068
+        ],
+        [
+          408.10175425788157,
+          261.6151177346084
+        ]
+      ],
+      "max_endpoint_error_px": 0.6234771498834747,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.10689707801793702,
+      "rotation_seconds": 1.777058511012001
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "angles_deg": [],
+      "consensus": null,
+      "max_endpoint_error_px": null,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.10088702198117971,
+      "rotation_seconds": 1.7865126399847213
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "angles_deg": [
+        35,
+        40
+      ],
+      "consensus": [
+        [
+          336.13682552597334,
+          193.84408225397553
+        ],
+        [
+          370.43712552820546,
+          256.26310113879504
+        ]
+      ],
+      "max_endpoint_error_px": 0.8567955760005248,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.10128866499871947,
+      "rotation_seconds": 1.7762814150191844
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "angles_deg": [
+        35,
+        40
+      ],
+      "consensus": [
+        [
+          358.3821252530204,
+          196.81153220767092
+        ],
+        [
+          393.85264187180724,
+          261.09922131906137
+        ]
+      ],
+      "max_endpoint_error_px": 0.4260748968682422,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.09664077998604625,
+      "rotation_seconds": 1.7692190269881394
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "angles_deg": [
+        35
+      ],
+      "consensus": null,
+      "max_endpoint_error_px": null,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.09659550999640487,
+      "rotation_seconds": 1.7985230479971506
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "angles_deg": [],
+      "consensus": null,
+      "max_endpoint_error_px": null,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.09644769100123085,
+      "rotation_seconds": 1.7787033399799839
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "angles_deg": [
+        35,
+        40
+      ],
+      "consensus": [
+        [
+          363.9316354473019,
+          176.86981668687588
+        ],
+        [
+          400.68252420002307,
+          235.2524377871734
+        ]
+      ],
+      "max_endpoint_error_px": 0.40560537467345276,
+      "unrotated_max_endpoint_error_px": null,
+      "baseline_seconds": 0.09656622301554307,
+      "rotation_seconds": 1.7606137949915137
+    }
+  ]
+}

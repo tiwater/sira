@@ -1,0 +1,13 @@
+{
+  "evidence": "Native simulator infrastructure incident. A fresh Pack reset exhausted GPU memory while the renderer was compressing a texture. TRAX received no reset acknowledgment and issued no skill commands.",
+  "task": "pack_objects_into_box",
+  "layout": 11,
+  "gpu": "RTX 5090",
+  "skill": "pack-layout11-car-deposit-fixed-grasp.npz",
+  "skill_sha256": "e0b9b939739963c2c9197c25144165c52558b8d4d2293e40f5a9a9e1ce37ac40",
+  "layout_sha256": "cce7b9844d797fd9f176b166fee34e5400377fa4edc5aed44444d6a8357df367",
+  "acknowledged_reset": false,
+  "skill_intents": 0,
+  "native_score": null,
+  "reported_free_MiB_after_renderer_failure": 24
+}

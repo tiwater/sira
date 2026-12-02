@@ -1,0 +1,260 @@
+{
+  "evidence": "Native RGB diagnostics; object identities can be ambiguous across occlusion or same-color merges. Wrist commands are fixed windows; physical contact and deposits are assessed separately.",
+  "matched_joint_states_before_cut": 850,
+  "checked_joint_states": 850,
+  "rows": [
+    {
+      "tick": 810,
+      "cyan_regions": [
+        {
+          "center": [
+            449.0561797752809,
+            229.47191011235955
+          ],
+          "area": 89,
+          "signed_distance_px": 97.98014072230184
+        },
+        {
+          "center": [
+            355.36290322580646,
+            235.0241935483871
+          ],
+          "area": 124,
+          "signed_distance_px": 7.556367561898062
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 843,
+      "cyan_regions": [
+        {
+          "center": [
+            309.0090909090909,
+            216.8090909090909
+          ],
+          "area": 110,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            447.6744186046512,
+            230.7674418604651
+          ],
+          "area": 129,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 849,
+      "cyan_regions": [
+        {
+          "center": [
+            310.79411764705884,
+            216.10294117647058
+          ],
+          "area": 68,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            447.67175572519085,
+            230.7709923664122
+          ],
+          "area": 131,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 865,
+      "cyan_regions": [
+        {
+          "center": [
+            310.68932038834953,
+            218.1359223300971
+          ],
+          "area": 103,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            447.7906976744186,
+            230.66666666666666
+          ],
+          "area": 129,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 875,
+      "cyan_regions": [
+        {
+          "center": [
+            311.3838383838384,
+            217.56565656565655
+          ],
+          "area": 99,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 883,
+      "cyan_regions": [
+        {
+          "center": [
+            311.52525252525254,
+            217.3939393939394
+          ],
+          "area": 99,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            368.2276422764228,
+            228.21951219512195
+          ],
+          "area": 123,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 890,
+      "cyan_regions": [
+        {
+          "center": [
+            311.6764705882353,
+            217.3235294117647
+          ],
+          "area": 102,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            354.46774193548384,
+            227.90322580645162
+          ],
+          "area": 124,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 903,
+      "cyan_regions": [
+        {
+          "center": [
+            311.6470588235294,
+            217.6078431372549
+          ],
+          "area": 102,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 913,
+      "cyan_regions": [
+        {
+          "center": [
+            311.6470588235294,
+            217.72549019607843
+          ],
+          "area": 102,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 923,
+      "cyan_regions": [
+        {
+          "center": [
+            312.6140350877193,
+            215.66666666666666
+          ],
+          "area": 57,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 942,
+      "cyan_regions": [
+        {
+          "center": [
+            330.3673469387755,
+            216.85714285714286
+          ],
+          "area": 98,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            311.6990291262136,
+            218.07766990291262
+          ],
+          "area": 103,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": null
+    },
+    {
+      "tick": 1000,
+      "cyan_regions": [
+        {
+          "center": [
+            310.13,
+            217.3
+          ],
+          "area": 100,
+          "signed_distance_px": null
+        },
+        {
+          "center": [
+            329.8484848484849,
+            216.14141414141415
+          ],
+          "area": 99,
+          "signed_distance_px": null
+        }
+      ],
+      "all_centers": [
+        [
+          311.10377358490564,
+          233.74528301886792
+        ],
+        [
+          329.88,
+          216.2
+        ],
+        [
+          310.0612244897959,
+          217.08163265306123
+        ],
+        [
+          392.9583333333333,
+          168.66666666666666
+        ],
+        [
+          456.8255813953488,
+          187.87209302325581
+        ]
+      ]
+    }
+  ]
+}

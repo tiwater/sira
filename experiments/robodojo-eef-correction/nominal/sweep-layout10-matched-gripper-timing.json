@@ -1,0 +1,69 @@
+{
+  "skill_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "scope": "One fresh simulator reset per selector on development layout 10. Bilateral contact counts are evaluator-only. Score evaluated at the full 1000-tick native horizon.",
+  "rows": [
+    {
+      "selector": "dense",
+      "episode": "31e81562920d40b2baf4d55e435bf851",
+      "active_commands": 1000,
+      "score": 0.0,
+      "success": false,
+      "working_phase": {
+        "left": {
+          "ticks": 515,
+          "valid": 515,
+          "any_finger": 515,
+          "both_fingers": 512
+        },
+        "right": {
+          "ticks": 515,
+          "valid": 515,
+          "any_finger": 515,
+          "both_fingers": 515
+        }
+      }
+    },
+    {
+      "selector": "esi-v2",
+      "episode": "b1b0518075ea4aca9b94fc0bbf3618ce",
+      "active_commands": 592,
+      "score": 0.0,
+      "success": false,
+      "working_phase": {
+        "left": {
+          "ticks": 266,
+          "valid": 266,
+          "any_finger": 164,
+          "both_fingers": 0
+        },
+        "right": {
+          "ticks": 266,
+          "valid": 266,
+          "any_finger": 266,
+          "both_fingers": 266
+        }
+      }
+    },
+    {
+      "selector": "esi-v2-free-motion",
+      "episode": "a22abd56b36143a99c9a31cb0d566a17",
+      "active_commands": 977,
+      "score": 0.0,
+      "success": false,
+      "working_phase": {
+        "left": {
+          "ticks": 515,
+          "valid": 515,
+          "any_finger": 515,
+          "both_fingers": 512
+        },
+        "right": {
+          "ticks": 515,
+          "valid": 515,
+          "any_finger": 515,
+          "both_fingers": 515
+        }
+      }
+    }
+  ]
+}

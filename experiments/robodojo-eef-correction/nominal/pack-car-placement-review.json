@@ -1,0 +1,74 @@
+{
+  "evidence_source": "Offline development observation review, simulator RGB only",
+  "model": "gpt-6-astra",
+  "prompt": "Offline skill compilation from simulator RGB. The first two crops show the same toy car in a demonstration, before pickup and after placement, respectively. Select the SAME visually identifiable end of the car in each, using windshield, body or wheel detail; you may choose front or rear but must identify the same physical end. For each, point from center of car to center of that end. In the third image select the center of the visible empty interior box floor, away from the walls. Coordinates in each crop independently normalized to 0..1000, [x,y], origin upper left. Return JSON with fields initial_center, initial_end, placed_center, placed_end, floor_center, confidence (clear or unclear), evidence. If the ends cannot be matched, say unclear. Do not infer missing state.",
+  "images": [
+    "90cf2d0d4ea711d725fab9bf5444f6d791c087e50c6914e37b6021ae3066d25a",
+    "341bb67e7677cb2a84796afbd72431858f225cedd22141a9582d096be2672f44",
+    "4549587824975a112ea6f40b38d734f00d1714aa7f3ec30093f9470fca199f8a"
+  ],
+  "review": {
+    "initial_center": [
+      458,
+      565
+    ],
+    "initial_end": [
+      668,
+      657
+    ],
+    "placed_center": [
+      462,
+      535
+    ],
+    "placed_end": [
+      237,
+      603
+    ],
+    "floor_center": [
+      469,
+      655
+    ],
+    "confidence": "clear",
+    "evidence": "Matched the front end: the short hood beyond the windshield points lower-right initially and lower-left after placement. The longer open pickup bed identifies the opposite rear end. Floor point lies centrally within the visible empty box floor."
+  },
+  "training_file": "episode_0000010.hdf5",
+  "image_geometry": "Each crop is independently normalized to 0..1000. Source bounds are XYXY in the original 640x480 overhead frame.",
+  "images_in_order": [
+    {
+      "stage": "initial car heading",
+      "training_tick": 0,
+      "crop": [
+        333,
+        167,
+        464,
+        274
+      ]
+    },
+    {
+      "stage": "placed car heading",
+      "training_tick": 700,
+      "crop": [
+        297,
+        181,
+        435,
+        272
+      ]
+    },
+    {
+      "stage": "native empty floor",
+      "episode": "61aac5ecff0746249a6576a5d83c6edf",
+      "native_tick": 87,
+      "crop": [
+        228,
+        128,
+        438,
+        279
+      ]
+    }
+  ],
+  "release_height_source": {
+    "training_grasp_tick": 612,
+    "training_release_tick": 658,
+    "transit_height": "Maximum measured training fingertip height from frames 612 through 669."
+  }
+}

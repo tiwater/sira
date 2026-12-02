@@ -1,0 +1,51 @@
+{
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": true,
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "sweep_blocks",
+  "layout": 13,
+  "episode_id": "29246c87cbd94d58823e95f764773d45",
+  "mode": "registered_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": {
+    "candidate": {
+      "pixel": [
+        286.05467727742075,
+        198.70503380497115
+      ],
+      "angle_deg": 342,
+      "score": 0.8940677966101694,
+      "alternative": 0.0
+    },
+    "shift_m": [
+      0.08851862223378937,
+      0.15550145271339044,
+      0.0
+    ],
+    "changed_arm": "left",
+    "apex": 28,
+    "close": 51,
+    "restore": 180,
+    "max_center_error_m": 0.00019220250593945777,
+    "max_axis_error_deg": 0.2854876536869311,
+    "planning_seconds": 3.345152675989084,
+    "reference_sha256": "bc36927e813c7e850b32344df49937cec6b1b68030f25f41bebf094434455e1d",
+    "registered_actions_sha256": "6a11ff126ee7bf255a24ff12aa8c0aaf3588ce19f17f9faf033bab93cc3735a5"
+  },
+  "model_calls": 0,
+  "native_ticks": 1000,
+  "active_skill_ticks": 1000,
+  "stationary_ticks": 0,
+  "disposition": "terminal",
+  "wall_seconds": 162.94046850595623,
+  "native_horizon": 1000,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

@@ -1,0 +1,48 @@
+{
+  "target_m": [
+    0.17245513550790476,
+    -0.11926617063394433,
+    0.7839351383202822
+  ],
+  "rotation_rad": 3.0475672994771426,
+  "length_ratio": 0.8704126012603665,
+  "source_episode": "fdc243973ab94446b7d6ca6edd23dda1",
+  "candidates": [
+    {
+      "arm": "left",
+      "polarity": 1,
+      "refusals": [
+        "Unresolved vertical grasp at source frame 33",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "left",
+      "polarity": -1,
+      "refusals": [
+        "Projected open tool intersects obstacle on 155 commands",
+        "Projected open tool intersects obstacle on 155 commands",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": 1,
+      "refusals": [
+        "Self-collision cooked clearance 0.000915 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000915 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000915 m; required > 0.001000 m"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": -1,
+      "refusals": [
+        "Self-collision cooked clearance 0.000326 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000872 m; required > 0.001000 m",
+        "Self-collision cooked clearance 0.000000 m; required > 0.001000 m"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "57eb3ce11b124d6b8f80ca8f62655c33",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 0.960365407768737,
+      "cleared_distance": 0.1334365148895491,
+      "compared_pixels": 724
+    },
+    "dispatched": 0,
+    "skill_sha256": "a6ec90fbcaff1e0af0ea9d33c24abbc3bb1b70dd830e246c25693e4e3e2f2699",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.614263653755188,
+        "box": [
+          391.80474853515625,
+          102.2332534790039,
+          581.6776123046875,
+          261.25054931640625
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5907508134841919,
+        "box": [
+          170.3671417236328,
+          266.5141296386719,
+          255.76036071777344,
+          312.1230773925781
+        ]
+      },
+      {
+        "label": "electric toothbrush",
+        "score": 0.38064226508140564,
+        "box": [
+          299.4390563964844,
+          226.0047149658203,
+          379.4877624511719,
+          263.23321533203125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2802497446537018,
+        "box": [
+          490.2993469238281,
+          392.032958984375,
+          639.7205200195312,
+          479.5169677734375
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.410124272108078,
+        "box": [
+          158.41110229492188,
+          206.33084106445312,
+          208.40252685546875,
+          262.7291259765625
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2742602229118347,
+        "box": [
+          524.564453125,
+          124.48007202148438,
+          639.798828125,
+          241.3786163330078
+        ]
+      }
+    ],
+    "proposal_checks": [
+      {
+        "box": [
+          170.3671417236328,
+          266.5141296386719,
+          255.76036071777344,
+          312.1230773925781
+        ],
+        "fit": {
+          "pixel": [
+            212.3505435188787,
+            287.1393761308468
+          ],
+          "world_yaw_rad": -2.5980357332423685,
+          "score": 0.8145067698259187,
+          "mask_iou": 0.8145067698259187,
+          "end_contrast": [
+            17.25362044157881,
+            22.287133789784498
+          ],
+          "initial": {
+            "pixel": [
+              213.06375122070312,
+              289.318603515625
+            ],
+            "source": "detector"
+          }
+        }
+      },
+      {
+        "box": [
+          490.2993469238281,
+          392.032958984375,
+          639.7205200195312,
+          479.5169677734375
+        ],
+        "fit": {
+          "pixel": [
+            536.0597377550873,
+            428.33372204826884
+          ],
+          "world_yaw_rad": -2.4908255210272516,
+          "score": 0.7021550930189722,
+          "mask_iou": 0.7021550930189722,
+          "end_contrast": [
+            17.25362044157881,
+            12.2719304216298
+          ],
+          "initial": {
+            "pixel": [
+              565.0099334716797,
+              435.77496337890625
+            ],
+            "source": "detector"
+          }
+        }
+      }
+    ],
+    "reason": "Expected one shape-supported pickup proposal",
+    "local_detector_calls": 1,
+    "planning_seconds": 3.577153924998129,
+    "end_tick": 160
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": []
+}

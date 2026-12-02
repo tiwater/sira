@@ -1,0 +1,60 @@
+{
+  "native_result": {
+    "evidence_source": "native simulator",
+    "split": "development",
+    "evaluation_case": null,
+    "reset_record": null,
+    "valid_for_official_success_rate": true,
+    "native_success": false,
+    "raw_native_score": 0.1,
+    "native_score_100": 10.0,
+    "task": "pack_objects_into_box",
+    "layout": 11,
+    "episode_id": "9837773be9f74d7b8da62ff66552c715",
+    "mode": "frozen_replay",
+    "chosen_source": "eb9eda6d8ad84b5ca9b74d85ef9adc61",
+    "prefix_sha256": "29784b9bea9b4036af865d2d1dfde0d2460b53d4cbc63992157331303bffad04",
+    "bank_sha256": null,
+    "contact_registration": null,
+    "model_calls": 0,
+    "native_ticks": 1300,
+    "active_skill_ticks": 348,
+    "stationary_ticks": 952,
+    "disposition": "terminal",
+    "wall_seconds": 292.20268452599976,
+    "native_horizon": 1300,
+    "native_status": "native_completed",
+    "success_during_stationary_hold": false
+  },
+  "contact_audit": {
+    "episode": "9837773be9f74d7b8da62ff66552c715",
+    "skill_sha256": "29784b9bea9b4036af865d2d1dfde0d2460b53d4cbc63992157331303bffad04",
+    "scope": "Evaluator-only native right-finger contact windows; one count per object per control tick. Missing or sleeping finger windows excluded from positive counts.",
+    "native_ticks": 1300,
+    "phase_counts": {
+      "carry": {
+        "ticks": 79,
+        "valid_finger_windows": 79,
+        "car_any_finger_ticks": 71,
+        "car_both_finger_ticks": 71
+      },
+      "release": {
+        "ticks": 9,
+        "valid_finger_windows": 9
+      },
+      "withdrawal": {
+        "ticks": 59,
+        "valid_finger_windows": 59
+      }
+    },
+    "actors": {
+      "carry": {
+        "/World/envs/env_0/rigid/car/car_0_1": 71
+      },
+      "release": {},
+      "withdrawal": {}
+    }
+  },
+  "preset": "esi-v2",
+  "dense_comparator": "pack-layout11-car-deposit-rim-camera-sync-result.json"
+}

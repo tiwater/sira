@@ -1,0 +1,162 @@
+{
+  "arm": "carbon",
+  "replicate": 0,
+  "policy": {
+    "kp": 120,
+    "kd": 30,
+    "ki": 3,
+    "feedforward": 1.014
+  },
+  "evidence": "Paired panel and deterministic MuJoCo replay of failed layouts.",
+  "by_family": {
+    "return_to_station": {
+      "passed": 100,
+      "assigned": 100
+    },
+    "track_moving_station": {
+      "passed": 100,
+      "assigned": 100
+    },
+    "three_station_transfer": {
+      "passed": 93,
+      "assigned": 100
+    }
+  },
+  "position_threshold_m": 0.035,
+  "relative_speed_threshold_m_s": 0.08,
+  "failures": [
+    {
+      "family": "three_station_transfer",
+      "seed": 287390775,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.0047796684012324795,
+          "max_relative_speed": 0.00041325075654476183
+        },
+        {
+          "max_error_m": 0.06808657996704107,
+          "max_relative_speed": 0.25811328385208104
+        },
+        {
+          "max_error_m": 0.050429615784268134,
+          "max_relative_speed": 0.195828837013689
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 460762276,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.005398183017284686,
+          "max_relative_speed": 0.00819654133593499
+        },
+        {
+          "max_error_m": 0.04450274281275537,
+          "max_relative_speed": 0.17339421871250518
+        },
+        {
+          "max_error_m": 0.0038585891040712242,
+          "max_relative_speed": 0.017693141085958156
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 582022372,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.0031263086070637777,
+          "max_relative_speed": 0.003455180213216235
+        },
+        {
+          "max_error_m": 0.08396607480679272,
+          "max_relative_speed": 0.32448863848755666
+        },
+        {
+          "max_error_m": 0.006095634543553831,
+          "max_relative_speed": 0.013864243455869356
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 785735343,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.0023699821576140716,
+          "max_relative_speed": 0.00029880572770195926
+        },
+        {
+          "max_error_m": 0.0609380271376628,
+          "max_relative_speed": 0.23858679619672019
+        },
+        {
+          "max_error_m": 0.0044387909199888375,
+          "max_relative_speed": 0.00048392329824044106
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 950756381,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.0057619027903579095,
+          "max_relative_speed": 0.0030777379535515013
+        },
+        {
+          "max_error_m": 0.004197303490214613,
+          "max_relative_speed": 0.0012512048825942784
+        },
+        {
+          "max_error_m": 0.03376036805124953,
+          "max_relative_speed": 0.12384620860032151
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 1068295873,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.008426665309403107,
+          "max_relative_speed": 0.002166705041787894
+        },
+        {
+          "max_error_m": 0.0035715124983848644,
+          "max_relative_speed": 0.00014876710579387684
+        },
+        {
+          "max_error_m": 0.034918765785278916,
+          "max_relative_speed": 0.14766565688798758
+        }
+      ]
+    },
+    {
+      "family": "three_station_transfer",
+      "seed": 1516135808,
+      "passed": false,
+      "segments": [
+        {
+          "max_error_m": 0.0021623732331553613,
+          "max_relative_speed": 0.0009129180549159963
+        },
+        {
+          "max_error_m": 0.00022522822933516152,
+          "max_relative_speed": 0.001983713058142205
+        },
+        {
+          "max_error_m": 0.028314493327385427,
+          "max_relative_speed": 0.1037301290201641
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "evidence": "Retrospective layout-10 recorded head RGB. The perception adapter reuses the earlier cyan mask, experimenter-selected pan-material reference pixel and manually initialized ordered rim template. Expected cyan count is two. The generic selector first checks completeness; camera projections do not certify physical deposits. Output concerns this color subset only; no dispatch and no benchmark score.",
+  "rows": [
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 810,
+      "step": "finish",
+      "object_index": 1,
+      "center_px": [
+        355.36290322580646,
+        235.0241935483871
+      ],
+      "enclosed": 0
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 843,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 849,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 865,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 883,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 890,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 903,
+      "step": "inspect",
+      "reason": "Incomplete visible object set or destination"
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 942,
+      "step": "verify",
+      "enclosed": 2
+    },
+    {
+      "tag": "clear-first",
+      "episode": "36f38246759d4eafbd55d6c49359a2db",
+      "tick": 1000,
+      "step": "verify",
+      "enclosed": 2
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 810,
+      "step": "finish",
+      "object_index": 1,
+      "center_px": [
+        355.36290322580646,
+        235.0241935483871
+      ],
+      "enclosed": 0
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 843,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 849,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 865,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 883,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 890,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 903,
+      "step": "inspect",
+      "reason": "Incomplete visible object set or destination"
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 942,
+      "step": "verify",
+      "enclosed": 2
+    },
+    {
+      "tag": "clear-first-repeat",
+      "episode": "ba910ef3b2d041f8a5dd241f4d505dc4",
+      "tick": 1000,
+      "step": "verify",
+      "enclosed": 2
+    },
+    {
+      "tag": "staged",
+      "episode": "5291ed3ad3814d02a8aa33c616f00f20",
+      "tick": 865,
+      "step": "inspect",
+      "reason": "Incomplete visible object set or destination"
+    },
+    {
+      "tag": "staged",
+      "episode": "5291ed3ad3814d02a8aa33c616f00f20",
+      "tick": 1000,
+      "step": "inspect",
+      "reason": "Incomplete visible object set or destination"
+    },
+    {
+      "tag": "second-finish",
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 810,
+      "step": "finish",
+      "object_index": 1,
+      "center_px": [
+        355.36290322580646,
+        235.0241935483871
+      ],
+      "enclosed": 0
+    },
+    {
+      "tag": "second-finish",
+      "episode": "0570f755cb0a4289a29363ad677a51c8",
+      "tick": 1000,
+      "step": "stage",
+      "object_index": 1,
+      "center_px": [
+        447.618320610687,
+        230.75572519083968
+      ],
+      "enclosed": 1
+    },
+    {
+      "tag": "settled",
+      "episode": "dcbee1392f0046119d4cd3e93168347d",
+      "tick": 1000,
+      "step": "inspect",
+      "reason": "Opening could not be registered"
+    }
+  ]
+}

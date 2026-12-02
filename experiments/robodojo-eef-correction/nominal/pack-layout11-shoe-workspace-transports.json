@@ -1,0 +1,582 @@
+[
+  {
+    "offset": [
+      60,
+      -20
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.3440358304271792,
+        -0.09119978069714987,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        60,
+        24
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "carry_start": 155,
+      "release_start": 283,
+      "withdrawal_start": 290,
+      "end": 429,
+      "design_sha256": "b99c8db40d25cdad3c85ae98ea7acd5f2b83e7caf29b5260c37a50030d4b4fdb"
+    }
+  },
+  {
+    "offset": [
+      40,
+      -80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.34312083626224327,
+        0.07924190941427116,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        40,
+        -36
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Unresolved jaw heading along carry at [0.275 0.016 0.921]')]"
+    }
+  },
+  {
+    "offset": [
+      0,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.17956347436466932,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        0,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "Withdrawal descends below the elevated return corridor"
+    }
+  },
+  {
+    "offset": [
+      -40,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.10859812125226354,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -40,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "Withdrawal descends below the elevated return corridor"
+    }
+  },
+  {
+    "offset": [
+      -120,
+      40
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        -0.035743985779135255,
+        -0.22465034971646872,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -120,
+        84
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "carry_start": 155,
+      "release_start": 348,
+      "withdrawal_start": 355,
+      "end": 481,
+      "design_sha256": "3f66f601380d90d3b80d2c767cf5732edfb2e91e304ac0c057a138f434aa2c6f"
+    }
+  },
+  {
+    "offset": [
+      -160,
+      40
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        -0.11184323144370702,
+        -0.22465034971646872,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -160,
+        84
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "carry_start": 155,
+      "release_start": 369,
+      "withdrawal_start": 376,
+      "end": 511,
+      "design_sha256": "c5730e85423e03937c42a20506a746af93ac8e69556909ebf86a462870acceb9"
+    }
+  },
+  {
+    "offset": [
+      -60,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.07311544469606059,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -60,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "Withdrawal descends below the elevated return corridor"
+    }
+  },
+  {
+    "offset": [
+      60,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.2860115040332781,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        60,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "Withdrawal descends below the elevated return corridor"
+    }
+  },
+  {
+    "offset": [
+      -20,
+      -120
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.21741993315542035,
+        0.22178876853588358,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -20,
+        -76
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Unresolved jaw heading along carry at [ 0.226 -0.013  0.921]')]"
+    }
+  },
+  {
+    "offset": [
+      40,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.2505288274770751,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        40,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "Withdrawal descends below the elevated return corridor"
+    }
+  },
+  {
+    "offset": [
+      60,
+      -100
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.4106906227074805,
+        0.14706314357686737,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        60,
+        -56
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "refusal": "No supported carrying arc: [('during transfer', 0.0, 'Unresolved jaw heading along carry at [0.275 0.017 0.921]')]"
+    }
+  },
+  {
+    "offset": [
+      -100,
+      80
+    ],
+    "design": {
+      "source_episode": "021febc2d2f24207b6cdcdb8dac69900",
+      "parent_sha256": "f094049509a3f441fbbda3e80801c6dc525c7fbbad0990515e1b53d6de7b67ed",
+      "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+      "arm": "right",
+      "anchor": [
+        0.15757000232458113,
+        -1.9999999999985307e-06,
+        -0.00014011256450891494
+      ],
+      "release_xyz": [
+        0.002150091583654799,
+        -0.2986124094471265,
+        0.7820432098981227
+      ],
+      "yaw_delta_rad": 0.0,
+      "transit_height_m": 0.9213599183414358,
+      "demonstrated_tilt_limit_rad": 0.5835659019248368,
+      "preserve_jaw_inclination": true,
+      "opening": [
+        0.5999999999999999,
+        0.6999999999999996,
+        0.7999999999999995,
+        0.8999999999999994,
+        0.9999999999999991,
+        1.0,
+        1.0
+      ],
+      "source_uv": [
+        421.2119105954419,
+        209.85648297798247
+      ],
+      "desired_translation_px": [
+        -100,
+        124
+      ],
+      "scope": "Proposed tabletop staging in development. Use the observed pickup, checked robot geometry and destination screened for later access. Must reobserve the actual deposited shoe."
+    },
+    "result": {
+      "carry_start": 155,
+      "release_start": 356,
+      "withdrawal_start": 363,
+      "end": 472,
+      "design_sha256": "ba1ad3915ab304257ac5ef128d2d376b5dee03de14bcd5d748b91ad24bdd54dc"
+    }
+  }
+]

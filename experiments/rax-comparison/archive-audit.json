@@ -1,0 +1,72 @@
+{
+  "evidence": "archived LIBERO-Object simulator trials with task-specific development",
+  "comparator": "local RAX-Protocol adaptation",
+  "paired_trials": 100,
+  "both_succeeded": 71,
+  "both_failed": 3,
+  "trax_only": 17,
+  "rax_adapted_only": 9,
+  "exact_mcnemar_p": 0.16863754391670227,
+  "tasks": [
+    {
+      "task": "libero_object_t0",
+      "sha256": "233ca346c1cc70c8eab2a0b13f4ef120908e070230af8d0f0b5d38cbe9c80b39",
+      "trax_successes": 6,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t1",
+      "sha256": "46df7fc73116da6fb33947506ac9a39325b892a3a3ef0d936bbf6a90e700e3ed",
+      "trax_successes": 9,
+      "rax_adapted_successes": 2
+    },
+    {
+      "task": "libero_object_t2",
+      "sha256": "f8f887228c8e68867fad6dfcf392d0e96d76e2b4127919b8fbe384eac25adeae",
+      "trax_successes": 7,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t3",
+      "sha256": "3f2c63d5f4a9a35bffc253a707ac9443371d2f58e764c5606afbdccac70c52ed",
+      "trax_successes": 9,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t4",
+      "sha256": "55b996e8a159f14da9fc109a33cff0b87a6b63005dfabfaca011f89e6a5ed7bd",
+      "trax_successes": 9,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t5",
+      "sha256": "3f5f654e95bd825de6bc98465ff1551b6760b19c77df638b67d6a2b14700c9a4",
+      "trax_successes": 10,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t6",
+      "sha256": "7fa0665c0db4d615536c5991fad3d9bb35377281109fd35dbd9d0a7fad0decf0",
+      "trax_successes": 8,
+      "rax_adapted_successes": 6
+    },
+    {
+      "task": "libero_object_t7",
+      "sha256": "7fe64098dd4b5496c4ea64045ce28e98bc9f1a7b376c5d5550ad8553169e004d",
+      "trax_successes": 10,
+      "rax_adapted_successes": 10
+    },
+    {
+      "task": "libero_object_t8",
+      "sha256": "cc1aed95281cc6367522fbf0a0add229e61fe056ff288a15b917f375a67c827e",
+      "trax_successes": 10,
+      "rax_adapted_successes": 2
+    },
+    {
+      "task": "libero_object_t9",
+      "sha256": "19c768c3427b5896b274ec1a0668e6c2a295c651d14ddcd4d00f1f7296067acc",
+      "trax_successes": 10,
+      "rax_adapted_successes": 10
+    }
+  ]
+}

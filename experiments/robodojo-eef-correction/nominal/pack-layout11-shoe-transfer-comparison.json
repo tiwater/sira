@@ -1,0 +1,45 @@
+{
+  "scope": "Two full-prefix native development pickup probes. Match active duration, verified prefix targets, current scene, target shoe and native geometry. Compare the demonstration-based grasp with a transfer of the previously successful native pose. Neither probe has a terminal score.",
+  "matched_prefix_sha256": "cbf289a4295391b53256dab76ed191ed901c95c8b1fddee5c5a88caa03b000e7",
+  "rows": [
+    {
+      "source": "training demonstration",
+      "episode": "d4e676ed9fd047bb88aa178aca820ac1",
+      "active_commands": 1235,
+      "acquisition_commands": 137,
+      "target_m": [
+        0.39883040818933196,
+        -0.0696772271776493,
+        0.7814783221846614
+      ],
+      "previous_commands": 1098,
+      "camera_change_at_handoff": null,
+      "unintended_approach": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 3
+      },
+      "bilateral_lift_endpoint_ticks": 0,
+      "contact_height_change_m": {}
+    },
+    {
+      "source": "verified native grasp",
+      "episode": "7391ede59b4149c98dee64a4cec2b270",
+      "active_commands": 1235,
+      "acquisition_commands": 137,
+      "target_m": [
+        0.35113639220898096,
+        -0.06810274973870656,
+        0.7820432098981227
+      ],
+      "previous_commands": 1098,
+      "camera_change_at_handoff": 2.9296875e-05,
+      "unintended_approach": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 9
+      },
+      "bilateral_lift_endpoint_ticks": 11,
+      "contact_height_change_m": {
+        "link7": 0.026701390743255615,
+        "link8": 0.02958807349205017
+      }
+    }
+  ]
+}

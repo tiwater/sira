@@ -1,9 +1,11 @@
 import { EmptyState } from "./empty-state"
 import { LoadingState } from "./loading-state"
 import { CodeView } from "./code-view"
+import { EvidenceBadge } from "./evidence-badge"
 import { Suspense, lazy, useEffect, useRef, useState } from "react"
 import {
   IconAdjustmentsHorizontal,
+  IconAlertTriangle,
   IconArrowsMaximize,
   IconCheck,
   IconCopy,
@@ -34,6 +36,7 @@ function CameraFrame({
   label,
   interval = 500,
   observationId,
+  active = true,
   keepPreviousOnPathChange = false,
   className = "w-full rounded-lg object-cover",
   fallbackClassName = "flex aspect-[4/3] items-center justify-center rounded-lg bg-muted px-2 text-center text-xs text-muted-foreground",
@@ -42,6 +45,7 @@ function CameraFrame({
   label: string
   interval?: number
   observationId?: string
+  active?: boolean
   keepPreviousOnPathChange?: boolean
   className?: string
   fallbackClassName?: string
@@ -50,9 +54,11 @@ function CameraFrame({
   const [failed, setFailed] = useState(false)
   const latestPathRef = useRef(path)
   const intervalRef = useRef(interval)
+  const activeRef = useRef(active)
   const triggerRef = useRef<(() => void) | null>(null)
   latestPathRef.current = path
   intervalRef.current = interval
+  activeRef.current = active
 
   const loopKey = keepPreviousOnPathChange ? (observationId ?? "") : `${observationId ?? ""}:${path}`
 
@@ -64,7 +70,7 @@ function CameraFrame({
     let dirty = true
 
     async function pump() {
-      if (controller.signal.aborted || inFlight) return
+      if (controller.signal.aborted || inFlight || !activeRef.current) return
       inFlight = true
       dirty = false
       clearTimeout(timer)
@@ -95,7 +101,7 @@ function CameraFrame({
         if (!controller.signal.aborted) setFailed(true)
       } finally {
         inFlight = false
-        if (!controller.signal.aborted) {
+        if (!controller.signal.aborted && activeRef.current) {
           if (dirty || latestPathRef.current !== reqPath) {
             void pump()
           } else {
@@ -106,6 +112,11 @@ function CameraFrame({
     }
 
     triggerRef.current = () => {
+      if (!activeRef.current) {
+        clearTimeout(timer)
+        timer = undefined
+        return
+      }
       dirty = true
       if (!inFlight) {
         clearTimeout(timer)
@@ -114,7 +125,7 @@ function CameraFrame({
       }
     }
 
-    void pump()
+    if (activeRef.current) void pump()
     return () => {
       triggerRef.current = null
       controller.abort()
@@ -125,10 +136,14 @@ function CameraFrame({
   }, [loopKey, observationId])
 
   useEffect(() => {
-    if (keepPreviousOnPathChange) {
+    triggerRef.current?.()
+  }, [active])
+
+  useEffect(() => {
+    if (keepPreviousOnPathChange && active) {
       triggerRef.current?.()
     }
-  }, [path, keepPreviousOnPathChange])
+  }, [path, keepPreviousOnPathChange, active])
 
   return failed ? (
     <div role="status" className={fallbackClassName}>
@@ -156,6 +171,7 @@ function wrapAzimuth(deg: number) {
 
 function SimulatorObserver({
   observationId,
+  active = true,
   camera,
   setCamera,
   showControls,
@@ -163,6 +179,7 @@ function SimulatorObserver({
   onSwitchToWebGL,
 }: {
   observationId?: string
+  active?: boolean
   camera: ObserverCamera
   setCamera: React.Dispatch<React.SetStateAction<ObserverCamera>>
   showControls: boolean
@@ -250,6 +267,7 @@ function SimulatorObserver({
         label="Simulator observer view"
         interval={450}
         observationId={observationId}
+        active={active}
         keepPreviousOnPathChange
         className="h-full w-full object-cover"
         fallbackClassName="flex h-full w-full items-center justify-center bg-muted px-2 text-center text-xs text-muted-foreground"
@@ -382,9 +400,12 @@ function ObservationDetailsSheet({
     <Sheet open={openTab !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-lg">
         <SheetHeader className="border-b px-4 py-3">
-          <SheetTitle className="text-sm">Observation & telemetry details</SheetTitle>
+          <div className="flex flex-wrap items-center gap-2 pr-6">
+            <SheetTitle className="text-sm">Observation &amp; telemetry details</SheetTitle>
+            <EvidenceBadge source={obs?.evidence_source || host?.evidence_source} compact />
+          </div>
           <SheetDescription className="text-xs">
-            {[host?.driver, host?.evidence_source, obs?.freshness_status?.replaceAll("_", " ")]
+            {[host?.driver, obs?.freshness_status?.replaceAll("_", " "), typeof obs?.age_ms === "number" ? `${obs.age_ms.toFixed(1)} ms` : null]
               .filter(Boolean)
               .join(" · ") || "Active host observation"}
           </SheetDescription>
@@ -465,6 +486,117 @@ function ObservationDetailsSheet({
               </dl>
             </section>
 
+            {Array.isArray(robot?.joint_names) &&
+              Array.isArray(robot?.joint_pos_rad) &&
+              Array.isArray(robot?.joint_limits_rad) &&
+              robot.joint_names.length > 0 && (
+                <section className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="section-title">Joint limits &amp; margins</h3>
+                    {robot.robot_model && <span className="font-mono text-2xs text-muted-foreground">{robot.robot_model}</span>}
+                  </div>
+                  <div className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-xs tabular-nums">
+                    {robot.joint_names.map((name, i) => {
+                      const pos = robot.joint_pos_rad?.[i]
+                      const lim = robot.joint_limits_rad?.[i]
+                      if (typeof pos !== "number" || !Array.isArray(lim) || lim.length < 2) return null
+                      const [lo, hi] = lim
+                      const span = hi - lo
+                      const pct = span > 0 ? Math.max(0, Math.min(100, ((pos - lo) / span) * 100)) : 50
+                      const nearLimit = pct <= 10 || pct >= 90
+                      return (
+                        <div key={name} className="space-y-0.5">
+                          <div className="flex items-center justify-between gap-2 font-mono text-2xs">
+                            <span className={nearLimit ? "font-medium text-warning" : "text-foreground"}>{name}</span>
+                            <span className="text-muted-foreground">
+                              <strong className={nearLimit ? "text-warning" : "font-medium text-foreground"}>
+                                {pos.toFixed(3)}
+                              </strong>{" "}
+                              rad <span className="opacity-75">[{lo.toFixed(2)}, {hi.toFixed(2)}]</span>
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                            <div
+                              className={`h-full rounded-full ${nearLimit ? "bg-warning" : "bg-primary"}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </section>
+              )}
+
+            {robot?.workspace_bounds_m && Object.keys(robot.workspace_bounds_m).length > 0 && (
+              <section className="space-y-2">
+                <h3 className="section-title">Workspace bounds (m)</h3>
+                <dl className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 p-3 font-mono text-2xs tabular-nums">
+                  {Object.entries(robot.workspace_bounds_m).map(([axis, bounds]) => (
+                    <div key={axis}>
+                      <dt className="text-muted-foreground">{axis}</dt>
+                      <dd className="text-foreground">
+                        {Array.isArray(bounds) && bounds.length >= 2
+                          ? `[${Number(bounds[0]).toFixed(2)}, ${Number(bounds[1]).toFixed(2)}]`
+                          : "—"}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
+            {obs?.raw_snapshot?.l2_pouring_safety && (() => {
+              const safety = obs.raw_snapshot.l2_pouring_safety
+              const blockers = safety.blocker_reasons ?? []
+              return (
+                <section className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="section-title">Host safety gate</h3>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-2xs font-medium ${
+                        safety.safe_to_pour
+                          ? "bg-success/15 text-foreground ring-1 ring-success/30"
+                          : "bg-warning/15 text-foreground ring-1 ring-warning/40"
+                      }`}
+                    >
+                      {safety.safe_to_pour ? <IconCheck size={11} aria-hidden /> : <IconAlertTriangle size={11} aria-hidden />}
+                      {safety.safe_to_pour ? "Ready" : "Blocked"}
+                    </span>
+                  </div>
+                  <div className="space-y-1 rounded-lg bg-muted/50 p-3 text-xs tabular-nums">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-2xs text-muted-foreground">
+                      {typeof safety.current_radial_offset_m === "number" && (
+                        <span>
+                          Radial offset{" "}
+                          <strong className="text-foreground">
+                            {(safety.current_radial_offset_m * 1000).toFixed(1)} mm
+                          </strong>
+                          {typeof safety.safe_radius_m === "number"
+                            ? ` (limit ${(safety.safe_radius_m * 1000).toFixed(0)} mm)`
+                            : ""}
+                        </span>
+                      )}
+                      {typeof safety.cup_tilt_deg === "number" && (
+                        <span>
+                          Tilt <strong className="text-foreground">{safety.cup_tilt_deg.toFixed(1)}°</strong>
+                        </span>
+                      )}
+                    </div>
+                    {blockers.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {blockers.map((reason) => (
+                          <span key={reason} className="rounded bg-warning/15 px-1.5 py-0.5 font-mono text-2xs text-foreground">
+                            {reason.replaceAll("_", " ")}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )
+            })()}
+
             {boundEntries.length > 0 && (
               <section className="space-y-2">
                 <h3 className="section-title">Bound scene objects</h3>
@@ -539,7 +671,7 @@ function ObservationDetailsSheet({
   )
 }
 
-export function LiveContext({ host }: { host?: Host }) {
+export function LiveContext({ host, active = true }: { host?: Host; active?: boolean }) {
   const viewer = useRef<HTMLIFrameElement>(null)
   const [view, setView] = useState("")
   const [twinMounted, setTwinMounted] = useState(false)
@@ -552,7 +684,7 @@ export function LiveContext({ host }: { host?: Host }) {
   const [webglFallback, setWebglFallback] = useState(false)
   const [showSimControls, setShowSimControls] = useState(false)
   const cameras = host?.cameras ?? []
-  const snapshot = useRead<LiveObservation>("live", 0, 3000)
+  const snapshot = useRead<LiveObservation>("live", 0, 3000, undefined, { enabled: active, keepPrevious: true })
   const [track, setTrack] = useState<{ id?: string; points: ScenePosition[] }>({ points: [] })
   const currentSnapshot = snapshot?.data
   const observationId = currentSnapshot?.observation_id
@@ -589,8 +721,51 @@ export function LiveContext({ host }: { host?: Host }) {
   }, [host, activeView])
 
   const live = matchingHost ? currentSnapshot : undefined
-  const sceneStatus = live?.scene_observation?.status
-  const freshness = live?.scene_observation?.freshness_status
+  const obs = live?.scene_observation
+  const sceneStatus = obs?.status
+  const freshness = obs?.freshness_status
+  const obsStatus = obs?.observability_status
+  const ageMs = typeof obs?.age_ms === "number" && Number.isFinite(obs.age_ms) ? obs.age_ms : null
+  const resnapshotRequired = Boolean(obs?.resnapshot_required)
+  const liveRuntime = live?.live_runtime
+  const runState = live?.run_state
+  const runtimeActive = Boolean(
+    (liveRuntime?.status && liveRuntime.status !== "idle") || runState?.running
+  )
+  const [staleClockMs, setStaleClockMs] = useState(() => Date.now())
+  useEffect(() => {
+    if (!snapshot?.error) return
+    const timer = setInterval(() => setStaleClockMs(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [snapshot?.error])
+  const pollStaleSec =
+    snapshot?.error && snapshot.fetchedAt
+      ? Math.max(1, Math.round((staleClockMs - snapshot.fetchedAt) / 1000))
+      : null
+  const perceptionTone: "error" | "warning" | "ok" =
+    snapshot?.error || resnapshotRequired || (freshness && freshness !== "fresh")
+      ? resnapshotRequired
+        ? "error"
+        : "warning"
+      : obsStatus && obsStatus !== "ok" && obsStatus !== "verified"
+        ? "warning"
+        : "ok"
+  const perceptionLabel = snapshot?.error
+    ? `Cached${pollStaleSec ? ` · ${pollStaleSec}s` : ""}`
+    : resnapshotRequired
+      ? "Resnapshot req"
+      : freshness
+        ? `${freshness.replaceAll("_", " ")}${ageMs != null ? ` · ${ageMs < 10 ? ageMs.toFixed(1) : Math.round(ageMs)}ms` : ""}`
+        : null
+  const perceptionTitle = [
+    freshness ? `Freshness: ${freshness.replaceAll("_", " ")}` : null,
+    ageMs != null ? `Snapshot age: ${ageMs.toFixed(1)} ms` : null,
+    obsStatus ? `Observability: ${obsStatus.replaceAll("_", " ")}` : null,
+    resnapshotRequired ? "Resnapshot required before actuation" : null,
+    snapshot?.error ? `Poll degraded: ${snapshot.error}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ")
   const robot = live?.mcp_telemetry?.robot
   const position = robot?.ee_pos_m
   const coordinates =
@@ -669,10 +844,31 @@ export function LiveContext({ host }: { host?: Host }) {
               (activeView === "twin" ? "mr-10" : "")
             }
           >
-            {freshness && (
-              <span className="px-1.5 text-2xs font-medium text-muted-foreground">
-                {freshness.replaceAll("_", " ")}
-              </span>
+            {perceptionLabel && (
+              <button
+                type="button"
+                onClick={() => setDetailsTab("overview")}
+                title={perceptionTitle || "Inspect perception health"}
+                className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-2xs font-medium tabular-nums transition-colors hover:bg-accent/70 ${
+                  perceptionTone === "error"
+                    ? "bg-destructive/15 text-destructive"
+                    : perceptionTone === "warning"
+                      ? "bg-warning/15 text-foreground"
+                      : "text-muted-foreground"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`size-1.5 shrink-0 rounded-full ${
+                    perceptionTone === "error"
+                      ? "bg-destructive"
+                      : perceptionTone === "warning"
+                        ? "bg-warning"
+                        : "bg-success"
+                  }`}
+                />
+                <span>{perceptionLabel}</span>
+              </button>
             )}
             {activeView === "simulation" && matchingHost && (
               <>
@@ -777,6 +973,7 @@ export function LiveContext({ host }: { host?: Host }) {
                 >
                   <SimSceneViewer
                     observationId={observationId}
+                    active={active && activeView === "simulation"}
                     camera={observerCamera}
                     setCamera={setObserverCamera}
                     cameraSyncVersion={cameraSyncVersion}
@@ -790,6 +987,7 @@ export function LiveContext({ host }: { host?: Host }) {
               ) : (
                 <SimulatorObserver
                   observationId={observationId}
+                  active={active && activeView === "simulation"}
                   camera={observerCamera}
                   setCamera={setObserverCamera}
                   showControls={showSimControls}
@@ -905,6 +1103,7 @@ export function LiveContext({ host }: { host?: Host }) {
                   label={cam + " camera"}
                   interval={700}
                   observationId={observationId}
+                  active={active}
                   className={previewCameras.length === 1 ? "h-full w-full object-contain" : "h-full w-full object-cover"}
                   fallbackClassName="flex h-full w-full items-center justify-center bg-muted px-2 text-center text-xs text-muted-foreground"
                 />
@@ -921,6 +1120,31 @@ export function LiveContext({ host }: { host?: Host }) {
               </button>
             )
           })}
+        </div>
+      )}
+
+      {runtimeActive && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md border border-primary/25 bg-primary/10 px-2 py-1 font-mono text-2xs text-foreground tabular-nums"
+        >
+          <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+            <span className="status-dot shrink-0" data-busy={true} aria-hidden />
+            <span className="truncate font-medium">
+              Host {liveRuntime?.status && liveRuntime.status !== "idle" ? liveRuntime.status : runState?.label || "running"}
+            </span>
+            {liveRuntime?.command_id && (
+              <span className="truncate text-muted-foreground">· {liveRuntime.command_id}</span>
+            )}
+          </span>
+          <span className="shrink-0 text-muted-foreground">
+            {typeof runState?.elapsed_s === "number" && runState.elapsed_s > 0
+              ? `${runState.elapsed_s.toFixed(1)}s`
+              : liveRuntime?.steps?.length
+                ? `${liveRuntime.steps.length} steps`
+                : "active"}
+          </span>
         </div>
       )}
 

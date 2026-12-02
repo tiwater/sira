@@ -1,0 +1,32 @@
+{
+  "scope": "Offline diagnostic using reviewed camera landmarks and measured wrist rotation. Approximate planar direction from an elevated overhead view using the fingertip plane. A difference can include object tilt, projection error, and relative motion. After release the wrist ceases to predict object heading.",
+  "episode": "ac91ee047cb24585943fddcd3aa897ec",
+  "rows": [
+    {
+      "tick": 1078,
+      "status": "occluded"
+    },
+    {
+      "tick": 1132,
+      "visual_turn_deg": -34.88524843146359,
+      "rigid_wrist_turn_deg": 0.4394648216648286,
+      "difference_deg": -35.324713253128415
+    },
+    {
+      "tick": 1146,
+      "visual_turn_deg": -38.41030557322917,
+      "rigid_wrist_turn_deg": -22.54900946001631,
+      "difference_deg": -15.861296113212862
+    },
+    {
+      "tick": 1156,
+      "status": "occluded"
+    },
+    {
+      "tick": 1300,
+      "visual_turn_deg": -87.84553291376058,
+      "rigid_wrist_turn_deg": -71.55371573094638,
+      "difference_deg": -16.29181718281421
+    }
+  ]
+}

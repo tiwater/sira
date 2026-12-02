@@ -1,0 +1,88 @@
+{
+  "episode_id": "25c289c6882f493d8596265b7265728a",
+  "native_score_100": 50.0,
+  "selector": "esi-v2",
+  "skill_sha256": "849269befd7f6a2a34ff8c7f842d3dbbc17a32eb5a0d3440cb6e54d9c7cae9f3",
+  "active_ticks": 1300,
+  "last_source_frame": 1559,
+  "native_ticks": 1300,
+  "arm": "right",
+  "phases": {
+    "stage_and_three": {
+      "ticks": 1098,
+      "valid_ticks": 1098,
+      "any_finger": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 85,
+        "/World/envs/env_0/rigid/box/box_0_5": 55,
+        "/World/envs/env_0/rigid/car/car_0_1": 100,
+        "/World/envs/env_0/Table/material_0122/material_0122_0_8": 8,
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 177
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 67,
+        "/World/envs/env_0/rigid/box/box_0_5": 46,
+        "/World/envs/env_0/rigid/car/car_0_1": 95,
+        "/World/envs/env_0/rigid/hammer/hammer_0_3": 175
+      },
+      "first_tick": 1,
+      "last_tick": 1098
+    },
+    "shoe_approach": {
+      "ticks": 54,
+      "valid_ticks": 54,
+      "any_finger": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 7
+      },
+      "both_fingers": {},
+      "first_tick": 1099,
+      "last_tick": 1152
+    },
+    "shoe_close_lift": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 12
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 11
+      },
+      "first_tick": 1153,
+      "last_tick": 1164
+    },
+    "shoe_carry": {
+      "ticks": 78,
+      "valid_ticks": 78,
+      "any_finger": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 78,
+        "/World/envs/env_0/rigid/box/box_0_5": 17
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 78
+      },
+      "first_tick": 1165,
+      "last_tick": 1242
+    },
+    "shoe_release": {
+      "ticks": 6,
+      "valid_ticks": 6,
+      "any_finger": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 3
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/shoe/shoe_2_4": 3
+      },
+      "first_tick": 1243,
+      "last_tick": 1248
+    },
+    "shoe_withdrawal": {
+      "ticks": 52,
+      "valid_ticks": 52,
+      "any_finger": {
+        "/World/envs/env_0/rigid/box/box_0_5": 11
+      },
+      "both_fingers": {},
+      "first_tick": 1249,
+      "last_tick": 1300
+    }
+  }
+}

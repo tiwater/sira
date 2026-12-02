@@ -1,0 +1,49 @@
+{
+  "source_episode": "7391ede59b4149c98dee64a4cec2b270",
+  "parent_sha256": "10ba4f5e67c7e6628503de454086a187a80c5d07243a9a36429bdc6dfb4ebd2c",
+  "urdf_sha256": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+  "arm": "right",
+  "anchor": [
+    0.15757000232458113,
+    -1.9999999999985307e-06,
+    -0.00014011256450891494
+  ],
+  "release_xyz": [
+    0.07665107866984444,
+    -0.09937979647482462,
+    0.862625120492914
+  ],
+  "yaw_delta_rad": -2.690787940391772,
+  "transit_height_m": 1.0547079363352496,
+  "demonstrated_tilt_limit_rad": 0.5835659019248368,
+  "preserve_jaw_inclination": true,
+  "opening": [
+    0.5999999999999999,
+    0.6999999999999996,
+    0.7999999999999995,
+    0.8999999999999994,
+    0.9999999999999991,
+    1.0,
+    1.0
+  ],
+  "rim_fit_errors_m": [
+    0.0020163810440618412,
+    0.002343506773543473,
+    0.00224634692812167,
+    0.0018004189325386436
+  ],
+  "fresh_rim_pixel_change": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_grasp_interval": [
+    765,
+    851
+  ],
+  "release_source_frame": 846,
+  "scope": "Offline transfer of the demonstrated shoe deposit after verifying the actual held endpoint. Register the box by four visible rim corners on its measured plane. Preserve the donor release height and orientation, correct the planar offset for the observed grasp. Fresh native evaluation required.",
+  "diagonal_final_descent": false,
+  "release_heading_source": "Carton-registered visible direction from toe-side eyelets to toe in donor frame 899; correct actual heel offset."
+}

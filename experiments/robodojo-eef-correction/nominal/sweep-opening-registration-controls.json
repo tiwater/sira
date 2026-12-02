@@ -1,0 +1,59 @@
+{
+  "evidence": "Recorded RGB only. A narrow manually scoped neighborhood of the two marked lip endpoints initializes the existing visible-patch registration. One same-layout terminal image and the final head views of the first three numbered archived demonstrations. No action sent.",
+  "rows": [
+    {
+      "file": "same-layout terminal RGB",
+      "status": "proposal",
+      "endpoints": [
+        {
+          "pixel": [
+            353.7320726701022,
+            196.90702244737528
+          ],
+          "matches": 10,
+          "inliers": 10
+        },
+        {
+          "pixel": [
+            340.6100882173115,
+            263.8213206393571
+          ],
+          "matches": 10,
+          "inliers": 10
+        }
+      ]
+    },
+    {
+      "file": "episode_0000003.hdf5",
+      "status": "proposal",
+      "endpoints": [
+        {
+          "pixel": [
+            341.4196860846478,
+            185.492698734968
+          ],
+          "matches": 5,
+          "inliers": 5
+        },
+        {
+          "pixel": [
+            329.5127674527565,
+            248.81372013118852
+          ],
+          "matches": 5,
+          "inliers": 5
+        }
+      ]
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "status": "abstained",
+      "reason": "Fewer than four distinct patch matches"
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "status": "abstained",
+      "reason": "Fewer than four distinct patch matches"
+    }
+  ]
+}

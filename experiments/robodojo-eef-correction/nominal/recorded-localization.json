@@ -1,0 +1,60 @@
+{
+  "task": "sweep_blocks",
+  "source": "RoboDojo training demonstrations, dataset revision 1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "evidence": "recorded simulator images",
+  "reference": "head-camera projection of the demonstrated finger midpoint at first closure; a proxy for grasp location",
+  "comparison": "first-frame frozen episode-0 pixel versus Gemini Decision 1 coarse and refined first-frame selections",
+  "calibration_episode": 0,
+  "transfer_episodes": [
+    1,
+    2
+  ],
+  "network_seconds": "sum over both model requests",
+  "episodes": [
+    {
+      "episode": 0,
+      "first_close": 70,
+      "recorded_pixel": [
+        286.74539524751566,
+        250.77170676972952
+      ],
+      "model_pixel": [
+        320.0,
+        293.3333333333333
+      ],
+      "frozen_prior_error_px": 0.0,
+      "model_error_px": 54.012598465391555,
+      "network_seconds": 5.428132900997298
+    },
+    {
+      "episode": 1,
+      "first_close": 55,
+      "recorded_pixel": [
+        181.367327013475,
+        167.3478694135948
+      ],
+      "model_pixel": [
+        186.66666666666669,
+        186.66666666666669
+      ],
+      "frozen_prior_error_px": 134.4026558664707,
+      "model_error_px": 20.032446881626512,
+      "network_seconds": 6.412975997955073
+    },
+    {
+      "episode": 2,
+      "first_close": 55,
+      "recorded_pixel": [
+        303.40326549935367,
+        199.47885766854364
+      ],
+      "model_pixel": [
+        266.6666666666667,
+        213.33333333333331
+      ],
+      "frozen_prior_error_px": 53.92996393698122,
+      "model_error_px": 39.26224891342863,
+      "network_seconds": 4.8814333970076405
+    }
+  ]
+}

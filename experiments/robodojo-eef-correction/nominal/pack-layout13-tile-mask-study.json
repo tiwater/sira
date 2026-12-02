@@ -1,0 +1,160 @@
+{
+  "evidence": "Two recorded native resets. Same tile boxes and registration thresholds, varying GrabCut bounding support. Zero commands.",
+  "rows": [
+    {
+      "episode": "49b07771b75945dca3bd7de4769f0282",
+      "box": [
+        117.67512817382811,
+        215.16192626953125,
+        174.88557128906248,
+        245.0425048828125
+      ],
+      "constrained": false,
+      "fit": {
+        "pixel": [
+          142.32218745741704,
+          228.95571329812796
+        ],
+        "world_yaw_rad": 0.30318753403730975,
+        "score": 0.6517521282914275,
+        "mask_iou": 0.6517521282914275,
+        "end_contrast": [
+          17.25362044157881,
+          12.886383873156689
+        ],
+        "initial": {
+          "pixel": [
+            146.2803497314453,
+            230.1022155761719
+          ],
+          "source": "detector"
+        }
+      }
+    },
+    {
+      "episode": "49b07771b75945dca3bd7de4769f0282",
+      "box": [
+        117.67512817382811,
+        215.16192626953125,
+        174.88557128906248,
+        245.0425048828125
+      ],
+      "constrained": true,
+      "fit": {
+        "abstain": "Insufficient silhouette agreement"
+      }
+    },
+    {
+      "episode": "49b07771b75945dca3bd7de4769f0282",
+      "box": [
+        112.81688232421875,
+        215.0530975341797,
+        175.10445556640624,
+        244.90848541259766
+      ],
+      "constrained": false,
+      "fit": {
+        "pixel": [
+          142.24876934396465,
+          229.5580022542363
+        ],
+        "world_yaw_rad": 0.3073726849902448,
+        "score": 0.6866969756868947,
+        "mask_iou": 0.6866969756868947,
+        "end_contrast": [
+          17.25362044157881,
+          12.308699206460545
+        ],
+        "initial": {
+          "pixel": [
+            143.9606689453125,
+            229.98079147338868
+          ],
+          "source": "detector"
+        }
+      }
+    },
+    {
+      "episode": "49b07771b75945dca3bd7de4769f0282",
+      "box": [
+        112.81688232421875,
+        215.0530975341797,
+        175.10445556640624,
+        244.90848541259766
+      ],
+      "constrained": true,
+      "fit": {
+        "abstain": "Insufficient silhouette agreement"
+      }
+    },
+    {
+      "episode": "8b7a659bd4ae4f34a9c6db563638c970",
+      "box": [
+        117.60234374999999,
+        215.17371826171873,
+        174.83952026367186,
+        244.99024658203123
+      ],
+      "constrained": false,
+      "fit": {
+        "abstain": "Insufficient silhouette agreement"
+      }
+    },
+    {
+      "episode": "8b7a659bd4ae4f34a9c6db563638c970",
+      "box": [
+        117.60234374999999,
+        215.17371826171873,
+        174.83952026367186,
+        244.99024658203123
+      ],
+      "constrained": true,
+      "fit": {
+        "abstain": "Insufficient silhouette agreement"
+      }
+    },
+    {
+      "episode": "8b7a659bd4ae4f34a9c6db563638c970",
+      "box": [
+        111.695361328125,
+        215.0113609313965,
+        175.1028625488281,
+        244.91327362060548
+      ],
+      "constrained": false,
+      "fit": {
+        "abstain": "Object ends have insufficient contrast"
+      }
+    },
+    {
+      "episode": "8b7a659bd4ae4f34a9c6db563638c970",
+      "box": [
+        111.695361328125,
+        215.0113609313965,
+        175.1028625488281,
+        244.91327362060548
+      ],
+      "constrained": true,
+      "fit": {
+        "pixel": [
+          142.6224961955888,
+          229.44991156338216
+        ],
+        "world_yaw_rad": 0.3029713970217235,
+        "score": 0.6785290628706999,
+        "mask_iou": 0.6785290628706999,
+        "end_contrast": [
+          17.25362044157881,
+          13.5888922592967
+        ],
+        "initial": {
+          "pixel": [
+            143.39911193847655,
+            229.962317276001
+          ],
+          "source": "detector"
+        }
+      }
+    }
+  ]
+}

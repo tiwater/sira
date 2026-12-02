@@ -1,0 +1,111 @@
+{
+  "evidence_source": "recorded training demonstrations",
+  "scope": "first left closure through first right closure or left release, whichever occurs first",
+  "unit": "normalized measured left gripper opening",
+  "rows": [
+    {
+      "source": "sweep_blocks.hdf5",
+      "start": 70,
+      "end": 155,
+      "frames": 85,
+      "first_zero_after_positive": null,
+      "min_opening": 0.1826394028685711
+    },
+    {
+      "source": "sweep-transfer.hdf5",
+      "start": 55,
+      "end": 56,
+      "frames": 1,
+      "first_zero_after_positive": null,
+      "min_opening": 0.540000000000001
+    },
+    {
+      "source": "sweep-transfer2.hdf5",
+      "start": 55,
+      "end": 159,
+      "frames": 104,
+      "first_zero_after_positive": null,
+      "min_opening": 0.17171980090163372
+    },
+    {
+      "source": "episode_0000003.hdf5",
+      "start": 49,
+      "end": 154,
+      "frames": 105,
+      "first_zero_after_positive": null,
+      "min_opening": 0.002656631763265634
+    },
+    {
+      "source": "episode_0000004.hdf5",
+      "start": 58,
+      "end": 128,
+      "frames": 70,
+      "first_zero_after_positive": null,
+      "min_opening": 0.17318630626908055
+    },
+    {
+      "source": "episode_0000005.hdf5",
+      "start": 46,
+      "end": 58,
+      "frames": 12,
+      "first_zero_after_positive": 52,
+      "min_opening": 0.0
+    },
+    {
+      "source": "episode_0000006.hdf5",
+      "start": 43,
+      "end": 140,
+      "frames": 97,
+      "first_zero_after_positive": null,
+      "min_opening": 0.11660439825996204
+    },
+    {
+      "source": "episode_0000007.hdf5",
+      "start": 31,
+      "end": 32,
+      "frames": 1,
+      "first_zero_after_positive": null,
+      "min_opening": 0.5921730000000007
+    },
+    {
+      "source": "episode_0000008.hdf5",
+      "start": 71,
+      "end": 187,
+      "frames": 116,
+      "first_zero_after_positive": null,
+      "min_opening": 0.15885789121190708
+    },
+    {
+      "source": "episode_0000009.hdf5",
+      "start": 49,
+      "end": 54,
+      "frames": 5,
+      "first_zero_after_positive": null,
+      "min_opening": 0.41758021651594723
+    },
+    {
+      "source": "episode_0000010.hdf5",
+      "start": 56,
+      "end": 142,
+      "frames": 86,
+      "first_zero_after_positive": null,
+      "min_opening": 0.16150008784951986
+    },
+    {
+      "source": "episode_0000011.hdf5",
+      "start": 51,
+      "end": 133,
+      "frames": 82,
+      "first_zero_after_positive": null,
+      "min_opening": 0.1505499247047636
+    },
+    {
+      "source": "episode_0000012.hdf5",
+      "start": 41,
+      "end": 115,
+      "frames": 74,
+      "first_zero_after_positive": null,
+      "min_opening": 0.1573190703712128
+    }
+  ]
+}

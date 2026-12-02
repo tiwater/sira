@@ -1,0 +1,70 @@
+{
+  "episode": "e823d14a336248de9cabd280f49b9e90",
+  "evidence": "Recorded-state multistart endpoint screen with held-object tilt fixed and free yaw, one hypothesized floor height. No path, inter-arm collision, surface or grasp verification.",
+  "rows": [
+    {
+      "arm": "left",
+      "point": "held_lift",
+      "goal_xyz": [
+        0.0525472461915547,
+        -0.19431195072932994,
+        0.9679643989253051
+      ],
+      "feasible": 0,
+      "trials": 16,
+      "best": {
+        "position_error_m": 4.4286209892048027e-13,
+        "tilt_deg": 2.480094894175482e-11,
+        "clear": false
+      }
+    },
+    {
+      "arm": "left",
+      "point": "release",
+      "goal_xyz": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "feasible": 0,
+      "trials": 16,
+      "best": {
+        "position_error_m": 0.03209443276253565,
+        "tilt_deg": 45.570060947809225,
+        "clear": true
+      }
+    },
+    {
+      "arm": "right",
+      "point": "held_lift",
+      "goal_xyz": [
+        0.0525472461915547,
+        -0.19431195072932994,
+        0.9679643989253051
+      ],
+      "feasible": 4,
+      "trials": 16,
+      "best": {
+        "position_error_m": 1.3325747847583043e-15,
+        "tilt_deg": 2.64018086352013e-13,
+        "clear": false
+      }
+    },
+    {
+      "arm": "right",
+      "point": "release",
+      "goal_xyz": [
+        0.03865841257998067,
+        0.19228659550806268,
+        0.8434468335394367
+      ],
+      "feasible": 0,
+      "trials": 16,
+      "best": {
+        "position_error_m": 0.02649563332501116,
+        "tilt_deg": 39.17590923173804,
+        "clear": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "episode_id": "b1b0518075ea4aca9b94fc0bbf3618ce",
+  "native_score_100": 0.0,
+  "selector": "esi-v2",
+  "skill_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "active_ticks": 592,
+  "last_source_frame": 999,
+  "native_ticks": 1000,
+  "arm": "left",
+  "phases": {
+    "open_approach": {
+      "ticks": 41,
+      "valid_ticks": 41,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_10": 4
+      },
+      "both_fingers": {},
+      "first_tick": 1,
+      "last_tick": 41
+    },
+    "broom_acquisition": {
+      "ticks": 74,
+      "valid_ticks": 74,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 74,
+        "/World/envs/env_0/Table/material_0122/material_0122_0_10": 2
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 73
+      },
+      "first_tick": 42,
+      "last_tick": 115
+    },
+    "handover_both_closed": {
+      "ticks": 12,
+      "valid_ticks": 12,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 12
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 12
+      },
+      "first_tick": 116,
+      "last_tick": 127
+    },
+    "receiver_closed": {
+      "ticks": 158,
+      "valid_ticks": 158,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 1,
+        "/World/envs/env_0/robot1/camera": 5,
+        "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1": 3,
+        "/World/envs/env_0/Table/material_0122/material_0122_0_10": 3
+      },
+      "both_fingers": {
+        "/World/envs/env_0/rigid/broom/broom_0_2": 1
+      },
+      "first_tick": 128,
+      "last_tick": 285
+    },
+    "both_tools_commanded_closed": {
+      "ticks": 266,
+      "valid_ticks": 266,
+      "any_finger": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_10": 12,
+        "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1": 164,
+        "/World/envs/env_0/robot0/link8": 261,
+        "/World/envs/env_0/robot0/link7": 261
+      },
+      "both_fingers": {
+        "/World/envs/env_0/Table/material_0122/material_0122_0_10": 7
+      },
+      "first_tick": 286,
+      "last_tick": 551
+    },
+    "pan_only": {
+      "ticks": 7,
+      "valid_ticks": 7,
+      "any_finger": {
+        "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1": 5,
+        "/World/envs/env_0/robot0/link7": 7,
+        "/World/envs/env_0/robot0/link8": 7
+      },
+      "both_fingers": {},
+      "first_tick": 552,
+      "last_tick": 558
+    },
+    "open_return": {
+      "ticks": 34,
+      "valid_ticks": 34,
+      "any_finger": {
+        "/World/envs/env_0/robot0/link7": 1,
+        "/World/envs/env_0/robot0/link8": 1,
+        "/World/envs/env_0/rigid/broom_shovel/broom_shovel_0_1": 3
+      },
+      "both_fingers": {},
+      "first_tick": 559,
+      "last_tick": 592
+    }
+  }
+}

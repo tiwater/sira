@@ -1,0 +1,62 @@
+{
+  "episode_id": "50432f6e154649f988503bea95eb7ca0",
+  "source_sha256": "9f3d1c80db6b6e70f7faece7ac816d9fb06cfd1c745ca72de45a3cdca1dcc1e6",
+  "reference_sha256": "a17244dfe3f9362a907c4a2c0ce9851051f517f50bb06a687bc582e956eb5946",
+  "status": "Host process killed during simulation. Controller reports a transport failure; no native score. Other recorded-state analyses ran concurrently. Cause of termination unconfirmed.",
+  "last_controller_receipt_tick": 330,
+  "last_native_action_file_index": 330,
+  "registration": {
+    "parent_detection": {
+      "label": "box",
+      "score": 0.7657434940338135,
+      "box": [
+        174.7478485107422,
+        101.04627227783203,
+        353.082275390625,
+        246.92047119140625
+      ]
+    },
+    "candidate": {
+      "pixel": [
+        317.15132698098085,
+        156.97480927617516
+      ],
+      "cost": 0.1952661043044894,
+      "shape": 0.1410385292718264,
+      "area": 2345,
+      "yaw": 0.04699125977630668,
+      "polygon": [
+        [
+          324,
+          107
+        ],
+        [
+          302,
+          138
+        ],
+        [
+          321,
+          194
+        ],
+        [
+          350,
+          160
+        ]
+      ]
+    },
+    "shift_m": [
+      -0.19174264101874686,
+      0.015735387147280497,
+      0.0
+    ],
+    "changed_arm": "right",
+    "apex": 25,
+    "close": 43,
+    "restore": 77,
+    "max_center_error_m": 0.00011852586391729824,
+    "max_axis_error_deg": 0.1555803911957201,
+    "planning_seconds": 9.478975572972558,
+    "reference_sha256": "a17244dfe3f9362a907c4a2c0ce9851051f517f50bb06a687bc582e956eb5946",
+    "registered_actions_sha256": "d7d00a36695dffb4d40231c58a7eedcf9f630d603c0105ad9c5de9510e9e4407"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "evidence": "Recorded native state, robot geometry only; blend completes above the demonstrated contact plane",
+  "episode": "8f53d9212c784ae883a556f004fc531a",
+  "rows": [
+    {
+      "fraction": 0.75,
+      "align_by": 18,
+      "source_clearance_m": 0.1265778669674601,
+      "reason": "Unresolved approach at demonstration frame 5",
+      "passed": false
+    },
+    {
+      "fraction": 0.5,
+      "align_by": 28,
+      "source_clearance_m": 0.08039179151227305,
+      "reason": "Unresolved approach at demonstration frame 11",
+      "passed": false
+    },
+    {
+      "fraction": 0.25,
+      "align_by": 34,
+      "source_clearance_m": 0.04308701705367457,
+      "reason": "Unresolved approach at demonstration frame 20",
+      "passed": false
+    }
+  ]
+}

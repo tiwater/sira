@@ -1,0 +1,68 @@
+{
+  "evidence": "Separate recorded simulations. Seven previously annotated training recordings. Endpoint inputs at terminal come from those manual marks. Sample pan half an opening length behind the midpoint; native hue and cyan footprint thresholds unchanged. Expected count derived from reset components. Neither counts nor subgoal certify full task success.",
+  "rows": [
+    {
+      "file": "episode_0000006.hdf5",
+      "observed_reset_count": 1,
+      "observed_terminal_count": 1,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination"
+      }
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "observed_reset_count": 0,
+      "observed_terminal_count": 0,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination"
+      }
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "observed_reset_count": 1,
+      "observed_terminal_count": 1,
+      "decision": {
+        "step": "verify",
+        "enclosed": 1
+      }
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "observed_reset_count": 0,
+      "observed_terminal_count": 0,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination"
+      }
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "observed_reset_count": 0,
+      "observed_terminal_count": 0,
+      "decision": {
+        "step": "inspect",
+        "reason": "Incomplete visible object set or destination"
+      }
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "observed_reset_count": 1,
+      "observed_terminal_count": 1,
+      "decision": {
+        "step": "verify",
+        "enclosed": 1
+      }
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "observed_reset_count": 1,
+      "observed_terminal_count": 1,
+      "decision": {
+        "step": "verify",
+        "enclosed": 1
+      }
+    }
+  ]
+}

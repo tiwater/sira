@@ -329,3 +329,41 @@
     field-sizing: fixed;
   }
 }
+
+.pane-resizer {
+  position: relative;
+  z-index: 12;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.pane-resizer::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2px;
+  background: transparent;
+}
+.pane-resizer:is(:hover, :focus-visible, [data-dragging])::after {
+  background: var(--ring);
+}
+.pane-resizer-sidebar {
+  position: absolute;
+  inset: 0 -5px 0 auto;
+  width: 10px;
+}
+[data-slot="sidebar-wrapper"]:has(.pane-resizer-sidebar[data-dragging]) :is([data-slot="sidebar-gap"], [data-slot="sidebar-container"]) {
+  transition: none;
+}
+.pane-resizer-context {
+  display: none;
+}
+@media (min-width: 960px) {
+  .pane-resizer-context {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: stretch;
+  }
+}

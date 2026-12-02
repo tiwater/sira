@@ -1,0 +1,192 @@
+{
+  "policy": "ACT + frozen TRAX tracking intervention",
+  "evidence_source": "simulator",
+  "complete": false,
+  "planned": 20,
+  "scored": 16,
+  "checkpoint_sha256": "86de31cfa75bf54038fc71970b4b616c8562639a9ab219d9f87addec8c0c39d8",
+  "policy_sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+  "seed": 0,
+  "native": {
+    "sweep_blocks": {
+      "success_rate": 0.0,
+      "eval_time": 10,
+      "score": 0.0,
+      "details": {
+        "0": {
+          "layout_id": 0,
+          "success": false,
+          "score": 0.0
+        },
+        "1": {
+          "layout_id": 1,
+          "success": false,
+          "score": 0.0
+        },
+        "2": {
+          "layout_id": 2,
+          "success": false,
+          "score": 0.0
+        },
+        "3": {
+          "layout_id": 3,
+          "success": false,
+          "score": 0.0
+        },
+        "4": {
+          "layout_id": 4,
+          "success": false,
+          "score": 0.0
+        },
+        "5": {
+          "layout_id": 5,
+          "success": false,
+          "score": 0.0
+        },
+        "6": {
+          "layout_id": 6,
+          "success": false,
+          "score": 0.0
+        },
+        "7": {
+          "layout_id": 7,
+          "success": false,
+          "score": 0.0
+        },
+        "8": {
+          "layout_id": 8,
+          "success": false,
+          "score": 0.0
+        },
+        "9": {
+          "layout_id": 9,
+          "success": false,
+          "score": 0.0
+        }
+      }
+    },
+    "sweep_blocks_random": {
+      "success_rate": 0.0,
+      "eval_time": 6,
+      "score": 0.0,
+      "details": {
+        "0": {
+          "layout_id": 0,
+          "success": false,
+          "score": 0.0
+        },
+        "1": {
+          "layout_id": 1,
+          "success": false,
+          "score": 0.0
+        },
+        "2": {
+          "layout_id": 2,
+          "success": false,
+          "score": 0.0
+        },
+        "3": {
+          "layout_id": 3,
+          "success": false,
+          "score": 0.0
+        },
+        "4": {
+          "layout_id": 4,
+          "success": false,
+          "score": 0.0
+        },
+        "5": {
+          "layout_id": 5,
+          "success": false,
+          "score": 0.0
+        }
+      }
+    }
+  },
+  "last_logged_counters_per_episode_in_observed_order": {
+    "sweep_blocks": [
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 1
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 3
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 0
+      }
+    ],
+    "sweep_blocks_random": [
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 9
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 13
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 5
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 1
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 5
+      },
+      {
+        "sha256": "531f6a73cd35a16c6e5749517cdab40b0183a1249b2e33ba30cf0845a4b7ed75",
+        "calls": 1000,
+        "changed": 9
+      }
+    ]
+  }
+}

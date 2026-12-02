@@ -1,0 +1,444 @@
+{
+  "episode": "09763b2168cc41e6b2afa82ca0adc76b",
+  "tick": 435,
+  "evidence": "Recorded-state sequential active-arm plan. Release grasp registration at first stationary held work pose in donor. No dispatch or object verification.",
+  "stationary_frame": 376,
+  "rows": [
+    {
+      "mode": "early_restore",
+      "accepted": [
+        {
+          "frame": 323,
+          "angle_deg": 0,
+          "commands": 2
+        },
+        {
+          "frame": 328,
+          "angle_deg": 5,
+          "commands": 3
+        },
+        {
+          "frame": 331,
+          "angle_deg": 5,
+          "commands": 2
+        },
+        {
+          "frame": 336,
+          "angle_deg": 5,
+          "commands": 4
+        },
+        {
+          "frame": 339,
+          "angle_deg": 0,
+          "commands": 2
+        },
+        {
+          "frame": 346,
+          "angle_deg": -15,
+          "commands": 4
+        },
+        {
+          "frame": 355,
+          "angle_deg": -15,
+          "commands": 6
+        },
+        {
+          "frame": 359,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 368,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 376,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 379,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 384,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 386,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 393,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 401,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 407,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 414,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 417,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 420,
+          "angle_deg": -15,
+          "commands": 0
+        },
+        {
+          "frame": 422,
+          "angle_deg": -15,
+          "commands": 0
+        },
+        {
+          "frame": 424,
+          "angle_deg": -15,
+          "commands": 0
+        },
+        {
+          "frame": 427,
+          "angle_deg": -15,
+          "commands": 0
+        },
+        {
+          "frame": 430,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 433,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 438,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 442,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 446,
+          "angle_deg": -15,
+          "commands": 0
+        },
+        {
+          "frame": 453,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 456,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 460,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 465,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 473,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 479,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 493,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 496,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 500,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 503,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 507,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 512,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 516,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 521,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 524,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 530,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 536,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 539,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 542,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 545,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 547,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 551,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 555,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 559,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 566,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 575,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 579,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 583,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 586,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 589,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 595,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 605,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 611,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 621,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 625,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 629,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 639,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 648,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 650,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 655,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 660,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 665,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 670,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 671,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 676,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 677,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 680,
+          "angle_deg": -15,
+          "commands": 3
+        },
+        {
+          "frame": 683,
+          "angle_deg": -15,
+          "commands": 4
+        },
+        {
+          "frame": 685,
+          "angle_deg": -15,
+          "commands": 3
+        },
+        {
+          "frame": 686,
+          "angle_deg": -15,
+          "commands": 3
+        },
+        {
+          "frame": 688,
+          "angle_deg": -15,
+          "commands": 4
+        },
+        {
+          "frame": 689,
+          "angle_deg": -15,
+          "commands": 2
+        },
+        {
+          "frame": 691,
+          "angle_deg": -15,
+          "commands": 3
+        },
+        {
+          "frame": 694,
+          "angle_deg": -15,
+          "commands": 4
+        },
+        {
+          "frame": 697,
+          "angle_deg": -5,
+          "commands": 3
+        },
+        {
+          "frame": 699,
+          "angle_deg": 0,
+          "commands": 2
+        },
+        {
+          "frame": 701,
+          "angle_deg": 0,
+          "commands": 2
+        }
+      ],
+      "stop_frame": null
+    },
+    {
+      "mode": "planar_similarity",
+      "accepted": [],
+      "stop_frame": 323
+    },
+    {
+      "mode": "direct_carry",
+      "accepted": [],
+      "stop_frame": 323
+    }
+  ]
+}

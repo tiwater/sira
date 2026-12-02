@@ -1,0 +1,48 @@
+{
+  "target_m": [
+    -0.12321817081486154,
+    -0.0161321916834561,
+    0.7814783221846614
+  ],
+  "rotation_rad": 3.1314044595657746,
+  "length_ratio": 0.7114400940993519,
+  "source_episode": "3a9b9452a5884164b4d1349640db96c9",
+  "candidates": [
+    {
+      "arm": "left",
+      "polarity": 1,
+      "refusals": [
+        "Raised transfer phase 2 step 111/150: position 0.00060 m, attitude 0.0277 rad, joint step 0.0188 rad",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "left",
+      "polarity": -1,
+      "commands": 137,
+      "open_transfer": 110
+    },
+    {
+      "arm": "right",
+      "polarity": 1,
+      "refusals": [
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    },
+    {
+      "arm": "right",
+      "polarity": -1,
+      "refusals": [
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope",
+        "closure outside demonstrated envelope"
+      ]
+    }
+  ],
+  "selected_arm": "left",
+  "selected_polarity": -1,
+  "commands": 137
+}

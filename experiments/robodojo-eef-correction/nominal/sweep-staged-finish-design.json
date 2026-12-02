@@ -1,0 +1,76 @@
+{
+  "split": "development",
+  "layout": 10,
+  "parent_sha256": "cbf8270ef513c788143fa672797b7e765895e0ffd5a725974af3c8cba7176adf",
+  "source_frames": [
+    592,
+    597,
+    616
+  ],
+  "source_cube_px": [
+    386.3818181818182,
+    219.8181818181818
+  ],
+  "source_edge_px": [
+    [
+      359.62007992554885,
+      198.89981934636234
+    ],
+    [
+      411.85202824765975,
+      254.83237532161823
+    ]
+  ],
+  "target_cube_px": [
+    355.24675324675326,
+    234.46753246753246
+  ],
+  "target_edge_px": [
+    [
+      355.5,
+      198.5
+    ],
+    [
+      341.5,
+      263.5
+    ]
+  ],
+  "play_tick": 892,
+  "restore_tick": 940,
+  "primary": "Native Score at tick 1000. Inspect the pre-cut staged cyan pair and terminal retention of the yellow plus deposit of one or both cyan cubes. All 1000 ticks, support-arm and gripper commands stay fixed. Target the visible contiguous cyan region near the opening without assigning individual cube identities.",
+  "source_file": "episode_0000011.hdf5",
+  "selection": "Same finishing demonstration and 25 sampled poses as the second donor trial. Preserve the earlier parent stroke which moved the distant cyan to the lip, then bridge to the demonstrated finish. Scope: one consumed development layout.",
+  "cut_tick": 865,
+  "planning_observations": [
+    {
+      "tick": 858,
+      "component_center_px": [
+        355.26200873362444,
+        234.45414847161572
+      ],
+      "component_area": 229,
+      "rim_px": null
+    },
+    {
+      "tick": 865,
+      "component_center_px": [
+        355.24675324675326,
+        234.46753246753246
+      ],
+      "component_area": 231,
+      "rim_px": [
+        [
+          355.5,
+          198.5
+        ],
+        [
+          341.5,
+          263.5
+        ]
+      ]
+    }
+  ],
+  "source_parent_episode": "b5aff220ca8247ce83a3943543b50d2b",
+  "candidate_sha256": "f3cf8e583536e9e9c8c24cd0bdd59f7fff1c3356d3ef8a1d343a7912236cc634",
+  "source_sha256": "c86616087ff554ef179308f5b9b5c04e68fdaadddc7cc357127d8901191ae61f"
+}

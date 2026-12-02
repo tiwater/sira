@@ -1,0 +1,7 @@
+{
+  "scope": "Recorded-observation study. No dispatch authority or on-site qualification.",
+  "hypothesis": "A low-cost review of the registered destination can request a fresh observation before release when the earlier registration no longer describes the image.",
+  "inputs": "Only the four previously reviewed rim locations in the tick-1098 overhead image and subsequent RGB frames. Use no actor states, contact reports, scores or future images for classification.",
+  "decision": "Use the existing 15 by 15 pixel rim checks and channel-change threshold of 20. Flag a corner if more than 1 percent of its pixels changed. Request review on at least three changed corners for three consecutive ticks. A request indicates stale evidence; it does not diagnose carton motion.",
+  "controls": "Apply the frozen check to the stationary 202-tick end of the staging control, the observed low carry failure and the next elevated-approach trial. Record the first review and signed lead to first opening separately for each episode."
+}

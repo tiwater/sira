@@ -1,0 +1,67 @@
+{
+  "evidence": "Training and native simulator overhead RGB; no object state or reward supplied.",
+  "training_episode": "episode_0000008.hdf5",
+  "training_tick": 716,
+  "development_episode": "0e6a9b02648a4eee964a838d19becfe0",
+  "development_tick": 1200,
+  "crops": [
+    [
+      213,
+      138,
+      459,
+      310
+    ],
+    [
+      200,
+      150,
+      445,
+      305
+    ]
+  ],
+  "input_sha256": [
+    "99b527646d8c1f12ab865476c7dd488fdee9de7e1771cf94a8f8a6b175031152",
+    "2caf640438315419d36d1d671b46a12200c87133c6f703e6a5462cfa8a5ef93f"
+  ],
+  "prompt": "These two simulator RGB crops show an open cardboard carton with side flaps. Identify the left and right endpoints of the TOP edge of the front wall (the wall nearest the camera), where the side flaps hinge to that front wall. Also mark the left and right endpoints of the corresponding rear wall TOP edge. Ignore the external free flap tips. Return JSON with two objects training and development. Each contains front_left, front_right, rear_left, rear_right, each an [x,y] pair in 0..1000 for its own crop, and a brief evidence field. Use null for an obscured corner. Only report visible geometry.",
+  "model": "gpt-6-astra",
+  "review": {
+    "training": {
+      "front_left": [
+        276,
+        653
+      ],
+      "front_right": [
+        713,
+        734
+      ],
+      "rear_left": [
+        346,
+        234
+      ],
+      "rear_right": [
+        722,
+        291
+      ],
+      "evidence": "Visible wall-top junctions with the side flaps; external flap tips excluded."
+    },
+    "development": {
+      "front_left": [
+        287,
+        572
+      ],
+      "front_right": [
+        724,
+        634
+      ],
+      "rear_left": [
+        350,
+        125
+      ],
+      "rear_right": [
+        724,
+        170
+      ],
+      "evidence": "All four wall-top junctions are visible; the truck and shoe do not obscure them."
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "evidence": "Native development simulator, bounded unscored recovery probe",
+  "task": "pack_objects_into_box",
+  "layout": 12,
+  "nominal_donor": "4d390d0135ca059b6abf61d2eebe9d82bad3e6de3bfa9255606f684bc6660a2d",
+  "nominal_registration": null,
+  "trial": {
+    "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+    "start_tick": 160,
+    "evidence": {
+      "state": "resembles_cleared",
+      "occupied_distance": 0.9681065687565691,
+      "cleared_distance": 0.12863422845791092,
+      "compared_pixels": 724
+    },
+    "dispatched": 89,
+    "skill_sha256": "33daa7c1541860cd73f2ee64c0951f0e512b3285c058443b6306ba12fbd5a763",
+    "detections": [
+      {
+        "label": "box",
+        "score": 0.6154584884643555,
+        "box": [
+          391.85296630859375,
+          102.26179504394531,
+          581.9459228515625,
+          261.3368225097656
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.5921409130096436,
+        "box": [
+          170.39694213867188,
+          266.47344970703125,
+          255.75697326660156,
+          312.179443359375
+        ]
+      },
+      {
+        "label": "electric toothbrush hammer",
+        "score": 0.37725159525871277,
+        "box": [
+          299.4246826171875,
+          225.99559020996094,
+          379.4462585449219,
+          263.2509765625
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.2814164161682129,
+        "box": [
+          490.2885437011719,
+          392.04022216796875,
+          639.71728515625,
+          479.52325439453125
+        ]
+      },
+      {
+        "label": "toy car",
+        "score": 0.28179219365119934,
+        "box": [
+          524.5429077148438,
+          124.47501373291016,
+          639.7918090820312,
+          241.36593627929688
+        ]
+      },
+      {
+        "label": "hammer",
+        "score": 0.4114494323730469,
+        "box": [
+          158.4251251220703,
+          206.33567810058594,
+          208.52392578125,
+          262.61468505859375
+        ]
+      },
+      {
+        "label": "toy",
+        "score": 0.2526715397834778,
+        "box": [
+          0.5763721466064453,
+          240.7061309814453,
+          170.62339782714844,
+          409.3095397949219
+        ]
+      }
+    ],
+    "proposal_checks": [
+      {
+        "box": [
+          170.39694213867188,
+          266.47344970703125,
+          255.75697326660156,
+          312.179443359375
+        ],
+        "fit": {
+          "pixel": [
+            211.6190486305573,
+            287.6832380220732
+          ],
+          "world_yaw_rad": -2.5806229311951587,
+          "score": 0.8233940556088207,
+          "mask_iou": 0.8233940556088207,
+          "end_contrast": [
+            17.25362044157881,
+            24.487285228186288
+          ],
+          "initial": {
+            "pixel": [
+              213.07695770263672,
+              289.3264465332031
+            ],
+            "source": "detector"
+          }
+        }
+      },
+      {
+        "box": [
+          490.2885437011719,
+          392.04022216796875,
+          639.71728515625,
+          479.52325439453125
+        ],
+        "abstain": "Incomplete detector-guided foreground"
+      }
+    ],
+    "match": {
+      "pixel": [
+        211.6190486305573,
+        287.6832380220732
+      ],
+      "world_yaw_rad": -2.5806229311951587,
+      "score": 0.8233940556088207,
+      "mask_iou": 0.8233940556088207,
+      "end_contrast": [
+        17.25362044157881,
+        24.487285228186288
+      ],
+      "initial": {
+        "pixel": [
+          213.07695770263672,
+          289.3264465332031
+        ],
+        "source": "detector"
+      }
+    },
+    "planning_seconds": 8.701466972997878,
+    "reason": "bounded_pickup_ended",
+    "local_detector_calls": 1,
+    "end_tick": 249
+  },
+  "verdict": {
+    "native_success": null,
+    "raw_native_score": null,
+    "native_score_100": null,
+    "status": "incomplete",
+    "native_step_limit": 1300
+  },
+  "receipts": [
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-160",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 175,
+      "count": 15
+    },
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-175",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 190,
+      "count": 15
+    },
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-190",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 205,
+      "count": 15
+    },
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-205",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 220,
+      "count": 15
+    },
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-220",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 235,
+      "count": 15
+    },
+    {
+      "request_id": "c8c3fe0d560442bda89d0e342d3daa3e-pickup-235",
+      "episode_id": "c8c3fe0d560442bda89d0e342d3daa3e",
+      "end_tick": 249,
+      "count": 14
+    }
+  ],
+  "frames": [
+    {
+      "donor_frame": 0,
+      "tick": 160,
+      "opening": 1.0,
+      "wrist_xyz": [
+        0.36235958337783813,
+        -0.2565673589706421,
+        1.094644546508789
+      ]
+    },
+    {
+      "donor_frame": 46,
+      "tick": 206,
+      "opening": 0.4399999976158142,
+      "wrist_xyz": [
+        -0.10073408484458923,
+        -0.1911805421113968,
+        0.8784210085868835
+      ]
+    },
+    {
+      "donor_frame": 56,
+      "tick": 216,
+      "opening": 0.454562783241272,
+      "wrist_xyz": [
+        -0.14129884541034698,
+        -0.20987233519554138,
+        0.888975203037262
+      ]
+    },
+    {
+      "donor_frame": 65,
+      "tick": 225,
+      "opening": 0.4509687125682831,
+      "wrist_xyz": [
+        -0.22748082876205444,
+        -0.2551533579826355,
+        0.8514364361763
+      ]
+    },
+    {
+      "donor_frame": 74,
+      "tick": 234,
+      "opening": 0.550000011920929,
+      "wrist_xyz": [
+        -0.24808335304260254,
+        -0.2480248361825943,
+        0.8476088643074036
+      ]
+    },
+    {
+      "donor_frame": 89,
+      "tick": 249,
+      "opening": 1.0,
+      "wrist_xyz": [
+        -0.2070605456829071,
+        -0.2500671446323395,
+        0.9008648991584778
+      ]
+    }
+  ]
+}

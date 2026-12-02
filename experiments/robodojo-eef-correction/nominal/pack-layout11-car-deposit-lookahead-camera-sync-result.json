@@ -1,0 +1,98 @@
+{
+  "episode_id": "d8dfef09b2ed4d2dad195de80937403d",
+  "renderer": "isaaclab.python.headless.rendering.kit",
+  "renderer_overrides": {
+    "physics/updateToUsd": true,
+    "app/useFabricSceneDelegate": false,
+    "rtx/hydra/readTransformsFromFabricInRenderDelegate": false
+  },
+  "native_result": {
+    "evidence_source": "native simulator",
+    "split": "development",
+    "evaluation_case": null,
+    "reset_record": null,
+    "valid_for_official_success_rate": true,
+    "native_success": false,
+    "raw_native_score": 0.1,
+    "native_score_100": 10.0,
+    "task": "pack_objects_into_box",
+    "layout": 11,
+    "episode_id": "d8dfef09b2ed4d2dad195de80937403d",
+    "mode": "frozen_replay",
+    "chosen_source": "eb9eda6d8ad84b5ca9b74d85ef9adc61",
+    "prefix_sha256": "3d17b6e7ec313d172ba7542d6cb7426b174af29fbe9abb67436ff97a0ae67a18",
+    "bank_sha256": null,
+    "contact_registration": null,
+    "model_calls": 0,
+    "native_ticks": 1300,
+    "active_skill_ticks": 784,
+    "stationary_ticks": 516,
+    "disposition": "terminal",
+    "wall_seconds": 209.95786000799944,
+    "native_horizon": 1300,
+    "native_status": "native_completed",
+    "success_during_stationary_hold": false
+  },
+  "contact_audit": {
+    "episode": "d8dfef09b2ed4d2dad195de80937403d",
+    "skill_sha256": "3d17b6e7ec313d172ba7542d6cb7426b174af29fbe9abb67436ff97a0ae67a18",
+    "scope": "Evaluator-only native right-finger contact windows; one count per object per control tick. Missing or sleeping finger windows excluded from positive counts.",
+    "native_ticks": 1300,
+    "phase_counts": {
+      "carry": {
+        "ticks": 221,
+        "valid_finger_windows": 221,
+        "car_any_finger_ticks": 221,
+        "car_both_finger_ticks": 221,
+        "box_any_finger_ticks": 19
+      },
+      "release": {
+        "ticks": 12,
+        "valid_finger_windows": 12,
+        "car_any_finger_ticks": 7,
+        "car_both_finger_ticks": 5,
+        "box_any_finger_ticks": 12,
+        "box_both_finger_ticks": 9
+      },
+      "withdrawal": {
+        "ticks": 167,
+        "valid_finger_windows": 167,
+        "box_any_finger_ticks": 24,
+        "box_both_finger_ticks": 20
+      }
+    },
+    "actors": {
+      "carry": {
+        "/World/envs/env_0/rigid/car/car_0_1": 221,
+        "/World/envs/env_0/rigid/box/box_0_5": 19
+      },
+      "release": {
+        "/World/envs/env_0/rigid/car/car_0_1": 7,
+        "/World/envs/env_0/rigid/box/box_0_5": 12
+      },
+      "withdrawal": {
+        "/World/envs/env_0/rigid/box/box_0_5": 24
+      }
+    }
+  },
+  "head_changed_fraction_reset_to_100": 0.20504557291666667,
+  "right_eef_displacement_reset_to_100_m": 0.2907885015010834,
+  "native_verdict": {
+    "evaluation_case": null,
+    "complete": true,
+    "valid_for_success_rate": true,
+    "native_success": false,
+    "native_score": 0.1,
+    "status": "native_completed",
+    "reason": "terminal",
+    "native_control_steps": 1300,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": true,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

@@ -140,6 +140,13 @@ def classify_mcp_execution(
             "summary": str(last_block.get("detail") or "Execution blocked by perception/observability gate."),
         }
 
+    if (verify_result or {}).get("status") == "unverified":
+        return {
+            "layer": "control", "code": "verification_unavailable",
+            "recommended_owner": "host", "auto_repair_eligible": False,
+            "summary": str(verify_result.get("detail")),
+        }
+
     detail = str((verify_result or {}).get("detail") or "Task verification criteria not yet satisfied.")
     return {
         "layer": "control",

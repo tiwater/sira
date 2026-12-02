@@ -1,0 +1,48 @@
+{
+  "trace_sha256": "19bba968cfd99388acb9cbfcf2cdb7101131c3425ea04c322b88a2d8e30f5da5",
+  "episode_id": "324effad11d1483098b6fa6fa0b19061",
+  "task": "pack_objects_into_box",
+  "layout": 10,
+  "skill_sha256": "7dbafd340a9e82eaf230452b581c49b9226710c9509054be21e6ca5cc583682e",
+  "control_ticks": 238,
+  "abstentions": 1,
+  "model_calls_used": 0,
+  "settling_checks_used": 2,
+  "evidence_source": "native simulator",
+  "split": "development",
+  "native": {
+    "evaluation_case": null,
+    "complete": false,
+    "valid_for_success_rate": false,
+    "native_success": null,
+    "native_score": null,
+    "status": "incomplete",
+    "reason": "abstained",
+    "native_control_steps": 238,
+    "native_step_limit": 1300,
+    "original_native_step_limit": 1300,
+    "effective_step_limit": 1300,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": false,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  },
+  "wrist_review": {
+    "candidate": {
+      "score": 0.8938855528831482,
+      "pixel": [
+        449,
+        372
+      ],
+      "angle": 300
+    },
+    "residual_m": [
+      -0.010124649538513164,
+      -0.02150912686220527,
+      0.0
+    ],
+    "observation_tick": 15
+  },
+  "review_seconds": 0.15420916202128865
+}

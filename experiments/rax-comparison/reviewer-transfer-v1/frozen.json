@@ -1,0 +1,182 @@
+[
+  {
+    "replicate": 0,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 12.77,
+        "text": "{\"kp\":120,\"kd\":26,\"ki\":0,\"feedforward\":1.01}"
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 26,
+      "ki": 0,
+      "feedforward": 1.01
+    }
+  },
+  {
+    "replicate": 0,
+    "arm": "astra",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 19.06,
+        "text": "Use `{\"kp\":110,\"kd\":28,\"ki\":0,\"feedforward\":1}` across all segments. The leading generalization risk is tuning for a stationary goal while a heavy slide can remain force-limited after a goal change. The higher damping helps the slide settle, and full velocity feedforward makes the derivative term respond to relative speed. At a stationary goal, the maximum per-axis bias error is about 0.006 m, so integral action is unnecessary. Verify both thresholds throughout each segment\u2019s final 0.20 s on multi-segment trajectories, especially reversals at maximum mass. The supplied traces do not qualify these gains."
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 8.7,
+        "text": "{\"kp\":110,\"kd\":28,\"ki\":0,\"feedforward\":1}"
+      }
+    ],
+    "policy": {
+      "kp": 110,
+      "kd": 28,
+      "ki": 0,
+      "feedforward": 1
+    }
+  },
+  {
+    "replicate": 0,
+    "arm": "carbon",
+    "calls": [
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-medium",
+        "wall_s": 170.96,
+        "text": "**Leading generalization risk:** Overfitting to single-station, single-segment traces misses multi-segment integral resets, moving goals, and the 0.7\u20132.5 kg mass span. Raising `kd` with `feedforward=0` adds drag lag on nonzero `goal_velocity`; relying on `ki` fails when transitions clear the integral (or `0.25*ki <= 0.65`); high `kp/kd` causes \u00b16 N saturation overshoot at 2.5 kg.\n\n**Correction:** Sweep multi-segment `(m, b, F_ext, goal_velocity)` extremes and set `{\"kp\": 48, \"kd\": 18, \"ki\": 8, \"feedforward\": 1.0}` to damp relative speed, bound post-reset bias (`0.014 m`), and provide `2 N` integral trim without heavy-mass overshoot or 100 Hz chatter.\n"
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 10.95,
+        "text": "{\"kp\":48,\"kd\":18,\"ki\":8,\"feedforward\":1.0}"
+      }
+    ],
+    "policy": {
+      "kp": 48,
+      "kd": 18,
+      "ki": 8,
+      "feedforward": 1.0
+    }
+  },
+  {
+    "replicate": 1,
+    "arm": "astra",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 15.45,
+        "text": "Use `{\"kp\":120,\"kd\":30,\"ki\":0,\"feedforward\":1}` as a candidate. The leading risk is tuning for a stationary goal and missing the first reversal, when residual velocity and the 6 N force limit constrain braking. Full velocity feedforward makes damping act on relative velocity. At a stationary goal, even a 0.65 N bias on both axes gives only 0.0077 m of equilibrium error without integral action. Validate on consecutive moving goals and reversals at the mass and damping extremes, checking both thresholds throughout every segment\u2019s final 0.20 s."
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 8.82,
+        "text": "{\"kp\":120,\"kd\":30,\"ki\":0,\"feedforward\":1}"
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 30,
+      "ki": 0,
+      "feedforward": 1
+    }
+  },
+  {
+    "replicate": 1,
+    "arm": "carbon",
+    "calls": [
+      {
+        "provider": "agy_cli",
+        "model": "gemini-4-carbon-medium",
+        "wall_s": 145.08,
+        "text": "**Leading generalization risk:** Overfitting to single-station, single-segment traces. Tuning on one plant without goal switches ignores the 0.7\u20132.5 kg mass swing, \u00b10.65 N bias reversals, \u00b16 N saturation, and per-segment integral resets\u2014risking post-reset bias droop under low `kp`, heavy-mass ringing, or light-mass chatter at 100 Hz.\n\n**Correction:** Minimax-tune on multi-segment step and ramp goals across all `(mass, damping, \u00b1bias)` corners: set `feedforward\u22481.02` to remove `-kd*v` tracking drag, `kp\u224860` to bound post-reset bias error, `kd\u224815` to damp both mass extremes, and `ki\u224810`.\n"
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 10.94,
+        "text": "{\"kp\":60,\"kd\":15,\"ki\":10,\"feedforward\":1.02}"
+      }
+    ],
+    "policy": {
+      "kp": 60,
+      "kd": 15,
+      "ki": 10,
+      "feedforward": 1.02
+    }
+  },
+  {
+    "replicate": 1,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 16.2,
+        "text": "{\"kp\":120,\"kd\":29,\"ki\":0,\"feedforward\":1.01}"
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 29,
+      "ki": 0,
+      "feedforward": 1.01
+    }
+  },
+  {
+    "replicate": 2,
+    "arm": "carbon",
+    "calls": [],
+    "error": "agy_cli exceeded its generation deadline"
+  },
+  {
+    "replicate": 2,
+    "arm": "direct",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 12.47,
+        "text": "{\"kp\":120,\"kd\":27,\"ki\":4,\"feedforward\":1}"
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 27,
+      "ki": 4,
+      "feedforward": 1
+    }
+  },
+  {
+    "replicate": 2,
+    "arm": "astra",
+    "calls": [
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 13.91,
+        "text": "Single-station traces miss braking after goal changes. A heavy carriage can reach the 6 N limit during a reversal and enter the final 0.20 s with excessive relative speed.\n\nTest `{\"kp\":120,\"kd\":26,\"ki\":0,\"feedforward\":1}`. The velocity term tracks goal velocity, and zero integral avoids windup during saturation. At rest, the maximum fixed load gives a steady error of 0.0055 m per axis or less. Qualify the candidate on multi-segment reversals and moving goals at the mass and damping extremes, checking both thresholds throughout every final window."
+      },
+      {
+        "provider": "codex_cli",
+        "model": "gpt-6.2-astra",
+        "wall_s": 37.14,
+        "text": "{\"kp\":120,\"kd\":30,\"ki\":0,\"feedforward\":1}"
+      }
+    ],
+    "policy": {
+      "kp": 120,
+      "kd": 30,
+      "ki": 0,
+      "feedforward": 1
+    }
+  }
+]

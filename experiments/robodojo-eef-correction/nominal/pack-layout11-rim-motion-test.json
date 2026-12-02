@@ -1,0 +1,12 @@
+{
+  "scope": "Retrospective comparator. Thresholds fixed before running on the four transport traces. Changed-condition cases are known. Evaluate stationary, displaced and unresolved separately.",
+  "template_radius": 10,
+  "minimum_match": 0.82,
+  "minimum_peak_margin": 0.035,
+  "stationary_correlation": 0.94,
+  "radius": 96,
+  "agreement_px": 6,
+  "minimum_separation_px": 25,
+  "motion_threshold_px": 8,
+  "persistence": 3
+}

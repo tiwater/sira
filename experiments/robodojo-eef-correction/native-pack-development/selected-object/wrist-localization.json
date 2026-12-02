@@ -1,0 +1,167 @@
+{
+  "evidence": "retrospective simulator RGB matched to one training demonstration",
+  "rows": [
+    {
+      "run": "object-oriented",
+      "source_frame": 20,
+      "native_tick": 15,
+      "source_pixel": [
+        302.59642778029934,
+        256.56288910723777
+      ],
+      "candidates": [
+        {
+          "score": 0.8984456658363342,
+          "pixel": [
+            454,
+            367
+          ],
+          "angle": 300
+        },
+        {
+          "score": 0.8565636277198792,
+          "pixel": [
+            463,
+            407
+          ],
+          "angle": 135
+        }
+      ]
+    },
+    {
+      "run": "object-translated",
+      "source_frame": 20,
+      "native_tick": 14,
+      "source_pixel": [
+        302.59642778029934,
+        256.56288910723777
+      ],
+      "candidates": [
+        {
+          "score": 0.8477838635444641,
+          "pixel": [
+            432,
+            456
+          ],
+          "angle": 270
+        },
+        {
+          "score": 0.7855793833732605,
+          "pixel": [
+            565,
+            440
+          ],
+          "angle": 195
+        }
+      ]
+    },
+    {
+      "run": "apex-oriented",
+      "source_frame": 20,
+      "native_tick": 15,
+      "source_pixel": [
+        302.59642778029934,
+        256.56288910723777
+      ],
+      "candidates": [
+        {
+          "score": 0.7485663294792175,
+          "pixel": [
+            28,
+            277
+          ],
+          "angle": 105
+        },
+        {
+          "score": 0.709780216217041,
+          "pixel": [
+            119,
+            350
+          ],
+          "angle": 330
+        }
+      ]
+    },
+    {
+      "run": "object-oriented",
+      "source_frame": 38,
+      "native_tick": 23,
+      "source_pixel": [
+        342.31280645731795,
+        282.687704147502
+      ],
+      "candidates": [
+        {
+          "score": 0.8026692271232605,
+          "pixel": [
+            593,
+            240
+          ],
+          "angle": 150
+        },
+        {
+          "score": 0.8005386590957642,
+          "pixel": [
+            526,
+            378
+          ],
+          "angle": 210
+        }
+      ]
+    },
+    {
+      "run": "object-translated",
+      "source_frame": 38,
+      "native_tick": 21,
+      "source_pixel": [
+        342.31280645731795,
+        282.687704147502
+      ],
+      "candidates": [
+        {
+          "score": 0.5282207131385803,
+          "pixel": [
+            595,
+            428
+          ],
+          "angle": 30
+        },
+        {
+          "score": 0.45479604601860046,
+          "pixel": [
+            21,
+            274
+          ],
+          "angle": 120
+        }
+      ]
+    },
+    {
+      "run": "apex-oriented",
+      "source_frame": 38,
+      "native_tick": 32,
+      "source_pixel": [
+        342.31280645731795,
+        282.687704147502
+      ],
+      "candidates": [
+        {
+          "score": 0.4866805076599121,
+          "pixel": [
+            85,
+            432
+          ],
+          "angle": 330
+        },
+        {
+          "score": 0.42058461904525757,
+          "pixel": [
+            104,
+            396
+          ],
+          "angle": 330
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "evidence": "Post-exposure recorded observation at the prospective handoff. Check a larger visual rotation under the same kinematic limits. The alternative rotates both the approach path and jaw around the demonstrated contact. Initial point is a projected future fingertip target and not verified material occupancy. No dispatch.",
+  "episode": "67007f2283164c65901e99a2cd86d2e7",
+  "rows": [
+    {
+      "rotate": false,
+      "status": "admitted",
+      "screen": {
+        "grasp_yaw_deg": 64.24732315477989,
+        "candidate": {
+          "pixel": [
+            276.4070836426508,
+            232.7814883744402
+          ],
+          "angle_deg": 54,
+          "score": 0.8084673691994824,
+          "alternative": 0.6585283146829434
+        },
+        "shift_m": [
+          -0.001912722618738552,
+          -0.12187737194181103,
+          0.0
+        ],
+        "changed_arm": "left",
+        "apex": 27,
+        "close": 128,
+        "restore": 200,
+        "max_center_error_m": 0.0017355171505389329,
+        "max_axis_error_deg": 2.6272839770609453,
+        "peer_gap": 0.11392347514629364,
+        "registered_actions_sha256": "20125bbf49618bc5c1e7fd4c2f2a95f158dfc778f8c5f5bd53e37121a695fd50"
+      },
+      "seconds": 4.290666021988727
+    },
+    {
+      "rotate": true,
+      "status": "abstained",
+      "reason": "Unresolved approach at frame 12: center=0.00178 m, axis=3.12 deg"
+    }
+  ]
+}

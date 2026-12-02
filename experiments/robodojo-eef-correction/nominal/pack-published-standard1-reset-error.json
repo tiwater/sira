@@ -1,0 +1,23 @@
+{
+  "evaluation_case": {
+    "panel_id": "trax_primary_pack_objects_into_box_published20",
+    "panel_sha256": "049df8f64b089e77147aba2236c4ada23d68da3ac04bb9d8dc089d6b9e3f9514",
+    "case_id": "pack_objects_into_box__standard__g0__l1__pseed0",
+    "task": "pack_objects_into_box",
+    "runtime_task": "pack_objects_into_box",
+    "variant": "standard",
+    "eval_seed": 0,
+    "layout_id": 1,
+    "reset_seed": 1,
+    "simulator_initial_seed": 0,
+    "policy_rng_seed": 0,
+    "layout_sha256": "4166accd9642b354d1dbe9d9dd4a7b37fbf52f2e749485bc38f66ca554a797a6"
+  },
+  "complete": false,
+  "valid_for_success_rate": false,
+  "status": "reset_error",
+  "error_type": "TypeError",
+  "error": "'NoneType' object does not support item assignment",
+  "raw_outcome_sha256": "55306f4b1da1c141cfbbced4af33b6eb4c1b98e5fdb09bfe5c5a00e3ac129adc",
+  "diagnosis": "Pinned hammer asset 00002 absent from the local runtime at reset. No policy actions issued."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "trax.native_replay_case_audit.v1",
+  "episode_id": "ccabfed248ad4da898c702dad3a39f9c",
+  "identity": {
+    "panel_id": "trax_primary_sweep_blocks_published20",
+    "panel_sha256": "aac3af75a544cfcec9ba690fade3a1fc21169ceda78768f9b3300d7f7024674a",
+    "case_id": "sweep_blocks__standard__g0__l1__pseed0",
+    "task": "sweep_blocks",
+    "runtime_task": "sweep_blocks",
+    "variant": "standard",
+    "eval_seed": 0,
+    "layout_id": 1,
+    "reset_seed": 1,
+    "simulator_initial_seed": 0,
+    "policy_rng_seed": 0,
+    "layout_sha256": "a6953c0fc83fb90c7146574a6cc9eea655f0c374ee34e68f29415f0bde586571"
+  },
+  "records": {
+    "replay/run.json": "d2c24ccbd25f2988301e2a8bbfddb25269aa7b9a0fbfbe039c075280f5190834",
+    "replay/result.json": "1ad5d2bc28576e225fea56fc88cebd8536316f58703d259318e34952832c331f",
+    "simulator/reset.json": "fcb5cbbd6455cdad5482cee7241464a5c3c0674d4ee3992dfb0820e979235195",
+    "simulator/summary.json": "8814b371110b716cabfe69fc3fc38bfe3a40a9381554049d233a2951b7102357",
+    "simulator/evaluation_outcome.json": "c17c4511217ecfe3b2cfc2334ca8c80cb4e36922862d64e2541d9b93128d5292",
+    "simulator/scene_layout.json": "a6953c0fc83fb90c7146574a6cc9eea655f0c374ee34e68f29415f0bde586571",
+    "simulator/initial_observation_fingerprint.json": "808fba269a62c91bda4597deab6e5b3ac44e9f4b38f9243282f5d8bd3dfed1a5",
+    "case.json": "a3945e17ee8b722e99362e5b030e0f56a1b41f7551aa5f79a0f61d2ff00d3f85"
+  },
+  "controller_journal_files": 219,
+  "controller_journal_sha256": "df8d9f521601ef3084034ef02a051c3878349bbcb2ed34b3807a85c15a83b101",
+  "native_outcome": {
+    "evaluation_case": {
+      "panel_id": "trax_primary_sweep_blocks_published20",
+      "panel_sha256": "aac3af75a544cfcec9ba690fade3a1fc21169ceda78768f9b3300d7f7024674a",
+      "case_id": "sweep_blocks__standard__g0__l1__pseed0",
+      "task": "sweep_blocks",
+      "runtime_task": "sweep_blocks",
+      "variant": "standard",
+      "eval_seed": 0,
+      "layout_id": 1,
+      "reset_seed": 1,
+      "simulator_initial_seed": 0,
+      "policy_rng_seed": 0,
+      "layout_sha256": "a6953c0fc83fb90c7146574a6cc9eea655f0c374ee34e68f29415f0bde586571"
+    },
+    "complete": true,
+    "valid_for_success_rate": true,
+    "native_success": false,
+    "native_score": 0.0,
+    "status": "native_completed",
+    "reason": "terminal",
+    "native_control_steps": 1000,
+    "native_step_limit": 1000,
+    "original_native_step_limit": 1000,
+    "effective_step_limit": 1000,
+    "step_limit_overridden": false,
+    "budget_protocol": "native",
+    "valid_for_official_success_rate": true,
+    "success_within_original_limit": false,
+    "success_after_original_limit": false
+  }
+}

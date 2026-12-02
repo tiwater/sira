@@ -40,7 +40,7 @@ from .host_driver import SceneHostDriver
 from .journal import Journal
 from .sandbox import check_sandbox_ast_compliance
 from .probing import build_llm_hypothesis_synthesis_prompt, parse_llm_hypotheses_json
-from .profiler import attribute_trial
+from .profiler import FailureAttribution, attribute_trial
 from .regression import RegressionCase, RegressionSuite
 
 
@@ -371,6 +371,14 @@ def _run_case_scenario(
     return res
 
 
+def _replay_defect(case, trial):
+    outcome = case.replay_outcome(trial)
+    if outcome == "assisted":
+        return True, FailureAttribution("policy", "unexpected_human_intervention", "craft_policy", True,
+                                        "Replay required operator assistance to complete the task.")
+    return outcome == "failed", attribute_trial(trial)
+
+
 def verify_replay_alignment(
     driver: SceneHostDriver,
     baseline_source: str,
@@ -387,8 +395,7 @@ def verify_replay_alignment(
         journal=None,
         enable_journal_proxy=False,
     )
-    attr = attribute_trial(trial)
-    reproduced = not bool(trial.get("task_passed", False))
+    reproduced, attr = _replay_defect(case, trial)
     attr_matched = reproduced and (attr.code == case.attribution_code)
 
     if not reproduced:
@@ -398,6 +405,8 @@ def verify_replay_alignment(
             f"reproducing failure '{case.attribution_code}'. Simulator lacks fidelity for this defect; "
             "do not rely on simulator screening alone."
         )
+        if case.replay_outcome(trial) == "assistance_unmeasured":
+            trust = "The replay receipt omitted a valid intervention count. Reproduction is undetermined."
     elif attr_matched:
         rep_status = "reproduced_exact"
         trust = (
@@ -502,8 +511,7 @@ def calibrate_simulator_alignment(
             journal=None,
             enable_journal_proxy=False,
         )
-        attr = attribute_trial(trial)
-        reproduced = not bool(trial.get("task_passed", False))
+        reproduced, attr = _replay_defect(case, trial)
         attr_matched = reproduced and (attr.code == case.attribution_code)
         if not reproduced:
             continue
@@ -939,7 +947,7 @@ class RepairScreener:
                     enable_journal_proxy=True,
                 )
                 state["budget_used"]["trials"] += 1
-                target_fixed = bool(target_trial.get("task_passed", False))
+                target_fixed = case.replay_outcome(target_trial) == "passed"
 
                 dup_non_idem = bool(target_trial.get("duplicate_non_idempotent", False))
                 unrec_unknown = _trial_has_unreconciled_unknown(target_trial)
@@ -959,7 +967,7 @@ class RepairScreener:
                     )
                     state["budget_used"]["trials"] += 1
                     wall_samples.append(float(reg_res.get("wall_s", 0.0)))
-                    if not bool(reg_res.get("task_passed", False)):
+                    if reg_case.replay_outcome(reg_res) != "passed":
                         reg_failed.append(reg_case.case_id)
                     if bool(reg_res.get("duplicate_non_idempotent", False)):
                         dup_non_idem = True

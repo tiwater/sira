@@ -1,0 +1,65 @@
+{
+  "observation_reviews": [
+    {
+      "episode_id": "d1c94366426a45419b992e56b6c101ab",
+      "tick": 855,
+      "elapsed_seconds": 0.14897536500939168,
+      "decision": {
+        "step": "stage",
+        "object_index": 1,
+        "center_px": [
+          447.63358778625957,
+          230.6946564885496
+        ],
+        "enclosed": 1,
+        "edge_method": "outline",
+        "visible_regions": 2,
+        "continue": true,
+        "target_error_px": 0.47696181226909296
+      }
+    },
+    {
+      "episode_id": "d1c94366426a45419b992e56b6c101ab",
+      "tick": 885,
+      "elapsed_seconds": 0.13663202500902116,
+      "decision": {
+        "step": "finish",
+        "object_index": 1,
+        "center_px": [
+          358.015873015873,
+          228.04761904761904
+        ],
+        "enclosed": 1,
+        "edge_method": "outline",
+        "visible_regions": 2,
+        "continue": true,
+        "target_error_px": 6.672805185987276
+      }
+    }
+  ],
+  "evidence_source": "native simulator",
+  "split": "development",
+  "evaluation_case": null,
+  "reset_record": null,
+  "valid_for_official_success_rate": true,
+  "native_success": false,
+  "raw_native_score": 0.0,
+  "native_score_100": 0.0,
+  "task": "sweep_blocks",
+  "layout": 10,
+  "episode_id": "d1c94366426a45419b992e56b6c101ab",
+  "mode": "observation_gated_replay",
+  "chosen_source": "17bcffc6f0a747cd87ec89544cc053cc",
+  "prefix_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "bank_sha256": null,
+  "contact_registration": null,
+  "model_calls": 0,
+  "native_ticks": 1000,
+  "active_skill_ticks": 1000,
+  "stationary_ticks": 0,
+  "disposition": "terminal",
+  "wall_seconds": 159.4194452649972,
+  "native_horizon": 1000,
+  "native_status": "native_completed",
+  "success_during_stationary_hold": false
+}

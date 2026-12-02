@@ -1,0 +1,71 @@
+{
+  "evidence": "recorded simulator observation",
+  "step": 88,
+  "draft": {
+    "arm": "left",
+    "delta_m": [
+      -0.04,
+      0.0,
+      0.0
+    ],
+    "grip": "open",
+    "reason": "The broom remains on the tabletop to the image-left of the left gripper; the current hand has moved away from it.",
+    "verify": "Check that the left gripper moves closer to the broom handle and that the handle is visible between the fingers before closing."
+  },
+  "response": {
+    "request_id": "b4540c891da2fc0057b002124fb78da750cade2098d02653530ff44f1a959f73",
+    "reason": "The broom remains on the tabletop to the image-left of the left gripper; the current hand has moved away from it.",
+    "mode": "eef",
+    "steps": 1,
+    "target": {
+      "left": {
+        "position": [
+          -0.06183091267943382,
+          -0.11569161713123322,
+          0.9642918109893799
+        ],
+        "quaternion_wxyz": [
+          0.6973935961723328,
+          -0.55342036485672,
+          0.09629738330841064,
+          0.44507843255996704
+        ],
+        "gripper_closed": false
+      },
+      "right": {
+        "position": [
+          0.30088701844215393,
+          -0.35257384181022644,
+          0.9215714335441589
+        ],
+        "quaternion_wxyz": [
+          0.7059245705604553,
+          0.002533218590542674,
+          0.003738855477422476,
+          0.7082725167274475
+        ],
+        "gripper_closed": false
+      }
+    }
+  },
+  "accepted_by_native_validator": true,
+  "actuations": 0,
+  "nominal_head_axes": {
+    "image_right": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "image_up": [
+      0.0,
+      0.8660254,
+      0.5
+    ],
+    "optical_forward": [
+      0.0,
+      0.5,
+      -0.8660254
+    ]
+  },
+  "source_sha256": "ba4a42c9a8f5f58af21789c7df49d6a90a0d2eb789f2cdb502dadeb1c66a0333"
+}

@@ -1,0 +1,135 @@
+{
+  "evidence": "Offline visual cue only. For each recorded donor choose the working frame maximizing the smaller of two view overlaps with the native before-cut wrist images. Masks use yellow hue and saturation; include distractors and cannot measure tool-to-hand transforms.",
+  "rows": [
+    {
+      "file": "episode_0000003.hdf5",
+      "best_frame": 792,
+      "best_bilateral_min_iou": 0.6895976274849833,
+      "left_right_iou": [
+        0.8665008571825142,
+        0.6895976274849833
+      ],
+      "compared_frames": 9
+    },
+    {
+      "file": "episode_0000004.hdf5",
+      "best_frame": 600,
+      "best_bilateral_min_iou": 0.6081191791356095,
+      "left_right_iou": [
+        0.9470111264635299,
+        0.6081191791356095
+      ],
+      "compared_frames": 6
+    },
+    {
+      "file": "episode_0000005.hdf5",
+      "best_frame": 640,
+      "best_bilateral_min_iou": 0.580987756086773,
+      "left_right_iou": [
+        0.72554486975828,
+        0.580987756086773
+      ],
+      "compared_frames": 9
+    },
+    {
+      "file": "episode_0000006.hdf5",
+      "best_frame": 508,
+      "best_bilateral_min_iou": 0.33363945720807403,
+      "left_right_iou": [
+        0.33363945720807403,
+        0.8690835295886156
+      ],
+      "compared_frames": 6
+    },
+    {
+      "file": "episode_0000007.hdf5",
+      "best_frame": 421,
+      "best_bilateral_min_iou": 0.49101855432466657,
+      "left_right_iou": [
+        0.49101855432466657,
+        0.5339222096312661
+      ],
+      "compared_frames": 5
+    },
+    {
+      "file": "episode_0000008.hdf5",
+      "best_frame": 578,
+      "best_bilateral_min_iou": 0.43547152944028605,
+      "left_right_iou": [
+        0.43547152944028605,
+        0.7619100392704845
+      ],
+      "compared_frames": 6
+    },
+    {
+      "file": "episode_0000009.hdf5",
+      "best_frame": 456,
+      "best_bilateral_min_iou": 0.4657117629745904,
+      "left_right_iou": [
+        0.4657117629745904,
+        0.7987161191657098
+      ],
+      "compared_frames": 5
+    },
+    {
+      "file": "episode_0000010.hdf5",
+      "best_frame": 464,
+      "best_bilateral_min_iou": 0.585532865227019,
+      "left_right_iou": [
+        0.585532865227019,
+        0.8497022987061927
+      ],
+      "compared_frames": 5
+    },
+    {
+      "file": "episode_0000011.hdf5",
+      "best_frame": 641,
+      "best_bilateral_min_iou": 0.7845925759111211,
+      "left_right_iou": [
+        0.7845925759111211,
+        0.7894131082600239
+      ],
+      "compared_frames": 6
+    },
+    {
+      "file": "episode_0000012.hdf5",
+      "best_frame": 386,
+      "best_bilateral_min_iou": 0.5370638652912622,
+      "left_right_iou": [
+        0.5370638652912622,
+        0.9286551303832198
+      ],
+      "compared_frames": 5
+    },
+    {
+      "file": "sweep-transfer.hdf5",
+      "best_frame": 822,
+      "best_bilateral_min_iou": 0.7796380969457892,
+      "left_right_iou": [
+        0.7796380969457892,
+        0.80661465110554
+      ],
+      "compared_frames": 10
+    },
+    {
+      "file": "sweep-transfer2.hdf5",
+      "best_frame": 1011,
+      "best_bilateral_min_iou": 0.7322782311463367,
+      "left_right_iou": [
+        0.8271675480266499,
+        0.7322782311463367
+      ],
+      "compared_frames": 13
+    },
+    {
+      "file": "sweep_blocks.hdf5",
+      "best_frame": 608,
+      "best_bilateral_min_iou": 0.6343649517684887,
+      "left_right_iou": [
+        0.9164417734835983,
+        0.6343649517684887
+      ],
+      "compared_frames": 5
+    }
+  ]
+}

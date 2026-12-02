@@ -2,7 +2,7 @@
 """Static AST & lexical architecture boundary checker for TRAX (`make check-arch`).
 
 Enforces production layer invariants on every CI run:
-  1. Core pure-stdlib invariant (optional MuJoCo drivers explicitly allowlisted)
+  1. Core pure-stdlib invariant (optional MuJoCo/perception adapters explicitly allowlisted)
   2. Strict one-way UI isolation (`src/trax/*.py` never imports `trax.ui`)
   3. Clean UI boundary (`ui/python/trax_console/` never imports private `_symbols`, `coffee_loop`, or `benchmarks`)
   4. Embodiment- & domain-agnostic core (`mcp_protocol`, `plugin`, `sandbox`, `attribution`,
@@ -19,7 +19,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 TRAX_SRC = REPO_ROOT / "src" / "trax"
 TRAX_UI = REPO_ROOT / "ui" / "python" / "trax_console"
 
-OPTIONAL_SIM_FILES = frozenset({"mujoco_cafe_driver.py", "mujoco_so101_driver.py"})
+OPTIONAL_SIM_FILES = frozenset(
+    {
+        "mujoco_cafe_driver.py",
+        "mujoco_so101_driver.py",
+        "evidencescene_server.py",
+        "visual_planning.py",
+    }
+)
 STDLIB_PLUS_LOCAL = set(sys.stdlib_module_names) | {"trax", "__future__"}
 
 AGNOSTIC_CORE_FILES = (
@@ -33,6 +40,7 @@ AGNOSTIC_CORE_FILES = (
     "knowledge_base.py",
     "llm.py",
     "self_audit.py",
+    "hitl.py",
 )
 
 FORBIDDEN_DOMAIN_TOKENS = (

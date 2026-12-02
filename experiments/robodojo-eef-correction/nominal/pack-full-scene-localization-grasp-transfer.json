@@ -1,0 +1,32 @@
+{
+  "evidence": "Retrospective transfer of a demonstrated grasp using automatically localized full-frame landmarks. The reference is a different executed grasp plan with a two-finger lift on this layout. Alternative target coordinates were not dispatched.",
+  "episode": "c1c911d55bd24e59919550a0a2ba7dc2",
+  "tick": 978,
+  "observed_tip_m": [
+    0.44828661972088923,
+    -0.004575437225462033,
+    0.7745466063048954
+  ],
+  "rows": [
+    {
+      "stage": "direct",
+      "predicted_tip_xy_m": [
+        0.4461216708258008,
+        -0.004002303657024885
+      ],
+      "rotation_rad": 0.5006477971485563,
+      "delta_to_dispatched_xy_m": 0.002235977692608072,
+      "delta_to_observed_first_closed_xy_m": 0.0022395280318884578
+    },
+    {
+      "stage": "refined",
+      "predicted_tip_xy_m": [
+        0.4487387447466328,
+        -0.005494615560308884
+      ],
+      "rotation_rad": 0.4922661259349064,
+      "delta_to_dispatched_xy_m": 0.0010063704188892962,
+      "delta_to_observed_first_closed_xy_m": 0.0010243563101555192
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "model": "gemini-decision-1",
+  "evidence": "retrospective independent single-image review",
+  "prompt": "This image comes from the active wrist camera. Inspect the narrow space between the two black opposing fingers near their tips. Which visible object, if any, spans that gap? Identify only visible contents. If the tabletop is visible through the gap, choose empty. Use unclear when the gap is hidden.",
+  "criteria": {
+    "target": "The first object requested by the task visibly occupies the gap.",
+    "other": "A different object visibly occupies the gap.",
+    "empty": "The gap shows bare background or tabletop.",
+    "unclear": "Fingertips or their gap cannot be identified."
+  },
+  "deadline_seconds": 5,
+  "rows": [
+    {
+      "case": "native-lift",
+      "image_sha256": "f9742a871a54f1c337ca7079ec0a82521d613abdc7af0b91be73f6da13a222ba",
+      "answer": "target",
+      "elapsed_seconds": 2.683305651997216,
+      "within_deadline": true
+    },
+    {
+      "case": "native-156",
+      "image_sha256": "e1f650b6bb81ec12c35c4c5a2a137e07469ec186e29396f2fb71fcdc9f1adec5",
+      "answer": "target",
+      "elapsed_seconds": 2.1799261269916315,
+      "within_deadline": true
+    },
+    {
+      "case": "recorded-5-52",
+      "image_sha256": "5bab85ddf588eb669dd4bdf9f0aff08500f9828c97015b72a36014621456288a",
+      "answer": "target",
+      "elapsed_seconds": 2.747655828978168,
+      "within_deadline": true
+    },
+    {
+      "case": "recorded-5-51",
+      "image_sha256": "b50fef4721999eaa906c0000e2ea40a9e4578801563100f2edfb6809c01030b2",
+      "answer": "target",
+      "elapsed_seconds": 2.372988754999824,
+      "within_deadline": true
+    },
+    {
+      "case": "native-148",
+      "image_sha256": "d095f5baeff4653d7b693316abd1decb2c73e2ead7237831ec0214f5810aaad8",
+      "answer": "target",
+      "elapsed_seconds": 2.365487208007835,
+      "within_deadline": true
+    }
+  ]
+}

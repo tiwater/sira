@@ -16,9 +16,15 @@ from trax.knowledge_base import ExecutableKnowledgeBase
 from trax.mcp_protocol import MCPClient, build_driver_mcp_server
 from trax.spatial_contract import SpatialRequirementSpec, parse_spatial_snapshot_meta
 
-HAS_MUJOCO = importlib.util.find_spec("mujoco") is not None
-HAS_ES_V3 = (importlib.util.find_spec("evidencescene") is not None
-             and importlib.util.find_spec("evidencescene.spatial_runtime") is not None)
+def _has_module(name: str) -> bool:
+    try:
+        return importlib.util.find_spec(name) is not None
+    except ModuleNotFoundError:
+        return False
+
+
+HAS_MUJOCO = _has_module("mujoco")
+HAS_ES_V3 = _has_module("evidencescene") and _has_module("evidencescene.spatial_runtime")
 
 
 def test_twin_release_manifest_matches_distributed_meshes() -> None:

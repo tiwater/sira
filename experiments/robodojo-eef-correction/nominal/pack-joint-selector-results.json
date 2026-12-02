@@ -1,0 +1,86 @@
+[
+  {
+    "episode_id": "859661f61797481fa6e033f4b32382c8",
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "preset": "dense",
+    "source_frames": 268,
+    "prefix_sha256": "83d0604d5504b7f5f629b2821c39e9e1a07f931574644fe5667f0d33e4c8aacd",
+    "source_episode": "151a3580ded2445f909301cf93dae3ad",
+    "selection_config": null,
+    "model_calls": 0,
+    "evidence_source": "native simulator development",
+    "native_ticks": 268,
+    "loop_wall_seconds": 58.79666491699754,
+    "snapshots": [
+      {
+        "native_tick": 98,
+        "source_tick": 98
+      },
+      {
+        "native_tick": 181,
+        "source_tick": 181
+      },
+      {
+        "native_tick": 230,
+        "source_tick": 230
+      },
+      {
+        "native_tick": 268,
+        "source_tick": 268
+      }
+    ],
+    "native_verdict": {
+      "native_success": null,
+      "raw_native_score": null,
+      "native_score_100": null
+    }
+  },
+  {
+    "episode_id": "63f59641f23b47269470843c2ed94dc2",
+    "task": "pack_objects_into_box",
+    "layout": 10,
+    "preset": "esi-v2",
+    "source_frames": 268,
+    "prefix_sha256": "83d0604d5504b7f5f629b2821c39e9e1a07f931574644fe5667f0d33e4c8aacd",
+    "source_episode": "151a3580ded2445f909301cf93dae3ad",
+    "selection_config": {
+      "position_error_m": 0.002,
+      "rotation_error_rad": 0.02,
+      "max_skipped": 3,
+      "max_joint_jump_rad": 0.15,
+      "gripper_epsilon": 0.005,
+      "gripper_guard": 1,
+      "closing_hold_ticks": 15,
+      "gripper_reconstruction_error": 0.002,
+      "max_gripper_jump": 0.01
+    },
+    "model_calls": 0,
+    "evidence_source": "native simulator development",
+    "native_ticks": 186,
+    "loop_wall_seconds": 41.88252675900003,
+    "snapshots": [
+      {
+        "native_tick": 76,
+        "source_tick": 98
+      },
+      {
+        "native_tick": 123,
+        "source_tick": 181
+      },
+      {
+        "native_tick": 163,
+        "source_tick": 230
+      },
+      {
+        "native_tick": 186,
+        "source_tick": 268
+      }
+    ],
+    "native_verdict": {
+      "native_success": null,
+      "raw_native_score": null,
+      "native_score_100": null
+    }
+  }
+]

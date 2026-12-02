@@ -1,0 +1,16 @@
+{
+  "evidence": "Prospective transfer of the unchanged instance-based acquisition revision. Standard development layout 14, outside the published 0-9 panel. Freeze before acquiring its reset or layout. Matched dense baseline and candidate. Primary stage requires donor lift at 100 and receiver retention at 250 on head and wrist RGB. Secondary full-task native score. A refused correction is unresolved even when no native score is assigned. No retuning or excluded attempts.",
+  "layout": 14,
+  "asset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+  "skill_sha256": "9d0bfc47ecb7c2f67228090e1e3a1da61dfc80d0bf44d8377ffa5bae42dc2ee5",
+  "reference_sha256": "bc36927e813c7e850b32344df49937cec6b1b68030f25f41bebf094434455e1d",
+  "minimum_score": 0.7,
+  "minimum_separated_margin": 0.08,
+  "max_image_rotation_deg": 24,
+  "criterion": "A visible donor lift and receiver retention at ticks 100 and 250, followed by a full native outcome. If localization or kinematic screening fails, withhold dispatch and count an unresolved episode. Preserve the full native budget for both runs.",
+  "source_code_sha256": {
+    "joint_registration.py": "53d9941608b50958f7a685349a4592ba32b58ec157c4f1a4376084dc52977e04",
+    "silhouette_grasp.py": "1a808d40e69f68f9a1623674cfb41a6db3010a5518a2e2b20945a45526fd7fa7",
+    "joint_prefix.py": "2ec830f9d8185e108aaa274be370f1abc0d490d6c4cac651d839161754c6b5a5"
+  }
+}

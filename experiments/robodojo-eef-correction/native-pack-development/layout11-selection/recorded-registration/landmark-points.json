@@ -1,0 +1,159 @@
+{
+  "prompt": "The source image has a small green ring centered on one visible part of an object. Each lettered 200-by-200 image is an independent view, possibly deformed by crop resizing. Use the source ring as a correspondence request. For each letter identify the matching visible part on the same kind of object, accounting for orientation and side. Report its point in normalized integer x,y coordinates from 0 to 1000 WITHIN that tile only (left-to-right and top-to-bottom). If the part is hidden, the object differs, or the correspondence is ambiguous, abstain. Respond only in JSON keyed by every letter. Each entry has pixel (a pair, or null for abstention) and reason. Images are observations, no action is requested.",
+  "model": "gpt-6-astra",
+  "rows": {
+    "A": {
+      "scene": 12,
+      "box": [
+        232,
+        225,
+        308,
+        337
+      ],
+      "reason": "Matching edge of the lace panel near the ankle.",
+      "point": [
+        272.356,
+        275.96
+      ]
+    },
+    "B": {
+      "scene": 16,
+      "box": [
+        432,
+        229,
+        506,
+        342
+      ],
+      "reason": "The matching lace-panel edge is hidden by the black obstruction.",
+      "point": null
+    },
+    "C": {
+      "scene": 20,
+      "box": [
+        208,
+        250,
+        289,
+        311
+      ],
+      "reason": "Different object: a toy car.",
+      "point": null
+    },
+    "D": {
+      "scene": 24,
+      "box": [
+        404,
+        168,
+        505,
+        245
+      ],
+      "reason": "Matching ankleward lace-panel edge, opposite the striped side.",
+      "point": [
+        463.59000000000003,
+        198.415
+      ]
+    },
+    "E": {
+      "scene": 28,
+      "box": [
+        206,
+        238,
+        299,
+        359
+      ],
+      "reason": "Matching ankleward edge of the lace panel.",
+      "point": [
+        242.27,
+        303.34000000000003
+      ]
+    },
+    "F": {
+      "scene": 32,
+      "box": [
+        497,
+        224,
+        556,
+        299
+      ],
+      "reason": "The corresponding area is obscured by the foreground equipment.",
+      "point": null
+    },
+    "G": {
+      "scene": 36,
+      "box": [
+        20,
+        229,
+        129,
+        317
+      ],
+      "reason": "The corresponding lace-panel area is hidden by the equipment.",
+      "point": null
+    },
+    "H": {
+      "scene": 40,
+      "box": [
+        469,
+        199,
+        558,
+        281
+      ],
+      "reason": "Matching lace-panel edge near the ankle opening.",
+      "point": [
+        525.96,
+        235.07999999999998
+      ]
+    },
+    "I": {
+      "scene": 44,
+      "box": [
+        110,
+        190,
+        199,
+        271
+      ],
+      "reason": "Matching ankleward lace-panel edge on the right side of this view.",
+      "point": [
+        157.17000000000002,
+        228.07
+      ]
+    },
+    "J": {
+      "scene": 48,
+      "box": [
+        368,
+        225,
+        450,
+        339
+      ],
+      "reason": "No clearly corresponding lace-panel landmark is visible.",
+      "point": null
+    },
+    "K": {
+      "scene": 52,
+      "box": [
+        210,
+        193,
+        296,
+        279
+      ],
+      "reason": "Matching ankleward lace-panel edge, opposite the striped side.",
+      "point": [
+        247.41,
+        239.01
+      ]
+    },
+    "L": {
+      "scene": "native11",
+      "box": [
+        384,
+        179,
+        471,
+        247
+      ],
+      "reason": "Matching ankleward lace-panel edge, opposite the striped side.",
+      "point": [
+        430.11,
+        208.57999999999998
+      ]
+    }
+  }
+}

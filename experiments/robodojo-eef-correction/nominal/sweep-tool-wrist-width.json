@@ -1,0 +1,122 @@
+{
+  "evidence": "Recorded source demonstration vs fixed-replay development simulator RGB. Three horizontal scan lines through the visibly held yellow handle, contiguous hue within five OpenCV hue units of the center sample. Width is a 2-D appearance measurement; it cannot distinguish sliding, tilt, or relative depth.",
+  "rows": [
+    {
+      "training_frame": 376,
+      "native_tick": 494,
+      "training": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 212,
+          "center_px": 321.5
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 209,
+          "center_px": 321.0
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 209,
+          "center_px": 321.0
+        }
+      ],
+      "native": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 217,
+          "center_px": 320.0
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 216,
+          "center_px": 319.5
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 216,
+          "center_px": 319.5
+        }
+      ],
+      "median_width_ratio_native_to_training": 1.0334928229665072
+    },
+    {
+      "training_frame": 521,
+      "native_tick": 692,
+      "training": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 247,
+          "center_px": 318.0
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 240,
+          "center_px": 318.5
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 234,
+          "center_px": 318.5
+        }
+      ],
+      "native": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 322,
+          "center_px": 331.5
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 309,
+          "center_px": 330.0
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 298,
+          "center_px": 328.5
+        }
+      ],
+      "median_width_ratio_native_to_training": 1.2875
+    },
+    {
+      "training_frame": 579,
+      "native_tick": 780,
+      "training": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 276,
+          "center_px": 315.5
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 264,
+          "center_px": 315.5
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 254,
+          "center_px": 317.5
+        }
+      ],
+      "native": [
+        {
+          "row_fraction": 0.2,
+          "width_px": 386,
+          "center_px": 324.5
+        },
+        {
+          "row_fraction": 0.35,
+          "width_px": 367,
+          "center_px": 324.0
+        },
+        {
+          "row_fraction": 0.5,
+          "width_px": 348,
+          "center_px": 323.5
+        }
+      ],
+      "median_width_ratio_native_to_training": 1.3901515151515151
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "evidence": "Matched full native development resets, recorded head and wrist observations and native command journals. Joint feedback is measured normalized aperture. Image evidence checks retention and later placement.",
+  "runs": [
+    {
+      "episode": "29246c87cbd94d58823e95f764773d45",
+      "tag": "transfer13-instance",
+      "frames": [
+        {
+          "tick": 300,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            0.10596228390932083
+          ]
+        },
+        {
+          "tick": 400,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            0.10596512258052826
+          ]
+        },
+        {
+          "tick": 500,
+          "view": "cam_left_wrist",
+          "gripper": [
+            0.0,
+            0.10567577928304672
+          ]
+        },
+        {
+          "tick": 500,
+          "view": "cam_high",
+          "gripper": [
+            0.0,
+            0.10567577928304672
+          ]
+        },
+        {
+          "tick": 700,
+          "view": "cam_left_wrist",
+          "gripper": [
+            0.0,
+            0.09448059648275375
+          ]
+        },
+        {
+          "tick": 700,
+          "view": "cam_high",
+          "gripper": [
+            0.0,
+            0.09448059648275375
+          ]
+        },
+        {
+          "tick": 1000,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "5b618e6794ee42e68b952277c84a86ae",
+      "tag": "transfer13-two-acquisitions",
+      "frames": [
+        {
+          "tick": 300,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            0.10596228390932083
+          ]
+        },
+        {
+          "tick": 400,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            0.10596512258052826
+          ]
+        },
+        {
+          "tick": 500,
+          "view": "cam_left_wrist",
+          "gripper": [
+            0.08263909816741943,
+            0.10567577928304672
+          ]
+        },
+        {
+          "tick": 500,
+          "view": "cam_high",
+          "gripper": [
+            0.08263909816741943,
+            0.10567577928304672
+          ]
+        },
+        {
+          "tick": 700,
+          "view": "cam_left_wrist",
+          "gripper": [
+            0.07006817311048508,
+            0.09448059648275375
+          ]
+        },
+        {
+          "tick": 700,
+          "view": "cam_high",
+          "gripper": [
+            0.07006817311048508,
+            0.09448059648275375
+          ]
+        },
+        {
+          "tick": 1000,
+          "view": "cam_high",
+          "gripper": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "command_comparison": {
+    "changed_commands": 199,
+    "first_difference": 301,
+    "last_difference": 499,
+    "other_arm_and_grippers_identical": true
+  }
+}

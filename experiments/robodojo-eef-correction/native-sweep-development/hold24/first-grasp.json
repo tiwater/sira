@@ -1,0 +1,50 @@
+{
+  "task": "sweep_blocks",
+  "layout": 10,
+  "split": "standard development",
+  "evidence_source": "simulator",
+  "host_timeout_variant": true,
+  "close_decision": 19,
+  "close_tick": 61,
+  "close_status": "targets_reached_not_grasp_verified",
+  "hold_config": {
+    "min_steps": 3,
+    "stable_transitions": 2,
+    "max_steps": 24,
+    "delta_m": 0.0001
+  },
+  "hold_executed_steps": 10,
+  "final_sample": {
+    "step_id": 61,
+    "finger_positions_m": [
+      [
+        0.010411453433334827,
+        0.01096317358314991
+      ],
+      [
+        0.04399973899126053,
+        0.04399999976158142
+      ]
+    ],
+    "stable_transitions": {
+      "left": 2
+    },
+    "pose_errors": {
+      "left": {
+        "position_m": 0.00018219577097165833,
+        "angle_rad": 0.0007172690689993012
+      },
+      "right": {
+        "position_m": 1.360181162855428e-07,
+        "angle_rad": 8.474359535915693e-07
+      }
+    }
+  },
+  "lift": {
+    "decision": 22,
+    "tick": 79,
+    "rise_m": 0.05642509460449219,
+    "opening": 0.17482499778270721,
+    "host_status": "targets_reached_not_grasp_verified"
+  }
+}

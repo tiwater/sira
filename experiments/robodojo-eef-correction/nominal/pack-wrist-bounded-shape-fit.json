@@ -1,0 +1,33 @@
+{
+  "evidence": "Development image-plane similarity fit to two segmented whole silhouettes at the observed pose; local motion prior only.",
+  "tick": 261,
+  "source_contact": [
+    298.75279210291035,
+    241.9899103433607
+  ],
+  "centroids": [
+    [
+      279.4792618629174,
+      243.60319273579378
+    ],
+    [
+      311.3173386560213,
+      216.2614238190286
+    ]
+  ],
+  "overhead_prediction": [
+    298.8185303455206,
+    241.91819732114706
+  ],
+  "wrist_prediction": [
+    330.65645657345505,
+    215.99652577730063
+  ],
+  "residual_mm": [
+    11.08317768462397,
+    -21.39624638080323
+  ],
+  "iou": 0.8300880438943473,
+  "yaw_deg": -4.0,
+  "scale": 1.0
+}
