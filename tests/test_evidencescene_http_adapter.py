@@ -12,6 +12,7 @@ import pytest
 
 np = pytest.importorskip("numpy")
 pytest.importorskip("evidencescene.spatial_runtime")
+from evidencescene import __version__ as sdk_version
 from evidencescene.spatial_runtime import EvidenceSceneRuntime
 from trax.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
 from evidencescene.surface.mesh_codec import decode_surface_mesh_binary
@@ -167,6 +168,7 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         health = _http_json(opener, f"{base}/v1/health")
         assert health["status"] == "ok"
         assert health["service"] == "evidencescene-v3"
+        assert health["sdk_version"] == sdk_version
         for path in ("/", "/viewer", "/static/viewer.js"):
             with pytest.raises(urllib.error.HTTPError) as exc:
                 opener.open(base + path, timeout=5)

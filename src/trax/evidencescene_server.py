@@ -18,6 +18,8 @@ import urllib.request
 
 import numpy as np
 
+import evidencescene
+
 from evidencescene._accel import native_enabled
 from evidencescene.surface.mesh_codec import encode_surface_mesh_binary
 from evidencescene.spatial_state import RevisionConflict
@@ -237,6 +239,7 @@ class EvidenceSceneHTTPApp:
         return {
             "status": "ok",
             "service": "evidencescene-v3",
+            "sdk_version": evidencescene.__version__,
             "native_acceleration": bool(native_enabled()),
             "frame_id": self.runtime.frame_id,
             "sensor_host_url": self.sensor_host_url,
