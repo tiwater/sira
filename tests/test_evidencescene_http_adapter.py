@@ -203,6 +203,9 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         assert ap["selected_candidate"] is not None
         assert ap["reason"] == "least_motion_wrist_viewpoint_meeting_requirements"
 
+        assert _http_json(opener, f"{base}/v1/release_assessment", {"assessment_id": handle["assessment_id"]})["released"]
+        assert _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": handle["assessment_id"]})["decision"] == "invalidate_plan"
+
         # 5. Operator surface target selection & revision-aware revalidation
         sel1 = _http_json(opener, f"{base}/v1/select_surface", {"entity_id": "fixed_tabletop", "target_xyz_m": [0.30, -0.08, 1.0]})
         assert sel1["ok"] is True
@@ -210,6 +213,14 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         assert plan1["status"] == "satisfied"
         assert _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": plan1["assessment_id"]})["decision"] == "target_available"
 
+        for endpoint, request in [
+            ("select_surface", {"entity_id": "fixed_tabletop", "point_index": 0}),
+            ("assess", {"task_mode": "selected_point"}),
+        ]:
+            with pytest.raises(urllib.error.HTTPError) as conflict:
+                _http_json(opener, f"{base}/v1/{endpoint}", {**request, "expected_cursor": snap["cursor"]})
+            assert conflict.value.code == 409
+        assert _http_json(opener, f"{base}/v1/snapshot")["cursor"] == sel1["cursor"]
         sel2 = _http_json(opener, f"{base}/v1/select_surface", {"entity_id": "fixed_tabletop", "target_xyz_m": [0.30, 0.08, 1.0]})
         assert sel2["ok"] is True
         reval = _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": plan1["assessment_id"]})

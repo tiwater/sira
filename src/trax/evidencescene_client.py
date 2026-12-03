@@ -85,11 +85,13 @@ class EvidenceSceneClient:
         max_age_ms: float = 2000.0,
         max_stddev_m: float | None = None,
         entity_point_m: Sequence[float] | None = None,
+        expected_cursor: Mapping[str, Any] | None = None,
         refresh: bool = True,
     ) -> dict[str, Any]:
         return self._post_json(
             "/v1/assess",
             {
+                "expected_cursor": expected_cursor,
                 "entity_id": entity_id,
                 "task_mode": task_mode,
                 "reference_clock_id": reference_clock_id,
@@ -117,6 +119,9 @@ class EvidenceSceneClient:
             },
         )
 
+    def release_assessment(self, assessment_id: str) -> dict[str, Any]:
+        return self._post_json("/v1/release_assessment", {"assessment_id": assessment_id})
+
     def evaluate_viewpoints(
         self,
         assessment_id: str,
@@ -140,11 +145,13 @@ class EvidenceSceneClient:
         point_index: int | None = None,
         target_xyz_m: Sequence[float] | None = None,
         reviewer_id: str = "operator",
+        expected_cursor: Mapping[str, Any] | None = None,
         reason: str = "trax_surface_selection",
     ) -> dict[str, Any]:
         return self._post_json(
             "/v1/select_surface",
             {
+                "expected_cursor": expected_cursor,
                 "entity_id": str(entity_id),
                 "point_index": point_index,
                 "target_xyz_m": list(target_xyz_m) if target_xyz_m is not None else None,

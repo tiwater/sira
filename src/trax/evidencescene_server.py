@@ -20,6 +20,7 @@ import numpy as np
 
 from evidencescene._accel import native_enabled
 from evidencescene.surface.mesh_codec import encode_surface_mesh_binary
+from evidencescene.spatial_state import RevisionConflict
 from evidencescene.spatial_runtime import (
     EntityObservationHint,
     EvidenceSceneRuntime,
@@ -62,7 +63,7 @@ def decode_rgbd_bundle_json(payload: Mapping[str, Any]) -> tuple[
         )
 
     clock_id = str(payload.get("clock_id") or "sensor-clock")
-    observation_ns = int(payload.get("observation_ns") or time.monotonic_ns())
+    observation_ns = int(payload["observation_ns"]) if payload.get("observation_ns") is not None else time.monotonic_ns()
     evidence_source = str(payload.get("evidence_source") or "sensor")
     stride = max(1, int(payload.get("stride", 3)))
 
@@ -401,12 +402,13 @@ def create_evidencescene_server(
                     return
 
                 if path == "/v1/assess":
-                    if app.sensor_host_url:
+                    if app.sensor_host_url and body.get("expected_cursor") is None:
                         app.get_snapshot(refresh=bool(body.get("refresh", True)))
                     self._send_json(
                         app.runtime.assess_spatial_requirements(
+                            expected_cursor=body.get("expected_cursor"),
                             entity_id=str(body.get("entity_id") or "red_cylinder"),
-                            task_mode=str(body.get("task_mode") or "body_grasp"),
+                            task_mode=body.get("task_mode", "body_grasp"),
                             reference_clock_id=body.get("reference_clock_id"),
                             reference_ns=int(body["reference_ns"]) if body.get("reference_ns") is not None else None,
                             max_age_ms=float(body.get("max_age_ms", 2000.0)),
@@ -426,6 +428,10 @@ def create_evidencescene_server(
                     )
                     return
 
+                if path == "/v1/release_assessment":
+                    self._send_json({"released": app.runtime.release_assessment(str(body.get("assessment_id") or ""))})
+                    return
+
                 if path == "/v1/evaluate_viewpoints":
                     self._send_json(
                         app.runtime.evaluate_viewpoints(
@@ -441,6 +447,7 @@ def create_evidencescene_server(
                         app.get_snapshot(refresh=True)
                     self._send_json(
                         app.runtime.select_surface_target(
+                            expected_cursor=body.get("expected_cursor"),
                             entity_id=str(body.get("entity_id") or "auto"),
                             point_index=int(body["point_index"]) if body.get("point_index") is not None else None,
                             target_xyz_m=body.get("target_xyz_m"),
@@ -451,6 +458,8 @@ def create_evidencescene_server(
                     return
 
                 self._send_json({"error": f"Not found: {path}"}, HTTPStatus.NOT_FOUND)
+            except RevisionConflict as exc:
+                self._send_json({"ok": False, "status": "revision_conflict", "error": str(exc)}, HTTPStatus.CONFLICT)
             except Exception as exc:  # noqa: BLE001
                 self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
 

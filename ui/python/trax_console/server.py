@@ -634,20 +634,18 @@ class TraxUIApp:
     def select_scene_surface(self, body: Mapping[str, Any]) -> dict[str, Any]:
         """Commit an operator-selected measured surface vertex into the EvidenceScene v3 SceneStore."""
         if self.evidencescene_url:
-            try:
-                req = urllib.request.Request(
-                    f"{self.evidencescene_url}/v1/select_surface",
-                    data=json.dumps(dict(body)).encode("utf-8"),
-                    method="POST",
-                    headers={"Content-Type": "application/json", "Accept": "application/json"},
-                )
-                with self._opener.open(req, timeout=8.0) as resp:
-                    return json.loads(resp.read().decode("utf-8"))
-            except Exception:  # noqa: BLE001
-                pass
+            req = urllib.request.Request(
+                f"{self.evidencescene_url}/v1/select_surface",
+                data=json.dumps(dict(body)).encode("utf-8"),
+                method="POST",
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+            )
+            with self._opener.open(req, timeout=8.0) as resp:
+                return json.loads(resp.read().decode("utf-8"))
         fn = getattr(self.driver, "low_level_select_surface_target", None)
         if callable(fn):
             return fn(
+                expected_cursor=body.get("expected_cursor"),
                 entity_id=str(body.get("entity_id") or "auto"),
                 point_index=int(body["point_index"]) if body.get("point_index") is not None else None,
                 target_xyz_m=body.get("target_xyz_m"),

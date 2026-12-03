@@ -1815,6 +1815,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         entity_id: str = "red_cylinder",
         task_mode: str = "body_grasp",
         *,
+        expected_cursor: Mapping[str, Any] | None = None,
         max_age_ms: float = 2000.0,
         max_stddev_m: float | None = None,
         entity_point_m: Sequence[float] | None = None,
@@ -1823,6 +1824,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         client = self._get_es_client()
         if client is not None:
             return client.assess_spatial_requirements(
+                expected_cursor=expected_cursor,
                 entity_id=entity_id,
                 task_mode=task_mode,
                 reference_clock_id=clock_id,
@@ -1830,13 +1832,15 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 max_age_ms=max_age_ms,
                 max_stddev_m=max_stddev_m,
                 entity_point_m=entity_point_m,
-                refresh=True,
+                refresh=expected_cursor is None,
             )
-        self._sync_local_es_runtime(force=False)
+        if expected_cursor is None:
+            self._sync_local_es_runtime(force=False)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
         return rt.assess_spatial_requirements(
+            expected_cursor=expected_cursor,
             entity_id=entity_id,
             task_mode=task_mode,
             reference_clock_id=clock_id,
@@ -1863,6 +1867,13 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             reference_clock_id=clock_id,
             reference_ns=ref_ns,
         )
+
+    def low_level_release_assessment(self, assessment_id: str) -> dict[str, Any]:
+        client = self._get_es_client()
+        if client is not None:
+            return client.release_assessment(assessment_id)
+        runtime = self._get_local_es_runtime()
+        return {"released": runtime is not None and runtime.release_assessment(assessment_id)}
 
     def low_level_evaluate_wrist_viewpoints(
         self,
@@ -1899,22 +1910,26 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         point_index: int | None = None,
         target_xyz_m: Sequence[float] | None = None,
         reviewer_id: str = "operator",
+        expected_cursor: Mapping[str, Any] | None = None,
         reason: str = "3d_twin_surface_selection",
     ) -> dict[str, Any]:
         client = self._get_es_client()
         if client is not None:
             return client.select_surface_target(
+                expected_cursor=expected_cursor,
                 entity_id=entity_id,
                 point_index=point_index,
                 target_xyz_m=target_xyz_m,
                 reviewer_id=reviewer_id,
                 reason=reason,
             )
-        self._sync_local_es_runtime(force=False)
+        if expected_cursor is None:
+            self._sync_local_es_runtime(force=False)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"ok": False, "status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
         return rt.select_surface_target(
+            expected_cursor=expected_cursor,
             entity_id=entity_id,
             point_index=point_index,
             target_xyz_m=target_xyz_m,
@@ -2118,6 +2133,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 input_schema={
                     "type": "object",
                     "properties": {
+                        "expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"},
                         "entity_id": {"type": "string", "default": "red_cylinder"},
                         "task_mode": {
                             "type": "string",
@@ -2134,6 +2150,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             lambda args: self.low_level_assess_spatial_requirements(
                 str(args.get("entity_id") or "red_cylinder"),
                 str(args.get("task_mode") or "body_grasp"),
+                expected_cursor=args.get("expected_cursor"),
                 max_age_ms=float(args.get("max_age_ms", 2000.0)),
                 max_stddev_m=float(args["max_stddev_m"]) if args.get("max_stddev_m") is not None else None,
             ),
@@ -2151,6 +2168,16 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 idempotent=True,
             ),
             lambda args: self.low_level_revalidate_spatial_requirements(str(args.get("assessment_id") or "")),
+        )
+        server.register_tool(
+            MCPToolSpec(
+                name="release_assessment",
+                description="Release the pinned scene snapshot when a plan finishes or is superseded.",
+                input_schema={"type": "object", "required": ["assessment_id"],
+                              "properties": {"assessment_id": {"type": "string"}}},
+                read_only=False, idempotent=True,
+            ),
+            lambda args: self.low_level_release_assessment(str(args.get("assessment_id") or "")),
         )
         server.register_tool(
             MCPToolSpec(
@@ -2179,6 +2206,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 input_schema={
                     "type": "object",
                     "properties": {
+                        "expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"},
                         "entity_id": {"type": "string", "default": "fixed_tabletop"},
                         "point_index": {"type": "integer"},
                         "target_xyz_m": {"type": "array", "items": {"type": "number"}},
@@ -2187,9 +2215,10 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                     },
                 },
                 read_only=False,
-                idempotent=True,
+                idempotent=False,
             ),
             lambda args: self.low_level_select_surface_target(
+                expected_cursor=args.get("expected_cursor"),
                 entity_id=str(args.get("entity_id") or "fixed_tabletop"),
                 point_index=int(args["point_index"]) if args.get("point_index") is not None else None,
                 target_xyz_m=args.get("target_xyz_m"),

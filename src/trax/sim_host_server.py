@@ -400,6 +400,7 @@ def create_sim_host_server(
                     if callable(fn):
                         self._send_json(
                             fn(
+                                expected_cursor=body.get("expected_cursor"),
                                 entity_id=str(body.get("entity_id") or "auto"),
                                 point_index=int(body["point_index"]) if body.get("point_index") is not None else None,
                                 target_xyz_m=body.get("target_xyz_m"),

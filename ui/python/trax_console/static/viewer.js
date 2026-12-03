@@ -59,6 +59,33 @@
     ]);
   }
 
+  // Intersect the same triangles that were drawn, in mesh-local coordinates.
+  function firstTriangleDistance(positions, model, eye, direction, limit) {
+    const x = eye[0] - model[12], y = eye[1] - model[13], z = eye[2] - model[14];
+    const local = (v, j) => v[0]*model[j] + v[1]*model[j+1] + v[2]*model[j+2];
+    const origin = [x, y, z];
+    const ox = local(origin, 0), oy = local(origin, 4), oz = local(origin, 8);
+    const dx = local(direction, 0), dy = local(direction, 4), dz = local(direction, 8);
+    let nearest = limit;
+    for (let i = 0; i < positions.length; i += 9) {
+      const ax = positions[i], ay = positions[i+1], az = positions[i+2];
+      const bx = positions[i+3]-ax, by = positions[i+4]-ay, bz = positions[i+5]-az;
+      const cx = positions[i+6]-ax, cy = positions[i+7]-ay, cz = positions[i+8]-az;
+      const px = dy*cz-dz*cy, py = dz*cx-dx*cz, pz = dx*cy-dy*cx;
+      const det = bx*px + by*py + bz*pz;
+      if (Math.abs(det) < 1e-12) continue;
+      const tx = ox-ax, ty = oy-ay, tz = oz-az;
+      const u = (tx*px + ty*py + tz*pz) / det;
+      if (u < 0 || u > 1) continue;
+      const qx = ty*bz-tz*by, qy = tz*bx-tx*bz, qz = tx*by-ty*bx;
+      const v = (dx*qx + dy*qy + dz*qz) / det;
+      if (v < 0 || u+v > 1) continue;
+      const distance = (cx*qx + cy*qy + cz*qz) / det;
+      if (distance > 0 && distance < nearest) nearest = distance;
+    }
+    return nearest;
+  }
+
   // ---- Binary / ASCII STL Parser (for attached robot visual meshes) ----
   function parseStl(buf) {
     if (!buf || buf.byteLength < 84) return null;
@@ -383,7 +410,7 @@
       const deck = buildBox([-0.14, -0.36, -0.008], [0.58, 0.36, -0.002]);
       const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, deck.pos, gl.STATIC_DRAW);
       const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, deck.nrm, gl.STATIC_DRAW);
-      this.deckBuf = { pb, nb, count: deck.vertexCount };
+      this.deckBuf = { pb, nb, positions: deck.pos, count: deck.vertexCount };
 
       const pos = [], col = [];
       for (let x = -0.10; x <= 0.56; x += 0.10) {
@@ -468,8 +495,9 @@
       });
       this.canvas.addEventListener('click', (e) => {
         if (moved || !this.pickMode) return;
-        const worldPt = this._pickOnSupportPlane(e.clientX, e.clientY);
-        if (worldPt) this._commitSurfacePick(worldPt);
+        const hit = this._pickRenderedSurface(e.clientX, e.clientY);
+        if (hit) this._commitSurfacePick(hit);
+        else this._setStatus("Pick a visible measured object or tabletop surface.");
       });
       this.canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
@@ -482,18 +510,15 @@
       });
     }
 
-    _pickOnSupportPlane(clientX, clientY) {
+    _pickRenderedSurface(clientX, clientY) {
+      const view = this.drawnView;
+      if (!view?.cursor) return null;
       const rect = this.canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return null;
       const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
       const ndcY = 1 - ((clientY - rect.top) / rect.height) * 2;
-      const aspect = Math.max(0.5, rect.width / rect.height);
-      const eye = [
-        this.target[0] + this.distance * Math.cos(this.elevation) * Math.cos(this.azimuth),
-        this.target[1] + this.distance * Math.cos(this.elevation) * Math.sin(this.azimuth),
-        this.target[2] + this.distance * Math.sin(this.elevation),
-      ];
-      let fx = this.target[0] - eye[0], fy = this.target[1] - eye[1], fz = this.target[2] - eye[2];
+      const {eye, target, aspect} = view;
+      let fx = target[0] - eye[0], fy = target[1] - eye[1], fz = target[2] - eye[2];
       const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
       let rx = fy, ry = -fx, rz = 0;
       const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
@@ -503,39 +528,49 @@
       let dy = fy + ry * (ndcX * tanHalf * aspect) + uy * (ndcY * tanHalf);
       let dz = fz + rz * (ndcX * tanHalf * aspect) + uz * (ndcY * tanHalf);
       const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
-      if (Math.abs(dz) < 1e-4) return null;
-      const t = (0.0 - eye[2]) / dz;
-      if (t <= 0 || t > 5.0) return null;
-      const lx = eye[0] + dx * t, ly = eye[1] + dy * t;
-      return [this.worldOrigin[0] + lx, this.worldOrigin[1] + ly, this.worldOrigin[2]];
+      const direction = [dx, dy, dz];
+      let distance = Infinity, entity = null;
+      for (const mesh of view.meshes) {
+        const hit = firstTriangleDistance(mesh.positions, mesh.model, eye, direction, distance);
+        if (hit < distance) {
+          distance = hit;
+          entity = mesh.entity;
+        }
+      }
+      if (!entity) return null;
+      return {entity_id: entity, expected_cursor: view.cursor,
+              target_xyz_m: eye.map((v, i) => view.origin[i] + v + distance * direction[i])};
     }
 
-    async _commitSurfacePick(worldXyz) {
+    async _commitSurfacePick(hit) {
       try {
         const resp = await fetch(apiUrl('v1/select_surface'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            entity_id: 'auto',
-            target_xyz_m: worldXyz,
+            ...hit,
             reviewer_id: 'operator',
             reason: 'evidencescene_viewer_selection',
           }),
         });
         const data = await resp.json();
-        if (data && data.ok) {
-          this.pickMode = false;
-          const btn = document.getElementById('btn-pick');
-          if (btn) {
-            btn.classList.remove('on');
-            btn.setAttribute('aria-pressed', 'false');
-          }
-          if (this.stageEl) this.stageEl.classList.remove('picking');
-          this._setSelectedTarget(data.selected_surface_target);
+        if (resp.status === 409) {
           await this.refreshAll(false);
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: 'evidencescene:selected', payload: data }, '*');
-          }
+          this._setStatus('The scene changed. Confirm your selection on the updated view.');
+          return;
+        }
+        if (!resp.ok || !data.ok) throw new Error(data.status || data.error || resp.statusText);
+        this.pickMode = false;
+        const btn = document.getElementById('btn-pick');
+        if (btn) {
+          btn.classList.remove('on');
+          btn.setAttribute('aria-pressed', 'false');
+        }
+        if (this.stageEl) this.stageEl.classList.remove('picking');
+        this._setSelectedTarget(data.selected_surface_target);
+        await this.refreshAll(false);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'evidencescene:selected', payload: data }, '*');
         }
       } catch (err) {
         this._setStatus('Surface selection failed: ' + err.message);
@@ -559,11 +594,16 @@
         const gl = this.gl;
         const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, parsed.pos, gl.STATIC_DRAW);
         const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, parsed.nrm, gl.STATIC_DRAW);
-        this.stlCache.set(key, { pb, nb, count: parsed.vertexCount });
+        this.stlCache.set(key, { pb, nb, positions: parsed.pos, count: parsed.vertexCount });
       } catch (_) {
       } finally {
         this.stlLoading.delete(key);
       }
+    }
+
+    _surfaceKey(snap) {
+      const ref = snap?.surfaces?.tabletop?.geometry_ref;
+      return ref && JSON.stringify([snap.cursor.scene_id, snap.cursor.epoch, ref.owner_epoch, ref.owner_version]);
     }
 
     async _fetchSurfaceEstm(ownerId, geoKey) {
@@ -572,7 +612,9 @@
         const resp = await fetch(apiUrl(`v1/surfaces/${encodeURIComponent(ownerId)}.estm`));
         if (!resp.ok) return;
         const decoded = window.EvidenceSceneESTM.decode(await resp.arrayBuffer());
-        if (!decoded.vertexCount) return;
+        const h = decoded.header;
+        if (!decoded.vertexCount || this._surfaceKey(this.snapshot) !== geoKey ||
+            JSON.stringify([h.cursor?.scene_id, h.cursor?.epoch, h.owner_epoch, h.owner_version]) !== geoKey) return;
         const gl = this.gl;
         if (this.surfaceBuf) {
           gl.deleteBuffer(this.surfaceBuf.pb);
@@ -590,7 +632,7 @@
         const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, shifted, gl.STATIC_DRAW);
         const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, decoded.normals, gl.STATIC_DRAW);
         const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferData(gl.ARRAY_BUFFER, decoded.colors, gl.STATIC_DRAW);
-        this.surfaceBuf = { pb, nb, cb, count: decoded.vertexCount };
+        this.surfaceBuf = { pb, nb, cb, positions: shifted, count: decoded.vertexCount };
         this.surfaceTris = decoded.triangleCount;
         this.surfaceKey = geoKey;
       } catch (_) {}
@@ -636,7 +678,7 @@
         const c = mp.mean_rgb || [0.85, 0.25, 0.25];
         const model = mat4FromRowMajor(ent.scene_from_entity, this.worldOrigin);
         this.entityMeshes.push({
-          id: eid, pb, nb, count: geom.vertexCount, model,
+          id: eid, pb, nb, positions: geom.pos, count: geom.vertexCount, model,
           rgba: [Math.min(1, c[0] * 1.12), Math.min(1, c[1] * 1.12), Math.min(1, c[2] * 1.12), 1.0],
           rank: ent.observability ? ent.observability.rank : null,
         });
@@ -804,7 +846,7 @@
           const snap = await snapResp.json();
           const prevCur = this.snapshot && this.snapshot.cursor;
           const newCur = snap.cursor;
-          const curChanged = !prevCur || !newCur || prevCur.epoch !== newCur.epoch || prevCur.revision !== newCur.revision;
+          const curChanged = !prevCur || !newCur || prevCur.scene_id !== newCur.scene_id || prevCur.epoch !== newCur.epoch || prevCur.revision !== newCur.revision;
           this.snapshot = snap;
 
           if (curChanged) {
@@ -813,7 +855,7 @@
             this._setSelectedTarget(snap.selected_surface_target);
             const surf = snap.surfaces && snap.surfaces.tabletop;
             if (surf && surf.ready && surf.geometry_ref) {
-              const gKey = `${surf.geometry_ref.owner_epoch}:${surf.geometry_ref.owner_version}`;
+              const gKey = this._surfaceKey(snap);
               await this._fetchSurfaceEstm('tabletop', gKey);
             }
             if (this.layers.pts) await this._fetchSurfels();
@@ -900,13 +942,21 @@
       ];
       const vp = mat4Mul(mat4Perspective(Math.PI / 4, w / h, 0.02, 12.0), mat4LookAt(eye, this.target, [0, 0, 1]));
       this.lastViewProj = vp;
+      const meshes = [];
+      this.drawnView = {eye, target: this.target.slice(), aspect: w/h, origin: this.worldOrigin.slice(),
+                        cursor: this.snapshot?.cursor, meshes};
 
       // 1. Studio bench reference slab & metric grid
-      if (this.deckBuf) this._drawSolidMesh(this.deckBuf.pb, this.deckBuf.nb, this.deckBuf.count, mat4Identity(), vp, [0.11, 0.15, 0.22, 1.0]);
+      if (this.deckBuf) {
+        const model = mat4Identity();
+        meshes.push({entity: null, positions: this.deckBuf.positions, model});
+        this._drawSolidMesh(this.deckBuf.pb, this.deckBuf.nb, this.deckBuf.count, model, vp, [0.11, 0.15, 0.22, 1.0]);
+      }
       this._drawLineBuf(this.gridBuf, vp, gl.LINES, 1.0);
 
       // 2. EvidenceScene ESTM binary measured tabletop surface mesh
-      if (this.layers.mesh && this.surfaceBuf && this.surfaceBuf.count > 0) {
+      if (this.layers.mesh && this.surfaceBuf && this.surfaceBuf.count > 0 && this.surfaceKey === this._surfaceKey(this.snapshot)) {
+        meshes.push({entity: "fixed_tabletop", positions: this.surfaceBuf.positions, model: mat4Identity()});
         gl.useProgram(this.vcolMeshProg);
         gl.uniformMatrix4fv(gl.getUniformLocation(this.vcolMeshProg, 'uMVP'), false, vp);
         const aP = gl.getAttribLocation(this.vcolMeshProg, 'aPos');
@@ -921,6 +971,7 @@
       // 3. Committed EvidenceScene solid entities + observability halos
       if (this.layers.mesh) {
         for (const em of this.entityMeshes) {
+          meshes.push({entity: em.id, positions: em.positions, model: em.model});
           this._drawSolidMesh(em.pb, em.nb, em.count, em.model, vp, em.rgba);
         }
         this._drawLineBuf(this.entityRingBuf, vp, gl.LINES, 1.0);
@@ -932,6 +983,7 @@
           const stl = this.stlCache.get(this._meshKey(m));
           if (!stl || !m.world_from_mesh) continue;
           const model = mat4FromRowMajor(m.world_from_mesh, this.worldOrigin);
+          meshes.push({entity: null, positions: stl.positions, model});
           const c = m.rgba || [0.95, 0.78, 0.14, 1.0];
           const rgba = (c[0] < 0.25 && c[1] < 0.25 && c[2] < 0.25)
             ? [0.22, 0.25, 0.30, 1.0]

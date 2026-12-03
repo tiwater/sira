@@ -96,9 +96,13 @@ def test_so101_unified_scene_store_task_observability_revalidation_and_active_pe
             reason="pick_left_zone",
         )
         assert sel1["ok"] is True
+        from evidencescene.spatial_state import RevisionConflict
+        with pytest.raises(RevisionConflict):
+            drv.low_level_select_surface_target(entity_id="fixed_tabletop", point_index=0, expected_cursor=snap["cursor"])
+        assert drv.get_spatial_snapshot_dict()["cursor"] == sel1["cursor"]
         assert sel1["cursor"]["revision"] > snap["cursor"]["revision"]
 
-        plan1 = drv.low_level_assess_spatial_requirements(task_mode="selected_point")
+        plan1 = drv.low_level_assess_spatial_requirements(task_mode="selected_point", expected_cursor=sel1["cursor"])
         assert plan1["status"] == "satisfied"
         reval_ok = drv.low_level_revalidate_spatial_requirements(plan1["assessment_id"])
         assert reval_ok["decision"] == "target_available"
