@@ -54,18 +54,21 @@
         <a href="#citation" class="btn-pill btn-outline">BibTeX</a>
       </div>
 
-      <!-- Clean 3-Panel MuJoCo PBR Workstation Teaser -->
-      <div class="teaser-box">
-        <div class="teaser-grid-3">
-          <img src="assets/figures/panda_pbr_overview.jpg" alt="MuJoCo 7-DOF Panda PBR Café Overview" class="zoomable-fig" />
-          <img src="assets/figures/panda_pbr_overhead.jpg" alt="MuJoCo 7-DOF Panda PBR Café Overhead" class="zoomable-fig" />
-          <img src="assets/figures/panda_pbr_spout.jpg" alt="MuJoCo 7-DOF Panda PBR Espresso Spout View" class="zoomable-fig" />
+      <section class="run-comparison" id="restart-case" aria-labelledby="restart-title">
+        <div class="run-intro">
+          <p>Sim-to-Sim Stage 2 · MuJoCo simulator</p>
+          <h2 id="restart-title">Can the policy finish a brew after a restart?</h2>
+          <p>In both archived runs, the same test interrupts the simulated workstation mid-brew. The verifier checks whether the task finishes and whether the policy issues a duplicate command.</p>
         </div>
-        <p class="caption">
-          <strong>MuJoCo 3.3.0 7-DOF Franka Panda PBR Café Workstation</strong> <span class="ev-badge ev-sim">evidence: simulator</span>.
-          SIRA separates perception ownership (e.g., <a href="https://tiwater.github.io/evidencescene/" target="_blank" rel="noopener">EvidenceScene</a>), deterministic AST-sandboxed policy execution with SQLite intent journaling, and host actuation interlocks. Online service executes frozen policies with <code>0</code> online LLM calls; offline evolution performs bounded public-SDK active probing, simulator parameter calibration, multi-hypothesis screening, and zero-actuation <code>recorded_data</code> shadow gating.
-        </p>
-      </div>
+        <div class="run-pair">
+          <div><span>Before repair · Run 1</span><strong>Handed off to a human</strong><p>The host escalated the case. The task check failed.</p></div>
+          <div><span>After repair · Run 2</span><strong>Finished the brew</strong><p>The task check passed. The log recorded zero duplicate non-idempotent actions.</p></div>
+        </div>
+        <details>
+          <summary>See the run records and the remaining failure</summary>
+          <p>Find <code>s2s_08_crash_nom</code> under <code>craft_full</code>, the archived name for SIRA, in <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2-run1/sim2sim_report.json">Run 1</a> and <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2/sim2sim_report.json">Run 2</a>. Across the 16 simulator cases, passes rose from 4 to 15. The busy-machine case still escalated in both runs. Separately, all four recorded-data checks passed in each run.</p>
+        </details>
+      </section>
     </div>
   </header>
 
@@ -216,6 +219,15 @@
         <h2 class="section-title">Architecture &amp; Core Mechanisms</h2>
         <p class="section-subtitle">Strict separation of perception owner, pure-stdlib SIRA governance core, and host actuation interlocks</p>
       </div>
+      <figure class="teaser-box">
+        <div class="teaser-grid-3">
+          <img src="assets/figures/panda_pbr_overview.jpg" alt="Simulated café workstation" loading="lazy" class="zoomable-fig" />
+          <img src="assets/figures/panda_pbr_overhead.jpg" alt="Overhead view of the simulated workstation" loading="lazy" class="zoomable-fig" />
+          <img src="assets/figures/panda_pbr_spout.jpg" alt="Simulated espresso spout and cup" loading="lazy" class="zoomable-fig" />
+        </div>
+        <figcaption class="caption">Three views of the Franka Panda café workstation in MuJoCo.</figcaption>
+      </figure>
+
 
       <div class="teaser-box" style="margin-bottom:1.25rem;">
         <img src="assets/figures/sira_architecture.svg" alt="SIRA Ownership-Separated Transactional Architecture Diagram" class="zoomable-fig" style="border:none;" />

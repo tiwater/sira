@@ -541,3 +541,15 @@ table.benchmark-table tr.highlight-row td {
     grid-template-columns: 1fr;
   }
 }
+
+.run-comparison { border: 1px solid var(--border-color); border-radius: var(--radius-md); text-align: left; padding: clamp(1rem, 3vw, 1.8rem); }
+.run-intro > p:first-child, .run-pair span { font-size: .84rem; font-weight: 600; color: var(--text-muted); }
+.run-intro h2 { margin: .35rem 0; font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.25; }
+.run-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.15rem 0; }
+.run-pair div { background: #f7f8fa; border-left: 3px solid #8593a8; padding: .85rem 1rem; }
+.run-pair div + div { border-color: #287256; background: #f1f7f4; }
+.run-pair strong { display: block; margin: .15rem 0; }
+.run-pair p, .run-comparison details { font-size: .92rem; }
+.run-comparison summary { cursor: pointer; color: var(--accent-blue); font-weight: 600; }
+.run-comparison details p { margin-top: .5rem; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .run-pair { grid-template-columns: 1fr; gap: .5rem; } }
