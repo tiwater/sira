@@ -54,20 +54,15 @@
         <a href="#citation" class="btn-pill btn-outline">BibTeX</a>
       </div>
 
-      <section class="run-comparison" id="restart-case" aria-labelledby="restart-title">
-        <div class="run-intro">
-          <p>Sim-to-Sim Stage 2 · MuJoCo simulator</p>
-          <h2 id="restart-title">Can the policy finish a brew after a restart?</h2>
-          <p>In both archived runs, the same test interrupts the simulated workstation mid-brew. The verifier checks whether the task finishes and whether the policy issues a duplicate command.</p>
+      <section aria-labelledby="policy-results-title">
+        <h2 id="policy-results-title">How well can a robot act after the language model goes offline?</h2>
+        <p>SIRA uses execution feedback to revise robot policies and independent checks to select a version for deployment. Once frozen, the policy executes with zero online LLM calls.</p>
+        <div class="value-grid-3">
+          <div class="value-card"><div class="value-metric">72 / 80</div><h3>Robosuite successes</h3><p>Highest total among six evaluated methods on four Panda manipulation tasks. The online CaP-X protocol baseline completed 67 of the same 80 simulator episodes.</p></div>
+          <div class="value-card"><div class="value-metric">2.05 s</div><h3>Episode time at p95</h3><p>The online CaP-X protocol baseline took 47.29 s at p95 on the same evaluation, about 23 times as long.</p></div>
+          <div class="value-card"><div class="value-metric">88 / 100</div><h3>Blind transfer to LIBERO-Object</h3><p>The policy was frozen before this simulator evaluation. It ran through the host state API across ten tasks with no target-suite tuning.</p></div>
         </div>
-        <div class="run-pair">
-          <div><span>Before repair · Run 1</span><strong>Handed off to a human</strong><p>The host escalated the case. The task check failed.</p></div>
-          <div><span>After repair · Run 2</span><strong>Finished the brew</strong><p>The task check passed. The log recorded zero duplicate non-idempotent actions.</p></div>
-        </div>
-        <details>
-          <summary>See the run records and the remaining failure</summary>
-          <p>Find <code>s2s_08_crash_nom</code> under <code>craft_full</code>, the archived name for SIRA, in <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2-run1/sim2sim_report.json">Run 1</a> and <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2/sim2sim_report.json">Run 2</a>. Across the 16 simulator cases, passes rose from 4 to 15. The busy-machine case still escalated in both runs. Separately, all four recorded-data checks passed in each run.</p>
-        </details>
+        <a href="#benchmarks">Compare methods, test conditions and paired statistics</a>
       </section>
     </div>
   </header>
@@ -77,42 +72,12 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Overview</h2>
-        <p class="section-subtitle">Turning LLM-generated robot code into auditable, crash-recoverable, transactional physical operations</p>
+        <p class="section-subtitle">Learning from execution feedback and testing transfer across manipulation tasks</p>
       </div>
 
       <div class="abstract-box">
-        <p>
-          Recent agentic code-as-policies frameworks—including <strong>ASPIRE</strong>, <strong>CaP-X</strong>, <strong>SimEX</strong>, and <strong>RAX</strong>—demonstrate strong program synthesis and iterative repair in single-arm research environments. However, deploying autonomous code policies in commercial robotic cells (espresso brewing, bagel/oven heating, and shared-arm multi-appliance fulfillment) exposes five operational failure modes that research harnesses leave unresolved: non-idempotent appliance restarts, blurred authority between perception and safety interlocks, self-graded LLM repairs, multi-hour onboarding budgets or multi-second online LLM tails, and sequential single-appliance bottlenecks.
-        </p>
-        <p>
-          <strong>SIRA</strong> (<em>Self-Improvement for Robot Agents</em>) addresses these constraints with a <strong>pure-Python-stdlib core</strong> that enforces strict three-owner separation (Perception Owner ↔ SIRA Governance ↔ Host Actuation). Online, SIRA runs SHA-256-frozen policies inside a restricted Python AST sandbox backed by an intent-before-dispatch SQLite journal with query-first reconciliation and zero online LLM calls. Offline, SIRA runs task-agnostic public-SDK <em>Active Physical Probing</em> (zero hardcoded physics hints), closed-loop simulator calibration, multi-hypothesis <code>RepairScreener</code> with AST-guided selective subroutine repair, zero-actuation <code>recorded_data</code> shadow gating, decoupled independent acceptance, and contract-drift-aware executable skill toolboxes.
-        </p>
-      </div>
-
-      <div class="value-grid-3">
-        <div class="value-card">
-          <div class="value-metric">30/30 (100.0%)</div>
-          <h3>CafeBench v2 · 0 Duplicates · 2 LLM Calls</h3>
-          <p>
-            Beats adapted ASPIRE and CaP-X (<code>23/30</code>, <code>76.7%</code>, exact McNemar <code>p = 0.0156</code>) and SimEX-Direct (<code>21/30</code>, <code>p = 0.0039</code>) at <code>3×</code> lower LLM budget, with <code>0</code> duplicate brews and <code>0</code> false actuations across 26 MuJoCo + 4 <code>recorded_data</code> shadow scenarios.
-          </p>
-        </div>
-
-        <div class="value-card">
-          <div class="value-metric">19/20 (95.0%)</div>
-          <h3>≤5-Trial Sim-to-Sim Adaptation</h3>
-          <p>
-            Closed-loop simulator calibration + AST-preflighted <code>RepairScreener</code> transfers from a nominal MuJoCo sandbox to a sensor-noisy, domain-randomized target (<code>15/16</code> target + <code>4/4</code> shadow), outperforming adapted SimEX-Protocol (<code>16/20</code>) and Zero-Shot (<code>13/20</code>, <code>p = 0.0313</code>).
-          </p>
-        </div>
-
-        <div class="value-card">
-          <div class="value-metric">75.9 orders/hr (+62.5%)</div>
-          <h3>Shared-Arm Multi-Appliance Safety</h3>
-          <p>
-            On <code>CafeBench v3</code> (Coffee + Bagel/Oven with mid-order crashes and thermal/door interlocks), SIRA Pipelined+Journal hits <code>12/12 (100%)</code> with <code>0</code> duplicate appliance starts and <code>0</code> interlock violations vs. <code>46.7 orders/hr</code> sequential stateless (<code>9/12</code>, 3 duplicates).
-          </p>
-        </div>
+        <p>SIRA studies whether a robot agent can improve its executable policy from experience and then reuse it without calling a language model at execution time. During development, the model probes the available skills and proposes targeted code changes from failed runs. An independent verifier tests each candidate against prior failures and regression cases before accepting a revision.</p>
+        <p>Evaluation freezes the accepted code. Robosuite measures how often it succeeds on held-out seeds and how long an episode takes. A separate LIBERO blind transfer tests whether a frozen policy still works on a new task suite without target-specific tuning. Both are simulator evaluations.</p>
       </div>
     </div>
   </section>
@@ -121,7 +86,7 @@
   <section id="positioning" class="section alt-bg">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Why Real-World Workstations Need SIRA</h2>
+        <h2 class="section-title">How SIRA compares with other policy-learning methods</h2>
         <p class="section-subtitle">Architectural positioning against CaP, CaP-X, ASPIRE, SimEX (arXiv:2609.38982), and RAX (arXiv:2610.22496)</p>
       </div>
 
@@ -427,6 +392,22 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
           <strong>Honest iteration log:</strong> Run 1 exposed missing AST sandbox rules and failed step traces in <code>RepairScreener.build_hypothesis_repair_prompt()</code> plus missing AST preflight validation. Fixing both lifted SIRA from <code>8/20</code> to <code>19/20 (95.0%)</code>; Run 1 artifacts remain archived.
         </p>
       </div>
+
+      <section class="run-comparison" id="restart-case" aria-labelledby="restart-title">
+        <div class="run-intro">
+          <p>Sim-to-Sim Stage 2 · MuJoCo simulator</p>
+          <h2 id="restart-title">Can the policy finish a brew after a restart?</h2>
+          <p>In both archived runs, the same test interrupts the simulated workstation mid-brew. The verifier checks whether the task finishes and whether the policy issues a duplicate command.</p>
+        </div>
+        <div class="run-pair">
+          <div><span>Before repair · Run 1</span><strong>Handed off to a human</strong><p>The host escalated the case. The task check failed.</p></div>
+          <div><span>After repair · Run 2</span><strong>Finished the brew</strong><p>The task check passed. The log recorded zero duplicate non-idempotent actions.</p></div>
+        </div>
+        <details>
+          <summary>See the run records and the remaining failure</summary>
+          <p>Find <code>s2s_08_crash_nom</code> under <code>craft_full</code>, the archived name for SIRA, in <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2-run1/sim2sim_report.json">Run 1</a> and <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2/sim2sim_report.json">Run 2</a>. Across the 16 simulator cases, passes rose from 4 to 15. The busy-machine case still escalated in both runs. Separately, all four recorded-data checks passed in each run.</p>
+        </details>
+      </section>
 
       <!-- Table 3: CafeBench v3 Multi-Appliance Combo -->
       <div class="table-block">
