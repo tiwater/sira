@@ -1,6 +1,6 @@
 # Deployment contract
 
-The package distribution is `tiwater-trax`; the Python namespace is `trax` (optional web console: `trax-console`, CLI `trax-ui`).
+The core distribution is `sira-robot-agents` and its Python namespace is `trax` (optional web console: `sira-console`, CLI `sira-ui`). The legacy commands `trax` and `trax-ui` remain available. Existing workspaces, plugin IDs, and host configuration use the same `trax` namespace.
 Only GitHub wheel/sdist releases are planned for this release (`v0.3.0`); no PyPI upload
 is implied. Install into an isolated virtual environment.
 

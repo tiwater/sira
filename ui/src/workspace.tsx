@@ -20,7 +20,7 @@ import {
 } from "@tabler/icons-react"
 import { Button } from "./components/ui/button"
 import { LiveContext } from "./components/live-context"
-import { TraxLogo } from "./components/trax-logo"
+import { SiraLogo } from "./components/sira-logo"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./components/ui/tooltip"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "./components/ui/sidebar"
 import { base, invalidateReadCache, prefetchRead, request, useRead, type Evolution, type Host } from "./lib/api"
@@ -139,7 +139,7 @@ export function Workspace() {
   const page = navItems.find(item => matchPath({ path: item.to, end: false }, pathname))
   const pageTitle = page?.title ?? page?.label ?? (matchPath("/settings/*", pathname) ? "Settings" : "")
   useEffect(() => {
-    document.title = pageTitle ? `${pageTitle} | TRAX` : "TRAX"
+    document.title = pageTitle ? `${pageTitle} | SIRA` : "SIRA"
   }, [pageTitle])
 
   const isSkillsPage = Boolean(matchPath({path:"/skills",end:false},pathname))
@@ -426,9 +426,9 @@ function WorkspaceSidebar({host, evo, pending, command, revision, unreconciledCo
     {!isMobile && open && <PaneResizer pane="sidebar"/>}
     <SidebarHeader className="gap-2 p-2">
       <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
-        <Link to="/train" aria-label="TRAX home" onClick={()=>setOpenMobile(false)} className="flex min-w-0 items-center gap-2 px-1.5 py-1 group-data-[collapsible=icon]:hidden">
-          <TraxLogo className="size-6 shrink-0"/>
-          <span className="font-mono text-sm font-semibold tracking-[0.18em] text-foreground">TRAX</span>
+        <Link to="/train" aria-label="SIRA home" onClick={()=>setOpenMobile(false)} className="flex min-w-0 items-center gap-2 px-1.5 py-1 group-data-[collapsible=icon]:hidden">
+          <SiraLogo className="size-6 shrink-0"/>
+          <span className="font-mono text-sm font-semibold tracking-[0.18em] text-foreground">SIRA</span>
         </Link>
         {!isMobile && (open ? (
           <Button type="button" variant="ghost" size="icon-xs" className="shrink-0 text-muted-foreground"
@@ -443,7 +443,7 @@ function WorkspaceSidebar({host, evo, pending, command, revision, unreconciledCo
                 className="group/brand relative size-7 shrink-0 rounded-md p-0 hover:bg-sidebar-accent"
                 aria-label="Expand navigation" aria-expanded={false}
                 aria-controls="workspace-navigation" onClick={toggleSidebar}>
-                <TraxLogo className="size-6 transition-opacity duration-150 group-hover/brand:opacity-0 group-focus-visible/brand:opacity-0"/>
+                <SiraLogo className="size-6 transition-opacity duration-150 group-hover/brand:opacity-0 group-focus-visible/brand:opacity-0"/>
                 <IconLayoutSidebarLeftExpand aria-hidden className="absolute size-4 text-foreground opacity-0 transition-opacity duration-150 group-hover/brand:opacity-100 group-focus-visible/brand:opacity-100"/>
               </Button>
             </TooltipTrigger>

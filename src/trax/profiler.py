@@ -1,4 +1,4 @@
-"""Four-layer failure attribution and step-level latency profiler for TRAX engine.
+"""Four-layer failure attribution and step-level latency profiler for SIRA engine.
 
 Separates failures cleanly across four ownership layers:
 - ``perception``: stale/unready evidence, missing/ambiguous objects, low confidence
@@ -6,7 +6,7 @@ Separates failures cleanly across four ownership layers:
 - ``device``: appliance/hardware faults, disconnects, unresolved ack timeouts, missing host capabilities
 - ``policy``: syntax errors, duplicate non-idempotent dispatches, missing reconciliation, logic errors
 
-Only policy-layer defects are marked ``auto_repair_eligible=True`` so TRAX never
+Only policy-layer defects are marked ``auto_repair_eligible=True`` so SIRA never
 asks a model to paper over perception, calibration, or hardware defects.
 """
 from __future__ import annotations

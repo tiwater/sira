@@ -194,7 +194,7 @@ def _load_m1_archive_summary(workspace_dir: Path) -> dict[str, Any]:
 
 
 class TraxUIApp:
-    """Thread-safe controller backing optional TRAX UI HTTP endpoints."""
+    """Thread-safe controller backing optional SIRA UI HTTP endpoints."""
 
     def __init__(
         self,
@@ -246,7 +246,7 @@ class TraxUIApp:
                 src = reg.get_policy_source()
                 entry = PolicyEntry(
                     policy_id="active_release",
-                    label=f"TRAX Frozen Release ({reg.active_version_id})",
+                    label=f"SIRA Frozen Release ({reg.active_version_id})",
                     source=src,
                     origin="craft_published",
                 )
@@ -261,7 +261,7 @@ class TraxUIApp:
 
         ref = PolicyEntry(
             policy_id="craft_reference",
-            label="TRAX Reference Baseline",
+            label="SIRA Reference Baseline",
             source=builtin_reference_policy_source(),
             origin="reference",
         )
@@ -968,22 +968,27 @@ def _json_response(payload: Any, status: int = 200) -> UIResponse:
 
 
 def _strip_subpath(path: str) -> str:
-    return path.removeprefix("/trax") if path.startswith("/trax/") else path
+    for prefix in ("/sira/", "/trax/"):
+        if path.startswith(prefix):
+            return path[len(prefix) - 1:]
+    return path
 
 
 def ui_get(app: TraxUIApp, target: str, headers: Mapping[str, str]) -> UIResponse:
     parsed = urlparse(target)
     raw_path = parsed.path
-    if raw_path in ("/", "/index.html", "/trax"):
-        return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/trax/"})
+    if raw_path in ("/", "/index.html", "/trax", "/sira"):
+        return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/sira/"})
     path = _strip_subpath(raw_path)
     if path in ("/favicon.ico", "/favicon.svg"):
         asset = _read_static_asset("favicon.svg")
         if asset is not None:
             return _byte_response(asset[0], asset[1], cache_control="public, max-age=3600")
     if path == "/static/index.html":
-        return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/trax/"})
+        return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/sira/"})
     if path in ("/", "/index.html", "/train", "/execution", "/skills", "/knowledge", "/diagnostics", "/mcp", "/benchmarks", "/governance", "/settings") or path.startswith(("/skills/", "/settings/")):
+        if raw_path.startswith("/trax/"):
+            return UIResponse(status=HTTPStatus.FOUND, headers={"Location": "/sira" + path + ("?" + parsed.query if parsed.query else "")})
         asset = _read_static_asset("dist/index.html")
         if asset is None:
             return _json_response({"error": "Build the frontend with npm run build in ui/ or install the built console wheel."}, HTTPStatus.INTERNAL_SERVER_ERROR)
@@ -1327,7 +1332,7 @@ def create_ui_server(
     host: str = "127.0.0.1",
     port: int = 8860,
 ) -> ThreadingHTTPServer:
-    """Create a ThreadingHTTPServer serving TRAX UI."""
+    """Create a ThreadingHTTPServer serving SIRA UI."""
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002

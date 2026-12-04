@@ -1,4 +1,4 @@
-"""Contract tests for headless TRAX Engine /v1/... REST API."""
+"""Contract tests for headless SIRA Engine /v1/... REST API."""
 from __future__ import annotations
 
 import json

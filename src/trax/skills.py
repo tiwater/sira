@@ -1,7 +1,7 @@
 """Verified skill experience & executable toolbox store with explicit applicability and drift invalidation.
 
 Combines ASPIRE's independent skill verification discipline with SimEX's paired
-``toolbox.py + skill.md`` persistence strictly inside TRAX's AST sandbox and
+``toolbox.py + skill.md`` persistence strictly inside SIRA's AST sandbox and
 host-contract ownership boundaries:
 - Textual guidance + ``measured_limits`` + ``known_failure_modes`` + ``regression_case_ids``
 - Optional AST-sandbox-verified executable Python helper code (``code_snippet`` +

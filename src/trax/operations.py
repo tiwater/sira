@@ -1,7 +1,7 @@
 """End-to-end commercial operations loop: Day-Shift -> Nightly Repair -> Acceptance -> Release -> Skills.
 
-Orchestrates TRAX's production lifecycle strictly over ``SceneHostDriver`` and
-existing TRAX governance modules (zero perception/control duplication):
+Orchestrates SIRA's production lifecycle strictly over ``SceneHostDriver`` and
+existing SIRA governance modules (zero perception/control duplication):
 
 1. **Day Shift (``run_continuous_shift``)**:
    Runs a multi-order commercial queue under a fixed frozen policy (verified against

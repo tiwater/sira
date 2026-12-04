@@ -1,14 +1,14 @@
 <div align="center">
 
-# TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics
+# SIRA: Verifier-Guided Self-Improvement for Robot Agents
 
 **Tiwater**<br>
 [research@tiwater.com](mailto:research@tiwater.com)
 
-[![CI](https://github.com/tiwater/trax/actions/workflows/ci.yml/badge.svg)](https://github.com/tiwater/trax/actions/workflows/ci.yml)
+[![CI](https://github.com/tiwater/sira/actions/workflows/ci.yml/badge.svg)](https://github.com/tiwater/sira/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-[**Project Page**](https://tiwater.github.io/trax/) • [**Paper Draft (PDF)**](docs/assets/papers/trax.pdf) • [**Benchmarks**](#-quantitative-results) • [**Quick Start**](#-quick-start) • [**License (Apache 2.0)**](LICENSE)
+[**Project Page**](https://tiwater.github.io/sira/) • [**Paper Draft (PDF)**](docs/assets/papers/sira.pdf) • [**Benchmarks**](#-quantitative-results) • [**Quick Start**](#-quick-start) • [**License (Apache 2.0)**](LICENSE)
 
 </div>
 
@@ -33,19 +33,19 @@
   </table>
 </div>
 
-> **Evidence boundary notice:** TRAX keeps `fixture`, `simulator`, `recorded_data`, and `physical_robot` evidence strictly separate (see [`AGENTS.md`](AGENTS.md)). All empirical benchmarks reported below are **`simulator`** (MuJoCo 3.3.0 / Robosuite 1.5.2 / optional LIBERO) and **`recorded_data`** (zero-actuation recorded-frame shadow replay). TRAX does **not** claim validated physical manipulation or hardware safety certification; it has not replaced the live `ticos-edge` CaP runtime. *(Note: TRAX was formerly developed under codename `CRAFT`; archived JSON receipts under `experiments/` retain legacy internal method keys without altering any numerical results.)*
+> **Evidence boundary notice:** SIRA keeps `fixture`, `simulator`, `recorded_data`, and `physical_robot` evidence strictly separate (see [`AGENTS.md`](AGENTS.md)). All empirical benchmarks reported below are **`simulator`** (MuJoCo 3.3.0 / Robosuite 1.5.2 / optional LIBERO) and **`recorded_data`** (zero-actuation recorded-frame shadow replay). SIRA does **not** claim validated physical manipulation or hardware safety certification; it has not replaced the live `ticos-edge` CaP runtime. *(Note: SIRA was previously called TRAX (early codename CRAFT); archived JSON receipts under `experiments/` retain legacy internal method keys without altering any numerical results.)*
 
 ## Overview
 
-**TRAX** (*Transactional Robot Action Execution*) is a pure-Python-stdlib **MCP-native policy governance, active exploration, and Git-versioned executable knowledge base framework** for real-world robotics across simulators and physical embodiments (detailed design: [`docs/architecture.md`](docs/architecture.md)):
+**SIRA** studies verifier-guided self-improvement for robot agents. Execution feedback informs revisions to a robot’s policy. Independent checks compare each candidate with the current policy before release. The Python engine separates policy execution, perception and host actuation. [System architecture](docs/architecture.md)
 
-1. **MCP-Native Multi-Embodiment Discovery & Three-Owner Separation (`src/trax/mcp_protocol.py`, `src/trax/mujoco_so101_driver.py`):** Any robot backend (e.g., LeRobot SO-101 6-DoF, tabletop manipulators, LIBERO/Robosuite, or physical robot HTTP/Stdio bridges) exposes its own native tools, JSON Schemas, cameras, and pre-motion hard safeguards (`limit_refusal`) over standard MCP JSON-RPC 2.0 (`/mcp`), while strictly preserving separation between perception owner, TRAX policy governance, and host actuation.
+1. **MCP-Native Multi-Embodiment Discovery & Three-Owner Separation (`src/trax/mcp_protocol.py`, `src/trax/mujoco_so101_driver.py`):** Any robot backend (e.g., LeRobot SO-101 6-DoF, tabletop manipulators, LIBERO/Robosuite, or physical robot HTTP/Stdio bridges) exposes its own native tools, JSON Schemas, cameras, and pre-motion hard safeguards (`limit_refusal`) over standard MCP JSON-RPC 2.0 (`/mcp`), while strictly preserving separation between perception owner, SIRA policy governance, and host actuation.
 2. **Unified Closed-Loop Agent Engine & Transactional Governance (`src/trax/agent_engine.py`, `src/trax/journal.py`):** Runs `MCP Discovery → Multi-Turn LLM Active Exploration (run_probe) → Modular Policy Compilation (run_policy) → AST Sandbox + SQLite Intent Journal Execution → 4-Layer Attribution & Diff Repair`. Any MCP tool marked `idempotentHint: false` or `destructiveHint: true` is automatically protected by ACID intent-before-dispatch journaling and query-first reconciliation on unknown receipts, while compiled online policies execute with **0 online LLM calls**.
 3. **Four-Zone Workspace & Git-Versioned Executable Knowledge Base (`src/trax/knowledge_base.py`):** Partitions runtime state cleanly into `workspace/knowledge/` (independent Git repo storing runtime-owned `FACTS.md` & `FORBIDDEN.md`, executed `probes/`, `policies/`, and contract-bound `skills/<embodiment>/SKILL.md + skill.py`, with isolated `session/*` branches merged `--no-ff` into `main` only after independent verification), `workspace/runtime/` (SQLite WAL ledgers), `workspace/traces/` (untruncated LLM prompt/response & MCP JSON-RPC JSONL audit logs), and `workspace/recordings/`.
-4. **Optional research console** (`ui/`, CLI `trax-ui`). The React frontend and Python HTTP adapter ship in the separate `trax-console` wheel. The core distribution is `tiwater-trax` and its Python import remains `trax`. See [UI setup and packaging](ui/README.md).
+4. **Optional research console** (`ui/`, CLI `sira-ui`). The React frontend and Python HTTP adapter ship in the separate `sira-console` wheel. The core distribution is `sira-robot-agents` and its Python import remains `trax`. See [UI setup and packaging](ui/README.md).
 
 <div align="center">
-  <img src="docs/assets/figures/trax_architecture.svg" alt="TRAX Ownership-Separated Transactional Architecture" width="96%"/>
+  <img src="docs/assets/figures/sira_architecture.svg" alt="SIRA Ownership-Separated Transactional Architecture" width="96%"/>
 </div>
 
 ---
@@ -54,9 +54,9 @@
 
 All LLM-driven tracks use a matched real model backend (`gpt-6-astra`, `codex_cli`, `effort=medium`) and archived JSON receipts under [`experiments/`](experiments/).
 
-Our primary external comparison is RAX on previously unseen task families. The engineering question is whether frozen TRAX skills and runtime recovery improve autonomous completion at a matched interaction budget. We also track human handoffs, latency, and model cost. The table below records historical development and replay results. A qualifying direct comparison with RAX remains open.
+Our primary external comparison is RAX on previously unseen task families. The engineering question is whether frozen SIRA skills and runtime recovery improve autonomous completion at a matched interaction budget. We also track human handoffs, latency, and model cost. The table below records historical development and replay results. A qualifying direct comparison with RAX remains open.
 
-| Benchmark Track | Evidence Source | Strongest Baseline | **TRAX (Ours)** | Key Operational Metric |
+| Benchmark Track | Evidence Source | Strongest Baseline | **SIRA (Ours)** | Key Operational Metric |
 | :--- | :---: | :---: | :---: | :--- |
 | **CafeBench v2** *(n=30 held-out)* | `simulator` + `recorded_data` | ASPIRE / CaP-X: `23/30` (76.7%, 6 LLM) | **`30/30` (100.0%, 2 LLM)** | **+23.3 pp** (`p = 0.0156`), **0** dup, **0** false act |
 | **Sim-to-Sim Stage-2** *(≤5 target trials, n=20)* | `simulator` + `recorded_data` | SimEX-Protocol: `16/20` (80.0%) | **`19/20` (95.0%)** | `15/16` target + `4/4` shadow (`p = 0.0313` vs Zero-Shot `13/20`) |
@@ -79,11 +79,13 @@ Our primary external comparison is RAX on previously unseen task families. The e
 
 ## Quick Start
 
+The command-line tools are `sira` and `sira-ui`. Existing installations can use the previous `trax` and `trax-ui` commands after upgrading. Python imports (`trax`), backend plugin registrations, and saved workspaces keep their existing names.
+
 Python 3.10+. Core runtime and tests require **zero** third-party runtime dependencies, robots, GPUs, or LLM credentials:
 
 ```bash
-git clone https://github.com/tiwater/trax.git
-cd trax
+git clone https://github.com/tiwater/sira.git
+cd sira
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e '.[dev]'
@@ -102,18 +104,18 @@ make check-stdlib    # Verify pure-Python-stdlib core invariant
 make check-arch      # Verify core purity & one-way UI boundary
 make reproduce       # Verify all receipt SHA-256s + replay frozen policies live in MuJoCo (0 LLM calls)
 make artifacts       # Deterministically regenerate LaTeX tables & SVG figures from archived JSON receipts
-make paper           # Compile papers/trax/main.tex via Tectonic -> papers/trax/trax.pdf & docs/assets/papers/trax.pdf
+make paper           # Compile papers/sira/main.tex via Tectonic -> papers/sira/sira.pdf & docs/assets/papers/sira.pdf
 make check-site      # Verify all local asset & document links in docs/index.html
 ```
 
 Optional simulation benchmarks require MuJoCo (`pip install -e '.[dev,mujoco,robosuite]'`) or an isolated LIBERO virtualenv (`.venv-libero`):
 
 ```bash
-trax cafebench-v2 --help
-trax sim2sim-bench --help
-trax combo-bench --help
-trax robosuite-bench --help
-trax libero-bench --help
+sira cafebench-v2 --help
+sira sim2sim-bench --help
+sira combo-bench --help
+sira robosuite-bench --help
+sira libero-bench --help
 ```
 
 ---
@@ -121,14 +123,14 @@ trax libero-bench --help
 ## Repository Structure
 
 ```text
-trax/
+sira/
 ├── src/trax/                  # Headless pure-Python-stdlib core (agent_engine, mcp_protocol, knowledge_base,
 │                              # policy, journal, runtime, probing, repair_screener, skills — zero UI imports)
 │                              # + isolated optional adapters (mujoco_so101_driver, mujoco_cafe_driver, evidencescene_server, visual_planning)
 ├── benchmarks/                # Reproducible benchmark harnesses (cafebench_v2, sim2sim_bench, combo_bench, robosuite_bench, libero_bench)
 ├── ui/                        # Optional React app and console distribution
-├── papers/trax/               # Single-column technical report (trax.cls), auto-generated tables/ & trax.pdf
-├── docs/                      # Academic project page (https://tiwater.github.io/trax/) & architecture docs
+├── papers/sira/               # Single-column technical report (sira.cls), auto-generated tables/ & sira.pdf
+├── docs/                      # Academic project page (https://tiwater.github.io/sira/) & architecture docs
 ├── tools/                     # Deterministic receipt verifier (reproduce_paper.py), architecture checker & paper artifact generator
 ├── experiments/               # Archived benchmark JSON receipts, HTML reports, frozen policies & logs
 ├── references/                # Versioned literature catalog (catalog.json, references.bib, honest notes)
@@ -142,12 +144,12 @@ trax/
 ## Citation
 
 ```bibtex
-@article{tiwater2026trax,
-  title   = {{TRAX}: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics},
+@article{tiwater2026sira,
+  title   = {{SIRA}: Verifier-Guided Self-Improvement for Robot Agents},
   author  = {{Tiwater}},
   journal = {arXiv preprint},
   year    = {2026},
-  url     = {https://tiwater.github.io/trax/}
+  url     = {https://tiwater.github.io/sira/}
 }
 ```
 
@@ -156,4 +158,4 @@ See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), a
 
 ### EvidenceScene integration
 
-The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK owns perception and committed spatial state. TRAX owns HTTP exposure, the browser viewer, and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install the SDK in the TRAX environment and run `python -m trax.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.
+The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK owns perception and committed spatial state. SIRA owns HTTP exposure, the browser viewer, and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install the SDK in the SIRA environment and run `python -m trax.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.

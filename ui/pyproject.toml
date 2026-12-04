@@ -3,14 +3,15 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "trax-console"
+name = "sira-console"
 version = "0.3.0"
-description = "Optional web console for TRAX"
+description = "Optional web console for SIRA"
 requires-python = ">=3.10"
-dependencies = ["tiwater-trax==0.3.0"]
+dependencies = ["sira-robot-agents==0.3.0"]
 license = {text = "Apache-2.0"}
 
 [project.scripts]
+sira-ui = "trax_console.cli:main"
 trax-ui = "trax_console.cli:main"
 
 [tool.setuptools]

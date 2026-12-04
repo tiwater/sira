@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static AST & lexical architecture boundary checker for TRAX (`make check-arch`).
+"""Static AST & lexical architecture boundary checker for SIRA (`make check-arch`).
 
 Enforces production layer invariants on every CI run:
   1. Core pure-stdlib invariant (optional MuJoCo/perception adapters explicitly allowlisted)
@@ -122,13 +122,13 @@ def main() -> int:
                 errors.append(f"[core-purity] {fname} contains hardcoded robot/domain token `{tok}`")
 
     if errors:
-        print("TRAX architecture boundary check FAILED:", file=sys.stderr)
+        print("SIRA architecture boundary check FAILED:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
     print(
-        f"TRAX architecture check OK: stdlib core ({len(list(TRAX_SRC.glob('*.py')))} files), "
+        f"SIRA architecture check OK: stdlib core ({len(list(TRAX_SRC.glob('*.py')))} files), "
         f"UI one-way isolation, zero hardcoded robot/domain tokens in core."
     )
     return 0

@@ -10,7 +10,7 @@ import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
 DIST = Path(__file__).resolve().parents[1] / "ui/python/trax_console/static/dist"
-ROOT = "http://localhost/trax/"
+ROOT = "http://localhost/sira/"
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def console():
         page.on("pageerror", lambda err: errors.append(str(err)))
 
         def serve(route):
-            path = urlparse(route.request.url).path.removeprefix("/trax/")
+            path = urlparse(route.request.url).path.removeprefix("/sira/")
             if path.startswith("assets/"):
                 return route.fulfill(path=DIST / path)
             if not path.startswith("api/"):
@@ -348,7 +348,7 @@ def test_execution_hitl_takeover_select_pick_and_webgl_continuity(console):
     }
 
     def handle_exec(route):
-        sub = urlparse(route.request.url).path.removeprefix("/trax/api/execution/")
+        sub = urlparse(route.request.url).path.removeprefix("/sira/api/execution/")
         if sub == "state":
             return route.fulfill(json=exec_state)
         if sub == "takeover":

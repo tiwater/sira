@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate reproducible LaTeX tables and vector SVG figures from archived TRAX JSON reports.
+"""Generate reproducible LaTeX tables and vector SVG figures from archived SIRA JSON reports.
 
-All numbers in papers/trax/tables/*.tex and docs/assets/figures/*.svg are computed
+All numbers in papers/sira/tables/*.tex and docs/assets/figures/*.svg are computed
 deterministically from immutable archived benchmark JSON receipts under experiments/
 (which retain legacy internal codename keys such as 'craft_full' from earlier milestones).
 Zero numbers are fabricated or hand-edited.
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXP_V2 = ROOT / "experiments" / "goal-v2-20261122"
 EXP_V3 = ROOT / "experiments" / "goal-v3-simex-parity"
 EXP_M1 = ROOT / "experiments" / "trax-2.0-m1"
-PAPER_DIR = ROOT / "papers" / "trax"
+PAPER_DIR = ROOT / "papers" / "sira"
 PAPER_TABLES = PAPER_DIR / "tables"
 PAPER_FIGURES = PAPER_DIR / "figures"
 DOCS_FIGURES = ROOT / "docs" / "assets" / "figures"
@@ -52,7 +52,7 @@ def generate_cafebench_v2_table(data: dict[str, Any], src: Path) -> str:
     s = data["summary_by_method"]
     mc = data["paired_mcnemar_craft_vs"]
     order = [
-        ("craft_full", "\\textbf{TRAX (Ours)}"),
+        ("craft_full", "\\textbf{SIRA (Ours)}"),
         ("aspire_protocol", "ASPIRE-Protocol (Adapted)"),
         ("capx_protocol", "CaP-X-Protocol (Adapted)"),
         ("simex_direct_repair", "SimEX-Direct-Repair (Ablation)"),
@@ -62,7 +62,7 @@ def generate_cafebench_v2_table(data: dict[str, Any], src: Path) -> str:
         f"% Auto-generated from {src.relative_to(ROOT)} (sha256:{_sha256_short(src)})",
         "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
-        "Method & Held-Out & Sim / Shadow & Dup / False & Dev LLM & Wall (s) & $p$ vs.\\ TRAX \\\\",
+        "Method & Held-Out & Sim / Shadow & Dup / False & Dev LLM & Wall (s) & $p$ vs.\\ SIRA \\\\",
         "\\midrule",
     ]
     for key, label in order:
@@ -91,7 +91,7 @@ def generate_sim2sim_table(r2: dict[str, Any], r1: dict[str, Any], src_r2: Path,
     s1 = r1["summary_by_method"]
     mc = r2["paired_mcnemar_craft_vs"]
     order = [
-        ("craft_full", "\\textbf{TRAX (Ours, Run 2)}"),
+        ("craft_full", "\\textbf{SIRA (Ours, Run 2)}"),
         ("simex_protocol", "SimEX-Protocol (Adapted)"),
         ("direct_repair", "Direct Target Repair"),
         ("zeroshot_sim2sim", "Zero-Shot Sim2Sim"),
@@ -100,7 +100,7 @@ def generate_sim2sim_table(r2: dict[str, Any], r1: dict[str, Any], src_r2: Path,
         f"% Auto-generated from {src_r2.relative_to(ROOT)} (sha256:{_sha256_short(src_r2)}) and {src_r1.relative_to(ROOT)} (sha256:{_sha256_short(src_r1)})",
         "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
-        "Method & Overall ($n{=}20$) & Target / Shadow & Trials / Cal & LLM & Run 1 & $p$ vs.\\ TRAX \\\\",
+        "Method & Overall ($n{=}20$) & Target / Shadow & Trials / Cal & LLM & Run 1 & $p$ vs.\\ SIRA \\\\",
         "\\midrule",
     ]
     for key, label in order:
@@ -123,7 +123,7 @@ def generate_sim2sim_table(r2: dict[str, Any], r1: dict[str, Any], src_r2: Path,
 def generate_combo_table(data: dict[str, Any], src: Path) -> str:
     s = data["summary_by_method"]
     order = [
-        ("craft_pipelined_journaled", "\\textbf{TRAX Pipelined + Journal}"),
+        ("craft_pipelined_journaled", "\\textbf{SIRA Pipelined + Journal}"),
         ("pipelined_stateless", "Pipelined Stateless"),
         ("sequential_stateless", "Sequential Stateless"),
     ]
@@ -162,7 +162,7 @@ def generate_robosuite_v3_table(
     s_full = full_v3["summary_by_method"]
     s_nut = nut_fix["summary_by_method"]
     order = [
-        ("craft_full", "\\textbf{TRAX (ActiveProbe + Screener)}"),
+        ("craft_full", "\\textbf{SIRA (ActiveProbe + Screener)}"),
         ("capx_protocol", "CaP-X-Protocol (Online Regen)"),
         ("aspire_protocol", "ASPIRE-Protocol (Adapted)"),
         ("simex_protocol", "SimEX-Protocol (Adapted)"),
@@ -204,7 +204,7 @@ def generate_robosuite_v4_table(v4: dict[str, Any], src_v4: Path) -> str:
     s = v4["summary_by_method"]
     mc = v4["paired_mcnemar_craft_vs"]
     order = [
-        ("craft_full", "\\textbf{TRAX (Ours)}"),
+        ("craft_full", "\\textbf{SIRA (Ours)}"),
         ("capx_protocol", "CaP-X-Protocol (Online Turn-2)"),
         ("simex_protocol", "SimEX-Protocol (Adapted)"),
         ("aspire_protocol", "ASPIRE-Protocol (Adapted)"),
@@ -215,7 +215,7 @@ def generate_robosuite_v4_table(v4: dict[str, Any], src_v4: Path) -> str:
         f"% Auto-generated from {src_v4.relative_to(ROOT)} (sha256:{_sha256_short(src_v4)})",
         "\\begin{tabular}{@{}lccccccc@{}}",
         "\\toprule",
-        "Method & Overall ($n{=}80$) & Turn-1 & Lift / Can / Nut / Door & Dev LLM / Resets & Eval LLM & P95 (s) & $p$ vs.\\ TRAX \\\\",
+        "Method & Overall ($n{=}80$) & Turn-1 & Lift / Can / Nut / Door & Dev LLM / Resets & Eval LLM & P95 (s) & $p$ vs.\\ SIRA \\\\",
         "\\midrule",
     ]
     for key, label in order:
@@ -265,7 +265,7 @@ def generate_libero_m1_table(
     so = obj["summary_by_method"]
     mc_o = obj["paired_mcnemar_craft_vs"]
     order = [
-        ("craft_full", "\\textbf{TRAX (Ours)}"),
+        ("craft_full", "\\textbf{SIRA (Ours)}"),
         ("aspire_protocol", "ASPIRE-Protocol (Adapted)"),
         ("simex_protocol", "SimEX-Protocol (Adapted)"),
         ("rax_protocol", "RAX-Protocol (Adapted)$\\dagger$"),
@@ -336,7 +336,7 @@ def generate_reproducibility_manifest_table(entries: list[tuple[str, str, Path, 
 
 def build_architecture_svg() -> str:
     """Crisp academic architecture diagram showing strict ownership boundaries and transactional evolution."""
-    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="TRAX Ownership-Separated Transactional Architecture">
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="SIRA Ownership-Separated Transactional Architecture">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -374,14 +374,14 @@ def build_architecture_svg() -> str:
 
   <rect x="32" y="274" width="182" height="110" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.1"/>
   <text x="44" y="295" class="t-title">Boundary Contract</text>
-  <text x="44" y="313" class="t-sub">TRAX never fabricates</text>
+  <text x="44" y="313" class="t-sub">SIRA never fabricates</text>
   <text x="44" y="329" class="t-sub">scene geometry or invents</text>
   <text x="44" y="345" class="t-sub">missing sensor estimates.</text>
   <text x="44" y="366" class="t-mono">fail-closed on stale/ambig</text>
 
-  <!-- Zone 2: TRAX Policy Core (Pure Python stdlib) -->
+  <!-- Zone 2: SIRA Policy Core (Pure Python stdlib) -->
   <rect x="246" y="18" width="486" height="384" rx="8" fill="#eff6ff" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.4"/>
-  <text x="262" y="39" class="t-zone" fill="#1d4ed8">2. TRAX Core (Pure Python Stdlib Governance &amp; Evolution)</text>
+  <text x="262" y="39" class="t-zone" fill="#1d4ed8">2. SIRA Core (Pure Python Stdlib Governance &amp; Evolution)</text>
 
   <!-- Online Execution Path -->
   <rect x="262" y="54" width="454" height="114" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
@@ -525,14 +525,14 @@ def build_cafebench_sim2sim_svg(cafe: dict[str, Any], s2s: dict[str, Any]) -> st
     sc = cafe["summary_by_method"]
     ss = s2s["summary_by_method"]
     left_rows = [
-        ("TRAX (Ours)", sc["craft_full"]["pass_rate"], tuple(sc["craft_full"]["wilson_95_ci"]), f"{sc['craft_full']['passed']}/30 (100%)", True),
+        ("SIRA (Ours)", sc["craft_full"]["pass_rate"], tuple(sc["craft_full"]["wilson_95_ci"]), f"{sc['craft_full']['passed']}/30 (100%)", True),
         ("ASPIRE (Adapted)", sc["aspire_protocol"]["pass_rate"], tuple(sc["aspire_protocol"]["wilson_95_ci"]), f"{sc['aspire_protocol']['passed']}/30 (76.7%)", False),
         ("CaP-X (Adapted)", sc["capx_protocol"]["pass_rate"], tuple(sc["capx_protocol"]["wilson_95_ci"]), f"{sc['capx_protocol']['passed']}/30 (76.7%)", False),
         ("SimEX-Direct", sc["simex_direct_repair"]["pass_rate"], tuple(sc["simex_direct_repair"]["wilson_95_ci"]), f"{sc['simex_direct_repair']['passed']}/30 (70.0%)", False),
         ("Zero-Shot", sc["strong_zeroshot"]["pass_rate"], tuple(sc["strong_zeroshot"]["wilson_95_ci"]), f"{sc['strong_zeroshot']['passed']}/30 (23.3%)", False),
     ]
     right_rows = [
-        ("TRAX (Ours)", ss["craft_full"]["pass_rate"], tuple(ss["craft_full"]["wilson_95_ci"]), f"{ss['craft_full']['passed']}/20 (95.0%)", True),
+        ("SIRA (Ours)", ss["craft_full"]["pass_rate"], tuple(ss["craft_full"]["wilson_95_ci"]), f"{ss['craft_full']['passed']}/20 (95.0%)", True),
         ("SimEX-Protocol", ss["simex_protocol"]["pass_rate"], tuple(ss["simex_protocol"]["wilson_95_ci"]), f"{ss['simex_protocol']['passed']}/20 (80.0%)", False),
         ("Direct Repair", ss["direct_repair"]["pass_rate"], tuple(ss["direct_repair"]["wilson_95_ci"]), f"{ss['direct_repair']['passed']}/20 (80.0%)", False),
         ("Zero-Shot Sim2Sim", ss["zeroshot_sim2sim"]["pass_rate"], tuple(ss["zeroshot_sim2sim"]["wilson_95_ci"]), f"{ss['zeroshot_sim2sim']['passed']}/20 (65.0%)", False),
@@ -569,7 +569,7 @@ def build_robosuite_combo_svg(robo_v4: dict[str, Any], combo: dict[str, Any]) ->
     sr = robo_v4["summary_by_method"]
     sc = combo["summary_by_method"]
     left_rows = [
-        ("TRAX (0 eval LLM)", sr["craft_full"]["pass_rate"], tuple(sr["craft_full"]["wilson_95_ci"]), f"{sr['craft_full']['passed']}/80 (90.0%)", True),
+        ("SIRA (0 eval LLM)", sr["craft_full"]["pass_rate"], tuple(sr["craft_full"]["wilson_95_ci"]), f"{sr['craft_full']['passed']}/80 (90.0%)", True),
         ("CaP-X (+8 eval LLM)", sr["capx_protocol"]["pass_rate"], tuple(sr["capx_protocol"]["wilson_95_ci"]), f"{sr['capx_protocol']['passed']}/80 (83.8%)", False),
         ("SimEX-Protocol", sr["simex_protocol"]["pass_rate"], tuple(sr["simex_protocol"]["wilson_95_ci"]), f"{sr['simex_protocol']['passed']}/80 (63.7%)", False),
         ("ASPIRE (Adapted)", sr["aspire_protocol"]["pass_rate"], tuple(sr["aspire_protocol"]["wilson_95_ci"]), f"{sr['aspire_protocol']['passed']}/80 (61.3%)", False),
@@ -579,7 +579,7 @@ def build_robosuite_combo_svg(robo_v4: dict[str, Any], combo: dict[str, Any]) ->
     p_left = _hbar_panel(
         22, 30, 452,
         "(a) Zero-Leakage Robosuite v4 (4 Tasks, n = 80)",
-        "Panda OSC_POSE (480 rollouts); TRAX #1 on every task, 23x faster p95 vs CaP-X",
+        "Panda OSC_POSE (480 rollouts); SIRA #1 on every task, 23x faster p95 vs CaP-X",
         left_rows,
     )
 
@@ -587,7 +587,7 @@ def build_robosuite_combo_svg(robo_v4: dict[str, Any], combo: dict[str, Any]) ->
     c_pipe = sc["pipelined_stateless"]
     c_seq = sc["sequential_stateless"]
     right_rows = [
-        ("TRAX Pipe+Journal", c_trax["pass_rate"], tuple(c_trax["wilson_95_ci"]), "12/12 | 75.9/hr", True),
+        ("SIRA Pipe+Journal", c_trax["pass_rate"], tuple(c_trax["wilson_95_ci"]), "12/12 | 75.9/hr", True),
         ("Pipelined Stateless", c_pipe["pass_rate"], tuple(c_pipe["wilson_95_ci"]), "9/12 | 6 locks", False),
         ("Sequential Stateless", c_seq["pass_rate"], tuple(c_seq["wilson_95_ci"]), "9/12 | 46.7/hr", False),
     ]
@@ -600,7 +600,7 @@ def build_robosuite_combo_svg(robo_v4: dict[str, Any], combo: dict[str, Any]) ->
     callout = """
   <rect x="520" y="198" width="424" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
   <text x="534" y="219" class="p-lbl-hi">Operational Safety &amp; Throughput Summary (Combo v3)</text>
-  <text x="534" y="238" class="p-sub">• TRAX Pipelined + Journal: 100% pass, 0 dup brews/heats, 0 interlocks, 47.45 s/order</text>
+  <text x="534" y="238" class="p-sub">• SIRA Pipelined + Journal: 100% pass, 0 dup brews/heats, 0 interlocks, 47.45 s/order</text>
   <text x="534" y="256" class="p-sub">• Stateless baselines: 3 duplicate appliance starts, 4–6 interlock violations</text>
 """
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 296" width="980" height="296" role="img" aria-label="Zero-Leakage Robosuite v4 and Multi-Appliance Combo Benchmarks">
@@ -624,14 +624,14 @@ def build_libero_m1_svg(spatial: dict[str, Any], obj: dict[str, Any]) -> str:
     ss = spatial["summary_by_method"]
     so = obj["summary_by_method"]
     left_rows = [
-        ("TRAX (Ours)", ss["craft_full"]["pass_rate"], tuple(ss["craft_full"]["wilson_95_ci"]), f"{ss['craft_full']['passed']}/100 (97.0%)", True),
+        ("SIRA (Ours)", ss["craft_full"]["pass_rate"], tuple(ss["craft_full"]["wilson_95_ci"]), f"{ss['craft_full']['passed']}/100 (97.0%)", True),
         ("ASPIRE (Adapted)", ss["aspire_protocol"]["pass_rate"], tuple(ss["aspire_protocol"]["wilson_95_ci"]), f"{ss['aspire_protocol']['passed']}/100 (89.0%)", False),
         ("SimEX-Protocol", ss["simex_protocol"]["pass_rate"], tuple(ss["simex_protocol"]["wilson_95_ci"]), f"{ss['simex_protocol']['passed']}/100 (17.0%)", False),
         ("Zero-Shot", ss["strong_zeroshot"]["pass_rate"], tuple(ss["strong_zeroshot"]["wilson_95_ci"]), f"{ss['strong_zeroshot']['passed']}/100 (0.0%)", False),
     ]
     right_rows = [
         ("ASPIRE (1 task 0/10)", so["aspire_protocol"]["pass_rate"], tuple(so["aspire_protocol"]["wilson_95_ci"]), f"{so['aspire_protocol']['passed']}/100 (90.0%)", False),
-        ("TRAX (0 tasks 0/10)", so["craft_full"]["pass_rate"], tuple(so["craft_full"]["wilson_95_ci"]), f"{so['craft_full']['passed']}/100 (88.0%)", True),
+        ("SIRA (0 tasks 0/10)", so["craft_full"]["pass_rate"], tuple(so["craft_full"]["wilson_95_ci"]), f"{so['craft_full']['passed']}/100 (88.0%)", True),
         ("SimEX (fair fix)", so["simex_protocol"]["pass_rate"], tuple(so["simex_protocol"]["wilson_95_ci"]), f"{so['simex_protocol']['passed']}/100 (82.0%)", False),
         ("RAX-Protocol (Ad.)", so["rax_protocol"]["pass_rate"], tuple(so["rax_protocol"]["wilson_95_ci"]), f"{so['rax_protocol']['passed']}/100 (80.0%)", False),
         ("Zero-Shot", so["strong_zeroshot"]["pass_rate"], tuple(so["strong_zeroshot"]["wilson_95_ci"]), f"{so['strong_zeroshot']['passed']}/100 (19.0%)", False),
@@ -645,7 +645,7 @@ def build_libero_m1_svg(spatial: dict[str, Any], obj: dict[str, Any]) -> str:
     p_right = _hbar_panel(
         506, 30, 452,
         "(b) Zero-Tuning Blind LIBERO-Object 10/10 (n = 100)",
-        "Frozen commit 108648a (0 tuning); TRAX only method with 0/10 collapsed tasks",
+        "Frozen commit 108648a (0 tuning); SIRA only method with 0/10 collapsed tasks",
         right_rows,
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 265" width="980" height="265" role="img" aria-label="LIBERO-Spatial and Zero-Tuning Blind LIBERO-Object Benchmarks">
@@ -740,20 +740,20 @@ def main() -> int:
         generate_reproducibility_manifest_table(
             [
                 ("Track A: Ops Loop", "MuJoCo 3.3.0 + rec.", src_ops, "make reproduce"),
-                ("Track A: CafeBench v2", "MuJoCo 3.3.0 + rec.", src_cafe, "trax cafebench-v2"),
-                ("Track B: Sim2Sim (R2)", "MuJoCo 3.3.0 + rec.", src_s2s_r2, "trax sim2sim-bench"),
+                ("Track A: CafeBench v2", "MuJoCo 3.3.0 + rec.", src_cafe, "sira cafebench-v2"),
+                ("Track B: Sim2Sim (R2)", "MuJoCo 3.3.0 + rec.", src_s2s_r2, "sira sim2sim-bench"),
                 ("Track B: Sim2Sim (R1)", "MuJoCo 3.3.0 + rec.", src_s2s_r1, "archived failure"),
-                ("Track C: Combo v3", "Discrete-Event Sim", src_combo, "trax combo-bench"),
-                ("Track D: Robosuite v4", "Robosuite 1.5.2 (MuJoCo)", src_robo_v4, "trax robosuite-bench"),
-                ("Track E: LIBERO-Spatial", "LIBERO (MuJoCo 3.1.6)", src_lib_spatial, "trax libero-bench"),
-                ("Track E: Blind LIBERO-Obj", "LIBERO (MuJoCo 3.1.6)", src_lib_object, "trax libero-bench"),
+                ("Track C: Combo v3", "Discrete-Event Sim", src_combo, "sira combo-bench"),
+                ("Track D: Robosuite v4", "Robosuite 1.5.2 (MuJoCo)", src_robo_v4, "sira robosuite-bench"),
+                ("Track E: LIBERO-Spatial", "LIBERO (MuJoCo 3.1.6)", src_lib_spatial, "sira libero-bench"),
+                ("Track E: Blind LIBERO-Obj", "LIBERO (MuJoCo 3.1.6)", src_lib_object, "sira libero-bench"),
                 ("Sec. 4.7: Identity Pilot", "Robosuite Lift (MuJoCo)", src_identity, "make reproduce"),
             ]
         ),
         encoding="utf-8",
     )
 
-    (DOCS_FIGURES / "trax_architecture.svg").write_text(build_architecture_svg(), encoding="utf-8")
+    (DOCS_FIGURES / "sira_architecture.svg").write_text(build_architecture_svg(), encoding="utf-8")
     (DOCS_FIGURES / "cafebench_sim2sim_comparison.svg").write_text(
         build_cafebench_sim2sim_svg(cafe, s2s_r2), encoding="utf-8"
     )
@@ -771,7 +771,7 @@ def main() -> int:
             shutil.copy2(src_img, DOCS_FIGURES / fname)
             shutil.copy2(src_img, PAPER_FIGURES / fname)
 
-    print("Generated LaTeX tables in papers/trax/tables/ and figures in docs/assets/figures/.")
+    print("Generated LaTeX tables in papers/sira/tables/ and figures in docs/assets/figures/.")
     return 0
 
 

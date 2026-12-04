@@ -35,10 +35,10 @@ tables: artifacts
 figures: artifacts
 
 paper: artifacts
-	cd papers/trax && $(TECTONIC) main.tex
-	mv papers/trax/main.pdf papers/trax/trax.pdf
+	cd papers/sira && $(TECTONIC) main.tex
+	mv papers/sira/main.pdf papers/sira/sira.pdf
 	mkdir -p docs/assets/papers
-	cp papers/trax/trax.pdf docs/assets/papers/trax.pdf
+	cp papers/sira/sira.pdf docs/assets/papers/sira.pdf
 
 check-site:
 	$(PYTHON) tools/generate_paper_artifacts.py --verify-site

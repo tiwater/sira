@@ -20,7 +20,7 @@
   <text x="340.5" y="214.0" text-anchor="middle" class="p-axis">75%</text>
   <line x1="396.0" y1="60.0" x2="396.0" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
   <text x="396.0" y="214.0" text-anchor="middle" class="p-axis">100%</text>
-  <text x="166.0" y="80.0" text-anchor="end" class="p-lbl-hi">TRAX (Ours)</text>
+  <text x="166.0" y="80.0" text-anchor="end" class="p-lbl-hi">SIRA (Ours)</text>
   <rect x="174.0" y="68.0" width="215.3" height="18" rx="3" fill="#1d4ed8"/>
   <line x1="377.2" y1="77.0" x2="393.7" y2="77.0" stroke="#0f172a" stroke-width="1.3"/>
   <line x1="377.2" y1="73.0" x2="377.2" y2="81.0" stroke="#0f172a" stroke-width="1.3"/>
@@ -45,7 +45,7 @@
   <line x1="182.2" y1="175.0" x2="182.2" y2="183.0" stroke="#0f172a" stroke-width="1.3"/>
   <text x="404.0" y="182.0" class="p-lbl">0/100 (0.0%)</text>
   <text x="506" y="30" class="p-title">(b) Zero-Tuning Blind LIBERO-Object 10/10 (n = 100)</text>
-  <text x="506" y="46" class="p-sub">Frozen commit 108648a (0 tuning); TRAX only method with 0/10 collapsed tasks</text>
+  <text x="506" y="46" class="p-sub">Frozen commit 108648a (0 tuning); SIRA only method with 0/10 collapsed tasks</text>
   <line x1="658.0" y1="60.0" x2="658.0" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
   <text x="658.0" y="248.0" text-anchor="middle" class="p-axis">0%</text>
   <line x1="713.5" y1="60.0" x2="713.5" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -62,7 +62,7 @@
   <line x1="841.3" y1="73.0" x2="841.3" y2="81.0" stroke="#0f172a" stroke-width="1.3"/>
   <line x1="867.7" y1="73.0" x2="867.7" y2="81.0" stroke="#0f172a" stroke-width="1.3"/>
   <text x="888.0" y="80.0" class="p-lbl">90/100 (90.0%)</text>
-  <text x="650.0" y="114.0" text-anchor="end" class="p-lbl-hi">TRAX (0 tasks 0/10)</text>
+  <text x="650.0" y="114.0" text-anchor="end" class="p-lbl-hi">SIRA (0 tasks 0/10)</text>
   <rect x="658.0" y="102.0" width="195.4" height="18" rx="3" fill="#1d4ed8"/>
   <line x1="836.0" y1="111.0" x2="864.5" y2="111.0" stroke="#0f172a" stroke-width="1.3"/>
   <line x1="836.0" y1="107.0" x2="836.0" y2="115.0" stroke="#0f172a" stroke-width="1.3"/>

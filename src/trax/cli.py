@@ -1,4 +1,4 @@
-"""Unified TRAX CLI: fixture demo, host discovery, closed loop, paired benchmark, and TRAX UI."""
+"""Unified SIRA CLI: fixture demo, host discovery, closed loop, paired benchmark, and SIRA UI."""
 from __future__ import annotations
 
 import argparse
@@ -61,7 +61,7 @@ def parse_policy_specs(specs: list[str], *, include_builtin_ref: bool = True) ->
         entries.append(
             PolicyEntry(
                 policy_id="craft_reference",
-                label="TRAX Reference Baseline",
+                label="SIRA Reference Baseline",
                 source=builtin_reference_policy_source(),
                 origin="reference",
             )
@@ -84,7 +84,7 @@ _parse_policy_specs = parse_policy_specs
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="TRAX unified CLI")
+    parser = argparse.ArgumentParser(description="SIRA unified CLI")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -127,7 +127,7 @@ def main() -> None:
     bench.add_argument("--allow-actuation", action="store_true")
     bench.add_argument("--allow-sim-reset", action="store_true")
 
-    cb = sub.add_parser("cafebench", help="Run standardized 20-scenario TRAX-CafeBench v1 suite")
+    cb = sub.add_parser("cafebench", help="Run standardized 20-scenario CafeBench v1 suite")
     cb.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     cb.add_argument("--driver", default="fixture", help="Host driver name (fixture, http, recorded, or plugin)")
     cb.add_argument("--output", required=True, help="Output directory for sealed JSON & HTML report")
@@ -142,7 +142,7 @@ def main() -> None:
 
     pw = sub.add_parser(
         "prior-work-bench",
-        help="Run matched-budget prior-work comparison (Strong Zero-Shot / ASPIRE / CaP-X / RoboRepair / TRAX)",
+        help="Run matched-budget prior-work comparison (Strong Zero-Shot / ASPIRE / CaP-X / RoboRepair / SIRA)",
     )
     pw.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     pw.add_argument("--driver", default="fixture", help="Host driver name (fixture, http, or plugin)")
@@ -159,7 +159,7 @@ def main() -> None:
 
     rb = sub.add_parser(
         "robosuite-bench",
-        help="Run Phase 3B public MuJoCo Robosuite parity benchmark (Zero-Shot / ASPIRE / CaP-X / TRAX)",
+        help="Run Phase 3B public MuJoCo Robosuite parity benchmark (Zero-Shot / ASPIRE / CaP-X / SIRA)",
     )
     rb.add_argument("--output", required=True, help="Output directory for Robosuite policies, JSON & HTML report")
     rb.add_argument("--tasks", default="Lift,PickPlaceCan,NutAssemblySquare,Door", help="Comma-separated Robosuite tasks")
@@ -216,7 +216,7 @@ def main() -> None:
     lb.add_argument("--max-dev-calls", type=int, default=5)
     lb.add_argument("--no-isolate", action="store_true", help="Disable per-task subprocess isolation (not recommended on robosuite 1.4)")
 
-    engine = sub.add_parser("serve-engine", help="Launch headless TRAX Engine /v1/... REST API for control planes")
+    engine = sub.add_parser("serve-engine", help="Launch headless SIRA Engine /v1/... REST API for control planes")
     engine.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     engine.add_argument("--driver", default="fixture", help="Host driver name (fixture, http, recorded, or plugin)")
     engine.add_argument("--workspace", required=True, help="Workspace dir for releases, regression & autonomy ledgers")
@@ -563,7 +563,7 @@ def main() -> None:
         service = TraxEngineService(cfg, driver, args.workspace)
         server = create_engine_server(service, host=args.host, port=args.port)
         print(
-            f"TRAX Engine API (/v1) listening on http://{args.host}:{args.port} "
+            f"SIRA Engine API (/v1) listening on http://{args.host}:{args.port} "
             f"(driver={driver.driver_name}, evidence_source={driver.evidence_source})",
             flush=True,
         )
@@ -596,7 +596,7 @@ def main() -> None:
         app = StandaloneSimHostApp(driver)
         server = create_sim_host_server(app, host=args.host, port=args.port)
         print(
-            f"TRAX Standalone Sim Host listening on http://{args.host}:{args.port} "
+            f"SIRA Standalone Sim Host listening on http://{args.host}:{args.port} "
             f"(driver={driver.driver_name}, evidence_source={driver.evidence_source})",
             flush=True,
         )

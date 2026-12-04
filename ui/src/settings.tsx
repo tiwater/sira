@@ -243,7 +243,7 @@ function PolicyReviewSettings() {
   }}>
     <div>
       <label htmlFor="review-rounds" className="text-sm font-semibold">Maximum review rounds</label>
-      <p id="review-rounds-hint" className="mt-1 max-w-prose text-sm text-muted-foreground">Applies to new author–reviewer runs across this host account’s TRAX workspaces. Review ends earlier when both agents agree or the time budget runs out.</p>
+      <p id="review-rounds-hint" className="mt-1 max-w-prose text-sm text-muted-foreground">Applies to new author–reviewer runs across this host account’s SIRA workspaces. Review ends earlier when both agents agree or the time budget runs out.</p>
     </div>
     <div className="flex items-center gap-2">
       <Input id="review-rounds" aria-describedby="review-rounds-hint" type="number" min={1} step={1} required
@@ -308,15 +308,15 @@ function AppearanceSettings() {
 
 function AboutSettings() {
   return <>
-    <p className="text-sm">TRAX is Tiwater’s robotics framework for training, replaying, and recovering code-based skills.</p>
+    <p className="text-sm">SIRA studies verifier-guided self-improvement for robot agents.</p>
     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
       <dt className="text-muted-foreground">Maintainer</dt><dd>Tiwater</dd>
       <dt className="text-muted-foreground">License</dt><dd>Apache 2.0</dd>
     </dl>
     <div className="flex flex-wrap gap-4 text-sm underline underline-offset-4">
-      <a href="https://tiwater.github.io/trax/" target="_blank" rel="noopener noreferrer">Project site</a>
-      <a href="https://github.com/tiwater/trax/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
-      <a href="https://github.com/tiwater/trax" target="_blank" rel="noopener noreferrer">Source code</a>
+      <a href="https://tiwater.github.io/sira/" target="_blank" rel="noopener noreferrer">Project site</a>
+      <a href="https://github.com/tiwater/sira/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
+      <a href="https://github.com/tiwater/sira" target="_blank" rel="noopener noreferrer">Source code</a>
     </div>
   </>
 }

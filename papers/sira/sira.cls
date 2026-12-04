@@ -1,9 +1,9 @@
-% trax.cls — Clean Academic Single-Column Preprint Class for TRAX
+% sira.cls — Clean Academic Single-Column Preprint Class for SIRA
 % Classic serif academic paper layout (Palatino, centered title block, Page-1 teaser,
 % unboxed centered Abstract, indented paragraphs, "Figure 1 |" captions).
 % Compatible with both Tectonic (XeTeX) and arXiv pdfLaTeX.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{trax}[2026/11/25 TRAX Academic Single-Column Preprint Class]
+\ProvidesClass{sira}[2026/11/25 SIRA Academic Single-Column Preprint Class]
 
 \LoadClass[11pt,a4paper]{article}
 
@@ -49,7 +49,7 @@
 \definecolor{traxmuted}{HTML}{5F6C7B}    % Metadata / secondary captions
 \definecolor{traxrule}{HTML}{D0D7DE}     % Delicate hairline rules
 \definecolor{traxbg}{HTML}{F7F9FB}       % Subtle diagram card fill
-\definecolor{traxrow}{HTML}{F0F6FA}      % Whisper-light TRAX table row highlight
+\definecolor{traxrow}{HTML}{F0F6FA}      % Whisper-light SIRA table row highlight
 \definecolor{traxgreen}{HTML}{1E6B45}    % Muted verification green
 \definecolor{traxgreenbg}{HTML}{F2FAF5}
 \definecolor{traxamber}{HTML}{9A5B13}    % Muted caution amber
@@ -115,7 +115,7 @@
 \titlespacing*{\subsubsection}{0pt}{8pt plus 1pt minus 1pt}{2pt}
 
 % --- Delicate Academic Headers & Footers ---
-\newcommand{\@traxrunningtitle}{TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies}
+\newcommand{\@traxrunningtitle}{SIRA: Verifier-Guided Self-Improvement for Robot Agents}
 \newcommand{\runningtitle}[1]{\renewcommand{\@traxrunningtitle}{#1}}
 \newcommand{\@traxheaderleft}{Tiwater}
 \newcommand{\traxheaderleft}[1]{\renewcommand{\@traxheaderleft}{#1}}
@@ -134,7 +134,7 @@
 
 \fancypagestyle{traxfirst}{
   \fancyhf{}
-  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{traxink}TRAX\;\normalfont\color{traxrule}|\;\color{traxmuted}\@traxheaderleft}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{traxink}SIRA\;\normalfont\color{traxrule}|\;\color{traxmuted}\@traxheaderleft}
   \fancyhead[R]{\footnotesize\sffamily\color{traxmuted}\@traxdate}
   \fancyfoot[C]{\small\color{traxink}\thepage}
   \renewcommand{\headrulewidth}{0.45pt}

@@ -1,6 +1,6 @@
-# TRAX 2.0 Research Plan — Publication Roadmap & Exit Criteria
+# SIRA 2.0 Research Plan — Publication Roadmap & Exit Criteria
 
-**TRAX** (*Transactional Robot Action Execution*): Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics.
+**SIRA: Verifier-Guided Self-Improvement for Robot Agents**.
 
 > **Evidence boundary notice:** This document states research hypotheses, experimental milestones, and quantitative exit criteria. Planned tracks are **not** completed claims. Every reported result must carry an explicit `evidence_source` tag (`fixture`, `simulator`, `recorded_data`, or `physical_robot`).
 
@@ -19,11 +19,11 @@ Goal: Eliminate all "home-court advantage" objections, establish scientific scal
 ### M1 — External Public Benchmarks (Zero Task-Hint Leakage)
 1. **Zero-Leakage Robosuite v4 (4 Tasks × 20 Held-Out Seeds = 480 Rollouts):**
    - Full rerun of `Lift`, `PickPlaceCan`, `Door`, `NutAssemblySquare` with AST Selective Subroutine Repair, adaptive stagnation escape, negative-attempt memory, and 5 dev seeds (`101..105`).
-   - **Exit criterion:** TRAX (`0` online eval LLM calls) ranks #1 among all frozen Turn-1 policies (beating adapted ASPIRE and SimEX-Protocol overall; `60/60` on `Lift`/`PickPlaceCan`/`Door`, `>= 14/20` on `NutAssemblySquare`).
+   - **Exit criterion:** SIRA (`0` online eval LLM calls) ranks #1 among all frozen Turn-1 policies (beating adapted ASPIRE and SimEX-Protocol overall; `60/60` on `Lift`/`PickPlaceCan`/`Door`, `>= 14/20` on `NutAssemblySquare`).
 2. **Official LIBERO-Spatial Full Suite (10/10 Tasks × 10 Held-Out Init States = 100 Trials/Method):**
    - Per-task subprocess isolation with checkpoint resume (eliminating upstream `robosuite 1.4.0` XML FD leaks), 4-direction free-space rim probing, exact AST-violation feedback, and `dev_count=5`.
    - Explicitly tagged `observation_contract="host_state_api"` (matched-contract comparison only; never ranked numerically against raw RGB-D RAX).
-   - **Exit criterion:** Complete 10/10 suite archived with TRAX outperforming adapted ASPIRE, SimEX-Protocol, and Strong Zero-Shot.
+   - **Exit criterion:** Complete 10/10 suite archived with SIRA outperforming adapted ASPIRE, SimEX-Protocol, and Strong Zero-Shot.
 
 ### M2 — Component Ablations & Scaling/Degradation Curves
 1. **Full 6-Component Ablation Matrix:** Systematically disable (a) SQLite Journal, (b) 4-Layer Attribution, (c) ActiveProbe, (d) Closed-Loop Sim Calibration, (e) Selective Subroutine Repair & Stagnation Escape, and (f) Verified Skill Toolbox.
@@ -34,14 +34,14 @@ Goal: Eliminate all "home-court advantage" objections, establish scientific scal
 
 ### M3 — Simulated RGB-D Visual Degradation ↔ Four-Layer Attribution Loop
 - Render multi-camera RGB-D frames from the MuJoCo 7-DOF Panda PBR cell with controlled occlusion, depth dropout, dual-object ambiguity, and pose noise.
-- Couple an EvidenceScene-style observability gate with TRAX's four-layer attribution (`perception` / `control` / `device` / `policy`).
+- Couple an EvidenceScene-style observability gate with SIRA's four-layer attribution (`perception` / `control` / `device` / `policy`).
 - **Exit criterion:** `0` false actuations under degraded perception; failures attributed accurately to `perception` rather than triggering policy-code overfitting.
 
 ### M4 — Formal Transactional Guarantees & Engineering Consolidation
-- Formalize and prove two safety propositions in Section III of `papers/trax/main.tex`:
+- Formalize and prove two safety propositions in Section III of `papers/sira/main.tex`:
   1. *At-Most-Once Physical Actuation under Cooperative Host Idempotency Keys* (and explicit impossibility without host persistence).
   2. *Fail-Closed Reconciliation and Perception-Drift Isolation.*
-- Consolidate the lightweight web observer under **`TRAX UI`** (`trax ui`, `src/trax/ui.py`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper`.
+- Consolidate the lightweight web observer under **`SIRA UI`** (`sira ui`, `src/trax/ui.py`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper`.
 
 ---
 
@@ -55,5 +55,5 @@ All physical tracks require a frozen, pre-verified Host Capability Contract (wor
 2. **Commercial-Grade Arm + Live RGB-D Perception (RealMan + EvidenceScene):**
    - Real non-idempotent appliance crash/network-drop reconciliation (`n = 20`, `0` duplicate physical actuations).
    - Real Sim-to-Real `<= 5`-trial adaptation under physical displacement and friction mismatch.
-   - Live RGB-D hand occlusion / dual-cup ambiguity / distractor trials (`n = 15`, `0` false actuations via EvidenceScene observability gate + TRAX attribution).
+   - Live RGB-D hand occlusion / dual-cup ambiguity / distractor trials (`n = 15`, `0` false actuations via EvidenceScene observability gate + SIRA attribution).
    - Continuous 50–100 order physical endurance run with full video and JSON receipt archive.

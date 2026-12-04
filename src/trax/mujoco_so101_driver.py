@@ -5,7 +5,7 @@ Integrates the official Apache-2.0 ``TheRobotStudio/SO-ARM100/Simulation/SO101``
 as an isolated optional ``SceneHostDriver`` without modifying any pure-stdlib module
 in ``src/trax/``.
 
-Strictly preserves TRAX ownership separation:
+Strictly preserves SIRA ownership separation:
 - Perception owner: MuJoCo-derived read-only EvidenceScene snapshot (no fabricated state)
 - Policy governance: pure-stdlib AST sandbox + SQLite intent-before-dispatch journal
 - Host actuation: SO-101 5-DOF damped-least-squares IK, STS3215 joint limits, workspace
@@ -301,7 +301,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         except ImportError as exc:
             raise RuntimeError(
                 "MuJoCo SO-101 driver requires optional dependencies. "
-                "Install with: pip install 'tiwater-trax[mujoco]'"
+                "Install with: pip install 'sira-robot-agents[mujoco]'"
             ) from exc
 
         self._mj = mujoco
@@ -1517,7 +1517,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
 
 
     # -----------------------------------------------------------------------
-    # TRAX Embodiment Backend Plugin Contract (Manifest, URDF Assets, MCP)
+    # SIRA Embodiment Backend Plugin Contract (Manifest, URDF Assets, MCP)
     # -----------------------------------------------------------------------
 
     def list_cameras(self) -> tuple[str, ...]:
@@ -1720,7 +1720,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
 
     # -----------------------------------------------------------------------
     # Thin Delegation to EvidenceScene v3 Spatial State Runtime Service
-    # (Zero perception/meshing/observability logic owned by TRAX host driver)
+    # (Zero perception/meshing/observability logic owned by SIRA host driver)
     # -----------------------------------------------------------------------
 
     def _sync_local_es_runtime(self, *, force: bool = False) -> dict[str, Any]:

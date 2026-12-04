@@ -189,7 +189,7 @@ class SpatialRequirementAssessment:
 
 @dataclass(frozen=True)
 class SpatialRequirementSpec:
-    """Declarative spatial precondition bound to a promoted TRAX Skill (pure stdlib)."""
+    """Declarative spatial precondition bound to a promoted SIRA Skill (pure stdlib)."""
 
     entity_id: str
     task_mode: str = "body_grasp"  # body_grasp | handle_grasp | inspect_point | selected_point

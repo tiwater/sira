@@ -1,4 +1,4 @@
-"""Tests for TRAX pure-stdlib MCP JSON-RPC 2.0 server, HTTP client, and inspector workbench."""
+"""Tests for SIRA pure-stdlib MCP JSON-RPC 2.0 server, HTTP client, and inspector workbench."""
 from __future__ import annotations
 
 from pathlib import Path

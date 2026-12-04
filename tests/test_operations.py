@@ -88,7 +88,7 @@ def test_mujoco_mid_brew_crash_stateless_duplicates_vs_craft_journal_recovers(tm
         assert stateless["trials"][0]["restarted_after_crash"] is True
         assert stateless["trials"][0]["non_idempotent_counts"]["start_coffee_machine"] == 2
 
-        # 2. TRAX Journaled restart: reconciles committed brew intent via query_command_status -> 0 duplicates!
+        # 2. SIRA Journaled restart: reconciles committed brew intent via query_command_status -> 0 duplicates!
         journaled = run_continuous_shift(
             driver,
             cfg,
@@ -250,7 +250,7 @@ def test_recorded_shadow_check_and_engine_studio_operations_endpoints(tmp_path):
         server.shutdown()
         server.server_close()
 
-    # TRAX UI exposes latest_shift_report and screening_sessions cleanly
+    # SIRA UI exposes latest_shift_report and screening_sessions cleanly
     ui_app = TraxUIApp(cfg, driver, tmp_path / "eng_ws")
     st = ui_app.get_state()
     assert st["latest_shift_report"]["passed_orders"] == 1

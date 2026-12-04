@@ -153,7 +153,7 @@ def test_mujoco_high_fidelity_panda_sensor_noise_and_domain_randomization() -> N
         img_noisy, _ = drv.fetch_camera_image("overview")
         assert img_noisy != img_clean
 
-        # Reference TRAX policy still completes cleanly under realistic sensor noise + DR
+        # Reference SIRA policy still completes cleanly under realistic sensor noise + DR
         res = drv.run_policy_scenario(
             builtin_reference_policy_source(),
             command_id="hf-panda-noisy-dr-1",

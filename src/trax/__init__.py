@@ -1,2 +1,2 @@
-"""TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics."""
+"""SIRA: Verifier-Guided Self-Improvement for Robot Agents."""
 __version__ = "0.3.0"

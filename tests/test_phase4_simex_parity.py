@@ -1,4 +1,4 @@
-"""Phase 4 (TRAX v3) verification tests:
+"""Phase 4 (SIRA v3) verification tests:
 - Zero task-hint leakage audit in Robosuite attribution & hypotheses
 - Public-SDK Active Physical Probing (grasp-offset scan & articulated sweep)
 - Closed-loop simulator parameter calibration in RepairScreener
@@ -407,7 +407,7 @@ def test_combo_multi_appliance_interlocks_crash_recovery_and_throughput(tmp_path
     assert res_bad["task_passed"] is False
 
     # 2. Verify full CafeBench v3 combo benchmark:
-    #    - TRAX pipelined+journaled achieves 12/12, 0 duplicates, 0 interlock violations
+    #    - SIRA pipelined+journaled achieves 12/12, 0 duplicates, 0 interlock violations
     #    - Stateless baselines fail mid-brew & mid-heat crash scenarios with duplicate non-idempotent actuations
     #    - Pipelined scheduling cuts cycle time significantly vs sequential (+40% throughput!)
     rep = run_combo_operations_benchmark(tmp_path / "combo_out")

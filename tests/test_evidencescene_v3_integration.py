@@ -1,4 +1,4 @@
-"""End-to-end tests for TRAX <-> EvidenceScene v3.0 SceneStore integration on LeRobot SO-101."""
+"""End-to-end tests for SIRA <-> EvidenceScene v3.0 SceneStore integration on LeRobot SO-101."""
 from __future__ import annotations
 
 import hashlib
@@ -62,7 +62,7 @@ def test_so101_unified_scene_store_task_observability_revalidation_and_active_pe
         assert recon["entities"]["red_cylinder"]["measured_primitive"]["shape"] == "cylinder"
         assert recon["entities"]["brown_block"]["measured_primitive"]["shape"] == "box"
 
-        # Verify pure-stdlib TRAX consumer parser parses EvidenceScene v3 snapshot natively
+        # Verify pure-stdlib SIRA consumer parser parses EvidenceScene v3 snapshot natively
         meta = parse_spatial_snapshot_meta(snap)
         assert meta.schema_version == 1
         assert meta.cursor is not None
@@ -169,7 +169,7 @@ def test_knowledge_base_persists_declarative_spatial_requirements(tmp_path: Path
 
 @pytest.mark.skipif(not (HAS_MUJOCO and HAS_ES_V3), reason="Requires optional mujoco and evidencescene v3 service")
 def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path: Path) -> None:
-    """Verify full 3-service separation: Sim Host -> EvidenceScene Runtime Service -> TRAX UI proxy."""
+    """Verify full 3-service separation: Sim Host -> EvidenceScene Runtime Service -> SIRA UI proxy."""
     import threading
     import urllib.request
 
@@ -208,7 +208,7 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
         t.start()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        # 1. TRAX serves its own renderer and assets under the existing embed URL
+        # 1. SIRA serves its own renderer and assets under the existing embed URL
         with opener.open(f"{ui_url}/trax/evidencescene/viewer", timeout=5) as r:
             assert r.status == 200
             assert "EvidenceScene v3" in r.read().decode("utf-8")
@@ -239,7 +239,7 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
             assert r.status == 200
             assert len(r.read()) > 500
 
-        # 4. Human selection committed on EvidenceScene viewer is immediately visible via TRAX host MCP snapshot (same cursor!)
+        # 4. Human selection committed on EvidenceScene viewer is immediately visible via SIRA host MCP snapshot (same cursor!)
         req = urllib.request.Request(
             f"{ui_url}/trax/evidencescene/v1/select_surface",
             data=json.dumps({"entity_id": "fixed_tabletop", "target_xyz_m": [0.34, -0.08, 1.0]}).encode("utf-8"),

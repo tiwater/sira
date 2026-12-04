@@ -322,7 +322,7 @@ export function Execution() {
               <div>
                 <h2 className="text-xs font-semibold">Operator Takeover Active</h2>
                 <p className="muted text-2xs">
-                  Solve this job once via target selection or manual drive, then return control so TRAX finishes remaining stages and records the correction.
+                  Solve this job once via target selection or manual drive, then return control so SIRA finishes remaining stages and records the correction.
                 </p>
               </div>
               {pendingUnknown.length > 0 && (

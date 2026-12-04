@@ -1,7 +1,7 @@
 """Simulation-assisted replay-alignment and multi-hypothesis repair screening.
 
 Adapts the Stage-2 replay-and-screen methodology from SimEX (``hu2026simex``) strictly
-within TRAX's ownership, budget, and independent-acceptance boundaries:
+within SIRA's ownership, budget, and independent-acceptance boundaries:
 
 1. **Ownership guard**: Only ``policy``-layer defects are eligible for automated code
    repair by default; ``perception``, ``control``, and ``device`` failures are surfaced

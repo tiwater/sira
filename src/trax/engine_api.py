@@ -1,6 +1,6 @@
-"""Versioned, headless TRAX Engine API (/v1/...) designed for control-plane integration.
+"""Versioned, headless SIRA Engine API (/v1/...) designed for control-plane integration.
 
-Control planes (such as ticos or any custom fleet console) integrate TRAX through
+Control planes (such as ticos or any custom fleet console) integrate SIRA through
 either the in-process ``TraxEngineService`` Python facade or this stdlib HTTP/JSON
 server (``craft serve-engine``). Zero UI coupling and zero assumption of any
 specific host implementation.
@@ -32,7 +32,7 @@ from .teaching import TeachingMaterial, build_task_specification
 
 
 class TraxEngineService:
-    """Headless core engine facade exposing all TRAX orchestration & governance capabilities."""
+    """Headless core engine facade exposing all SIRA orchestration & governance capabilities."""
 
     api_version = "v1"
 
@@ -340,7 +340,7 @@ def create_engine_server(
     host: str = "127.0.0.1",
     port: int = 8870,
 ) -> ThreadingHTTPServer:
-    """Create a headless ThreadingHTTPServer exposing TRAX Engine /v1/... REST API."""
+    """Create a headless ThreadingHTTPServer exposing SIRA Engine /v1/... REST API."""
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002

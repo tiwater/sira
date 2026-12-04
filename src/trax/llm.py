@@ -1,4 +1,4 @@
-"""Pure-stdlib LLM provider helper for TRAX policy exploration, compilation, and repair."""
+"""Pure-stdlib LLM provider helper for SIRA policy exploration, compilation, and repair."""
 from __future__ import annotations
 
 import re
@@ -49,7 +49,7 @@ def make_live_llm_fn(
     retry_backoff_s: float = 8.0,
     images: Sequence[Path] = (),
 ) -> LLMGenerateFn:
-    """Create a retry-capable LLM invocation callable backed by TRAX's stdlib provider adapter."""
+    """Create a retry-capable LLM invocation callable backed by SIRA's stdlib provider adapter."""
     img_tuple = tuple(Path(p) for p in images) if provider == "codex_cli" else ()
 
     def _call(prompt: str) -> dict[str, Any]:

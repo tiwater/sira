@@ -198,7 +198,7 @@ class GenerationConfig:
 
 @dataclass(frozen=True)
 class SceneConfig:
-    """Complete, content-hashed TRAX scene configuration."""
+    """Complete, content-hashed SIRA scene configuration."""
 
     scene_id: str
     task_name: str

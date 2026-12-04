@@ -169,8 +169,8 @@ def test_run_prior_work_comparison_end_to_end_on_fixture(tmp_path: Path) -> None
 
     def mock_llm(prompt: str) -> dict[str, Any]:
         calls["n"] += 1
-        # Simulate TRAX catching an AST error on its first call, then producing CLEAN_POLICY on revision
-        if "TRAX Structured Policy Evolution" in prompt:
+        # Simulate SIRA catching an AST error on its first call, then producing CLEAN_POLICY on revision
+        if "SIRA Structured Policy Evolution" in prompt:
             return {"source": CLEAN_POLICY, "raw_output": CLEAN_POLICY, "model": "mock", "reasoning_effort": "medium", "wall_s": 0.01}
         if "RoboRepair Trace-Guided Online Recovery" in prompt:
             return {"source": CLEAN_POLICY, "raw_output": CLEAN_POLICY, "model": "mock", "reasoning_effort": "medium", "wall_s": 0.01}
@@ -180,7 +180,7 @@ def test_run_prior_work_comparison_end_to_end_on_fixture(tmp_path: Path) -> None
             # Strong zero-shot fails on Turn 1 after brewing -> tests RoboRepair online trigger + duplicate detection
             return {"source": FAILING_THEN_BREW_POLICY, "raw_output": FAILING_THEN_BREW_POLICY, "model": "mock", "reasoning_effort": "medium", "wall_s": 0.01}
         if calls["n"] == 4:
-            # First TRAX call returns bad AST -> TRAX preflight catches without wasting sim resets
+            # First SIRA call returns bad AST -> SIRA preflight catches without wasting sim resets
             return {"source": BAD_AST_POLICY, "raw_output": BAD_AST_POLICY, "model": "mock", "reasoning_effort": "medium", "wall_s": 0.01}
         return {"source": CLEAN_POLICY, "raw_output": CLEAN_POLICY, "model": "mock", "reasoning_effort": "medium", "wall_s": 0.01}
 
@@ -208,7 +208,7 @@ def test_run_prior_work_comparison_end_to_end_on_fixture(tmp_path: Path) -> None
     rr_summary = report["summary_by_method"]["roborepair_style"]
     assert rr_summary["eval_llm_calls"] == 3
     assert rr_summary["duplicate_non_idempotent_total"] == 3
-    # TRAX preflight rejected BAD_AST_POLICY on iter 1 without burning sim resets on iter 1
+    # SIRA preflight rejected BAD_AST_POLICY on iter 1 without burning sim resets on iter 1
     craft_meta = [m for m in report["methods"] if m["method_id"] == "craft_full"][0]
     assert craft_meta["dev_history"][0]["static_preflight_passed"] is False
     assert craft_meta["dev_sim_resets"] == len(small_dev)

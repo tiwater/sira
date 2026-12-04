@@ -290,7 +290,7 @@ def build_driver_mcp_server(
     driver: SceneHostDriver,
     lock: threading.RLock | threading.Lock | None = None,
 ) -> MCPServer:
-    """Expose any TRAX `SceneHostDriver` as an MCP server via dependency inversion.
+    """Expose any SIRA `SceneHostDriver` as an MCP server via dependency inversion.
 
     Any backend plugin implementing ``register_mcp(server, lock)`` owns and registers
     its own tools, resources, embodiment manifest, and URDF. Legacy drivers without
@@ -756,7 +756,7 @@ class MCPInspectorController:
                 {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {},
-                    "clientInfo": {"name": "trax-ui-inspector", "version": "0.3.0"},
+                    "clientInfo": {"name": "sira-ui-inspector", "version": "0.3.0"},
                 },
             )
             tools_req, tools_resp, tools_ms = client.rpc("tools/list", {})

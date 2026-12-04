@@ -36,7 +36,7 @@ class Adapter(Protocol):
     """Query must not reissue commands. Verify must inspect current external state.
 
     execute must enforce robot/device interlocks independently of generated code.
-    TRAX neither estimates geometry nor treats a dispatch acknowledgement as proof.
+    SIRA neither estimates geometry nor treats a dispatch acknowledgement as proof.
     """
     capabilities: frozenset[str]
 

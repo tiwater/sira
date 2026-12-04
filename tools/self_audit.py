@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TRAX Continuous Self-Audit & Accuracy x Speed Pareto Gate (`make self-audit`).
+"""SIRA Continuous Self-Audit & Accuracy x Speed Pareto Gate (`make self-audit`).
 
 Runs deterministic hard checks + multi-seed/cross-embodiment benchmark trials,
 computes accuracy and p50/p95 wall-clock latency + per-tool bottlenecks, evaluates
@@ -156,7 +156,7 @@ def _run_deterministic_protocol_trials(seeds: list[int], tmp_dir: Path) -> dict[
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="TRAX Self-Audit & Accuracy x Speed Pareto Gate")
+    parser = argparse.ArgumentParser(description="SIRA Self-Audit & Accuracy x Speed Pareto Gate")
     parser.add_argument(
         "--ledger",
         default=str(REPO_ROOT / "workspace" / "traces" / "self_audit_ledger.jsonl"),

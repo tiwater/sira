@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="TRAX Ownership-Separated Transactional Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="SIRA Ownership-Separated Transactional Architecture">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -36,14 +36,14 @@
 
   <rect x="32" y="274" width="182" height="110" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.1"/>
   <text x="44" y="295" class="t-title">Boundary Contract</text>
-  <text x="44" y="313" class="t-sub">TRAX never fabricates</text>
+  <text x="44" y="313" class="t-sub">SIRA never fabricates</text>
   <text x="44" y="329" class="t-sub">scene geometry or invents</text>
   <text x="44" y="345" class="t-sub">missing sensor estimates.</text>
   <text x="44" y="366" class="t-mono">fail-closed on stale/ambig</text>
 
-  <!-- Zone 2: TRAX Policy Core (Pure Python stdlib) -->
+  <!-- Zone 2: SIRA Policy Core (Pure Python stdlib) -->
   <rect x="246" y="18" width="486" height="384" rx="8" fill="#eff6ff" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.4"/>
-  <text x="262" y="39" class="t-zone" fill="#1d4ed8">2. TRAX Core (Pure Python Stdlib Governance &amp; Evolution)</text>
+  <text x="262" y="39" class="t-zone" fill="#1d4ed8">2. SIRA Core (Pure Python Stdlib Governance &amp; Evolution)</text>
 
   <!-- Online Execution Path -->
   <rect x="262" y="54" width="454" height="114" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
