@@ -1,4 +1,4 @@
-"""Standalone tests for decoupled HostDriver, paired Benchmark, and TRAX Studio."""
+"""Standalone tests for decoupled HostDriver, paired Benchmark, and SIRA Studio."""
 from __future__ import annotations
 
 import json
@@ -50,7 +50,7 @@ def test_paired_benchmark_standalone_fixture_and_html_report(tmp_path):
     cfg = _fixture_config()
     driver = create_host_driver("fixture", cfg)
     policies = [
-        PolicyEntry("ref", "TRAX Reference", builtin_reference_policy_source(), origin="reference"),
+        PolicyEntry("ref", "SIRA Reference", builtin_reference_policy_source(), origin="reference"),
         PolicyEntry("broken", "No-Recenter Ablation", BROKEN_NO_RECENTER_POLICY, origin="ablation"),
     ]
     report = run_paired_benchmark(
@@ -70,7 +70,7 @@ def test_paired_benchmark_standalone_fixture_and_html_report(tmp_path):
     html_path = tmp_path / "bench" / "benchmark_report.html"
     assert html_path.is_file()
     html_text = html_path.read_text(encoding="utf-8")
-    assert "TRAX Paired Benchmark Report" in html_text
+    assert "SIRA Paired Benchmark Report" in html_text
     assert "No-Recenter Ablation" in html_text
     assert "NOT physical-robot / food-quality certification" in html_text
 
@@ -90,7 +90,7 @@ def test_trax_ui_http_endpoints_standalone(tmp_path):
         with opener.open(base + "/", timeout=5) as r:
             body = r.read().decode("utf-8")
             assert r.status == 200
-            assert "<title>TRAX" in body
+            assert "<title>SIRA" in body
 
         # State endpoint
         with opener.open(base + "/api/state", timeout=5) as r:
@@ -102,14 +102,20 @@ def test_trax_ui_http_endpoints_standalone(tmp_path):
 
         # Resolve the actual build assets and verify the retired entry redirects.
         import re
-        assets = re.findall(r'="(/trax/assets/[^"]+\.(?:css|js))"', body)
+        assets = re.findall(r'="(/sira/assets/[^"]+\.(?:css|js))"', body)
         assert {asset.rsplit(".", 1)[-1] for asset in assets} == {"css", "js"}
         for asset in assets:
             mime = "text/css" if asset.endswith(".css") else "javascript"
             with opener.open(base + asset, timeout=5) as r:
                 assert mime in r.headers.get("Content-Type", "")
         with opener.open(base + "/trax/static/index.html", timeout=5) as r:
-            assert r.geturl() == base + "/trax/"
+            assert r.geturl() == base + "/sira/"
+
+        with opener.open(base + "/trax/train?tab=history", timeout=5) as r:
+            assert r.geturl() == base + "/sira/train?tab=history"
+            assert "<title>SIRA" in r.read().decode()
+        with opener.open(base + "/trax/api/state", timeout=5) as r:
+            assert json.load(r)["driver"] == "fixture"
 
         # Standalone SVG camera stream
         with opener.open(base + "/api/camera/overhead", timeout=5) as r:
@@ -151,7 +157,7 @@ def test_trax_ui_http_endpoints_standalone(tmp_path):
 
 
 def test_host_driver_plugin_registry_inversion():
-    """External hosts register themselves into TRAX; TRAX does not assume any external host."""
+    """External hosts register themselves into SIRA; SIRA does not assume any external host."""
     class CustomExternalHostDriver(FixtureHostDriver):
         driver_name = "custom_external_sim"
 

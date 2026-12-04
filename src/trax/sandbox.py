@@ -173,9 +173,9 @@ def check_mcp_policy_ast(
 
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
-            violations.append(f"Line {getattr(node, 'lineno', '?')}: imports are forbidden inside TRAX AST sandbox")
+            violations.append(f"Line {getattr(node, 'lineno', '?')}: imports are forbidden inside SIRA AST sandbox")
         elif isinstance(node, ast.ClassDef):
-            violations.append(f"Line {getattr(node, 'lineno', '?')}: class definitions are forbidden inside TRAX AST sandbox (use functions and ValueError)")
+            violations.append(f"Line {getattr(node, 'lineno', '?')}: class definitions are forbidden inside SIRA AST sandbox (use functions and ValueError)")
         elif isinstance(node, ast.Lambda):
             violations.append(f"Line {getattr(node, 'lineno', '?')}: lambda expressions are forbidden (use named def)")
         elif isinstance(node, ast.Name) and node.id.startswith("_") and node.id != "_":

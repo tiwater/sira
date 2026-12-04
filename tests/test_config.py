@@ -1,4 +1,4 @@
-"""Tests for TRAX declarative scene configuration and sanitization rules."""
+"""Tests for SIRA declarative scene configuration and sanitization rules."""
 from pathlib import Path
 import pytest
 

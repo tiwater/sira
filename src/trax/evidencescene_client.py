@@ -1,7 +1,7 @@
 """Pure-stdlib HTTP client for the standalone EvidenceScene v3 Spatial State Runtime Service.
 
 Consumes the transport-independent EvidenceScene v3 Machine Spatial API (`/v1/*`)
-without importing any EvidenceScene internal Python/NumPy/C11 modules into TRAX core.
+without importing any EvidenceScene internal Python/NumPy/C11 modules into SIRA core.
 """
 from __future__ import annotations
 

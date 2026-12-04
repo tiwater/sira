@@ -2,7 +2,7 @@
 
 Instead of encoding task-specific physics constants into prompts (which leaks oracle
 knowledge) or burning thousands of open-ended offline calls (as in full Stage-1
-SimEX population discovery), TRAX runs short, structured diagnostic probes strictly
+SimEX population discovery), SIRA runs short, structured diagnostic probes strictly
 through the public host SDK whenever development stalls (``dev_passed == 0``).
 
 Strict architectural invariants (per ``AGENTS.md``):
@@ -10,7 +10,7 @@ Strict architectural invariants (per ``AGENTS.md``):
   evaluated policy; they never inspect privileged simulator state or internal physics.
 - **Honest budget accounting**: Every probe rollout is counted in ``sim_resets`` and
   persisted as a JSON artifact with explicit ``evidence_source``.
-- **Pure Python stdlib**: Zero external dependencies in core TRAX.
+- **Pure Python stdlib**: Zero external dependencies in core SIRA.
 """
 from __future__ import annotations
 

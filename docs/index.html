@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics</title>
-  <meta name="description" content="TRAX (Transactional Robot Action Execution) — pure-Python-stdlib policy governance, crash reconciliation, zero-leakage active physical probing, closed-loop simulator calibration, and reproducible benchmarks." />
+  <title>SIRA: Verifier-Guided Self-Improvement for Robot Agents</title>
+  <meta name="description" content="SIRA (Self-Improvement for Robot Agents) — pure-Python-stdlib policy governance, crash reconciliation, zero-leakage active physical probing, closed-loop simulator calibration, and reproducible benchmarks." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -15,15 +15,15 @@
   <!-- Sticky Top Navigation -->
   <nav class="top-nav">
     <div class="nav-container">
-      <a href="#" class="nav-brand">TRAX</a>
+      <a href="#" class="nav-brand">SIRA</a>
       <ul class="nav-links">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#positioning">Why TRAX</a></li>
+        <li><a href="#positioning">Why SIRA</a></li>
         <li><a href="#architecture">Method</a></li>
         <li><a href="#benchmarks">Benchmarks</a></li>
         <li><a href="#limitations">Evidence Scope</a></li>
         <li><a href="#paper">Paper</a></li>
-        <li><a href="https://github.com/tiwater/trax" target="_blank" rel="noopener">Code</a></li>
+        <li><a href="https://github.com/tiwater/sira" target="_blank" rel="noopener">Code</a></li>
       </ul>
     </div>
   </nav>
@@ -31,9 +31,9 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="hero-container">
-      <div class="hero-kicker">Tiwater · v0.4 Preprint &amp; M1 Benchmark Release</div>
+      <div class="hero-kicker">v0.4 Preprint &amp; M1 Benchmark Release</div>
       <h1 class="hero-title">
-        TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics
+        SIRA: Verifier-Guided Self-Improvement for Robot Agents
       </h1>
 
       <div class="authors-block">
@@ -42,11 +42,11 @@
       </div>
 
       <div class="cta-buttons">
-        <a href="assets/papers/trax.pdf" class="btn-pill btn-dark" target="_blank" rel="noopener">
+        <a href="assets/papers/sira.pdf" class="btn-pill btn-dark" target="_blank" rel="noopener">
           <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/></svg>
           Paper (PDF)
         </a>
-        <a href="https://github.com/tiwater/trax" class="btn-pill btn-outline" target="_blank" rel="noopener">
+        <a href="https://github.com/tiwater/sira" class="btn-pill btn-outline" target="_blank" rel="noopener">
           <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           Code
         </a>
@@ -63,7 +63,7 @@
         </div>
         <p class="caption">
           <strong>MuJoCo 3.3.0 7-DOF Franka Panda PBR Café Workstation</strong> <span class="ev-badge ev-sim">evidence: simulator</span>.
-          TRAX separates perception ownership (e.g., <a href="https://tiwater.github.io/evidencescene/" target="_blank" rel="noopener">EvidenceScene</a>), deterministic AST-sandboxed policy execution with SQLite intent journaling, and host actuation interlocks. Online service executes frozen policies with <code>0</code> online LLM calls; offline evolution performs bounded public-SDK active probing, simulator parameter calibration, multi-hypothesis screening, and zero-actuation <code>recorded_data</code> shadow gating.
+          SIRA separates perception ownership (e.g., <a href="https://tiwater.github.io/evidencescene/" target="_blank" rel="noopener">EvidenceScene</a>), deterministic AST-sandboxed policy execution with SQLite intent journaling, and host actuation interlocks. Online service executes frozen policies with <code>0</code> online LLM calls; offline evolution performs bounded public-SDK active probing, simulator parameter calibration, multi-hypothesis screening, and zero-actuation <code>recorded_data</code> shadow gating.
         </p>
       </div>
     </div>
@@ -82,7 +82,7 @@
           Recent agentic code-as-policies frameworks—including <strong>ASPIRE</strong>, <strong>CaP-X</strong>, <strong>SimEX</strong>, and <strong>RAX</strong>—demonstrate strong program synthesis and iterative repair in single-arm research environments. However, deploying autonomous code policies in commercial robotic cells (espresso brewing, bagel/oven heating, and shared-arm multi-appliance fulfillment) exposes five operational failure modes that research harnesses leave unresolved: non-idempotent appliance restarts, blurred authority between perception and safety interlocks, self-graded LLM repairs, multi-hour onboarding budgets or multi-second online LLM tails, and sequential single-appliance bottlenecks.
         </p>
         <p>
-          <strong>TRAX</strong> (<em>Transactional Robot Action Execution</em>) addresses these constraints with a <strong>pure-Python-stdlib core</strong> that enforces strict three-owner separation (Perception Owner ↔ TRAX Governance ↔ Host Actuation). Online, TRAX runs SHA-256-frozen policies inside a restricted Python AST sandbox backed by an intent-before-dispatch SQLite journal with query-first reconciliation and zero online LLM calls. Offline, TRAX runs task-agnostic public-SDK <em>Active Physical Probing</em> (zero hardcoded physics hints), closed-loop simulator calibration, multi-hypothesis <code>RepairScreener</code> with AST-guided selective subroutine repair, zero-actuation <code>recorded_data</code> shadow gating, decoupled independent acceptance, and contract-drift-aware executable skill toolboxes.
+          <strong>SIRA</strong> (<em>Self-Improvement for Robot Agents</em>) addresses these constraints with a <strong>pure-Python-stdlib core</strong> that enforces strict three-owner separation (Perception Owner ↔ SIRA Governance ↔ Host Actuation). Online, SIRA runs SHA-256-frozen policies inside a restricted Python AST sandbox backed by an intent-before-dispatch SQLite journal with query-first reconciliation and zero online LLM calls. Offline, SIRA runs task-agnostic public-SDK <em>Active Physical Probing</em> (zero hardcoded physics hints), closed-loop simulator calibration, multi-hypothesis <code>RepairScreener</code> with AST-guided selective subroutine repair, zero-actuation <code>recorded_data</code> shadow gating, decoupled independent acceptance, and contract-drift-aware executable skill toolboxes.
         </p>
       </div>
 
@@ -107,18 +107,18 @@
           <div class="value-metric">75.9 orders/hr (+62.5%)</div>
           <h3>Shared-Arm Multi-Appliance Safety</h3>
           <p>
-            On <code>CafeBench v3</code> (Coffee + Bagel/Oven with mid-order crashes and thermal/door interlocks), TRAX Pipelined+Journal hits <code>12/12 (100%)</code> with <code>0</code> duplicate appliance starts and <code>0</code> interlock violations vs. <code>46.7 orders/hr</code> sequential stateless (<code>9/12</code>, 3 duplicates).
+            On <code>CafeBench v3</code> (Coffee + Bagel/Oven with mid-order crashes and thermal/door interlocks), SIRA Pipelined+Journal hits <code>12/12 (100%)</code> with <code>0</code> duplicate appliance starts and <code>0</code> interlock violations vs. <code>46.7 orders/hr</code> sequential stateless (<code>9/12</code>, 3 duplicates).
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Why TRAX -->
+  <!-- Section 2: Why SIRA -->
   <section id="positioning" class="section alt-bg">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Why Real-World Workstations Need TRAX</h2>
+        <h2 class="section-title">Why Real-World Workstations Need SIRA</h2>
         <p class="section-subtitle">Architectural positioning against CaP, CaP-X, ASPIRE, SimEX (arXiv:2609.38982), and RAX (arXiv:2610.22496)</p>
       </div>
 
@@ -191,7 +191,7 @@
               <td>No</td>
             </tr>
             <tr class="highlight-row">
-              <td><strong>TRAX (Ours)</strong></td>
+              <td><strong>SIRA (Ours)</strong></td>
               <td><strong>Strict 3-Owner</strong></td>
               <td><strong>SQLite Query-First</strong></td>
               <td><strong>Indep. Gate + 0-Act</strong></td>
@@ -204,7 +204,7 @@
       </div>
 
       <div class="claim-callout">
-        <strong>Design principle:</strong> While <strong>RAX</strong> scales online exploration and <strong>ESI</strong> combines online frontier-LLM supervision with multi-round target-suite VLA post-training and human task briefs, <strong>TRAX</strong> (<em>Transactional Robot Action Execution</em>) targets zero-retraining, zero-task-brief, <code>O(1)</code>-amortized deployment—absorbing SimEX's simulator calibration and RAX's AST selective subroutine repair while enforcing strict ownership boundaries, crash reconciliation, and zero-online-LLM runtime verifiability.
+        <strong>Design principle:</strong> While <strong>RAX</strong> scales online exploration and <strong>ESI</strong> combines online frontier-LLM supervision with multi-round target-suite VLA post-training and human task briefs, <strong>SIRA</strong> (<em>Self-Improvement for Robot Agents</em>) targets zero-retraining, zero-task-brief, <code>O(1)</code>-amortized deployment—absorbing SimEX's simulator calibration and RAX's AST selective subroutine repair while enforcing strict ownership boundaries, crash reconciliation, and zero-online-LLM runtime verifiability.
       </div>
     </div>
   </section>
@@ -214,11 +214,11 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Architecture &amp; Core Mechanisms</h2>
-        <p class="section-subtitle">Strict separation of perception owner, pure-stdlib TRAX governance core, and host actuation interlocks</p>
+        <p class="section-subtitle">Strict separation of perception owner, pure-stdlib SIRA governance core, and host actuation interlocks</p>
       </div>
 
       <div class="teaser-box" style="margin-bottom:1.25rem;">
-        <img src="assets/figures/trax_architecture.svg" alt="TRAX Ownership-Separated Transactional Architecture Diagram" class="zoomable-fig" style="border:none;" />
+        <img src="assets/figures/sira_architecture.svg" alt="SIRA Ownership-Separated Transactional Architecture Diagram" class="zoomable-fig" style="border:none;" />
       </div>
 
       <div class="abstract-box">
@@ -226,7 +226,7 @@
           <strong>1. Frozen AST Sandbox &amp; SQLite Intent-Before-Dispatch Journal:</strong> Promoted policies are SHA-256-frozen bundles executed in a restricted Python AST interpreter (blocking imports, <code>exec</code>/<code>eval</code>, and leading-underscore access). Every non-idempotent appliance call (<code>start_coffee_machine</code>, <code>start_oven_heat</code>) persists an intent before dispatch and reconciles ambiguous crashes via host <code>query_action_status</code> rather than blindly retrying.
         </p>
         <p>
-          <strong>2. Zero-Leakage Active Physical Probing &amp; Closed-Loop Calibration:</strong> Automated tests enforce zero task-specific physics constants in prompts. When failures occur, TRAX runs a budget-capped (<code>+1</code> sim reset) diagnostic probe strictly over public host SDKs to measure empirical grasp offsets or articulation compliance, and runs bounded simulator calibration when target failures do not reproduce in nominal simulation.
+          <strong>2. Zero-Leakage Active Physical Probing &amp; Closed-Loop Calibration:</strong> Automated tests enforce zero task-specific physics constants in prompts. When failures occur, SIRA runs a budget-capped (<code>+1</code> sim reset) diagnostic probe strictly over public host SDKs to measure empirical grasp offsets or articulation compliance, and runs bounded simulator calibration when target failures do not reproduce in nominal simulation.
         </p>
         <p>
           <strong>3. Multi-Hypothesis <code>RepairScreener</code> &amp; AST Selective Subroutine Repair:</strong> Candidate repairs are AST-preflighted, localized to failing policy subroutines via <code>analyze_policy_subroutines</code>, tracked with negative-attempt memory and adaptive stagnation escape, screened against accumulated <code>RegressionSuite</code> banks, and gated by zero-actuation <code>recorded_data</code> shadow replay plus decoupled independent acceptance.
@@ -236,14 +236,14 @@
         </p>
       </div>
 
-<pre class="code-snippet">git clone https://github.com/tiwater/trax.git &amp;&amp; cd trax
+<pre class="code-snippet">git clone https://github.com/tiwater/sira.git &amp;&amp; cd sira
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev,mujoco,robosuite]"
 make test           # Run full unit &amp; regression test suite
 make check-stdlib   # Verify zero third-party imports in src/trax/ core
 make check-arch     # Verify embodiment-agnostic core &amp; one-way UI boundary
 make demo           # Software fixture crash/lost-receipt reconciliation demo
 make reproduce      # Verify receipt SHA-256s &amp; replay frozen policies live in MuJoCo (0 LLM calls)
-make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile trax.pdf</pre>
+make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile sira.pdf</pre>
     </div>
   </section>
 
@@ -266,14 +266,14 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
       <div class="teaser-box" style="margin-bottom:1.15rem;">
         <img src="assets/figures/robosuite_combo_comparison.svg" alt="Zero-Leakage Robosuite v4 and CafeBench v3 Combo Benchmarks" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 2:</strong> (a) Zero-leakage <strong>Robosuite v4</strong> (4 tasks, 480 rollouts): TRAX ranks <strong>#1 overall (72/80, 90.0%)</strong> and #1 on every task with <code>0</code> online LLM calls and <code>23×</code> lower p95 latency than online-regenerating CaP-X (<code>67/80</code>). (b) <strong>CafeBench v3</strong> shared-arm Coffee+Bagel/Oven concurrent operations: <code>12/12</code>, <code>0</code> duplicates, <code>0</code> interlock violations, and <code>+62.5%</code> throughput.
+          <strong>Figure 2:</strong> (a) Zero-leakage <strong>Robosuite v4</strong> (4 tasks, 480 rollouts): SIRA ranks <strong>#1 overall (72/80, 90.0%)</strong> and #1 on every task with <code>0</code> online LLM calls and <code>23×</code> lower p95 latency than online-regenerating CaP-X (<code>67/80</code>). (b) <strong>CafeBench v3</strong> shared-arm Coffee+Bagel/Oven concurrent operations: <code>12/12</code>, <code>0</code> duplicates, <code>0</code> interlock violations, and <code>+62.5%</code> throughput.
         </p>
       </div>
 
       <div class="teaser-box" style="margin-bottom:1.5rem;">
         <img src="assets/figures/libero_m1_comparison.svg" alt="Official LIBERO-Spatial 10/10 and Zero-Tuning Blind LIBERO-Object 10/10 Benchmarks" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 3:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls). (a) <strong>LIBERO-Spatial 10/10</strong>: TRAX achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Pre-registered, zero-tuning blind <strong>LIBERO-Object 10/10</strong> (frozen commit <code>108648a</code>): TRAX reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
+          <strong>Figure 3:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls). (a) <strong>LIBERO-Spatial 10/10</strong>: SIRA achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Pre-registered, zero-tuning blind <strong>LIBERO-Object 10/10</strong> (frozen commit <code>108648a</code>): SIRA reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
         </p>
       </div>
 
@@ -291,12 +291,12 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
                 <th>Dup / False Act</th>
                 <th>Dev LLM / Resets</th>
                 <th>Dev Wall (s)</th>
-                <th>McNemar p vs. TRAX</th>
+                <th>McNemar p vs. SIRA</th>
               </tr>
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <td><strong>TRAX (RepairScreener + RegressionSuite + Journal)</strong></td>
+                <td><strong>SIRA (RepairScreener + RegressionSuite + Journal)</strong></td>
                 <td><strong>30/30 (100.0%)</strong></td>
                 <td>[88.7%, 100.0%]</td>
                 <td><strong>26/26 · 4/4</strong></td>
@@ -364,12 +364,12 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
                 <th>Target Trials / Cal</th>
                 <th>LLM Calls</th>
                 <th>Run 1 (Preserved)</th>
-                <th>McNemar p vs. TRAX</th>
+                <th>McNemar p vs. SIRA</th>
               </tr>
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <td><strong>TRAX (Calibrated Sim + Screener + Shadow + Journal)</strong></td>
+                <td><strong>SIRA (Calibrated Sim + Screener + Shadow + Journal)</strong></td>
                 <td><strong>19/20 (95.0%)</strong></td>
                 <td>[76.4%, 99.1%]</td>
                 <td><strong>15/16 · 4/4</strong></td>
@@ -412,7 +412,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
           </table>
         </div>
         <p class="caption">
-          <strong>Honest iteration log:</strong> Run 1 exposed missing AST sandbox rules and failed step traces in <code>RepairScreener.build_hypothesis_repair_prompt()</code> plus missing AST preflight validation. Fixing both lifted TRAX from <code>8/20</code> to <code>19/20 (95.0%)</code>; Run 1 artifacts remain archived.
+          <strong>Honest iteration log:</strong> Run 1 exposed missing AST sandbox rules and failed step traces in <code>RepairScreener.build_hypothesis_repair_prompt()</code> plus missing AST preflight validation. Fixing both lifted SIRA from <code>8/20</code> to <code>19/20 (95.0%)</code>; Run 1 artifacts remain archived.
         </p>
       </div>
 
@@ -433,7 +433,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <td><strong>TRAX Pipelined + Dual-Appliance Journal</strong></td>
+                <td><strong>SIRA Pipelined + Dual-Appliance Journal</strong></td>
                 <td><strong>12/12 (100.0%)</strong></td>
                 <td><strong>0</strong></td>
                 <td><strong>0</strong></td>
@@ -475,12 +475,12 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
                 <th>Dev LLM / Resets</th>
                 <th>Eval LLM</th>
                 <th>P95 Wall (s)</th>
-                <th>McNemar p vs. TRAX</th>
+                <th>McNemar p vs. SIRA</th>
               </tr>
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <td><strong>TRAX (ActiveProbe + SubroutineRepair + Skills)</strong></td>
+                <td><strong>SIRA (ActiveProbe + SubroutineRepair + Skills)</strong></td>
                 <td><strong>72/80 (90.0%)</strong></td>
                 <td><strong>72/80 (90.0%)</strong></td>
                 <td><strong>20 / 20 / 17 / 15</strong></td>
@@ -553,7 +553,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
           </table>
         </div>
         <p class="caption">
-          <strong>Zero-leakage guarantee:</strong> Zero task-specific physics hints exist anywhere in prompts or attribution code (enforced by <code>test_zero_task_hint_leakage</code>). TRAX ranks <strong>#1 overall and #1 on every individual task</strong> with the lowest dev budget (<code>13</code> LLM calls, <code>67</code> resets) and <code>23×</code> lower p95 latency than online-regenerating CaP-X.
+          <strong>Zero-leakage guarantee:</strong> Zero task-specific physics hints exist anywhere in prompts or attribution code (enforced by <code>test_zero_task_hint_leakage</code>). SIRA ranks <strong>#1 overall and #1 on every individual task</strong> with the lowest dev budget (<code>13</code> LLM calls, <code>67</code> resets) and <code>23×</code> lower p95 latency than online-regenerating CaP-X.
         </p>
       </div>
 
@@ -575,7 +575,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <td><strong>TRAX (ActiveProbe + SubroutineRepair + Skills)</strong></td>
+                <td><strong>SIRA (ActiveProbe + SubroutineRepair + Skills)</strong></td>
                 <td><strong>97/100 (97.0%)</strong></td>
                 <td><strong>21 / 115</strong></td>
                 <td>reference</td>
@@ -634,7 +634,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
         <p class="caption">
           <sup>&dagger;</sup> Local matched-contract adaptation (<code>protocol_adapted_from_rax_2610_22496</code>) combining <code>PROGRESS/TIPS</code> memory, AST subroutine preservation, and a cross-task skill library under identical <code>host_state_api</code> + <code>gpt-6-astra</code> + <code>&le;5</code> dev calls.
           <sup>&ddagger;</sup> Unmatched literature reference (raw <code>256&times;256</code> RGB-D + 3 goal images, Claude Opus 5.5, <code>&le;20</code> interactive episodes/task).
-          <strong>Anti-overfitting audit:</strong> <code>LIBERO-Object</code> was run once on frozen commit <code>108648a</code> with zero tuning; across all 3 external suites (<code>24</code> tasks, <code>280</code> held-out rollouts/method), TRAX totals <strong>257/280 (91.8%)</strong> with <strong>0 collapsed tasks</strong> vs. ASPIRE <code>228/280 (81.4%)</code>.
+          <strong>Anti-overfitting audit:</strong> <code>LIBERO-Object</code> was run once on frozen commit <code>108648a</code> with zero tuning; across all 3 external suites (<code>24</code> tasks, <code>280</code> held-out rollouts/method), SIRA totals <strong>257/280 (91.8%)</strong> with <strong>0 collapsed tasks</strong> vs. ASPIRE <code>228/280 (81.4%)</code>.
         </p>
       </div>
     </div>
@@ -693,24 +693,24 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
       </div>
 
       <div class="figure-card" style="max-width:880px;margin:0 auto 1.5rem;">
-        <h4>TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics</h4>
+        <h4>SIRA: Verifier-Guided Self-Improvement for Robot Agents</h4>
         <p class="caption" style="margin-bottom:0.85rem;">
           Preprint presenting the three-owner commercial workstation decomposition, restricted AST sandbox, intent-before-dispatch SQLite command journal, zero-leakage public-SDK active physical probing, closed-loop simulator calibration, AST selective subroutine repair, contract-drift-aware executable skill toolboxes, and five reproducible benchmark tracks.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
-          <a href="assets/papers/trax.pdf" class="btn-pill btn-dark" target="_blank" rel="noopener">Download Paper (PDF)</a>
-          <a href="https://github.com/tiwater/trax/tree/main/experiments" class="btn-pill btn-outline" target="_blank" rel="noopener">Archived JSON Receipts</a>
+          <a href="assets/papers/sira.pdf" class="btn-pill btn-dark" target="_blank" rel="noopener">Download Paper (PDF)</a>
+          <a href="https://github.com/tiwater/sira/tree/main/experiments" class="btn-pill btn-outline" target="_blank" rel="noopener">Archived JSON Receipts</a>
         </div>
       </div>
 
       <div id="citation" class="bibtex-wrapper">
         <button class="copy-btn" id="copy-bibtex-btn" onclick="copyBibtex()">Copy BibTeX</button>
-<pre id="bibtex-code">@article{tiwater2026trax,
-  title   = {{TRAX}: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics},
+<pre id="bibtex-code">@article{tiwater2026sira,
+  title   = {{SIRA}: Verifier-Guided Self-Improvement for Robot Agents},
   author  = {{Tiwater}},
   journal = {arXiv preprint},
   year    = {2026},
-  url     = {https://tiwater.github.io/trax/}
+  url     = {https://tiwater.github.io/sira/}
 }</pre>
       </div>
     </div>
@@ -726,7 +726,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile t
   <footer class="footer">
     <div class="container">
       <p>
-        <strong>TRAX</strong> · <a href="mailto:research@tiwater.com">research@tiwater.com</a> · <a href="https://github.com/tiwater/trax" target="_blank" rel="noopener">Code</a> · <a href="assets/papers/trax.pdf" target="_blank" rel="noopener">Paper</a> · <a href="#benchmarks">Benchmarks</a> · Apache-2.0 License
+        <strong>SIRA</strong> · <a href="mailto:research@tiwater.com">research@tiwater.com</a> · <a href="https://github.com/tiwater/sira" target="_blank" rel="noopener">Code</a> · <a href="assets/papers/sira.pdf" target="_blank" rel="noopener">Paper</a> · <a href="#benchmarks">Benchmarks</a> · Apache-2.0 License
       </p>
     </div>
   </footer>

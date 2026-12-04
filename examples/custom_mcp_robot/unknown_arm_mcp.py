@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Minimal standalone external MCP robot backend for an unknown custom robot model.
 
-Demonstrates how ANY new/unknown robot (C++, Rust, ROS 2, or Python) plugs into TRAX
-out-of-process over persistent stdio JSON-RPC 2.0 with ZERO changes to TRAX core.
+Demonstrates how ANY new/unknown robot (C++, Rust, ROS 2, or Python) plugs into SIRA
+out-of-process over persistent stdio JSON-RPC 2.0 with ZERO changes to SIRA core.
 
-Run directly via TRAX:
+Run directly via SIRA:
     python examples/custom_mcp_robot/unknown_arm_mcp.py
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from trax.mcp_protocol import MCPResourceSpec, MCPServer, MCPToolSpec
 
 
 def build_unknown_gantry_server() -> MCPServer:
-    """Create a stateful custom 2-axis gantry robot never mentioned in TRAX core."""
+    """Create a stateful custom 2-axis gantry robot never mentioned in SIRA core."""
     state: dict[str, Any] = {
         "x_mm": 0.0,
         "y_mm": 0.0,

@@ -1,4 +1,4 @@
-"""Tests for the TRAX Closed-Loop Evolution Lab backend (Explore -> Synthesize -> Execute -> Iterate)."""
+"""Tests for the SIRA Closed-Loop Evolution Lab backend (Explore -> Synthesize -> Execute -> Iterate)."""
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,10 +1,10 @@
 """Host-independent driver protocol and pluggable drivers (fixture & generic HTTP edge).
 
-TRAX's benchmark engine, interactive Studio, development loop, and acceptance gates
+SIRA's benchmark engine, interactive Studio, development loop, and acceptance gates
 depend only on ``SceneHostDriver`` — never on any specific host repository or
 hardcoded robot service. External robotics stacks plug in via ``HttpEdgeHostDriver``
 (configured purely through ``SceneConfig``), while ``FixtureHostDriver`` lets anyone
-run TRAX's benchmark and interactive Studio standalone with zero external services.
+run SIRA's benchmark and interactive Studio standalone with zero external services.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from .journal import Journal
 
 
 class SceneHostDriver(Protocol):
-    """Generic host contract consumed by TRAX orchestration, benchmark, and Studio."""
+    """Generic host contract consumed by SIRA orchestration, benchmark, and Studio."""
 
     driver_name: str
     evidence_source: str
@@ -356,7 +356,7 @@ class FixtureHostDriver:
   <rect x="430" y="55" width="130" height="54" rx="8" fill="#450a0a" stroke="#ef4444" stroke-dasharray="4 3"/>
   <text x="495" y="86" fill="#fca5a5" font-size="11" text-anchor="middle">STEAM NO-GO ZONE</text>
   {''.join(cups_svg)}
-  <text x="52" y="54" fill="#94a3b8" font-size="12">TRAX Standalone Fixture Bench (evidence_source=fixture, NOT simulator/robot)</text>
+  <text x="52" y="54" fill="#94a3b8" font-size="12">SIRA Standalone Fixture Bench (evidence_source=fixture, NOT simulator/robot)</text>
   <text x="52" y="316" fill="#cbd5e1" font-size="11">preset={self._state['preset']} | machine={self._state['machine_status']} | filled={self._state['cup_filled']}</text>
 </svg>"""
         return svg.encode("utf-8"), "image/svg+xml"
@@ -1205,6 +1205,6 @@ def create_host_driver(driver_type: str, config: SceneConfig) -> SceneHostDriver
     if driver_type in _DRIVER_REGISTRY:
         return _DRIVER_REGISTRY[driver_type](config)
     raise ValueError(
-        f"Unknown TRAX host driver: {driver_type!r}. "
+        f"Unknown SIRA host driver: {driver_type!r}. "
         f"Available drivers: {', '.join(list_host_drivers())}"
     )

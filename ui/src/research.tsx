@@ -559,7 +559,7 @@ export function Governance() {
                   {Object.entries({
                     "Execution authority": discovered.execution_authority,
                     "Perception owner": discovered.perception_owner,
-                    "Policy governance": "TRAX AST + SQLite WAL",
+                    "Policy governance": "SIRA AST + SQLite WAL",
                     "MCP tools SHA-256": mcpSafety?.tools_sha256.slice(0, 16) || discovered.sdk_contract_sha256?.slice(0, 16),
                   }).map(([label, value]) => (
                     <div key={label}>
@@ -1606,7 +1606,7 @@ interface ArchiveSummary {
 
 function isTraxMethod(id: string, row: ArchiveMethod) {
   const key = `${id} ${row.label || ""}`.toLowerCase()
-  return id === "craft_full" || key.includes("trax") || key.includes("craft full")
+  return id === "craft_full" || (key.includes("trax") || key.includes("sira")) || key.includes("craft full")
 }
 
 function ArchiveSummaries() {
@@ -1688,7 +1688,7 @@ function ArchiveSummaries() {
                   return (
                     <tr key={id} className={`border-t align-top ${ours ? "bg-primary/5" : ""}`}>
                       <th scope="row" className={`px-2 py-1.5 ${ours ? "font-semibold text-foreground" : "font-medium"}`}>
-                        {row.label || id}
+                        {(row.label || id).replace(/\b(?:TRAX|CRAFT)\b/g, "SIRA")}
                       </th>
                       <td className={`px-2 py-1.5 font-mono ${ours ? "font-semibold text-foreground" : ""}`}>
                         {scoreLabel({ ...row, total: row.total ?? row.total_trials })}
@@ -1715,20 +1715,20 @@ function ArchiveSummaries() {
 
 const comparisonEvidence = [
   ["LIBERO-Spatial and Robosuite v4", "Development episodes on the same tasks, followed by held-out initial states.", "Task-specific development"],
-  ["Blind LIBERO-Object", "Framework frozen before the suite. TRAX used 33 development model calls and 171 simulator resets on its ten tasks.", "Task-specific development"],
+  ["Blind LIBERO-Object", "Framework frozen before the suite. SIRA used 33 development model calls and 171 simulator resets on its ten tasks.", "Task-specific development"],
   ["CafeBench and Sim2Sim", "Known workflows used for repair, regression testing or target calibration.", "Known workflows"],
-  ["RoboDojo Sweep vs ESI", "The TRAX pilot used a Sweep-trained ACT checkpoint on published layouts.", "Task-trained checkpoint"],
-  ["Local RAX-Protocol adaptation", "The adapted protocol and TRAX used host state and task-specific development on LIBERO-Object.", "Local adaptation on known tasks"],
-  ["Published RAX results vs TRAX", "Different observation interfaces and evaluation budgets. No shared sealed task set.", "Unmatched conditions"],
+  ["RoboDojo Sweep vs ESI", "The SIRA pilot used a Sweep-trained ACT checkpoint on published layouts.", "Task-trained checkpoint"],
+  ["Local RAX-Protocol adaptation", "The adapted protocol and SIRA used host state and task-specific development on LIBERO-Object.", "Local adaptation on known tasks"],
+  ["Published RAX results vs SIRA", "Different observation interfaces and evaluation budgets. No shared sealed task set.", "Unmatched conditions"],
 ]
 
 function UnseenTaskComparison() {
   return <div className="space-y-4 py-2">
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm tabular-nums">
-        <caption className="pb-2 text-left font-medium">TRAX and RAX · unseen task families in simulation</caption>
+        <caption className="pb-2 text-left font-medium">SIRA and RAX · unseen task families in simulation</caption>
         <thead><tr className="text-xs text-muted-foreground">
-          {["Measure", "TRAX replay", "TRAX + recovery", "RAX"].map(label =>
+          {["Measure", "SIRA replay", "SIRA + recovery", "RAX"].map(label =>
             <th key={label} scope="col" className="px-2 py-1.5">{label}</th>)}
         </tr></thead>
         <tbody>
@@ -1766,7 +1766,7 @@ function UnseenTaskComparison() {
       <ol className="ml-5 max-w-prose list-decimal space-y-2 py-2 text-sm text-muted-foreground">
         <li>An independent evaluator holds back entire task families and their variants. Freeze the model, prompts, skills, recovery policy and budgets before revealing the instructions. Record training and demonstration provenance for each entry.</li>
         <li>Give every method the same cases, initial states, observations, actions, scorer and wall-clock limit. Permit online correction within the declared budget. Reset learned state between episodes. Keep all assigned outcomes.</li>
-        <li>Compare paired outcomes by family, with uncertainty intervals. For the two TRAX arms, count both failed replays recovered and successful replays lost. Report physical trials separately.</li>
+        <li>Compare paired outcomes by family, with uncertainty intervals. For the two SIRA arms, count both failed replays recovered and successful replays lost. Report physical trials separately.</li>
         <li>Retire revealed cases to regression testing. Use fresh private families to evaluate any subsequent change.</li>
       </ol>
     </details>

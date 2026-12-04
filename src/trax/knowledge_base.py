@@ -1,6 +1,6 @@
 """Git-versioned Executable Knowledge Base (`workspace/knowledge/`) and Audit Trace Store (`workspace/traces/`).
 
-Pure Python stdlib (zero external dependencies). Implements TRAX's governed four-zone workspace:
+Pure Python stdlib (zero external dependencies). Implements SIRA's governed four-zone workspace:
   1. `knowledge/`   — Independent Git repository for versioned robot knowledge:
                       * `FACTS.md`      (Runtime-owned objective physical & MCP facts; LLM read-only)
                       * `FORBIDDEN.md`  (4-Layer attribution negative constraints; deduplicated)
@@ -133,15 +133,15 @@ class ExecutableKnowledgeBase:
                 if init.returncode != 0:
                     self._git("init")
                     self._git("checkout", "-B", "main")
-                self._git("config", "user.name", "TRAX Runtime")
-                self._git("config", "user.email", "trax-runtime@tiwater.local")
+                self._git("config", "user.name", "SIRA Runtime")
+                self._git("config", "user.email", "sira-runtime@tiwater.local")
                 self._git("config", "commit.gpgsign", "false")
                 for sub in ("probes", "policies", "skills"):
                     (self.repo_dir / sub).mkdir(parents=True, exist_ok=True)
                 self._write_facts_md()
                 self._write_forbidden_md()
                 (self.repo_dir / "README.md").write_text(
-                    "# TRAX Executable Knowledge Base\n\n"
+                    "# SIRA Executable Knowledge Base\n\n"
                     "- `FACTS.md`: Runtime-owned objective physical & MCP contract invariants (LLM read-only).\n"
                     "- `FORBIDDEN.md`: 4-Layer attribution deduplicated negative constraints.\n"
                     "- `probes/`: Executed diagnostic exploration scripts.\n"
@@ -150,7 +150,7 @@ class ExecutableKnowledgeBase:
                     encoding="utf-8",
                 )
                 self._git("add", "-A")
-                self._git("commit", "-m", "chore(kb): initialize TRAX executable knowledge base")
+                self._git("commit", "-m", "chore(kb): initialize SIRA executable knowledge base")
             else:
                 br = self._git("rev-parse", "--abbrev-ref", "HEAD", check=False)
                 if br.returncode == 0 and br.stdout.strip():
@@ -170,7 +170,7 @@ class ExecutableKnowledgeBase:
 
     def _write_facts_md(self) -> None:
         lines = [
-            "# TRAX Verified Physical & Interface Facts (`FACTS.md`)",
+            "# SIRA Verified Physical & Interface Facts (`FACTS.md`)",
             "",
             "> **Ownership:** Runtime-written exclusively from live MCP telemetry and backend safeguards (read-only to LLM).",
             f"> **Updated:** {_utc_iso()}",
@@ -199,9 +199,9 @@ class ExecutableKnowledgeBase:
 
     def _write_forbidden_md(self) -> None:
         lines = [
-            "# TRAX Negative Constraints & Failure Boundaries (`FORBIDDEN.md`)",
+            "# SIRA Negative Constraints & Failure Boundaries (`FORBIDDEN.md`)",
             "",
-            "> **Ownership:** Written exclusively by TRAX 4-Layer Attribution (deduplicated by failure class).",
+            "> **Ownership:** Written exclusively by SIRA 4-Layer Attribution (deduplicated by failure class).",
             f"> **Updated:** {_utc_iso()}",
             "",
         ]

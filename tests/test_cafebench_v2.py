@@ -143,7 +143,7 @@ def test_cafebench_v2_disjoint_split_and_journal_crash_advantage_on_mujoco(tmp_p
             max_dev_llm_calls=2,
         )
         summ = report["summary_by_method"]
-        # Even given the exact same robust policy, TRAX's SQLite Journal survives all 7 mid-brew crashes
+        # Even given the exact same robust policy, SIRA's SQLite Journal survives all 7 mid-brew crashes
         # with 0 duplicate brews (30/30 = 100%), while stateless baselines duplicate brew on crashes (23/30 = 76.7%, p=0.0156)
         assert summ["craft_full"]["passed"] == 30
         assert summ["craft_full"]["duplicate_non_idempotent_count"] == 0

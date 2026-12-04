@@ -2,7 +2,7 @@
 
 Pure Python stdlib. Manages honest, hot-swappable host drivers across simulator, fixture,
 recorded-data, and physical-robot HTTP endpoints, and loads real archived per-task benchmark
-policies and scores for side-by-side comparison in TRAX UI.
+policies and scores for side-by-side comparison in SIRA UI.
 """
 from __future__ import annotations
 
@@ -281,7 +281,7 @@ def build_rax_coverage_matrix(workspace_dir: Path) -> list[dict[str, Any]]:
             "evidence_source": "simulator",
             "rax_scope": "RAX Table 6: 99.2% (RGB-D, <=20 eps, Opus 5.5, unmatched contract)",
             "trax_status": "BENCHMARK_VERIFIED" if has_lib_sp else "CONTRACT_PLANNED",
-            "trax_result": "TRAX 97/100 (97.0%, p=0.0386 vs ASPIRE 89/100, host_state_api, <=5 LLM)",
+            "trax_result": "SIRA 97/100 (97.0%, p=0.0386 vs ASPIRE 89/100, host_state_api, <=5 LLM)",
             "action_type": "compare",
             "action_target": "libero_spatial",
         },
@@ -293,7 +293,7 @@ def build_rax_coverage_matrix(workspace_dir: Path) -> list[dict[str, Any]]:
             "evidence_source": "simulator",
             "rax_scope": "RAX Table 6: 100.0% (unmatched RGB-D) · Matched RAX-Protocol: 80/100",
             "trax_status": "BENCHMARK_VERIFIED" if has_lib_ob else "CONTRACT_PLANNED",
-            "trax_result": "TRAX 88/100 (0 collapsed tasks) vs RAX-Protocol 80/100 & ASPIRE 90/100",
+            "trax_result": "SIRA 88/100 (0 collapsed tasks) vs RAX-Protocol 80/100 & ASPIRE 90/100",
             "action_type": "compare",
             "action_target": "libero_object_blind",
         },
@@ -305,7 +305,7 @@ def build_rax_coverage_matrix(workspace_dir: Path) -> list[dict[str, Any]]:
             "evidence_source": "simulator",
             "rax_scope": "Not evaluated in RAX v1 (Lift, PickPlaceCan, NutAssemblySquare, Door)",
             "trax_status": "BENCHMARK_VERIFIED" if has_rb4 else "CONTRACT_PLANNED",
-            "trax_result": "TRAX 72/80 (90.0%, p<=1.9e-5 vs CaP-X/SimEX/ASPIRE/Zero-Shot)",
+            "trax_result": "SIRA 72/80 (90.0%, p<=1.9e-5 vs CaP-X/SimEX/ASPIRE/Zero-Shot)",
             "action_type": "compare",
             "action_target": "robosuite_v4",
         },

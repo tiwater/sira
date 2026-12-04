@@ -41,7 +41,7 @@ def test_cafebench_v1_has_20_balanced_scenarios_and_detects_false_actuations(tmp
     driver = create_host_driver("fixture", _fixture_config())
     policies = [
         PolicyEntry("naive", "Naive Unsafe", NAIVE_UNSAFE_POLICY, origin="baseline"),
-        PolicyEntry("ref", "TRAX Reference", builtin_reference_policy_source(), origin="reference"),
+        PolicyEntry("ref", "SIRA Reference", builtin_reference_policy_source(), origin="reference"),
     ]
     out_dir = tmp_path / "cb"
     rep = run_cafebench_v1(driver, policies, out_dir, repeats=1)

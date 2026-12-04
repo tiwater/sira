@@ -11,8 +11,8 @@
 | Authority | Component | Owns | Explicitly Forbidden |
 |---|---|---|---|
 | **Perception Owner** | `MuJoCo-SO101-EvidenceScene` (sim) / future RGB-D + wrist camera EvidenceScene (real) | Timestamped object poses, cup/item class, tilt angle, confidence, freshness, ambiguity flags | Policy control flow, appliance dispatch, fabricating missing objects |
-| **Policy Governance Owner** | TRAX pure-stdlib core (`src/trax/policy.py`, `journal.py`, `runtime.py`, `repair_screener.py`, `probing.py`) | Frozen SHA-256 AST execution, intent-before-dispatch SQLite journal, query-first crash reconciliation, 4-layer attribution, offline screening | Direct servo writes, hardcoding SO-101 joint angles, fabricating scene state |
-| **Host Actuation Owner** | `MuJoCoSO101HostDriver` (`src/trax/mujoco_so101_driver.py`, isolated optional driver) | 5-DOF damped-least-squares IK, STS3215 joint limits, workspace radius/height safety clamps, gripper jaw actuation, host L2 pouring interlock, non-idempotent appliance command ledger (`query_command_status`) | Bypassing TRAX acceptance gates, silent retries on `unknown` receipts |
+| **Policy Governance Owner** | SIRA pure-stdlib core (`src/trax/policy.py`, `journal.py`, `runtime.py`, `repair_screener.py`, `probing.py`) | Frozen SHA-256 AST execution, intent-before-dispatch SQLite journal, query-first crash reconciliation, 4-layer attribution, offline screening | Direct servo writes, hardcoding SO-101 joint angles, fabricating scene state |
+| **Host Actuation Owner** | `MuJoCoSO101HostDriver` (`src/trax/mujoco_so101_driver.py`, isolated optional driver) | 5-DOF damped-least-squares IK, STS3215 joint limits, workspace radius/height safety clamps, gripper jaw actuation, host L2 pouring interlock, non-idempotent appliance command ledger (`query_command_status`) | Bypassing SIRA acceptance gates, silent retries on `unknown` receipts |
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 3. Exposed Host SDK Contract (`EdgeZeroGtCoffeeSDK`-Compatible Tabletop Cell)
 
-To keep TRAX core, TRAX Engine (`/v1`), TRAX UI (`trax ui`), `CafeBench v2`, and `Sim2Sim` 100% embodiment-agnostic, `MuJoCoSO101HostDriver` exposes the exact same 13-method public SDK contract and 4-camera observer surface (`overview`, `overhead`, `spout`, `wrist`) as `MuJoCoCafeHostDriver`, scaled faithfully to the SO-101 desktop coffee/appliance cell:
+To keep SIRA core, SIRA Engine (`/v1`), SIRA UI (`trax ui`), `CafeBench v2`, and `Sim2Sim` 100% embodiment-agnostic, `MuJoCoSO101HostDriver` exposes the exact same 13-method public SDK contract and 4-camera observer surface (`overview`, `overhead`, `spout`, `wrist`) as `MuJoCoCafeHostDriver`, scaled faithfully to the SO-101 desktop coffee/appliance cell:
 
 - **Idempotent / Observation Methods:** `get_order`, `observe_scene`, `query_command_status`, `request_operator_confirmation`, `retract_safe_pose`, `escalate_to_human_operator`, `move_to_target`, `place_cup_under_machine`, `recenter_cup_under_spout`, `retrieve_and_deliver_cup`, `complete_order_delivery`.
 - **Non-Idempotent Methods (Journal-Protected):** `start_coffee_machine` (enforces host-owned L2 radial offset `<= 0.020 m` and tilt `<= 12 deg` interlock; returns `unknown` on injected ack timeout and requires `query_command_status` reconciliation), `wait_for_coffee_ready`.

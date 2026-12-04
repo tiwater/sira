@@ -2,7 +2,7 @@
 
 Pure Python stdlib (zero third-party dependencies). Implements strict dependency inversion:
 - Unknown/external/physical robots plug in out-of-process via MCP (`--mcp-url` or `--mcp-stdio`)
-  with zero Python code changes in TRAX core.
+  with zero Python code changes in SIRA core.
 - Built-in and third-party Python backends register via standard Python entry points
   (`group="trax.backends"`) and register their own MCP tools, resources, and URDF assets
   through ``register_mcp(server, lock)``.

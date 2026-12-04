@@ -460,7 +460,7 @@ def create_evidencescene_server(
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="python -m trax.evidencescene_server",
-        description="Expose the embedded EvidenceScene SDK over the TRAX HTTP API",
+        description="Expose the embedded EvidenceScene SDK over the SIRA HTTP API",
     )
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8895, help="Bind port (default 8895)")

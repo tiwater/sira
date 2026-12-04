@@ -1,4 +1,4 @@
-"""Tests for TRAX Git-versioned Executable Knowledge Base, contract-drift invalidation, and rollback."""
+"""Tests for SIRA Git-versioned Executable Knowledge Base, contract-drift invalidation, and rollback."""
 from __future__ import annotations
 
 from pathlib import Path

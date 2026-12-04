@@ -23,6 +23,6 @@ else {
     {path:"diagnostics", lazy:researchRoute("Diagnostics")}, {path:"mcp", lazy:researchRoute("Mcp")},
     {path:"benchmarks", lazy:researchRoute("Benchmarks")}, {path:"governance", lazy:researchRoute("Governance")},
     {path:"skills/:id", Component:Skills}, {path:"knowledge", Component:Knowledge},
-  ]}], {basename:"/trax"})
+  ]}], {basename:"/sira"})
   createRoot(document.getElementById("root")!).render(<RouterProvider router={router}/>)
 }

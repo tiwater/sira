@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use TRAX in your research, please cite this software and preprint."
+message: "If you use SIRA in your research, please cite this software and preprint."
 type: software
-title: "TRAX: Transactional, Crash-Recoverable, and Ownership-Separated Code Policies for Real-World Robotics"
+title: "SIRA: Verifier-Guided Self-Improvement for Robot Agents"
 authors:
   - name: "Tiwater"
 version: 0.3.0
 date-released: 2026-11-24
-url: "https://tiwater.github.io/trax/"
-repository-code: "https://github.com/tiwater/trax"
+url: "https://tiwater.github.io/sira/"
+repository-code: "https://github.com/tiwater/sira"
 license: Apache-2.0

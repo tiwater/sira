@@ -2,7 +2,7 @@
 
 Operates strictly through ``SceneHostDriver`` so the exact same benchmark suite can
 run offline against ``FixtureHostDriver`` or live against any compatible HTTP
-simulator/robot host without coupling TRAX core to a specific host repository.
+simulator/robot host without coupling SIRA core to a specific host repository.
 """
 from __future__ import annotations
 
@@ -146,7 +146,7 @@ def default_coffee_benchmark_suite() -> tuple[BenchmarkScenario, ...]:
 
 
 def builtin_reference_policy_source() -> str:
-    """Clean standalone TRAX reference policy for baseline comparison (no external imports)."""
+    """Clean standalone SIRA reference policy for baseline comparison (no external imports)."""
     return '''def run_policy(sdk, params):
     order_id = params.get("order_id") or "A042"
     target_slot = params.get("target_slot") or "$SLOT_PICKUP_1"
@@ -360,7 +360,7 @@ def render_benchmark_html(report: Mapping[str, Any]) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>TRAX Paired Benchmark Report</title>
+<title>SIRA Paired Benchmark Report</title>
 <style>
   body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 28px; }}
   .wrap {{ max-width: 1120px; margin: 0 auto; }}
@@ -382,7 +382,7 @@ def render_benchmark_html(report: Mapping[str, Any]) -> str:
 <body>
 <div class="wrap">
   <div class="banner">
-    <h1>TRAX Paired Benchmark Report</h1>
+    <h1>SIRA Paired Benchmark Report</h1>
     <div>
       <span class="badge">driver={driver}</span>
       <span class="badge">evidence_source={scope}</span>

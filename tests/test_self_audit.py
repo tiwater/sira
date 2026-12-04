@@ -1,4 +1,4 @@
-"""Tests for TRAX execution profiler, dual-gate Pareto evaluator, and self-audit ledger."""
+"""Tests for SIRA execution profiler, dual-gate Pareto evaluator, and self-audit ledger."""
 from __future__ import annotations
 
 import json

@@ -1,13 +1,13 @@
 """Governed Human-in-the-Loop (HITL) takeover, handback, and correction distillation.
 
-Preserves TRAX's three-owner separation during live execution interventions:
+Preserves SIRA's three-owner separation during live execution interventions:
 1. Perception Owner owns observed entities, appearances, and scene revisions (`step_seq`);
    operator clicks highlight observed entities without fabricating hidden scene truth.
 2. Host Actuation Owner owns exclusive control arbitration (`control_owner` in
    `{"policy", "operator"}`), physical stop/hold confirmation (`request_takeover`),
    bounded target pick / manual teleop primitives, and `return_control` receipt checks.
    Local cancellation or thread suspension alone never claims the robot has stopped.
-3. TRAX Governance owns pre-dispatch pause gates, SQLite WAL intent journaling across
+3. SIRA Governance owns pre-dispatch pause gates, SQLite WAL intent journaling across
    policy and operator actions, atomic `CorrectionRecord` capture, three-way semantic
    disposition (`skill_defect`, `order_override`, `clarification_needed`), and zero-
    intervention regression gating (`requires_unassisted_replay=True`).
@@ -1224,7 +1224,7 @@ class HITLSessionController:
         destination_zone: str | None = None,
         reconcile_command_ids: Sequence[str] = (),
     ) -> dict[str, Any]:
-        """Reconcile outstanding commands, hand control back to TRAX, and resume remaining stages."""
+        """Reconcile outstanding commands, hand control back to SIRA, and resume remaining stages."""
         with self._cond:
             if self._state != "operator_control" or not self._takeover_id:
                 return {"ok": False, "status": "not_in_operator_control", "state": self._state}

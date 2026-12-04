@@ -1,4 +1,4 @@
-"""End-to-end tests for the unified MCP-native TRAX Agent Engine on generic low-level SO-101."""
+"""End-to-end tests for the unified MCP-native SIRA Agent Engine on generic low-level SO-101."""
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Standalone CLI entry point (`trax-ui`) for the optional TRAX web research console."""
+"""Standalone CLI entry point (`sira-ui`) for the optional SIRA web research console."""
 from __future__ import annotations
 
 import argparse
@@ -13,8 +13,8 @@ from .server import TraxUIApp, create_ui_server
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="trax-ui",
-        description="Launch optional standalone TRAX Web Research Console & MCP Inspector",
+        prog="sira-ui",
+        description="Launch optional standalone SIRA Web Research Console & MCP Inspector",
     )
     parser.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     parser.add_argument("--driver", default="fixture", help="Host backend plugin name (fixture, http, mujoco_so101, or trax.backends plugin)")
@@ -54,7 +54,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     try:
         with create_ui_server(app, host=args.host, port=args.port) as server:
-            print(f"TRAX UI listening on http://{args.host}:{server.server_port}/trax/", flush=True)
+            print(f"SIRA UI listening on http://{args.host}:{server.server_port}/sira/", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:
         pass

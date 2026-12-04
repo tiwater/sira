@@ -1,4 +1,4 @@
-"""Production architecture & contract tests for TRAX plugin ABI, persistent stdio MCP, URDF, abort, and KB gates."""
+"""Production architecture & contract tests for SIRA plugin ABI, persistent stdio MCP, URDF, abort, and KB gates."""
 from __future__ import annotations
 
 import json
@@ -27,7 +27,7 @@ from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
 def test_unknown_robot_persistent_stdio_mcp_end_to_end() -> None:
-    """Any unknown external robot plugs into TRAX over persistent stdio MCP with zero core changes."""
+    """Any unknown external robot plugs into SIRA over persistent stdio MCP with zero core changes."""
     script = Path("examples/custom_mcp_robot/unknown_arm_mcp.py").resolve()
     assert script.is_file()
 

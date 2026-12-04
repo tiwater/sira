@@ -2,7 +2,7 @@
 
 Video inputs are strictly non-authoritative teaching evidence and never supply live
 scene coordinates. Robot trajectory demonstrations must reference an existing host
-contract ID. When required information or teaching materials are missing, TRAX
+contract ID. When required information or teaching materials are missing, SIRA
 emits explicit ClarificationRequest objects and waits rather than fabricating demos.
 """
 from __future__ import annotations

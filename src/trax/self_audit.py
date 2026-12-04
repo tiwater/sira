@@ -1,7 +1,7 @@
 """Deterministic execution profiler, Pareto frontier gate, and immutable self-audit ledger.
 
 Pure Python stdlib (zero third-party dependencies, zero hardcoded robot/domain tokens).
-Provides the measurement & governance backbone for TRAX's continuous self-audit loop:
+Provides the measurement & governance backbone for SIRA's continuous self-audit loop:
   1. `profile_mcp_trace()`      — Per-tool latency breakdown, p95, and redundancy diagnostics
   2. `evaluate_pareto_gate()`   — Dual-gate ACCEPT/REJECT: Hard Safety/Arch Veto + Accuracy x Speed Pareto
   3. `AuditLedger`              — Append-only JSONL experiment ledger keyed by Git SHA & evidence tier

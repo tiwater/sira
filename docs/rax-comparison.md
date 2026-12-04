@@ -1,6 +1,6 @@
 # Paired evaluation against RAX
 
-The primary endpoint is the difference in autonomous completion between TRAX with recovery and author-release RAX, averaged equally across private task families. The secondary contrast turns recovery off with the same TRAX skills. A handoff, timeout, execution error or unfinished job contributes zero autonomous completions. An evaluator interruption with unknown outcome must be reconciled and documented before scoring.
+The primary endpoint is the difference in autonomous completion between SIRA with recovery and author-release RAX, averaged equally across private task families. The secondary contrast turns recovery off with the same SIRA skills. A handoff, timeout, execution error or unfinished job contributes zero autonomous completions. An evaluator interruption with unknown outcome must be reconciled and documented before scoring.
 
 ## Before task reveal
 
@@ -10,7 +10,7 @@ Commit the raw manifest hash independently before release. Its contract hash cov
 
 ## Scoring
 
-Run `python3 -m benchmarks.rax_comparison MANIFEST.json PRECOMMITTED_SHA256 RECEIPTS.jsonl`. The manifest contains `evidence_source` (simulator), `contract_sha256`, a `cases` array of unique `id` and `family` records, and a `systems` object keyed by `trax_replay`, `trax_recovery` and `rax`. Every system specifies `system_sha256`. Both TRAX entries specify the same `skills_sha256`. RAX specifies `implementation` equal to `author_release`.
+Run `python3 -m benchmarks.rax_comparison MANIFEST.json PRECOMMITTED_SHA256 RECEIPTS.jsonl`. The manifest contains `evidence_source` (simulator), `contract_sha256`, a `cases` array of unique `id` and `family` records, and a `systems` object keyed by `trax_replay`, `trax_recovery` and `rax`. Every system specifies `system_sha256`. Both SIRA entries specify the same `skills_sha256`. RAX specifies `implementation` equal to `author_release`.
 
 Each evaluator receipt specifies `arm`, `case`, `manifest_sha256`, `contract_sha256`, `system_sha256`, `outcome`, `wall_s` and `cost_usd`. Allowed outcomes are success, failure, timeout, handoff and error. Include exploration and recovery in cost. Report successful completion latency alongside every terminal count.
 
@@ -18,10 +18,10 @@ The scorer reports family-level differences, paired wins and losses, and descrip
 
 ## Development experiment: does an independent policy reviewer help?
 
-TRAX can evaluate this question before freezing any entry for the RAX panel. Use simulator development tasks and start both arms from the identical failing policy, skills, observations and initial states. Randomize arm order within each task. Keep separate knowledge stores. Fix the same total model-token, wall-time and simulator-reset budgets. Count reviewer calls and time spent generating probes. Record cases where the budget expires without an accepted candidate.
+SIRA can evaluate this question before freezing any entry for the RAX panel. Use simulator development tasks and start both arms from the identical failing policy, skills, observations and initial states. Randomize arm order within each task. Keep separate knowledge stores. Fix the same total model-token, wall-time and simulator-reset budgets. Count reviewer calls and time spent generating probes. Record cases where the budget expires without an accepted candidate.
 
 - **Author only.** Give the author the entire development budget, including an opportunity to critique its own draft.
-- **Author plus reviewer.** Give a fresh reviewer the candidate diff, host observation and action contract, and paired passing and failing development traces. Withhold the author's rationale to reduce anchoring. Ask for one concrete counterexample, the evidence that would distinguish it from the author's assumed failure mode, and one previously successful behavior at risk. An “insufficient evidence” response may request one development probe. TRAX dispatches approved simulator checks and returns their observations to the author. The reviewer has no actuation or promotion authority.
+- **Author plus reviewer.** Give a fresh reviewer the candidate diff, host observation and action contract, and paired passing and failing development traces. Withhold the author's rationale to reduce anchoring. Ask for one concrete counterexample, the evidence that would distinguish it from the author's assumed failure mode, and one previously successful behavior at risk. An “insufficient evidence” response may request one development probe. SIRA dispatches approved simulator checks and returns their observations to the author. The reviewer has no actuation or promotion authority.
 
 For example, a transport policy may assume that a successful initial lift implies the object is still held on arrival. A reviewer can propose two development cases with similar initial lifts and different retention outcomes, then check whether the policy distinguishes them using its permitted observations. The development team can use the outcome to revise a shared skill. Hard-coding case IDs, reset seeds, or layout coordinates does not resolve the assumption.
 
@@ -51,7 +51,7 @@ This measures coefficient tuning on one planar MuJoCo plant. The result isolates
 
 ### Two versus five rounds on a matched panel
 
-One Carbon dialogue reached the round cap. TRAX replayed the five saved calls with matching role and prompt hashes, charged the recorded call time, then continued with live Astra and Carbon calls. The other five dialogues had already signed or timed out. Both caps were evaluated on 300 new layouts per draft from the same three planar trajectories. New seeds were committed before the continuation.
+One Carbon dialogue reached the round cap. SIRA replayed the five saved calls with matching role and prompt hashes, charged the recorded call time, then continued with live Astra and Carbon calls. The other five dialogues had already signed or timed out. Both caps were evaluated on 300 new layouts per draft from the same three planar trajectories. New seeds were committed before the continuation.
 
 Carbon challenged round 3 after it recovered three development cases and lost three. Both agents signed in round 4 after the next revision recovered five cases with zero regressions (29/30). The five additional calls took 129 seconds. For this draft the two-round selection passed 280/300 and the five-round selection passed 293/300, with 13 gains and zero losses. The candidate proposed in round 2, independently selected by the Astra reviewer, passed exactly the same 293 layouts.
 

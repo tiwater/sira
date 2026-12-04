@@ -1,4 +1,4 @@
-"""Host-user defaults for author–reviewer policy development across TRAX workspaces."""
+"""Host-user defaults for author–reviewer policy development across SIRA workspaces."""
 import json
 import os
 from pathlib import Path

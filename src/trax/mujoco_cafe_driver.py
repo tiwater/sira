@@ -1,13 +1,13 @@
 """Native MuJoCo café workstation simulator & SceneHostDriver (`driver="mujoco_cafe"`).
 
 Provides a 100% open-source, self-contained, Isaac-Sim-free MuJoCo physics
-simulation of the single-cup café workstation for TRAX:
+simulation of the single-cup café workstation for SIRA:
 - Articulated 3-axis + yaw + parallel-jaw robotic manipulator with MuJoCo position actuators
 - Real MuJoCo rigid-body physics for cups (`dine_in_red`, `takeout_green`) and `flexible_bag` distractor
 - Espresso machine housing, brew spout, drip tray, animated brew stream, Pickup Slots 1/2,
   and Forbidden Steam Zone (`$ZONE_STEAM_NOGO`)
 - Hardware-accelerated headless EGL (or OSMesa fallback) multi-camera rendering
-  (`overview`, `overhead`, `spout`, `wrist`) for TRAX Studio
+  (`overview`, `overhead`, `spout`, `wrist`) for SIRA Studio
 - Full 13-method EdgeZeroGtCoffeeSDK contract + strict AST sandbox execution +
   host-owned L2 geometric pouring gate + intent/receipt ledger + oracle scoring
 
@@ -782,7 +782,7 @@ class _MuJoCoCafePolicySDK:
 
 
 class _JournaledMuJoCoSDKProxy:
-    """TRAX intent-before-dispatch journal proxy over the host SDK.
+    """SIRA intent-before-dispatch journal proxy over the host SDK.
 
     Commits durable command intent to SQLite before physical dispatch. On crash/restart
     with the same ``run_id`` and journal:
@@ -898,7 +898,7 @@ class _JournaledMuJoCoSDKProxy:
 # ---------------------------------------------------------------------------
 
 class MuJoCoCafeHostDriver:
-    """Native MuJoCo physics host driver for the TRAX single-cup café workstation."""
+    """Native MuJoCo physics host driver for the SIRA single-cup café workstation."""
 
     driver_name = "mujoco_cafe"
     evidence_source = "simulator"
@@ -920,7 +920,7 @@ class MuJoCoCafeHostDriver:
             import numpy as np
         except ImportError as exc:
             raise RuntimeError(
-                "MuJoCo driver requires optional dependencies. Install with: pip install 'tiwater-trax[mujoco]'"
+                "MuJoCo driver requires optional dependencies. Install with: pip install 'sira-robot-agents[mujoco]'"
             ) from exc
 
         self._mj = mujoco

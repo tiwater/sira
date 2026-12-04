@@ -1,4 +1,4 @@
-"""TRAX controller for offline RoboDojo diagnosis and simulator repair drafts."""
+"""SIRA controller for offline RoboDojo diagnosis and simulator repair drafts."""
 import hashlib
 import json
 import math

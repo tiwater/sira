@@ -1,4 +1,4 @@
-"""Optional standalone web observer and MCP operations console (`trax-ui`).
+"""Optional standalone web observer and MCP operations console (`sira-ui`).
 
 Strictly one-way dependency on `trax` public APIs (enforced by `make check-arch`).
 Core `trax` modules never import `trax.ui`.

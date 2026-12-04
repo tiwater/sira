@@ -213,7 +213,7 @@ def test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco(tmp_p
     assert pick["verified_hold"] is True
     assert pick["grasped_object_id"] == "green_cylinder"
 
-    # Operator clicks Return control -> TRAX reconciles, sees green_cylinder held, and resumes at placement!
+    # Operator clicks Return control -> SIRA reconciles, sees green_cylinder held, and resumes at placement!
     hb = hitl.return_control(disposition=DISPOSITION_SKILL_DEFECT, operator_note="Target must be green_cylinder")
     assert hb["ok"] is True
     final_state = hitl.wait_for_state(("completed_assisted", "failed"), timeout_s=20.0)
@@ -303,7 +303,7 @@ def test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco(tmp_p
 def test_manual_drive_takeover_and_handback_resumes_placement_mujoco(tmp_path: Path, shared_so101_driver):
     """Choice 2 (`Drive manually -> Return control`):
     Operator takes over, drives EEF manually over `green_cylinder`, closes gripper, lifts, and
-    returns control; TRAX detects held `green_cylinder` and automatically resumes placement onto `target_zone_a`.
+    returns control; SIRA detects held `green_cylinder` and automatically resumes placement onto `target_zone_a`.
     """
     driver = shared_so101_driver
     mcp_factory = _mcp_factory_for(driver)
@@ -332,7 +332,7 @@ def test_manual_drive_takeover_and_handback_resumes_placement_mujoco(tmp_path: P
     assert close_res["grasped_object_id"] == "green_cylinder"
     assert hitl.execute_manual_action(action="jog_ee", params={"dx": 0.0, "dy": 0.0, "dz": 0.11, "steps": 80})["ok"] is True
 
-    # Return control -> TRAX resumes placement and finishes the task!
+    # Return control -> SIRA resumes placement and finishes the task!
     hb = hitl.return_control(disposition=DISPOSITION_SKILL_DEFECT)
     assert hb["ok"] is True
     assert hitl.wait_for_state(("completed_assisted", "failed"), timeout_s=20.0) == "completed_assisted"
@@ -482,10 +482,10 @@ def test_http_host_and_console_execution_endpoints(tmp_path: Path):
         assert ret["ok"] is True
         assert http_drv.get_control_authority()["control_owner"] == "policy"
 
-        # Test Console `/trax/execution` SPA route and `/api/execution/*` JSON endpoints
+        # Test Console `/sira/execution` SPA route and `/api/execution/*` JSON endpoints
         ui_app = TraxUIApp(SceneConfig.from_dict(cfg_d), fixture_drv, tmp_path / "ui_ws")
         try:
-            page_res = ui_get(ui_app, "/trax/execution", {})
+            page_res = ui_get(ui_app, "/sira/execution", {})
             assert page_res.status == 200
             st_res = ui_get(ui_app, "/trax/api/execution/state", {})
             assert st_res.status == 200

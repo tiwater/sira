@@ -62,7 +62,7 @@ def _parse_seeds(spec: str) -> list[int]:
 
 
 def verify_receipts() -> dict[str, Any]:
-    """Verify every archived JSON receipt and frozen policy referenced in papers/trax/main.tex."""
+    """Verify every archived JSON receipt and frozen policy referenced in papers/sira/main.tex."""
     receipts = {
         "ops_loop": EXP_V2 / "operations-loop" / "operations_closed_loop_summary.json",
         "cafebench_v2": EXP_V2 / "cafebench-v2" / "cafebench_v2_report.json",

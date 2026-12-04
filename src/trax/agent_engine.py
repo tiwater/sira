@@ -1,4 +1,4 @@
-"""Unified, embodiment-agnostic TRAX Closed-Loop Agent & Governance Engine over MCP.
+"""Unified, embodiment-agnostic SIRA Closed-Loop Agent & Governance Engine over MCP.
 
 Pure Python stdlib (zero external dependencies). Connects to ANY robot embodiment exposing
 a standard MCP JSON-RPC 2.0 backend (`tools/list`, `tools/call`, `resources/list`, `resources/read`):
@@ -207,7 +207,7 @@ class TraxAgentEngine:
         self._last_multiseed: dict[str, Any] | None = None
         self._last_hitl_compile_report: dict[str, Any] | None = None
 
-        self._log("INIT", f"TRAX MCP Agent Engine + Git Knowledge Base ready (branch={self.kb.current_branch()}).")
+        self._log("INIT", f"SIRA MCP Agent Engine + Git Knowledge Base ready (branch={self.kb.current_branch()}).")
 
     def _emit_wire(self, entry: dict[str, Any]) -> None:
         self.traces.append_mcp_wire(entry)
@@ -494,7 +494,7 @@ class TraxAgentEngine:
         )
         return "\n".join(
             [
-                f"You are TRAX's Active Physical Exploration Agent (Exploration Round {round_idx}/{total_rounds}).",
+                f"You are SIRA's Active Physical Exploration Agent (Exploration Round {round_idx}/{total_rounds}).",
                 "Your goal is to write a short, concrete diagnostic Python function `def run_probe(mcp):` that actively",
                 "interacts with the robot through its dynamically discovered MCP tools to gather real physical measurements",
                 "from the host. Distinguish measured effects, command acknowledgements and unknown outcomes.",
@@ -686,7 +686,7 @@ class TraxAgentEngine:
             origin = "llm_compile"
             prompt = "\n".join(
                 [
-                    "You are TRAX's Policy Compilation Engine.",
+                    "You are SIRA's Policy Compilation Engine.",
                     "Compile the empirical exploration findings below into a clean, modular, deterministic Python",
                     "policy `def run_policy(mcp, params):` that solves the task reliably via the discovered MCP tools.",
                     "",
@@ -721,7 +721,7 @@ class TraxAgentEngine:
         phys_txt = "\n".join(f"  - {ev}" for ev in phys_events) if phys_events else "  (none recorded)"
         prompt = "\n".join(
             [
-                "You are TRAX's Offline Policy Repair Engine. Preserve working stages from the previous policy while fixing",
+                "You are SIRA's Offline Policy Repair Engine. Preserve working stages from the previous policy while fixing",
                 "the diagnosed failure; if the policy has grown overly long (> 400 lines), wastes step budget on redundant",
                 "staging/re-checks, or aborts prematurely on overly strict visual gates, simplify and streamline it.",
                 "",
@@ -844,7 +844,7 @@ class TraxAgentEngine:
                 break
             fix_prompt = "\n".join(
                 [
-                    "Your Python policy failed TRAX's strict AST sandbox preflight check.",
+                    "Your Python policy failed SIRA's strict AST sandbox preflight check.",
                     f"AST VIOLATIONS:\n{json.dumps(ast_res['violations'], indent=2)}",
                     "",
                     "Fix ONLY the syntax / AST sandbox violations above (for example, replace any `lambda` expression with a named `def` helper, remove `import` or `class`, remove leading underscores, and fix any syntax error) while preserving all task logic.",
@@ -1682,7 +1682,7 @@ class TraxAgentEngine:
 
             prompt = "\n".join(
                 [
-                    "You are TRAX's Pareto Speed Refinement Optimizer.",
+                    "You are SIRA's Pareto Speed Refinement Optimizer.",
                     "The current Python policy ALREADY PASSES independent task verification.",
                     "Produce a cleaner, faster, smoother `def run_policy(mcp, params):` that maintains 100% accuracy and safety",
                     "(zero limit_refusal, zero duplicate non-idempotent calls) while minimizing total wall-clock time and redundant MCP calls.",

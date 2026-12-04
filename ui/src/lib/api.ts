@@ -1,7 +1,7 @@
 import type { JournalEntry } from "../components/intent-journal"
 import { useEffect, useRef, useState } from "react"
 
-export const base = "/trax/"
+export const base = "/sira/"
 
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(base + "api/" + path, { cache: "no-store", ...options })
