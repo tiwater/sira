@@ -1,0 +1,20 @@
+{
+  "task": "PrepareCoffee",
+  "seed": 1,
+  "evidence_source": "simulator",
+  "split": "pretrain",
+  "policy_sha256": "2f78a345f13bef197b64cc071120edd0a3b020d63127d990dd3f848eb45188d9",
+  "port": "arm_only_rgbd",
+  "version": "1.0.1",
+  "instruction": "Pick the mug from the cabinet, place it under the coffee machine dispenser, and press the start button.",
+  "result": {
+    "status": "stopped",
+    "reason": "Unsupported or incomplete clause: pick the mug from the cabinet"
+  },
+  "error": null,
+  "steps": 0,
+  "success": false,
+  "calls": 0,
+  "trace": [],
+  "detections": []
+}

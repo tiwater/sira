@@ -1,0 +1,124 @@
+{
+  "evidencescene_affordance_sha256": "08cd934ac9f7231f0e73925e18e821fcba74fd87f66b4f53830ab3dccb3c4a38",
+  "evidencescene_spatial_relations_sha256": "9811f199b86f37c7160d71ffff9e007b9a2500587b84dd994643d744a71f6c7c",
+  "layouts": [
+    0,
+    1
+  ],
+  "libero_10_3_drawer_and_bowl": [
+    {
+      "task": "libero_10_3",
+      "layout": 0,
+      "drawer_registered": true,
+      "inferred_pull_normal_xy": [
+        0.0,
+        -1.0
+      ],
+      "drawer_front_face_xyz_m": [
+        -0.018219104214873716,
+        0.06243741606806677,
+        0.9021641210718866
+      ],
+      "bowl_place_ok": true,
+      "bowl_place_reason": "affordance_pick_and_place_executed",
+      "bowl_affordance_type": "grasp_rim",
+      "bowl_grasp_xyz_m": [
+        0.014126352701899025,
+        -0.08831087855858513,
+        0.9346879055577351
+      ],
+      "drawer_push_ok": false,
+      "drawer_post_state": "open",
+      "drawer_post_extension_m": 0.023051639867492764,
+      "native_score": 1.0
+    },
+    {
+      "task": "libero_10_3",
+      "layout": 1,
+      "drawer_registered": true,
+      "inferred_pull_normal_xy": [
+        0.0,
+        -1.0
+      ],
+      "drawer_front_face_xyz_m": [
+        0.06927327361364355,
+        0.03265050358488639,
+        0.9843138043887758
+      ],
+      "bowl_place_ok": true,
+      "bowl_place_reason": "affordance_pick_and_place_executed",
+      "bowl_affordance_type": "grasp_rim",
+      "bowl_grasp_xyz_m": [
+        0.012386870956550049,
+        -0.0727537011646089,
+        0.9385075824951656
+      ],
+      "drawer_push_ok": true,
+      "drawer_post_state": "closed",
+      "drawer_post_extension_m": -0.10073186786955667,
+      "native_score": 0.0
+    }
+  ],
+  "libero_10_3_success_count": 1,
+  "libero_10_2_stove_and_moka": [
+    {
+      "task": "libero_10_2",
+      "layout": 0,
+      "knob_turn_ok": true,
+      "knob_turn_reason": "rotary_knob_turn_verified",
+      "knob_turn_attempts": 2,
+      "knob_measured_turn_rad": 0.7199183221229744,
+      "knob_affordance_type": "rotate_control",
+      "knob_xyz_m": [
+        -0.19605726141982693,
+        0.20273726937826989,
+        0.9532865379340619
+      ],
+      "moka_place_ok": true,
+      "moka_affordance_type": "grasp_body",
+      "moka_grasp_xyz_m": [
+        0.06334918991386895,
+        -0.032095690395388426,
+        1.019208313634056
+      ],
+      "moka_reason": "affordance_pick_and_place_executed",
+      "burner_xyz_m": [
+        -0.05092918430854598,
+        0.20199559231942077,
+        0.9270763931324613
+      ],
+      "native_score": 1.0
+    },
+    {
+      "task": "libero_10_2",
+      "layout": 1,
+      "knob_turn_ok": true,
+      "knob_turn_reason": "rotary_knob_turn_verified",
+      "knob_turn_attempts": 2,
+      "knob_measured_turn_rad": 0.58610525173393,
+      "knob_affordance_type": "rotate_control",
+      "knob_xyz_m": [
+        -0.1841148984283537,
+        0.18672093067971648,
+        0.9532680866294956
+      ],
+      "moka_place_ok": false,
+      "moka_affordance_type": "grasp_body",
+      "moka_grasp_xyz_m": [
+        0.047005087291291436,
+        -0.02971544304074128,
+        1.019206088166556
+      ],
+      "moka_reason": "pregrasp_unconfirmed",
+      "burner_xyz_m": [
+        -0.04459846098714215,
+        0.19357514923267016,
+        0.9270654922314097
+      ],
+      "native_score": 0.0
+    }
+  ],
+  "libero_10_2_success_count": 1,
+  "total_success_count": 2,
+  "total_episodes": 4
+}

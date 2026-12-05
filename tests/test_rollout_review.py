@@ -3,7 +3,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from trax.rollout_review import review
+from sira.rollout_review import review
 
 
 def inputs(tmp_path):

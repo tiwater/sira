@@ -1,0 +1,53 @@
+{
+  "task": "libero_10_1",
+  "collection": 2,
+  "layout": 18,
+  "evidence_source": "simulator",
+  "grounding": "bound",
+  "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+  "policy_sha256": "d108e18ebd159248ebdcc81e74a6059c25b4f7403a9268c59509bce07d4b26ad",
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "result": {
+    "reason": "joint_grounding_unavailable",
+    "released": []
+  },
+  "error": null,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": []
+      },
+      "state": "done",
+      "latency_ms": 10708.62,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false}"
+    }
+  ],
+  "detections": [
+    {
+      "step": 0,
+      "image_sha256": "0bd8b3884730875baae93459028ad90a5be07dc3b1832ce0198e92039af4df53",
+      "packet": null
+    }
+  ],
+  "waypoints": []
+}

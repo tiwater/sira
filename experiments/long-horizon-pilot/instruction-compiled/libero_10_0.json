@@ -1,0 +1,15 @@
+{
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+  "model": "gpt-6.2-astra",
+  "wall_s": 32.29,
+  "gate": {
+    "compliant": true,
+    "violations": [],
+    "called_tools": [
+      "grip",
+      "locate",
+      "move",
+      "state"
+    ]
+  }
+}

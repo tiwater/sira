@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import tempfile
 
-from trax.knowledge_base import AuditTraceStore, ExecutableKnowledgeBase
+from sira.knowledge_base import AuditTraceStore, ExecutableKnowledgeBase
 
 
 def test_executable_knowledge_base_git_branches_promotion_drift_and_rollback() -> None:

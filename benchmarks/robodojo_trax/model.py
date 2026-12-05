@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from XPolicyLab.policy.ACT.model import Model as ActionModel
-from trax.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
+from sira.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
 
 JOINT_WIDTHS = {
     "left_arm_joint_state": 6,

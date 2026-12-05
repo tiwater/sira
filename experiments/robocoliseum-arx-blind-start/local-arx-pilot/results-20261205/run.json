@@ -1,0 +1,40 @@
+{
+  "evidence_source": "simulator",
+  "date": "2026-12-05",
+  "official_submission": false,
+  "task": "arxone_crsemb_hang_cups_on_cup_tree",
+  "genie_sim_commit": "4b0790ead644863c380e7b9e2c1ea25b2a57087e",
+  "image_digest": "sha256:586f509cb924b02dc2fbdeacad0c0c8ce547e09c1e4625b4f14e3f429aac4ad5",
+  "model": "Qwen3.5-4B",
+  "checkpoint_directory_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "model_source": "locally cached",
+  "backend": "local CUDA, BF16, greedy, three RGB views plus proprioception",
+  "policy": "SIRA AST sandbox with a pure joint-delta policy; no production MCP/recovery",
+  "hashes": {
+    "probe": {
+      "serve_episode.py": "b6422fd0da1242eaa6219917fa449fce567b825ed761be0fb10127f7eeb8a446",
+      "policy.py": "0c706a2a689f7e563be2edc98a4aad3ab405ac321a3478906b6e247d93276255",
+      "local_model.py": "90463d60632d64cbd6658372b9ba7143e31c477dc27484b6b875d81a4cb7251d"
+    },
+    "blind": {
+      "serve_episode.py": "6e751cbe7b5078d20d481c899bb727759e0786ece6cec62133d51911ea3b998f",
+      "policy.py": "0c706a2a689f7e563be2edc98a4aad3ab405ac321a3478906b6e247d93276255",
+      "local_model.py": "90463d60632d64cbd6658372b9ba7143e31c477dc27484b6b875d81a4cb7251d"
+    }
+  },
+  "probe_note": "Runtime sent an additional end-of-episode notification after its 54-step motion test. Original probe adapter rejected the notification. Before the blind case only the adapter was changed to acknowledge it. Both native result records are preserved.",
+  "blind_result": {
+    "instance": 1,
+    "attempted": 1,
+    "failed": 1,
+    "invalid": 0,
+    "model_calls": 12,
+    "all_zero_delta_calls": 12,
+    "fully_open_calls": 12,
+    "native_dispatches": 13,
+    "native_steps": 234,
+    "pickup": 0,
+    "hang": 0,
+    "e2e": 0
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .jaw-a, .core { fill: #00758B }
+    .jaw-b { fill: #00758B; fill-opacity: 0.74 }
+    @media (prefers-color-scheme: dark) {
+      .jaw-a, .core { fill: #4DDDF1 }
+      .jaw-b { fill: #4DDDF1; fill-opacity: 0.74 }
+    }
+  </style>
+  <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" class="jaw-a"/>
+  <g transform="rotate(180 16 16)">
+    <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" class="jaw-b"/>
+  </g>
+  <polygon points="16,12.1 19.38,14.05 19.38,17.95 16,19.9 12.62,17.95 12.62,14.05" class="core"/>
+</svg>

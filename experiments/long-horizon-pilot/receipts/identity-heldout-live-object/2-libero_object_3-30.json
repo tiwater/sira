@@ -1,0 +1,256 @@
+{
+  "task": "libero_object_3",
+  "collection": 2,
+  "layout": 30,
+  "evidence_source": "simulator",
+  "grounding": "bound",
+  "wrist_view": false,
+  "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+  "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+  "outcome": {
+    "complete": true,
+    "end_reason": "task_complete",
+    "episode_step_limit": 280,
+    "invalid_reason": null,
+    "native_control_steps": 159,
+    "native_reference_step_limit": 280,
+    "native_score": 1.0,
+    "native_success": true,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "native_completed",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": true
+  },
+  "result": {
+    "reason": "native_terminal",
+    "previously_released": []
+  },
+  "error": null,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": []
+      },
+      "state": "done",
+      "latency_ms": 10350.12,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"sources\": [{\"label\": \"bbq sauce\", \"xyz\": [-0.10985855976591008, -0.23927147152114514, 0.11473097376721986]}], \"destination\": [-0.05734303282894504, 0.2830320484131478, 0.0890203362960863]}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 120.72,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-grip-2-1796433231445832799",
+      "result_preview": "{\"xyz\": [-0.14846466056582386, 2.4323931879918256e-12, 0.2612794757296402], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.10985855976591008,
+          -0.23927147152114514,
+          0.25473097376721987
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 287.87,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-move-3-1796433231570922814",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.10985855976591008,
+          -0.23927147152114514,
+          0.09673097376721985
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 205.81,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-move-4-1796433231862883036",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 112.71,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-grip-5-1796433232072660741",
+      "result_preview": "{\"xyz\": [-0.10909142530606789, -0.24364069034567953, 0.09317344764693324], \"width\": 0.02705956444301537}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.10985855976591008,
+          -0.23927147152114514,
+          0.25473097376721987
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 225.86,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-move-6-1796433232189199683",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.05734303282894504,
+          0.2830320484131478,
+          0.25473097376721987
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 654.05,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-move-7-1796433232419391631",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.01,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.053410710498139044, 0.2814164617305883, 0.25780997120071436], \"width\": 0.02627924894324166}"
+    },
+    {
+      "step": 9,
+      "action": "release_and_observe",
+      "arguments": {
+        "final": true
+      },
+      "state": "terminal",
+      "latency_ms": 101.74,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "a7443b5b5d1a4645ba8b8da4d06c2fea-release_and_observe-9-1796433233077796124",
+      "result_preview": "{\"release_sent\": true, \"observation_ticks\": 0, \"status\": \"terminal\"}"
+    }
+  ],
+  "detections": [
+    {
+      "step": 0,
+      "image_sha256": "0d8775748c907bce1e74125aa9566d06e41454dd50eb5350bea73cdff4dc5e9c",
+      "packet": {
+        "sources": [
+          {
+            "label": "bbq sauce",
+            "point": [
+              247,
+              419
+            ]
+          }
+        ],
+        "destination": [
+          812,
+          471
+        ]
+      }
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        -0.10985855976591008,
+        -0.23927147152114514,
+        0.25473097376721987
+      ],
+      "errors_m": [
+        0.24245443073283504,
+        0.18524172866511965,
+        0.11841430124088519,
+        0.051631418640821505,
+        0.014143416485899575,
+        0.01480639742170874,
+        0.006347871894746468
+      ]
+    },
+    {
+      "target": [
+        -0.10985855976591008,
+        -0.23927147152114514,
+        0.09673097376721985
+      ],
+      "errors_m": [
+        0.16183627451001323,
+        0.10706928153654986,
+        0.03953583453929373,
+        0.019322571332621035,
+        0.00954750119771687
+      ]
+    },
+    {
+      "target": [
+        -0.10985855976591008,
+        -0.23927147152114514,
+        0.25473097376721987
+      ],
+      "errors_m": [
+        0.16161841731227056,
+        0.10688334396307182,
+        0.04322902517903235,
+        0.012874663129413117,
+        0.006237919922323556
+      ]
+    },
+    {
+      "target": [
+        -0.05734303282894504,
+        0.2830320484131478,
+        0.25473097376721987
+      ],
+      "errors_m": [
+        0.5240880645143402,
+        0.467431148114221,
+        0.403215123727915,
+        0.3389210678565033,
+        0.2736568333809591,
+        0.20887661266949667,
+        0.1441810932454671,
+        0.07945351479368441,
+        0.014823060981223721,
+        0.016199999923520225,
+        0.012242110881566452,
+        0.0052491432098662185
+      ]
+    }
+  ]
+}

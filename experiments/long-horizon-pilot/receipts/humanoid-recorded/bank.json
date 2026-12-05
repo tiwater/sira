@@ -1,0 +1,23 @@
+{
+  "evidence_source": "recorded_data",
+  "references": [
+    {
+      "trajectory": "sonic_1776268633456387",
+      "dataset_revision": "374a41192e61b89b0ccbeaeb525dadad2715ba96",
+      "frames": 2080,
+      "commands_sha256": "b458cf825e69bc1b694fe05e6f82e0babd0087088eba86860f755e0d3e5928cd"
+    },
+    {
+      "trajectory": "sonic_1776305184284052",
+      "dataset_revision": "374a41192e61b89b0ccbeaeb525dadad2715ba96",
+      "frames": 1134,
+      "commands_sha256": "14bf18447361ab71bd6434e89bf7abfbba0908ae04f51811425ae3194e6d9654"
+    },
+    {
+      "trajectory": "sonic_1776305276909208",
+      "dataset_revision": "374a41192e61b89b0ccbeaeb525dadad2715ba96",
+      "frames": 1482,
+      "commands_sha256": "8277dd6a2111f088cf056cff39dd2d394817c97b608c36ca800827acb02623b2"
+    }
+  ]
+}

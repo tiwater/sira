@@ -1,0 +1,23 @@
+% Auto-generated from experiments/ladder-simpler-long/simplerenv_long_full_54tasks_summary.json (0985a10aeab9), experiments/ladder-simpler-long/open_vocab_v1_stateless_dual_panel_report.json (83d8f44820cc), experiments/ladder-simpler-long/open_vocab_dual_panel_report.json (933f1bc5062b), experiments/ladder-simpler-long/open_vocab_dino_dual_panel_report.json (4be838001429), experiments/ladder-simpler-long/open_vocab_dino_wm_dual_panel_report.json (459b5fc8e192), experiments/deformable-towel-closed-loop/evolution_report.json (a0c560e0bc33)
+\begin{tabular}{@{}llccc@{}}
+\toprule
+System (\texttt{simulator}, RGB-D) & Regime / Perception & Online policy calls & Task success & Progress / split / shift \\
+\midrule
+\textbf{SIRA v1.3 (Ours)} & Calib.\ RGB-D ($1{,}296$ eps) & \textbf{0} & \textbf{85.6\%$\pm$2.0\% (1109/1296)} & \textbf{95.0\%} (Lite 93.8\%) \\
+GPT-Policy (LADDER \#1) & Online VLM ($1{,}296$ eps) & Every step & 60.3\% & --- \\
+PSP-Agent / CaP-X & Online VLM ($1{,}296$ eps) & Multi-turn & 37.1\% / 28.7\% & --- \\
+VoLo+Bridge / Bridge VLA & VLM+VLA ($1{,}296$ eps) & Every step & 25.5\% / 8.7\% & --- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Two simulator panels (80 + 48 episodes); success scored by the environment verifier}} \\
+SIRA + Calibrated RGB-D & \texttt{tuned\_on\_ladder=True} & 0 & \textbf{112/128 (87.5\%)} & 96.6\% subgoals \\
+Grounded-SAM (stateless) & Open vocabulary & 0 & 88/128 (68.8\%) & 56/80 + 32/48 \\
+Grounded-SAM + RGB-D tracks & Open vocabulary & 0 & 110/128 (85.9\%) & 73/80 + 37/48 \\
+Tracks + static DINOv2 & Open vocabulary & 0 & 106/128 (82.8\%) & 72/80 + 34/48 \\
+Action-bound keyframes + packing & Open vocabulary & 0 & 120/128 (93.8\%) & 77/80 + 43/48 \\
+OpenLoop Baseline & Calibrated RGB-D & 0 & 15/128 (11.7\%) & 51.1\% subgoals \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Deformable Cloth Closed-Loop Cell (Wide-FOV RGB-D + Non-Idempotent Chute, 15\% Slip + Lost ACKs)}} \\
+\textbf{SIRA Towel v5 (Ours)} & Pareto-screened ($8$ dev calls) & \textbf{0} & \textbf{15/16 (93.8\%)} & \textbf{17/20 (85.0\% shift, 0 dup)} \\
+Cold-Start Discovered v1 & Unscreened initial draft & 0 & 7/16 (43.8\%) & 0/20 (0.0\% shift) \\
+\bottomrule
+\end{tabular}

@@ -23,7 +23,8 @@ import { LiveContext } from "./components/live-context"
 import { SiraLogo } from "./components/sira-logo"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./components/ui/tooltip"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "./components/ui/sidebar"
-import { base, invalidateReadCache, prefetchRead, request, useRead, type Evolution, type Host } from "./lib/api"
+import { base, invalidateReadCache, prefetchRead, request, seedReadCache, useRead, executionReservesHost, type ExecutionHitlState, type Evolution, type Host } from "./lib/api"
+import { readStoredValue, useStoredState, writeStoredValue } from "./lib/storage"
 
 const navItems = [
   {to:"/train", label:"Train", title:"Training", icon:RobotArmIcon},
@@ -32,8 +33,12 @@ const navItems = [
   {to:"/knowledge", label:"Knowledge", icon:IconBook2},
   {to:"/diagnostics", label:"Diagnostics", icon:IconActivityHeartbeat},
   {to:"/mcp", label:"MCP inspector", icon:IconMcp},
-  {to:"/benchmarks", label:"Benchmarks", icon:IconChartBar},
   {to:"/governance", label:"Governance", icon:IconShieldCheck},
+]
+
+const footerItems = [
+  {to:"/benchmarks", label:"Benchmarks", title:undefined, icon:IconChartBar},
+  {to:"/settings", label:"Settings", title:undefined, icon:IconSettings},
 ]
 
 interface Context {
@@ -136,15 +141,16 @@ function WorkspaceToast({ notice, onDismiss }: { notice: NoticeItem | null; onDi
 
 export function Workspace() {
   const {pathname} = useLocation()
-  const page = navItems.find(item => matchPath({ path: item.to, end: false }, pathname))
-  const pageTitle = page?.title ?? page?.label ?? (matchPath("/settings/*", pathname) ? "Settings" : "")
+  const page = [...navItems, ...footerItems].find(item => matchPath({ path: item.to, end: false }, pathname))
+  const pageTitle = page?.title ?? page?.label ?? ""
   useEffect(() => {
     document.title = pageTitle ? `${pageTitle} | SIRA` : "SIRA"
   }, [pageTitle])
 
   const isSkillsPage = Boolean(matchPath({path:"/skills",end:false},pathname))
   const isExecutionPage = Boolean(matchPath({path:"/execution",end:false},pathname))
-  const showContextScene = isSkillsPage || isExecutionPage || Boolean(matchPath({path:"/train",end:false},pathname))
+  const isTrainPage = Boolean(matchPath({path:"/train",end:false},pathname))
+  const showContextScene = isSkillsPage || isExecutionPage || isTrainPage
   const [contextMounted, setContextMounted] = useState(showContextScene)
   useEffect(() => {
     if (showContextScene) setContextMounted(true)
@@ -163,11 +169,39 @@ export function Workspace() {
     return () => clearTimeout(timer)
   }, [])
   const theme = useTheme()
-  const [runProfile, setRunProfile] = useState("")
+  const [runProfile, setRunProfile] = useStoredState("sira.train.runProfile", "", (v) => (typeof v === "string" ? v : undefined))
   const [hostEpoch,setHostEpoch] = useState(0)
   const [revision, setRevision] = useState(0)
-  const evolution = useRead<Evolution>("evolve/state", revision, 1800, hostEpoch)
+  const [evoFastPoll, setEvoFastPoll] = useState(false)
+  const evolution = useRead<Evolution>("evolve/state", revision, evoFastPoll ? 400 : 1800, hostEpoch)
+  useEffect(() => {
+    const d = evolution?.data
+    setEvoFastPoll(Boolean(d?.busy || d?.pending_llm_call || d?.active_mcp_run || d?.active_probe))
+  }, [evolution?.data?.busy, evolution?.data?.pending_llm_call, evolution?.data?.active_mcp_run, evolution?.data?.active_probe])
+  useEffect(() => {
+    if (!evoFastPoll || typeof EventSource === "undefined") return
+    let es: EventSource | null = null
+    try {
+      es = new EventSource(base + "api/evolve/stream")
+      es.addEventListener("evolve_state", (ev) => {
+        try {
+          const parsed = JSON.parse((ev as MessageEvent).data) as Evolution
+          seedReadCache("evolve/state", parsed, hostEpoch, revision)
+        } catch {}
+      })
+      es.onerror = () => {
+        es?.close()
+      }
+    } catch {
+      es?.close()
+    }
+    return () => {
+      es?.close()
+    }
+  }, [evoFastPoll, hostEpoch, revision])
   const host = useRead<Host>("state", revision, 5000, hostEpoch)
+  const execution = useRead<ExecutionHitlState>("execution/state", 0, 4000, hostEpoch, { enabled: showContextScene, keepPrevious: true })
+  const job = !execution?.error ? execution?.data : undefined
   const auditSummary = useRead<{ journal_entries?: { status: string }[] }>("audit/ledger", revision, 0, undefined, { staleTime: 20_000 })
   const unreconciledCount = (auditSummary?.data?.journal_entries ?? []).filter((row) =>
     /unknown|pending|timeout|unreconciled/i.test(row.status)
@@ -220,8 +254,18 @@ export function Workspace() {
       }
       else if (path === "evolve/select" && reply.active_iter_index !== undefined) showNotice("Revision selected.")
       else if (reply.status === "switched") {
-        scenario.reset()
-        setRunProfile("")
+        const p = payload as { target_id?: string; host_url?: string; evidence_source?: string; label?: string; task_id?: string }
+        if (p.target_id || p.host_url) {
+          writeStoredValue("sira.selected-embodiment", {
+            target_id: p.target_id,
+            host_url: p.host_url,
+            evidence_source: p.evidence_source,
+            label: p.label,
+          })
+        }
+        if (p.task_id) {
+          scenario.selectTask(p.task_id)
+        }
         invalidateReadCache(undefined, true)
         if (!showContextScene) setContextMounted(false)
         setHostEpoch(value=>value+1)
@@ -229,8 +273,6 @@ export function Workspace() {
       }
       else if (path === "kb/rollback" && reply.rollback) showNotice("Policy restored as a draft revision.")
       else if (path === "evolve/reset" && reply.phase === "idle") {
-        scenario.selectTask("")
-        setRunProfile("")
         showNotice("Ready for a new run.")
       }
       else if (reply.status !== "started" && !reply.aborted) showNotice(reply.detail || reply.status || "Request declined.", "warning")
@@ -248,6 +290,25 @@ export function Workspace() {
       setPending(false)
     }
   }
+  const restoredRobot = useRef(false)
+  useEffect(() => {
+    if (restoredRobot.current || !ready || pending || evo?.busy || (job && executionReservesHost(job)) || host?.data?.run_state?.running) {
+      return
+    }
+    restoredRobot.current = true
+    const currentId = host?.data?.active_embodiment?.id
+    if (currentId !== "primary_live") return
+    const saved = readStoredValue<{ target_id?: string; host_url?: string; evidence_source?: string; label?: string } | null>(
+      "sira.selected-embodiment",
+      null,
+      (raw) => (raw && typeof raw === "object" ? (raw as { target_id?: string; host_url?: string; evidence_source?: string; label?: string }) : undefined)
+    )
+    if (!saved) return
+    if ((saved.target_id && saved.target_id !== "primary_live") || saved.host_url) {
+      void command("embodiment/switch", saved)
+    }
+  }, [ready, pending, evo?.busy, job, host?.data?.active_embodiment?.id, host?.data?.run_state?.running])
+
   const errorMessage = host?.error || evolution?.error
   const hasBlockingAlerts = Boolean(errorMessage || unconfirmed)
   const outletContext = {
@@ -308,10 +369,15 @@ export function Workspace() {
   ) : null
 
   const isSettingsPage = Boolean(matchPath("/settings/*", pathname))
+  const defaultSidebarOpen = (() => {
+    const saved = readStoredValue<boolean | null>("sira.sidebar.open", null, (v) => (typeof v === "boolean" ? v : undefined))
+    if (saved !== null) return saved
+    return !document.cookie.split("; ").includes("sidebar_state=false")
+  })()
   return <SidebarProvider
     style={{"--sidebar-width":"11.75rem"} as React.CSSProperties}
     className={showContextScene ? "min-[960px]:h-dvh min-[960px]:min-h-0 min-[960px]:overflow-hidden" : undefined}
-    defaultOpen={!document.cookie.split("; ").includes("sidebar_state=false")}
+    defaultOpen={defaultSidebarOpen}
   >
     <WorkspaceSidebar
       {...outletContext}
@@ -343,20 +409,26 @@ export function Workspace() {
           )}
           {showContextScene && <PaneResizer pane="context"/>}
           {contextMounted && (
-            <aside id="live-context"
+            <aside id="live-context" tabIndex={-1}
               aria-label="Live robot observation"
               aria-hidden={!showContextScene || undefined}
               className={
                 showContextScene
-                  ? "min-w-0 min-[960px]:col-start-3 min-[960px]:row-start-1 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" +
+                  ? "max-[959px]:order-last min-w-0 min-[960px]:col-start-3 min-[960px]:row-start-1 min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:overflow-hidden" +
                     (hasBlockingAlerts ? " min-[960px]:row-span-2" : "")
                   : "hidden"
               }
             >
-              <LiveContext key={hostEpoch} host={host?.data} active={showContextScene}/>
+              {(isExecutionPage || isTrainPage) && <a href="#task-workspace" className="sr-only focus:not-sr-only focus:mb-1.5 focus:inline-block text-xs underline min-[960px]:hidden">Back to {isTrainPage ? "training" : "job"}</a>}
+              <LiveContext
+                key={hostEpoch}
+                host={host?.data}
+                active={showContextScene}
+                evoBusy={Boolean(evo?.busy || (job && executionReservesHost(job)))}
+              />
             </aside>
           )}
-          <div
+          <div id="task-workspace" tabIndex={-1}
             className={
               showContextScene
                 ? "work-column min-w-0 min-[960px]:col-start-1 min-[960px]:h-full min-[960px]:min-h-0 " +
@@ -500,8 +572,28 @@ function WorkspaceSidebar({host, evo, pending, command, revision, unreconciledCo
           <span className="truncate">Cached{staleSec ? ` · ${staleSec}s ago` : ""}</span>
         </div>
       )}
-      <SidebarMenu>
-        <SidebarMenuItem><SidebarMenuButton asChild aria-label="Settings" tooltip="Settings" isActive={pathname.startsWith("/settings")} className="h-8"><NavLink to="/settings" onClick={()=>setOpenMobile(false)} onMouseEnter={()=>prefetchRoute("/settings")} onFocus={()=>prefetchRoute("/settings")}><IconSettings aria-hidden/><span>Settings</span></NavLink></SidebarMenuButton></SidebarMenuItem>
+      <SidebarMenu className="gap-0.5">
+        {footerItems.map(({ to, label, icon: Icon }) => (
+          <SidebarMenuItem key={to}>
+            <SidebarMenuButton
+              asChild
+              aria-label={label}
+              tooltip={label}
+              isActive={Boolean(matchPath({ path: to, end: false }, pathname))}
+              className="h-8 rounded-lg px-2.5 text-sm font-medium"
+            >
+              <NavLink
+                to={to}
+                onClick={() => setOpenMobile(false)}
+                onMouseEnter={() => prefetchRoute(to, evo)}
+                onFocus={() => prefetchRoute(to, evo)}
+              >
+                <Icon aria-hidden />
+                <span className="min-w-0 flex-1 truncate">{label}</span>
+              </NavLink>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
       </SidebarMenu>
     </SidebarFooter>
   </Sidebar>

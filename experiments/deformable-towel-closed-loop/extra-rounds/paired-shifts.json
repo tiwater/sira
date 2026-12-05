@@ -1,0 +1,848 @@
+{
+  "evidence_source": "simulator",
+  "hardware_approval": false,
+  "initial_seeds": [
+    53,
+    54,
+    55
+  ],
+  "cycles_per_shift": 20,
+  "slip_prob": 0.15,
+  "lost_ack_cycles": [
+    2,
+    6,
+    11
+  ],
+  "methods": {
+    "starting_policy": {
+      "policy_sha256": "c9c6640684f5732de0f2166a21d41af620e0cb981d8addd8c68eb81855457e8e",
+      "shifts": [
+        {
+          "initial_seed": 53,
+          "cycles": 20,
+          "verified_autonomous": 10,
+          "false_completed": 4,
+          "paused": 6,
+          "physically_verified": 13,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            }
+          ]
+        },
+        {
+          "initial_seed": 54,
+          "cycles": 20,
+          "verified_autonomous": 12,
+          "false_completed": 2,
+          "paused": 6,
+          "physically_verified": 16,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            }
+          ]
+        },
+        {
+          "initial_seed": 55,
+          "cycles": 20,
+          "verified_autonomous": 11,
+          "false_completed": 2,
+          "paused": 7,
+          "physically_verified": 13,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            }
+          ]
+        }
+      ],
+      "total": {
+        "cycles": 60,
+        "verified_autonomous": 33,
+        "false_completed": 8,
+        "paused": 19,
+        "physically_verified": 42,
+        "other_status": 0
+      }
+    },
+    "v_final_evolved": {
+      "policy_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "shifts": [
+        {
+          "initial_seed": 53,
+          "cycles": 20,
+          "verified_autonomous": 15,
+          "false_completed": 2,
+          "paused": 3,
+          "physically_verified": 17,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            }
+          ]
+        },
+        {
+          "initial_seed": 54,
+          "cycles": 20,
+          "verified_autonomous": 17,
+          "false_completed": 2,
+          "paused": 1,
+          "physically_verified": 17,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            }
+          ]
+        },
+        {
+          "initial_seed": 55,
+          "cycles": 20,
+          "verified_autonomous": 14,
+          "false_completed": 2,
+          "paused": 4,
+          "physically_verified": 17,
+          "other_status": 0,
+          "mid_shift_resets": 0,
+          "duplicate_non_idempotent": 0,
+          "unreconciled_unknown": 0,
+          "cycles_with_outcomes": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 4,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 18,
+              "policy_status": "paused_for_operator",
+              "verified": false,
+              "attribution": "task_verification_failed"
+            },
+            {
+              "cycle": 19,
+              "policy_status": "paused_for_operator",
+              "verified": true,
+              "attribution": "passed"
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "verified": true,
+              "attribution": "passed"
+            }
+          ]
+        }
+      ],
+      "total": {
+        "cycles": 60,
+        "verified_autonomous": 46,
+        "false_completed": 6,
+        "paused": 8,
+        "physically_verified": 51,
+        "other_status": 0
+      }
+    }
+  }
+}

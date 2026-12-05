@@ -1,7 +1,7 @@
-"""Run unmodified `TraxAgentEngine` or a frozen compiled TRAX MCP skill against a RoboDojo MCP endpoint.
+"""Run unmodified `SiraAgentEngine` or a frozen compiled TRAX MCP skill against a RoboDojo MCP endpoint.
 
 Contains ZERO task-specific logic, object tables, or simulator ground-truth queries:
-  - `develop`: Connects `TraxAgentEngine` (`src/trax/agent_engine.py`) to an HTTP `/mcp` server,
+  - `develop`: Connects `SiraAgentEngine` (`src/sira/agent_engine.py`) to an HTTP `/mcp` server,
     reads the task instruction dynamically from `get_robot_state()`, runs multi-round active
     exploration (`def run_probe(mcp):`), compiles & repairs `def run_policy(mcp, params):`,
     and commits all probes, policies, and verified skills into `ExecutableKnowledgeBase`.
@@ -17,18 +17,23 @@ from pathlib import Path
 import time
 from typing import Any, Sequence
 
-from trax.agent_engine import TraxAgentEngine
-from trax.attribution import classify_mcp_execution
-from trax.contracts import digest
-from trax.mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION
-from trax.probing import analyze_policy_subroutines
-from trax.sandbox import (
+from sira.agent_engine import SiraAgentEngine
+from sira.attribution import classify_mcp_execution
+from sira.contracts import digest
+from sira.mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION
+from sira.probing import analyze_policy_subroutines
+from sira.sandbox import (
     GovernedMCPProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
     extract_mcp_payload,
 )
-from trax.self_audit import profile_mcp_trace, summarize_physical_execution_events
+from sira.self_audit import (
+    build_causal_episode_digest,
+    evaluate_behavioral_acceptance,
+    profile_mcp_trace,
+    summarize_physical_execution_events,
+)
 
 
 def _discover(client: MCPClient) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -50,15 +55,23 @@ def _discover(client: MCPClient) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     return info, tools
 
 
-def _hydrate_resume_state(engine: TraxAgentEngine, workspace_dir: Path, tool_names: Sequence[str]) -> list[dict[str, Any]]:
-    from trax.probing import analyze_policy_subroutines
+def _hydrate_resume_state(
+    engine: SiraAgentEngine,
+    workspace_dir: Path,
+    tool_names: Sequence[str],
+    tools: Sequence[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    from sira.probing import analyze_policy_subroutines
 
     rec_dir = workspace_dir / "recordings"
     findings: list[dict[str, Any]] = []
+    probe_traces: list[list[dict[str, Any]]] = []
     for p in sorted(rec_dir.glob("explore-*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         if isinstance(d.get("finding"), dict):
             findings.append(d["finding"])
+        if isinstance(d.get("mcp_trace"), list):
+            probe_traces.append(d["mcp_trace"])
 
     llm_by_iter: dict[int, dict[str, Any]] = {}
     llm_calls: list[dict[str, Any]] = []
@@ -127,7 +140,11 @@ def _hydrate_resume_state(engine: TraxAgentEngine, workspace_dir: Path, tool_nam
         if not src and idx == 0 and seed_policy_fallback.is_file():
             src = seed_policy_fallback.read_text(encoding="utf-8")
             origin = "seed_policy"
-        ast_res = check_mcp_policy_ast(src, allowed_tools=tool_names, entry_fn="run_policy") if src else {"compliant": False, "violations": ["empty"], "called_tools": []}
+        ast_res = (
+            check_mcp_policy_ast(src, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+            if src
+            else {"compliant": False, "violations": ["empty"], "called_tools": []}
+        )
         attr = erow.get("attribution")
         fcodes = (attr["code"],) if isinstance(attr, dict) and attr.get("code") else ()
         sub = analyze_policy_subroutines(src, failure_codes=fcodes) if src else {}
@@ -155,9 +172,9 @@ def _hydrate_resume_state(engine: TraxAgentEngine, workspace_dir: Path, tool_nam
     init_views = sorted((workspace_dir / "traces" / "views").glob("syn_0_*"))
     with engine._state_lock:
         engine._exploration_findings = list(findings)
+        engine._empirical_probe_traces = list(probe_traces)
         engine._llm_calls = list(llm_calls)
         engine._iterations = list(iters)
-        # Set active_iter_idx to the highest-scoring physically executed AST-compliant iteration
         valid_exec = [
             it
             for it in iters
@@ -168,10 +185,7 @@ def _hydrate_resume_state(engine: TraxAgentEngine, workspace_dir: Path, tool_nam
         if valid_exec:
             best_it = max(
                 valid_exec,
-                key=lambda it: (
-                    float(((((it.get("execution") or {}).get("verify_result") or {}).get("metrics") or {}).get("native_score_100")) or 0.0),
-                    int(it["iter_index"]),
-                ),
+                key=lambda it: (*tuple(evaluate_behavioral_acceptance(it)["rank_tuple"]), int(it["iter_index"])),
             )
             engine._active_iter_idx = int(best_it["iter_index"])
         else:
@@ -212,7 +226,7 @@ def run_develop(
     if not instruction:
         raise RuntimeError(f"Empty task instruction returned by {mcp_url}: {st_payload}")
 
-    engine = TraxAgentEngine(workspace_dir, _resolve)
+    engine = SiraAgentEngine(workspace_dir, _resolve)
     if model_profile:
         engine._model_profile = engine._resolve_run_model(model_profile)
     engine._seed = int(seed_list[0])
@@ -220,7 +234,7 @@ def run_develop(
 
     t0 = time.monotonic()
     if resume:
-        findings = _hydrate_resume_state(engine, workspace_dir, tool_names)
+        findings = _hydrate_resume_state(engine, workspace_dir, tool_names, tools=tools)
         print(
             f"[trax-mcp] Resuming {task_id} seeds={seed_list} from iter_{engine._active_iter_idx} "
             f"({len(findings)} explore findings, {len(engine._iterations)} prior iters)...",
@@ -236,78 +250,160 @@ def run_develop(
                 flush=True,
             )
 
-    def _exec_multiseed(ast_compliant: bool) -> tuple[dict[str, Any], dict[str, Any]]:
-        engine._seed = int(seed_list[0])
-        it_rec = engine._execute_sync(task_id=task_id)
-        ex_loc = it_rec.get("execution") or {}
-        attr_loc = it_rec.get("attribution") or {}
-        ver_loc = ex_loc.get("verify_result") or {}
+    def _exec_multiseed(
+        ast_compliant: bool,
+        baseline_iter: dict[str, Any] | None = None,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        if not ast_compliant or len(seed_list) <= 1:
+            engine._seed = int(seed_list[0])
+            it_rec = engine._execute_sync(task_id=task_id)
+            ex_loc = it_rec.get("execution") or {}
+            attr_loc = it_rec.get("attribution") or {}
+            ver_loc = ex_loc.get("verify_result") or {}
+            print(
+                f"[trax-mcp] iter_{it_rec['iter_index']} EXEC(s={seed_list[0]}) -> passed={ex_loc.get('task_passed')} | "
+                f"attr={attr_loc.get('layer')}/{attr_loc.get('code')} | calls={len(ex_loc.get('methods') or [])} | "
+                f"wall={ex_loc.get('wall_s')}s | detail={ver_loc.get('detail')}",
+                flush=True,
+            )
+            return ex_loc, attr_loc
+
+        base_acc = evaluate_behavioral_acceptance(baseline_iter) if baseline_iter is not None else None
+        prio = list((base_acc or {}).get("priority_seed_order") or [])
+        ordered_seeds: list[int] = []
+        for s in [*prio, *seed_list]:
+            if int(s) in seed_list and int(s) not in ordered_seeds:
+                ordered_seeds.append(int(s))
+
+        per_seed_records: dict[int, dict[str, Any]] = {}
+        seed_views: list[str] = []
+        target_iter_idx: int | None = None
+        fail_fast_triggered = False
+
+        for pos_idx, cur_s in enumerate(ordered_seeds):
+            engine._seed = int(cur_s)
+            rec_s = engine._execute_sync(task_id=task_id)
+            target_iter_idx = int(rec_s["iter_index"])
+            ex_s = rec_s.get("execution") or {}
+            attr_s = rec_s.get("attribution") or {}
+            ver_s = ex_s.get("verify_result") or {}
+            sc_s = float(((ver_s.get("metrics") or {}).get("native_score_100")) or (100.0 if ex_s.get("task_passed") else 0.0))
+            pass_s = bool(ex_s.get("task_passed"))
+            for vp in (ex_s.get("post_camera_views") or []):
+                if str(vp) not in seed_views:
+                    seed_views.append(str(vp))
+            per_seed_records[cur_s] = {
+                "rec": rec_s,
+                "seed": cur_s,
+                "passed": pass_s,
+                "score_100": sc_s,
+                "verify": ver_s,
+                "attribution": attr_s,
+                "return_value": ex_s.get("return_value"),
+                "limit_refusals": ex_s.get("limit_refusals") or [],
+                "schema_key_misses": ex_s.get("schema_key_misses") or [],
+                "causal_digest": ex_s.get("causal_digest")
+                or build_causal_episode_digest(
+                    ex_s.get("mcp_trace") or [],
+                    return_value=ex_s.get("return_value"),
+                    verify_result=ver_s,
+                    schema_key_misses=ex_s.get("schema_key_misses") or (),
+                ),
+            }
+            print(
+                f"[trax-mcp] iter_{target_iter_idx} EXEC(s={cur_s}) -> passed={pass_s} | "
+                f"attr={attr_s.get('layer')}/{attr_s.get('code')} | calls={len(ex_s.get('methods') or [])} | "
+                f"wall={ex_s.get('wall_s')}s | detail={ver_s.get('detail')}",
+                flush=True,
+            )
+            # Fail-fast screening on priority (worst) seed when candidate hits a hard governance/horizon veto
+            if pos_idx == 0 and base_acc is not None and not pass_s:
+                acode = str(attr_s.get("code") or "")
+                hard_veto = acode in (
+                    "schema_key_miss",
+                    "runtime_exception",
+                    "duplicate_non_idempotent",
+                    "unreconciled_unknown_ack",
+                    "acted_on_unverified_perception",
+                ) or (
+                    acode == "horizon_exhausted_unsettled"
+                    and sc_s <= 0.0
+                    and float(base_acc.get("mean_score_100") or 0.0) > 0.0
+                )
+                if hard_veto:
+                    fail_fast_triggered = True
+                    print(
+                        f"[trax-mcp] iter_{target_iter_idx} FAIL-FAST VETO on priority seed={cur_s} "
+                        f"({acode}); skipping remaining seeds to feed root cause directly to repair.",
+                        flush=True,
+                    )
+                    break
+
+        assert target_iter_idx is not None
+        eval_rows = [per_seed_records[s] for s in seed_list if s in per_seed_records]
+        seed_scores = [float(r["score_100"]) for r in eval_rows]
+        seed_passed = [bool(r["passed"]) for r in eval_rows]
+        worst_row = min(eval_rows, key=lambda r: (bool(r["passed"]), float(r["score_100"])))
+        worst_rec = worst_row["rec"]
+        mean_sc = round(sum(seed_scores) / len(seed_list), 2) if fail_fast_triggered else round(sum(seed_scores) / len(seed_scores), 2)
+        all_pass = (not fail_fast_triggered) and len(eval_rows) == len(seed_list) and all(seed_passed)
+
+        mseed_diag = [
+            {
+                "seed": r["seed"],
+                "passed": r["passed"],
+                "verify": r["verify"],
+                "attribution": r["attribution"],
+                "return_value": r["return_value"],
+                "limit_refusals": r["limit_refusals"],
+                "schema_key_misses": r["schema_key_misses"],
+                "step_budget": (r["causal_digest"] or {}).get("step_budget"),
+                "anomalies": (r["causal_digest"] or {}).get("anomalous_and_negative_calls"),
+                "physical_events": (r["causal_digest"] or {}).get("physical_events"),
+            }
+            for r in eval_rows
+        ]
         print(
-            f"[trax-mcp] iter_{it_rec['iter_index']} EXEC(s={seed_list[0]}) -> passed={ex_loc.get('task_passed')} | "
-            f"attr={attr_loc.get('layer')}/{attr_loc.get('code')} | calls={len(ex_loc.get('methods') or [])} | "
-            f"wall={ex_loc.get('wall_s')}s | detail={ver_loc.get('detail')}",
+            f"[trax-mcp] iter_{target_iter_idx} MULTI-SEED { [r['seed'] for r in eval_rows] } -> "
+            f"all_passed={all_pass} mean_score={mean_sc}/100 fail_fast={fail_fast_triggered}",
             flush=True,
         )
-        if ast_compliant and len(seed_list) > 1:
-            seed_scores = [float(((ver_loc.get("metrics") or {}).get("native_score_100")) or 0.0)]
-            seed_passed = [bool(ex_loc.get("task_passed"))]
-            seed_views = [str(v) for v in (ex_loc.get("post_camera_views") or [])]
-            seed_summaries = [{"seed": seed_list[0], "passed": bool(ex_loc.get("task_passed")), "verify": ver_loc, "return_value": ex_loc.get("return_value"), "limit_refusals": ex_loc.get("limit_refusals"), "physical_events": summarize_physical_execution_events(ex_loc.get("mcp_trace") or [], max_events=8)}]
-            worst_rec = it_rec
-            worst_sc = seed_scores[0] + (1000.0 if seed_passed[0] else 0.0)
-            for extra_s in seed_list[1:]:
-                engine._seed = int(extra_s)
-                extra_rec = engine._execute_sync(task_id=task_id)
-                e_ex = extra_rec.get("execution") or {}
-                e_attr = extra_rec.get("attribution") or {}
-                e_ver = e_ex.get("verify_result") or {}
-                e_sc = float(((e_ver.get("metrics") or {}).get("native_score_100")) or 0.0)
-                e_pass = bool(e_ex.get("task_passed"))
-                seed_scores.append(e_sc)
-                seed_passed.append(e_pass)
-                for vp in (e_ex.get("post_camera_views") or []):
-                    if str(vp) not in seed_views:
-                        seed_views.append(str(vp))
-                seed_summaries.append({"seed": extra_s, "passed": e_pass, "verify": e_ver, "return_value": e_ex.get("return_value"), "limit_refusals": e_ex.get("limit_refusals"), "physical_events": summarize_physical_execution_events(e_ex.get("mcp_trace") or [], max_events=8)})
-                print(
-                    f"[trax-mcp] iter_{it_rec['iter_index']} EXEC(s={extra_s}) -> passed={e_pass} | "
-                    f"attr={e_attr.get('layer')}/{e_attr.get('code')} | calls={len(e_ex.get('methods') or [])} | "
-                    f"wall={e_ex.get('wall_s')}s | detail={e_ver.get('detail')}",
-                    flush=True,
-                )
-                cand_rank = e_sc + (1000.0 if e_pass else 0.0)
-                if cand_rank < worst_sc:
-                    worst_sc = cand_rank
-                    worst_rec = extra_rec
-            mean_sc = round(sum(seed_scores) / len(seed_scores), 2)
-            all_pass = all(seed_passed)
-            print(f"[trax-mcp] iter_{it_rec['iter_index']} MULTI-SEED {seed_list} -> all_passed={all_pass} mean_score={mean_sc}/100", flush=True)
-            with engine._state_lock:
-                cur_it = engine._iterations[it_rec["iter_index"]]
-                cur_it["execution"] = dict(worst_rec["execution"])
-                cur_it["attribution"] = dict(worst_rec["attribution"])
-                cur_it["execution"]["task_passed"] = all_pass
-                cur_it["execution"]["post_camera_views"] = seed_views
-                cur_it["execution"]["return_value"] = {"multiseed_results": seed_summaries}
-                v_copy = dict(cur_it["execution"].get("verify_result") or {})
-                m_copy = dict(v_copy.get("metrics") or {})
-                m_copy["native_score_100"] = mean_sc
-                m_copy["per_seed_scores_100"] = seed_scores
-                v_copy["metrics"] = m_copy
-                v_copy["passed"] = all_pass
-                v_copy["detail"] = f"Multi-seed {seed_list}: all_passed={all_pass}, mean_score={mean_sc}/100, per_seed={seed_scores} | worst: {v_copy.get('detail')}"
-                cur_it["execution"]["verify_result"] = v_copy
-                if not all_pass and cur_it["attribution"].get("layer") == "none":
-                    cur_it["attribution"] = {"layer": "control", "code": "task_verification_failed", "summary": v_copy["detail"], "auto_repair_eligible": True}
-            ex_loc = cur_it["execution"]
-            attr_loc = cur_it["attribution"]
-        return ex_loc, attr_loc
+        with engine._state_lock:
+            cur_it = engine._iterations[target_iter_idx]
+            cur_it["execution"] = dict(worst_rec["execution"])
+            cur_it["attribution"] = dict(worst_rec["attribution"])
+            cur_it["execution"]["task_passed"] = all_pass
+            cur_it["execution"]["post_camera_views"] = seed_views
+            cur_it["execution"]["multiseed_diagnostics"] = mseed_diag
+            cur_it["execution"]["return_value"] = {"multiseed_results": mseed_diag}
+            v_copy = dict(cur_it["execution"].get("verify_result") or {})
+            m_copy = dict(v_copy.get("metrics") or {})
+            m_copy["native_score_100"] = mean_sc
+            m_copy["per_seed_scores_100"] = seed_scores
+            v_copy["metrics"] = m_copy
+            v_copy["passed"] = all_pass
+            v_copy["detail"] = (
+                f"Multi-seed {[r['seed'] for r in eval_rows]}/{seed_list}: all_passed={all_pass}, "
+                f"mean_score={mean_sc}/100, per_seed={seed_scores} | worst(s={worst_row['seed']}): {v_copy.get('detail')}"
+            )
+            cur_it["execution"]["verify_result"] = v_copy
+            if not all_pass and cur_it["attribution"].get("layer") == "none":
+                cur_it["attribution"] = {
+                    "layer": "control",
+                    "code": "task_verification_failed",
+                    "summary": v_copy["detail"],
+                    "auto_repair_eligible": True,
+                }
+            cur_it["execution"]["behavioral_acceptance"] = evaluate_behavioral_acceptance(cur_it, baseline=baseline_iter)
+            f_codes = () if all_pass else (str(cur_it["attribution"].get("code") or ""),)
+            cur_it["subroutines"] = analyze_policy_subroutines(str(cur_it.get("source") or ""), failure_codes=f_codes)
+        return cur_it["execution"], cur_it["attribution"]
 
     already_passed = False
     if seed_policy is not None:
         sp_src = Path(seed_policy).read_text(encoding="utf-8")
         (workspace_dir / "seed_policy.py").write_text(sp_src, encoding="utf-8")
-        sp_ast = check_mcp_policy_ast(sp_src, allowed_tools=tool_names, entry_fn="run_policy")
+        sp_ast = check_mcp_policy_ast(sp_src, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
         with engine._state_lock:
             sp_idx = len(engine._iterations)
             engine._iterations.append(
@@ -336,6 +432,13 @@ def run_develop(
         already_passed = bool(sp_ex.get("task_passed"))
 
     for step in range(1, (0 if already_passed else max_iters) + 1):
+        with engine._state_lock:
+            baseline_it = (
+                dict(engine._iterations[engine._active_iter_idx])
+                if 0 <= engine._active_iter_idx < len(engine._iterations)
+                and (engine._iterations[engine._active_iter_idx].get("execution") is not None)
+                else None
+            )
         print(f"[trax-mcp] Iteration {step}/{max_iters}: Synthesizing/repairing Python policy via {engine._model_profile.id}...", flush=True)
         syn = engine._synthesize_sync(force_fresh=(step == 1 and not resume and seed_policy is None))
         print(
@@ -343,7 +446,7 @@ def run_develop(
             f"tools={syn['ast_check']['called_tools']}",
             flush=True,
         )
-        ex, attr = _exec_multiseed(bool(syn["ast_check"]["compliant"]))
+        ex, attr = _exec_multiseed(bool(syn["ast_check"]["compliant"]), baseline_iter=baseline_it)
 
         if ex.get("task_passed"):
             break
@@ -360,29 +463,22 @@ def run_develop(
             if valid_cands:
                 top_it = max(
                     valid_cands,
-                    key=lambda it: (
-                        float(((((it.get("execution") or {}).get("verify_result") or {}).get("metrics") or {}).get("native_score_100")) or 0.0),
-                        int(it["iter_index"]),
-                    ),
+                    key=lambda it: (*tuple(evaluate_behavioral_acceptance(it)["rank_tuple"]), int(it["iter_index"])),
                 )
                 engine._active_iter_idx = int(top_it["iter_index"])
 
     state = engine.get_state()
     best_iter = None
-    best_score = -1.0
+    best_rank: tuple[Any, ...] | None = None
     for it in state["iterations"]:
         if not (it.get("ast_check") or {}).get("compliant"):
             continue
         ex = it.get("execution") or {}
         if not ex or ex.get("host_runtime_status") == "ast_preflight_rejected":
             continue
-        ver = ex.get("verify_result") or {}
-        metrics = ver.get("metrics") or {}
-        sc = float(metrics.get("native_score_100") or 0.0)
-        if ex.get("task_passed"):
-            sc += 1000.0
-        if sc >= best_score:
-            best_score = sc
+        cand_rank = (*tuple(evaluate_behavioral_acceptance(it)["rank_tuple"]), int(it["iter_index"]))
+        if best_rank is None or cand_rank >= best_rank:
+            best_rank = cand_rank
             best_iter = it
 
     selected_policy_path = workspace_dir / f"selected_{task_id}_policy.py"
@@ -424,7 +520,7 @@ def run_eval_skill(
     info, tools = _discover(client)
     tool_names = [str(t["name"]) for t in tools]
 
-    ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy")
+    ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
     if not ast_res["compliant"]:
         raise RuntimeError(f"Frozen skill failed AST preflight: {ast_res['violations']}")
 

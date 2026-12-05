@@ -3,7 +3,7 @@ import hashlib
 import math
 import time
 
-from trax.backends import invoke_backend
+from sira.backends import invoke_backend
 
 
 class BudgetedCalls:

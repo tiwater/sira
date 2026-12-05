@@ -1,0 +1,191 @@
+{
+  "task": "libero_10_3",
+  "layout": 6,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "6fdc61f8c6ede800623c84991ababa238f4b168c83a6b40f901723b320ddfd67",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "6d7eac9f22e74f3893a26475d5f6833b",
+  "result": {
+    "status": "stopped",
+    "reason": "The descent to the bowl rim did not report convergence.",
+    "progress": []
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 132,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "near rim of black bowl",
+      "proposals": [
+        [
+          0.2736777663230896,
+          [
+            89.47249603271484,
+            56.715003967285156,
+            168.47348022460938,
+            86.52230072021484
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "exposed interior floor of bottom cabinet drawer",
+      "proposals": [
+        [
+          0.3716723620891571,
+          [
+            0.7757644653320312,
+            22.489208221435547,
+            213.59405517578125,
+            84.22238159179688
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        -0.5953125007445526,
+        0.004422873300361621,
+        1.3284711460968528
+      ],
+      "errors_m": [
+        0.4168396188110271,
+        0.3531819046679961,
+        0.2749086350022224,
+        0.20357933978840503,
+        0.1393255384325835,
+        0.07557106006472845,
+        0.009589201300147279
+      ]
+    },
+    {
+      "target": [
+        -0.5953125007445526,
+        0.004422873300361621,
+        0.9271894985867016
+      ],
+      "errors_m": [
+        0.39781492769484095,
+        0.35020345224731053,
+        0.3034638485481445,
+        0.3030134925398159,
+        0.30264627207879174,
+        0.302656342994599,
+        0.3026649287338516,
+        0.3026666298282757,
+        0.30266841133420075,
+        0.30267011310662634,
+        0.3026713893918064,
+        0.302672402642373,
+        0.302673367226041,
+        0.3026742844386208,
+        0.30267514380835686,
+        0.30267594818067883,
+        0.30267670149326015,
+        0.30267740703855545
+      ]
+    }
+  ],
+  "servo_stride": 5,
+  "calls": 5,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "near rim of black bowl"
+      },
+      "state": "done",
+      "latency_ms": 1069.95,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.5953125007445526, 0.004422873300361621, 0.9271894985867016]}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "exposed interior floor of bottom cabinet drawer"
+      },
+      "state": "done",
+      "latency_ms": 101.27,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.1899361415582811, -0.06147535601083771, 1.2084711460968527]}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 2710.27,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6d7eac9f22e74f3893a26475d5f6833b-grip-3-1796405456899726196",
+      "result_preview": "{\"xyz\": [-0.2084646605658238, 2.4323875017756406e-12, 1.17327947572964], \"width\": 0.07859908787045385}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.5953125007445526,
+          0.004422873300361621,
+          1.3284711460968528
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 6413.48,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6d7eac9f22e74f3893a26475d5f6833b-move-4-1796405459653501302",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.5953125007445526,
+          0.004422873300361621,
+          0.9271894985867016
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 21301.0,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6d7eac9f22e74f3893a26475d5f6833b-move-5-1796405466090786929",
+      "result_preview": "{\"ok\": false, \"reason\": \"arrival_unconfirmed\"}",
+      "telemetry": {
+        "err": "arrival_unconfirmed"
+      }
+    }
+  ]
+}

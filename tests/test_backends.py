@@ -8,7 +8,7 @@ import io
 
 import pytest
 
-from trax import backends
+from sira import backends
 
 
 def test_codex_preserves_prompt_and_uses_subscription_isolation(monkeypatch):
@@ -82,7 +82,7 @@ def test_invalid_effort_rejected_before_transport(monkeypatch):
 def test_cancel_running_cli_request(tmp_path, monkeypatch):
     import time
     from concurrent.futures import ThreadPoolExecutor
-    from trax.sandbox import CancellationToken, ExecutionAbortedError
+    from sira.sandbox import CancellationToken, ExecutionAbortedError
 
     marker = tmp_path / "started"
     executable = tmp_path / "fake-model"
@@ -100,3 +100,49 @@ def test_cancel_running_cli_request(tmp_path, monkeypatch):
         token.cancel("Stopped by operator")
         with pytest.raises(ExecutionAbortedError, match="Stopped by operator"):
             call.result(timeout=2)
+
+
+def test_codex_json_streaming_reports_reasoning_and_draft_progress(tmp_path, monkeypatch):
+    fake_codex = tmp_path / "fake-codex"
+    fake_codex.write_text(
+        f"#!{sys.executable}\n"
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        "args = sys.argv[1:]\n"
+        "assert '--json' in args\n"
+        "out_file = Path(args[args.index('--output-last-message') + 1])\n"
+        "_ = sys.stdin.read()\n"
+        "print(json.dumps({'type': 'item.updated', 'item': {'id': 'r1', 'type': 'reasoning', 'text': 'Checking Z clearance first'}}), flush=True)\n"
+        "print(json.dumps({'type': 'item.updated', 'item': {'id': 'm1', 'type': 'agent_message', 'text': 'def run_probe(mcp):\\n    return mcp.get_robot_state()'}}), flush=True)\n"
+        "out_file.write_text('```python\\ndef run_probe(mcp):\\n    return mcp.get_robot_state()\\n```')\n"
+    )
+    fake_codex.chmod(0o755)
+    monkeypatch.setenv("TRAX_CODEX_BIN", str(fake_codex))
+    events = []
+    result = backends.invoke_backend("codex_cli", "probe prompt", 5, model="test-model", on_progress=events.append)
+    assert any(ev.get("reasoning_preview") == "Checking Z clearance first" for ev in events)
+    assert any("def run_probe(mcp):" in (ev.get("draft_preview") or "") for ev in events)
+    assert "def run_probe(mcp):" in result["raw_output"]
+
+
+def test_openai_sse_streaming_reports_deltas(monkeypatch):
+    monkeypatch.setenv("TRAX_MODEL", "api-stream-model")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    def urlopen(request, **kwargs):
+        body = json.loads(request.data)
+        assert body["stream"] is True
+        sse_lines = [
+            b'data: {"type":"response.reasoning_summary_text.delta","delta":"Inspecting scene..."}\n',
+            b'data: {"type":"response.output_text.delta","delta":"def run_policy(mcp, params):\\n"}\n',
+            b'data: {"type":"response.output_text.delta","delta":"    return {\\"status\\": \\"completed\\"}"}\n',
+            b'data: {"type":"response.completed","response":{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"def run_policy(mcp, params):\\n    return {\\"status\\": \\"completed\\"}"}]}]}}\n',
+        ]
+        return io.BytesIO(b"".join(sse_lines))
+
+    monkeypatch.setattr(backends.urllib.request, "urlopen", urlopen)
+    events = []
+    res = backends.invoke_backend("openai_api", "obs", 2, on_progress=events.append)
+    assert any("Inspecting scene..." in (ev.get("reasoning_preview") or "") for ev in events)
+    assert any("def run_policy" in (ev.get("draft_preview") or "") for ev in events)
+    assert "def run_policy" in res["raw_output"]

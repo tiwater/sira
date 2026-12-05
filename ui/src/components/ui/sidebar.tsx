@@ -82,7 +82,10 @@ function SidebarProvider({
         _setOpen(openState)
       }
 
-      // This sets the cookie to keep the sidebar state.
+      // Persist sidebar state in both permanent localStorage and cookie.
+      try {
+        localStorage.setItem("sira.sidebar.open", JSON.stringify(openState))
+      } catch {}
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
     },
     [setOpenProp, open]

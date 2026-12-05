@@ -1,0 +1,692 @@
+[
+  {
+    "task": "libero_10_0",
+    "layout": 20,
+    "native_score": 0.0,
+    "native_steps": 302,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "tomato sauce"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4949,
+        "final_xy_distance_m": 0.4949,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.1987,
+        "final_xy_distance_m": 0.1987,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4754,
+        "final_xy_distance_m": 0.4754,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.435,
+        "final_xy_distance_m": 0.0245,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3422,
+        "final_xy_distance_m": 0.3422,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2252,
+        "final_xy_distance_m": 0.2252,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4865,
+        "final_xy_distance_m": 0.0642,
+        "toward_container_10cm": true
+      }
+    ]
+  },
+  {
+    "task": "libero_10_0",
+    "layout": 21,
+    "native_score": 0.0,
+    "native_steps": 132,
+    "policy_result": {
+      "reason": "source_approach_unconfirmed",
+      "released": []
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4784,
+        "final_xy_distance_m": 0.4808,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2115,
+        "final_xy_distance_m": 0.2115,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.489,
+        "final_xy_distance_m": 0.489,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4098,
+        "final_xy_distance_m": 0.4098,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3587,
+        "final_xy_distance_m": 0.3587,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2344,
+        "final_xy_distance_m": 0.2344,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.505,
+        "final_xy_distance_m": 0.505,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_0",
+    "layout": 22,
+    "native_score": 1.0,
+    "native_steps": 307,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "tomato sauce"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4506,
+        "final_xy_distance_m": 0.0454,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "butter_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2029,
+        "final_xy_distance_m": 0.2029,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4506,
+        "final_xy_distance_m": 0.4506,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4355,
+        "final_xy_distance_m": 0.4355,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3872,
+        "final_xy_distance_m": 0.3872,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2125,
+        "final_xy_distance_m": 0.2125,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.5169,
+        "final_xy_distance_m": 0.0156,
+        "toward_container_10cm": true
+      }
+    ]
+  },
+  {
+    "task": "libero_10_0",
+    "layout": 23,
+    "native_score": 0.0,
+    "native_steps": 292,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "tomato sauce"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4898,
+        "final_xy_distance_m": 0.4898,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.1976,
+        "final_xy_distance_m": 0.1976,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4867,
+        "final_xy_distance_m": 0.4867,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4297,
+        "final_xy_distance_m": 0.0252,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3436,
+        "final_xy_distance_m": 0.3436,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2287,
+        "final_xy_distance_m": 0.2287,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.5209,
+        "final_xy_distance_m": 0.0499,
+        "toward_container_10cm": true
+      }
+    ]
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 20,
+    "native_score": 1.0,
+    "native_steps": 283,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "cream cheese box",
+        "butter"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.431,
+        "final_xy_distance_m": 0.431,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.2511,
+        "final_xy_distance_m": 0.0242,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.5034,
+        "final_xy_distance_m": 0.0417,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4939,
+        "final_xy_distance_m": 0.4939,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3826,
+        "final_xy_distance_m": 0.3841,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4975,
+        "final_xy_distance_m": 0.4975,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2422,
+        "final_xy_distance_m": 0.2422,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 21,
+    "native_score": 0.0,
+    "native_steps": 0,
+    "policy_result": {
+      "reason": "joint_grounding_unavailable",
+      "released": []
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4432,
+        "final_xy_distance_m": 0.4432,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.258,
+        "final_xy_distance_m": 0.258,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.5295,
+        "final_xy_distance_m": 0.5295,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4848,
+        "final_xy_distance_m": 0.4848,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3852,
+        "final_xy_distance_m": 0.3852,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.5039,
+        "final_xy_distance_m": 0.5039,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2108,
+        "final_xy_distance_m": 0.2108,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 22,
+    "native_score": 1.0,
+    "native_steps": 288,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "cream cheese box",
+        "butter"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4176,
+        "final_xy_distance_m": 0.4176,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.223,
+        "final_xy_distance_m": 0.0356,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.5011,
+        "final_xy_distance_m": 0.0329,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.5029,
+        "final_xy_distance_m": 0.5029,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3467,
+        "final_xy_distance_m": 0.3467,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4492,
+        "final_xy_distance_m": 0.4492,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.193,
+        "final_xy_distance_m": 0.193,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 23,
+    "native_score": 1.0,
+    "native_steps": 290,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "butter",
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4232,
+        "final_xy_distance_m": 0.4232,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "butter_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.2217,
+        "final_xy_distance_m": 0.0351,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4967,
+        "final_xy_distance_m": 0.0505,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4984,
+        "final_xy_distance_m": 0.4984,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "milk_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2226,
+        "final_xy_distance_m": 0.2132,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "orange_juice_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.4381,
+        "final_xy_distance_m": 2.0753,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2237,
+        "final_xy_distance_m": 0.2194,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 20,
+    "native_score": 1.0,
+    "native_steps": 350,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4661,
+        "final_xy_distance_m": 0.0202,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4787,
+        "final_xy_distance_m": 0.0423,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3571,
+        "final_xy_distance_m": 0.3571,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2453,
+        "final_xy_distance_m": 0.2454,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 21,
+    "native_score": 0.0,
+    "native_steps": 317,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4579,
+        "final_xy_distance_m": 0.0408,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.473,
+        "final_xy_distance_m": 0.05,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.378,
+        "final_xy_distance_m": 0.378,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.245,
+        "final_xy_distance_m": 0.245,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 22,
+    "native_score": 0.0,
+    "native_steps": 322,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4173,
+        "final_xy_distance_m": 0.0332,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4704,
+        "final_xy_distance_m": 0.0481,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3728,
+        "final_xy_distance_m": 0.3731,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2571,
+        "final_xy_distance_m": 0.2571,
+        "toward_container_10cm": false
+      }
+    ]
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 23,
+    "native_score": 0.0,
+    "native_steps": 317,
+    "policy_result": {
+      "reason": "releases_commanded",
+      "released": [
+        "alphabet soup",
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "objects": [
+      {
+        "object": "alphabet_soup_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4702,
+        "final_xy_distance_m": 0.174,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "cream_cheese_1",
+        "requested": true,
+        "initial_xy_distance_m": 0.4426,
+        "final_xy_distance_m": 0.043,
+        "toward_container_10cm": true
+      },
+      {
+        "object": "ketchup_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.3518,
+        "final_xy_distance_m": 0.3516,
+        "toward_container_10cm": false
+      },
+      {
+        "object": "tomato_sauce_1",
+        "requested": false,
+        "initial_xy_distance_m": 0.2656,
+        "final_xy_distance_m": 0.2656,
+        "toward_container_10cm": false
+      }
+    ]
+  }
+]

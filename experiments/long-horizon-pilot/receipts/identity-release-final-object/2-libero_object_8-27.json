@@ -1,0 +1,271 @@
+{
+  "task": "libero_object_8",
+  "collection": 2,
+  "layout": 27,
+  "evidence_source": "simulator",
+  "grounding": "bound",
+  "wrist_view": false,
+  "reference_sha256": null,
+  "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+  "outcome": {
+    "complete": true,
+    "end_reason": "task_complete",
+    "episode_step_limit": 280,
+    "invalid_reason": null,
+    "native_control_steps": 236,
+    "native_reference_step_limit": 280,
+    "native_score": 1.0,
+    "native_success": true,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "native_completed",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": true
+  },
+  "result": {
+    "reason": "native_terminal",
+    "previously_released": []
+  },
+  "error": null,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": []
+      },
+      "state": "done",
+      "latency_ms": 0.59,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"sources\": [{\"label\": \"chocolate pudding\", \"xyz\": [0.10347003995923887, -0.19982779145596657, 0.0303466855363127]}], \"destination\": [-0.04255984382244604, 0.2625699119890811, 0.10394885313909463]}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 117.03,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-grip-2-1796433050826589113",
+      "result_preview": "{\"xyz\": [-0.14846466056582386, 2.432393188112099e-12, 0.2612794757296402], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.10347003995923887,
+          -0.19982779145596657,
+          0.24394885313909465
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 516.62,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-move-3-1796433050947809131",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.10347003995923887,
+          -0.19982779145596657,
+          0.012346685536312702
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 697.77,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-move-4-1796433051468448665",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 108.27,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-grip-5-1796433052170013367",
+      "result_preview": "{\"xyz\": [0.09683346161032991, -0.19463040327571823, 0.009624266877815632], \"width\": 0.04584631249260887}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.10347003995923887,
+          -0.19982779145596657,
+          0.24394885313909465
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 245.76,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-move-6-1796433052283973781",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.04255984382244604,
+          0.2625699119890811,
+          0.24394885313909465
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 529.33,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-move-7-1796433052534379334",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.01,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.040080017173458514, 0.2596608961311522, 0.24587069870164044], \"width\": 0.0458384092185212}"
+    },
+    {
+      "step": 9,
+      "action": "release_and_observe",
+      "arguments": {
+        "final": true
+      },
+      "state": "terminal",
+      "latency_ms": 107.12,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "d7a8b89e444b4d9591df6653809dcb4d-release_and_observe-9-1796433053067592080",
+      "result_preview": "{\"release_sent\": true, \"observation_ticks\": 0, \"status\": \"terminal\"}"
+    }
+  ],
+  "detections": [
+    {
+      "step": 0,
+      "image_sha256": "cb89f21e582bc45c071e7f09f67ab8e3f2cd88a9703055832c2fbd7abdc59ac6",
+      "packet": {
+        "sources": [
+          {
+            "label": "chocolate pudding",
+            "point": [
+              260,
+              631
+            ]
+          }
+        ],
+        "destination": [
+          795,
+          465
+        ]
+      }
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        0.10347003995923887,
+        -0.19982779145596657,
+        0.24394885313909465
+      ],
+      "errors_m": [
+        0.32202886523908125,
+        0.254112765214635,
+        0.17391165775093184,
+        0.0976316228613488,
+        0.038016223991729776,
+        0.014353083511055102,
+        0.02740147750197182,
+        0.02951981072758967,
+        0.02781787262379063,
+        0.025392706870092586,
+        0.019744293057120884,
+        0.007236382634603797
+      ]
+    },
+    {
+      "target": [
+        0.10347003995923887,
+        -0.19982779145596657,
+        0.012346685536312702
+      ],
+      "errors_m": [
+        0.23658176656060184,
+        0.1766482934973317,
+        0.10056194939729945,
+        0.060484778279103944,
+        0.06052614356453597,
+        0.058742087895184446,
+        0.05663828270874853,
+        0.05523444413659497,
+        0.05454334278571905,
+        0.054071960187928154,
+        0.05366094653899938,
+        0.05303155986558463,
+        0.05222245139619797,
+        0.05154323867544276,
+        0.004447304480973131
+      ]
+    },
+    {
+      "target": [
+        0.10347003995923887,
+        -0.19982779145596657,
+        0.24394885313909465
+      ],
+      "errors_m": [
+        0.2344761581538664,
+        0.1789937879067826,
+        0.11096868402201153,
+        0.04430395487447806,
+        0.012985712784729283,
+        0.004619086537130034
+      ]
+    },
+    {
+      "target": [
+        -0.04255984382244604,
+        0.2625699119890811,
+        0.24394885313909465
+      ],
+      "errors_m": [
+        0.48298805816515245,
+        0.4310780669052639,
+        0.3616558436548764,
+        0.29141830248333495,
+        0.23013107617390016,
+        0.16420217094933556,
+        0.09779870195907847,
+        0.03252933249392735,
+        0.01793376155716557,
+        0.013352974719809979,
+        0.004278481487278814
+      ]
+    }
+  ]
+}

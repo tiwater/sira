@@ -1,0 +1,375 @@
+{
+  "evidence_source": "recorded_training_data",
+  "sheet_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+  "calibration": {
+    "intrinsics": {
+      "matrix": [
+        [
+          309.01933598375615,
+          0.0,
+          128.0
+        ],
+        [
+          0.0,
+          309.01933598375615,
+          128.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 256,
+      "height": 256,
+      "fovy_deg": 45.0
+    },
+    "pose": {
+      "position_m": [
+        0.8965773716836134,
+        5.216182733499864e-07,
+        0.65
+      ],
+      "quaternion_wxyz": [
+        0.6182166363517069,
+        0.34323072246337577,
+        0.34323140791672746,
+        0.6182176496305746
+      ],
+      "frame": "world",
+      "convention": "OpenGL camera: looks along -Z, +Y up; image row 0 at the top"
+    }
+  },
+  "examples": [
+    {
+      "label": "alphabet soup",
+      "source": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 42,
+      "crop_sha256": "183a9a35634b0ce4078262c37aa34a7963b1b68654ac53fbdab2be19919d2535",
+      "size": [
+        10,
+        11
+      ]
+    },
+    {
+      "label": "alphabet soup",
+      "source": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 46,
+      "crop_sha256": "dc5a2e1c733c2b2733871f1e902d5bc4c147049e3fd19bca7381457423d8fd38",
+      "size": [
+        10,
+        13
+      ]
+    },
+    {
+      "label": "alphabet soup",
+      "source": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 46,
+      "crop_sha256": "16cc4a324eed0c0024dda49c65b5e7959eae5e201f98f4497344aca5b30646a8",
+      "size": [
+        10,
+        13
+      ]
+    },
+    {
+      "label": "bbq sauce",
+      "source": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 54,
+      "crop_sha256": "531169adbeeb9f55b71360b85460e2b0e45f43b4dc5a424a09f8b2abd551cbd4",
+      "size": [
+        8,
+        17
+      ]
+    },
+    {
+      "label": "bbq sauce",
+      "source": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 54,
+      "crop_sha256": "b20ad64eda4790ed7b6178c7214ce0dfec1689f5887049395f1fb7e289def9e3",
+      "size": [
+        8,
+        17
+      ]
+    },
+    {
+      "label": "bbq sauce",
+      "source": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 50,
+      "crop_sha256": "c0627be3b4b84a52499a7cbe6a798f9a5205ec132d87e5e1411e80412dc9fde7",
+      "size": [
+        8,
+        17
+      ]
+    },
+    {
+      "label": "butter",
+      "source": "pick_up_the_butter_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 63,
+      "crop_sha256": "3a72d5d6512d087d311e8bc00f700d005d4470aabfd4fb8ed89f5cc73a7c16cb",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "label": "butter",
+      "source": "pick_up_the_butter_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 51,
+      "crop_sha256": "242ad05160974703f3db691aee15d4634f152564f090092371f12c2f5f2ebe51",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "label": "butter",
+      "source": "pick_up_the_butter_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 59,
+      "crop_sha256": "a2a04b3be3ac652eaefde106f304589a8c977bf35b6649f4d6468c363657cf85",
+      "size": [
+        7,
+        8
+      ]
+    },
+    {
+      "label": "chocolate pudding",
+      "source": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 54,
+      "crop_sha256": "223dd9e0fe7b057417d25ef9d04928ee5981ad00f3ee4a85a924444a0ac1b54a",
+      "size": [
+        9,
+        9
+      ]
+    },
+    {
+      "label": "chocolate pudding",
+      "source": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 48,
+      "crop_sha256": "223dd9e0fe7b057417d25ef9d04928ee5981ad00f3ee4a85a924444a0ac1b54a",
+      "size": [
+        9,
+        9
+      ]
+    },
+    {
+      "label": "chocolate pudding",
+      "source": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 53,
+      "crop_sha256": "223dd9e0fe7b057417d25ef9d04928ee5981ad00f3ee4a85a924444a0ac1b54a",
+      "size": [
+        9,
+        9
+      ]
+    },
+    {
+      "label": "cream cheese",
+      "source": "pick_up_the_cream_cheese_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 54,
+      "crop_sha256": "077a8ca9ee1992b06abb463a79932c9f430780037d63bce3318e7cf76c4ae14b",
+      "size": [
+        8,
+        10
+      ]
+    },
+    {
+      "label": "cream cheese",
+      "source": "pick_up_the_cream_cheese_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 52,
+      "crop_sha256": "dd38d16dc9bd883912a25d233f13bb159554644db5c824fddd29ebe0b21216a1",
+      "size": [
+        7,
+        10
+      ]
+    },
+    {
+      "label": "cream cheese",
+      "source": "pick_up_the_cream_cheese_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 46,
+      "crop_sha256": "b4482f9c1dc414df00cb187cf38b90f7872e9208751fce561c02860e4f929d45",
+      "size": [
+        8,
+        10
+      ]
+    },
+    {
+      "label": "ketchup",
+      "source": "pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 53,
+      "crop_sha256": "780aa54a765e9e2f377e162ad6835156f264e6b0ce561ce9feb1a50917c9ad5b",
+      "size": [
+        10,
+        20
+      ]
+    },
+    {
+      "label": "ketchup",
+      "source": "pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 49,
+      "crop_sha256": "780aa54a765e9e2f377e162ad6835156f264e6b0ce561ce9feb1a50917c9ad5b",
+      "size": [
+        10,
+        20
+      ]
+    },
+    {
+      "label": "ketchup",
+      "source": "pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 42,
+      "crop_sha256": "780aa54a765e9e2f377e162ad6835156f264e6b0ce561ce9feb1a50917c9ad5b",
+      "size": [
+        10,
+        20
+      ]
+    },
+    {
+      "label": "milk",
+      "source": "pick_up_the_milk_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 47,
+      "crop_sha256": "11d2a23be52691d75568e4ef1ab9d45ce03675332625c4e85f73b521370ad3f5",
+      "size": [
+        10,
+        19
+      ]
+    },
+    {
+      "label": "milk",
+      "source": "pick_up_the_milk_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 40,
+      "crop_sha256": "b26c52bec61f64dac7e96b11d0f8d8a4112de9dbd7d7172af0863d48c88b6952",
+      "size": [
+        10,
+        19
+      ]
+    },
+    {
+      "label": "milk",
+      "source": "pick_up_the_milk_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 45,
+      "crop_sha256": "e56725afbe94bfae3f43ce449549b0420e6bf121ed71015175a709903eebfc05",
+      "size": [
+        10,
+        19
+      ]
+    },
+    {
+      "label": "orange juice",
+      "source": "pick_up_the_orange_juice_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 42,
+      "crop_sha256": "1e7d72157e5281080259570438ebad1e12f72581093aaaa6de85e543d6b39729",
+      "size": [
+        11,
+        21
+      ]
+    },
+    {
+      "label": "orange juice",
+      "source": "pick_up_the_orange_juice_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 48,
+      "crop_sha256": "1e7d72157e5281080259570438ebad1e12f72581093aaaa6de85e543d6b39729",
+      "size": [
+        11,
+        21
+      ]
+    },
+    {
+      "label": "orange juice",
+      "source": "pick_up_the_orange_juice_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 49,
+      "crop_sha256": "1e7d72157e5281080259570438ebad1e12f72581093aaaa6de85e543d6b39729",
+      "size": [
+        11,
+        21
+      ]
+    },
+    {
+      "label": "salad dressing",
+      "source": "pick_up_the_salad_dressing_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 51,
+      "crop_sha256": "b65386519d26ae1e9a91375299885fd131600ba183fb7442f66305f0acd7c865",
+      "size": [
+        10,
+        22
+      ]
+    },
+    {
+      "label": "salad dressing",
+      "source": "pick_up_the_salad_dressing_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 44,
+      "crop_sha256": "b65386519d26ae1e9a91375299885fd131600ba183fb7442f66305f0acd7c865",
+      "size": [
+        10,
+        22
+      ]
+    },
+    {
+      "label": "salad dressing",
+      "source": "pick_up_the_salad_dressing_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 48,
+      "crop_sha256": "b65386519d26ae1e9a91375299885fd131600ba183fb7442f66305f0acd7c865",
+      "size": [
+        10,
+        22
+      ]
+    },
+    {
+      "label": "tomato sauce",
+      "source": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_0",
+      "closure_tick": 54,
+      "crop_sha256": "f37e737053a4efaf6303addc9fd130ae4fba600ed72c6ab4e61a1c8df649af5c",
+      "size": [
+        11,
+        16
+      ]
+    },
+    {
+      "label": "tomato sauce",
+      "source": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_1",
+      "closure_tick": 78,
+      "crop_sha256": "f37e737053a4efaf6303addc9fd130ae4fba600ed72c6ab4e61a1c8df649af5c",
+      "size": [
+        11,
+        16
+      ]
+    },
+    {
+      "label": "tomato sauce",
+      "source": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo.hdf5",
+      "demonstration": "demo_2",
+      "closure_tick": 50,
+      "crop_sha256": "f37e737053a4efaf6303addc9fd130ae4fba600ed72c6ab4e61a1c8df649af5c",
+      "size": [
+        11,
+        16
+      ]
+    }
+  ]
+}

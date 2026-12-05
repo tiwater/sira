@@ -1,0 +1,25 @@
+% Auto-generated from experiments/iros-ablation-attribution/ablation_attribution_report.json (sha256:e71dd4cca50f)
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Ablation / Variant & Held-Out Pass & 5-Seed Mean$\pm$SD & Dup / Shadow ($/4$) & Fail (P/C/D/Pol) & $p$ vs.\ Full \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel A: Physics-Mismatched MuJoCo Workstation + Recorded Shadow ($n{=}84$/arm: $5{\times}16$ sim + $4$ rec.)}} \\
+\rowcolor{traxrow}\textbf{Full SIRA (Journal + Verifier + Calib.)} & \textbf{77/84 (91.7\%)} & \textbf{91.2\%$\pm$3.4\%} & \textbf{0 \,/\, 4/4} & 0/2/0/5 & ref. \\
+w/o Independent Verifier \& Shadow Gate & 61/84 (72.6\%) & 73.8\%$\pm$5.2\% & 0 \,/\, 2/4 & 0/21/0/2 & $0.0025$ \\
+w/o SQLite Intent Journal (same policy) & 58/84 (69.0\%) & 67.5\%$\pm$5.2\% & 0 \,/\, 4/4 & 0/2/0/24 & $<0.0001$ \\
+w/o Closed-Loop Sim Calibration & 45/84 (53.6\%) & 51.2\%$\pm$2.8\% & 0 \,/\, 4/4 & 0/2/0/37 & $<0.0001$ \\
+w/o Query-First Reconcile (blind retry) & 44/84 (52.4\%) & 50.0\%$\pm$4.4\% & 34 \,/\, 4/4 & 0/35/0/5 & $<0.0001$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel B: Multi-Appliance Async Concurrency \& Interlocks ($n{=}60$/arm: $5$ thermal/fault seeds $\times 12$)}} \\
+\rowcolor{traxrow}\textbf{Full SIRA (Pipelined + Journal)} & \textbf{60/60 (100.0\%)} & \textbf{100.0\%$\pm$0.0\%} & \textbf{0 dup / 0 locks} & \textbf{75.5$\pm$2.8/hr} & ref. \\
+w/o Concurrency (Sequential + Journal) & 60/60 (100.0\%) & 100.0\%$\pm$0.0\% & 0 dup / 0 locks & 46.4$\pm$1.4/hr & $1.0000$ \\
+w/o SQLite Journal (Pipelined Stateless) & 43/60 (71.7\%) & 71.7\%$\pm$4.6\% & 17 dup / 34 locks & 75.5$\pm$2.8/hr & $<0.0001$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel C: Zero-Intervention HITL Distillation Gate on 6-DoF SO-101 ($n{=}20$/arm) \& Robosuite Repair Ladder ($n{=}80$)}} \\
+\rowcolor{traxrow}\textbf{Full SIRA HITL (Unassisted Gate $\to$ v2)} & \textbf{20/20 (100.0\%)} & err 9.0\,mm & 0 online LLM & 0/0/0/0 & ref. \\
+w/o Zero-Intervention Gate (Assisted v1 kept) & 4/20 (20.0\%) & err 148.5\,mm & 0 online LLM & 0/16/0/0 & $<0.0001$ \\
+Robosuite v4 Full (Probe + AST Subr.\ Fix) & \textbf{72/80 (90.0\%)} & Nut 17/20 & Door 15/20 & 0/5/0/3 & ref. \\
+w/o AST Selective Subroutine \& Escape (v3) & 64/80 (80.0\%) & Nut 4/20 & Door 20/20 & --- & --- \\
+w/o ActiveProbe \& Screener (Direct Repair) & 41/80 (51.2\%) & Nut 1/20 & Door 0/20 & 0/30/0/9 & $<0.0001$ \\
+\bottomrule
+\end{tabular}

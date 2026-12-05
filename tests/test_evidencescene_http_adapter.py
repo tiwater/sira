@@ -12,8 +12,9 @@ import pytest
 
 np = pytest.importorskip("numpy")
 pytest.importorskip("evidencescene.spatial_runtime")
+from evidencescene import __version__ as sdk_version
 from evidencescene.spatial_runtime import EvidenceSceneRuntime
-from trax.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
+from sira.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
 from evidencescene.surface.mesh_codec import decode_surface_mesh_binary
 
 
@@ -167,6 +168,7 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         health = _http_json(opener, f"{base}/v1/health")
         assert health["status"] == "ok"
         assert health["service"] == "evidencescene-v3"
+        assert health["sdk_version"] == sdk_version
         for path in ("/", "/viewer", "/static/viewer.js"):
             with pytest.raises(urllib.error.HTTPError) as exc:
                 opener.open(base + path, timeout=5)
@@ -203,6 +205,9 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         assert ap["selected_candidate"] is not None
         assert ap["reason"] == "least_motion_wrist_viewpoint_meeting_requirements"
 
+        assert _http_json(opener, f"{base}/v1/release_assessment", {"assessment_id": handle["assessment_id"]})["released"]
+        assert _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": handle["assessment_id"]})["decision"] == "invalidate_plan"
+
         # 5. Operator surface target selection & revision-aware revalidation
         sel1 = _http_json(opener, f"{base}/v1/select_surface", {"entity_id": "fixed_tabletop", "target_xyz_m": [0.30, -0.08, 1.0]})
         assert sel1["ok"] is True
@@ -210,6 +215,14 @@ def test_evidencescene_service_unified_state_estm_and_epistemic_lifecycle() -> N
         assert plan1["status"] == "satisfied"
         assert _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": plan1["assessment_id"]})["decision"] == "target_available"
 
+        for endpoint, request in [
+            ("select_surface", {"entity_id": "fixed_tabletop", "point_index": 0}),
+            ("assess", {"task_mode": "selected_point"}),
+        ]:
+            with pytest.raises(urllib.error.HTTPError) as conflict:
+                _http_json(opener, f"{base}/v1/{endpoint}", {**request, "expected_cursor": snap["cursor"]})
+            assert conflict.value.code == 409
+        assert _http_json(opener, f"{base}/v1/snapshot")["cursor"] == sel1["cursor"]
         sel2 = _http_json(opener, f"{base}/v1/select_surface", {"entity_id": "fixed_tabletop", "target_xyz_m": [0.30, 0.08, 1.0]})
         assert sel2["ok"] is True
         reval = _http_json(opener, f"{base}/v1/revalidate", {"assessment_id": plan1["assessment_id"]})

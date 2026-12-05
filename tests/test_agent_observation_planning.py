@@ -1,8 +1,8 @@
 import pytest
 
-from trax.agent_engine import TraxAgentEngine, _verify_outcome
-from trax.attribution import classify_mcp_execution
-from trax.mcp_protocol import MCPToolSpec
+from sira.agent_engine import SiraAgentEngine, _verify_outcome
+from sira.attribution import classify_mcp_execution
+from sira.mcp_protocol import MCPToolSpec
 
 
 class Client:
@@ -24,7 +24,7 @@ def test_initial_snapshot_uses_host_declared_readers():
     tools = [tool("pressure", read_only=True, initial_observation=True), tool("observe_scene"),
              tool("calibrate", initial_observation=True), tool("audit", read_only=True)]
     del tools[1]["annotations"]  # legacy descriptor
-    obs = TraxAgentEngine._read_initial_observation(client, tools)
+    obs = SiraAgentEngine._read_initial_observation(client, tools)
     assert client.calls == ["observe_scene", "pressure"]
     assert obs["pressure"] == {"kPa": 12}
     assert obs["observe_scene"]["status"] == "unavailable"

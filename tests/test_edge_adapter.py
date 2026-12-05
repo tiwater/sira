@@ -4,16 +4,16 @@ from __future__ import annotations
 from typing import Any, Mapping
 import pytest
 
-from trax.config import (
+from sira.config import (
     CapabilityRequirementConfig,
     ExperimentBudgetConfig,
     HostConnectionConfig,
     ObjectBindingConfig,
     SceneConfig,
 )
-from trax.contracts import digest
-from trax.edge_adapter import EdgeHostAdapter, TransportError, TransportTimeoutError
-from trax.journal import Journal
+from sira.contracts import digest
+from sira.edge_adapter import EdgeHostAdapter, TransportError, TransportTimeoutError
+from sira.journal import Journal
 
 
 COFFEE_METHODS = [
@@ -285,3 +285,19 @@ def test_execute_detects_fault_recovery_and_duplicate_non_idempotent():
     done_res = adapter.execute_policy("def run_policy(sdk, p): return {'status': 'done'}", command_id="cmd-done")
     assert done_res.status == "completed"
     assert done_res.host_runtime_status == "done"
+
+
+def test_foreign_command_in_reply_or_conflicting_audit_requires_reconciliation(tmp_path):
+    transport = FakeTransport()
+    adapter = EdgeHostAdapter(_make_config(allow_live_actuation=True), transport=transport)
+    transport.post_responses["http://127.0.0.1:8080/cap/execute"] = _cap_state_payload(
+        status="completed", command_id="unrelated"
+    )
+    with Journal(tmp_path / "orders.sqlite") as journal:
+        res = adapter.execute_policy("def run_policy(sdk, p): return {}", command_id="expected", journal=journal)
+        assert res.status == "unknown_outcome"
+        state = _cap_state_payload(status="completed", command_id="expected")
+        state["runtime"]["auditRecord"]["command_id"] = "unrelated"
+        transport.get_responses["http://127.0.0.1:8080/cap/state"] = state
+        assert adapter.reconcile_command("expected", journal=journal).status == "still_unknown"
+        assert sum(1 for method, _ in transport.calls if method == "POST") == 1

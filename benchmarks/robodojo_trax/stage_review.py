@@ -90,7 +90,7 @@ def transport_verdict(held_at_lift, staged_after_release):
 
 
 def review(source, replay, *, contract=None):
-    from trax.backends import invoke_backend
+    from sira.backends import invoke_backend
     prompt = PROMPT
     if contract is not None:
         if hashlib.sha256(source.read_bytes()).hexdigest() != contract["reference_sha256"]:

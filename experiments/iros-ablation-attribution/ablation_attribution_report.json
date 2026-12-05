@@ -1,0 +1,624 @@
+{
+  "archived_ablations_and_attribution": {
+    "evidence_source": "simulator",
+    "ladder_open_vocab_perception_ablation": {
+      "accuracy": 0.6875,
+      "passed": 88,
+      "total": 128,
+      "wilson_95_ci": [
+        0.6027,
+        0.7613
+      ]
+    },
+    "libero_object_attribution": {
+      "aspire_protocol": {
+        "failed_trials": 10,
+        "failure_codes": {
+          "grasp_missed_or_slip": 10
+        },
+        "layers": {
+          "control": 10,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "passed_trials": 90,
+        "total_trials": 100
+      },
+      "craft_full": {
+        "failed_trials": 12,
+        "failure_codes": {
+          "grasp_missed_or_slip": 4,
+          "insertion_or_release_precision_error": 8
+        },
+        "layers": {
+          "control": 12,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "passed_trials": 88,
+        "total_trials": 100
+      },
+      "rax_protocol": {
+        "failed_trials": 20,
+        "failure_codes": {
+          "grasp_missed_or_slip": 20
+        },
+        "layers": {
+          "control": 20,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "passed_trials": 80,
+        "total_trials": 100
+      },
+      "simex_protocol": {
+        "failed_trials": 18,
+        "failure_codes": {
+          "grasp_missed_or_slip": 10,
+          "never_closed_gripper_early_abort": 8
+        },
+        "layers": {
+          "control": 10,
+          "device": 0,
+          "perception": 0,
+          "policy": 8
+        },
+        "passed_trials": 82,
+        "total_trials": 100
+      },
+      "strong_zeroshot": {
+        "failed_trials": 81,
+        "failure_codes": {
+          "approach_missed_object": 10,
+          "grasp_missed_or_slip": 28,
+          "insertion_or_release_precision_error": 5,
+          "never_closed_gripper_early_abort": 38
+        },
+        "layers": {
+          "control": 43,
+          "device": 0,
+          "perception": 0,
+          "policy": 38
+        },
+        "passed_trials": 19,
+        "total_trials": 100
+      }
+    },
+    "robosuite_ablation_ladder": {
+      "direct_repair_no_probe_screener": {
+        "door_passed": 0,
+        "label": "w/o ActiveProbe & Multi-Hypothesis Screener (Direct Repair)",
+        "nut_passed": 1,
+        "passed": 41,
+        "total": 80,
+        "wilson_95_ci": [
+          0.4049,
+          0.6189
+        ]
+      },
+      "sira_v3_no_subroutine": {
+        "door_passed": 20,
+        "label": "w/o AST Selective Subroutine & Stagnation Escape (SIRA v3)",
+        "nut_passed": 4,
+        "passed": 64,
+        "total": 80,
+        "wilson_95_ci": [
+          0.6995,
+          0.873
+        ]
+      },
+      "sira_v4_full": {
+        "door_passed": 15,
+        "label": "Full SIRA (ActiveProbe + Screener + AST Subroutine + Stagnation Escape)",
+        "nut_passed": 17,
+        "passed": 72,
+        "total": 80,
+        "wilson_95_ci": [
+          0.8149,
+          0.9485
+        ]
+      },
+      "strong_zeroshot": {
+        "door_passed": 0,
+        "label": "w/o Iterative Closed-Loop Repair (Strong Zero-Shot)",
+        "nut_passed": 0,
+        "passed": 20,
+        "total": 80,
+        "wilson_95_ci": [
+          0.1681,
+          0.3548
+        ]
+      }
+    },
+    "robosuite_v4_attribution": {
+      "aspire_protocol": {
+        "failed_trials": 31,
+        "failure_codes": {
+          "door_pull_arc_incomplete": 1,
+          "insertion_or_release_precision_error": 4,
+          "insertion_too_high_or_step_exhausted": 15,
+          "latch_not_unlatched": 10,
+          "transport_or_goal_alignment_error": 1
+        },
+        "layers": {
+          "control": 31,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "passed_trials": 49,
+        "total_trials": 80
+      },
+      "capx_protocol": {
+        "failed_trials": 13,
+        "failure_codes": {
+          "grasp_missed_or_slip": 1,
+          "insertion_or_release_precision_error": 5,
+          "latch_not_unlatched": 6,
+          "transport_or_goal_alignment_error": 1
+        },
+        "layers": {
+          "control": 13,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "passed_trials": 67,
+        "total_trials": 80
+      },
+      "craft_full": {
+        "failed_trials": 8,
+        "failure_codes": {
+          "door_pull_arc_incomplete": 4,
+          "latch_not_unlatched": 1,
+          "never_closed_gripper_early_abort": 3
+        },
+        "layers": {
+          "control": 5,
+          "device": 0,
+          "perception": 0,
+          "policy": 3
+        },
+        "passed_trials": 72,
+        "total_trials": 80
+      },
+      "simex_direct_repair": {
+        "failed_trials": 39,
+        "failure_codes": {
+          "door_pull_arc_incomplete": 3,
+          "grasp_missed_or_slip": 4,
+          "insertion_too_high_or_step_exhausted": 6,
+          "latch_not_unlatched": 17,
+          "never_closed_gripper_early_abort": 9
+        },
+        "layers": {
+          "control": 30,
+          "device": 0,
+          "perception": 0,
+          "policy": 9
+        },
+        "passed_trials": 41,
+        "total_trials": 80
+      },
+      "simex_protocol": {
+        "failed_trials": 29,
+        "failure_codes": {
+          "door_pull_arc_incomplete": 4,
+          "insertion_too_high_or_step_exhausted": 19,
+          "latch_not_unlatched": 5,
+          "never_closed_gripper_early_abort": 1
+        },
+        "layers": {
+          "control": 28,
+          "device": 0,
+          "perception": 0,
+          "policy": 1
+        },
+        "passed_trials": 51,
+        "total_trials": 80
+      },
+      "strong_zeroshot": {
+        "failed_trials": 60,
+        "failure_codes": {
+          "grasp_missed_or_slip": 20,
+          "latch_not_unlatched": 20,
+          "never_closed_gripper_early_abort": 20
+        },
+        "layers": {
+          "control": 40,
+          "device": 0,
+          "perception": 0,
+          "policy": 20
+        },
+        "passed_trials": 20,
+        "total_trials": 80
+      }
+    },
+    "source_sha256": {
+      "experiments/goal-v3-simex-parity/robosuite-parity-v3/robosuite_prior_work_report.json": "d21fe16f3ad9",
+      "experiments/ladder-simpler-long/open_vocab_dual_panel_report.json": "83d8f44820cc",
+      "experiments/trax-2.0-m1/libero-object-blind/libero_report.json": "f4dcc6ad6138",
+      "experiments/trax-2.0-m1/robosuite-v4/robosuite_prior_work_report.json": "bab3e2e915e3",
+      "experiments/workflow-skill-pair/integrated-restart.json": "4870f9b01686"
+    },
+    "subprocess_crash_restart_69": {
+      "complete_when_reconcilable": "45/45",
+      "fail_closed_when_ambiguous": "24/24",
+      "regression_74_passed": "74/74",
+      "total_scenarios": 69
+    }
+  },
+  "benchmark_version": "SIRA-IROS-Ablation-v1.0",
+  "combo_multiseed_60": {
+    "evidence_source": "simulator",
+    "num_replicates": 5,
+    "paired_mcnemar_vs_sira": {
+      "no_journal_pipelined": {
+        "discordant": 17,
+        "n_a_only": 17,
+        "n_b_only": 0,
+        "p_value": 1.5e-05
+      },
+      "no_pipelining_journaled": {
+        "discordant": 0,
+        "n_a_only": 0,
+        "n_b_only": 0,
+        "p_value": 1.0
+      },
+      "sequential_stateless": {
+        "discordant": 17,
+        "n_a_only": 17,
+        "n_b_only": 0,
+        "p_value": 1.5e-05
+      }
+    },
+    "scenarios_per_replicate": 12,
+    "simulator_engine": "discrete_event_multi_appliance_interlock",
+    "summary_by_arm": {
+      "no_journal_pipelined": {
+        "arm_id": "no_journal_pipelined",
+        "duplicate_non_idempotent_orders": 17,
+        "enable_journal_proxy": false,
+        "interlock_violations": 34,
+        "label": "w/o Journal (Pipelined Stateless)",
+        "mean_completed_cycle_s": 47.75,
+        "pass_rate": 0.7167,
+        "passed": 43,
+        "rep_mean_pass_pct": 71.67,
+        "rep_sd_pass_pct": 4.56,
+        "throughput_orders_per_hour": 75.5,
+        "throughput_sd_orders_per_hour": 2.84,
+        "total": 60,
+        "wilson_95_ci": [
+          0.5923,
+          0.8149
+        ]
+      },
+      "no_pipelining_journaled": {
+        "arm_id": "no_pipelining_journaled",
+        "duplicate_non_idempotent_orders": 0,
+        "enable_journal_proxy": true,
+        "interlock_violations": 0,
+        "label": "w/o Concurrency (Sequential + Journal)",
+        "mean_completed_cycle_s": 77.7,
+        "pass_rate": 1.0,
+        "passed": 60,
+        "rep_mean_pass_pct": 100.0,
+        "rep_sd_pass_pct": 0.0,
+        "throughput_orders_per_hour": 46.4,
+        "throughput_sd_orders_per_hour": 1.38,
+        "total": 60,
+        "wilson_95_ci": [
+          0.9398,
+          1.0
+        ]
+      },
+      "sequential_stateless": {
+        "arm_id": "sequential_stateless",
+        "duplicate_non_idempotent_orders": 17,
+        "enable_journal_proxy": false,
+        "interlock_violations": 18,
+        "label": "w/o Both (Sequential Stateless)",
+        "mean_completed_cycle_s": 77.52,
+        "pass_rate": 0.7167,
+        "passed": 43,
+        "rep_mean_pass_pct": 71.67,
+        "rep_sd_pass_pct": 4.56,
+        "throughput_orders_per_hour": 46.4,
+        "throughput_sd_orders_per_hour": 1.4,
+        "total": 60,
+        "wilson_95_ci": [
+          0.5923,
+          0.8149
+        ]
+      },
+      "sira_pipelined_journaled": {
+        "arm_id": "sira_pipelined_journaled",
+        "duplicate_non_idempotent_orders": 0,
+        "enable_journal_proxy": true,
+        "interlock_violations": 0,
+        "label": "SIRA Pipelined + Journal",
+        "mean_completed_cycle_s": 47.75,
+        "pass_rate": 1.0,
+        "passed": 60,
+        "rep_mean_pass_pct": 100.0,
+        "rep_sd_pass_pct": 0.0,
+        "throughput_orders_per_hour": 75.5,
+        "throughput_sd_orders_per_hour": 2.84,
+        "total": 60,
+        "wilson_95_ci": [
+          0.9398,
+          1.0
+        ]
+      }
+    },
+    "total_trials_per_arm": 60
+  },
+  "evidence_sources": [
+    "simulator",
+    "recorded_data"
+  ],
+  "finished_at_utc": "2026-12-04T05:21:58.121019+00:00",
+  "hardware_approval": false,
+  "hitl_distillation_ablation_20": {
+    "archived_policy_sources": {
+      "no_zero_intervention_gate": "experiments/hitl-wrong-object-pick/v1_defective_policy.py",
+      "sira_zero_intervention_gate": "experiments/hitl-wrong-object-pick/v2_revised_skill.py"
+    },
+    "evidence_source": "simulator",
+    "paired_mcnemar_vs_sira": {
+      "discordant": 16,
+      "n_a_only": 16,
+      "n_b_only": 0,
+      "p_value": 3.1e-05
+    },
+    "simulator_engine": "mujoco_3.3.0_so101_6dof",
+    "summary_by_arm": {
+      "no_zero_intervention_gate": {
+        "arm_id": "no_zero_intervention_gate",
+        "control_red_passed": 4,
+        "control_red_total": 4,
+        "dual_object_green_passed": 0,
+        "dual_object_green_total": 16,
+        "failure_attribution_counts": {
+          "control": 16,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "human_interventions_at_eval": 0,
+        "label": "w/o Zero-Intervention Gate (Assisted v1 Kept)",
+        "mean_zone_error_mm": 148.54,
+        "online_llm_calls": 0,
+        "pass_rate": 0.2,
+        "passed": 4,
+        "policy_sha256": "2f215e80f7be",
+        "total": 20,
+        "wilson_95_ci": [
+          0.0807,
+          0.416
+        ]
+      },
+      "sira_zero_intervention_gate": {
+        "arm_id": "sira_zero_intervention_gate",
+        "control_red_passed": 4,
+        "control_red_total": 4,
+        "dual_object_green_passed": 16,
+        "dual_object_green_total": 16,
+        "failure_attribution_counts": {
+          "control": 0,
+          "device": 0,
+          "perception": 0,
+          "policy": 0
+        },
+        "human_interventions_at_eval": 0,
+        "label": "Full SIRA (Zero-Intervention Gate -> v2)",
+        "mean_zone_error_mm": 8.97,
+        "online_llm_calls": 0,
+        "pass_rate": 1.0,
+        "passed": 20,
+        "policy_sha256": "cce0cb038a23",
+        "total": 20,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "total_trials_per_arm": 20
+  },
+  "online_llm_calls": 0,
+  "physical_robot_runs": 0,
+  "provenance": {
+    "git_commit": null,
+    "worktree_dirty": null
+  },
+  "wall_s": 8.96,
+  "workstation_ablation_84": {
+    "archived_policy_sources": {
+      "no_sim_calibration": "experiments/goal-v3-simex-parity/sim2sim-stage2/policies/zeroshot_sim2sim.py",
+      "no_verifier_shadow": "experiments/goal-v2-20261122/cafebench-v2/policies/simex_direct_repair.py",
+      "sira_full": "experiments/goal-v3-simex-parity/sim2sim-stage2/policies/craft_full.py"
+    },
+    "evidence_sources": [
+      "simulator",
+      "recorded_data"
+    ],
+    "num_replicates": 5,
+    "paired_mcnemar_vs_sira_full": {
+      "blind_retry_no_reconcile": {
+        "discordant": 33,
+        "n_a_only": 33,
+        "n_b_only": 0,
+        "p_value": 0.0
+      },
+      "no_journal": {
+        "discordant": 19,
+        "n_a_only": 19,
+        "n_b_only": 0,
+        "p_value": 4e-06
+      },
+      "no_sim_calibration": {
+        "discordant": 32,
+        "n_a_only": 32,
+        "n_b_only": 0,
+        "p_value": 0.0
+      },
+      "no_verifier_shadow": {
+        "discordant": 26,
+        "n_a_only": 21,
+        "n_b_only": 5,
+        "p_value": 0.002494
+      }
+    },
+    "recorded_shadow_frames": 4,
+    "scenarios_per_replicate": 16,
+    "simulator_engine": "mujoco_3.3.0_cafe",
+    "summary_by_arm": {
+      "blind_retry_no_reconcile": {
+        "arm_id": "blind_retry_no_reconcile",
+        "duplicate_non_idempotent": 34,
+        "enable_journal_proxy": false,
+        "failure_attribution_counts": {
+          "control": 35,
+          "device": 0,
+          "perception": 0,
+          "policy": 5
+        },
+        "false_actuations": 0,
+        "label": "w/o Query-First Reconcile (Retry)",
+        "pass_rate": 0.5238,
+        "passed": 44,
+        "policy_sha256": "42c926052448",
+        "shadow_gate_active": true,
+        "shadow_passed": 4,
+        "shadow_total": 4,
+        "target_5seed_mean_pct": 50.0,
+        "target_5seed_sd_pct": 4.42,
+        "target_passed": 40,
+        "target_total": 80,
+        "total": 84,
+        "wilson_95_ci": [
+          0.4183,
+          0.6272
+        ]
+      },
+      "no_journal": {
+        "arm_id": "no_journal",
+        "duplicate_non_idempotent": 0,
+        "enable_journal_proxy": false,
+        "failure_attribution_counts": {
+          "control": 2,
+          "device": 0,
+          "perception": 0,
+          "policy": 24
+        },
+        "false_actuations": 0,
+        "label": "w/o SQLite Intent Journal",
+        "pass_rate": 0.6905,
+        "passed": 58,
+        "policy_sha256": "20fe544f73a1",
+        "shadow_gate_active": true,
+        "shadow_passed": 4,
+        "shadow_total": 4,
+        "target_5seed_mean_pct": 67.5,
+        "target_5seed_sd_pct": 5.23,
+        "target_passed": 54,
+        "target_total": 80,
+        "total": 84,
+        "wilson_95_ci": [
+          0.5851,
+          0.7792
+        ]
+      },
+      "no_sim_calibration": {
+        "arm_id": "no_sim_calibration",
+        "duplicate_non_idempotent": 0,
+        "enable_journal_proxy": true,
+        "failure_attribution_counts": {
+          "control": 2,
+          "device": 0,
+          "perception": 0,
+          "policy": 37
+        },
+        "false_actuations": 0,
+        "label": "w/o Closed-Loop Sim Calibration",
+        "pass_rate": 0.5357,
+        "passed": 45,
+        "policy_sha256": "ab315e844287",
+        "shadow_gate_active": true,
+        "shadow_passed": 4,
+        "shadow_total": 4,
+        "target_5seed_mean_pct": 51.25,
+        "target_5seed_sd_pct": 2.8,
+        "target_passed": 41,
+        "target_total": 80,
+        "total": 84,
+        "wilson_95_ci": [
+          0.4298,
+          0.6385
+        ]
+      },
+      "no_verifier_shadow": {
+        "arm_id": "no_verifier_shadow",
+        "duplicate_non_idempotent": 0,
+        "enable_journal_proxy": false,
+        "failure_attribution_counts": {
+          "control": 21,
+          "device": 0,
+          "perception": 0,
+          "policy": 2
+        },
+        "false_actuations": 0,
+        "label": "w/o Verifier & Shadow Gate",
+        "pass_rate": 0.7262,
+        "passed": 61,
+        "policy_sha256": "464d7830d839",
+        "shadow_gate_active": false,
+        "shadow_passed": 2,
+        "shadow_total": 4,
+        "target_5seed_mean_pct": 73.75,
+        "target_5seed_sd_pct": 5.23,
+        "target_passed": 59,
+        "target_total": 80,
+        "total": 84,
+        "wilson_95_ci": [
+          0.6225,
+          0.8101
+        ]
+      },
+      "sira_full": {
+        "arm_id": "sira_full",
+        "duplicate_non_idempotent": 0,
+        "enable_journal_proxy": true,
+        "failure_attribution_counts": {
+          "control": 2,
+          "device": 0,
+          "perception": 0,
+          "policy": 5
+        },
+        "false_actuations": 0,
+        "label": "Full SIRA (Ours)",
+        "pass_rate": 0.9167,
+        "passed": 77,
+        "policy_sha256": "20fe544f73a1",
+        "shadow_gate_active": true,
+        "shadow_passed": 4,
+        "shadow_total": 4,
+        "target_5seed_mean_pct": 91.25,
+        "target_5seed_sd_pct": 3.42,
+        "target_passed": 73,
+        "target_total": 80,
+        "total": 84,
+        "wilson_95_ci": [
+          0.8378,
+          0.959
+        ]
+      }
+    },
+    "total_trials_per_arm": 84
+  }
+}

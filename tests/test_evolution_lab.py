@@ -6,11 +6,11 @@ import tempfile
 import threading
 import time
 
-from trax.benchmark import builtin_reference_policy_source
-from trax.config import SceneConfig
-from trax.embodiments import EmbodimentManager, build_rax_coverage_matrix, load_archived_policy_comparison
+from sira.benchmark import builtin_reference_policy_source
+from sira.config import SceneConfig
+from sira.embodiments import EmbodimentManager, build_rax_coverage_matrix, load_archived_policy_comparison
 from benchmarks.evolution_lab import EvolutionLabController
-from trax.host_driver import FixtureHostDriver
+from sira.host_driver import FixtureHostDriver
 
 
 def _wait_idle(lab: EvolutionLabController, timeout_s: float = 10.0) -> dict:
@@ -159,7 +159,7 @@ def test_custom_simulator_connection_preserves_operator_permissions(tmp_path, mo
         captured.append(config)
         return primary
 
-    monkeypatch.setattr("trax.embodiments.create_host_driver", create_driver)
+    monkeypatch.setattr("sira.embodiments.create_host_driver", create_driver)
     manager = EmbodimentManager(cfg, primary, tmp_path)
     _, meta = manager.switch(host_url="https://simulator.example", evidence_source="simulator")
 

@@ -1,0 +1,1150 @@
+{
+  "public_dir": "experiments/transport-acceptance/public",
+  "initial_only": false,
+  "evidencescene_spatial_relations_sha256": "4b3169d2017ccac14c73439ab633b61f46c14ca09ef0749845c6ab8ec52f181d",
+  "identity_references_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+  "cases": [
+    {
+      "case": "3236c859e3a97a61",
+      "decision": "no",
+      "reason": "region_interior_unchanged_and_no_surface_object_moved [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the ketchup and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": false,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the ketchup and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "46849cb6-e3cc-4f78-a6d5-32a7914991d1",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857251449631,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857251622140,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              0.2103285806700166,
+              0.028669167323188038,
+              0.09961503656004675
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.0
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "no",
+          "entity_id": "pick the ketchup and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "46849cb6-e3cc-4f78-a6d5-32a7914991d1",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857251449631,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857251622140,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "region_interior_unchanged_and_no_surface_object_moved",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544639342910068,
+            "rim_z_m": 0.14266190702975584,
+            "static_inside_area_cm2": 0.0,
+            "static_above_rim_area_cm2": 0.0,
+            "world_heightfield_inside_delta_cm2": 0.0,
+            "world_heightfield_above_delta_cm2": 0.0,
+            "inside_z50_m": null,
+            "overhead_sees_region": false,
+            "overhead_core_area_cm2": 0.0,
+            "overhead_elevated_area_cm2": 0.0,
+            "overhead_delta_above_baseline_cm2": 0.0,
+            "overhead_high_above_rim_area_cm2": 0.0,
+            "overhead_object_z_range_m": null,
+            "vacated_surface_clusters": 0,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": null,
+            "compare_against_revision": 2
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "54c37748f3e55977",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark lid and a red-and-green label matching the tomato sauce reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the tomato sauce and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the tomato sauce and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "18ee8889-cc21-466b-a555-b9544db88986",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857292374128,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857292601341,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              0.008832910691422596,
+              0.2870294070053394,
+              0.21711046867189357
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.10810729441370437
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the tomato sauce and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "18ee8889-cc21-466b-a555-b9544db88986",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857292374128,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644857292601341,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark lid and a red-and-green label matching the tomato sauce reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544653804040694,
+            "rim_z_m": 0.14238921214259728,
+            "static_inside_area_cm2": 31.205435563169978,
+            "static_above_rim_area_cm2": 9.128452220213843,
+            "world_heightfield_inside_delta_cm2": 12.75,
+            "world_heightfield_above_delta_cm2": 4.5,
+            "inside_z50_m": 0.13453120711372968,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 158.80113327238666,
+            "overhead_elevated_area_cm2": 110.7788269630299,
+            "overhead_delta_above_baseline_cm2": 79.48739335744202,
+            "overhead_high_above_rim_area_cm2": 0.10409774908399763,
+            "overhead_object_z_range_m": [
+              0.05814300588144693,
+              0.13487467905853412
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.7377973488543091,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed can has a dark lid and a red-and-green label matching the tomato sauce reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "576cbe100fbc6f8f",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The flat blue rectangular package has the same pale horizontal band as the cream cheese reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the cream cheese and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the cream cheese and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "b82ca2ab-537e-4e79-b45a-8d4ed25b4470",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644866846408799,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644866846567211,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.011399352571310459,
+              0.2884157204937449,
+              0.21344591981813682
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.07183397422911281
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the cream cheese and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "b82ca2ab-537e-4e79-b45a-8d4ed25b4470",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644866846408799,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644866846567211,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The flat blue rectangular package has the same pale horizontal band as the cream cheese reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023752886700893483,
+            "rim_z_m": 0.1424575311596344,
+            "static_inside_area_cm2": 27.93622695997229,
+            "static_above_rim_area_cm2": 7.980424173660806,
+            "world_heightfield_inside_delta_cm2": 10.5,
+            "world_heightfield_above_delta_cm2": 5.25,
+            "inside_z50_m": 0.13637414260684871,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 173.92636999567338,
+            "overhead_elevated_area_cm2": 83.57962516436368,
+            "overhead_delta_above_baseline_cm2": 67.33793596849414,
+            "overhead_high_above_rim_area_cm2": 0.05577499171371579,
+            "overhead_object_z_range_m": [
+              0.05650498455670553,
+              0.14613727043908947
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8845538294283066,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The flat blue rectangular package has the same pale horizontal band as the cream cheese reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "61f9023a9a87c4e1",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark gray lid and red-over-green label matching the tomato sauce reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the tomato sauce and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the tomato sauce and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "323b8095-9dea-4ab7-be2a-fc5f5510ad21",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875688038074,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875688190304,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              0.002372102674531461,
+              0.29073160784605195,
+              0.2048736645609903
+            ],
+            "under_reference_free_fraction": 0.8888888888888888,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.03203709415370856
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the tomato sauce and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "323b8095-9dea-4ab7-be2a-fc5f5510ad21",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875688038074,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875688190304,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark gray lid and red-over-green label matching the tomato sauce reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023648046437176884,
+            "rim_z_m": 0.1425920594335482,
+            "static_inside_area_cm2": 48.73952271740514,
+            "static_above_rim_area_cm2": 6.488373599687077,
+            "world_heightfield_inside_delta_cm2": 1.0,
+            "world_heightfield_above_delta_cm2": 1.75,
+            "inside_z50_m": 0.13998499178472928,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 139.92099197337458,
+            "overhead_elevated_area_cm2": 86.47718836931875,
+            "overhead_delta_above_baseline_cm2": 80.42412354039918,
+            "overhead_high_above_rim_area_cm2": 0.016039507078194258,
+            "overhead_object_z_range_m": [
+              0.06445115168966728,
+              0.14925529374139868
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8812529449096782,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed can has a dark gray lid and red-over-green label matching the tomato sauce reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "9cd48be6f19bc811",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has the dark lid, blue label, and gold lower band shown in the alphabet soup examples. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the alphabet soup and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the alphabet soup and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "a7d202ad-807c-497a-af4c-9c4ec67e9f21",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644883788246384,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644883788401600,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.0007424907401032506,
+              0.2851580432146332,
+              0.20279925136560706
+            ],
+            "under_reference_free_fraction": 0.4444444444444444,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 7.743774599996466,
+            "above_rim_suspended_area_cm2": 1.2901103029880048,
+            "close_wrist_object_area_cm2": 0.10846892124356676
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the alphabet soup and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "a7d202ad-807c-497a-af4c-9c4ec67e9f21",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644883788246384,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644883788401600,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has the dark lid, blue label, and gold lower band shown in the alphabet soup examples.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544530884430648,
+            "rim_z_m": 0.14248300714033163,
+            "static_inside_area_cm2": 34.71197159108985,
+            "static_above_rim_area_cm2": 35.969911406734745,
+            "world_heightfield_inside_delta_cm2": 10.5,
+            "world_heightfield_above_delta_cm2": 10.5,
+            "inside_z50_m": 0.1275343883074102,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 144.69084300873345,
+            "overhead_elevated_area_cm2": 86.22098341890572,
+            "overhead_delta_above_baseline_cm2": 79.36305278484826,
+            "overhead_high_above_rim_area_cm2": 0.060276752032654514,
+            "overhead_object_z_range_m": [
+              0.06685248875786418,
+              0.16841584898423553
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.9520221413819479,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed can has the dark lid, blue label, and gold lower band shown in the alphabet soup examples."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "a2a39f6169384df2",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The low blue rectangular package matches the cream cheese reference in both shape and color. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the cream cheese and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the cream cheese and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "aae8c320-524b-4425-a496-4d5ed67344a8",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644892649806214,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644892649962252,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.005612138391755128,
+              0.2761681338592221,
+              0.18736808809695385
+            ],
+            "under_reference_free_fraction": 0.6666666666666666,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.10423642336712567
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the cream cheese and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "aae8c320-524b-4425-a496-4d5ed67344a8",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644892649806214,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644892649962252,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The low blue rectangular package matches the cream cheese reference in both shape and color.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002364877976148594,
+            "rim_z_m": 0.14265807350131623,
+            "static_inside_area_cm2": 27.983916525557735,
+            "static_above_rim_area_cm2": 13.43602149771818,
+            "world_heightfield_inside_delta_cm2": 4.5,
+            "world_heightfield_above_delta_cm2": 6.0,
+            "inside_z50_m": 0.1386827494587074,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 156.09935814082007,
+            "overhead_elevated_area_cm2": 75.06814530492815,
+            "overhead_delta_above_baseline_cm2": 67.58940535007497,
+            "overhead_high_above_rim_area_cm2": 0.06413430035811477,
+            "overhead_object_z_range_m": [
+              0.05841038470420207,
+              0.14847650314958494
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8744389509864745,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The low blue rectangular package matches the cream cheese reference in both shape and color."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "f23121161fabad1f",
+      "decision": "no",
+      "reason": "region_interior_unchanged_and_no_surface_object_moved [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the ketchup and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": false,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the ketchup and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "2daa23f9-967c-44d6-98dc-022bd32cd642",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902319639255,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902319796595,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              0.20981497298790067,
+              0.028681016825960495,
+              0.10101753846922965
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.0
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "no",
+          "entity_id": "pick the ketchup and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "2daa23f9-967c-44d6-98dc-022bd32cd642",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902319639255,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902319796595,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "region_interior_unchanged_and_no_surface_object_moved",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544805645913103,
+            "rim_z_m": 0.14261416291935802,
+            "static_inside_area_cm2": 0.0,
+            "static_above_rim_area_cm2": 0.0,
+            "world_heightfield_inside_delta_cm2": 0.0,
+            "world_heightfield_above_delta_cm2": 0.0,
+            "inside_z50_m": null,
+            "overhead_sees_region": false,
+            "overhead_core_area_cm2": 0.0,
+            "overhead_elevated_area_cm2": 0.0,
+            "overhead_delta_above_baseline_cm2": 0.0,
+            "overhead_high_above_rim_area_cm2": 0.0,
+            "overhead_object_z_range_m": null,
+            "vacated_surface_clusters": 0,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": null,
+            "compare_against_revision": 2
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "f5ad322ee39ed6c2",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark lid, blue label, and gold lower band matching the alphabet soup reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the alphabet soup and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the alphabet soup and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "af75f9b9-bb56-47ae-9d61-a84a62143c40",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902359394434,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902359550522,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.01589901199006297,
+              0.2939202881978746,
+              0.21193699904385851
+            ],
+            "under_reference_free_fraction": 0.8333333333333334,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.11965461214951781
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the alphabet soup and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "af75f9b9-bb56-47ae-9d61-a84a62143c40",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902359394434,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644902359550522,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed can has a dark lid, blue label, and gold lower band matching the alphabet soup reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002364807305951122,
+            "rim_z_m": 0.14246658500380893,
+            "static_inside_area_cm2": 45.39806960149498,
+            "static_above_rim_area_cm2": 11.806221668608313,
+            "world_heightfield_inside_delta_cm2": 2.5,
+            "world_heightfield_above_delta_cm2": 5.0,
+            "inside_z50_m": 0.14084222826395104,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 150.76221497561477,
+            "overhead_elevated_area_cm2": 87.3648606233194,
+            "overhead_delta_above_baseline_cm2": 77.79882335729289,
+            "overhead_high_above_rim_area_cm2": 0.03994017148432791,
+            "overhead_object_z_range_m": [
+              0.06298575700501324,
+              0.15452254176007107
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.9403903834441867,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed can has a dark lid, blue label, and gold lower band matching the alphabet soup reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    }
+  ]
+}

@@ -4,9 +4,9 @@ from __future__ import annotations
 from typing import Any, Mapping
 import time
 
-from trax.coffee_loop import run_coffee_closed_loop
-from trax.config import SceneConfig
-from trax.edge_adapter import EdgeHostAdapter
+from sira.coffee_loop import run_coffee_closed_loop
+from sira.config import SceneConfig
+from sira.edge_adapter import EdgeHostAdapter
 
 
 COFFEE_METHODS = [

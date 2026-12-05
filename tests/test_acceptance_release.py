@@ -3,15 +3,15 @@ from __future__ import annotations
 
 import pytest
 
-from trax.acceptance import (
+from sira.acceptance import (
     FrozenArtifact,
     HeldoutTrialOutcome,
     compare_improvement_candidate,
     evaluate_acceptance,
 )
-from trax.config import AcceptanceCriteriaConfig
-from trax.release import ReleaseRegistry
-from trax.skills import SkillExperience, SkillExperienceStore
+from sira.config import AcceptanceCriteriaConfig
+from sira.release import ReleaseRegistry
+from sira.skills import SkillExperience, SkillExperienceStore
 
 
 POLICY_V1 = "def run_policy(sdk, params):\n    return {'status': 'completed', 'v': 1}\n"

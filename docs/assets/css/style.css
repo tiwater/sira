@@ -74,10 +74,13 @@ code {
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.06em;
 }
 
 .nav-brand:hover {
@@ -194,6 +197,100 @@ code {
   border-color: #64748b;
   background: var(--bg-secondary);
   color: var(--text-primary);
+}
+
+/* Above-the-Fold Leaderboard & Advantage Ribbon */
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin: 0 auto 1.35rem;
+  text-align: left;
+}
+
+.hero-stat-card {
+  display: block;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.68rem 0.82rem;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hero-stat-card:hover {
+  border-color: #94a3b8;
+  background: #ffffff;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.hero-stat-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.16rem;
+}
+
+.hero-stat-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  line-height: 1.25;
+  margin-bottom: 0.18rem;
+}
+
+.hero-stat-desc {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+/* Core Advantages 2x2 Grid */
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  max-width: 980px;
+  margin: 0 auto 1.45rem;
+}
+
+.adv-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-blue);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+}
+
+.adv-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  margin-bottom: 0.22rem;
+}
+
+.adv-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.adv-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.54;
+}
+
+.value-card-lead {
+  border-color: #bfdbfe;
+  background: #f8fbff;
 }
 
 /* Sections */
@@ -534,7 +631,15 @@ table.benchmark-table tr.highlight-row td {
   text-align: center;
 }
 
+@media (max-width: 860px) {
+  .hero-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
+  .hero-highlights,
+  .adv-grid,
   .value-grid-3,
   .teaser-grid-3,
   .figures-grid-2 {

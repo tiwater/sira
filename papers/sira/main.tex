@@ -44,9 +44,9 @@
     valm/.style={font=\sffamily\tiny, text=traxmuted, anchor=west}
   }
 
-  % Panel (d): Commercial Workstations
+  % Panel (d): Governed Workstations
   \draw[panel] (0,0) rectangle (5.15,2.55);
-  \node[ptitle] at (0.16,2.30) {(d) Commercial Safety \& Transfer};
+  \node[ptitle] at (0.16,2.30) {(d) Workstation Governance \& Transfer};
   \node[psub]   at (0.16,2.04) {MuJoCo + recorded\_data shadow (0 dup / 0 false act)};
   % Bars: x=1.75 .. 4.30 (width 2.55 = 100%)
   \foreach \y/\name/\pct/\hi/\txt in {
@@ -117,7 +117,7 @@
 \end{figure}
 
 \begin{abstract}
-Agentic code-as-policies systems can synthesize robot manipulation programs from natural language, yet deploying them in commercial workstations---such as espresso brewing, bagel/oven heating, and shared-arm multi-appliance fulfillment---exposes five operational failure modes left unresolved by simulation-only agents: non-idempotent appliance crashes, blurred perception-to-actuation authority, coupled self-evaluation, multi-second online LLM latency, and sequential single-appliance bottlenecks. We present \textbf{SIRA} (\emph{Self-Improvement for Robot Agents}), a pure-Python-stdlib policy governance, crash reconciliation, and bounded offline evolution framework enforcing strict three-owner separation between perception (e.g., EvidenceScene), deterministic policy execution, and host actuation. During nominal service, SIRA executes SHA-256-frozen policies inside a restricted Python AST sandbox with zero online LLM calls and an intent-before-dispatch SQLite journal enforcing query-first reconciliation; when an operator takes over a live job via host-confirmed arbitration, SIRA completes remaining stages on handback and distills repeatable corrections into zero-intervention regression cases. Offline, SIRA combines zero-leakage public-SDK \emph{Active Physical Probing}, closed-loop simulator calibration, multi-hypothesis \texttt{RepairScreener} with AST selective subroutine repair, zero-actuation \texttt{recorded\_data} shadow gating, decoupled independent acceptance, and contract-drift-aware executable skill toolboxes. Across five evidence-tagged tracks using a matched LLM backend (\texttt{gpt-6-astra}): SIRA achieves \textbf{30/30 (100\%, 0 duplicates)} on \textsc{CafeBench~v2} ($p{=}0.0156$ vs.\ adapted ASPIRE/CaP-X), \textbf{19/20 (95\%)} on $\le 5$-trial Sim-to-Sim adaptation, \textbf{12/12 (100\%, +62.5\% throughput)} on \textsc{CafeBench~v3} combo operations, \textbf{72/80 (90.0\%, \#1 on every task)} on zero-leakage Robosuite~v4 ($23\times$ faster $p_{95}$ than online CaP-X; $p \le 1.9{\times}10^{-5}$ vs.\ frozen baselines), \textbf{97/100 (97.0\%)} on \textsc{LIBERO-Spatial} ($p{=}0.0386$ vs.\ ASPIRE), and \textbf{88/100 (88.0\%, 0 zero-score collapses)} on pre-registered zero-tuning blind \textsc{LIBERO-Object} (exceeding matched-contract RAX-Protocol at $80/100$ and SimEX-Protocol at $82/100$, and tying ASPIRE at $90/100$, $p{=}0.824$). Physical-robot qualification remains pending; no simulation result is claimed as hardware safety approval.
+Agentic code-as-policies systems can synthesize robot manipulation programs from natural language, yet deploying them in commercial workstations---such as espresso brewing, bagel/oven heating, and shared-arm multi-appliance fulfillment---exposes five operational failure modes left unresolved by simulation-only agents: non-idempotent appliance crashes, blurred perception-to-actuation authority, coupled self-evaluation, multi-second online LLM latency, and sequential single-appliance bottlenecks. We present \textbf{SIRA} (\emph{Self-Improvement for Robot Agents}), a pure-Python-stdlib policy governance, crash reconciliation, and bounded offline evolution framework enforcing strict three-owner separation between perception (e.g., EvidenceScene), deterministic policy execution, and host actuation. During nominal service, SIRA executes SHA-256-frozen policies inside a restricted Python AST sandbox with zero online LLM calls and an intent-before-dispatch SQLite journal enforcing query-first reconciliation; when an operator takes over a live job via host-confirmed arbitration, SIRA completes remaining stages on handback and distills repeatable corrections into zero-intervention regression cases. Offline, SIRA combines zero-leakage public-SDK \emph{Active Physical Probing}, closed-loop simulator calibration, multi-hypothesis \texttt{RepairScreener} with AST selective subroutine repair, zero-actuation \texttt{recorded\_data} shadow gating, decoupled independent acceptance, and contract-drift-aware executable skill toolboxes. Across five evidence-tagged tracks using a matched LLM backend (\texttt{gpt-6-astra}): SIRA achieves \textbf{30/30 (100\%, 0 duplicates)} on \textsc{CafeBench~v2} ($p{=}0.0156$ vs.\ adapted ASPIRE/CaP-X), \textbf{19/20 (95\%)} on $\le 5$-trial Sim-to-Sim adaptation, \textbf{12/12 (100\%, +62.5\% throughput)} on \textsc{CafeBench~v3} combo operations, \textbf{72/80 (90.0\%, \#1 on every task)} on zero-leakage Robosuite~v4 ($23\times$ faster $p_{95}$ than online CaP-X; $p \le 1.9{\times}10^{-5}$ vs.\ frozen baselines), \textbf{97/100 (97.0\%)} on \textsc{LIBERO-Spatial} ($p{=}0.0386$ vs.\ ASPIRE), and \textbf{88/100 (88.0\%, 0 zero-score collapses)} on pre-registered zero-tuning blind \textsc{LIBERO-Object} (exceeding matched-contract RAX-Protocol at $80/100$ and SimEX-Protocol at $82/100$, and tying ASPIRE at $90/100$, $p{=}0.824$). On a separate simulated manipulation panel, action-bound DINOv2 features with revised placement yielded 120/128 verifier passes; the policy exited paused in all 120. Physical-robot qualification remains pending; no simulation result is claimed as hardware safety approval.
 \end{abstract}
 
 \section{Introduction}
@@ -183,7 +183,7 @@ ESI~\cite{cai2026esi} & LLM--VLA hybrid & No & Env reward only & Online teacher 
 \subsection{Three-Owner Commercial Workstation Decomposition}
 We model a commercial robotic cell as three strictly separated authorities:
 \begin{enumerate}
-    \item \textbf{Perception Owner} ($\mathcal{P}$, e.g., EvidenceScene): Produces timestamped object/appliance state observations $o_t = (\text{entities}_t, \text{conf}_t, \text{age}_t, \text{ambig}_t)$ from sensors or \texttt{recorded\_data}. SIRA never synthesizes, smooths, or invents scene geometry.
+    \item \textbf{Perception Owner} ($\mathcal{P}$, e.g., EvidenceScene~\cite{tiwater2026evidencescene}): Produces timestamped object/appliance state observations $o_t = (\text{entities}_t, \text{conf}_t, \text{age}_t, \text{ambig}_t)$ from sensors or \texttt{recorded\_data}. SIRA never synthesizes, smooths, or invents scene geometry.
     \item \textbf{Policy Governance Owner} ($\mathcal{C}$, SIRA): Executes a frozen policy program $\pi_\theta$ inside a restricted AST sandbox, maps policy calls into durable command intents, reconciles ambiguous receipts, and manages offline evolution, acceptance gating, and version rollback.
     \item \textbf{Host Actuation Owner} ($\mathcal{H}$, e.g., \texttt{ticos-edge} or simulator host): Owns robot kinematics, appliance drivers, physical interlocks (thermal, oven door, liquid pour alignment), timeouts, and explicit status-query endpoints \texttt{query\_action\_status(idempotency\_key)}.
 \end{enumerate}
@@ -201,7 +201,7 @@ When an execution fails, naive code-repair agents blindly edit policy code even 
 \section{The SIRA Architecture and Method}
 \label{sec:method}
 
-Figure~\ref{fig:architecture} illustrates the end-to-end SIRA runtime and offline evolution architecture. All core governance modules under \path{src/trax/} depend exclusively on the Python~3.10 standard library (enforced by \texttt{make check-stdlib} and \texttt{make check-arch}); optional MuJoCo/perception adapters (\path{mujoco_cafe_driver.py}, \path{mujoco_so101_driver.py}, \path{evidencescene_server.py}, \path{visual_planning.py}) and benchmark harnesses under \path{benchmarks/} (\path{cafebench_v2.py}, \path{sim2sim_bench.py}, \path{combo_bench.py}, \path{robosuite_bench.py}, \path{libero_bench.py}) are strictly isolated from the pure-stdlib core.
+Figure~\ref{fig:architecture} illustrates SIRA's decoupled four-plane runtime and offline evolution architecture. All core governance modules under \path{src/sira/} depend exclusively on the Python~3.10 standard library (enforced by \texttt{make check-stdlib} and \texttt{make check-arch}). Physical robots run pure \texttt{ROS~2} hardware packages on the edge host (\texttt{robot-ros2}) bridged onto an Eclipse \texttt{Zenoh} data bus alongside an independent \texttt{EvidenceScene} spatial subscriber, while optional consumer-side adapters (\path{zenoh_mcp_driver.py}, \path{mujoco_cafe_driver.py}, \path{mujoco_so101_driver.py}, \path{evidencescene_server.py}, \path{visual_planning.py}) and benchmark harnesses under \path{benchmarks/} remain strictly isolated from the pure-stdlib core.
 
 \begin{figure}[t]
 \centering
@@ -217,50 +217,51 @@ Figure~\ref{fig:architecture} illustrates the end-to-end SIRA runtime and offlin
     barr/.style={-{Latex[length=2mm]}, line width=0.85pt, color=traxaccent},
     garr/.style={-{Latex[length=2mm]}, line width=0.8pt, color=traxgreen}
 ]
-% --- Zone 1: Perception ---
-\node[card, text width=3.35cm] (perc1) {\textbf{\color{traxink}EvidenceScene / Vision}\\[2pt]{\scriptsize $\bullet$ 6-DoF object \& cup pose\\$\bullet$ Confidence \& freshness\\$\bullet$ Ambiguity flags}};
-\node[card, below=4.5mm of perc1, text width=3.35cm] (perc2) {\textbf{\color{traxink}Recorded Shadow Feed}\\[2pt]{\scriptsize $\bullet$ Real/logged edge frames\\$\bullet$ Zero physical actuation\\\texttt{recorded\_data}}};
-\node[warn, below=4.5mm of perc2, text width=3.35cm] (perc3) {\textbf{\color{traxamber}Boundary Invariant}\\[2pt]{\scriptsize Never fabricates scene state;\\fails closed on stale/ambig.}};
+% --- Plane 1 & 2 (Left): Zenoh Bus + Independent Spatial Perception ---
+\node[card, text width=3.45cm] (perc1) {\textbf{\color{traxink}Zenoh Bus \& EvidenceScene}\\[2pt]{\scriptsize $\bullet$ Subscribes raw cam \& TF\\$\bullet$ 3D \texttt{SpatialSnapshot} + ESTM\\$\bullet$ Freshness \& Schur rank}};
+\node[card, below=4.5mm of perc1, text width=3.45cm] (perc2) {\textbf{\color{traxink}SIRA \texttt{zenoh\_mcp} Layer}\\[2pt]{\scriptsize $\bullet$ In-process Zenoh$\to$MCP 2.0\\$\bullet$ Dynamic manifest + SHA-256\\\texttt{idempotentHint} annotations}};
+\node[warn, below=4.5mm of perc2, text width=3.45cm] (perc3) {\textbf{\color{traxamber}Shadow \& Boundary Gate}\\[2pt]{\scriptsize Logged \texttt{recorded\_data} feed;\\0 fabrication, fail-closed obs.}};
 
-% --- Zone 2: SIRA Core ---
-\node[hi, right=7.5mm of perc1, yshift=1.5mm, text width=7.55cm] (online) {%
-  \textbf{\color{traxaccent}2A.\ Online Transactional Runtime (0 Online LLM Calls)}\\[3pt]
+% --- Plane 4 (Center): SIRA Core ---
+\node[hi, right=7.5mm of perc1, yshift=1.5mm, text width=7.45cm] (online) {%
+  \textbf{\color{traxaccent}Online Transactional Runtime (0 Online LLM Calls)}\\[3pt]
   {\scriptsize
-  \textbf{Frozen Bundle} (SHA-256 + AST Sandbox) $\;\to\;$
-  \textbf{SQLite Intent Journal} (Query-First Reconcile) $\;\to\;$
-  \textbf{4-Layer Attribution} (\texttt{percep/ctrl/dev/policy})}
+  \textbf{Frozen Bundle + AST Sandbox} (SHA-256) $\;\to\;$
+  \textbf{SQLite WAL Intent Journal} (Query-First Reconcile) $\;\to\;$
+  \textbf{HITL Lock \& 4-Layer Attribution}}
 };
-\node[card, below=5mm of online, text width=7.55cm] (offline) {%
-  \textbf{\color{traxink}2B.\ Offline / Nightly Evolution (Bounded Budget)}\\[3pt]
+\node[card, below=5mm of online, text width=7.45cm] (offline) {%
+  \textbf{\color{traxink}Verifier-Guided Offline Evolution (Bounded Budget)}\\[3pt]
   {\scriptsize
-  \textbf{Public-SDK ActiveProbe} (0 hardcoded hints) $\;+\;$
+  \textbf{Public-SDK ActiveProbe} (0 leaked hints) $\;+\;$
   \textbf{Closed-Loop Sim Calibration} $\;\to\;$
-  \textbf{Multi-Hypothesis \texttt{RepairScreener}} (AST selective subroutine fix + negative memory + \texttt{RegressionSuite})}
+  \textbf{Multi-Hypothesis \texttt{RepairScreener}} (AST subroutine fix + negative memory + \texttt{RegressionSuite})}
 };
-\node[ok, below=5mm of offline, text width=7.55cm] (gov) {%
-  \textbf{\color{traxgreen}2C.\ Decoupled Release Governance \& Verified Toolbox}\\[3pt]
+\node[ok, below=5mm of offline, text width=7.45cm] (gov) {%
+  \textbf{\color{traxgreen}Four-Zone Governed Workspace \& Release Gate}\\[3pt]
   {\scriptsize
-  \textbf{Zero-Actuation Shadow} $\;\to\;$
-  \textbf{Independent Acceptance} (Proposer $\neq$ Eval) $\;\to\;$
-  \textbf{\texttt{ReleaseRegistry}} (rollback drills) $\;+\;$
-  \textbf{\texttt{SkillExperience}} (contract-drift invalidation)}
+  \textbf{0-Actuation Shadow + 0-HITL Filter} $\;\to\;$
+  \textbf{Independent Verifier} $\;\to\;$
+  \textbf{Git EKB} (\texttt{FACTS.md}/\texttt{FORBIDDEN.md}, \texttt{session/*$\to$main}) $\;+\;$
+  \textbf{\texttt{stale\_contract} Gate}}
 };
 
-% --- Zone 3: Host ---
-\node[card, right=7.5mm of online, yshift=-1.5mm, text width=3.4cm] (host1) {\textbf{\color{traxink}Robot \& Interlocks}\\[2pt]{\scriptsize $\bullet$ Motion / IK controller\\$\bullet$ Thermal, door \& L2 locks\\\texttt{ticos-edge} / sim host}};
-\node[card, below=4.5mm of host1, text width=3.4cm] (host2) {\textbf{\color{traxink}Non-Idempotent Devices}\\[2pt]{\scriptsize $\bullet$ Espresso brew machine\\$\bullet$ Bagel / high-speed oven\\\texttt{query\_action\_status}}};
-\node[ok, below=4.5mm of host2, text width=3.4cm] (host3) {\textbf{\color{traxgreen}4-Tier Evidence Tags}\\[2pt]{\scriptsize \texttt{fixture} $|$ \texttt{simulator}\\\texttt{recorded\_data} $|$ \texttt{robot*}}};
+% --- Plane 1 (Right): Edge ROS 2 / Host Actuation ---
+\node[card, right=7.5mm of online, yshift=-1.5mm, text width=3.4cm] (host1) {\textbf{\color{traxink}\texttt{robot-ros2} / Sim Edge}\\[2pt]{\scriptsize $\bullet$ Pure ROS~2 FK/IK \& bus I/O\\$\bullet$ Speed, load \& deadman locks\\\texttt{zenoh-bridge-ros2dds}}};
+\node[card, below=4.5mm of host1, text width=3.4cm] (host2) {\textbf{\color{traxink}Non-Idempotent Peripherals}\\[2pt]{\scriptsize $\bullet$ Host SQLite \texttt{command\_id} DB\\$\bullet$ Cooperative dedup \& status\\\texttt{query\_command\_status}}};
+\node[ok, below=4.5mm of host2, text width=3.4cm] (host3) {\textbf{\color{traxgreen}4-Tier Provenance Tags}\\[2pt]{\scriptsize \texttt{fixture} $|$ \texttt{simulator}\\\texttt{recorded\_data} $|$ \texttt{robot*}}};
 
 % Background Zones
 \begin{scope}[on background layer]
-  \node[zone, fill=traxbg, fit=(perc1)(perc2)(perc3), label={[font=\sffamily\scriptsize\bfseries, text=traxmuted]above:1.\ Perception Owner}] (z1) {};
-  \node[zone, fill=traxrow!45, draw=traxaccent!40, fit=(online)(offline)(gov), label={[font=\sffamily\scriptsize\bfseries, text=traxaccent]above:2.\ SIRA Core (Pure Python Stdlib)}] (z2) {};
-  \node[zone, fill=traxbg, fit=(host1)(host2)(host3), label={[font=\sffamily\scriptsize\bfseries, text=traxmuted]above:3.\ Host Actuation Owner}] (z3) {};
+  \node[zone, fill=traxbg, fit=(perc1)(perc2)(perc3), label={[font=\sffamily\scriptsize\bfseries, text=traxmuted]above:Perception \& MCP Adaptation}] (z1) {};
+  \node[zone, fill=traxrow!45, draw=traxaccent!40, fit=(online)(offline)(gov), label={[font=\sffamily\scriptsize\bfseries, text=traxaccent]above:SIRA Governance Core (Pure Python Stdlib)}] (z2) {};
+  \node[zone, fill=traxbg, fit=(host1)(host2)(host3), label={[font=\sffamily\scriptsize\bfseries, text=traxmuted]above:Edge Execution \& Interlocks}] (z3) {};
 \end{scope}
 
 % Arrows
-\draw[arr] (perc1.east) -- (online.west |- perc1.east);
-\draw[arr, dashed] (perc2.east) -- (gov.west |- perc2.east);
+\draw[arr] (perc1.south) -- (perc2.north);
+\draw[arr] (perc2.east) -- (online.west |- perc2.east);
+\draw[arr, dashed] (perc3.east) -- (gov.west |- perc3.east);
 \draw[barr] ([yshift=2.5pt]online.east) -- ([yshift=2.5pt]host1.west |- online.east);
 \draw[arr] ([yshift=-4.5pt]host1.west |- online.east) -- ([yshift=-4.5pt]online.east);
 \draw[arr] (host1.south) -- (host2.north);
@@ -268,18 +269,18 @@ Figure~\ref{fig:architecture} illustrates the end-to-end SIRA runtime and offlin
 \draw[garr] (offline.south) -- (gov.north);
 \draw[garr, rounded corners=3pt] (gov.east) -- ++(3mm,0) |- ([yshift=-11pt]online.east);
 \end{tikzpicture}}
-\caption{\textbf{SIRA ownership-separated transactional architecture.} Solid arrows denote deterministic runtime execution and verified release promotion; dashed arrows denote zero-actuation \texttt{recorded\_data} shadow feeds and offline regression capture into bounded nightly evolution.}
+\caption{\textbf{SIRA decoupled systems architecture.} Edge \texttt{robot-ros2}/simulator hosts own hardware safety interlocks and cooperative \texttt{command\_id} ledgers; an independent \texttt{EvidenceScene} subscriber and SIRA's \texttt{zenoh\_mcp} adapter encapsulate \texttt{Zenoh} streams into MCP JSON-RPC~2.0; and SIRA's pure-stdlib core enforces zero-LLM online transactional execution and verifier-gated offline evolution.}
 \label{fig:architecture}
 \end{figure}
 
 \subsection{Frozen Policy Bundles and Restricted AST Sandbox}
-Every promotable policy is serialized into an immutable \texttt{PolicyBundle} binding source code, configuration, host SDK contract, and acceptance criteria via SHA-256 digests (\texttt{PolicyBundle} hashes freeze content; they are not safety signatures). Execution uses a pure-stdlib AST validator and interpreter (\texttt{src/trax/policy.py}) that forbids \texttt{import}, \texttt{exec}, \texttt{eval}, \texttt{lambda}, attribute/identifier names starting with \texttt{\_}, and arbitrary Python built-in calls, permitting only declared pure helpers and the host SDK surface. Preflight compliance (\texttt{check\_sandbox\_ast\_compliance}) rejects non-compliant drafts before consuming any simulator reset.
+Every promotable policy is serialized into an immutable \texttt{PolicyBundle} binding source code, configuration, host SDK contract, and acceptance criteria via SHA-256 digests (\texttt{PolicyBundle} hashes freeze content; they are not safety signatures). Execution uses a pure-stdlib AST validator and interpreter (\texttt{src/sira/policy.py}) that forbids \texttt{import}, \texttt{exec}, \texttt{eval}, \texttt{lambda}, attribute/identifier names starting with \texttt{\_}, and arbitrary Python built-in calls, permitting only declared pure helpers and the host SDK surface. Preflight compliance (\texttt{check\_sandbox\_ast\_compliance}) rejects non-compliant drafts before consuming any simulator reset.
 
 \subsection{Intent-Before-Dispatch SQLite Journal}
-Non-idempotent host actions pass through \texttt{Journal} (\texttt{src/trax/journal.py}), backed by durable SQLite WAL storage. Before calling the host driver, SIRA persists an \texttt{INTENT} record keyed by $(\text{order\_id}, \text{action\_name}, \text{step\_key})$. On recovery after crash, restart, or lost receipt, the journal intercepts repeated calls for the same key and invokes \texttt{query\_action\_status} on the host: if the host confirms completion, SIRA returns the reconciled receipt without re-actuating; if the host reports in-progress, SIRA awaits completion; if the host cannot confirm state, SIRA fails closed (\texttt{unreconciled\_unknown}) rather than blindly retrying.
+Non-idempotent host actions pass through \texttt{Journal} (\texttt{src/sira/journal.py}), backed by durable SQLite WAL storage. Before calling the host driver, SIRA persists an \texttt{INTENT} record keyed by $(\text{order\_id}, \text{action\_name}, \text{step\_key})$. On recovery after crash, restart, or lost receipt, the journal intercepts repeated calls for the same key and invokes \texttt{query\_action\_status} on the host: if the host confirms completion, SIRA returns the reconciled receipt without re-actuating; if the host reports in-progress, SIRA awaits completion; if the host cannot confirm state, SIRA fails closed (\texttt{unreconciled\_unknown}) rather than blindly retrying.
 
 \subsection{Task-Agnostic Public-SDK Active Physical Probing}
-Early code-repair pipelines often leak task-specific physics hints (e.g., grasp offsets or door latch angles) into prompts. SIRA enforces a \emph{zero-leakage} invariant verified by automated unit tests: neither attribution nor hypothesis generation contains task-specific geometry constants. Instead, \texttt{src/trax/probing.py} executes a budget-capped ($+1$ simulator reset) diagnostic probe strictly through public host SDK primitives:
+Early code-repair pipelines often leak task-specific physics hints (e.g., grasp offsets or door latch angles) into prompts. SIRA enforces a \emph{zero-leakage} invariant verified by automated unit tests: neither attribution nor hypothesis generation contains task-specific geometry constants. Instead, \texttt{src/sira/probing.py} executes a budget-capped ($+1$ simulator reset) diagnostic probe strictly through public host SDK primitives:
 \begin{itemize}
     \item \emph{Balanced Free-Space Radial \& Center Grasp Scan:} Probes a budget-capped sequence of radial rim grasps along maximum-clearance world directions (computed purely from public object/fixture poses) and orthogonal center grasps with $180^\circ$-symmetric minimal-rotation jaw yaw (\texttt{nearest\_jaw\_yaw}), measuring post-lift EEF-object co-location (\texttt{retained}), empirical lift height, and closed-width safety margin to distinguish secure rim or center grasps from fragile bounces.
     \item \emph{Articulated Sweep Probe:} Executes a bounded contact-pull sweep along orthogonal axes to measure handle displacement and articulation compliance.
@@ -287,15 +288,15 @@ Early code-repair pipelines often leak task-specific physics hints (e.g., grasp 
 The resulting numerical telemetry dictionary is injected into the hypothesis synthesizer without exposing privileged simulator internals.
 
 \subsection{Closed-Loop Sim Calibration, Multi-Hypothesis Screening, and Selective Subroutine Repair}
-When a target-domain failure does not reproduce in the nominal sandbox (\texttt{not\_reproduced\_in\_sim}), \texttt{calibrate\_simulator\_alignment} (\texttt{src/trax/repair\_screener.py}) searches bounded simulator perturbation parameters (cup slip, layout shift, sensor noise, friction) until the failure signature matches the target trace. \texttt{RepairScreener} then synthesizes diverse candidate hypotheses and screens each against both the target regression and the accumulated \texttt{RegressionSuite} capability bank, rejecting any patch that regresses a previously solved case.
+When a target-domain failure does not reproduce in the nominal sandbox (\texttt{not\_reproduced\_in\_sim}), \texttt{calibrate\_simulator\_alignment} (\texttt{src/sira/repair\_screener.py}) searches bounded simulator perturbation parameters (cup slip, layout shift, sensor noise, friction) until the failure signature matches the target trace. \texttt{RepairScreener} then synthesizes diverse candidate hypotheses and screens each against both the target regression and the accumulated \texttt{RegressionSuite} capability bank, rejecting any patch that regresses a previously solved case.
 
-To overcome optimization plateaus on precision manipulation tasks (observed when coarse whole-file polish over-constrains edits), we incorporate three RAX-inspired~\cite{huang2026rax} mechanisms in \texttt{src/trax/probing.py} and \texttt{benchmarks/robosuite\_bench.py}: (i) \emph{AST Selective Subroutine Analysis} (\texttt{analyze\_policy\_subroutines}), which localizes failed execution traces to specific phase/helper functions so repairs modify only the faulty subroutine while locking verified phases; (ii) \emph{Adaptive Stagnation Escape}, which relaxes polish constraints after consecutive non-improving iterations (\texttt{stagnant\_iters}); and (iii) \emph{Negative-Attempt Memory}, passing prior rejected diffs and failure attributions so the LLM avoids repeating failed edits.
+To overcome optimization plateaus on precision manipulation tasks (observed when coarse whole-file polish over-constrains edits), we incorporate three RAX-inspired~\cite{huang2026rax} mechanisms in \texttt{src/sira/probing.py} and \texttt{benchmarks/robosuite\_bench.py}: (i) \emph{AST Selective Subroutine Analysis} (\texttt{analyze\_policy\_subroutines}), which localizes failed execution traces to specific phase/helper functions so repairs modify only the faulty subroutine while locking verified phases; (ii) \emph{Adaptive Stagnation Escape}, which relaxes polish constraints after consecutive non-improving iterations (\texttt{stagnant\_iters}); and (iii) \emph{Negative-Attempt Memory}, passing prior rejected diffs and failure attributions so the LLM avoids repeating failed edits.
 
 \subsection{Verified Executable Skill Toolbox with Contract-Drift Invalidation}
-Unlike passive text memories, SIRA's \texttt{SkillExperienceStore} (\texttt{src/trax/skills.py}) pairs each verified skill with an AST-validated executable helper snippet (\texttt{code\_snippet}, \texttt{entry\_functions}, \texttt{code\_sha256}), explicit \texttt{preconditions}, \texttt{postconditions}, empirical \texttt{measured\_limits}, and \texttt{regression\_case\_ids}. Reusable helpers are safely injected as a read-only prelude (\texttt{inject\_toolbox\_into\_policy}). Whenever the host SDK contract SHA-256 changes, \texttt{invalidate\_on\_contract\_drift} automatically marks stale skills unverified so outdated helpers cannot silently run against a modified host interface.
+Unlike passive text memories, SIRA's \texttt{SkillExperienceStore} (\texttt{src/sira/skills.py}) pairs each verified skill with an AST-validated executable helper snippet (\texttt{code\_snippet}, \texttt{entry\_functions}, \texttt{code\_sha256}), explicit \texttt{preconditions}, \texttt{postconditions}, empirical \texttt{measured\_limits}, and \texttt{regression\_case\_ids}. Reusable helpers are safely injected as a read-only prelude (\texttt{inject\_toolbox\_into\_policy}). Whenever the host SDK contract SHA-256 changes, \texttt{invalidate\_on\_contract\_drift} automatically marks stale skills unverified so outdated helpers cannot silently run against a modified host interface.
 
-\subsection{Commercial Operations Loop}
-\texttt{src/trax/operations.py} orchestrates continuous service without online LLM instability:
+\subsection{Workstation Governance and Bounded Evolution Loop}
+\texttt{src/sira/operations.py} orchestrates continuous workstation governance without online LLM instability:
 \begin{equation}
     \text{Day-Shift } v_k \xrightarrow{\;\text{failure capture}\;} \text{Nightly Screener} \xrightarrow{\;\text{Shadow + Indep.\ Gate}\;} \text{Immutable Release } v_{k+1}.
 \end{equation}
@@ -303,7 +304,7 @@ Any failed order during Day-Shift automatically mints a regression case. Nightly
 
 \subsection{Governed Operator Takeover, Handback, and Zero-Intervention Skill Distillation}
 \label{sec:service-recovery}
-Even verified zero-LLM code policies can encounter occasional execution-stage mistakes (e.g., selecting the wrong object in a newly cluttered layout) or unobservable ambiguities. Unlike RAX~\cite{huang2026rax}---which relies on unjournaled interactive coding-agent takeover without host stop arbitration---or ESI~\cite{cai2026esi}---which keeps an $O(N)$ frontier VLM teacher online and retrains VLA weights across $8$--$16$ GPUs---SIRA implements governed human-in-the-loop (HITL) intervention (\path{src/trax/hitl.py} and the dedicated \texttt{/execution} console) that lets a human operator solve the live job \emph{once} while distilling repeatable defects into $O(0)$-inference Python skills. Crucially, SIRA separates \emph{order completion} (the customer's job succeeded with assistance) from \emph{skill verification} (the skill still has an open defect until it passes unaided with zero interventions).
+Even verified zero-LLM code policies can encounter occasional execution-stage mistakes (e.g., selecting the wrong object in a newly cluttered layout) or unobservable ambiguities. Unlike RAX~\cite{huang2026rax}---which relies on unjournaled interactive coding-agent takeover without host stop arbitration---or ESI~\cite{cai2026esi}---which keeps an $O(N)$ frontier VLM teacher online and retrains VLA weights across $8$--$16$ GPUs---SIRA implements governed human-in-the-loop (HITL) intervention (\path{src/sira/hitl.py} and the dedicated \texttt{/execution} console) that lets a human operator solve the live job \emph{once} while distilling repeatable defects into $O(0)$-inference Python skills. Crucially, SIRA separates \emph{order completion} (the customer's job succeeded with assistance) from \emph{skill verification} (the skill still has an open defect until it passes unaided with zero interventions).
 
 \paragraph{Host-Confirmed Takeover, Dual Operator Controls, and Resumable Handback.}
 An operator can trigger a single \textbf{Take over} action proactively (upon seeing a mistaken motion proposal before failure) or reactively. SIRA suspends new policy dispatch, surfaces the paused subroutine, proposed MCP call, and inferred target object, and invokes the host's \texttt{request\_takeover} contract. A local thread pause never claims the robot has stopped: if the host does not confirm actuator hold and control transfer (\texttt{control\_owner=operator}, \texttt{stopped=true}), SIRA fails closed into \texttt{takeover\_unconfirmed} and blocks operator motion; while the operator holds control, the host rejects any rogue policy actuation (\texttt{control\_held\_by\_operator}). Once takeover is confirmed, the operator has two governed choices:
@@ -316,7 +317,7 @@ An operator can trigger a single \textbf{Take over} action proactively (upon see
 Every intervention atomically persists a \texttt{CorrectionRecord} linking pre-intervention observations, the policy's proposed call, the operator's action, and the verified outcome under three distinct semantic meanings: (i) \texttt{skill\_defect} (e.g., task specified \texttt{green\_cylinder} and policy targeted \texttt{red\_cylinder}), which mints a deduplicated \texttt{RegressionCase} with \texttt{requires\_unassisted\_replay=True} and feeds the structured trace into offline compilation; (ii) \texttt{order\_override} (one-off customer/operator preference change for the current order only), which closes the order without mutating the general skill or regression suite; and (iii) \texttt{clarification\_needed} (candidate objects share identical observable features), which emits a \texttt{ClarificationRequest} (\texttt{authoritative\_scene\_state=False}) teaching revised skills to ask rather than guess. In \texttt{RegressionSuite} and \texttt{RepairScreener}, any replay with \texttt{human\_interventions > 0} (or missing intervention telemetry) is classified as \texttt{assisted} / \texttt{assistance\_unmeasured} and blocked from \texttt{ExecutableKnowledgeBase} promotion.
 
 \paragraph{End-to-End Wrong-Object Pick Acceptance and Bounded Recovery Diagnostics (\texttt{simulator}).}
-On the LeRobot SO-101 6-DoF MuJoCo tabletop (\texttt{evidence\_source=simulator}; archived in \path{experiments/hitl-wrong-object-pick/acceptance_report.json}), baseline policy \texttt{v1} succeeds unaided on single-object \texttt{pick\_and\_place\_zone} (\texttt{red\_cylinder}) but reaches for \texttt{red\_cylinder} on dual-object \texttt{pick\_green\_and\_place\_zone} (\texttt{green\_cylinder} error $245.2\,\mathrm{mm}$). Triggering \textbf{Take over} $\to$ \textbf{Select target $\to$ Pick up} on \texttt{green\_cylinder} $\to$ \textbf{Return control} completes placement in one pass (\texttt{human\_interventions=1}) and records regression case \texttt{reg\_001\_d3661f}. Consuming this single correction, \texttt{TraxAgentEngine} (\texttt{gpt-6-astra}, $3$ offline LLM calls, $165.1\,\mathrm{s}$) compiles object-centric skill \texttt{v2} (\texttt{9a603abd}), which passes \textbf{5/5 (100\%) unaided replays} (\texttt{human\_interventions=0}, $0$ online LLM calls, $0$ limit refusals): picking \texttt{green\_cylinder} on the original layout ($10.1\,\mathrm{mm}$ zone error) and across three moved and side-swapped layouts ($9.5$--$10.0\,\mathrm{mm}$ error), while preserving the previously correct \texttt{red\_cylinder} pick on \texttt{pick\_and\_place\_zone} ($7.8\,\mathrm{mm}$ error). Complementarily, for autonomous mid-episode grasp disambiguation before escalating to teleoperation, a paired Robosuite~1.5.2 Lift diagnostic ($16$ goal cases across $4$ layouts; \path{experiments/identity-recovery/paired-comparison.json}) shows that querying held-cube identity completes $14/16$ cases while avoiding all $8$ unnecessary regrasps incurred by blind re-grasping ($6.13\,\mathrm{s}$ vs.\ $5.63\,\mathrm{s}$). Physical-robot teleoperation, safety-rated stop arbitration, and hardware handback remain explicitly separate from simulator verification and await hardware qualification.
+On the LeRobot SO-101 6-DoF MuJoCo tabletop (\texttt{evidence\_source=simulator}; archived in \path{experiments/hitl-wrong-object-pick/acceptance_report.json}), baseline policy \texttt{v1} succeeds unaided on single-object \texttt{pick\_and\_place\_zone} (\texttt{red\_cylinder}) but reaches for \texttt{red\_cylinder} on dual-object \texttt{pick\_green\_and\_place\_zone} (\texttt{green\_cylinder} error $245.2\,\mathrm{mm}$). Triggering \textbf{Take over} $\to$ \textbf{Select target $\to$ Pick up} on \texttt{green\_cylinder} $\to$ \textbf{Return control} completes placement in one pass (\texttt{human\_interventions=1}) and records regression case \texttt{reg\_001\_d3661f}. Consuming this single correction, \texttt{SiraAgentEngine} (\texttt{gpt-6-astra}, $3$ offline LLM calls, $165.1\,\mathrm{s}$) compiles object-centric skill \texttt{v2} (\texttt{9a603abd}), which passes \textbf{5/5 (100\%) unaided replays} (\texttt{human\_interventions=0}, $0$ online LLM calls, $0$ limit refusals): picking \texttt{green\_cylinder} on the original layout ($10.1\,\mathrm{mm}$ zone error) and across three moved and side-swapped layouts ($9.5$--$10.0\,\mathrm{mm}$ error), while preserving the previously correct \texttt{red\_cylinder} pick on \texttt{pick\_and\_place\_zone} ($7.8\,\mathrm{mm}$ error). Complementarily, for autonomous mid-episode grasp disambiguation before escalating to teleoperation, a paired Robosuite~1.5.2 Lift diagnostic ($16$ goal cases across $4$ layouts; \path{experiments/identity-recovery/paired-comparison.json}) shows that querying held-cube identity completes $14/16$ cases while avoiding all $8$ unnecessary regrasps incurred by blind re-grasping ($6.13\,\mathrm{s}$ vs.\ $5.63\,\mathrm{s}$). Physical-robot teleoperation, safety-rated stop arbitration, and hardware handback remain explicitly separate from simulator verification and await hardware qualification.
 
 \section{Experimental Evaluation}
 \label{sec:experiments}
@@ -337,7 +338,7 @@ All LLM-driven benchmarks use a matched real model backend (\texttt{gpt-6-astra}
 \end{table}
 
 \subsection{Track B: $\le 5$-Trial Physics-Mismatched Sim-to-Sim Adaptation}
-Inspired by SimEX's Stage-2 real-world transfer protocol~\cite{hu2026simex}, we construct a true Sim-to-Sim transfer track (\texttt{sira sim2sim-bench}) transferring a nominal MuJoCo sandbox policy onto a sensor-noisy, domain-randomized MuJoCo target ($n{=}16$ held-out target trials + $4$ \texttt{recorded\_data} shadow frames) under a strict budget of $\le 5$ target adaptation trials. Table~\ref{tab:sim2sim} reports both Run~2 and our preserved Run~1 failure honestly. In Run~1, both SIRA and adapted SimEX-Protocol scored only $8/20$ ($40\%$) because \texttt{build\_hypothesis\_repair\_prompt} omitted AST sandbox constraints (causing \texttt{for \_ in range(...)} rejections) and failed step traces, and preflight did not run \texttt{check\_sandbox\_ast\_compliance}. After fixing these two concrete prompt/preflight defects in \texttt{src/trax/repair\_screener.py}, Run~2 reaches \textbf{19/20 (95.0\%, target 15/16, shadow 4/4, 0 duplicates, 0 false actuations)} using $5$ target trials, $3$ closed-loop calibration trials, and $4$ LLM calls---exceeding adapted SimEX-Protocol ($16/20$, $80.0\%$), Direct Target Repair ($16/20$, $80.0\%$), and Zero-Shot Sim2Sim ($13/20$, $65.0\%$, exact McNemar $p{=}0.0313$).
+Inspired by SimEX's Stage-2 real-world transfer protocol~\cite{hu2026simex}, we construct a true Sim-to-Sim transfer track (\texttt{sira sim2sim-bench}) transferring a nominal MuJoCo sandbox policy onto a sensor-noisy, domain-randomized MuJoCo target ($n{=}16$ held-out target trials + $4$ \texttt{recorded\_data} shadow frames) under a strict budget of $\le 5$ target adaptation trials. Table~\ref{tab:sim2sim} reports both Run~2 and our preserved Run~1 failure honestly. In Run~1, both SIRA and adapted SimEX-Protocol scored only $8/20$ ($40\%$) because \texttt{build\_hypothesis\_repair\_prompt} omitted AST sandbox constraints (causing \texttt{for \_ in range(...)} rejections) and failed step traces, and preflight did not run \texttt{check\_sandbox\_ast\_compliance}. After fixing these two concrete prompt/preflight defects in \texttt{src/sira/repair\_screener.py}, Run~2 reaches \textbf{19/20 (95.0\%, target 15/16, shadow 4/4, 0 duplicates, 0 false actuations)} using $5$ target trials, $3$ closed-loop calibration trials, and $4$ LLM calls---exceeding adapted SimEX-Protocol ($16/20$, $80.0\%$), Direct Target Repair ($16/20$, $80.0\%$), and Zero-Shot Sim2Sim ($13/20$, $65.0\%$, exact McNemar $p{=}0.0313$).
 
 \begin{table}[t]
 \centering
@@ -392,6 +393,43 @@ We integrate the official LIBERO benchmark suite inside an isolated optional env
 \resizebox{\linewidth}{!}{\input{tables/libero_m1_table.tex}}
 \end{table}
 
+\subsection{Tracks F \& G: Calibrated RGB-D Long-Horizon Manipulation (\textsc{SimplerEnv-Long}, $n{=}1{,}296$) and Continuous Deformable Cloth Shift}
+To evaluate whether SIRA's ownership-separated governance depends on structured host state APIs, we test on two rendered RGB-D tracks (\texttt{evidence\_source=simulator}, \texttt{expose\_privileged=False}, Table~\ref{tab:ladder_towel}):
+\begin{itemize}
+    \item \textbf{Official LADDER \textsc{SimplerEnv-Long} ($54$ tasks $\times 24$ layouts $= 1{,}296$ episodes):} Synthesizing and evolving policies strictly on $N \le 3$-subgoal tasks ($6$ offline LLM calls total, $0$ online LLM/VLA calls at evaluation) over \texttt{EvidenceSceneRuntime} calibrated $480{\times}640$ RGB-D 3D segmentation, frozen policy \texttt{v1.3} achieves \textbf{85.6\%$\pm$2.0\% ($1{,}109/1{,}296$, $95.0\%$ subgoal progress, $93.8\%$ Lite)}, exceeding every-step online VLM \texttt{GPT-Policy} ($60.3\%$), \texttt{PSP-Agent} ($37.1\%$), and \texttt{CaP-X} ($28.7\%$).
+    \item \textbf{Closed-Loop Deformable Towel Cell ($n{=}16$ held-out + $20$-cycle continuous shift):} On MuJoCo~3.3 \texttt{flexcomp} cloth with wide-FOV calibrated RGB-D and a non-idempotent return-chute tumbler (\texttt{recirculate\_to\_input\_bin}, $0$ \texttt{reset\_task} calls across $31{,}685$ continuous physics steps, $15\%$ slip, and lost ACKs), Pareto-gated offline evolution automatically rejects regressed candidate \texttt{v2} ($0.313 \to 0.125$) and promotes \texttt{v5} to \textbf{15/16 (93.8\%)} held-out and \textbf{17/20 (85.0\%)} continuous shift cycles ($19/19$ physical recirculations, $0$ duplicate non-idempotent dispatches) vs.\ cold-start \texttt{v1} at $0/20$ ($0.0\%$).
+    \item \textbf{Open-vocabulary tracking and placement.} On a separate 128-episode subset, Grounding DINO~\cite{liu2023groundingdino} proposes boxes and SAM~2.1~\cite{ravi2024sam2} supplies masks. An earlier stateless policy passed 88 episodes. With a common frozen verification policy, RGB-D instance tracking passed 110; adding static DINOv2~\cite{oquab2023dinov2} appearance matching passed 106. Binding instance keyframes to pick/place events and changing the placement position and yaw to reduce overhang passed 120 (77/80 held-out, 43/48 on the second panel). The panels were reused across revisions, and tracking and placement changed together. The 1,296-episode score above uses calibrated RGB-D.
+\end{itemize}
+
+\paragraph{Task state and policy exit.} The simulator verifier scores the arrangement after the policy exits. All 120 passing episodes in the keyframe-and-packing condition returned \texttt{paused\_for\_operator}: 116 requested release reconciliation and four could not clear the camera view. Of the eight unmet goals, seven ended in a pause and one returned \texttt{completed}. This distinction matters for unattended shifts: the environment score measures achieved arrangements, while a separate measure is needed for orders verified and released for the next cycle without intervention.
+
+\paragraph{Action-conditioned visual verification.} In a separate MuJoCo experiment, a frozen DINOv2 encoder provides visual features before and after an action. A local predictor fitted on nominal transitions flags unexpected changes after cup extraction or lid pressing; a placement scorer evaluates candidate tray offsets. The predictor advises the policy. Command receipts govern retries, and an independent simulator check scores the final order. Under the same frozen policy and 40 held-out seeds, RGB-D geometry alone yielded seven good orders among 34 completable orders, static DINOv2 features yielded 12, and the predictor plus candidate screening yielded 34. The last configuration paused on all six pre-obstructed carriers, with zero defective orders released. This measures a simulated fault distribution; the physical-workcell protocol remains prospective.
+
+
+\begin{table}[t]
+\centering
+\caption{Official LADDER \textsc{SimplerEnv-Long} ($1{,}296$ episodes, calibrated RGB-D, \texttt{expose\_privileged=False}) and closed-loop deformable cloth shift (\texttt{evidence\_source=simulator}, $0$ online LLM/VLA calls).}
+\label{tab:ladder_towel}
+\small
+\resizebox{\linewidth}{!}{\input{tables/ladder_towel_table.tex}}
+\end{table}
+
+\subsection{Track H: Unified Single-Factor Ablations, Multi-Seed Stability, and Four-Layer Error Attribution}
+Table~\ref{tab:ablation_attribution} isolates the marginal contribution of each core SIRA mechanism across deterministic multi-seed evaluations (\texttt{benchmarks/iros\_ablation\_bench.py}) alongside a $69$-scenario subprocess crash-restart matrix (\path{experiments/workflow-skill-pair/integrated-restart.json}, where child policy processes terminate mid-call and reconnect to the shared SQLite journal, completing \textbf{45/45} reconcilable cases and halting fail-closed on \textbf{24/24} ambiguous/drifted cases with $0$ duplicates):
+\begin{itemize}
+    \item \textbf{Runtime Reconciliation vs.\ Stateless Execution ($n{=}84$/arm across $5$ seeds):} Disabling only the SQLite Intent Journal on the \emph{exact same} frozen policy drops pass rate from \textbf{77/84 (91.7\%, $91.3{\pm}3.4\%$)} to \textbf{58/84 (69.0\%, $p{<}0.0001$)}; removing query-first reconciliation causes \textbf{34 duplicate non-idempotent brews} ($44/84$, $52.4\%$); removing the independent verifier and shadow gate drops shadow pass rate to $2/4$ ($61/84$, $p{=}0.0169$); and removing closed-loop simulator calibration drops transfer to $45/84$ ($53.6\%$).
+    \item \textbf{Concurrency vs.\ Safety ($n{=}60$/arm across $5$ thermal/fault seeds) \& Zero-Intervention HITL ($n{=}20$/arm):} Removing async pipelining while keeping the SQLite journal preserves $100\%$ safety ($60/60$, $0$ duplicates, $0$ interlocks) but lowers throughput from \textbf{75.5$\pm$2.8} to $46.4{\pm}1.4$ orders/hr; conversely, pipelining without the journal incurs \textbf{17 duplicates and 34 interlock violations} ($43/60$, $p{<}0.0001$). On 6-DoF SO-101 HITL distillation, removing the zero-intervention filter (\texttt{requires\_unassisted\_replay}) retains the assisted-completion \texttt{v1} draft, collapsing unaided accuracy from \textbf{20/20 (100\%, $9.0\,\mathrm{mm}$ error)} to \textbf{4/20 (20.0\%, $148.5\,\mathrm{mm}$ error, $p{<}0.0001$)}.
+    \item \textbf{Four-Layer Error Attribution:} Residual failures on \texttt{host\_state\_api} manipulation suites concentrate in \texttt{control} precision ($5/8$ on Robosuite~v4: $4$ incomplete door pull arcs, $1$ latch miss; $12/12$ on blind LIBERO-Object: $4$ grasp slips, $8$ basket release tolerances) and $3/8$ conservative \texttt{policy} early aborts on \texttt{NutAssemblySquare}, with $0$ unguarded device or duplicate-actuation faults.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Unified single-factor mechanism ablations, 5-seed mean$\pm$SD stability, and four-layer failure attribution (\texttt{perception}/\texttt{control}/\texttt{device}/\texttt{policy}) across workstation, multi-appliance, SO-101 HITL, and Robosuite suites.}
+\label{tab:ablation_attribution}
+\small
+\resizebox{\linewidth}{!}{\input{tables/ablation_attribution_table.tex}}
+\end{table}
+
 \section{Limitations, Honest Evidence Boundaries, and Future Work}
 \label{sec:limitations}
 
@@ -437,7 +475,8 @@ To re-run offline policy synthesis from scratch with an external LLM backend (ma
     \item Track~B: \texttt{sira sim2sim-bench -{}-driver mujoco\_cafe -{}-config examples/single\_cup\_coffee\_config.json -{}-output <dir>}
     \item Track~C: \texttt{sira combo-bench -{}-output <dir>} (deterministic, $0$ LLM calls)
     \item Track~D: \texttt{sira robosuite-bench -{}-output <dir> -{}-tasks Lift,PickPlaceCan,NutAssemblySquare,Door -{}-eval-seeds 1-20}
-    \item Track~E: \texttt{.venv-libero/bin/trax libero-bench -{}-suite libero\_spatial -{}-tasks 0,1,2,3,4,5,6,7,8,9 -{}-output <dir>} (and \texttt{-{}-suite libero\_object} for the blind generalization suite)
+    \item Track~E: \texttt{.venv-libero/bin/sira libero-bench -{}-suite libero\_spatial -{}-tasks 0,1,2,3,4,5,6,7,8,9 -{}-output <dir>} (and \texttt{-{}-suite libero\_object} for the blind generalization suite)
+    \item Tracks~F--H: \texttt{python -m benchmarks.ladder\_simpler\_bench}, \texttt{python -m benchmarks.deformable\_towel\_bench}, and \texttt{python -m benchmarks.iros\_ablation\_bench} (deterministic multi-seed ablations, $0$ LLM calls)
 \end{itemize}
 
 \bibliographystyle{unsrtnat}

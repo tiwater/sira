@@ -24,6 +24,8 @@ export function RobotSwitcher({ host, revision, busy, pending, command }: {
   const label = active?.label || "Choose robot"
   const rawSource = active?.evidence_source || host?.evidence_source
   const source = rawSource ? evidenceSourceLabel(rawSource) : ""
+  const modeQualifier = /\bLocal\b/i.test(label) ? "Local" : /\bLive\b/i.test(label) ? "Live" : ""
+  const subtitle = [source, modeQualifier].filter(Boolean).join(" · ")
   const isPhysical = rawSource === "physical_robot"
   const locked = busy || pending || !!host?.run_state?.running
   return <Popover.Root open={open} onOpenChange={setOpen}>
@@ -34,7 +36,7 @@ export function RobotSwitcher({ host, revision, busy, pending, command }: {
         <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
           <span className="truncate text-sm font-medium">{label.replace(/\s*\([^)]*\)$/, "") || label}</span>
           <span className={`truncate text-xs ${isPhysical ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
-            {source || "Robot connection"}
+            {subtitle || "Robot connection"}
           </span>
         </span>
         <IconSelector className="size-3.5 text-muted-foreground group-data-[collapsible=icon]:hidden" aria-hidden />
@@ -42,7 +44,7 @@ export function RobotSwitcher({ host, revision, busy, pending, command }: {
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Content aria-label="Switch robot" side={isMobile ? "bottom" : "right"} align="start" sideOffset={8}
-        collisionPadding={8} className="z-50 w-80 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-md">
+        collisionPadding={8} className="z-50 w-max min-w-72 max-w-[min(38rem,var(--radix-popover-content-available-width),calc(100vw-1rem))] max-h-(--radix-popover-content-available-height) overflow-y-auto rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-md">
         {catalog?.error ? <div className="space-y-1 p-2">
           <p role="alert" className="text-sm">Couldn’t load the robot list.</p>
           <Button size="xs" variant="outline" disabled={catalog.revision !== revision + retry}
@@ -62,7 +64,7 @@ export function RobotSwitcher({ host, revision, busy, pending, command }: {
                   }}
                   className="flex w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left hover:bg-accent focus-visible:outline-ring aria-[current=true]:bg-accent disabled:opacity-60">
                   <span className="grid min-w-0 gap-0.5">
-                    <span className="wrap-anywhere text-sm font-medium">{target.label}</span>
+                    <span className="break-words text-sm font-medium">{target.label}</span>
                     <span className="flex flex-wrap items-center gap-1.5">
                       <EvidenceBadge source={target.evidence_source} compact />
                       {current && <span className="text-2xs text-muted-foreground">· Active</span>}

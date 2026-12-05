@@ -1,0 +1,13 @@
+{
+  "robots": [
+    {
+      "id": "office_arm",
+      "label": "Physical Tabletop Arm (ROS 2 + Zenoh)",
+      "driver": "zenoh_mcp",
+      "zenoh_connect": "tcp/127.0.0.1:7447",
+      "robot_id": "office_arm",
+      "domain": "physical",
+      "evidence_source": "physical_robot"
+    }
+  ]
+}

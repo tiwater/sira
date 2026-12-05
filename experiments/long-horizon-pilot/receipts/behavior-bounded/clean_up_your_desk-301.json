@@ -1,0 +1,318 @@
+{
+  "task": "clean_up_your_desk",
+  "collection": 1,
+  "instance": 301,
+  "evidence_source": "simulator",
+  "policy_sha256": "d95718fe2e058ac64c8c9b69f8cf291ed067e20921ccb6bab98ce669d7a8e99c",
+  "reset_camera": {
+    "rgb_shape": [
+      720,
+      720,
+      3
+    ],
+    "rgb_std": 74.21141012930234,
+    "valid_depth_fraction": 0.9992110339506173
+  },
+  "result": {
+    "status": "stopped",
+    "reason": "Gripper changed during arm motion",
+    "observed_progress": {}
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "episode_step_limit": 32126,
+    "invalid_reason": null,
+    "native_control_steps": 284,
+    "native_reference_step_limit": 32126,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "behavior_q_score",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "step": 0,
+      "label": "folder on desk",
+      "boxes": 4,
+      "valid": 4
+    },
+    {
+      "step": 43,
+      "label": "folder on desk",
+      "boxes": 4,
+      "valid": 4
+    },
+    {
+      "step": 86,
+      "label": "folder on desk",
+      "boxes": 3,
+      "valid": 3
+    },
+    {
+      "step": 129,
+      "label": "folder on desk",
+      "boxes": 3,
+      "valid": 3
+    },
+    {
+      "step": 129,
+      "label": "paperback on desk",
+      "boxes": 6,
+      "valid": 6
+    },
+    {
+      "step": 172,
+      "label": "paperback on desk",
+      "boxes": 4,
+      "valid": 4
+    },
+    {
+      "step": 215,
+      "label": "paperback on desk",
+      "boxes": 3,
+      "valid": 3
+    },
+    {
+      "step": 243,
+      "label": "paperback on desk",
+      "boxes": 4,
+      "valid": 4
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "folder on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 121.94,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.6936610652356807, -0.7819111385983329, 0.5626718680263401]}"
+    },
+    {
+      "step": 2,
+      "action": "forward_up_to",
+      "arguments": {
+        "metres": 0.4
+      },
+      "state": "done",
+      "latency_ms": 9449.82,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-forward_up_to-2-1796409177309783399",
+      "result_preview": "{\"ok\": true, \"dispatched\": true, \"commanded_m\": 0.4, \"stalled\": false, \"final_position_error_m\": 0.02780559766388156}"
+    },
+    {
+      "step": 3,
+      "action": "locate",
+      "arguments": {
+        "label": "folder on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 107.18,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.3602032225130678, -0.7443818338627096, 0.5598472200132806]}"
+    },
+    {
+      "step": 4,
+      "action": "turn",
+      "arguments": {
+        "yaw": -0.5007354435749725
+      },
+      "state": "done",
+      "latency_ms": 9053.46,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-turn-4-1796409186891152721",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "locate",
+      "arguments": {
+        "label": "folder on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 105.64,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.5458823621156867, -0.1304843271548933, 0.560348516599805]}"
+    },
+    {
+      "step": 6,
+      "action": "forward_up_to",
+      "arguments": {
+        "metres": 0.4
+      },
+      "state": "done",
+      "latency_ms": 9053.13,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-forward_up_to-6-1796409196068003154",
+      "result_preview": "{\"ok\": true, \"dispatched\": true, \"commanded_m\": 0.4, \"stalled\": false, \"final_position_error_m\": 0.028609609286385396}"
+    },
+    {
+      "step": 7,
+      "action": "locate",
+      "arguments": {
+        "label": "folder on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 105.93,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.1839234607918643, -0.1260055492686944, 0.5596556200778573]}"
+    },
+    {
+      "step": 8,
+      "action": "locate",
+      "arguments": {
+        "label": "paperback on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 104.93,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.462823656062429, 0.4480199133529283, 0.7830902259903026]}"
+    },
+    {
+      "step": 9,
+      "action": "forward_up_to",
+      "arguments": {
+        "metres": 0.4
+      },
+      "state": "done",
+      "latency_ms": 9149.12,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-forward_up_to-9-1796409205357419333",
+      "result_preview": "{\"ok\": true, \"dispatched\": true, \"commanded_m\": 0.4, \"stalled\": false, \"final_position_error_m\": 0.027169959401010194}"
+    },
+    {
+      "step": 10,
+      "action": "locate",
+      "arguments": {
+        "label": "paperback on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 105.56,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.0972703491188298, 0.45519876074518345, 0.7839578716506026]}"
+    },
+    {
+      "step": 11,
+      "action": "forward_up_to",
+      "arguments": {
+        "metres": 0.4
+      },
+      "state": "done",
+      "latency_ms": 9329.31,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-forward_up_to-11-1796409214638932709",
+      "result_preview": "{\"ok\": true, \"dispatched\": true, \"commanded_m\": 0.4, \"stalled\": false, \"final_position_error_m\": 0.028519249075301414}"
+    },
+    {
+      "step": 12,
+      "action": "locate",
+      "arguments": {
+        "label": "paperback on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 113.91,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.7885607164910575, 0.16669401802983208, 0.7057655165795228]}"
+    },
+    {
+      "step": 13,
+      "action": "forward_up_to",
+      "arguments": {
+        "metres": 0.16856071649105753
+      },
+      "state": "done",
+      "latency_ms": 6390.38,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-forward_up_to-13-1796409224107486904",
+      "result_preview": "{\"ok\": true, \"dispatched\": true, \"commanded_m\": 0.16856071649105753, \"stalled\": false, \"final_position_error_m\": 0.02825522879383245}"
+    },
+    {
+      "step": 14,
+      "action": "locate",
+      "arguments": {
+        "label": "paperback on desk",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 115.46,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.7373158120619501, 0.14980235736332795, 0.7548876260504074]}"
+    },
+    {
+      "step": 15,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.02,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.11967086791992188, -0.2520027160644531, 0.44092413783073425], \"opening\": 0.9999664723878134}"
+    },
+    {
+      "step": 16,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.7373158120619501,
+          0.14980235736332795,
+          0.8448876260504073
+        ]
+      },
+      "state": "done",
+      "latency_ms": 31737.86,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "ac6d064778b5429ea7fba055655ffb8e-move-16-1796409230631507291",
+      "result_preview": "{\"ok\": false}"
+    },
+    {
+      "step": 17,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.6774682998657227, 0.0511627197265625, 0.7477374076843262], \"opening\": 0.25958362579966154}"
+    }
+  ]
+}

@@ -1,0 +1,1156 @@
+{
+  "public_dir": "experiments/transport-acceptance/regression/public",
+  "initial_only": false,
+  "evidencescene_spatial_relations_sha256": "4b3169d2017ccac14c73439ab633b61f46c14ca09ef0749845c6ab8ec52f181d",
+  "identity_references_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+  "cases": [
+    {
+      "case": "2e4143ae89ba7e98",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed carton matches the orange juice reference, with orange fruit graphics above and below a dark green band. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the orange juice and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the orange juice and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "3af9e90b-9485-4aa3-9639-8242dd3546a5",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875472666478,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875472835330,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.019987775695203134,
+              0.270788022394188,
+              0.22952562215475839
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.13194312029238986
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the orange juice and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "3af9e90b-9485-4aa3-9639-8242dd3546a5",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875472666478,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644875472835330,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed carton matches the orange juice reference, with orange fruit graphics above and below a dark green band.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002364884994764116,
+            "rim_z_m": 0.14248565105669145,
+            "static_inside_area_cm2": 20.72296871415959,
+            "static_above_rim_area_cm2": 17.07066531889975,
+            "world_heightfield_inside_delta_cm2": 0.5,
+            "world_heightfield_above_delta_cm2": 4.5,
+            "inside_z50_m": 0.144439383660607,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 122.21263383021856,
+            "overhead_elevated_area_cm2": 87.43081785581225,
+            "overhead_delta_above_baseline_cm2": 78.50990385519408,
+            "overhead_high_above_rim_area_cm2": 0.043872795312996225,
+            "overhead_object_z_range_m": [
+              0.06785643056934015,
+              0.15747699397711334
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8687132527019596,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed carton matches the orange juice reference, with orange fruit graphics above and below a dark green band."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "4066494c1208323c",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The low, dark rectangular package with a lighter brown center matches the chocolate pudding reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the chocolate pudding and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the chocolate pudding and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "76c5a770-aa58-4c7b-98fa-cd0d236ee24b",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644884153515388,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644884153673699,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              0.0061414491103401634,
+              0.27242528301576646,
+              0.20401986058929106
+            ],
+            "under_reference_free_fraction": 0.8888888888888888,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 3.24956172007287,
+            "above_rim_suspended_area_cm2": 3.258760605725796,
+            "close_wrist_object_area_cm2": 2.925778556553124
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the chocolate pudding and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "76c5a770-aa58-4c7b-98fa-cd0d236ee24b",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644884153515388,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644884153673699,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The low, dark rectangular package with a lighter brown center matches the chocolate pudding reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002354377408525732,
+            "rim_z_m": 0.14247792469607784,
+            "static_inside_area_cm2": 30.770715252072534,
+            "static_above_rim_area_cm2": 25.07279903275071,
+            "world_heightfield_inside_delta_cm2": 9.5,
+            "world_heightfield_above_delta_cm2": 13.25,
+            "inside_z50_m": 0.13611847698928947,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 154.2244542876254,
+            "overhead_elevated_area_cm2": 78.24214997770042,
+            "overhead_delta_above_baseline_cm2": 67.69559359916371,
+            "overhead_high_above_rim_area_cm2": 0.07594873508354603,
+            "overhead_object_z_range_m": [
+              0.05993284328401451,
+              0.16305333461226407
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 13.821035429472207,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.9687661955547555,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The low, dark rectangular package with a lighter brown center matches the chocolate pudding reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "5a49cc0e06dddf93",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The dark green cap, narrow neck, and rounded bottle match the salad dressing reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the salad dressing and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the salad dressing and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "971f70bd-f7db-4e73-8b92-5c680683993c",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644894036900915,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644894037064466,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.011310397217797329,
+              0.2683069144245703,
+              0.25633707566021546
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 5.91804603367633,
+            "close_wrist_object_area_cm2": 0.41580160287797274
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the salad dressing and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "971f70bd-f7db-4e73-8b92-5c680683993c",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644894036900915,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644894037064466,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The dark green cap, narrow neck, and rounded bottle match the salad dressing reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544750211578758,
+            "rim_z_m": 0.14255493484857984,
+            "static_inside_area_cm2": 12.629418505800356,
+            "static_above_rim_area_cm2": 11.629671193360982,
+            "world_heightfield_inside_delta_cm2": 0.25,
+            "world_heightfield_above_delta_cm2": 3.25,
+            "inside_z50_m": 0.12712070013792692,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 130.2356219080448,
+            "overhead_elevated_area_cm2": 89.53953362597682,
+            "overhead_delta_above_baseline_cm2": 76.27417099968557,
+            "overhead_high_above_rim_area_cm2": 0.5334662150826883,
+            "overhead_object_z_range_m": [
+              0.061232363281567705,
+              0.15763176333909745
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8042733507712247,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The dark green cap, narrow neck, and rounded bottle match the salad dressing reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "6dcb7336dc6a80b6",
+      "decision": "no",
+      "reason": "object_measured_suspended_above_region_rim_with_empty_interior [rev=4, det=no]",
+      "audit": {
+        "entity_id": "pick the salad dressing and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": false,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "no",
+          "entity_id": "pick the salad dressing and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "1f655692-5fa5-460c-8ddd-226369498522",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904231747896,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904231921867,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "object_surface_measured_within_or_suspended_under_reference_envelope",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.0008061365180528652,
+              0.29017015354969583,
+              0.25650764975556517
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 17.023752706197257,
+            "above_rim_suspended_area_cm2": 37.34272957037123,
+            "close_wrist_object_area_cm2": 21.671519320390594
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "no",
+          "entity_id": "pick the salad dressing and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "1f655692-5fa5-460c-8ddd-226369498522",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904231747896,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904231921867,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "object_measured_suspended_above_region_rim_with_empty_interior",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023544316377658303,
+            "rim_z_m": 0.14238735271234657,
+            "static_inside_area_cm2": 4.3998988884449455,
+            "static_above_rim_area_cm2": 56.99836644668578,
+            "world_heightfield_inside_delta_cm2": 8.75,
+            "world_heightfield_above_delta_cm2": 10.25,
+            "inside_z50_m": 0.15175317574283181,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 177.19063638129853,
+            "overhead_elevated_area_cm2": 65.66958878254593,
+            "overhead_delta_above_baseline_cm2": 52.6994594977957,
+            "overhead_high_above_rim_area_cm2": 6.254232926680291,
+            "overhead_object_z_range_m": [
+              0.047674879982548324,
+              0.12019114148048549
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.9231194664989673,
+            "compare_against_revision": 2
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "9d709231693b5740",
+      "decision": "no",
+      "reason": "object_measured_suspended_above_region_rim_with_empty_interior [rev=4, det=no]",
+      "audit": {
+        "entity_id": "pick the orange juice and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": false,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "no",
+          "entity_id": "pick the orange juice and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "02ff4baf-82c0-451b-a31c-0dc489528fc3",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904272193751,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904272344147,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "object_surface_measured_within_or_suspended_under_reference_envelope",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.003970762823344687,
+              0.25261942987673075,
+              0.22750324382697146
+            ],
+            "under_reference_free_fraction": 0.6666666666666666,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 25.936051742862237,
+            "above_rim_suspended_area_cm2": 22.321664918597264,
+            "close_wrist_object_area_cm2": 9.48212428821153
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "no",
+          "entity_id": "pick the orange juice and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "02ff4baf-82c0-451b-a31c-0dc489528fc3",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904272193751,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904272344147,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "object_measured_suspended_above_region_rim_with_empty_interior",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023648283617976884,
+            "rim_z_m": 0.1425086425517944,
+            "static_inside_area_cm2": 5.865509913463358,
+            "static_above_rim_area_cm2": 77.90366802023466,
+            "world_heightfield_inside_delta_cm2": 0.0,
+            "world_heightfield_above_delta_cm2": 12.0,
+            "inside_z50_m": 0.15091253132453925,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 161.66273080674043,
+            "overhead_elevated_area_cm2": 44.53724451815232,
+            "overhead_delta_above_baseline_cm2": 37.702472669525335,
+            "overhead_high_above_rim_area_cm2": 9.466070309524303,
+            "overhead_object_z_range_m": [
+              0.046441961987477964,
+              0.115300749424492
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8166480095166762,
+            "compare_against_revision": 2
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "a1c3e2cb065b4c04",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed bottle has the dark reddish-brown neck and rounded brown body of the BBQ sauce reference. The green cap belongs to the bottle in front. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the bbq sauce and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the bbq sauce and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "7a94bcd8-1df6-4da4-b0c9-db2b7c5d116e",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904310617192,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904310767659,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.010232577807174499,
+              0.27758540638715296,
+              0.21763313458535458
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.10440067322841634
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the bbq sauce and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "7a94bcd8-1df6-4da4-b0c9-db2b7c5d116e",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904310617192,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644904310767659,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed bottle has the dark reddish-brown neck and rounded brown body of the BBQ sauce reference. The green cap belongs to the bottle in front.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002364855226153484,
+            "rim_z_m": 0.14251486636435912,
+            "static_inside_area_cm2": 8.869180800032158,
+            "static_above_rim_area_cm2": 11.558464242254066,
+            "world_heightfield_inside_delta_cm2": 11.25,
+            "world_heightfield_above_delta_cm2": 3.25,
+            "inside_z50_m": 0.12540390470192603,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 155.8487241364744,
+            "overhead_elevated_area_cm2": 100.93200878574564,
+            "overhead_delta_above_baseline_cm2": 78.22359373114969,
+            "overhead_high_above_rim_area_cm2": 0.10440067322841634,
+            "overhead_object_z_range_m": [
+              0.060125017860350696,
+              0.1264778669885803
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8916732910668705,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed bottle has the dark reddish-brown neck and rounded brown body of the BBQ sauce reference. The green cap belongs to the bottle in front."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "c3d73b549a1b2239",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The crop shows a low, dark rectangular pack with a lighter brown center, matching the chocolate pudding reference. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the chocolate pudding and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the chocolate pudding and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "c4bed7b0-e2ac-4f2a-9255-89744b45cfcd",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644913981540387,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644913981698899,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.005483999457991849,
+              0.25266810734349593,
+              0.201418216653178
+            ],
+            "under_reference_free_fraction": 0.8333333333333334,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 2.68131103962592,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.07983423734391464
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the chocolate pudding and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "c4bed7b0-e2ac-4f2a-9255-89744b45cfcd",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644913981540387,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644913981698899,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The crop shows a low, dark rectangular pack with a lighter brown center, matching the chocolate pudding reference.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.002354392351694101,
+            "rim_z_m": 0.1424519518131848,
+            "static_inside_area_cm2": 33.660953920854524,
+            "static_above_rim_area_cm2": 19.15614112147231,
+            "world_heightfield_inside_delta_cm2": 9.5,
+            "world_heightfield_above_delta_cm2": 7.0,
+            "inside_z50_m": 0.1285032955367128,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 159.9602638225589,
+            "overhead_elevated_area_cm2": 77.76459673942821,
+            "overhead_delta_above_baseline_cm2": 69.75255199263125,
+            "overhead_high_above_rim_area_cm2": 0.019890767107737267,
+            "overhead_object_z_range_m": [
+              0.058910085887371025,
+              0.1626660963718017
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 12.811235873192532,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.9504318836147092,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The crop shows a low, dark rectangular pack with a lighter brown center, matching the chocolate pudding reference."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    },
+    {
+      "case": "e49848bce391ee17",
+      "decision": "yes",
+      "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed bottle has the narrow neck, sloping shoulders, and dark brown packaging of the BBQ sauce reference. The green neck below belongs to the bottle in front. [rev=4, det=yes]",
+      "audit": {
+        "entity_id": "pick the bbq sauce and place it in the basket",
+        "region_id": "container",
+        "confirmed_placed": true,
+        "separation": {
+          "relation": "separated_from_reference",
+          "decision": "yes",
+          "entity_id": "pick the bbq sauce and place it in the basket",
+          "related_id": "robot0_tcp",
+          "scene_cursor": {
+            "scene_id": "07596a75-0453-447a-8886-6ad08bfc445b",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644923603172486,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644923603330838,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "measured_free_space_clearance_beneath_reference_confirmed",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "reference_pose_xyz_m": [
+              -0.007574370906394262,
+              0.2773705688155904,
+              0.22559194479123185
+            ],
+            "under_reference_free_fraction": 1.0,
+            "valid_probe_count": 18,
+            "near_reference_area_cm2": 0.0,
+            "above_rim_suspended_area_cm2": 0.0,
+            "close_wrist_object_area_cm2": 0.07589025691863638
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "containment": {
+          "relation": "inside_region",
+          "decision": "yes",
+          "entity_id": "pick the bbq sauce and place it in the basket",
+          "related_id": "container",
+          "scene_cursor": {
+            "scene_id": "07596a75-0453-447a-8886-6ad08bfc445b",
+            "epoch": 0,
+            "revision": 4
+          },
+          "supporting_observations": [
+            {
+              "camera_id": "agentview",
+              "observation_id": "after_agentview",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644923603172486,
+              "revision": 3,
+              "epoch": 0
+            },
+            {
+              "camera_id": "robot0_eye_in_hand",
+              "observation_id": "after_robot0_eye_in_hand",
+              "sensor_clock_id": "recording_sim_step",
+              "observation_ns": 50000000,
+              "publication_ns": 1644923603330838,
+              "revision": 4,
+              "epoch": 0
+            }
+          ],
+          "decision_ns": 55000000,
+          "decision_clock_id": "recording_sim_step",
+          "freshness_status": "fresh",
+          "reason": "3d_region_occupancy_and_initial_vacated_identity_confirmed: The boxed bottle has the narrow neck, sloping shoulders, and dark brown packaging of the BBQ sauce reference. The green neck below belongs to the bottle in front.",
+          "metrics": {
+            "freshness_enforced": true,
+            "ages_ns": {
+              "agentview": 5000000,
+              "robot0_eye_in_hand": 5000000
+            },
+            "freshness_reasons": {
+              "agentview": "within_maximum_age",
+              "robot0_eye_in_hand": "within_maximum_age"
+            },
+            "region_mode": "concave_container",
+            "support_plane_z_m": 0.0023648576463657367,
+            "rim_z_m": 0.1424861394902808,
+            "static_inside_area_cm2": 16.24402526660227,
+            "static_above_rim_area_cm2": 10.457298975434435,
+            "world_heightfield_inside_delta_cm2": 0.0,
+            "world_heightfield_above_delta_cm2": 3.25,
+            "inside_z50_m": 0.12311321326935043,
+            "overhead_sees_region": true,
+            "overhead_core_area_cm2": 168.16246090892207,
+            "overhead_elevated_area_cm2": 78.87941935752855,
+            "overhead_delta_above_baseline_cm2": 61.50482952585402,
+            "overhead_high_above_rim_area_cm2": 0.07589025691863638,
+            "overhead_object_z_range_m": [
+              0.0500793356135274,
+              0.1383348209577595
+            ],
+            "vacated_surface_clusters": 1,
+            "outside_new_area_cm2": 0.0,
+            "bound_entity_status": null,
+            "bound_entity_reason": null,
+            "appearance_similarity": 0.8998458603129207,
+            "compare_against_revision": 2,
+            "initial_view_identity_decision": "yes",
+            "initial_view_identity_reason": "The boxed bottle has the narrow neck, sloping shoulders, and dark brown packaging of the BBQ sauce reference. The green neck below belongs to the bottle in front."
+          },
+          "missing_evidence": [],
+          "reobservation_hint": null,
+          "supersedes_revision": null
+        },
+        "recommended_reobservation": null
+      }
+    }
+  ]
+}

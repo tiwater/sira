@@ -1,0 +1,93 @@
+{
+  "evidencescene_spatial_relations_sha256": "4b3169d2017ccac14c73439ab633b61f46c14ca09ef0749845c6ab8ec52f181d",
+  "active_reobservation": {
+    "trial": "active_reobservation",
+    "task": "libero_object_1",
+    "layout": 32,
+    "native_score": 1.0,
+    "before_reobs": {
+      "revision": 4,
+      "containment": "yes",
+      "missing_evidence": [],
+      "recommended_viewpoint": [
+        -0.019369360062122136,
+        0.2488585589159391,
+        0.2345334330256251
+      ]
+    },
+    "reobs_dispatched": true,
+    "after_reobs": {
+      "revision": 6,
+      "supersedes_revision": 4,
+      "detachment": "unknown",
+      "containment": "yes"
+    }
+  },
+  "fresh_heldout_transfer": {
+    "L36_milk_held_occluded_in_basket": {
+      "pick_info": {
+        "closed_width_m": 0.05360770032509671,
+        "lifted_width_m": 0.05360764747792953
+      },
+      "held_jaw_width_m": 0.05360647667918211,
+      "physically_held": true,
+      "still_gripped": {
+        "detachment": "no",
+        "retention": "yes",
+        "containment": "no"
+      },
+      "occluded": {
+        "detachment": "unknown",
+        "containment": "unknown"
+      },
+      "in_basket": {
+        "native_score": 1.0,
+        "detachment": "unknown",
+        "containment": "yes",
+        "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+      },
+      "approach_corridor": {
+        "clear_above": "clear",
+        "blocked_through_object": "blocked",
+        "blocked_max_safe_m": 0.13
+      }
+    },
+    "L37_milk_dropped_outside": {
+      "native_score": 0.0,
+      "detachment": "yes",
+      "containment": "no",
+      "reason": "entity_vacated_initial_support_but_region_interior_observed_unchanged_or_dropped_outside",
+      "metrics": {
+        "static_inside_area_cm2": 0.0,
+        "world_heightfield_inside_delta_cm2": 0.0,
+        "outside_new_area_cm2": 45.52935168750977
+      }
+    },
+    "L36_butter_in_basket": {
+      "native_score": 1.0,
+      "detachment": "unknown",
+      "containment": "yes",
+      "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+    },
+    "L32_ceramic_bowl_libero_goal_6": {
+      "region_reconstructed": true,
+      "support_plane_z_m": 0.9026662788436881,
+      "rim_z_m": 1.0463188994401824,
+      "native_score": 0.0,
+      "detachment": "yes",
+      "containment": "unknown",
+      "reason": "region_occupied_but_bound_entity_departure_occluded"
+    },
+    "L33_flat_plate_support_surface": {
+      "region_reconstructed": true,
+      "region_mode": "support_surface",
+      "surface_z_m": 0.92699889362328,
+      "stationary_before_move": "no",
+      "physically_on_plate": true,
+      "relation": "on_support_surface",
+      "detachment": "no",
+      "containment": "yes",
+      "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+    }
+  }
+}

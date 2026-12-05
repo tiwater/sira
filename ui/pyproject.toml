@@ -11,12 +11,11 @@ dependencies = ["sira-robot-agents==0.3.0"]
 license = {text = "Apache-2.0"}
 
 [project.scripts]
-sira-ui = "trax_console.cli:main"
-trax-ui = "trax_console.cli:main"
+sira-ui = "sira_console.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "python"}
-packages = ["trax_console"]
+packages = ["sira_console"]
 
 [tool.setuptools.package-data]
-trax_console = ["static/*", "static/dist/index.html", "static/dist/assets/*"]
+sira_console = ["static/*", "static/dist/index.html", "static/dist/assets/*"]

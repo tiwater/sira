@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from trax.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
+from sira.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
 
 
 def test_profile_mcp_trace_detects_bottleneck_and_redundant_calls() -> None:
@@ -93,8 +93,8 @@ def test_audit_ledger_tracks_latest_accepted_baseline(tmp_path: Path) -> None:
 
 def test_agent_engine_zero_llm_skill_replay_and_multiseed_gate(tmp_path: Path) -> None:
     import sys
-    from trax.agent_engine import TraxAgentEngine
-    from trax.mcp_protocol import MCPClient
+    from sira.agent_engine import SiraAgentEngine
+    from sira.mcp_protocol import MCPClient
 
     script = Path("examples/custom_mcp_robot/unknown_arm_mcp.py").resolve()
     client = MCPClient(transport="stdio", command=[sys.executable, str(script)], timeout_s=10.0)
@@ -112,12 +112,20 @@ def test_agent_engine_zero_llm_skill_replay_and_multiseed_gate(tmp_path: Path) -
             llm_calls["n"] += 1
             return {"source": good_policy, "model": "mock", "wall_s": 0.01}
 
-        engine = TraxAgentEngine(tmp_path, lambda: (client, "stdio:gantry"), llm_fn=_mock_llm)
+        engine = SiraAgentEngine(tmp_path, lambda: (client, "stdio:gantry"), llm_fn=_mock_llm)
         engine._synthesize_sync(force_fresh=True)
         it = engine._execute_sync(task_id="dispense_task")
         assert it["execution"]["task_passed"] is True
         assert it["execution"]["profile"]["total_calls"] == 3
         assert llm_calls["n"] == 1
+
+        with pytest.raises(ValueError, match="Active revision changed"):
+            engine.verify_multiseed_sync(expected_source_sha256="stale")
+        gate = engine.verify_multiseed_sync(seeds=[0, 1, 2], task_id="dispense_task")
+        state = engine.get_state()
+        revision = state["iterations"][state["active_iter_index"]]
+        assert revision["seed_verification"] == state["step_value_summary"]["last_multiseed"] == gate
+        assert (gate["iter_index"], gate["source_sha256"]) == (revision["iter_index"], revision["source_sha256"])
 
         # Verify zero-LLM skill replay directly from promoted skill library
         skills = engine.get_state()["available_skills"]
@@ -141,7 +149,7 @@ def test_agent_engine_zero_llm_skill_replay_and_multiseed_gate(tmp_path: Path) -
 
 
 def test_summarize_physical_execution_events_surfaces_slip_drift_and_overlap() -> None:
-    from trax.self_audit import summarize_physical_execution_events
+    from sira.self_audit import summarize_physical_execution_events
 
     trace = [
         {

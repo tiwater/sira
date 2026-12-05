@@ -8,11 +8,11 @@ import pytest
 os.environ.setdefault("MUJOCO_GL", "egl")
 mujoco = pytest.importorskip("mujoco")
 
-from trax.benchmark import PolicyEntry, builtin_reference_policy_source
+from sira.benchmark import PolicyEntry, builtin_reference_policy_source
 from benchmarks.cafebench import run_cafebench_v1
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
-from trax.journal import Journal
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
+from sira.journal import Journal
 
 
 def _mujoco_config() -> SceneConfig:
@@ -123,7 +123,7 @@ def test_mujoco_cafe_full_20_scenario_cafebench(tmp_path: Path) -> None:
 
 
 def test_mujoco_high_fidelity_panda_sensor_noise_and_domain_randomization() -> None:
-    from trax.mujoco_cafe_driver import MuJoCoCafeHostDriver
+    from sira.mujoco_cafe_driver import MuJoCoCafeHostDriver
 
     drv = MuJoCoCafeHostDriver(_mujoco_config(), high_fidelity=True)
     try:
@@ -171,3 +171,86 @@ def test_mujoco_high_fidelity_panda_sensor_noise_and_domain_randomization() -> N
         assert res["oracle_post_run"]["delivery_error_mm"] <= 15.0
     finally:
         drv.close()
+
+
+def test_journaled_policy_reentry_keeps_order_and_original_terminal_result(tmp_path):
+    from sira.workcell import unknown_result
+
+    driver = create_host_driver("mujoco_cafe", _mujoco_config())
+    src = builtin_reference_policy_source()
+    sc = {"order_id": "A042", "target_slot": "$SLOT_PICKUP_1", "preset": "sim_dual_cup",
+          "operator_confirmed_cup_id": "obj-cup-a"}
+
+    def execute(run, command, scenario=sc, source=src):
+        with Journal(tmp_path / "shared.sqlite") as j:
+            return driver.run_policy_scenario(source, command_id=command, scenario=scenario, journal=j,
+                                              enable_journal_proxy=True, journal_run_id=run)
+    try:
+        driver.reset_scenario(sc)
+        first = execute("run-A", "attempt-one")
+        assert first["host_runtime_status"] == "completed"
+        driver.confirm_object("obj-cup-b")
+        terminal = execute("run-A", "attempt-two")
+        assert terminal["policy_result"] == first["policy_result"]
+        assert terminal["methods"] == []
+        for scenario, source in ((dict(sc, order_id="A043"), src), (dict(sc, target_slot="$SLOT_PICKUP_2"), src),
+                                 (sc, src + "\n# changed policy")):
+            conflict = execute("run-A", "attempt-three", scenario, source)
+            assert unknown_result(conflict)
+            assert conflict["methods"] == []
+        driver.reset_scenario(sc)
+        assert execute("run-B", "another-order")["host_runtime_status"] == "completed"
+        with Journal(tmp_path / "shared.sqlite") as j:
+            j.claim("legacy:retrieve_and_deliver_cup", {"run_id": "legacy", "step": "retrieve_and_deliver_cup"})
+        legacy = execute("legacy", "new-attempt")
+        assert unknown_result(legacy)
+        assert legacy["methods"] == []
+    finally:
+        driver.close()
+
+
+def test_missing_delivery_ack_holds_order_after_restart(tmp_path, monkeypatch):
+    from sira.mujoco_cafe_driver import _MuJoCoCafePolicySDK
+    from sira.workcell import unknown_result
+
+    driver = create_host_driver("mujoco_cafe", _mujoco_config())
+    src = builtin_reference_policy_source()
+    deliver = _MuJoCoCafePolicySDK.retrieve_and_deliver_cup
+
+    def lose_after_effect(sdk, *args, **kwargs):
+        deliver(sdk, *args, **kwargs)
+        raise TimeoutError("reply unavailable")
+
+    monkeypatch.setattr(_MuJoCoCafePolicySDK, "retrieve_and_deliver_cup", lose_after_effect)
+    try:
+        driver.reset_scenario({})
+        for attempt in (1, 2):
+            with Journal(tmp_path / "order.sqlite") as j:
+                result = driver.run_policy_scenario(src, command_id=f"attempt-{attempt}",
+                                                    scenario={"resume_after_crash": attempt == 2},
+                                                    journal=j, journal_run_id="one", enable_journal_proxy=True)
+            assert unknown_result(result)
+            assert result["methods"].count("retrieve_and_deliver_cup") == (1 if attempt == 1 else 0)
+            assert "complete_order_delivery" not in result["methods"]
+        assert any(step["method"] == "query_command_status" and
+                   step["details"]["commandId"].startswith("attempt-1") for step in result["step_records"])
+    finally:
+        driver.close()
+
+
+def test_closed_order_retains_explicit_policy_verification_failure(tmp_path):
+    driver = create_host_driver("mujoco_cafe", _mujoco_config())
+    original = builtin_reference_policy_source()
+    anchor = 'return {"status": "completed", "order_id": order_id, "cup_id": cup_id, "target_slot": target_slot}'
+    assert original.count(anchor) == 1
+    source = original.replace(anchor, 'return {"status": "failed", "reason": "final verification failed"}')
+    try:
+        driver.reset_scenario({})
+        for attempt in (1, 2):
+            with Journal(tmp_path / "order.sqlite") as journal:
+                result = driver.run_policy_scenario(source, command_id=f"attempt-{attempt}", scenario={},
+                                                    journal=journal, enable_journal_proxy=True, journal_run_id="one")
+            assert result["policy_result"] == {"status": "failed", "reason": "final verification failed"}
+            assert result["methods"].count("complete_order_delivery") == (1 if attempt == 1 else 0)
+    finally:
+        driver.close()

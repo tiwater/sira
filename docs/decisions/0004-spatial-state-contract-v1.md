@@ -1,8 +1,8 @@
-# ADR 0004: Spatial State Contract v1 (SIRA ↔ EvidenceScene v3.0 Alignment)
+# ADR 0004: Spatial State Contract v1 (SIRA ↔ EvidenceScene v3.1 Alignment)
 
-- **Status:** Accepted (Phase 0/1 alignment; backward-compatible with EvidenceScene v2.x)
-- **Date:** 2026-11-26
-- **Related:** `AGENTS.md`, `0003-product-architecture-and-reuse-boundary.md`, `EvidenceScene v3.0 architecture-baseline-1.md`
+- **Status:** Accepted (Aligned with EvidenceScene v3.1.0; backward-compatible with EvidenceScene v2.x / v3.0)
+- **Date:** 2026-11-26 (Updated 2026-12-03 for EvidenceScene v3.1.0)
+- **Related:** `AGENTS.md`, `0003-product-architecture-and-reuse-boundary.md`, `EvidenceScene v3.1.0`
 
 ## 1. Context & Problem
 
@@ -16,20 +16,20 @@ Auditing SIRA against EvidenceScene v3.0 Schema v1 exposed three concrete gaps i
 
 1. **Dual-source human/machine drift in simulation:** `3D Twin` renders `RevisableSurfelMap` surfels while `get_scene_objects()` reads raw simulator truth rather than sharing one immutable `SpatialSnapshot` cursor `(scene_id, epoch, revision)`.
 2. **Unsafe clock/freshness semantics in `edge_adapter.py`:** Computing `time.time_ns() - snapshot["timestamp_ns"]` implicitly assumes a single shared wall clock, conflates observation time with revision time, and lacks explicit separation between `unknown`, `unavailable`, `stale`, and `resnapshot_required`.
-3. **Runtime dependency boundary & missing `perception` attribution:** EvidenceScene v3 targets Python 3.12 + NumPy 2.5+, whereas SIRA core is strictly pure Python stdlib (Python 3.10+). Meanwhile `src/trax/attribution.py` dropped the `perception` attribution layer for MCP executions.
+3. **Runtime dependency boundary & missing `perception` attribution:** SIRA core remains strictly pure Python stdlib (`dependencies = []`, Python 3.10+), while EvidenceScene v3.1 (`evidencescene>=3.1.0`, Apache-2.0, Python 3.10+, pure-sensor `MultiviewRgbdBackend` with dual CPU/CUDA `VolumetricAnchor` and `SceneStore`) is isolated to optional adapters (`evidencescene_server.py`, `mujoco_so101_driver.py`). Meanwhile `src/sira/attribution.py` restores the `perception` attribution layer for MCP executions.
 
 ## 2. Decision
 
 ### 2.1 Process & Transport Boundary
 
-SIRA core (`src/trax/`) **must never** import EvidenceScene internal Python classes directly. Integration across repos uses a **transport-independent JSON / MCP contract** (HTTP `/edge-scene` or MCP resources/tools such as `trax://scene/snapshot` and `assess_spatial_requirements`), preserving:
+SIRA core (`src/sira/`) **must never** import EvidenceScene internal Python classes directly. Integration across repos uses a **transport-independent JSON / MCP contract** (HTTP `/edge-scene` or MCP resources/tools such as `trax://scene/snapshot` and `assess_spatial_requirements`), preserving:
 - Pure Python stdlib in SIRA core (`make check-stdlib` & `make check-arch`).
 - Independent Python/NumPy/C11/CUDA runtime environments between EvidenceScene and SIRA.
 - Single commit boundary owned exclusively by EvidenceScene's Spatial State Manager.
 
 ### 2.2 Canonical Consumer Schema (v1 Subset)
 
-Implemented in pure stdlib at `src/trax/spatial_contract.py` with full backward compatibility for v2 snapshots:
+Implemented in pure stdlib at `src/sira/spatial_contract.py` with full backward compatibility for v2 snapshots:
 
 | Concept | Logical Fields | Consumer Invariants |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Implemented in pure stdlib at `src/trax/spatial_contract.py` with full backward 
 ### 2.3 Perception–Action Consistency & 4-Layer Attribution
 
 1. **Journal Cursor Pinning:** When `GovernedMCPProxy` claims a non-idempotent action in SQLite `Journal`, it records the latest observed `SceneCursor` (if present), linking actuation intent to the spatial revision it depended upon.
-2. **Restored `perception` Layer in `src/trax/attribution.py`:**
+2. **Restored `perception` Layer in `src/sira/attribution.py`:**
    - Pre-actuation epistemic blocks (`stale_evidence`, `unknown_freshness`, `unknown_evidence`, `unavailable_evidence`, `insufficient_observability`, `resnapshot_required`, `missing_object`, `ambiguous_object`) attribute to `layer="perception"`, `recommended_owner="perception_owner"`.
    - If a policy dispatches a **non-idempotent** actuation *after* receiving an unresolved perception block, attribution escalates to `layer="policy"`, `code="acted_on_unverified_perception"`.
    - If post-run revision inspection reveals `cause == "historical_correction"` invalidated the prior spatial assumption, attribution classifies `layer="perception"`, `code="historical_correction_invalidated"` instead of blaming robot control.

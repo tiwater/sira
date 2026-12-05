@@ -1,0 +1,54 @@
+[
+  {
+    "task": "libero_10_1",
+    "layout": 31,
+    "instruction": "put both the cream cheese box and the butter in the basket",
+    "destination_requery": "unavailable",
+    "occlude_mode": "all",
+    "score": 0.0,
+    "success": false,
+    "policy_result": {
+      "reason": "remaining_targets_unresolved",
+      "released": [
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "post_release_actions": 0,
+    "evidencescene_events": [
+      {
+        "event": "register_initial_scene",
+        "revision": 2,
+        "region_reconstructed": true,
+        "rim_z_m": 0.5783454296764551,
+        "bound_entities": [
+          "cream cheese box",
+          "butter"
+        ]
+      },
+      {
+        "event": "obj1_release_verification",
+        "entity_id": "cream cheese box",
+        "revision": 4,
+        "detachment": "unknown",
+        "containment": "unknown",
+        "reason": "region_depth_occluded_or_missing"
+      },
+      {
+        "event": "query_verified_continuation",
+        "step": 151,
+        "completed": [
+          "cream cheese box"
+        ],
+        "ok": false,
+        "decision": "unknown",
+        "reason": "remaining_entity_unverified:butter:occluded:invalid_or_masked_current_depth",
+        "clearance_m": null,
+        "destination_xyz_m": null,
+        "destination_camera": null,
+        "occlude_mode": "all",
+        "revision": 4
+      }
+    ]
+  }
+]

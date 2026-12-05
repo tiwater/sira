@@ -1,0 +1,98 @@
+[
+  {
+    "case": "c3d73b549a1b2239",
+    "task": "libero_object_8",
+    "layout": 31,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In chocolate_pudding_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "8fd3e7e8615affc521bf4672d77d906f9088eec3962ff600420b7e44f1ccd918"
+  },
+  {
+    "case": "9d709231693b5740",
+    "task": "libero_object_9",
+    "layout": 30,
+    "score": 0.0,
+    "release_sent": true,
+    "goal": "(And (In orange_juice_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "939c03861c33504b4e95b39d449c5d47c2887a23152e9e4e58218476e4e1e3fe"
+  },
+  {
+    "case": "e49848bce391ee17",
+    "task": "libero_object_3",
+    "layout": 31,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In bbq_sauce_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "e4b8676388fbd23e21b9c8a96351381e0b48783c1cf2296e664db80978113dc2"
+  },
+  {
+    "case": "2e4143ae89ba7e98",
+    "task": "libero_object_9",
+    "layout": 31,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In orange_juice_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "7f683cd505862fecce406f1e3f66bc33481e8f7948a50aeefb22853aa1058dcf"
+  },
+  {
+    "case": "5a49cc0e06dddf93",
+    "task": "libero_object_2",
+    "layout": 31,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In salad_dressing_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "dcce4b236d6a21989bede4510085b96755da95e8c6780f1e1050757ee77c35b1"
+  },
+  {
+    "case": "a1c3e2cb065b4c04",
+    "task": "libero_object_3",
+    "layout": 30,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In bbq_sauce_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "c9a1b22e5aeddb60ae98ebdf9ba5002e0497c72ea838ef9402523cac789e7920"
+  },
+  {
+    "case": "4066494c1208323c",
+    "task": "libero_object_8",
+    "layout": 30,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In chocolate_pudding_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "c7eb94eeb72800242c5dcddb51cc66f1e72861491a375f5c8901e114af7677e3"
+  },
+  {
+    "case": "6dcb7336dc6a80b6",
+    "task": "libero_object_2",
+    "layout": 30,
+    "score": 0.0,
+    "release_sent": true,
+    "goal": "(And (In salad_dressing_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "5f59a33918c3849e39c899597078f39cd2909cdec295bc1bcfe74934b4f7d20f"
+  }
+]

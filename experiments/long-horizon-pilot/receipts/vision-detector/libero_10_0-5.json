@@ -1,0 +1,93 @@
+{
+  "task": "libero_10_0",
+  "layout": 5,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "3d981e39034d844377cd1455800c89136c9b442f45755aa2ec74740197a4cbc0",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "9c1ae2e14fbc4393b66d8e278a742ff8",
+  "result": {
+    "status": "stopped",
+    "reason": "The two can labels ground to overlapping locations.",
+    "release_attempts": []
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          0.5021329522132874,
+          [
+            17.715816497802734,
+            145.86181640625,
+            48.50149917602539,
+            188.98626708984375
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "tomato sauce can",
+      "proposals": [
+        [
+          0.3470008373260498,
+          [
+            17.224882125854492,
+            144.98849487304688,
+            50.34876251220703,
+            191.87747192382812
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "calls": 2,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 96.84,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.042557685289506875, -0.22167483177593833, 0.5001149917219881]}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "tomato sauce can"
+      },
+      "state": "done",
+      "latency_ms": 93.73,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.041744626086993475, -0.2208959582114376, 0.4964243058835439]}"
+    }
+  ]
+}

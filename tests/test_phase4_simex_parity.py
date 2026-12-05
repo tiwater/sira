@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from trax.benchmark import builtin_reference_policy_source
+from sira.benchmark import builtin_reference_policy_source
 from benchmarks.combo_bench import (
     ComboWorkstationHost,
     builtin_pipelined_combo_policy_source,
@@ -22,20 +22,20 @@ from benchmarks.combo_bench import (
     run_combo_operations_benchmark,
     run_combo_trial,
 )
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
-from trax.journal import Journal
-from trax.probing import (
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
+from sira.journal import Journal
+from sira.probing import (
     analyze_policy_subroutines,
     build_articulated_sweep_probe_source,
     build_grasp_offset_scan_probe_source,
     parse_llm_hypotheses_json,
     parse_probe_telemetry,
 )
-from trax.regression import RegressionSuite
-from trax.repair_screener import RepairScreener, calibrate_simulator_alignment
+from sira.regression import RegressionSuite
+from sira.repair_screener import RepairScreener, calibrate_simulator_alignment
 from benchmarks.sim2sim_bench import run_sim2sim_adaptation_benchmark
-from trax.skills import (
+from sira.skills import (
     SkillExperience,
     SkillExperienceStore,
     inject_toolbox_into_policy,

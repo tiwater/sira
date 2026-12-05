@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from trax import agent_engine, model_profiles
-from trax.agent_engine import TraxAgentEngine
+from sira import agent_engine, model_profiles
+from sira.agent_engine import SiraAgentEngine
 
 
 def test_discovery_includes_nonrecommended_models_and_requires_cli_auth(tmp_path, monkeypatch):
@@ -30,11 +30,11 @@ def test_availability_persists_and_run_keeps_its_profile(tmp_path, monkeypatch):
     key = "agy_cli/gemini-4-hydrogen"
     catalog = [{"provider": "agy_cli", "label": "AGY", "status": "Available", "options": [profile.option("Hydrogen (High)")]}]
     monkeypatch.setattr(agent_engine, "discover_profiles", lambda: catalog)
-    engine = TraxAgentEngine(tmp_path, lambda: None)
+    engine = SiraAgentEngine(tmp_path, lambda: None)
     assert not engine.model_settings()["providers"][0]["models"][0]["enabled"]
     assert engine.start_closed_loop_async({"model_profile": profile.id})["status"] == "unavailable"
     engine.set_model_availability(key, True)
-    loaded = TraxAgentEngine(tmp_path, lambda: None)
+    loaded = SiraAgentEngine(tmp_path, lambda: None)
     monkeypatch.setattr(agent_engine.threading.Thread, "start", lambda self: None)
     assert loaded.start_closed_loop_async({"model_profile": profile.id})["status"] == "started"
     loaded.set_model_availability(key, False)

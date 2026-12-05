@@ -1,0 +1,181 @@
+{
+  "task": "libero_10_7",
+  "layout": 1,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "4e8074a1d6982a8b48adf3775bb21753ac3b9b9bbb271f022ab0d91e4d040408",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "3bd60b0832734888b0a4f82db1f174fa",
+  "result": {
+    "status": "stopped",
+    "reason": "No visible placement surface in the requested area: interior floor of basket"
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 36,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "alphabet soup",
+      "proposals": [
+        [
+          0.4088935852050781,
+          [
+            131.37631225585938,
+            112.45706176757812,
+            153.92239379882812,
+            147.57254028320312
+          ]
+        ],
+        [
+          0.29114583134651184,
+          [
+            71.11658477783203,
+            107.99943542480469,
+            93.70409393310547,
+            141.71121215820312
+          ]
+        ],
+        [
+          0.26621273159980774,
+          [
+            79.67923736572266,
+            164.24978637695312,
+            100.64716339111328,
+            193.35604858398438
+          ]
+        ]
+      ],
+      "step": 36
+    },
+    {
+      "label": "clear area of interior floor of basket",
+      "proposals": [
+        [
+          0.29852449893951416,
+          [
+            198.39622497558594,
+            112.66696166992188,
+            255.2538299560547,
+            193.0792236328125
+          ]
+        ],
+        [
+          0.2945173978805542,
+          [
+            194.13275146484375,
+            112.00061798095703,
+            253.93084716796875,
+            193.70693969726562
+          ]
+        ],
+        [
+          0.2524060904979706,
+          [
+            210.93707275390625,
+            159.29110717773438,
+            252.17971801757812,
+            191.05828857421875
+          ]
+        ]
+      ],
+      "step": 36
+    }
+  ],
+  "calls": 6,
+  "trace": [
+    {
+      "step": 1,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.08,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.058464660565823924, 2.4891631249392354e-12, 0.68127947572964], \"width\": 0.07744559037938827}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 2255.2,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "3bd60b0832734888b0a4f82db1f174fa-grip-2-1796404717711101489",
+      "result_preview": "{\"xyz\": [-0.05846466056582392, 2.432393187957737e-12, 0.6812794757296401], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 2178.9,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "3bd60b0832734888b0a4f82db1f174fa-grip-3-1796404720007106130",
+      "result_preview": "{\"xyz\": [-0.058464660565823924, 2.38658629786968e-12, 0.6812794757296399], \"width\": 0.003999759099092035}"
+    },
+    {
+      "step": 4,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 2246.84,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "3bd60b0832734888b0a4f82db1f174fa-grip-4-1796404722405345938",
+      "result_preview": "{\"xyz\": [-0.05846466056582391, 2.336951441318727e-12, 0.6812794757296399], \"width\": 0.07600365145028315}"
+    },
+    {
+      "step": 5,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup"
+      },
+      "state": "done",
+      "latency_ms": 92.81,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.13243709753484323, 0.04144304087833136, 0.49288793458671437]}"
+    },
+    {
+      "step": 6,
+      "action": "locate",
+      "arguments": {
+        "label": "clear area of interior floor of basket"
+      },
+      "state": "done",
+      "latency_ms": 94.34,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    }
+  ]
+}

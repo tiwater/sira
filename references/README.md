@@ -1,12 +1,10 @@
 # CaP literature registry
 
 Scope: code policies, execution feedback, repair, skill reuse, verification and
-relevant evaluation. **Scene reconstruction is excluded.** This is a maintained
-research map, not an exhaustive systematic review. Snapshot: 2026-11-22.
+relevant evaluation. The registry also records research dependencies used in SIRA experiments, including EvidenceScene for RGB-D perception. This is a maintained
+research map, not an exhaustive systematic review.
 
-- [references.bib](references.bib): 23 citeable arXiv entries; authors and titles
-  retrieved from primary-page citation metadata. Publication year is the arXiv
-  submission year, not necessarily the conference year. No invented venues/DOIs.
+- [references.bib](references.bib): paper titles, authors, years and citation URLs from primary sources. No invented venues/DOIs.
 - [catalog.json](catalog.json): stable keys, original metadata, reading status,
   relevance, provenance and follow-up questions.
 - [novelty-matrix.md](novelty-matrix.md): claims already covered and required comparisons.
@@ -47,6 +45,7 @@ visible when preparing a manuscript.
 | `wang2023voyager` | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) (2023) | Minecraft 中代码技能库和自动课程；不能视为真实机器人证据。 |
 | `ha2023scalingup` | [Scaling Up and Distilling Down: Language-Guided Robot Skill Acquisition](https://arxiv.org/abs/2307.14535) (2023) | 代码引导采集/验证后蒸馏为神经策略；与部署代码策略区分。 |
 | `li2026roboclaw` | [RoboClaw: An Agentic Framework for Scalable Long-Horizon Robotic Tasks](https://arxiv.org/abs/2603.11558) (2026) | 数据采集、策略学习、执行及复位；并非纯 CaP。 |
+| `tiwater2026evidencescene` | [EvidenceScene: An Evidence-Aware Spatial State Runtime for Robot Manipulation](https://tiwater.github.io/evidencescene/) (2026) | SIRA 的 RGB-D 感知依赖，提供带版本的空间快照。 |
 
 ## Manuscript use
 

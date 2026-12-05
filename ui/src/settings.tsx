@@ -1,8 +1,23 @@
 import { ProviderLogo } from "./components/provider-logo"
+import { SiraLogo } from "./components/sira-logo"
+import { EvidenceBadge } from "./components/evidence-badge"
 import { useEffect, useId, useRef, useState } from "react"
 import { LoadingState } from "./components/loading-state"
-import { IconCheck, IconRefresh, IconCpu, IconFlask2, IconGitPullRequest, IconInfoCircle, IconPalette } from "@tabler/icons-react"
+import {
+  IconBook2,
+  IconBrandGithub,
+  IconCheck,
+  IconCopy,
+  IconCpu,
+  IconExternalLink,
+  IconFlask2,
+  IconGitPullRequest,
+  IconInfoCircle,
+  IconPalette,
+  IconRefresh,
+} from "@tabler/icons-react"
 import { agentLabel, modelLabel, base, invalidateReadCache, request, seedReadCache, useRead, type ModelCatalog, type ScenarioDefinition } from "./lib/api"
+import { readStoredValue, writeStoredValue } from "./lib/storage"
 import { Checkbox } from "./components/ui/checkbox"
 import { Input } from "./components/ui/input"
 import { EmptyState } from "./components/empty-state"
@@ -123,11 +138,15 @@ function ScenarioSettings() {
       {records.map(record => <li key={record.id} className="rounded-lg bg-card p-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-sm font-medium">{record.name.replaceAll("->", "→")}</h3>
-          <div className="flex gap-1">
-            <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving} onClick={event => edit(record, event.currentTarget)}>Edit</Button>
-            <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving}
-              onClick={event => { opener.current = event.currentTarget; setError(""); setRemoving(record) }}>Delete</Button>
-          </div>
+          {record.readonly_leaderboard ? (
+            <span className="tag">Leaderboard Suite</span>
+          ) : (
+            <div className="flex gap-1">
+              <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving} onClick={event => edit(record, event.currentTarget)}>Edit</Button>
+              <Button size="xs" variant="ghost" disabled={!!editor || !!removing || saving}
+                onClick={event => { opener.current = event.currentTarget; setError(""); setRemoving(record) }}>Delete</Button>
+            </div>
+          )}
         </div>
         <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{record.instruction}</p>
         <p className="mt-2 text-xs text-muted-foreground">Exploration rounds · {record.rounds}</p>
@@ -301,31 +320,165 @@ function AppearanceSettings() {
     <Button variant="ghost" size="sm" disabled={theme.mode === "system" && open} onClick={() => {
       theme.chooseTheme("system")
       setOpen(true)
+      try { localStorage.removeItem("sira.sidebar.open") } catch {}
       document.cookie = "sidebar_state=; path=/; max-age=0"
     }}>Reset appearance</Button>
   </div>
 }
 
+const BIBTEX_CITATION = `@article{tiwater2026sira,
+  title   = {{SIRA}: Verifier-Guided Self-Improvement for Robot Agents},
+  author  = {{Tiwater}},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://tiwater.github.io/sira/}
+}`
+
+const ARCHITECTURE_PLANES = [
+  {
+    step: "Plane 01",
+    title: "Perception Owner",
+    summary: "EvidenceScene reconstructs spatial snapshots, monotonic cursors, and observability gates without fabricating unobserved scene state.",
+  },
+  {
+    step: "Plane 02",
+    title: "Policy Synthesis & Repair",
+    summary: "Closed-loop physical probing, four-layer failure attribution, and selective AST repair compile zero-online-LLM Python skills.",
+  },
+  {
+    step: "Plane 03",
+    title: "Governance Kernel",
+    summary: "Pure Python stdlib AST sandbox, pre-dispatch SQLite WAL intent journal, and operator-in-the-loop takeover reconciliation.",
+  },
+  {
+    step: "Plane 04",
+    title: "Host Actuation",
+    summary: "Hot-swappable MuJoCo, HTTP, and physical ROS 2 + Zenoh MCP drivers with explicit evidence-scope separation.",
+  },
+] as const
+
 function AboutSettings() {
-  return <>
-    <p className="text-sm">SIRA studies verifier-guided self-improvement for robot agents.</p>
-    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-      <dt className="text-muted-foreground">Maintainer</dt><dd>Tiwater</dd>
-      <dt className="text-muted-foreground">License</dt><dd>Apache 2.0</dd>
-    </dl>
-    <div className="flex flex-wrap gap-4 text-sm underline underline-offset-4">
-      <a href="https://tiwater.github.io/sira/" target="_blank" rel="noopener noreferrer">Project site</a>
-      <a href="https://github.com/tiwater/sira/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
-      <a href="https://github.com/tiwater/sira" target="_blank" rel="noopener noreferrer">Source code</a>
+  const { host, evo } = useWorkspace()
+  const [copied, setCopied] = useState(false)
+
+  async function copyBibtex() {
+    try {
+      await navigator.clipboard.writeText(BIBTEX_CITATION)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {}
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-8 py-4 sm:py-8">
+      <header className="space-y-3 text-center">
+        <SiraLogo className="mx-auto size-14" />
+        <p className="mx-auto w-fit rounded-full border bg-muted/60 px-3 py-0.5 font-mono text-2xs tracking-wide text-muted-foreground">
+          v0.4 · Verifier-Guided Robot Agent System
+        </p>
+        <div className="space-y-1.5">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            SIRA
+          </h2>
+          <p className="mx-auto max-w-xl text-sm font-medium text-foreground/85 sm:text-base">
+            Verifier-Guided Self-Improvement for Robot Agents
+          </p>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Maintained by <strong className="font-medium text-foreground">Tiwater</strong> ·{" "}
+          <a href="mailto:research@tiwater.com" className="hover:text-foreground hover:underline">
+            research@tiwater.com
+          </a>{" "}
+          · Apache 2.0 License
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1.5">
+          <Button asChild size="sm" className="rounded-full px-4">
+            <a href="https://tiwater.github.io/sira/" target="_blank" rel="noopener noreferrer">
+              Project site
+              <IconExternalLink size={14} />
+            </a>
+          </Button>
+          <Button asChild size="sm" variant="outline" className="rounded-full px-4">
+            <a href="https://github.com/tiwater/sira" target="_blank" rel="noopener noreferrer">
+              <IconBrandGithub size={15} />
+              Source code
+            </a>
+          </Button>
+          <Button asChild size="sm" variant="outline" className="rounded-full px-4">
+            <a href="https://github.com/tiwater/sira/tree/main/docs" target="_blank" rel="noopener noreferrer">
+              <IconBook2 size={15} />
+              Documentation
+            </a>
+          </Button>
+        </div>
+      </header>
+
+      <p className="mx-auto max-w-2xl border-y py-4 text-center text-sm leading-relaxed text-muted-foreground">
+        SIRA studies verifier-guided self-improvement for robot agents—preserving strict separation between
+        independent spatial perception, governed policy synthesis, and physical or simulated host actuation while
+        compiling auditable, zero-online-LLM executable skills.
+      </p>
+
+      <section aria-label="Architecture planes" className="grid gap-3 sm:grid-cols-2">
+        {ARCHITECTURE_PLANES.map((plane) => (
+          <div key={plane.step} className="rounded-lg border bg-card p-3.5 space-y-1">
+            <p className="font-mono text-2xs uppercase tracking-wider text-primary">{plane.step}</p>
+            <h3 className="text-sm font-semibold text-foreground">{plane.title}</h3>
+            <p className="text-xs leading-relaxed text-muted-foreground">{plane.summary}</p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-label="Active workspace status" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-lg border bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground">
+        <span>
+          Active host:{" "}
+          <strong className="font-medium text-foreground">
+            {host?.active_embodiment?.label || host?.driver || "Unconnected"}
+          </strong>
+        </span>
+        {host?.evidence_source && (
+          <span className="inline-flex items-center gap-1.5">
+            Evidence scope: <EvidenceBadge source={host.evidence_source} compact />
+          </span>
+        )}
+        {evo?.kb_branch && (
+          <span>
+            KB branch: <code className="font-mono text-foreground">{evo.kb_branch}</code>
+          </span>
+        )}
+      </section>
+
+      <section aria-label="Citation" className="space-y-2 rounded-lg border bg-card p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            BibTeX Citation
+          </h3>
+          <Button type="button" size="xs" variant="ghost" onClick={() => void copyBibtex()}>
+            {copied ? <IconCheck size={13} className="text-success" /> : <IconCopy size={13} />}
+            {copied ? "Copied" : "Copy BibTeX"}
+          </Button>
+        </div>
+        <pre className="overflow-x-auto rounded-md bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
+          {BIBTEX_CITATION}
+        </pre>
+      </section>
     </div>
-  </>
+  )
 }
 
 export function WorkspaceSettings() {
   const { section } = useParams()
   const current = sections.find(item => item.id === section)
+  useEffect(() => {
+    if (current) writeStoredValue("sira.settings.section", current.id)
+  }, [current])
   if (section === "host") return <Navigate replace to="/benchmarks?view=hosts" />
-  if (!current) return <Navigate replace to="/settings/scenario" />
+  if (!current) {
+    const savedSection = readStoredValue("sira.settings.section", "scenario", (v) =>
+      typeof v === "string" && sections.some((s) => s.id === v) ? v : undefined
+    )
+    return <Navigate replace to={"/settings/" + savedSection} />
+  }
   return <div className="grid w-full min-w-0 flex-1 content-start md:content-stretch md:grid-cols-[10rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)]">
       <nav aria-label="Settings sections" className="flex flex-wrap items-start gap-1 bg-muted p-2 md:flex-col">
         {sections.map(({ id, label, icon: Icon }) => <NavLink key={id} to={'/settings/' + id}

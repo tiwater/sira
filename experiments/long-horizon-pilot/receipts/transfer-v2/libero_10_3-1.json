@@ -1,0 +1,34 @@
+{
+  "task": "libero_10_3",
+  "layout": 1,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "2f78a345f13bef197b64cc071120edd0a3b020d63127d990dd3f848eb45188d9",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "e4b40de4e8664b56860913a13a4ee9cd",
+  "result": {
+    "status": "stopped",
+    "reason": "Cannot identify one drawer for 'close it'."
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [],
+  "calls": 0,
+  "trace": []
+}

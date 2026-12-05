@@ -4,8 +4,8 @@ import { IntentJournal, type JournalEntry } from "./components/intent-journal"
 import { CodeView, type CodeLanguage } from "./components/code-view"
 import { EventLogView } from "./components/event-log-view"
 import { EvidenceBadge } from "./components/evidence-badge"
-import { useSearchParams } from "react-router"
-import { IconAlertTriangle, IconCheck, IconCopy, IconLock, IconRefresh, IconShieldCheck } from "@tabler/icons-react"
+import { useNavigate, useSearchParams } from "react-router"
+import { IconAlertTriangle, IconCheck, IconCopy, IconLock, IconPlayerPlay, IconRefresh, IconShieldCheck } from "@tabler/icons-react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,6 +26,7 @@ import { HostControls } from "./components/host-controls"
 import { Button } from "./components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import { agentLabel, base, prefetchRead, request, seedReadCache, useRead } from "./lib/api"
+import { useStoredState } from "./lib/storage"
 import { useWorkspace } from "./workspace"
 
 const ReviewRounds = lazy(() => import("./components/review-rounds"))
@@ -822,9 +823,11 @@ export function Mcp() {
   }
 
   const [filter, setFilter] = useState("")
-  const [transport, setTransport] = useState("auto")
+  const [transport, setTransport] = useStoredState("sira.mcp.transport", "auto", (v) =>
+    typeof v === "string" && ["auto", "active"].includes(v) ? v : undefined
+  )
   const [confirmation, setConfirmation] = useState<{ tool_name: string; arguments: object; use_journal: boolean }>()
-  const [journal, setJournal] = useState(true)
+  const [journal, setJournal] = useStoredState("sira.mcp.journal", true, (v) => (typeof v === "boolean" ? v : undefined))
   const [result, setResult] = useState<{ kind: string; reply: InspectorReply }>()
   const [catalog, setCatalog] = useState<Catalog>()
   const saved = useRead<Catalog>("mcp/state", 0, 0, undefined, { staleTime: 30_000 })
@@ -1324,6 +1327,8 @@ function pickDefaultTask(suite?: Suite, left?: string, right?: string) {
 }
 
 function BenchmarkComparator({ catalog, initialSuite = "" }: { catalog: Record<string, Suite>; initialSuite?: string }) {
+  const { command, pending } = useWorkspace()
+  const navigate = useNavigate()
   const defaultSuiteKey =
     (initialSuite && catalog[initialSuite] ? initialSuite : "") ||
     (catalog.libero_spatial ? "libero_spatial" : Object.keys(catalog)[0] || "")
@@ -1458,6 +1463,35 @@ function BenchmarkComparator({ catalog, initialSuite = "" }: { catalog: Record<s
             <span className="muted truncate">
               {result.data.task_language} · {result.data.evidence_source}
             </span>
+            {activeSuiteKey === "robosuite_v4" && selection.task && (
+              <div className="ml-auto flex flex-wrap items-center gap-1.5">
+                <Button
+                  size="xs"
+                  disabled={pending}
+                  onClick={async () => {
+                    const liveMethod = ["craft_full", "strong_zeroshot", "aspire_protocol"].includes(selection.left)
+                      ? selection.left
+                      : "craft_full"
+                    await command("embodiment/switch", { target_id: "mujoco_robosuite", task_id: selection.task, seed: 11 })
+                    navigate("/skills/" + encodeURIComponent(`archive:robosuite/${selection.task}_${liveMethod}.py`))
+                  }}
+                >
+                  <IconPlayerPlay size={12} />
+                  Run {selection.task} Live in 3D
+                </Button>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  disabled={pending}
+                  onClick={async () => {
+                    await command("embodiment/switch", { target_id: "mujoco_robosuite", task_id: selection.task, seed: 11 })
+                    navigate("/train")
+                  }}
+                >
+                  Train {selection.task}
+                </Button>
+              </div>
+            )}
           </div>
           <TabsContent value="compare" className="mt-2 grid gap-2 lg:grid-cols-2">
             {[result.data.left, result.data.right].map((policy, index) => (
@@ -1577,6 +1611,9 @@ function Coverage({ rows, active, onSelect }: { rows: CoverageRow[]; active: str
 }
 
 interface ArchiveMethod extends TaskScore {
+  mid_shift_resets?: number | null
+  operator_pauses?: number | null
+  probe_rounds?: number | null
   label?: string
   total_trials?: number
   dev_llm_calls?: number
@@ -1609,11 +1646,39 @@ function isTraxMethod(id: string, row: ArchiveMethod) {
   return id === "craft_full" || (key.includes("trax") || key.includes("sira")) || key.includes("craft full")
 }
 
+const LIVE_LEADERBOARD_SUITES: Record<string, { targetId: string; defaultSkill: string; defaultTask: string; seed?: number }> = {
+  robosuite_v4: {
+    targetId: "mujoco_robosuite",
+    defaultSkill: "archive:robosuite/Lift_craft_full.py",
+    defaultTask: "Lift",
+    seed: 11,
+  },
+  towel_shift: {
+    targetId: "mujoco_towel",
+    defaultSkill: "archive:towel/v_final_evolved.py",
+    defaultTask: "towel_fold_nominal",
+    seed: 0,
+  },
+  cafebench_v2: {
+    targetId: "mujoco_cafe",
+    defaultSkill: "archive:cafebench/craft_full.py",
+    defaultTask: "cafe_nominal_brew",
+    seed: 0,
+  },
+}
+
 function ArchiveSummaries() {
-  const { evo, evolutionLoading } = useWorkspace()
+  const { evo, evolutionLoading, command, pending } = useWorkspace()
+  const navigate = useNavigate()
   if (!evo) return evolutionLoading ? <LoadingState label="Loading benchmarks" /> : null
   const suites = Object.entries((evo.m1_archive ?? {}) as Record<string, ArchiveSummary>)
   if (!suites.length) return <EmptyState message="No benchmark archives." />
+  async function launchLiveSuite(key: string, dest: "skills" | "train") {
+    const cfg = LIVE_LEADERBOARD_SUITES[key]
+    if (!cfg) return
+    await command("embodiment/switch", { target_id: cfg.targetId, task_id: cfg.defaultTask, seed: cfg.seed ?? 0 })
+    navigate(dest === "skills" ? "/skills/" + encodeURIComponent(cfg.defaultSkill) : "/train")
+  }
   return (
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-xs tabular-nums">
@@ -1623,6 +1688,7 @@ function ArchiveSummaries() {
           const row = traxEntry?.[1]
           const score = row ? scoreLabel({ ...row, total: row.total ?? row.total_trials }) : "—"
           const pct = row?.pass_rate != null ? `${(row.pass_rate * 100).toFixed(1)}%` : null
+          const liveCfg = LIVE_LEADERBOARD_SUITES[key]
           const highlight = [
             row?.eval_llm_calls === 0 ? "0 eval LLM" : null,
             row?.duplicate_non_idempotent_count === 0 ? "0 dup" : null,
@@ -1631,16 +1697,41 @@ function ArchiveSummaries() {
             .filter(Boolean)
             .join(" · ")
           return (
-            <div key={key} className="rounded-lg border bg-card px-3 py-2">
-              <div className="flex items-center justify-between gap-1">
-                <span className="truncate font-medium text-foreground">{suite.label}</span>
-                {suite.evidence_source && <span className="tag shrink-0">{suite.evidence_source}</span>}
+            <div key={key} className="flex flex-col justify-between rounded-lg border bg-card px-3 py-2">
+              <div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="truncate font-medium text-foreground">{suite.label}</span>
+                  {suite.evidence_source && <span className="tag shrink-0">{suite.evidence_source}</span>}
+                </div>
+                <div className="mt-1 flex items-baseline gap-1.5 font-mono">
+                  <span className="text-base font-semibold text-foreground">{pct ?? score}</span>
+                  {pct && <span className="text-2xs text-muted-foreground">{score}</span>}
+                </div>
+                {highlight && <div className="mt-0.5 text-2xs text-muted-foreground">{highlight}</div>}
               </div>
-              <div className="mt-1 flex items-baseline gap-1.5 font-mono">
-                <span className="text-base font-semibold text-foreground">{pct ?? score}</span>
-                {pct && <span className="text-2xs text-muted-foreground">{score}</span>}
-              </div>
-              {highlight && <div className="mt-0.5 text-2xs text-muted-foreground">{highlight}</div>}
+              {liveCfg && (
+                <div className="mt-2 flex items-center gap-1 pt-1 border-t border-border/50">
+                  <Button
+                    size="xs"
+                    variant="secondary"
+                    className="h-6 flex-1 px-2 text-2xs"
+                    disabled={pending}
+                    onClick={() => void launchLiveSuite(key, "skills")}
+                  >
+                    <IconPlayerPlay size={11} />
+                    Run Live
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    className="h-6 px-2 text-2xs"
+                    disabled={pending}
+                    onClick={() => void launchLiveSuite(key, "train")}
+                  >
+                    Train
+                  </Button>
+                </div>
+              )}
             </div>
           )
         })}
@@ -1651,22 +1742,41 @@ function ArchiveSummaries() {
           <summary className="flex cursor-pointer flex-wrap items-center gap-2 text-xs font-semibold">
             <span>{suite.label}</span>
             {suite.evidence_source && <span className="tag font-normal">{suite.evidence_source}</span>}
-            {suite.report_available && (
-              <a
-                href={base + `archive-reports/${key}.html`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-auto font-normal text-primary hover:underline"
-              >
-                HTML report
-              </a>
-            )}
+            <div className="ml-auto flex items-center gap-2 font-normal" onClick={(e) => e.stopPropagation()}>
+              {LIVE_LEADERBOARD_SUITES[key] && (
+                <Button
+                  size="xs"
+                  variant="outline"
+                  className="h-6 px-2 text-2xs"
+                  disabled={pending}
+                  onClick={() => void launchLiveSuite(key, "skills")}
+                >
+                  <IconPlayerPlay size={11} />
+                  Open &amp; Run Live
+                </Button>
+              )}
+              {suite.report_available && (
+                <a
+                  href={base + `archive-reports/${key}.html`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  HTML report
+                </a>
+              )}
+            </div>
           </summary>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
+              {key === "towel_shift" && (
+                <caption className="pb-2 text-left text-xs text-muted-foreground">
+                  Verified cycles in one continuous shift. Cycle p95 includes failed attempts.
+                </caption>
+              )}
               <thead className="text-muted-foreground">
                 <tr>
-                  {["Method", "Passed", "Dev calls/resets", "Eval calls", "p95 (s)", "Paired p", "Notes"].map((label) => (
+                  {["Method", key === "towel_shift" ? "Verified cycles" : "Passed", "Dev calls/resets", "Eval calls", "p95 (s)", "Paired p", "Notes"].map((label) => (
                     <th scope="col" className="px-2 py-1 font-medium" key={label}>
                       {label}
                     </th>
@@ -1681,6 +1791,9 @@ function ArchiveSummaries() {
                     row.recorded_shadow_total == null ? "" : `Shadow ${row.recorded_shadow_passed}/${row.recorded_shadow_total}`,
                     row.target_total == null ? "" : `Target ${row.target_passed}/${row.target_total}`,
                     row.shadow_total == null ? "" : `Shadow ${row.shadow_passed}/${row.shadow_total}`,
+                    row.probe_rounds == null ? "" : `${row.probe_rounds} probe rounds`,
+                    row.mid_shift_resets == null ? "" : `${row.mid_shift_resets} mid-shift resets`,
+                    row.operator_pauses == null ? "" : `${row.operator_pauses} operator pauses`,
                     row.adapt_llm_calls == null ? "" : `Adapt ${row.adapt_llm_calls}`,
                     row.duplicate_non_idempotent_count == null ? "" : `Dup ${row.duplicate_non_idempotent_count}`,
                     row.false_actuation_count == null ? "" : `False act ${row.false_actuation_count}`,
@@ -1774,7 +1887,8 @@ function UnseenTaskComparison() {
 }
 
 export function Benchmarks() {
-  const { revision } = useWorkspace()
+  const { revision, command } = useWorkspace()
+  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const tab = params.get("view") || "comparison"
   const setTab = (view: string) => setParams({ view })
@@ -1841,6 +1955,10 @@ export function Benchmarks() {
                 rows={result.data.rax_matrix}
                 active={result.data.active_id}
                 onSelect={(row) => {
+                  if (row.action_type === "switch") {
+                    void command("embodiment/switch", { target_id: row.action_target }).then(() => navigate("/skills"))
+                    return
+                  }
                   select(row)
                   setTab(row.action_type === "compare" ? "archive" : "hosts")
                 }}

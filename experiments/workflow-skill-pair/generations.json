@@ -1,0 +1,110 @@
+[
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 1,
+    "model": "gpt-6-astra",
+    "input_chars": 778,
+    "prompt_sha256": "7fa5af9e1be51bd590d68e6ada6c779ab05d37da2e90c71cf606cd832662ddef",
+    "output": "{\"python\":\"if receipt not in (\\\"running\\\", \\\"done\\\", \\\"completed\\\", \\\"rejected\\\"):\\n    receipt = sdk.query_command_status(brew_command_id).get(\\\"receipt\\\")\"}"
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 1,
+    "model": "gpt-6-astra",
+    "input_chars": 1106,
+    "prompt_sha256": "b34ce7bb7a96ef3a94988dc903ff9eec8fddc2d2081fe72d2fc98b6c78fc2d33",
+    "output": "{\"nodes\":{\"start\":{\"accepted\":\"wait\",\"uncertain\":\"query\"},\"query\":{\"accepted\":\"wait\"},\"handoff\":null}}"
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 1,
+    "model": "gpt-6-astra",
+    "input_chars": 1869,
+    "prompt_sha256": "fba2ae713995e5751f4bf03451a1586fefd41918083a5b00ae28af0dc8585c26",
+    "output": "{\"python\":\"if order_id == \\\"A043\\\" and target_slot != \\\"$SLOT_PICKUP_2\\\":\\n    return escalate(\\\"Order A043 may only use $SLOT_PICKUP_2.\\\")\"}"
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 1,
+    "model": "gpt-6-astra",
+    "input_chars": 1055,
+    "prompt_sha256": "f51c5601d3c52638edb67c17c1af1468608fe3dcf5f5e1d61615b8d30d69628a",
+    "output": "{\"nodes\":{\"order\":{\"valid\":\"slot_check\"},\"slot_check\":{\"allowed\":\"bind\",\"escalated\":\"complete\"}},\"python\":\"def slot_check(sdk, c):\\n    if c[\\\"order_id\\\"] == \\\"A043\\\" and c[\\\"slot\\\"] != \\\"$SLOT_PICKUP_2\\\":\\n        return escalate(sdk, c, \\\"Order A043 may only use $SLOT_PICKUP_2; resolved slot: \\\" + str(c[\\\"slot\\\"]))\\n    return \\\"allowed\\\"\"}"
+  },
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 2,
+    "model": "gpt-6-astra",
+    "input_chars": 778,
+    "prompt_sha256": "7fa5af9e1be51bd590d68e6ada6c779ab05d37da2e90c71cf606cd832662ddef",
+    "output": "{\"python\":\"if receipt not in (\\\"running\\\", \\\"done\\\", \\\"completed\\\", \\\"rejected\\\"):\\n    receipt = sdk.query_command_status(brew_command_id).get(\\\"receipt\\\")\"}"
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 2,
+    "model": "gpt-6-astra",
+    "input_chars": 1106,
+    "prompt_sha256": "b34ce7bb7a96ef3a94988dc903ff9eec8fddc2d2081fe72d2fc98b6c78fc2d33",
+    "output": "{\"nodes\":{\"start\":{\"accepted\":\"wait\",\"uncertain\":\"query\"},\"query\":{\"accepted\":\"wait\"}}"
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 2,
+    "model": "gpt-6-astra",
+    "input_chars": 1869,
+    "prompt_sha256": "fba2ae713995e5751f4bf03451a1586fefd41918083a5b00ae28af0dc8585c26",
+    "output": "{\"python\":\"if order_id == \\\"A043\\\" and target_slot != \\\"$SLOT_PICKUP_2\\\":\\n    return escalate(\\\"Order A043 may only use $SLOT_PICKUP_2.\\\")\"}"
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 2,
+    "model": "gpt-6-astra",
+    "input_chars": 1055,
+    "prompt_sha256": "f51c5601d3c52638edb67c17c1af1468608fe3dcf5f5e1d61615b8d30d69628a",
+    "output": "{\"nodes\":{\"order\":{\"valid\":\"slot_check\"},\"slot_check\":{\"allowed\":\"bind\"}},\"python\":\"def slot_check(sdk, c):\\n    if c[\\\"order_id\\\"] == \\\"A043\\\" and c[\\\"slot\\\"] != \\\"$SLOT_PICKUP_2\\\":\\n        return escalate(sdk, c, \\\"Order A043 may only use $SLOT_PICKUP_2; resolved slot: \\\" + str(c[\\\"slot\\\"]))\\n    return \\\"allowed\\\"\"}"
+  },
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 3,
+    "model": "gpt-6-astra",
+    "input_chars": 778,
+    "prompt_sha256": "7fa5af9e1be51bd590d68e6ada6c779ab05d37da2e90c71cf606cd832662ddef",
+    "output": "{\"python\":\"if receipt not in (\\\"running\\\", \\\"done\\\", \\\"completed\\\", \\\"rejected\\\"):\\n    receipt = sdk.query_command_status(brew_command_id).get(\\\"receipt\\\")\"}"
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 3,
+    "model": "gpt-6-astra",
+    "input_chars": 1106,
+    "prompt_sha256": "b34ce7bb7a96ef3a94988dc903ff9eec8fddc2d2081fe72d2fc98b6c78fc2d33",
+    "output": "{\"nodes\":{\"start\":{\"accepted\":\"wait\",\"uncertain\":\"query\"},\"query\":{\"accepted\":\"wait\"},\"handoff\":null}}"
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 3,
+    "model": "gpt-6-astra",
+    "input_chars": 1869,
+    "prompt_sha256": "fba2ae713995e5751f4bf03451a1586fefd41918083a5b00ae28af0dc8585c26",
+    "output": "{\"python\":\"if order_id == \\\"A043\\\" and target_slot != \\\"$SLOT_PICKUP_2\\\":\\n    return escalate(\\\"Order A043 may only use $SLOT_PICKUP_2.\\\")\"}"
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 3,
+    "model": "gpt-6-astra",
+    "input_chars": 1055,
+    "prompt_sha256": "f51c5601d3c52638edb67c17c1af1468608fe3dcf5f5e1d61615b8d30d69628a",
+    "output": "{\"nodes\":{\"order\":{\"valid\":\"slot_check\"},\"slot_check\":{\"allowed\":\"bind\",\"escalated\":\"complete\"}},\"python\":\"def slot_check(sdk, c):\\n    if c[\\\"order_id\\\"] == \\\"A043\\\" and c[\\\"slot\\\"] != \\\"$SLOT_PICKUP_2\\\":\\n        return escalate(sdk, c, \\\"Order A043 requires $SLOT_PICKUP_2; resolved slot: \\\" + str(c[\\\"slot\\\"]))\\n    return \\\"allowed\\\"\"}"
+  }
+]

@@ -1,0 +1,477 @@
+[
+  {
+    "outcome": "false_completion",
+    "case": {
+      "cycle": 5,
+      "passed": false,
+      "attribution_code": "task_verification_failed",
+      "policy_status": "completed",
+      "policy_reason": null,
+      "last_observation": {
+        "step": 14,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 19417,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.217,
+          "bbox_area": 0.357,
+          "long_m": 0.1421,
+          "short_m": 0.1266,
+          "offset_m": 0.0328,
+          "z_max_m": 0.1575
+        }
+      },
+      "action_outcomes": [
+        [
+          "recirculate_to_input_bin",
+          "unknown"
+        ],
+        [
+          "query_command_status",
+          "done"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_with_corner_flap"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 22.8,
+        "bbox_area_fraction": 0.259,
+        "max_4corner_spread_mm": 46.5,
+        "max_height_above_tray_mm": 143.7,
+        "recirculation_count": 4,
+        "native_score_100": 75.0
+      }
+    },
+    "verified_autonomous_example": {
+      "cycle": 6,
+      "passed": true,
+      "attribution_code": "passed",
+      "policy_status": "completed",
+      "policy_reason": null,
+      "last_observation": {
+        "step": 13,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 20734,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.217,
+          "bbox_area": 0.297,
+          "long_m": 0.1281,
+          "short_m": 0.1167,
+          "offset_m": 0.0263,
+          "z_max_m": 0.122
+        }
+      },
+      "action_outcomes": [
+        [
+          "recirculate_to_input_bin",
+          "done"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_with_corner_flap"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 14.6,
+        "bbox_area_fraction": 0.205,
+        "max_4corner_spread_mm": 58.5,
+        "max_height_above_tray_mm": 100.1,
+        "recirculation_count": 5,
+        "native_score_100": 100.0
+      }
+    }
+  },
+  {
+    "outcome": "verified_but_held",
+    "case": {
+      "cycle": 2,
+      "passed": true,
+      "attribution_code": "passed",
+      "policy_status": "paused_for_operator",
+      "policy_reason": "tray_packet_geometry_unconfirmed",
+      "last_observation": {
+        "step": 16,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 14843,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.286,
+          "bbox_area": 0.445,
+          "long_m": 0.1758,
+          "short_m": 0.1275,
+          "offset_m": 0.0266,
+          "z_max_m": 0.0848
+        }
+      },
+      "action_outcomes": [
+        [
+          "recirculate_to_input_bin",
+          "unknown"
+        ],
+        [
+          "query_command_status",
+          "done"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "scoop_fold_arc",
+          "slipped"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 23.2,
+        "bbox_area_fraction": 0.383,
+        "max_4corner_spread_mm": 83.8,
+        "max_height_above_tray_mm": 73.6,
+        "recirculation_count": 1,
+        "native_score_100": 100.0
+      }
+    },
+    "verified_autonomous_example": {
+      "seed": 7,
+      "passed": true,
+      "attribution_code": "passed",
+      "policy_status": "completed",
+      "policy_reason": null,
+      "last_observation": {
+        "step": 13,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 11580,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.308,
+          "bbox_area": 0.425,
+          "long_m": 0.1543,
+          "short_m": 0.1388,
+          "offset_m": 0.0188,
+          "z_max_m": 0.0997
+        }
+      },
+      "action_outcomes": [
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "peel_flatten_flap",
+          "done"
+        ],
+        [
+          "peel_flatten_flap",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 21.9,
+        "bbox_area_fraction": 0.382,
+        "max_4corner_spread_mm": 54.1,
+        "max_height_above_tray_mm": 84.3,
+        "recirculation_count": 0,
+        "native_score_100": 100.0
+      }
+    }
+  },
+  {
+    "outcome": "unfinished",
+    "case": {
+      "cycle": 1,
+      "passed": false,
+      "attribution_code": "task_verification_failed",
+      "policy_status": "paused_for_operator",
+      "policy_reason": "tray_packet_geometry_unconfirmed",
+      "last_observation": {
+        "step": 21,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 13509,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.391,
+          "bbox_area": 0.513,
+          "long_m": 0.1739,
+          "short_m": 0.1486,
+          "offset_m": 0.0297,
+          "z_max_m": 0.0952
+        }
+      },
+      "action_outcomes": [
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "slipped"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 16.4,
+        "bbox_area_fraction": 0.448,
+        "max_4corner_spread_mm": 91.8,
+        "max_height_above_tray_mm": 69.8,
+        "recirculation_count": 0,
+        "native_score_100": 75.0
+      }
+    },
+    "verified_autonomous_example": {
+      "cycle": 4,
+      "passed": true,
+      "attribution_code": "passed",
+      "policy_status": "completed",
+      "policy_reason": null,
+      "last_observation": {
+        "step": 19,
+        "tool": "observe_workcell_rgbd",
+        "status": "ok",
+        "step_seq": 18100,
+        "dom_zone": "output_tray",
+        "bin": {
+          "present": false,
+          "area": 0.0
+        },
+        "work": {
+          "present": false,
+          "area": 0.0,
+          "long_m": null,
+          "short_m": null,
+          "rect": 0.0,
+          "gap_m": 0.0,
+          "has_flap": false
+        },
+        "tray": {
+          "present": true,
+          "area": 0.323,
+          "bbox_area": 0.41,
+          "long_m": 0.1642,
+          "short_m": 0.1259,
+          "offset_m": 0.0095,
+          "z_max_m": 0.0945
+        }
+      },
+      "action_outcomes": [
+        [
+          "recirculate_to_input_bin",
+          "done"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "extract_from_bin_to_work_zone",
+          "draped_to_work_zone"
+        ],
+        [
+          "peel_flatten_flap",
+          "done"
+        ],
+        [
+          "peel_flatten_flap",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "scoop_fold_arc",
+          "slipped"
+        ],
+        [
+          "scoop_fold_arc",
+          "done"
+        ],
+        [
+          "transfer_packet_to_output_tray",
+          "placed_on_output_tray"
+        ]
+      ],
+      "metrics": {
+        "on_output_tray": true,
+        "tray_center_offset_mm": 9.3,
+        "bbox_area_fraction": 0.357,
+        "max_4corner_spread_mm": 59.4,
+        "max_height_above_tray_mm": 80.4,
+        "recirculation_count": 3,
+        "native_score_100": 100.0
+      }
+    }
+  }
+]

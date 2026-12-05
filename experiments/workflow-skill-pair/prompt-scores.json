@@ -1,0 +1,94 @@
+[
+  {
+    "arm": "base",
+    "draw": 1,
+    "helper_count": 0,
+    "helpers_named_in_tests": 0,
+    "policy_nonblank": 23,
+    "generated_tests_pass": true,
+    "detected_faults": {
+      "restart_instead_of_wait": true,
+      "skip_post_brew_verification": true,
+      "query_after_completion": true,
+      "accept_foreign_receipt": true
+    },
+    "cases": 150,
+    "failures": [],
+    "empty_id_probe": {
+      "(None, 'hold')": 15,
+      "('fresh', 'hold')": 15,
+      "('pending', 'hold')": 15,
+      "('completed', 'complete')": 15,
+      "('unexpected', 'hold')": 15
+    }
+  },
+  {
+    "arm": "modular",
+    "draw": 1,
+    "helper_count": 4,
+    "helpers_named_in_tests": 4,
+    "policy_nonblank": 33,
+    "generated_tests_pass": true,
+    "detected_faults": {
+      "restart_instead_of_wait": true,
+      "skip_post_brew_verification": true,
+      "query_after_completion": true,
+      "accept_foreign_receipt": true
+    },
+    "cases": 150,
+    "failures": [],
+    "empty_id_probe": {
+      "(None, 'hold')": 15,
+      "('fresh', 'hold')": 15,
+      "('pending', 'hold')": 15,
+      "('completed', 'complete')": 15,
+      "('unexpected', 'hold')": 15
+    }
+  },
+  {
+    "arm": "base",
+    "draw": 2,
+    "helper_count": 0,
+    "helpers_named_in_tests": 0,
+    "policy_nonblank": 23,
+    "generated_tests_pass": true,
+    "detected_faults": {
+      "restart_instead_of_wait": true,
+      "skip_post_brew_verification": true,
+      "query_after_completion": true,
+      "accept_foreign_receipt": true
+    },
+    "cases": 150,
+    "failures": [],
+    "empty_id_probe": {
+      "(None, 'hold')": 15,
+      "('fresh', 'hold')": 15,
+      "('pending', 'hold')": 15,
+      "('completed', 'complete')": 15,
+      "('unexpected', 'hold')": 15
+    }
+  },
+  {
+    "arm": "modular",
+    "draw": 2,
+    "helper_count": 3,
+    "helpers_named_in_tests": 3,
+    "policy_nonblank": 31,
+    "generated_tests_pass": true,
+    "detected_faults": {
+      "restart_instead_of_wait": true,
+      "skip_post_brew_verification": true,
+      "query_after_completion": true,
+      "accept_foreign_receipt": true
+    },
+    "cases": 150,
+    "failures": [],
+    "empty_id_probe": {
+      "(None, 'hold')": 15,
+      "('fresh', 'hold')": 15,
+      "('pending', 'hold')": 15,
+      "('completed', 'complete')": 15,
+      "('unexpected', 'hold')": 15
+    }
+  }
+]

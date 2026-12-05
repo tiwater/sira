@@ -3,10 +3,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from trax.benchmark import builtin_reference_policy_source
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
-from trax.portability import (
+from sira.benchmark import builtin_reference_policy_source
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
+from sira.portability import (
     check_policy_portability,
     evaluate_multi_order_throughput,
     simulate_pipeline_schedule,

@@ -14,7 +14,7 @@ from benchmarks.cross_model_review import call
 from benchmarks.review_calls import BudgetedCalls
 from benchmarks.review_fingerprint import review_fingerprint
 from benchmarks.reviewer_report import summarize
-from trax.review_settings import review_round_limit
+from sira.review_settings import review_round_limit
 
 ARMS = ("direct", "astra", "carbon")
 FAMILIES = ("return_to_station", "track_moving_station", "three_station_transfer")

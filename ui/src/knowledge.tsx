@@ -8,6 +8,7 @@ import { Button } from "./components/ui/button"
 import { ItemSwitcher } from "./components/item-switcher"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import { useRead, type Knowledge as Repository } from "./lib/api"
+import { useStoredState } from "./lib/storage"
 import { FileContent } from "./skills"
 import { useWorkspace } from "./workspace"
 import {
@@ -49,7 +50,7 @@ function renderInlineMarkdown(text: string) {
 }
 
 function MarkdownDoc({ content }: { content: string }) {
-  const [raw, setRaw] = useState(false)
+  const [raw, setRaw] = useStoredState("sira.kb.rawMarkdown", false, (v) => (typeof v === "boolean" ? v : undefined))
   const lines = content.split("\n")
   return (
     <div className="space-y-1.5">

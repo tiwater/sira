@@ -11,8 +11,8 @@
 | Authority | Component | Owns | Explicitly Forbidden |
 |---|---|---|---|
 | **Perception Owner** | `MuJoCo-SO101-EvidenceScene` (sim) / future RGB-D + wrist camera EvidenceScene (real) | Timestamped object poses, cup/item class, tilt angle, confidence, freshness, ambiguity flags | Policy control flow, appliance dispatch, fabricating missing objects |
-| **Policy Governance Owner** | SIRA pure-stdlib core (`src/trax/policy.py`, `journal.py`, `runtime.py`, `repair_screener.py`, `probing.py`) | Frozen SHA-256 AST execution, intent-before-dispatch SQLite journal, query-first crash reconciliation, 4-layer attribution, offline screening | Direct servo writes, hardcoding SO-101 joint angles, fabricating scene state |
-| **Host Actuation Owner** | `MuJoCoSO101HostDriver` (`src/trax/mujoco_so101_driver.py`, isolated optional driver) | 5-DOF damped-least-squares IK, STS3215 joint limits, workspace radius/height safety clamps, gripper jaw actuation, host L2 pouring interlock, non-idempotent appliance command ledger (`query_command_status`) | Bypassing SIRA acceptance gates, silent retries on `unknown` receipts |
+| **Policy Governance Owner** | SIRA pure-stdlib core (`src/sira/policy.py`, `journal.py`, `runtime.py`, `repair_screener.py`, `probing.py`) | Frozen SHA-256 AST execution, intent-before-dispatch SQLite journal, query-first crash reconciliation, 4-layer attribution, offline screening | Direct servo writes, hardcoding SO-101 joint angles, fabricating scene state |
+| **Host Actuation Owner** | `MuJoCoSO101HostDriver` (`src/sira/mujoco_so101_driver.py`, isolated optional driver) | 5-DOF damped-least-squares IK, STS3215 joint limits, workspace radius/height safety clamps, gripper jaw actuation, host L2 pouring interlock, non-idempotent appliance command ledger (`query_command_status`) | Bypassing SIRA acceptance gates, silent retries on `unknown` receipts |
 
 ---
 
@@ -49,5 +49,5 @@ To keep SIRA core, SIRA Engine (`/v1`), SIRA UI (`trax ui`), `CafeBench v2`, and
 
 Before any physical SO-101 (`LeRobotHostDriver`) promotion:
 1. Automated MuJoCo tests (`tests/test_mujoco_so101_driver.py`) verifying MJCF load, 5-DOF IK tabletop accuracy, joint-limit clamping, 4-camera rendering, L2 interlock enforcement, and lost-receipt crash reconciliation (`0` duplicate brews).
-2. `make check-stdlib` confirms `src/trax/` core remains 100% pure Python stdlib (with `mujoco_so101_driver.py` isolated as an optional simulator module).
+2. `make check-stdlib` confirms `src/sira/` core remains 100% pure Python stdlib (with `mujoco_so101_driver.py` isolated as an optional simulator module).
 3. Physical hardware qualification will separately require a real `LeRobotHostDriver` with physical E-stop, current/torque limits, and live perception before any `evidence_source="physical_robot"` claim.

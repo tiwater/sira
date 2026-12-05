@@ -8,8 +8,8 @@ from benchmarks.cafebench_v2 import (
     cafebench_v2_eval_scenarios,
     run_cafebench_v2_comparison,
 )
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
 
 
 ROBUST_CAFE_V2_POLICY = """def run_policy(sdk, params):

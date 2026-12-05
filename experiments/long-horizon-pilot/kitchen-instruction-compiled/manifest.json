@@ -1,0 +1,38 @@
+[
+  {
+    "task": "PickPlaceCounterToStove",
+    "seed": 4,
+    "instruction": "Pick the lime from the plate and place it in the pan.",
+    "instruction_sha256": "fd17b51ffa645f3070ed83e61f9de295abf17fec43f4b5dcb426a05bc1d6177e"
+  },
+  {
+    "task": "PickPlaceCounterToStove",
+    "seed": 5,
+    "instruction": "Pick the onion from the plate and place it in the pan.",
+    "instruction_sha256": "e4f9e7ba0b1088e650328f8db579f106ecee5a4296d1646be5e64862e35bd34a"
+  },
+  {
+    "task": "PrepareCoffee",
+    "seed": 4,
+    "instruction": "Pick the mug from the cabinet, place it under the coffee machine dispenser, and press the start button.",
+    "instruction_sha256": "ea2bdbf57d678eaa93864a6a012657fb43d2cbcb64531d697f0e6a1fff5f0b7f"
+  },
+  {
+    "task": "PrepareCoffee",
+    "seed": 5,
+    "instruction": "Pick the mug from the cabinet, place it under the coffee machine dispenser, and press the start button.",
+    "instruction_sha256": "ea2bdbf57d678eaa93864a6a012657fb43d2cbcb64531d697f0e6a1fff5f0b7f"
+  },
+  {
+    "task": "GatherTableware",
+    "seed": 6,
+    "instruction": "Gather all objects into one cabinet and sort the glasses and bowls to opposite sides.",
+    "instruction_sha256": "7b281754b1fef768218cf27dfd3e5328789047313eb3d0d6d0fade493b13c59f"
+  },
+  {
+    "task": "GatherTableware",
+    "seed": 7,
+    "instruction": "Gather all objects into one cabinet and sort the glasses and bowls to opposite sides.",
+    "instruction_sha256": "7b281754b1fef768218cf27dfd3e5328789047313eb3d0d6d0fade493b13c59f"
+  }
+]

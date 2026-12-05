@@ -5,15 +5,15 @@ import json
 import threading
 import urllib.request
 
-from trax.benchmark import (
+from sira.benchmark import (
     PolicyEntry,
     builtin_reference_policy_source,
     default_coffee_benchmark_suite,
     run_paired_benchmark,
 )
-from trax.config import SceneConfig
-from trax.host_driver import FixtureHostDriver, create_host_driver, list_host_drivers, register_host_driver
-from trax.ui import TraxUIApp, create_ui_server
+from sira.config import SceneConfig
+from sira.host_driver import FixtureHostDriver, create_host_driver, list_host_drivers, register_host_driver
+from sira.ui import SiraUIApp, create_ui_server
 
 
 BROKEN_NO_RECENTER_POLICY = """def run_policy(sdk, params):
@@ -78,7 +78,7 @@ def test_paired_benchmark_standalone_fixture_and_html_report(tmp_path):
 def test_trax_ui_http_endpoints_standalone(tmp_path):
     cfg = _fixture_config()
     driver = create_host_driver("fixture", cfg)
-    app = TraxUIApp(cfg, driver, tmp_path / "ui_ws")
+    app = SiraUIApp(cfg, driver, tmp_path / "ui_ws")
     server = create_ui_server(app, host="127.0.0.1", port=0)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -172,10 +172,10 @@ def test_host_driver_plugin_registry_inversion():
 def test_inspector_rejects_catalog_after_host_switch_and_restart(tmp_path):
     import json
 
-    from trax.ui.server import ui_post
+    from sira.ui.server import ui_post
 
     cfg = SceneConfig.from_file("examples/single_cup_coffee_config.json")
-    app = TraxUIApp(cfg, FixtureHostDriver(cfg), tmp_path)
+    app = SiraUIApp(cfg, FixtureHostDriver(cfg), tmp_path)
     catalog = json.loads(ui_post(app, "/api/mcp/inspect", b"{}").body)
     payload = json.dumps({
         "catalog_id": catalog["catalog_id"],
@@ -184,7 +184,8 @@ def test_inspector_rejects_catalog_after_host_switch_and_restart(tmp_path):
 
     switched = ui_post(app, "/api/embodiment/switch", b'{"target_id":"fixture"}')
     assert json.loads(switched.body)["status"] == "switched"
-    restarted = TraxUIApp(cfg, FixtureHostDriver(cfg), tmp_path)
+    restarted = SiraUIApp(cfg, FixtureHostDriver(cfg), tmp_path)
+    assert restarted.embodiments.active_id == "fixture"
     for console in (app, restarted):
         rejected = ui_post(console, "/api/mcp/call", payload)
         assert json.loads(rejected.body) == {"status": "catalog_changed"}
@@ -194,8 +195,8 @@ def test_inspector_rejects_catalog_after_host_switch_and_restart(tmp_path):
 def test_http_sim_view_contract_and_unavailable_fallback(tmp_path):
     from dataclasses import replace
 
-    from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
-    from trax.ui.server import ui_get
+    from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+    from sira.ui.server import ui_get
 
     class SimViewFixtureDriver(FixtureHostDriver):
         evidence_source = "simulator"
@@ -212,7 +213,7 @@ def test_http_sim_view_contract_and_unavailable_fallback(tmp_path):
         try:
             http_cfg = replace(base_cfg, host=replace(base_cfg.host, edge_base_url=f"http://127.0.0.1:{sim_port}"))
             http_drv = create_host_driver("http", http_cfg)
-            app = TraxUIApp(http_cfg, http_drv, tmp_path / f"ws_{supports_sim_view}")
+            app = SiraUIApp(http_cfg, http_drv, tmp_path / f"ws_{supports_sim_view}")
             state = json.loads(ui_get(app, "/api/state", {}).body)
             assert state["sim_view_available"] is supports_sim_view
             resp = ui_get(app, "/api/sim-view?azimuth=45&elevation=-20&distance=1.5", {})
@@ -232,15 +233,15 @@ def test_http_sim_view_contract_and_unavailable_fallback(tmp_path):
 def test_http_sim_scene_mirror_contract_and_unavailable_fallback(tmp_path):
     from dataclasses import replace
 
-    from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
-    from trax.ui.server import ui_get
+    from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+    from sira.ui.server import ui_get
 
     class SimSceneFixtureDriver(FixtureHostDriver):
         evidence_source = "simulator"
 
         def get_sim_scene_manifest(self):
             return {
-                "schema": "trax.sim_scene.v1",
+                "schema": "sira.sim_scene.v1",
                 "scene_hash": "abc123",
                 "default_camera": {"lookat": [0.3, 0.0, 1.0], "azimuth": 60, "elevation": -24, "distance": 1.25},
                 "geoms": [{"id": 0, "name": "box_0", "type": "box", "size": [0.1, 0.1, 0.1], "mat_id": None, "rgba": [1, 0, 0, 1], "mesh_id": None}],
@@ -267,7 +268,7 @@ def test_http_sim_scene_mirror_contract_and_unavailable_fallback(tmp_path):
         try:
             http_cfg = replace(base_cfg, host=replace(base_cfg.host, edge_base_url=f"http://127.0.0.1:{sim_port}"))
             http_drv = create_host_driver("http", http_cfg)
-            app = TraxUIApp(http_cfg, http_drv, tmp_path / f"scene_{supports_scene}")
+            app = SiraUIApp(http_cfg, http_drv, tmp_path / f"scene_{supports_scene}")
             state = json.loads(ui_get(app, "/api/state", {}).body)
             assert state["sim_scene_available"] is supports_scene
             m_resp = ui_get(app, "/api/sim-scene/manifest", {})
@@ -301,8 +302,8 @@ def test_http_sim_scene_mirror_contract_and_unavailable_fallback(tmp_path):
 def test_http_reset_confirmation_contract(tmp_path):
     from dataclasses import replace
 
-    from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
-    from trax.ui.server import ui_post
+    from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+    from sira.ui.server import ui_post
 
     class StatusResetDriver(FixtureHostDriver):
         def reset_scenario(self, scenario):
@@ -332,7 +333,7 @@ def test_http_reset_confirmation_contract(tmp_path):
                 ),
             )
             http_drv = create_host_driver("http", http_cfg)
-            app = TraxUIApp(http_cfg, http_drv, tmp_path / f"reset_{expected_ok}")
+            app = SiraUIApp(http_cfg, http_drv, tmp_path / f"reset_{expected_ok}")
             res = json.loads(ui_post(app, "/api/reset", b'{"preset":"default"}').body)
             assert res["ok"] is expected_ok
         finally:

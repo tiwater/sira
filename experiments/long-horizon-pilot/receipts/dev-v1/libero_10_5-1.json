@@ -1,0 +1,163 @@
+{
+  "task": "libero_10_5",
+  "layout": 1,
+  "collection": 0,
+  "evidence_source": "simulator",
+  "policy_sha256": "4e8074a1d6982a8b48adf3775bb21753ac3b9b9bbb271f022ab0d91e4d040408",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "473f798e28a5427aa7ee657a51433116",
+  "result": {
+    "status": "stopped",
+    "reason": "No visible placement surface in the requested area: interior floor of back compartment of the caddy"
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 36,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "book",
+      "proposals": [
+        [
+          0.3772464692592621,
+          [
+            164.4025421142578,
+            133.90093994140625,
+            185.3898468017578,
+            192.33718872070312
+          ]
+        ]
+      ],
+      "step": 36
+    },
+    {
+      "label": "clear area of interior floor of back compartment of the caddy",
+      "proposals": [
+        [
+          0.27052605152130127,
+          [
+            0.8614578247070312,
+            4.680206298828125,
+            73.72694396972656,
+            82.05912780761719
+          ]
+        ],
+        [
+          0.2658390998840332,
+          [
+            0.22481536865234375,
+            1.2363815307617188,
+            83.61698913574219,
+            89.38980102539062
+          ]
+        ],
+        [
+          0.2594451606273651,
+          [
+            22.532325744628906,
+            84.29147338867188,
+            146.97146606445312,
+            149.49691772460938
+          ]
+        ]
+      ],
+      "step": 36
+    }
+  ],
+  "calls": 6,
+  "trace": [
+    {
+      "step": 1,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.05,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.2984646605658238, 2.4891153816751536e-12, 1.17327947572964], \"width\": 0.07745834273210697}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 1724.97,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "473f798e28a5427aa7ee657a51433116-grip-2-1796403977243108427",
+      "result_preview": "{\"xyz\": [-0.2984646605658238, 2.4321968465383556e-12, 1.17327947572964], \"width\": 0.07860154222311777}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 1710.76,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "473f798e28a5427aa7ee657a51433116-grip-3-1796403978988767802",
+      "result_preview": "{\"xyz\": [-0.29846466056582394, 2.3865253949388535e-12, 1.17327947572964], \"width\": 0.003953787411502961}"
+    },
+    {
+      "step": 4,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 1682.69,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "473f798e28a5427aa7ee657a51433116-grip-4-1796403980718575755",
+      "result_preview": "{\"xyz\": [-0.29846466056582394, 2.336789662750396e-12, 1.17327947572964], \"width\": 0.07604954479536316}"
+    },
+    {
+      "step": 5,
+      "action": "locate",
+      "arguments": {
+        "label": "book"
+      },
+      "state": "done",
+      "latency_ms": 92.12,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.135017295404191, 0.1274956621993967, 1.0082462823893352]}"
+    },
+    {
+      "step": 6,
+      "action": "locate",
+      "arguments": {
+        "label": "clear area of interior floor of back compartment of the caddy"
+      },
+      "state": "done",
+      "latency_ms": 92.17,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    }
+  ]
+}

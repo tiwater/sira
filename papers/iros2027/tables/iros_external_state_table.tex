@@ -1,0 +1,15 @@
+% Auto-generated from experiments/trax-2.0-m1/robosuite-v4/robosuite_prior_work_report.json (bab3e2e915e3), experiments/trax-2.0-m1/libero-spatial-full/libero_report.json (4f2921c57e0e), experiments/trax-2.0-m1/libero-object-blind/libero_report.json (f4dcc6ad6138)
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method (\texttt{host\_state\_api}, \texttt{gpt-6-astra}) & Robosuite v4 ($n{=}80$) & Eval LLM / $p_{95}$ & LIBERO-Spatial ($100$) & Blind Object ($100$) & 0-Score Tasks \\
+\midrule
+\textbf{SIRA (Ours)} & \textbf{72/80 (90.0\%)} & \textbf{0 / 2.05\,s} & \textbf{97/100 (97.0\%)} & \textbf{88/100 (88.0\%)} & \textbf{0 / 24} \\
+CaP-X-Protocol (Online Turn-2) & 67/80 (83.8\%) & 8 / 47.3\,s & --- & --- & --- \\
+ASPIRE-Protocol (Adapted) & 49/80 (61.3\%)$^*$ & 0 / 2.14\,s & 89/100 (89.0\%)$^\dagger$ & 90/100 (90.0\%) & 4 / 24 \\
+SimEX-Protocol (Adapted) & 51/80 (63.7\%)$^*$ & 0 / 2.08\,s & 17/100 (17.0\%)$^*$ & 82/100 (82.0\%) & 11 / 24 \\
+RAX-Protocol (Adapted, matched) & --- & --- & --- & 80/100 (80.0\%) & 1 / 10 \\
+Strong Zero-Shot & 20/80 (25.0\%)$^*$ & 0 / 2.02\,s & 0/100 (0.0\%)$^*$ & 19/100 (19.0\%)$^*$ & 20 / 24 \\
+\midrule
+\emph{RAX~\cite{huang2026rax} (unmatched RGB-D lit.)} & \emph{N/R} & \emph{online ($\le 20$ eps)} & \emph{99.2\% ($n{=}500$)} & \emph{100.0\% ($n{=}500$)} & --- \\
+\bottomrule
+\end{tabular}

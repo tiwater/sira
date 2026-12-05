@@ -3,15 +3,15 @@ from __future__ import annotations
 
 import pytest
 
-from trax.config import (
+from sira.config import (
     CapabilityRequirementConfig,
     ExperimentBudgetConfig,
     HostConnectionConfig,
     ObjectBindingConfig,
     SceneConfig,
 )
-from trax.dev_loop import DevelopmentLoop, TrialRecord
-from trax.teaching import (
+from sira.dev_loop import DevelopmentLoop, TrialRecord
+from sira.teaching import (
     ClarificationRequest,
     TaskStep,
     TeachingMaterial,

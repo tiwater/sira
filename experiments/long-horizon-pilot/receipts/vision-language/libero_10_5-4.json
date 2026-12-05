@@ -1,0 +1,141 @@
+{
+  "task": "libero_10_5",
+  "layout": 4,
+  "collection": 2,
+  "grounder": "gpt-6.2-astra/low",
+  "policy_sha256": "9afdd9300ede105068f52ea12b953f8fda4a5727d7c8ef3c572e0962736f5e04",
+  "evidence_source": "simulator",
+  "episode": "71a1c09416e54ddeb9dad60daf1b543b",
+  "result": {
+    "status": "stopped",
+    "reason": "Descent to the book did not confirm convergence.",
+    "progress": [
+      "book located"
+    ]
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 122,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "book",
+      "proposals": [
+        [
+          1.0,
+          [
+            103.936,
+            156.16,
+            139.264,
+            220.416
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "calls": 5,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "book"
+      },
+      "state": "done",
+      "latency_ms": 10236.27,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.07090431629173738, -0.016732232186663414, 0.9801500989969226]}"
+    },
+    {
+      "step": 2,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.01,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.29846466056582394, 2.4891631250413756e-12, 1.17327947572964], \"width\": 0.07744559037938827}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 105.82,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "71a1c09416e54ddeb9dad60daf1b543b-grip-3-1796405386401747741",
+      "result_preview": "{\"xyz\": [-0.2984646605658238, 2.432393188019105e-12, 1.17327947572964], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.07090431629173738,
+          -0.016732232186663414,
+          1.17327947572964
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 174.5,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "71a1c09416e54ddeb9dad60daf1b543b-move-4-1796405386535262796",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.07090431629173738,
+          -0.016732232186663414,
+          0.9801500989969226
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 849.66,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "71a1c09416e54ddeb9dad60daf1b543b-move-5-1796405386735312668",
+      "result_preview": "{\"ok\": false, \"reason\": \"arrival_unconfirmed\"}",
+      "telemetry": {
+        "err": "arrival_unconfirmed"
+      }
+    }
+  ],
+  "visual_observations": [
+    {
+      "image_sha256": "804098440c52dc9cc71fb8f9ea3ec778920a967a838379cd0249c55edf7074e7",
+      "label": "book",
+      "response": [
+        406,
+        610,
+        544,
+        861
+      ]
+    }
+  ]
+}

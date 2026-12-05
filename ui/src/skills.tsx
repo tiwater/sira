@@ -1,11 +1,13 @@
 import { EmptyState } from "./components/empty-state"
 import { LoadingState } from "./components/loading-state"
 import { IntentJournal } from "./components/intent-journal"
+import { LiveRunMonitor } from "./components/live-run-monitor"
 import { CodeView, detectCodeLanguage } from "./components/code-view"
-import { IconArrowRight, IconPlayerPlay } from "@tabler/icons-react"
-import { useEffect } from "react"
+import { IconArrowRight, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-react"
+import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 import { Button } from "./components/ui/button"
+import { Input } from "./components/ui/input"
 import { ItemSwitcher } from "./components/item-switcher"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import { prefetchRead, useRead, type Skill } from "./lib/api"
@@ -50,6 +52,19 @@ export function Skills() {
 
   const skills = evo?.available_skills || []
   const selected: Skill | undefined = id ? skills.find((s) => s.skill_py_path === id) : skills[0]
+  const scenarios = evo?.scenarios || []
+  const leaderboardScenarios = scenarios.filter((s) => s.readonly_leaderboard)
+  const defaultTask = selected?.task_id || selected?.skill_name || ""
+  const [replayTask, setReplayTask] = useState<string>("")
+  const [replaySeed, setReplaySeed] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (!selected) return
+    const nextTask = selected.task_id || selected.skill_name
+    setReplayTask(nextTask)
+    const matched = leaderboardScenarios.find((s) => s.task_id === nextTask)
+    setReplaySeed(matched?.default_seed ?? null)
+  }, [selected?.skill_py_path])
 
   useEffect(() => {
     if (!selected) return
@@ -99,7 +114,10 @@ export function Skills() {
   const error = evo.step_value_summary.last_skill_replay_error
   const replayError = error?.skill_py_path === selected.skill_py_path ? error.detail : null
   const supported = ["active", "advisory_sim_prior", "candidate"].includes(selected.status)
-  const isRunningThis = Boolean(evo.busy && evo.busy_detail?.includes(selected.skill_name))
+  const isRunningThis = Boolean(evo.busy && evo.busy_detail?.includes(selected.skill_py_path))
+  const effectiveTask = replayTask || defaultTask
+  const matchedScenario = leaderboardScenarios.find((s) => s.task_id === effectiveTask)
+  const effectiveSeed = replaySeed ?? matchedScenario?.default_seed ?? 0
   const metaTail = [
     selected.evidence_source,
     selected.promotion_stage,
@@ -144,17 +162,65 @@ export function Skills() {
                 Notes
               </TabsTrigger>
             </TabsList>
+            {leaderboardScenarios.length > 0 && (
+              <ItemSwitcher
+                value={effectiveTask}
+                label="Task scenario"
+                disabled={pending || evo.busy}
+                className="h-7 max-w-56 font-mono text-xs"
+                options={leaderboardScenarios.map((sc) => ({
+                  value: sc.task_id,
+                  label: sc.task_id,
+                  description: sc.name.replaceAll("->", "→"),
+                }))}
+                onValueChange={(nextTask) => {
+                  setReplayTask(nextTask)
+                  const sc = leaderboardScenarios.find((s) => s.task_id === nextTask)
+                  const nextSeed = sc?.default_seed ?? 0
+                  setReplaySeed(nextSeed)
+                  void command("execution/reset_task", { task_id: nextTask, seed: nextSeed })
+                }}
+              />
+            )}
+            <label className="flex items-center gap-1 text-2xs text-muted-foreground">
+              <span>Seed</span>
+              <Input
+                type="number"
+                min={0}
+                max={999}
+                disabled={pending || evo.busy}
+                value={effectiveSeed}
+                onChange={(e) => setReplaySeed(Math.max(0, Number(e.target.value) || 0))}
+                className="h-7 w-14 px-1.5 font-mono text-xs tabular-nums"
+                aria-label="Replay seed"
+              />
+            </label>
             <Button
               size="xs"
               className="shrink-0"
               disabled={!supported || pending || evo.busy}
               onClick={() =>
-                command("kb/run_skill", { skill_py_path: selected.skill_py_path, task_id: selected.skill_name })
+                command("kb/run_skill", {
+                  skill_py_path: selected.skill_py_path,
+                  task_id: effectiveTask,
+                  seed: effectiveSeed,
+                })
               }
             >
               <IconPlayerPlay size={13} />
               {isRunningThis ? "Replaying…" : "Replay"}
             </Button>
+            {evo.busy && (
+              <Button
+                size="xs"
+                variant="destructive"
+                disabled={evo.stop_requested}
+                onClick={() => command("evolve/abort", { reason: "Operator aborted skill replay" })}
+              >
+                <IconPlayerStop size={13} />
+                Stop
+              </Button>
+            )}
           </div>
 
           <div
@@ -165,13 +231,9 @@ export function Skills() {
             <span className="min-w-0 truncate">{metaTail}</span>
           </div>
 
-          {evo.busy && (
-            <div
-              role="status"
-              className="mt-1.5 flex shrink-0 items-center gap-1.5 rounded-lg bg-muted/70 px-2 py-1 font-mono text-xs"
-            >
-              <span className="status-dot" data-busy="true" aria-hidden />
-              <span className="truncate">{evo.busy_detail || `${evo.phase}…`}</span>
+          {(evo.busy || (evo.live_steps?.length && replay?.skill_py_path === selected.skill_py_path)) && (
+            <div className="mt-1.5 shrink-0">
+              <LiveRunMonitor evo={evo} />
             </div>
           )}
 

@@ -1,0 +1,141 @@
+{
+  "evidencescene_affordance_sha256": "08cd934ac9f7231f0e73925e18e821fcba74fd87f66b4f53830ab3dccb3c4a38",
+  "evidencescene_spatial_relations_sha256": "4b3169d2017ccac14c73439ab633b61f46c14ca09ef0749845c6ab8ec52f181d",
+  "prior_conflict_libero_10_0_L30": {
+    "mislabeled_alphabet_soup_actually_ketchup": {
+      "decision": "unknown",
+      "prior_status": "conflict",
+      "conflicts": [
+        "height_0.159m_above_prior_max_0.132m",
+        "minor_width_0.033m_below_prior_min_0.052m"
+      ],
+      "measured_height_m": 0.15858871054387136,
+      "reobs_hint_present": true
+    },
+    "closed_loop_conflict_recovery": {
+      "decision": "ready",
+      "recovered_from_conflict": true,
+      "candidate_count": 1,
+      "candidates": null,
+      "rebound_world_xyz_m": [
+        -0.2465,
+        -0.156,
+        0.518748202200363
+      ]
+    },
+    "same_entity_with_ketchup_prior": {
+      "decision": "unknown",
+      "prior_status": "conflict",
+      "affordance_type": null
+    },
+    "true_tomato_sauce_can": {
+      "decision": "ready",
+      "prior_status": "consistent",
+      "measured_height_m": 0.09127431530546681,
+      "affordance_type": "grasp_body"
+    }
+  },
+  "hollow_bowl_rim_grasp_libero_spatial_0_L30": {
+    "layout": 30,
+    "bowl_key": "akita_black_bowl_1",
+    "plate_reconstructed": true,
+    "affordance_decision": "ready",
+    "hollow_detected": true,
+    "rim_radius_m": 0.050601383380299014,
+    "depression_m": 0.046681419246862754,
+    "best_affordance_type": "grasp_rim",
+    "proposal_count": 10,
+    "chosen_rim_offset_xy_m": [
+      -0.025300691690149535,
+      -0.04382208347397462
+    ],
+    "picked_and_placed": true,
+    "on_plate_decision": "unknown",
+    "on_plate_reason": "region_occupied_but_bound_entity_departure_occluded",
+    "native_score": 1.0
+  },
+  "hollow_bowl_rim_grasp_libero_spatial_0_L31_heldout": {
+    "layout": 31,
+    "bowl_key": "akita_black_bowl_1",
+    "plate_reconstructed": true,
+    "affordance_decision": "ready",
+    "hollow_detected": true,
+    "rim_radius_m": 0.05102205405508484,
+    "depression_m": 0.04663007929827312,
+    "best_affordance_type": "grasp_rim",
+    "proposal_count": 11,
+    "chosen_rim_offset_xy_m": [
+      -0.025511027027542446,
+      -0.04418639496496629
+    ],
+    "picked_and_placed": true,
+    "on_plate_decision": "unknown",
+    "on_plate_reason": "region_occupied_but_bound_entity_departure_occluded",
+    "native_score": 1.0
+  },
+  "directional_caddy_and_prismatic_drawer": {
+    "libero_10_5_caddy_subregions": {
+      "caddy_reconstructed": true,
+      "caddy_center_xy": [
+        -0.40811081639703184,
+        -0.1308053014517755
+      ],
+      "back_ok": true,
+      "back_xyz": [
+        -0.43311081639703175,
+        -0.13330530145177533,
+        1.0373265837335024
+      ],
+      "front_ok": true,
+      "front_xyz": [
+        -0.3781108163970318,
+        -0.13330530145177533,
+        1.0373265837335024
+      ],
+      "back_strictly_further_from_camera_than_front": true
+    },
+    "libero_10_3_prismatic_drawer": {
+      "registered": true,
+      "baseline_state": "open",
+      "baseline_extension_m": 0.01439298843851067,
+      "pull_normal_xy": [
+        0.9769888239876188,
+        -0.2132905009682566
+      ],
+      "front_face_xyz_m": [
+        0.01837847851057136,
+        0.1397723041770529,
+        0.9257205961329169
+      ],
+      "pull_approach_xyz_m": [
+        0.11607736090933324,
+        0.11844325408022723,
+        0.9257205961329169
+      ],
+      "post_push": {
+        "post_push_state": "open",
+        "post_push_extension_m": 0.01312838524468753,
+        "post_push_front_face_xyz_m": [
+          0.017142975323427102,
+          0.1400420320257895,
+          0.9257205961329169
+        ]
+      }
+    },
+    "libero_10_2_lightweight_route_b_stove_knob": {
+      "decision": "ready",
+      "affordance_type": "rotate_control",
+      "grasp_xyz_m": [
+        0.03535862716996685,
+        -0.25597975035155673,
+        0.9104272117331553
+      ],
+      "pregrasp_xyz_m": [
+        0.03535862716996685,
+        -0.25597975035155673,
+        0.9900358837980381
+      ],
+      "reason": "rotate_control_affordance_certified"
+    }
+  }
+}

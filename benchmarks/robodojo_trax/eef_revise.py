@@ -32,11 +32,11 @@ import math
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from trax.acceptance import certification_disclaimer_for
-from trax.backends import invoke_backend
-from trax.config import VALID_EVIDENCE_SOURCES
-from trax.contracts import digest
-from trax.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
+from sira.acceptance import certification_disclaimer_for
+from sira.backends import invoke_backend
+from sira.config import VALID_EVIDENCE_SOURCES
+from sira.contracts import digest
+from sira.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
 
 from .eef_correction import ARMS, bind
 from .eef_development import collect

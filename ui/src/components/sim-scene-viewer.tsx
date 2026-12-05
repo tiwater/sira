@@ -4,7 +4,10 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { IconX } from "@tabler/icons-react"
 import { Button } from "./ui/button"
+import { SimObjectLabels, type SimObjectObservation } from "./sim-object-labels"
+import { normalizeSceneObjects } from "./scene-map"
 import { base } from "../lib/api"
+import { useStoredState } from "../lib/storage"
 
 export type ObserverCamera = {
   azimuth: number
@@ -54,6 +57,7 @@ interface SimSceneManifest {
 }
 
 interface SimScenePoses {
+  object_observation?: SimObjectObservation
   scene_hash: string
   step_seq: number
   geom_ids: number[]
@@ -165,7 +169,7 @@ function wrapAzimuth(deg: number) {
 }
 
 export default function SimSceneViewer({
-  observationId,
+  observationId, observation, observedAt,
   active = true,
   camera,
   setCamera,
@@ -177,6 +181,8 @@ export default function SimSceneViewer({
   onSwitchToRaster,
 }: {
   observationId?: string
+  observation?: SimObjectObservation
+  observedAt?: number
   active?: boolean
   camera: ObserverCamera
   setCamera: Dispatch<SetStateAction<ObserverCamera>>
@@ -187,8 +193,12 @@ export default function SimSceneViewer({
   onFallback: () => void
   onSwitchToRaster?: () => void
 }) {
+  const labelLayer = useRef<HTMLDivElement>(null)
+  const [showLabels, setShowLabels] = useStoredState("sira.sim.showLabels", true, (v) => (typeof v === "boolean" ? v : undefined))
+  const labelInput = useRef({showLabels, observation, observedAt})
+  labelInput.current = {showLabels, observation, observedAt}
   const mountRef = useRef<HTMLDivElement>(null)
-  const [status, setStatus] = useState<"loading" | "ready">("loading")
+  const [status, setStatus] = useState<"loading" | "detailing" | "ready">("loading")
   const [readout, setReadout] = useState<ObserverCamera>(camera)
   const activeRef = useRef(active)
   activeRef.current = active
@@ -341,6 +351,21 @@ export default function SimSceneViewer({
     })
     resizeObserver.observe(container)
 
+    const layer = labelLayer.current!
+    const labels = new SimObjectLabels(layer)
+    const lastMatrix = new THREE.Matrix4()
+    const lastProjection = new THREE.Matrix4()
+    let lastSample: SimObjectObservation | undefined
+    const lastSize = new THREE.Vector2()
+    const labelNote = document.createElement("span")
+    labelNote.className = "absolute right-2 bottom-9 rounded bg-card/90 px-2 py-0.5 text-2xs text-foreground"
+    labelNote.hidden = true
+    layer.append(labelNote)
+    const size = new THREE.Vector2()
+    let manifestHash: string | undefined
+    let manifestBound = false
+    let pose: SimScenePoses | undefined
+    let poseTime = 0
     let rafId = 0
     let sceneReady = false
     const renderLoop = () => {
@@ -359,6 +384,31 @@ export default function SimSceneViewer({
           entry.mesh.position.lerp(entry.targetPos, 0.42)
           entry.mesh.quaternion.slerp(entry.targetQuat, 0.42)
         }
+      }
+      // Legacy hosts publish observations separately. Join on host identity, scene
+      // revision and coordinate frame; never guess which geometry a label belongs to.
+      const input = labelInput.current
+      const sample = pose?.object_observation ?? (Date.now() - (input.observedAt ?? 0) < 6000 ? input.observation : undefined)
+      const aligned = input.showLabels && pose && sample && performance.now() - poseTime < 1800 &&
+        sample.evidence_source === "simulator" && sample.frame_id === "sim_world" &&
+        (!sample.status || ["ok", "insufficient_observability"].includes(sample.status)) && Number.isSafeInteger(sample.step_seq) && sample.step_seq === pose.step_seq
+      threeCam.updateMatrixWorld()
+      renderer.getSize(size)
+      const visibleSample = aligned && sample.status !== "insufficient_observability" ? sample : undefined
+      if (visibleSample !== lastSample || !lastMatrix.equals(threeCam.matrixWorld) ||
+          !lastProjection.equals(threeCam.projectionMatrix) || !lastSize.equals(size)) {
+        labels.update(visibleSample, threeCam, size, geomMeshes)
+        lastSample = visibleSample
+        lastMatrix.copy(threeCam.matrixWorld)
+        lastProjection.copy(threeCam.projectionMatrix)
+        lastSize.copy(size)
+      }
+      const note = !input.showLabels || !sceneReady ? "" : !aligned ? "Waiting for matched observation"
+        : sample.status === "insufficient_observability" ? "Observation obstructed"
+        : !normalizeSceneObjects(sample.objects).length ? "No objects reported" : ""
+      if (labelNote.textContent !== note) {
+        labelNote.textContent = note
+        labelNote.hidden = !note
       }
       renderer.render(scene, threeCam)
     }
@@ -428,14 +478,24 @@ export default function SimSceneViewer({
           cache: "no-store",
         })
         if (!resp.ok) throw new Error(`Poses ${resp.status}`)
-        if (observationId) {
-          const hdr = resp.headers.get("X-Trax-Observation-Id")
-          if (hdr && hdr !== observationId) return
+        const poseId = resp.headers.get("X-Trax-Observation-Id")
+        if (observationId && poseId && poseId !== observationId) {
+          pose = undefined
+          return
         }
         const poses = (await resp.json()) as SimScenePoses
-        if (!disposed) applyPoses(poses, immediate)
+        if (disposed) return
+        if (poses.scene_hash && manifestHash && poses.scene_hash !== manifestHash) {
+          pose = undefined
+          return
+        }
+        pose = manifestBound && poseId === observationId && manifestHash && poses.scene_hash === manifestHash
+          ? poses : undefined
+        poseTime = performance.now()
+        applyPoses(poses, immediate)
       } catch {
-        // Keep last valid poses on transient poll hiccup
+        pose = undefined
+        // The scene stays available to inspect while labels await the next valid pose.
       } finally {
         if (!disposed && !controller.signal.aborted && activeRef.current) {
           clearTimeout(poseTimer)
@@ -477,68 +537,17 @@ export default function SimSceneViewer({
         const manifest = (await manifestResp.json()) as SimSceneManifest
         if (disposed) return
 
+        manifestHash = manifest.scene_hash
+        manifestBound = Boolean(observationId && manifestResp.headers.get("X-Trax-Observation-Id") === observationId)
         const [lx, ly, lz] = manifest.default_camera.lookat
         defaultLookat.set(lx, ly, lz)
         keyLight.position.set(lx - 1.1, ly - 0.95, lz + 2.0)
         keyLight.target.position.copy(defaultLookat)
         applyMujocoCamera(threeCam, controls, defaultLookat, initialCameraRef.current, true)
 
-        // Load all textures in parallel (content-addressed by scene_hash + etag)
-        const loadedTextures = new Map<number, THREE.Texture>()
-        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-        await Promise.all(
-          Object.values(manifest.textures).map(async (texMeta) => {
-            try {
-              const resp = await fetchAsset(
-                `${base}api/sim-scene/tex/${texMeta.id}?s=${manifest.scene_hash}&v=${texMeta.etag}`
-              )
-              const blob = await resp.blob()
-              if (disposed) return
-              const bitmap = await createImageBitmap(blob)
-              if (disposed) {
-                bitmap.close()
-                return
-              }
-              const tex = new THREE.Texture(bitmap)
-              tex.colorSpace = THREE.SRGBColorSpace
-              tex.wrapS = THREE.RepeatWrapping
-              tex.wrapT = THREE.RepeatWrapping
-              tex.anisotropy = maxAniso
-              tex.needsUpdate = true
-              ownedTextures.push(tex)
-              loadedTextures.set(texMeta.id, tex)
-            } catch {
-              // Fall back cleanly to solid material color
-            }
-          })
-        )
-        if (disposed) return
-
-        // Load all unique binary TXSM meshes in parallel (cached in memory by ETag)
-        const loadedMeshes = new Map<number, THREE.BufferGeometry>()
-        await Promise.all(
-          Object.values(manifest.meshes).map(async (meshMeta) => {
-            const cacheKey = `${manifest.scene_hash}:${meshMeta.id}:${meshMeta.etag}`
-            let buf = meshBufferCache.get(cacheKey)
-            if (!buf) {
-              const resp = await fetchAsset(
-                `${base}api/sim-scene/mesh/${meshMeta.id}?s=${manifest.scene_hash}&v=${meshMeta.etag}`
-              )
-              buf = await resp.arrayBuffer()
-              meshBufferCache.set(cacheKey, buf)
-            }
-            if (disposed) return
-            const geom = parseTxsmMesh(buf)
-            if (geom) {
-              ownedGeometries.push(geom)
-              loadedMeshes.set(meshMeta.id, geom)
-            }
-          })
-        )
-        if (disposed) return
-
-        // Build scene objects for every visual MuJoCo geom
-        for (const desc of manifest.geoms) {
+        // Build primitive geometry immediately. Mesh assets and surface textures
+        // can arrive independently while the same pose stream continues updating.
+        function addGeom(desc: SimGeomDesc, geometry: THREE.BufferGeometry) {
           const matDesc = desc.mat_id !== null ? manifest.materials[String(desc.mat_id)] : undefined
           const rgba = matDesc ? matDesc.rgba : desc.rgba
           const [r, g, b, a] = rgba
@@ -550,29 +559,12 @@ export default function SimSceneViewer({
           const roughness = Math.max(0.18, Math.min(0.92, 1.0 - shininess * 0.6 - reflectance * 0.25))
           const metalness = Math.min(0.75, reflectance * 0.65 + (specular > 0.45 ? 0.22 : 0))
 
-          let map: THREE.Texture | null = null
-          if (matDesc && matDesc.tex_id !== null) {
-            const baseTex = loadedTextures.get(matDesc.tex_id)
-            if (baseTex) {
-              const repeat = matDesc.tex_repeat
-              if (repeat[0] !== 1 || repeat[1] !== 1) {
-                map = baseTex.clone()
-                map.repeat.set(repeat[0], repeat[1])
-                map.needsUpdate = true
-                ownedTextures.push(map)
-              } else {
-                map = baseTex
-              }
-            }
-          }
-
           const isFlatOverlay =
             (desc.type === "box" && desc.size[2] <= 0.002) ||
             (desc.type === "cylinder" && desc.size[1] <= 0.002)
 
           const material = new THREE.MeshStandardMaterial({
             color,
-            map,
             roughness,
             metalness,
             transparent: a < 0.99,
@@ -583,16 +575,6 @@ export default function SimSceneViewer({
             polygonOffsetUnits: isFlatOverlay ? -2 : 0,
           })
           ownedMaterials.push(material)
-
-          let geometry: THREE.BufferGeometry
-          if (desc.type === "mesh" && desc.mesh_id !== null) {
-            const shared = loadedMeshes.get(desc.mesh_id)
-            if (!shared) continue
-            geometry = shared
-          } else {
-            geometry = buildPrimitiveGeometry(desc)
-            ownedGeometries.push(geometry)
-          }
 
           const mesh = new THREE.Mesh(geometry, material)
           mesh.name = desc.name
@@ -611,17 +593,82 @@ export default function SimSceneViewer({
           })
         }
 
-        await pollPoses(true)
-        sceneReady = true
-        if (!disposed) {
-          setStatus("ready")
-          if (activeRef.current && !rafId) rafId = requestAnimationFrame(renderLoop)
+        for (const desc of manifest.geoms.filter(g => g.type !== "mesh")) {
+          const geometry = buildPrimitiveGeometry(desc)
+          ownedGeometries.push(geometry)
+          addGeom(desc, geometry)
         }
+        await pollPoses(true)
+        if (disposed) return
+        sceneReady = true
+        setStatus("detailing")
+
+        const meshes = Object.values(manifest.meshes).map(async meta => {
+          const cacheKey = `${manifest.scene_hash}:${meta.id}:${meta.etag}`
+          let buf = meshBufferCache.get(cacheKey)
+          if (!buf) {
+            const resp = await fetchAsset(`${base}api/sim-scene/mesh/${meta.id}?s=${manifest.scene_hash}&v=${meta.etag}`)
+            buf = await resp.arrayBuffer()
+            meshBufferCache.set(cacheKey, buf)
+          }
+          if (disposed) return
+          const geometry = parseTxsmMesh(buf)
+          if (!geometry) throw new Error("Invalid simulator mesh")
+          ownedGeometries.push(geometry)
+          for (const desc of manifest.geoms.filter(g => g.type === "mesh" && g.mesh_id === meta.id)) {
+            addGeom(desc, geometry)
+          }
+        })
+        const loadedTextures = new Map<number, THREE.Texture>()
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+        const textures = Object.values(manifest.textures).map(async texMeta => {
+          try {
+            const resp = await fetchAsset(
+              `${base}api/sim-scene/tex/${texMeta.id}?s=${manifest.scene_hash}&v=${texMeta.etag}`
+            )
+            const blob = await resp.blob()
+            if (disposed) return
+            const bitmap = await createImageBitmap(blob)
+            if (disposed) {
+              bitmap.close()
+              return
+            }
+            const tex = new THREE.Texture(bitmap)
+            tex.colorSpace = THREE.SRGBColorSpace
+            tex.wrapS = THREE.RepeatWrapping
+            tex.wrapT = THREE.RepeatWrapping
+            tex.anisotropy = maxAniso
+            tex.needsUpdate = true
+            ownedTextures.push(tex)
+            loadedTextures.set(texMeta.id, tex)
+          } catch {
+            // Solid manifest colors remain available for unavailable textures.
+          }
+        })
+        await Promise.all([...meshes, ...textures])
+        if (disposed) return
+        for (const desc of manifest.geoms) {
+          const entry = geomMeshes.get(desc.id)
+          const mat = desc.mat_id !== null && manifest.materials[String(desc.mat_id)]
+          if (!entry || !mat || mat.tex_id === null) continue
+          const original = loadedTextures.get(mat.tex_id)
+          if (!original) continue
+          let texture = original
+          if (mat.tex_repeat[0] !== 1 || mat.tex_repeat[1] !== 1) {
+            texture = original.clone()
+            texture.repeat.set(...mat.tex_repeat)
+            texture.needsUpdate = true
+            ownedTextures.push(texture)
+          }
+          entry.material.map = texture
+          entry.material.needsUpdate = true
+        }
+        setStatus("ready")
       } catch (err) {
         if (disposed || controller.signal.aborted) return
         const httpStatus = (err as { status?: number } | null)?.status
         const permanentUnsupported = httpStatus === 404 || httpStatus === 501
-        if (!permanentUnsupported && attempt < 3) {
+        if (!sceneReady && !permanentUnsupported && attempt < 3) {
           retryTimer = setTimeout(() => {
             if (!disposed) void initScene(attempt + 1)
           }, 400 * (attempt + 1))
@@ -642,6 +689,7 @@ export default function SimSceneViewer({
       clearTimeout(retryTimer)
       cancelAnimationFrame(rafId)
       resizeObserver.disconnect()
+      labels.dispose()
       controls.dispose()
       for (const g of ownedGeometries) g.dispose()
       for (const m of ownedMaterials) m.dispose()
@@ -716,6 +764,13 @@ export default function SimSceneViewer({
       }}
     >
       <div ref={mountRef} className="h-full w-full" />
+      <div ref={labelLayer} className="pointer-events-none absolute inset-0 overflow-hidden" aria-label="Simulator object observations" role="group" />
+      {status === "detailing" && <span role="status" className="pointer-events-none absolute inset-x-0 top-12 mx-auto w-fit rounded bg-card/90 px-2 py-0.5 text-xs">Loading scene geometry and textures…</span>}
+      {status !== "loading" && <Button type="button" size="xs" variant="outline"
+        aria-pressed={showLabels} onClick={() => setShowLabels(value => !value)}
+        className={"absolute right-2 bg-card/90 " + (showControls ? "top-12" : "bottom-1.5")} title="Show simulator observations on matching scene frames">
+        Object labels
+      </Button>}
       {status === "loading" && (
         <LoadingState media label="Loading 3D scene"
           className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1c2331]/80 text-xs text-slate-300"

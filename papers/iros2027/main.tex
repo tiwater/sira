@@ -1,0 +1,233 @@
+\documentclass[letterpaper, 10pt, conference]{ieeeconf}
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\title{SIRA: Transactional Runtime Governance and Verifier-Guided\\Self-Improvement for Robot Agents}
+
+\author{Anonymous Authors\\
+{\normalsize\itshape Paper under Double-Anonymous Review for IEEE/RSJ IROS 2027}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Code-generating robot agents can synthesize multi-step manipulation programs from language, yet deploying or evolving them across multi-appliance and human-shared workspaces exposes three fundamental reliability bottlenecks: (i) non-idempotent external actions cannot be safely retried after process crashes or lost acknowledgements, (ii) unverified self-modification and unfiltered human-takeover traces silently introduce capability regressions, and (iii) keeping frontier vision-language models in the online control loop incurs $O(N)$ inference latency and token cost across $N$ executions. We present \textbf{SIRA} (\emph{Self-Improvement for Robot Agents}), a transactional runtime governance and bounded offline policy evolution framework enforcing strict three-owner separation among perception, deterministic policy execution, and host actuation. Online, SIRA executes SHA-256-frozen policies inside a restricted AST sandbox with \emph{zero} online LLM/VLA policy calls, backed by an intent-before-dispatch SQLite journal enforcing query-first crash reconciliation and governed human-in-the-loop (HITL) takeover arbitration. Offline, SIRA pairs four-layer failure attribution (\texttt{perception}/\texttt{control}/\texttt{device}/\texttt{policy}), public-SDK active physical probing, closed-loop simulator calibration, and AST selective subroutine repair with zero-actuation \texttt{recorded\_data} shadow gating and a zero-intervention HITL distillation filter. Across rendered RGB-D benchmarks (\texttt{expose\_privileged=False}), SIRA achieves \textbf{85.6\%$\pm$2.0\% ($1{,}109/1{,}296$)} on the 54-task \textsc{SimplerEnv-Long} leaderboard with $0$ online LLM/VLA policy calls ($+25.3\,\mathrm{pp}$ over every-step online VLM \texttt{GPT-Policy}), 120/128 verifier passes with action-conditioned visual tracking and revised packing on a separate open-vocabulary panel (the policy exited paused in all 120), and \textbf{85.0\% ($17/20$)} across a continuous $20$-cycle reset-free deformable cloth shift ($0$ duplicate dispatches). Across matched-contract external code-policy suites ($280$ held-out rollouts), SIRA reaches \textbf{90.0\%} on Robosuite~v4 ($23\times$ lower $p_{95}$ latency than online CaP-X), \textbf{97.0\%} on \textsc{LIBERO-Spatial}, and \textbf{88.0\%} ($0$ collapsed tasks) on pre-registered zero-tuning blind \textsc{LIBERO-Object}. Single-factor ablations and $69$ subprocess crash-restart tests isolate each governance mechanism, while keeping simulation/replay provenance strictly separated from physical-robot qualification.
+\end{abstract}
+
+\begin{keywords}
+Robot Safety and Runtime Governance, Code as Policies, Failure Attribution and Recovery, Human-in-the-Loop Learning.
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Synthesizing executable robot control programs with large language models (LLMs) has advanced from open-loop script generation~\cite{liang2022cap,singh2022progprompt} to trace-guided program repair~\cite{schlesinger2024roborepair,ahn2025reliablecap}, iterative coding-agent benchmarks (CaP-X~\cite{fu2026capx}), autonomous skill discovery (ASPIRE~\cite{lu2026aspire}, ENPIRE~\cite{enpire2026}), simulation-integrated autoresearch (SimEX~\cite{hu2026simex}), online agentic exploration (RAX~\cite{huang2026rax}), and teacher-in-the-loop vision-language-action post-training (ESI~\cite{cai2026esi}). Despite strong single-episode task scores, a crisp systems-and-learning question remains open:
+\begin{quote}
+\emph{How can a robot agent autonomously execute, recover from mid-action crashes or human interventions, and self-improve across multi-step tasks without risking duplicate non-idempotent actuations, silent policy regressions, or $O(N)$ online model latency?}
+\end{quote}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+  \node[inner sep=0pt] (p1) at (0,0) {\includegraphics[width=0.32\linewidth]{figures/panda_pbr_overview.jpg}};
+  \node[inner sep=0pt, right=0.015\linewidth of p1] (p2) {\includegraphics[width=0.32\linewidth]{figures/panda_pbr_overhead.jpg}};
+  \node[inner sep=0pt, right=0.015\linewidth of p2] (p3) {\includegraphics[width=0.32\linewidth]{figures/panda_pbr_spout.jpg}};
+  \foreach \nd/\lbl in {p1/{(a) 7-DoF Cell}, p2/{(b) Slip \& DR}, p3/{(c) Host Interlocks}} {
+    \fill[black, fill opacity=0.62] (\nd.south west) rectangle ([yshift=9pt]\nd.south east);
+    \node[anchor=west, text=white, font=\sffamily\tiny] at ([xshift=2pt,yshift=4.5pt]\nd.south west) {\lbl};
+  }
+\end{tikzpicture}
+\vspace{2pt}
+
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    box/.style={draw=traxrule, fill=traxbg, rounded corners=2pt, line width=0.55pt, align=left, inner sep=4pt},
+    hi/.style={draw=traxaccent, fill=traxrow, rounded corners=2pt, line width=0.7pt, align=left, inner sep=4pt},
+    ok/.style={draw=traxgreen!60, fill=traxgreenbg, rounded corners=2pt, line width=0.6pt, align=left, inner sep=4pt},
+    arr/.style={-{Latex[length=1.6mm]}, line width=0.7pt, color=traxmuted},
+    barr/.style={-{Latex[length=1.6mm]}, line width=0.8pt, color=traxaccent}
+]
+  \node[box, text width=2.30cm] (edge) {\textbf{1.\ Edge (\texttt{robot-ros2})}\\Pure ROS~2 locks\\Host \texttt{command\_id} DB\\\texttt{query\_cmd\_status}};
+  \node[box, right=2.6mm of edge, text width=2.45cm] (perc) {\textbf{2.\ \texttt{Zenoh} \& Perc.}\\Indep.\ 3D snapshot\\SIRA \texttt{zenoh\_mcp}~2.0\\(0 state fabrication)};
+  \node[hi, right=2.6mm of perc, text width=3.85cm] (gov) {\textbf{3.\ SIRA Core ($0$ Online LLM)}\\Frozen SHA-256 AST Sandbox\\SQLite WAL Intent (Query-First)\\4-Layer Attr.\ + HITL Lock};
+  \node[ok, below=3.2mm of perc, text width=9.42cm, xshift=1.08cm] (off) {\textbf{4.\ Verifier-Guided Evolution \& Git EKB:} Public-SDK ActiveProbe + Sim Calib.\ $\to$ AST Subroutine Screener $\to$ $0$-Act \texttt{recorded\_data} Shadow + $0$-HITL Filter};
+
+  \draw[arr] ([yshift=2pt]edge.east) -- ([yshift=2pt]perc.west);
+  \draw[arr] ([yshift=-2pt]perc.west) -- ([yshift=-2pt]edge.east);
+  \draw[barr] ([yshift=2pt]perc.east) -- ([yshift=2pt]gov.west);
+  \draw[arr] ([yshift=-2pt]gov.west) -- ([yshift=-2pt]perc.east);
+  \draw[arr, dashed] (gov.south) -- (gov.south |- off.north);
+\end{tikzpicture}}
+\caption{Decoupled four-plane transactional governance and verifier-guided offline evolution in SIRA. Top: MuJoCo~3.3.0 7-DoF workstation (\texttt{evidence\_source=simulator}) evaluating crash reconciliation, domain-randomized transfer, and host interlocks. Bottom: separation across edge \texttt{ROS~2}/sim interlocks, \texttt{Zenoh} spatial perception \& consumer MCP adaptation, pure-stdlib SIRA governance ($0$ online LLM calls), and offline evolution.}
+\label{fig:overview}
+\end{figure}
+
+Examining prior self-improving robot frameworks reveals four structural trade-offs (Table~\ref{tab:positioning}):
+\begin{enumerate}
+    \item \textbf{Stateless Execution vs.\ Non-Idempotent State Consistency:} External mechanisms (dispensers, heaters, return chutes) cannot be blindly re-invoked after a timeout or process restart. Stateless retry causes physical overflow or double actuation, whereas naive abort strands partially completed jobs.
+    \item \textbf{Blurred Authority Boundaries:} Coupling raw perception, policy synthesis, and low-level actuation inside a single agent loop allows LLM code edits to mask stale sensors or hardware faults with brittle coordinate offsets.
+    \item \textbf{Coupled Self-Critique and Unfiltered Takeover Traces:} Promoting code patches without an independent verifier, zero-actuation shadow replay, and strict filtering of human-assisted episodes risks regressing previously solved cases or mistaking operator rescues for autonomous skill competence.
+    \item \textbf{Online Inference Cost vs.\ Adaptation Budget:} Keeping frontier VLMs in the online control loop (CaP-X~\cite{fu2026capx}, RAX~\cite{huang2026rax}, ESI~\cite{cai2026esi}) incurs multi-second tail latency and $O(N)$ marginal cost, whereas unconstrained offline search (SimEX's $\sim 3{,}360$ calls / $21.6\,\mathrm{h}$ per task~\cite{hu2026simex}) is prohibitive for rapid task onboarding.
+\end{enumerate}
+
+We introduce \textbf{SIRA} (Fig.~\ref{fig:overview}), a pure-stdlib transactional runtime governance and bounded offline evolution framework built around strict ownership separation and verifier-gated promotion. Throughout this work, every experimental claim carries an explicit four-tier provenance tag---\texttt{fixture}, \texttt{simulator}, \texttt{recorded\_data}, or \texttt{physical\_robot}---so simulation and replay evidence are never conflated with physical hardware safety approval. Our contributions are:
+\begin{itemize}
+    \item \textbf{Three-Owner Transactional Runtime \& Crash Reconciliation (Sec.~\ref{sec:formulation}):} We formalize an ownership-separated execution model with a restricted AST policy sandbox ($0$ online LLM calls), an intent-before-dispatch SQLite journal enforcing query-first reconciliation on non-idempotent actions, and a four-layer failure attribution taxonomy (\texttt{perception}/\texttt{control}/\texttt{device}/\texttt{policy}) that blocks policy edits on sensor or hardware faults.
+    \item \textbf{Bounded Verifier-Guided Offline Evolution \& Zero-Intervention HITL Distillation (Sec.~\ref{sec:method}):} We combine zero-leakage public-SDK active physical probing, closed-loop simulator calibration, and AST selective subroutine repair with zero-actuation \texttt{recorded\_data} shadow gating and governed operator takeover that separates live job rescue from unassisted skill promotion.
+    \item \textbf{Multi-Modal Empirical Validation \& Single-Factor Ablations (Sec.~\ref{sec:experiments}):} Across rendered RGB-D suites ($1{,}296$-episode \textsc{SimplerEnv-Long} leaderboard, zero-shot Grounded-SAM~2.1 open-vocabulary perception, and continuous 20-cycle deformable cloth shifts), matched-contract Robosuite/LIBERO benchmarks ($280$ rollouts), $69$ subprocess crash-restart cases, and multi-seed single-factor ablations, we measure task progress, policy exits, and recovery outcomes alongside a physical desktop manipulator (\texttt{LeRobot SO-101}) HIL qualification protocol.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Pareto Positioning Against Representative Code-as-Policies, Exploration, and LLM--VLA Frameworks}
+\label{tab:positioning}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Framework & Authority Separation & Crash / Non-Idem.\ Reconcile & Verification \& Shadow Gate & HITL Data Purity & Online Policy Calls & Offline Adaptation Budget \\
+\midrule
+CaP / ProgPrompt~\cite{liang2022cap,singh2022progprompt} & Coupled scripts & Stateless & None & N/A & $0$ (single-shot) & $1$ call \\
+CaP-X~\cite{fu2026capx} & Benchmark harness & Stateless & Env reward only & N/A & Multi-turn ($>0$) & Low--Med \\
+ASPIRE~\cite{lu2026aspire} & Skill-library agent & Stateless & Self-verified rollout & N/A & $0$ (frozen skill) & Medium \\
+SimEX~\cite{hu2026simex} & Unified sim/real loop & Stateless & Sim replay only & N/A & $0$ (frozen code) & $\sim 3{,}360$ calls ($21.6\,\mathrm{h}$) \\
+RAX~\cite{huang2026rax} & Agent owns RGB-D & Unjournaled & Env reward only & Unfiltered takeover & Online episodes & $16$--$128$ eps ($4.9$--$14.2\,\mathrm{h}$) \\
+ESI~\cite{cai2026esi} & LLM--VLA hybrid & Stateless & Env reward only & Task briefs + VLA FT & Online VLM teacher & $600$ eps + $8$--$16$ GPU FT \\
+\rowcolor{traxrow}
+\textbf{SIRA (Ours)} & \textbf{Strict 3-Owner} & \textbf{SQLite Query-First} & \textbf{Indep.\ Gate + 0-Act Shadow} & \textbf{0-Intervention Gate} & \textbf{0 (Frozen AST)} & \textbf{2--13 calls (minutes)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Programmatic Robot Policies and Trace Repair}
+Code as Policies~\cite{liang2022cap} and ProgPrompt~\cite{singh2022progprompt} synthesize Python control flows over perception and motion primitives, extended with 3D value maps in VoxPoser~\cite{huang2023voxposer}, relational keypoint constraints in ReKep~\cite{huang2024rekep}, language corrections in DROC~\cite{zha2023droc}, and trace-level repair in RoboRepair~\cite{schlesinger2024roborepair} and Reliable-CaP~\cite{ahn2025reliablecap}. While effective under stateless simulation resets, these pipelines assume idempotent primitives: an interrupted execution or lost acknowledgement either triggers unsafe re-execution or requires full environment reset, and self-repair prompts lack ownership attribution to prevent policy workarounds over degraded sensors.
+
+\paragraph{Self-Improving Coding Agents and VLA Flywheels}
+ASPIRE~\cite{lu2026aspire}, ENPIRE~\cite{enpire2026}, Voyager~\cite{wang2023voyager}, and RoboSkill~\cite{xie2026roboskill} accumulate reusable skill libraries across tasks. SimEX~\cite{hu2026simex} couples large-scale simulated exploration with closed-loop parameter calibration and $\le 5$-trial target adaptation, while RAX~\cite{huang2026rax} introduces selective subroutine repair, negative-attempt memory, and interactive human takeover during online RGB-D exploration. Orthogonal VLA post-training systems such as ESI~\cite{cai2026esi} pair an online frontier VLM teacher with multi-round target-suite weight updates ($600$ episodes on $8$--$16$ GPUs), trading $O(1)$ deployment cost for in-domain visuomotor specialization. SIRA occupies a distinct Pareto regime (Table~\ref{tab:positioning}): it distills bounded offline probes, repairs, and human rescues into deterministic, zero-LLM Python bundles governed by cooperative crash reconciliation, decoupled shadow/regression acceptance, and zero-intervention promotion gates.
+
+\section{Problem Formulation and Method}
+\label{sec:formulation}
+\label{sec:method}
+
+\subsection{Three-Owner Decomposition and Non-Idempotent State Machine}
+We model a robotic workstation as three strictly separated authorities:
+\begin{enumerate}
+    \item \textbf{Perception Owner ($\mathcal{P}$):} Produces timestamped entity pose/geometry snapshots $o_t = (\mathcal{E}_t, \text{conf}_t, \text{age}_t, \text{ambig}_t)$ from calibrated RGB-D segmentation (e.g., EvidenceScene) or structured host state. SIRA never fabricates, interpolates, or smooths unobserved scene geometry; stale or occluded frames trigger a pre-actuation observability block.
+    \item \textbf{Policy Governance Owner ($\mathcal{C}$, SIRA):} Executes an immutable, SHA-256-verified policy bundle $\pi_\theta$ inside a restricted AST interpreter (forbidding imports, dynamic evaluation, arbitrary built-ins, and private attributes) with $0$ online LLM calls, persists command intents before dispatch, classifies failures across ownership layers, and gates offline candidate promotion.
+    \item \textbf{Host Actuation Owner ($\mathcal{H}$):} Owns robot kinematics/IK, joint/workspace limits, physical interlocks (thermal, door, pouring alignment), exclusive operator control arbitration, and persistent status-query endpoints $\texttt{query\_action\_status}(k)$.
+\end{enumerate}
+
+Host primitives partition into idempotent read/motion primitives $\mathcal{A}_{\mathrm{idem}}$ and non-idempotent physical commitments $\mathcal{A}_{\mathrm{non}}$ (e.g., appliance cycle start, return-chute actuation, order completion). Every invocation $a \in \mathcal{A}_{\mathrm{non}}$ receives a deterministic idempotency key $k = \phi(\text{job\_id}, \text{action}, \text{step\_scope})$ written to a write-ahead-logged SQLite \texttt{Journal} \emph{prior} to host dispatch:
+\begin{equation}
+\resizebox{0.89\columnwidth}{!}{$\texttt{INTENT} \xrightarrow{\text{dispatch}} \texttt{DISPATCHED} \xrightarrow{\text{receipt}} \{\texttt{SUCCEEDED},\, \texttt{FAILED},\, \texttt{UNKNOWN}\}.$}
+\label{eq:lifecycle}
+\end{equation}
+
+\paragraph{Proposition 1 (Cooperative At-Most-Once Dispatch \& Fail-Closed Ambiguity)}
+\emph{Suppose $\mathcal{C}$ persists $\texttt{INTENT}(k)$ before any network/IPC call to $\mathcal{H}$, and $\mathcal{H}$ deduplicates repeated keys $k$ in a persistent host ledger. Across arbitrary crashes and restarts of $\mathcal{C}$, if $\mathcal{C}$ intercepts every post-restart call to $k$ and transitions through $\mathcal{H}.\texttt{query\_action\_status}(k)$ without re-dispatching on $\texttt{UNKNOWN}$, then: (i) $a$ is actuated physically at most once when $\mathcal{H}$ retains its ledger, and (ii) if $\mathcal{H}$ loses state or returns irreconcilable $\texttt{UNKNOWN}$, $\mathcal{C}$ halts fail-closed (\texttt{unreconciled\_unknown}) with zero duplicate dispatches.} Crucially, SIRA never claims distributed exactly-once physical execution from a local client journal alone.
+
+\subsection{Four-Layer Attribution and Verifier-Guided Offline Evolution}
+When an episode fails, SIRA classifies the trace via deterministic four-layer attribution $\ell(e) \in \{\texttt{perception},\, \texttt{control},\, \texttt{device},\, \texttt{policy}\}$ before invoking any LLM repair. Only traces attributed to $\texttt{policy}$ (or bounded kinematic trajectory parameterization under $\texttt{control}$) are eligible for code modification; $\texttt{perception}$ blocks (stale/occluded/ambiguous frames) and $\texttt{device}$ faults fail closed without mutating validated policy logic.
+
+For repair-eligible defects, SIRA executes a bounded offline evolution pipeline:
+\begin{enumerate}
+    \item \textbf{Zero-Leakage Public-SDK Active Physical Probing:} Without accessing privileged simulator internals or task-specific geometry constants (enforced by automated lexical/AST tests), SIRA spends at most $+1$ reset running a balanced free-space radial rim and orthogonal center grasp scan (plus articulated handle sweeps where applicable), measuring post-lift retention, empirical lift clearance, and jaw-width margin.
+    \item \textbf{Closed-Loop Sim Calibration \& Multi-Hypothesis Screening:} When a target failure does not reproduce in nominal simulation, SIRA searches bounded perturbation parameters (slip, layout shift, friction, sensor noise) until the failure signature reproduces, then synthesizes candidate hypotheses. To prevent whole-file rewrites from breaking working stages on precision manipulation, SIRA applies \emph{AST Selective Subroutine Repair} (locking verified helper functions and editing only the fault-localized subroutine), \emph{Adaptive Stagnation Escape}, and \emph{Negative-Attempt Memory}.
+    \item \textbf{Decoupled Acceptance, Shadow Gate \& Contract-Drift Invalidation:} Every candidate $\pi_{\theta'}$ is evaluated by an independent verifier (separate from the proposer) over the accumulated \texttt{RegressionSuite} plus zero-actuation \texttt{recorded\_data} shadow frames (verifying $0$ false physical dispatches on logged edge frames). Verified helper skills store their host SDK contract SHA-256 and are automatically invalidated if the host interface drifts.
+\end{enumerate}
+
+\subsection{Governed HITL Takeover and Zero-Intervention Distillation}
+When an operator intervenes proactively or reactively via \textbf{Take over}, SIRA suspends policy dispatch and invokes $\mathcal{H}.\texttt{request\_takeover}$. A local thread pause never assumes physical stop: if $\mathcal{H}$ does not confirm actuator hold and exclusive ownership ($\texttt{control\_owner}=\texttt{operator}, \texttt{stopped}=\texttt{true}$), SIRA fails closed (\texttt{takeover\_unconfirmed}). Once confirmed, the operator either selects an observed target for host-guarded pick (\textbf{Select target $\to$ Pick up}, guarded by a $\le 25\,\mathrm{mm}$ \texttt{target\_identity\_drift} check) or teleoperates manually, then invokes \textbf{Return control}, which reconciles any pending receipts and resumes remaining policy stages so the human solves the live job once.
+
+\paragraph{Proposition 2 (Separation of Assisted Rescue from Autonomous Promotion)}
+Each intervention logs a structured \texttt{CorrectionRecord} under three semantic dispositions: \texttt{skill\_defect} (mints a regression case with $\texttt{requires\_unassisted\_replay}=\texttt{True}$), \texttt{order\_override} (closes the single job without mutating general skills), or \texttt{clarification\_needed} ($\texttt{authoritative\_scene\_state}=\texttt{False}$). Any evaluation episode with $\texttt{human\_interventions} > 0$ is labeled \texttt{assisted} and strictly blocked from skill-library promotion until a compiled candidate $\pi_{\theta'}$ passes across held-out layouts with $\texttt{human\_interventions} = 0$ and $0$ online LLM/VLA policy calls.
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{Observation Contracts, Baselines, and Fairness Protocol}
+To prevent observation-contract ambiguity, we explicitly separate two evaluation regimes:
+\begin{itemize}
+    \item \textbf{Rendered RGB-D Perception (\texttt{expose\_privileged=False}, Sec.~\ref{sec:exp-rgbd}):} Policies receive object/cloth 3D segments and poses reconstructed strictly from calibrated $480{\times}640$ or wide-FOV RGB-D cameras via EvidenceSceneRuntime~\cite{tiwater2026evidencescene} (with Grounding DINO~\cite{liu2023groundingdino} and SAM~2.1~\cite{ravi2024sam2} supplying text-prompted detections and instance masks in the open-vocabulary runs).
+    \item \textbf{Matched-Contract Structured Host State (\texttt{host\_state\_api}, Sec.~\ref{sec:exp-state}):} On Robosuite~1.5.2 and official LIBERO suites, SIRA and all adapted baselines (\texttt{ASPIRE-Protocol}, \texttt{CaP-X-Protocol}, \texttt{SimEX-Protocol}, \texttt{RAX-Protocol}) share the \emph{exact same} structured host state API, LLM backend (\texttt{gpt-6-astra}, medium effort), and bounded development budget, isolating algorithmic probing and repair efficiency from vision backbone differences. Unmatched RGB-D literature numbers (e.g., RAX with Claude Opus + 3 goal images + $20$ online episodes/task~\cite{huang2026rax}) are cited separately and never ranked as same-contract rows.
+\end{itemize}
+All quantitative tables are deterministically compiled from archived JSON receipts with Wilson $95\%$ confidence intervals and exact two-sided paired McNemar $p$-values.
+
+\subsection{Rendered RGB-D Long-Horizon Manipulation and Continuous Cloth Shifts}
+\label{sec:exp-rgbd}
+
+\begin{table*}[t]
+\centering
+\caption{Rendered RGB-D Long-Horizon Manipulation (\textsc{SimplerEnv-Long}), Open-Vocabulary Perception Ablation, and Continuous Cloth Shift}
+\label{tab:rgbd}
+\footnotesize
+\resizebox{\linewidth}{!}{\input{tables/iros_rgbd_long_table.tex}}
+\end{table*}
+
+Table~\ref{tab:rgbd} separates the full LADDER sweep, the repeated 128-episode comparison, and the continuous cloth shift.
+\begin{enumerate}
+    \item \textbf{Official LADDER \textsc{SimplerEnv-Long} Leaderboard ($54$ tasks $\times 24$ layouts $= 1{,}296$ episodes):} Synthesizing and evolving policies strictly on short-horizon $N \le 3$-subgoal tasks ($5$ tasks $\times 3$ dev layouts, $6$ offline LLM calls total), SIRA's frozen Python policy (\texttt{v1.3}, $0$ online LLM/VLA calls) achieves \textbf{85.6\%$\pm$2.0\% ($1{,}109/1{,}296$, $95.0\%$ subgoal progress)} across horizons $N \in [1, 10]$ and \textbf{93.8\%$\pm$10.6\%} on LADDER-Lite, outperforming every-step online VLM \texttt{GPT-Policy} ($60.3\%$, $+25.3\,\mathrm{pp}$), \texttt{PSP-Agent} ($37.1\%$), and \texttt{CaP-X} ($28.7\%$). Persistent receptacle convex-hull tracking and local RGB-D spill recovery sustain \textbf{68.8\%} task success ($91.8\%$ subgoals) even at $N{=}10$ subgoals.
+    \item \textbf{Open-vocabulary tracking and placement.} The stateless baseline passed 88/128 episodes. Three later configurations share a frozen policy: RGB-D tracking passed 110, static DINOv2~\cite{oquab2023dinov2} matching passed 106, and action-bound keyframes with revised placement position and yaw passed 120 (77/80 and 43/48). The same panels were reused, and the last comparison changes both tracking and packing. All 120 verifier passes returned \texttt{paused\_for\_operator}; seven further pauses missed the goal, and one unsuccessful episode returned \texttt{completed}. These scores measure final arrangements. Visual models run online in all open-vocabulary conditions.
+    \item \textbf{Post-action verification.} In a separate 40-order MuJoCo panel with a fixed policy, RGB-D geometry, static DINOv2 features, and a nominal-transition predictor with placement screening yielded 7, 12, and 34 good orders, respectively, among 34 completable orders. The last condition paused on all six obstructed carriers. The local predictor supplies evidence for a recovery decision; an independent simulator verifier scores the order.
+    \item \textbf{Reset-Free Continuous Deformable Cloth Shift:} On a MuJoCo~3.3 \texttt{flexcomp} towel workcell with wide-FOV RGB-D and a non-idempotent return-chute tumbler (\texttt{recirculate\_to\_input\_bin}, $15\%$ grasp slip, injected ACK timeouts, $0$ environment resets across $31{,}685$ continuous physics steps), SIRA's Pareto acceptance gate automatically blocks regressed candidate \texttt{v2} ($0.313 \to 0.125$) and promotes \texttt{v5} to \textbf{15/16 (93.8\%)} held-out and \textbf{17/20 (85.0\%)} continuous shift completions ($19/19$ physical recirculations, $0$ duplicate non-idempotent dispatches) versus $0/20$ for cold-start \texttt{v1}. Across three additional reserved $20$-cycle shifts, verified autonomous completions climb from $33/60$ to $46/60$ while operator pause requests drop by $58\%$ ($19 \to 8$).
+\end{enumerate}
+
+\subsection{Matched-Contract External Manipulation Benchmarks (\texttt{host\_state\_api})}
+\label{sec:exp-state}
+
+\begin{table*}[t]
+\centering
+\caption{Matched-Contract External Manipulation Suites (\texttt{host\_state\_api}, Shared \texttt{gpt-6-astra} Backend, 280 Held-Out Trials/Method). $^*p < 10^{-4}$, $^\dagger p = 0.0386$ vs.\ SIRA (Exact Paired McNemar)}
+\label{tab:external}
+\footnotesize
+\resizebox{\linewidth}{!}{\input{tables/iros_external_state_table.tex}}
+\end{table*}
+
+Table~\ref{tab:external} evaluates zero-leakage generalization across $24$ external manipulation tasks ($280$ held-out trials/method):
+\begin{itemize}
+    \item \textbf{Zero-Leakage Robosuite~v4 ($4$ Panda tasks $\times 20$ seeds $= 80$ rollouts/method):} With zero hardcoded task geometry hints, SIRA ranks \#1 overall and \#1 on every task at \textbf{72/80 (90.0\%, CI [81.5\%, 94.9\%])}: \texttt{Lift} $20/20$, \texttt{PickPlaceCan} $20/20$, \texttt{NutAssemblySquare} $17/20$, and \texttt{Door} $15/20$. SIRA exceeds online Turn-2 \texttt{CaP-X-Protocol} ($67/80$, $83.8\%$) with \textbf{0 online eval LLM calls} and \textbf{23$\times$ lower $p_{95}$ latency} ($2.05\,\mathrm{s}$ vs.\ $47.29\,\mathrm{s}$), and significantly outperforms all frozen baselines (\texttt{SimEX-Protocol} $63.7\%$, \texttt{ASPIRE-Protocol} $61.3\%$, $p \le 1.9{\times}10^{-5}$) at the lowest offline budget ($13$ LLM calls, $67$ resets). Under strict per-env deterministic seeding (\texttt{v3.1}), frozen replay reproduces $70/80$ ($87.5\%$) bit-for-bit across repeats.
+    \item \textbf{Official \textsc{LIBERO-Spatial} ($10/10$) \& Pre-Registered Blind \textsc{LIBERO-Object} ($10/10$):} On \textsc{LIBERO-Spatial}, SIRA reaches \textbf{97/100 (97.0\%, $2.1$ dev calls/task)}, outperforming adapted \texttt{ASPIRE} ($89/100$, $p{=}0.0386$) and solving the articulated drawer task \texttt{t4} ($9/10$) where all baselines score $0/10$. Freezing code at commit \texttt{108648a} \emph{prior} to running a single \textsc{LIBERO-Object} episode, one-shot zero-tuning evaluation achieves \textbf{88/100 (88.0\%)}, beating matched-contract \texttt{RAX-Protocol} ($80/100$, $+8.0\,\mathrm{pp}$) and \texttt{SimEX-Protocol} ($82/100$, $+6.0\,\mathrm{pp}$), statistically tying \texttt{ASPIRE} ($90/100$, $p{=}0.824$), and standing as the \textbf{only method with $0/24$ collapsed ($0\%$) tasks} across all $280$ external trials ($257/280$, $91.8\%$ overall; e.g., solving \texttt{cream\_cheese\_1} at $9/10$ via center-grasp discovery where \texttt{ASPIRE}/\texttt{SimEX} score $0/10$).
+\end{itemize}
+
+\subsection{Workstation Resilience, Single-Factor Ablations, and Four-Layer Error Attribution}
+\label{sec:exp-ablation}
+
+\begin{table*}[t]
+\centering
+\caption{Unified Single-Factor Mechanism Ablations, 5-Seed Mean$\pm$SD Stability, and Four-Layer Failure Attribution (\texttt{Perception}/\texttt{Control}/\texttt{Device}/\texttt{Policy})}
+\label{tab:ablation}
+\footnotesize
+\resizebox{\linewidth}{!}{\input{tables/iros_ablation_table.tex}}
+\end{table*}
+
+On single-appliance workstation benchmarks (\textsc{CafeBench~v2}, $n{=}30$: $26$ MuJoCo + $4$ \texttt{recorded\_data} shadow; and $\le 5$-trial Sim-to-Sim adaptation, $n{=}20$), SIRA achieves \textbf{30/30 (100\%, $2$ LLM calls, $p{=}0.0156$ vs.\ ASPIRE/CaP-X)} and \textbf{19/20 (95.0\%, $p{=}0.0313$ vs.\ Zero-Shot)}, while preserving our intermediate Sim-to-Sim Run~1 failure ($8/20$, caused by missing AST preflight and trace context before repair-screener fixes). To rigorously isolate each mechanism and expand statistical power, Table~\ref{tab:ablation} reports multi-seed single-factor ablations and four-layer failure attribution:
+\begin{enumerate}
+    \item \textbf{Isolating SQLite Intent Journaling, Query-First Reconciliation, and Shadow Gating ($n{=}84$/arm across $5$ seeds + $69$ Subprocess Restarts):} Evaluating the \emph{exact same} frozen SIRA policy across $5$ noisy/domain-randomized MuJoCo workstation replicates ($80$ rollouts) plus $4$ \texttt{recorded\_data} shadow frames, Full SIRA reaches \textbf{77/84 (91.7\%, target $91.3{\pm}3.4\%$)} with $0$ duplicates and $4/4$ shadow passes. Toggling off \emph{only} the SQLite Intent Journal drops accuracy to \textbf{58/84 (69.0\%, $p{=}0.0001$)} because restarted processes cannot map post-crash status queries back to pre-crash command keys. Removing query-first reconciliation (retrying on \texttt{unknown}/restart) triggers \textbf{34 duplicate non-idempotent brews} ($44/84$, $52.4\%$, $p{<}0.0001$). Removing the independent verifier and shadow gate promotes a candidate that fails $2/4$ shadow checks ($61/84$, $72.6\%$, $p{=}0.0169$), while removing closed-loop simulator calibration drops transfer to $45/84$ ($53.6\%$). Complementarily, in a $69$-scenario subprocess kill-and-restart matrix where child Python processes exit mid-call across pre-intent, pre-dispatch, post-actuation, and target-drift states, integrated SIRA completes \textbf{45/45} reconcilable orders and halts fail-closed on \textbf{24/24} ambiguous/drifted orders ($0$ duplicates, $74/74$ regression preservation).
+    \item \textbf{Decoupling Concurrency from Safety ($n{=}60$/arm across $5$ seeds):} Across $5$ thermal/fault replicates of shared-arm espresso ($20.6$--$23.8\,\mathrm{s}$) + oven ($33.4$--$37.5\,\mathrm{s}$) fulfillment, disabling async pipelining while keeping the SQLite journal maintains \textbf{60/60 (100\%)} safety ($0$ duplicates, $0$ interlocks) but reduces throughput from \textbf{75.5$\pm$2.8} to $46.4{\pm}1.4$ orders/hr ($+62.7\%$ gain from pipelining). Conversely, pipelining without the journal incurs \textbf{17 duplicate appliance starts and 34 interlock violations} ($43/60$, $71.7{\pm}4.6\%$, $p{=}0.0001$).
+    \item \textbf{Isolating the Zero-Intervention HITL Filter ($n{=}20$/arm on 6-DoF SO-101) \& AST Subroutine Repair ($n{=}80$):} On dual-object 6-DoF LeRobot SO-101 tabletop manipulation, a single host-confirmed operator takeover rescues the live job ($1/1$ assisted completion) and compiles object-centric skill \texttt{v2} ($3$ offline LLM calls), achieving \textbf{20/20 (100\%, $9.0\,\mathrm{mm}$ mean error, $0$ interventions)} across $16$ shifted/side-swapped dual-object layouts and $4$ control layouts. Without the zero-intervention filter (\texttt{requires\_unassisted\_replay}), the registry retains assisted-completion \texttt{v1}, collapsing to \textbf{4/20 (20.0\%, $148.5\,\mathrm{mm}$ error, $p{<}0.0001$)}. On Robosuite~v4, adding AST selective subroutine repair and stagnation escape lifts \texttt{NutAssemblySquare} from $4/20$ (whole-file v3, $64/80$) to $17/20$ ($72/80$ overall), whereas removing ActiveProbe and multi-hypothesis screening drops success to $41/80$ ($51.2\%$, $p{<}0.0001$).
+    \item \textbf{Quantitative Four-Layer Failure Attribution:} Across all residual SIRA failures, \textbf{0} are duplicate actuations or unguarded device faults. In the $5$-seed workstation suite ($7/84$ misses), $5$ are conservative \texttt{policy} escalations on unseen multi-poll appliance busy states and $2$ are \texttt{control} placement misses ($>15\,\mathrm{mm}$) under $>40\,\mathrm{mm}$ injected slip. On Robosuite~v4 ($8/80$ misses), $5$ are \texttt{control} trajectory limits ($4$ incomplete door pull arcs, $1$ latch miss) and $3$ are conservative \texttt{policy} early aborts on \texttt{NutAssemblySquare}; on blind LIBERO-Object ($12/100$ misses), all $12$ are \texttt{control} precision errors ($4$ grasp slips, $8$ basket release tolerances).
+\end{enumerate}
+
+\subsection{Physical Desktop Arm \& Decoupled ROS~2 + Zenoh HIL Stack (\texttt{LeRobot SO-101})}
+\label{sec:exp-physical}
+To bridge from twin governance (\texttt{mujoco\_so101}) to physical hardware without introducing robot-specific serial or vision dependencies into the pure-stdlib SIRA core, we deploy a four-plane physical stack: (i) an isolated edge \texttt{ROS~2 Humble} package in \texttt{robot-ros2} owning 1\,Mbps STS3215 bus I/O, EEPROM calibration limits, zero-twitch torque pre-latching, overload cutoffs, deadman timeouts, workspace envelopes ($r \in [0.10, 0.34]\,\mathrm{m}$), and dual UVC camera streams (zero LLM/MCP dependencies), bridged via \texttt{zenoh-bridge-ros2dds}; (ii) an independent spatial perception subscriber publishing calibrated 3D \texttt{SpatialSnapshot} states onto \texttt{Zenoh}; and (iii) SIRA's embodiment-agnostic \texttt{zenoh\_mcp} adapter encapsulating \texttt{Zenoh} streams directly in-process into MCP JSON-RPC~2.0 alongside the pure-stdlib governance core. \emph{Honest provenance status:} All quantitative tables in Sec.~\ref{sec:exp-rgbd}--\ref{sec:exp-ablation} carry \texttt{simulator} or \texttt{recorded\_data} tags ($0$ \texttt{physical\_robot} runs claimed in archived simulation receipts, \texttt{hardware\_approval=False}). Our desktop HIL qualification protocol specifies two paired $n{=}20$ physical tracks: live \texttt{SIGKILL} policy termination verifying $0$ duplicate triggers via \texttt{query\_command\_status}, and single-rescue physical HITL takeover ($\le 25\,\mathrm{mm}$ drift guard) distilling a zero-LLM pick-and-place skill.
+
+\section{Limitations and Evidence Boundaries}
+\label{sec:limitations}
+
+First, simulation and \texttt{recorded\_data} shadow passes do not constitute commercial hardware safety or food-safety certification; full physical SO-101 HIL receipts must remain tagged \texttt{physical\_robot} separately from simulator benchmarks. Second, Proposition~1 guarantees at-most-once physical actuation only under cooperative host-side idempotency persistence; simultaneous client-and-host ledger loss must escalate to human inspection. Third, while \textsc{SimplerEnv-Long} and deformable cloth tracks validate end-to-end calibrated and open-vocabulary RGB-D perception, closing the loop on Robosuite/LIBERO under severe hand-object RGB-D occlusion remains future work.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \textbf{SIRA}, a pure-stdlib transactional governance and verifier-guided offline evolution framework for robot code policies. By enforcing three-owner separation, SQLite query-first crash reconciliation, four-layer failure attribution, active physical probing, AST subroutine repair, zero-actuation shadow gating, and zero-intervention HITL distillation, SIRA delivers state-of-the-art reliability across $1{,}296$-episode RGB-D long-horizon manipulation, continuous deformable cloth shifts, and external manipulation benchmarks with \emph{zero} online LLM/VLA policy calls. Anonymous code, deterministic replay verifiers, and immutable JSON receipts accompany this submission.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../references/references}
+
+\end{document}

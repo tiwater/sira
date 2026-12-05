@@ -2,7 +2,7 @@
 from pathlib import Path
 import pytest
 
-from trax.config import (
+from sira.config import (
     AcceptanceCriteriaConfig,
     CapabilityRequirementConfig,
     ExperimentBudgetConfig,

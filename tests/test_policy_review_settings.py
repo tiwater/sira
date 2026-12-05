@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from trax.review_settings import review_round_limit
-from ui.python.trax_console.server import ui_get, ui_post
+from sira.review_settings import review_round_limit
+from ui.python.sira_console.server import ui_get, ui_post
 
 
 def test_review_setting_shared_across_workspaces_and_process_reads(tmp_path, monkeypatch):
@@ -25,7 +25,7 @@ def test_review_setting_shared_across_workspaces_and_process_reads(tmp_path, mon
 def test_new_run_snapshots_saved_cap(tmp_path, monkeypatch):
     pytest.importorskip("mujoco")
     from benchmarks import reviewer_transfer as pilot
-    from trax.review_settings import save_review_round_limit
+    from sira.review_settings import save_review_round_limit
 
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     save_review_round_limit(7)

@@ -2,7 +2,7 @@ from uuid import uuid4
 
 import pytest
 
-from trax.ui.scenarios import ScenarioConflict, ScenarioLibrary
+from sira.ui.scenarios import ScenarioConflict, ScenarioLibrary
 
 
 def test_scenario_library_persists_and_rejects_stale_edits(tmp_path):

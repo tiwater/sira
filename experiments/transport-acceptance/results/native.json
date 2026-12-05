@@ -1,0 +1,98 @@
+[
+  {
+    "case": "9cd48be6f19bc811",
+    "task": "libero_object_0",
+    "layout": 32,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In alphabet_soup_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "a5d79e42a4932eefe8421f10cf1f5299e0a72ecc25fbc1f35dfda9be899c9f7f"
+  },
+  {
+    "case": "576cbe100fbc6f8f",
+    "task": "libero_object_1",
+    "layout": 32,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In cream_cheese_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "8f68c184350651c0379c73ddf9bcef8c9104edd9819043d7fa322867a8e4b34f"
+  },
+  {
+    "case": "3236c859e3a97a61",
+    "task": "libero_object_4",
+    "layout": 33,
+    "score": 0.0,
+    "release_sent": false,
+    "goal": "(And (In ketchup_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "cf72ef5a2c693ad92979d4e262458ecbc96ea98fc1cc0ef72629ebde3d028d44"
+  },
+  {
+    "case": "f23121161fabad1f",
+    "task": "libero_object_4",
+    "layout": 32,
+    "score": 0.0,
+    "release_sent": false,
+    "goal": "(And (In ketchup_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "707aaedc715634ec556a07d5fe927d498dd5355ffff0ad14c312fe9f4ab8900b"
+  },
+  {
+    "case": "f5ad322ee39ed6c2",
+    "task": "libero_object_0",
+    "layout": 33,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In alphabet_soup_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "7744f28b964f40c5547da5511c388d60a85dc03b4fe676f6bc1a8b55ca913a6e"
+  },
+  {
+    "case": "61f9023a9a87c4e1",
+    "task": "libero_object_5",
+    "layout": 33,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In tomato_sauce_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "eda4522ce21295e39cdd0efb13a7e6071329601d4d715b0a6f58dde254cb3c80"
+  },
+  {
+    "case": "54c37748f3e55977",
+    "task": "libero_object_5",
+    "layout": 32,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In tomato_sauce_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "00d65846699a4417e7ac4b9715d729c6430fa5728d4a95b8e247c6abec0f7876"
+  },
+  {
+    "case": "a2a39f6169384df2",
+    "task": "libero_object_1",
+    "layout": 33,
+    "score": 1.0,
+    "release_sent": true,
+    "goal": "(And (In cream_cheese_1 basket_1_contain_region))",
+    "policy_error": null,
+    "policy_sha256": "71744ccd2ca8c654c006c92c67868d9cd0c083c97f8d1222fc050902f3cb1312",
+    "reference_sha256": "1b4844a347bda58eb3703189c21edd7f07a2f679d562f7d6c198276fee99c273",
+    "observation_sha256": "3dc29bd7164faa4b0b1dbaf7754c4965ad2bc5e6c3afbdafa9ff530906664418"
+  }
+]

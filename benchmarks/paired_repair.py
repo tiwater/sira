@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from trax.contracts import digest
-from trax.llm import make_live_llm_fn
+from sira.contracts import digest
+from sira.llm import make_live_llm_fn
 from .cafebench import _write_json_atomic
 from .robosuite_bench import _paired_operation_evidence, _robo_craft_prompt, run_robosuite_rollout
 

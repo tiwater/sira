@@ -1,0 +1,466 @@
+{
+  "environment": "No standard http, https, all_proxy or no_proxy variables in launching process (both cases). Desktop proxy mode none. No Tailscale exit node selected.",
+  "direct": "No explicit application proxy. Upstream network routing was not controlled.",
+  "relay": "Per-client temporary local HTTP CONNECT proxy on loopback. TLS remained end-to-end. Same upstream route as direct. Counts are received CONNECT requests by domain.",
+  "workload": "Fresh processes with the pilot model and high effort. Codex exec and agy ACP. Total elapsed time from process startup. Each text condition repeats twice and each image condition three times. Matching input within each route pair. A brief code is printed on the otherwise blank tile of a recorded camera sheet for the image check.",
+  "public_https_no_auth_probe": {
+    "attempts_per_domain": 3,
+    "chatgpt_com_tls_complete_seconds": [
+      0.472537,
+      0.505282,
+      0.495983
+    ],
+    "google_daily_cloudcode_tls_complete_seconds": [
+      0.521857,
+      0.467542,
+      0.483218
+    ]
+  },
+  "summary": [
+    {
+      "arm": "astra",
+      "case": "text",
+      "route": "direct",
+      "correct": 2,
+      "n": 2,
+      "median_s": 8.5185,
+      "seconds": [
+        8.916,
+        8.121
+      ]
+    },
+    {
+      "arm": "astra",
+      "case": "text",
+      "route": "relay",
+      "correct": 2,
+      "n": 2,
+      "median_s": 7.721500000000001,
+      "seconds": [
+        8.128,
+        7.315
+      ]
+    },
+    {
+      "arm": "astra",
+      "case": "image",
+      "route": "direct",
+      "correct": 3,
+      "n": 3,
+      "median_s": 8.893,
+      "seconds": [
+        11.806,
+        8.893,
+        8.749
+      ]
+    },
+    {
+      "arm": "astra",
+      "case": "image",
+      "route": "relay",
+      "correct": 3,
+      "n": 3,
+      "median_s": 8.659,
+      "seconds": [
+        8.401,
+        8.856,
+        8.659
+      ]
+    },
+    {
+      "arm": "carbon",
+      "case": "text",
+      "route": "direct",
+      "correct": 2,
+      "n": 2,
+      "median_s": 7.7865,
+      "seconds": [
+        7.246,
+        8.327
+      ]
+    },
+    {
+      "arm": "carbon",
+      "case": "text",
+      "route": "relay",
+      "correct": 2,
+      "n": 2,
+      "median_s": 7.3870000000000005,
+      "seconds": [
+        6.548,
+        8.226
+      ]
+    },
+    {
+      "arm": "carbon",
+      "case": "image",
+      "route": "direct",
+      "correct": 3,
+      "n": 3,
+      "median_s": 19.717,
+      "seconds": [
+        23.053,
+        8.393,
+        19.717
+      ]
+    },
+    {
+      "arm": "carbon",
+      "case": "image",
+      "route": "relay",
+      "correct": 3,
+      "n": 3,
+      "median_s": 8.66,
+      "seconds": [
+        7.993,
+        12.427,
+        8.66
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "arm": "carbon",
+      "route": "direct",
+      "case": "text",
+      "rep": 1,
+      "prompt_sent_s": 2.502,
+      "first_model_content_s": 7.187,
+      "first_answer_s": 7.187,
+      "reason_tokens": 39,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 7.246,
+      "relay_connections": {}
+    },
+    {
+      "arm": "astra",
+      "route": "direct",
+      "case": "text",
+      "rep": 1,
+      "first_model_content_s": 7.338,
+      "first_answer_s": 7.338,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.916,
+      "relay_connections": {}
+    },
+    {
+      "arm": "carbon",
+      "route": "relay",
+      "case": "text",
+      "rep": 1,
+      "prompt_sent_s": 2.41,
+      "first_model_content_s": 6.48,
+      "first_answer_s": 6.48,
+      "reason_tokens": 39,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 6.548,
+      "relay_connections": {
+        "www.googleapis.com": 1,
+        "daily-cloudcode-pa.googleapis.com": 5,
+        "lh3.googleusercontent.com": 1,
+        "aicode.googleapis.com": 2,
+        "play.googleapis.com": 1
+      }
+    },
+    {
+      "arm": "astra",
+      "route": "relay",
+      "case": "text",
+      "rep": 1,
+      "first_model_content_s": 6.483,
+      "first_answer_s": 6.483,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.128,
+      "relay_connections": {
+        "chatgpt.com": 11,
+        "ab.chatgpt.com": 1
+      }
+    },
+    {
+      "arm": "carbon",
+      "route": "relay",
+      "case": "image",
+      "rep": 2,
+      "prompt_sent_s": 2.454,
+      "first_model_content_s": 7.867,
+      "first_answer_s": 7.867,
+      "reason_tokens": 128,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 7.993,
+      "relay_connections": {
+        "www.googleapis.com": 1,
+        "daily-cloudcode-pa.googleapis.com": 5,
+        "lh3.googleusercontent.com": 1,
+        "aicode.googleapis.com": 2,
+        "play.googleapis.com": 2
+      }
+    },
+    {
+      "arm": "astra",
+      "route": "relay",
+      "case": "image",
+      "rep": 2,
+      "first_model_content_s": 6.813,
+      "first_answer_s": 6.813,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.401,
+      "relay_connections": {
+        "chatgpt.com": 11,
+        "ab.chatgpt.com": 1
+      }
+    },
+    {
+      "arm": "astra",
+      "route": "direct",
+      "case": "image",
+      "rep": 2,
+      "first_model_content_s": 10.182,
+      "first_answer_s": 10.182,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 11.806,
+      "relay_connections": {}
+    },
+    {
+      "arm": "astra",
+      "route": "relay",
+      "case": "text",
+      "rep": 3,
+      "first_model_content_s": 5.745,
+      "first_answer_s": 5.745,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 7.315,
+      "relay_connections": {
+        "chatgpt.com": 11,
+        "ab.chatgpt.com": 1
+      }
+    },
+    {
+      "arm": "carbon",
+      "route": "direct",
+      "case": "image",
+      "rep": 2,
+      "prompt_sent_s": 2.505,
+      "first_model_content_s": 7.528,
+      "first_answer_s": 22.974,
+      "reason_tokens": 1227,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 23.053,
+      "relay_connections": {}
+    },
+    {
+      "arm": "astra",
+      "route": "direct",
+      "case": "text",
+      "rep": 3,
+      "first_model_content_s": 6.534,
+      "first_answer_s": 6.534,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.121,
+      "relay_connections": {}
+    },
+    {
+      "arm": "carbon",
+      "route": "relay",
+      "case": "text",
+      "rep": 3,
+      "prompt_sent_s": 2.652,
+      "first_model_content_s": 8.161,
+      "first_answer_s": 8.161,
+      "reason_tokens": 40,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 8.226,
+      "relay_connections": {
+        "www.googleapis.com": 1,
+        "daily-cloudcode-pa.googleapis.com": 5,
+        "lh3.googleusercontent.com": 1,
+        "aicode.googleapis.com": 2,
+        "play.googleapis.com": 1
+      }
+    },
+    {
+      "arm": "carbon",
+      "route": "direct",
+      "case": "text",
+      "rep": 3,
+      "prompt_sent_s": 2.501,
+      "first_model_content_s": 8.263,
+      "first_answer_s": 8.263,
+      "reason_tokens": 145,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 8.327,
+      "relay_connections": {}
+    },
+    {
+      "arm": "carbon",
+      "route": "direct",
+      "case": "image",
+      "rep": 4,
+      "prompt_sent_s": 2.649,
+      "first_model_content_s": 8.331,
+      "first_answer_s": 8.331,
+      "reason_tokens": 121,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 8.393,
+      "relay_connections": {}
+    },
+    {
+      "arm": "astra",
+      "route": "direct",
+      "case": "image",
+      "rep": 4,
+      "first_model_content_s": 7.292,
+      "first_answer_s": 7.292,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.893,
+      "relay_connections": {}
+    },
+    {
+      "arm": "astra",
+      "route": "relay",
+      "case": "image",
+      "rep": 4,
+      "first_model_content_s": 7.263,
+      "first_answer_s": 7.263,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.856,
+      "relay_connections": {
+        "chatgpt.com": 11,
+        "ab.chatgpt.com": 1
+      }
+    },
+    {
+      "arm": "carbon",
+      "route": "relay",
+      "case": "image",
+      "rep": 4,
+      "prompt_sent_s": 2.691,
+      "first_model_content_s": 12.31,
+      "first_answer_s": 12.367,
+      "reason_tokens": 156,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 12.427,
+      "relay_connections": {
+        "www.googleapis.com": 1,
+        "daily-cloudcode-pa.googleapis.com": 5,
+        "lh3.googleusercontent.com": 1,
+        "aicode.googleapis.com": 2,
+        "play.googleapis.com": 2
+      }
+    },
+    {
+      "arm": "astra",
+      "route": "relay",
+      "case": "image",
+      "rep": 5,
+      "first_model_content_s": 7.067,
+      "first_answer_s": 7.067,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.659,
+      "relay_connections": {
+        "chatgpt.com": 11,
+        "ab.chatgpt.com": 1
+      }
+    },
+    {
+      "arm": "carbon",
+      "route": "relay",
+      "case": "image",
+      "rep": 5,
+      "prompt_sent_s": 2.682,
+      "first_model_content_s": 8.603,
+      "first_answer_s": 8.603,
+      "reason_tokens": 144,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 8.66,
+      "relay_connections": {
+        "www.googleapis.com": 1,
+        "daily-cloudcode-pa.googleapis.com": 5,
+        "lh3.googleusercontent.com": 1,
+        "aicode.googleapis.com": 1,
+        "play.googleapis.com": 2
+      }
+    },
+    {
+      "arm": "astra",
+      "route": "direct",
+      "case": "image",
+      "rep": 5,
+      "first_model_content_s": 7.059,
+      "first_answer_s": 7.059,
+      "reason_tokens": 0,
+      "correct": true,
+      "total_s": 8.749,
+      "relay_connections": {}
+    },
+    {
+      "arm": "carbon",
+      "route": "direct",
+      "case": "image",
+      "rep": 5,
+      "prompt_sent_s": 2.476,
+      "first_model_content_s": 7.993,
+      "first_answer_s": 19.645,
+      "reason_tokens": 973,
+      "stop": "end_turn",
+      "correct": true,
+      "total_s": 19.717,
+      "relay_connections": {}
+    }
+  ],
+  "robot_replay": {
+    "model": "gemini-4-carbon-high",
+    "input": "Previously recorded Carbon turn 0 with the same camera sheet and complete action prompt. Two parallel calls using the same account. Each administratively stopped after 75s. No simulator attached.",
+    "requests": [
+      {
+        "arm": "carbon",
+        "route": "direct",
+        "case": "image",
+        "rep": 1,
+        "prompt_sent_s": 2.649,
+        "first_model_content_s": 8.755,
+        "last_model_content_s": 72.32,
+        "model_events": 9,
+        "error": "TimeoutError ",
+        "total_s": 75.329,
+        "relay_connections": {}
+      },
+      {
+        "arm": "carbon",
+        "route": "relay",
+        "case": "image",
+        "rep": 1,
+        "prompt_sent_s": 2.62,
+        "first_model_content_s": 9.269,
+        "last_model_content_s": 72.945,
+        "model_events": 8,
+        "error": "TimeoutError ",
+        "total_s": 75.164,
+        "relay_connections": {
+          "www.googleapis.com": 1,
+          "daily-cloudcode-pa.googleapis.com": 5,
+          "lh3.googleusercontent.com": 1,
+          "aicode.googleapis.com": 1,
+          "play.googleapis.com": 1
+        }
+      }
+    ]
+  }
+}

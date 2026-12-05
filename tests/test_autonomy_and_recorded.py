@@ -4,14 +4,14 @@ from __future__ import annotations
 import json
 import pytest
 
-from trax.autonomy import (
+from sira.autonomy import (
     AutonomyPromotionLedger,
     StageEvidence,
     actuation_policy_for_stage,
 )
-from trax.benchmark import builtin_reference_policy_source
-from trax.config import SceneConfig
-from trax.recorded_driver import RecordedDataHostDriver
+from sira.benchmark import builtin_reference_policy_source
+from sira.config import SceneConfig
+from sira.recorded_driver import RecordedDataHostDriver
 
 
 def _sample_config() -> SceneConfig:

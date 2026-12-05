@@ -4,10 +4,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from trax.benchmark import builtin_reference_policy_source
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
-from trax.regression import RegressionSuite
+from sira.benchmark import builtin_reference_policy_source
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
+from sira.regression import RegressionSuite
 
 
 BROKEN_POLICY = """def run_policy(sdk, params):
@@ -96,7 +96,7 @@ def test_capture_from_real_archived_benchmark(tmp_path):
 
 
 def test_correction_replay_requires_verified_unassisted_completion(tmp_path, monkeypatch):
-    from trax.repair_screener import verify_replay_alignment
+    from sira.repair_screener import verify_replay_alignment
 
     path = tmp_path / "reg.json"
     suite = RegressionSuite(path)

@@ -1,0 +1,163 @@
+{
+  "instruction": "pick the chocolate pudding and place it in the basket",
+  "before": {
+    "camera_intrinsics": {
+      "agentview": {
+        "matrix": [
+          [
+            309.01933598375615,
+            0.0,
+            128.0
+          ],
+          [
+            0.0,
+            309.01933598375615,
+            128.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "width": 256,
+        "height": 256,
+        "fovy_deg": 45.0
+      },
+      "robot0_eye_in_hand": {
+        "matrix": [
+          [
+            166.81284772367434,
+            0.0,
+            128.0
+          ],
+          [
+            0.0,
+            166.81284772367434,
+            128.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "width": 256,
+        "height": 256,
+        "fovy_deg": 75.0
+      }
+    },
+    "camera_poses": {
+      "agentview": {
+        "position_m": [
+          0.8965773716836134,
+          5.216182733499864e-07,
+          0.65
+        ],
+        "quaternion_wxyz": [
+          0.6182166363517069,
+          0.34323072246337577,
+          0.34323140791672746,
+          0.6182176496305746
+        ],
+        "frame": "world",
+        "convention": "OpenGL camera: looks along -Z, +Y up; image row 0 at the top"
+      },
+      "robot0_eye_in_hand": {
+        "position_m": [
+          -0.09303792215905413,
+          2.463122043069419e-05,
+          0.3552841355231343
+        ],
+        "quaternion_wxyz": [
+          0.7069956365257171,
+          -0.02007697136064084,
+          0.020086864203510725,
+          -0.7066474389970221
+        ],
+        "frame": "world",
+        "convention": "OpenGL camera: looks along -Z, +Y up; image row 0 at the top"
+      }
+    }
+  },
+  "after": {
+    "camera_intrinsics": {
+      "agentview": {
+        "matrix": [
+          [
+            309.01933598375615,
+            0.0,
+            128.0
+          ],
+          [
+            0.0,
+            309.01933598375615,
+            128.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "width": 256,
+        "height": 256,
+        "fovy_deg": 45.0
+      },
+      "robot0_eye_in_hand": {
+        "matrix": [
+          [
+            166.81284772367434,
+            0.0,
+            128.0
+          ],
+          [
+            0.0,
+            166.81284772367434,
+            128.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "width": 256,
+        "height": 256,
+        "fovy_deg": 75.0
+      }
+    },
+    "camera_poses": {
+      "agentview": {
+        "position_m": [
+          0.8965773716836134,
+          5.216182733499864e-07,
+          0.65
+        ],
+        "quaternion_wxyz": [
+          0.6182166363517069,
+          0.34323072246337577,
+          0.34323140791672746,
+          0.6182176496305746
+        ],
+        "frame": "world",
+        "convention": "OpenGL camera: looks along -Z, +Y up; image row 0 at the top"
+      },
+      "robot0_eye_in_hand": {
+        "position_m": [
+          0.0016068592454533404,
+          0.2524618552293214,
+          0.3312245230597358
+        ],
+        "quaternion_wxyz": [
+          0.707159757543571,
+          -0.0187217488869914,
+          0.019861306049840485,
+          -0.7065267878513347
+        ],
+        "frame": "world",
+        "convention": "OpenGL camera: looks along -Z, +Y up; image row 0 at the top"
+      }
+    }
+  }
+}

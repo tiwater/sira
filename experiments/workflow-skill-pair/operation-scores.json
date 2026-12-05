@@ -1,0 +1,116 @@
+[
+  {
+    "task": "reconcile",
+    "arm": "operation",
+    "draw": 1,
+    "input_chars": 1216,
+    "response_chars": 75,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "operation",
+    "draw": 1,
+    "input_chars": 1165,
+    "response_chars": 323,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "operation",
+    "draw": 2,
+    "input_chars": 1216,
+    "response_chars": 75,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "operation",
+    "draw": 2,
+    "input_chars": 1165,
+    "response_chars": 323,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "operation",
+    "draw": 3,
+    "input_chars": 1216,
+    "response_chars": 75,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "operation",
+    "draw": 3,
+    "input_chars": 1165,
+    "response_chars": 323,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 1,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  }
+]

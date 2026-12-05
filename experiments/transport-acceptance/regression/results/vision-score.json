@@ -1,0 +1,20 @@
+{
+  "positive": 6,
+  "negative": 2,
+  "true_positive": 4,
+  "false_positive": 0,
+  "false_negative": 0,
+  "true_negative": 2,
+  "unknown": 2,
+  "unavailable": 0,
+  "missing": 0,
+  "positive_without_decision": 2,
+  "negative_without_decision": 0,
+  "cases": 8,
+  "answered": 6,
+  "coverage": 0.75,
+  "positive_recall_over_all_positives": 0.6666666666666666,
+  "negative_recall_over_all_negatives": 1.0,
+  "withheld_views_gate": false,
+  "demonstrated_both_classes_without_error": true
+}

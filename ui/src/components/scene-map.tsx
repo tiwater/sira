@@ -2,8 +2,12 @@ import { EmptyState } from "./empty-state"
 import { LoadingState } from "./loading-state"
 import { IconListDetails } from "@tabler/icons-react"
 import { Button } from "./ui/button"
+import type { EnvironmentInterferenceState } from "../lib/api"
 
 export interface SceneObject {
+  geom_ids?: number[]
+  grasped?: boolean
+  observable_ambiguous?: boolean
   id?: string
   object_id?: string
   label?: string
@@ -12,6 +16,7 @@ export interface SceneObject {
   world_m?: unknown
   center_world_m?: unknown
   world?: unknown
+  reachable_in_workspace?: boolean
 }
 
 export interface LiveObservation {
@@ -42,7 +47,7 @@ export interface LiveObservation {
     }
   }
   mcp_telemetry?: {
-    scene?: { zones?: Record<string, unknown>; objects?: SceneObject[] }
+    scene?: { status?: string; step_seq?: number; frame_id?: string; evidence_source?: string; zones?: Record<string, unknown>; occupied_zones?: Record<string, string[]>; objects?: SceneObject[] }
     robot?: {
       robot_model?: string
       base_pos_m?: unknown
@@ -56,6 +61,7 @@ export interface LiveObservation {
       workspace_bounds_m?: Record<string, [number, number]>
     }
   } | null
+  environment_interference?: EnvironmentInterferenceState | null
   live_runtime?: {
     status?: string
     command_id?: string | null
@@ -91,6 +97,29 @@ export function endEffectorPosition(snapshot?: LiveObservation): ScenePosition |
   }
 }
 
+export function normalizeSceneObjects(raw: unknown): SceneObject[] {
+  if (Array.isArray(raw)) {
+    return raw.filter((item): item is SceneObject => Boolean(item && typeof item === "object"))
+  }
+  if (raw && typeof raw === "object") {
+    const out: SceneObject[] = []
+    for (const [key, val] of Object.entries(raw as Record<string, unknown>)) {
+      if (!val || typeof val !== "object") continue
+      const rec = val as Record<string, unknown>
+      const coords = rec.world_m ?? rec.center_world_m ?? rec.world ?? rec.pos
+      out.push({
+        ...(rec as SceneObject),
+        id: (typeof rec.id === "string" && rec.id) || key,
+        object_id: (typeof rec.object_id === "string" && rec.object_id) || key,
+        label: (typeof rec.label === "string" && rec.label) || key,
+        world_m: Array.isArray(coords) ? (coords as number[]) : undefined,
+      })
+    }
+    return out
+  }
+  return []
+}
+
 export function extractSceneMarkers(snapshot?: LiveObservation): SceneMarker[] {
   const scene = snapshot?.mcp_telemetry?.scene
   const robot = snapshot?.mcp_telemetry?.robot
@@ -109,7 +138,8 @@ export function extractSceneMarkers(snapshot?: LiveObservation): SceneMarker[] {
   }
 
   for (const [label, position] of Object.entries(scene?.zones ?? {})) add(label, "Zone", position)
-  for (const object of scene?.objects ?? snapshot?.scene_observation?.raw_snapshot?.objects ?? []) {
+  const objects = normalizeSceneObjects(scene?.objects ?? snapshot?.scene_observation?.raw_snapshot?.objects)
+  for (const object of objects) {
     add(
       object.id || object.object_id || object.label || "Object",
       "Object",

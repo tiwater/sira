@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from trax.backends import invoke_backend
+from sira.backends import invoke_backend
 
 
 def review(rollout, packet, worker=invoke_backend, *, feedback=None):

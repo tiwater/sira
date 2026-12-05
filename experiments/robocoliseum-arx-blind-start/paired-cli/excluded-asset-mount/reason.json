@@ -1,0 +1,9 @@
+{
+  "evidence_source": "simulator",
+  "excluded": true,
+  "instance_id": 2,
+  "reason": "The table, cup and rack had absolute USD payloads under /geniesim_assets. The files were present only under /mounts/geniesim_assets in the simulator container. The head and wrist images showed the floor and wall.",
+  "astra": "completed before missing mount was detected",
+  "carbon": "stopped after missing mount was confirmed",
+  "replacement_instance_id": 3
+}

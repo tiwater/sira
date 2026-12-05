@@ -1,0 +1,123 @@
+{
+  "evidence_source": "simulator",
+  "official_submission": false,
+  "task": "arxone_crsemb_hang_cups_on_cup_tree",
+  "seed": 1,
+  "instance": 3,
+  "CLI_versions": {
+    "codex": "0.174.0",
+    "agy": "1.5.25"
+  },
+  "max_decisions": 12,
+  "waypoints_per_chunk": 18,
+  "pause_physics_during_inference": true,
+  "model_worker_sha256_by_arm": {
+    "astra": "ae2786af7531a82ef10e103944a333eb32aad926c67c1fd1e71e8a67695d130f",
+    "carbon": "241a3378958dd5b198f9dde8f01c0a9be35c52f11d28d8b02b18859c078d75d0"
+  },
+  "carbon_acp_sha256": "7b5c87f52f1c8590068c5156a335d6a52e7811f6242a0dc53b458edb0d15b214",
+  "motion_policy_sha256": "0c706a2a689f7e563be2edc98a4aad3ab405ac321a3478906b6e247d93276255",
+  "adapter_sha256_by_arm": {
+    "astra": "b1c80d528ec8bb742b7a1441e70558420afa89a61ab329a8da3095edcc016121",
+    "carbon": "1f3361f78fe1137a4dc0c9831ee9447c7108ecd3aa19dd615f08c264b31022b6"
+  },
+  "cli_timeout_seconds": {
+    "astra": 210,
+    "carbon": 900
+  },
+  "official_genie_sim_commit": "4b0790ead644863c380e7b9e2c1ea25b2a57087e",
+  "geniesim4_image_digest": "sha256:586f509cb924b02dc2fbdeacad0c0c8ce547e09c1e4625b4f14e3f429aac4ad5",
+  "initial_observations": {
+    "mean_absolute_pixel_difference_0_to_255": {
+      "head": 1.9098,
+      "hand_left": 2.2097,
+      "hand_right": 2.1296
+    },
+    "same_instruction": true,
+    "right_joint_max_abs_difference_rad": 9.161233901977539e-05,
+    "identical_camera_grid": false
+  },
+  "results": {
+    "astra": {
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "case": {
+        "instance_id": 3,
+        "file_idx": 0,
+        "episode_id": 0
+      },
+      "checkpoint": {
+        "planned": 1,
+        "committed": 1,
+        "skipped": 0,
+        "remaining": 0,
+        "finished": true
+      },
+      "inference_requests": 12,
+      "successful_model_responses": 12,
+      "dispatch_count": 13,
+      "valid_score": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "PickUpOnGripper",
+          "score": 0.0
+        },
+        {
+          "step": 1,
+          "name": "Hang",
+          "score": 0.0
+        }
+      ],
+      "e2e": 0,
+      "counts": {
+        "attempted": 1,
+        "completed": 0,
+        "failed": 1,
+        "invalid": 0
+      },
+      "first_camera_grid_sha256": "97a02ff32f6f17897150fcddb62f07b8a8de5e8cf3b684d0a73df458b8d82eb9",
+      "nonzero_joint_proposals": 12,
+      "min_commanded_opening": 1.0,
+      "min_observed_opening": 0.9999543597752397,
+      "right_tcp_peak_distance_from_start_m": 0.23623581016613937,
+      "successful_response_seconds": 294.5925826537423,
+      "result_message": ""
+    },
+    "carbon": {
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "case": {
+        "instance_id": 3,
+        "file_idx": 0,
+        "episode_id": 0
+      },
+      "checkpoint": {
+        "planned": 1,
+        "committed": 0,
+        "skipped": 0,
+        "remaining": 1,
+        "finished": false
+      },
+      "inference_requests": 8,
+      "successful_model_responses": 7,
+      "dispatch_count": 7,
+      "valid_score": false,
+      "steps": null,
+      "e2e": null,
+      "counts": {
+        "attempted": 1,
+        "completed": 0,
+        "failed": 0,
+        "invalid": 1
+      },
+      "first_camera_grid_sha256": "e41b2a44465dd9ae975f78ab8883527817c31f1fa735b04e4ef0944416c0b01f",
+      "nonzero_joint_proposals": 7,
+      "min_commanded_opening": 0,
+      "min_observed_opening": 0.19332021474838257,
+      "right_tcp_peak_distance_from_start_m": 0.30406335943803864,
+      "successful_response_seconds": 3853.7851977697574,
+      "result_message": "InferenceServiceError: Server returned error: 'delta_rad'"
+    }
+  }
+}

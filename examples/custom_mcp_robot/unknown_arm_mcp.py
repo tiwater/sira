@@ -13,7 +13,7 @@ import json
 import sys
 from typing import Any
 
-from trax.mcp_protocol import MCPResourceSpec, MCPServer, MCPToolSpec
+from sira.mcp_protocol import MCPResourceSpec, MCPServer, MCPToolSpec
 
 
 def build_unknown_gantry_server() -> MCPServer:

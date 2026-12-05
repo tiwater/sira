@@ -1,0 +1,59 @@
+{
+  "model": "Qwen3.5-4B",
+  "checkpoint_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "local_only": true,
+  "thinking": false,
+  "dtype": "bfloat16",
+  "greedy": true,
+  "max_new_tokens": 200,
+  "source": "simulator",
+  "official_submission": false,
+  "instance": {
+    "instance_id": 3,
+    "file_idx": 0,
+    "episode_id": 0
+  },
+  "input": "Same grid, base prompt, joint-delta interface, readbacks and 12-decision budget as paired CLI pilot. Independent reset.",
+  "valid": true,
+  "counts": {
+    "attempted": 1,
+    "completed": 0,
+    "failed": 1,
+    "invalid": 0
+  },
+  "dispatch_count": 13,
+  "scores": [
+    {
+      "step": 0,
+      "name": "PickUpOnGripper",
+      "score": 0.0
+    },
+    {
+      "step": 1,
+      "name": "Hang",
+      "score": 0.0
+    }
+  ],
+  "e2e": 0,
+  "nonzero_joint_proposals": 0,
+  "commanded_openings": [
+    1.0,
+    0.9999993172558871,
+    0.9999999099157073,
+    0.9999999099157073,
+    0.9999998252500187,
+    0.9999998252500187,
+    0.9999996559186416,
+    0.9999996559186416,
+    0.9999996559186416,
+    0.9999999945813959,
+    0.9999996559186416,
+    0.9999996559186416
+  ],
+  "seconds": {
+    "min": 3.13344111898914,
+    "max": 3.765463369898498,
+    "median": 3.516867726459168
+  },
+  "worker_sha256": "e42f6f047333345041fc840d2606f1ae8f39af47c0e09f7c4e8dd8d59981d932"
+}

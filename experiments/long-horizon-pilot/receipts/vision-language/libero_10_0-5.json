@@ -1,0 +1,114 @@
+{
+  "task": "libero_10_0",
+  "layout": 5,
+  "collection": 2,
+  "grounder": "gpt-6.2-astra/low",
+  "policy_sha256": "3d981e39034d844377cd1455800c89136c9b442f45755aa2ec74740197a4cbc0",
+  "evidence_source": "simulator",
+  "episode": "a5c8051fed254fb381b3580c580f07b0",
+  "result": {
+    "status": "stopped",
+    "reason": "The two can labels ground to overlapping locations.",
+    "release_attempts": []
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          1.0,
+          [
+            15.616,
+            145.664,
+            49.152,
+            189.184
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "tomato sauce can",
+      "proposals": [
+        [
+          1.0,
+          [
+            15.616,
+            145.92,
+            49.408,
+            189.44
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "calls": 2,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 10310.88,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.043388994236326583, -0.22303844962401265, 0.5007929390285242]}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "tomato sauce can"
+      },
+      "state": "done",
+      "latency_ms": 9533.63,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.04176980547036013, -0.22350556809410296, 0.498705769842929]}"
+    }
+  ],
+  "visual_observations": [
+    {
+      "image_sha256": "b58465dfe58b47827428177d5ec27614087c54738892cdb15c4c68148b3cbd04",
+      "label": "alphabet soup can",
+      "response": [
+        61,
+        569,
+        192,
+        739
+      ]
+    },
+    {
+      "image_sha256": "b58465dfe58b47827428177d5ec27614087c54738892cdb15c4c68148b3cbd04",
+      "label": "tomato sauce can",
+      "response": [
+        61,
+        570,
+        193,
+        740
+      ]
+    }
+  ]
+}

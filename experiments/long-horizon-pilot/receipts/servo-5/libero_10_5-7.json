@@ -1,0 +1,228 @@
+{
+  "task": "libero_10_5",
+  "layout": 7,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "9afdd9300ede105068f52ea12b953f8fda4a5727d7c8ef3c572e0962736f5e04",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "2b733adc85664386a67e253bc016556c",
+  "result": {
+    "status": "stopped",
+    "reason": "Book is not visible after the lift. Its motion is unknown.",
+    "progress": [
+      "book located"
+    ]
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 104,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "book",
+      "proposals": [
+        [
+          0.379937082529068,
+          [
+            111.49497985839844,
+            155.56304931640625,
+            129.9780731201172,
+            218.4158935546875
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "book",
+      "proposals": [],
+      "step": 104
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        -0.044474782537948065,
+        -0.01796948572918967,
+        1.17327947572964
+      ],
+      "errors_m": [
+        0.25462474459108286,
+        0.21032077891938702,
+        0.1524545445237007,
+        0.09015986088366319,
+        0.02866912462343105,
+        0.013938441989475865,
+        0.026042862680066566,
+        0.024865641784867918,
+        0.0144686449047478,
+        0.0008356783427078461
+      ]
+    },
+    {
+      "target": [
+        -0.044474782537948065,
+        -0.01796948572918967,
+        1.0165062908777904
+      ],
+      "errors_m": [
+        0.15627779767756328,
+        0.09412210461572769,
+        0.022372130945803287,
+        0.02073431990063103,
+        0.0029426300722542706
+      ]
+    },
+    {
+      "target": [
+        -0.044474782537948065,
+        -0.01796948572918967,
+        1.1065062908777905
+      ],
+      "errors_m": [
+        0.08361505045643569,
+        0.023955614425939003,
+        0.013927391030298279,
+        0.0036079352771030884
+      ]
+    }
+  ],
+  "servo_stride": 5,
+  "calls": 8,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "book"
+      },
+      "state": "done",
+      "latency_ms": 107.84,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.044474782537948065, -0.01796948572918967, 1.0165062908777904]}"
+    },
+    {
+      "step": 2,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.29846466056582394, 2.4891631250423523e-12, 1.17327947572964], \"width\": 0.07744559037938827}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 1835.36,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "2b733adc85664386a67e253bc016556c-grip-3-1796405597941577644",
+      "result_preview": "{\"xyz\": [-0.2984646605658238, 2.432393188032467e-12, 1.17327947572964], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.044474782537948065,
+          -0.01796948572918967,
+          1.17327947572964
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 6972.31,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "2b733adc85664386a67e253bc016556c-move-4-1796405599829119861",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.044474782537948065,
+          -0.01796948572918967,
+          1.0165062908777904
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 3052.21,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "2b733adc85664386a67e253bc016556c-move-5-1796405606978211073",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 6,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 1796.97,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "2b733adc85664386a67e253bc016556c-grip-6-1796405610069333596",
+      "result_preview": "{\"xyz\": [-0.033360269521436524, -0.017935358663300045, 1.0236332367613803], \"width\": 0.004021528167059715}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.044474782537948065,
+          -0.01796948572918967,
+          1.1065062908777905
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 2279.2,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "2b733adc85664386a67e253bc016556c-move-7-1796405611903248553",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "locate",
+      "arguments": {
+        "label": "book"
+      },
+      "state": "done",
+      "latency_ms": 99.66,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    }
+  ]
+}

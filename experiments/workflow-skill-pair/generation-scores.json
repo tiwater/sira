@@ -1,0 +1,201 @@
+[
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 1,
+    "input_chars": 778,
+    "response_chars": 158,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 1,
+    "input_chars": 1106,
+    "response_chars": 102,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 3,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 1,
+    "input_chars": 1869,
+    "response_chars": 141,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 1,
+    "input_chars": 1055,
+    "response_chars": 344,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 2,
+    "error": "ValueError: Incomplete or unknown outcome at slot_check"
+  },
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 2,
+    "input_chars": 778,
+    "response_chars": 158,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 2,
+    "input_chars": 1106,
+    "response_chars": 86,
+    "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 87 (char 86)"
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 2,
+    "input_chars": 1869,
+    "response_chars": 141,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 2,
+    "input_chars": 1055,
+    "response_chars": 321,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 2,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 3,
+    "input_chars": 778,
+    "response_chars": 158,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "reconcile",
+    "arm": "workflow",
+    "draw": 3,
+    "input_chars": 1106,
+    "response_chars": 102,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 3,
+    "ast": true,
+    "unit": [
+      42,
+      42
+    ],
+    "sim": [
+      74,
+      74
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 3,
+    "input_chars": 1869,
+    "response_chars": 141,
+    "python_nonblank": 2,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      9,
+      9
+    ],
+    "sim": [
+      80,
+      80
+    ],
+    "failed_scenarios": []
+  },
+  {
+    "task": "slot",
+    "arm": "workflow",
+    "draw": 3,
+    "input_chars": 1055,
+    "response_chars": 340,
+    "python_nonblank": 4,
+    "submitted_graph_entries": 2,
+    "error": "ValueError: Incomplete or unknown outcome at slot_check"
+  }
+]

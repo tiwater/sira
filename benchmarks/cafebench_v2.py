@@ -34,24 +34,24 @@ from pathlib import Path
 import time
 from typing import Any, Callable, Mapping, Sequence
 
-from trax.benchmark import percentile, wilson_ci_95
+from sira.benchmark import percentile, wilson_ci_95
 from .cafebench import _git_provenance, _write_json_atomic
-from trax.config import SceneConfig
-from trax.contracts import digest
-from trax.dev_loop import _strip_code_fence
-from trax.host_driver import SceneHostDriver
-from trax.journal import Journal
-from trax.operations import _run_driver_order, default_recorded_shadow_scenarios, run_recorded_shadow_check
-from trax.portability import check_policy_portability
+from sira.config import SceneConfig
+from sira.contracts import digest
+from sira.dev_loop import _strip_code_fence
+from sira.host_driver import SceneHostDriver
+from sira.journal import Journal
+from sira.operations import _run_driver_order, default_recorded_shadow_scenarios, run_recorded_shadow_check
+from sira.portability import check_policy_portability
 from .prior_work_bench import (
     CapXSkillLibrary,
     LLMGenerateFn,
     check_sandbox_ast_compliance,
     mcnemar_exact_p,
 )
-from trax.profiler import attribute_trial
-from trax.regression import RegressionSuite
-from trax.skills import SkillExperience, SkillExperienceStore
+from sira.profiler import attribute_trial
+from sira.regression import RegressionSuite
+from sira.skills import SkillExperience, SkillExperienceStore
 
 
 CAFEBENCH_V2_VERSION = "TRAX-CafeBench-v2.0"

@@ -39,10 +39,10 @@
 
 **SIRA** studies verifier-guided self-improvement for robot agents. Execution feedback informs revisions to a robot’s policy. Independent checks compare each candidate with the current policy before release. The Python engine separates policy execution, perception and host actuation. [System architecture](docs/architecture.md)
 
-1. **MCP-Native Multi-Embodiment Discovery & Three-Owner Separation (`src/trax/mcp_protocol.py`, `src/trax/mujoco_so101_driver.py`):** Any robot backend (e.g., LeRobot SO-101 6-DoF, tabletop manipulators, LIBERO/Robosuite, or physical robot HTTP/Stdio bridges) exposes its own native tools, JSON Schemas, cameras, and pre-motion hard safeguards (`limit_refusal`) over standard MCP JSON-RPC 2.0 (`/mcp`), while strictly preserving separation between perception owner, SIRA policy governance, and host actuation.
-2. **Unified Closed-Loop Agent Engine & Transactional Governance (`src/trax/agent_engine.py`, `src/trax/journal.py`):** Runs `MCP Discovery → Multi-Turn LLM Active Exploration (run_probe) → Modular Policy Compilation (run_policy) → AST Sandbox + SQLite Intent Journal Execution → 4-Layer Attribution & Diff Repair`. Any MCP tool marked `idempotentHint: false` or `destructiveHint: true` is automatically protected by ACID intent-before-dispatch journaling and query-first reconciliation on unknown receipts, while compiled online policies execute with **0 online LLM calls**.
-3. **Four-Zone Workspace & Git-Versioned Executable Knowledge Base (`src/trax/knowledge_base.py`):** Partitions runtime state cleanly into `workspace/knowledge/` (independent Git repo storing runtime-owned `FACTS.md` & `FORBIDDEN.md`, executed `probes/`, `policies/`, and contract-bound `skills/<embodiment>/SKILL.md + skill.py`, with isolated `session/*` branches merged `--no-ff` into `main` only after independent verification), `workspace/runtime/` (SQLite WAL ledgers), `workspace/traces/` (untruncated LLM prompt/response & MCP JSON-RPC JSONL audit logs), and `workspace/recordings/`.
-4. **Optional research console** (`ui/`, CLI `sira-ui`). The React frontend and Python HTTP adapter ship in the separate `sira-console` wheel. The core distribution is `sira-robot-agents` and its Python import remains `trax`. See [UI setup and packaging](ui/README.md).
+1. **Four-Plane Decoupled Systems Architecture (`robot-ros2` Edge $\leftrightarrow$ `Zenoh` + `EvidenceScene` $\leftrightarrow$ `SIRA` Zenoh-to-MCP Layer $\leftrightarrow$ Pure-Stdlib Governance Core):** Edge robot workstations run only the standalone `robot-ros2` repository (`robots/*_ros2`, pure ROS 2 hardware nodes owning bus I/O, local `limit_refusal` / load-trip / deadman safety interlocks, and capability manifests with zero LLM or MCP dependencies—supporting new robots requires only a PR to `robot-ros2`). Over `zenoh-bridge-ros2dds`, an independent `EvidenceScene` subscriber publishes calibrated 3D `SpatialSnapshot` states with zero state fabrication, while SIRA's optional `zenoh_mcp_driver` (`sira[zenoh]`, configured via `workspace/robots.json`) encapsulates Zenoh streams directly in-process into standard **MCP JSON-RPC 2.0**.
+2. **Transactional Online Runtime & Verifier-Guided Offline Evolution (`src/sira/agent_engine.py`, `src/sira/journal.py`):** Runs `MCP Discovery → Multi-Turn LLM Active Exploration (run_probe) → Modular Policy Compilation (run_policy) → AST Sandbox + SQLite Intent Journal Execution → 4-Layer Attribution & Subroutine Repair`. Any MCP tool marked `idempotentHint: false` or `destructiveHint: true` is automatically protected by ACID intent-before-dispatch journaling and query-first crash reconciliation (`query_command_status`), while compiled online policies execute with **0 online LLM calls**.
+3. **Four-Zone Workspace & Git-Versioned Executable Knowledge Base (`src/sira/knowledge_base.py`):** Partitions runtime state cleanly into `workspace/knowledge/` (independent Git repo storing runtime-owned `FACTS.md` & `FORBIDDEN.md`, executed `probes/`, `policies/`, and contract-bound `skills/<embodiment>/SKILL.md + skill.py`, with isolated `session/*` branches merged `--no-ff` into `main` only after independent verification), `workspace/runtime/` (SQLite WAL ledgers), `workspace/traces/` (untruncated LLM prompt/response & MCP JSON-RPC JSONL audit logs), and `workspace/recordings/`.
+4. **Optional research console** (`ui/`, CLI `sira-ui`). The React frontend and Python HTTP adapter ship in the separate `sira-console` wheel, consuming public SIRA and MCP/EvidenceScene streams (`cameras`, 3D STL `Twin`, HITL takeover, and MCP wire inspector). The core distribution is `sira-robot-agents` (`import sira`). See [UI setup and packaging](ui/README.md).
 
 <div align="center">
   <img src="docs/assets/figures/sira_architecture.svg" alt="SIRA Ownership-Separated Transactional Architecture" width="96%"/>
@@ -58,6 +58,8 @@ Our primary external comparison is RAX on previously unseen task families. The e
 
 | Benchmark Track | Evidence Source | Strongest Baseline | **SIRA (Ours)** | Key Operational Metric |
 | :--- | :---: | :---: | :---: | :--- |
+| **LADDER `SimplerEnv-Long` Full** *(54 tasks, n=1,296)* | `simulator` *(RGB-D)* | `GPT-Policy` (step VLM): `60.3%` · `PSP-Agent`: `37.1%` · `CaP-X`: `28.7%` | **`85.6% ± 2.0%` (`1,109/1,296`, #1)** | **0** online calls (`N≤3` synth., 6 dev calls), `95.0%` subgoals, **`93.8%` Lite** vs `83.3%` |
+| **Closed-Loop Deformable Towel** *(n=16 + 20-cyc shift)* | `simulator` *(RGB-D)* | Cold-start discovered `v1`: `7/16` (43.8%), `0/20` shift | **`15/16` (93.8%) · `17/20` (85.0% shift)** | **0** VLA calls, `19/19` physical chute recirculations, **0** resets, **0** dup |
 | **CafeBench v2** *(n=30 held-out)* | `simulator` + `recorded_data` | ASPIRE / CaP-X: `23/30` (76.7%, 6 LLM) | **`30/30` (100.0%, 2 LLM)** | **+23.3 pp** (`p = 0.0156`), **0** dup, **0** false act |
 | **Sim-to-Sim Stage-2** *(≤5 target trials, n=20)* | `simulator` + `recorded_data` | SimEX-Protocol: `16/20` (80.0%) | **`19/20` (95.0%)** | `15/16` target + `4/4` shadow (`p = 0.0313` vs Zero-Shot `13/20`) |
 | **CafeBench v3 Combo** *(Coffee + Oven, n=12)* | `simulator` | Sequential Stateless: `9/12` (46.7/hr, 3 dup) | **`12/12` (100.0%, 75.9/hr)** | **+62.5% throughput**, **0** dup, **0** interlock violations |
@@ -68,18 +70,20 @@ Our primary external comparison is RAX on previously unseen task families. The e
 > *Unmatched RGB-D literature reference:* RAX (`huang2026rax`, Table 6: `256×256` RGB-D + 3 goal images, Claude Opus 5.5, ≤20 episodes/task, `n=500`/suite) reports `99.2%` on LIBERO-Spatial and `100.0%` on LIBERO-Object (Robosuite N/R). Because the observation contract and compute budget differ, RAX Table 6 is cited separately from matched-contract `host_state_api` rows.
 
 <div align="center">
+  <img src="docs/assets/figures/ladder_towel_comparison.svg" alt="Official LADDER SimplerEnv-Long and Closed-Loop Deformable Towel Comparison" width="96%"/>
+  <br/><br/>
   <img src="docs/assets/figures/cafebench_sim2sim_comparison.svg" alt="CafeBench v2 and Sim-to-Sim Comparison" width="96%"/>
   <br/><br/>
   <img src="docs/assets/figures/libero_m1_comparison.svg" alt="LIBERO-Spatial and Zero-Tuning Blind LIBERO-Object Comparison" width="96%"/>
 </div>
 
-> Complete archived logs, preserved intermediate runs (including Sim2Sim Run 1 `8/20` and pre-fix Robosuite/LIBERO iterations), frozen policies, and HTML reports: [`experiments/trax-2.0-m1/README.md`](experiments/trax-2.0-m1/README.md), [`experiments/goal-v2-20261122/README.md`](experiments/goal-v2-20261122/README.md), and [`experiments/goal-v3-simex-parity/README.md`](experiments/goal-v3-simex-parity/README.md).
+> Complete archived logs, preserved intermediate runs (including Sim2Sim Run 1 `8/20` and pre-fix Robosuite/LIBERO iterations), frozen policies, and HTML reports: [`experiments/ladder-simpler-long/README.md`](experiments/ladder-simpler-long/README.md), [`experiments/deformable-towel-closed-loop/README.md`](experiments/deformable-towel-closed-loop/README.md), [`experiments/trax-2.0-m1/README.md`](experiments/trax-2.0-m1/README.md), [`experiments/goal-v2-20261122/README.md`](experiments/goal-v2-20261122/README.md), and [`experiments/goal-v3-simex-parity/README.md`](experiments/goal-v3-simex-parity/README.md).
 
 ---
 
 ## Quick Start
 
-The command-line tools are `sira` and `sira-ui`. Existing installations can use the previous `trax` and `trax-ui` commands after upgrading. Python imports (`trax`), backend plugin registrations, and saved workspaces keep their existing names.
+The command-line tools are `sira` (`import sira`) and `sira-ui` (`import sira_console`). Legacy CLI aliases `trax` and `trax-ui` remain available for existing scripts.
 
 Python 3.10+. Core runtime and tests require **zero** third-party runtime dependencies, robots, GPUs, or LLM credentials:
 
@@ -91,7 +95,7 @@ source .venv/bin/activate
 pip install -e '.[dev]'
 
 make test            # Run full unit & regression test suite
-make check-stdlib    # Verify pure-Python-stdlib invariant across core src/trax/
+make check-stdlib    # Verify pure-Python-stdlib invariant across core src/sira/
 make demo            # Run software fixture crash / lost-receipt reconciliation demo
 ```
 
@@ -124,7 +128,7 @@ sira libero-bench --help
 
 ```text
 sira/
-├── src/trax/                  # Headless pure-Python-stdlib core (agent_engine, mcp_protocol, knowledge_base,
+├── src/sira/                  # Headless pure-Python-stdlib core (agent_engine, mcp_protocol, knowledge_base,
 │                              # policy, journal, runtime, probing, repair_screener, skills — zero UI imports)
 │                              # + isolated optional adapters (mujoco_so101_driver, mujoco_cafe_driver, evidencescene_server, visual_planning)
 ├── benchmarks/                # Reproducible benchmark harnesses (cafebench_v2, sim2sim_bench, combo_bench, robosuite_bench, libero_bench)
@@ -158,4 +162,4 @@ See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), a
 
 ### EvidenceScene integration
 
-The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK owns perception and committed spatial state. SIRA owns HTTP exposure, the browser viewer, and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install the SDK in the SIRA environment and run `python -m trax.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.
+The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK (`evidencescene>=3.2.0rc4`, Apache-2.0) owns perception, pure-sensor 3D/6-DoF reconstruction, and committed spatial state (`SceneStore` / `SpatialSnapshot`). SIRA owns HTTP exposure, the browser viewer, and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install `sira-robot-agents[evidencescene]` in the SIRA environment and run `python -m sira.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.

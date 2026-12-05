@@ -1,0 +1,240 @@
+{
+  "task": "PickPlaceCounterToStove",
+  "seed": 10,
+  "split": "pretrain",
+  "evidence_source": "simulator",
+  "instruction": "Pick the marshmallow from the plate and place it in the pan.",
+  "policy_sha256": "d108e18ebd159248ebdcc81e74a6059c25b4f7403a9268c59509bce07d4b26ad",
+  "visual": {
+    "instruction": "Pick the marshmallow from the plate and place it in the pan.",
+    "image_sha256": "281184bba4fdb6c47791ca31aed4652866f9844a85e99433572beb01e60bed08",
+    "packet": {
+      "sources": [
+        {
+          "label": "marshmallow",
+          "point": [
+            159,
+            739
+          ]
+        }
+      ],
+      "destination": [
+        675,
+        581
+      ]
+    }
+  },
+  "result": {
+    "reason": "closed_jaws_after_transport",
+    "released": []
+  },
+  "error": null,
+  "success": false,
+  "steps": 224,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": []
+      },
+      "state": "done",
+      "latency_ms": 15.05,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"sources\": [{\"label\": \"marshmallow\", \"xyz\": [0.28752072017841007, 0.5911697673685964, 0.25282730070621606]}], \"destination\": [0.4785941473261773, -0.132098050195459, 0.23977540817115295]}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 4913.48,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-grip-2-1796406295017321219",
+      "result_preview": "{\"xyz\": [0.24269261956214905, -0.004266205243766308, 0.6089397072792053], \"width\": 0.07780925929546356}"
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.28752072017841007,
+          0.5911697673685964,
+          0.3928273007062161
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 24010.08,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-move-3-1796406299974340190",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.28752072017841007,
+          0.5911697673685964,
+          0.23482730070621607
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 21775.94,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-move-4-1796406324003323448",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 4755.63,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-grip-5-1796406345797810459",
+      "result_preview": "{\"xyz\": [0.29093238711357117, 0.5951294302940369, 0.24682316184043884], \"width\": 0.03468978404998779}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.28752072017841007,
+          0.5911697673685964,
+          0.3928273007062161
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 5943.5,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-move-6-1796406350573331880",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.4785941473261773,
+          -0.132098050195459,
+          0.3928273007062161
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 28561.37,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "938c7b7dcb1f4f58bc59cce832af7c2a-move-7-1796406356537485247",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.05,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.47920626401901245, -0.13149113953113556, 0.39389026165008545], \"width\": 0.0009996214648708701}"
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        0.28752072017841007,
+        0.5911697673685964,
+        0.3928273007062161
+      ],
+      "errors_m": [
+        0.6350260847874368,
+        0.564220957794781,
+        0.4869392584166648,
+        0.41556921826809884,
+        0.3553922054343952,
+        0.29663940508613046,
+        0.23489539669631943,
+        0.17233641679136655,
+        0.11257281975087438,
+        0.06131025455576383,
+        0.05537602599130294,
+        0.0475784109749094,
+        0.010497272623341044
+      ]
+    },
+    {
+      "target": [
+        0.28752072017841007,
+        0.5911697673685964,
+        0.23482730070621607
+      ],
+      "errors_m": [
+        0.1567502998685708,
+        0.12144515508393312,
+        0.06535111940188665,
+        0.01582268766546898,
+        0.015662581466134026,
+        0.014715555950930112,
+        0.014016015363829052,
+        0.013373737970459832,
+        0.012905762716526492,
+        0.012504047527199238,
+        0.012017812304283107,
+        0.011469262751621856
+      ]
+    },
+    {
+      "target": [
+        0.28752072017841007,
+        0.5911697673685964,
+        0.3928273007062161
+      ],
+      "errors_m": [
+        0.1460976624306383,
+        0.10646465130615443,
+        0.05767133929643233,
+        0.003104140243042993
+      ]
+    },
+    {
+      "target": [
+        0.4785941473261773,
+        -0.132098050195459,
+        0.3928273007062161
+      ],
+      "errors_m": [
+        0.7467165046855807,
+        0.690240446059899,
+        0.6161219502224118,
+        0.5478865866716677,
+        0.4874837880896997,
+        0.4202604347383731,
+        0.3506090786772782,
+        0.2833757309895431,
+        0.2180203387921513,
+        0.1535692983745261,
+        0.08895164230115253,
+        0.02409106888360334,
+        0.01621450163793801,
+        0.012508700610128985,
+        0.0013685442514981625
+      ]
+    }
+  ]
+}

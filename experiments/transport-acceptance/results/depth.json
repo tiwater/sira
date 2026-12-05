@@ -1,0 +1,1041 @@
+{
+  "passed": true,
+  "expected/observed": {
+    "observed_free/observed_free": 160,
+    "unknown/unknown": 160
+  },
+  "cases": [
+    {
+      "case": "3236c859e3a97a61",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 27.793,
+          "query_us": 319.659
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 23.264,
+          "query_us": 219.969
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 17.142,
+          "query_us": 185.363
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.401,
+          "query_us": 186.024
+        }
+      ]
+    },
+    {
+      "case": "54c37748f3e55977",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.091,
+          "query_us": 196.324
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 14.557,
+          "query_us": 174.182
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 17.193,
+          "query_us": 189.01
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 20.619,
+          "query_us": 219.408
+        }
+      ]
+    },
+    {
+      "case": "576cbe100fbc6f8f",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 17.062,
+          "query_us": 196.985
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.92,
+          "query_us": 182.327
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.78,
+          "query_us": 172.519
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.94,
+          "query_us": 176.797
+        }
+      ]
+    },
+    {
+      "case": "61f9023a9a87c4e1",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.822,
+          "query_us": 192.497
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.139,
+          "query_us": 178.56
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.93,
+          "query_us": 187.687
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.983,
+          "query_us": 201.704
+        }
+      ]
+    },
+    {
+      "case": "9cd48be6f19bc811",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.622,
+          "query_us": 197.246
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 14.858,
+          "query_us": 175.755
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.86,
+          "query_us": 178.38
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.351,
+          "query_us": 215.23
+        }
+      ]
+    },
+    {
+      "case": "a2a39f6169384df2",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.381,
+          "query_us": 211.192
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 17.212,
+          "query_us": 200.903
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.501,
+          "query_us": 179.252
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 20.198,
+          "query_us": 204.199
+        }
+      ]
+    },
+    {
+      "case": "f23121161fabad1f",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 18.846,
+          "query_us": 199.219
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.279,
+          "query_us": 178.671
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.27,
+          "query_us": 177.428
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.051,
+          "query_us": 182.808
+        }
+      ]
+    },
+    {
+      "case": "f5ad322ee39ed6c2",
+      "samples": [
+        {
+          "phase": "before",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 16.071,
+          "query_us": 198.248
+        },
+        {
+          "phase": "before",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.62,
+          "query_us": 179.612
+        },
+        {
+          "phase": "after",
+          "camera": "agentview",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.579,
+          "query_us": 173.581
+        },
+        {
+          "phase": "after",
+          "camera": "robot0_eye_in_hand",
+          "expected": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "observed": [
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown",
+            "observed_free",
+            "unknown"
+          ],
+          "bound": true,
+          "publish_us": 15.619,
+          "query_us": 177.728
+        }
+      ]
+    }
+  ]
+}

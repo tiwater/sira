@@ -230,16 +230,65 @@ export function useRead<T>(
 }
 
 export interface Skill {
-  skill_name: string; skill_py_path: string; skill_md_path: string; embodiment_id: string
-  status: string; evidence_source: string; verified_seeds: number[]; promotion_stage?: string
+  skill_name: string; task_id?: string; skill_py_path: string; skill_md_path: string; embodiment_id: string
+  status: string; evidence_source: string; verified_seeds?: number[]; promotion_stage?: string
   verify_detail?: string; verify_metrics?: Record<string, unknown>; mcp_tools_sha256?: string
 }
+export interface InFlightCall {
+  step: number
+  action: string
+  arguments?: Record<string, unknown>
+  state: string
+  non_idempotent?: boolean
+  read_only?: boolean
+  journal_id?: string | null
+  started_utc?: string
+  elapsed_ms?: number
+}
+export interface ActiveMcpRun {
+  kind: string
+  label: string
+  iter_index?: number | null
+  round?: number | null
+  seed?: number | null
+  started_utc?: string
+  elapsed_s?: number
+  call_count: number
+  in_flight?: InFlightCall | null
+  actions: ProbeAction[]
+  limit_refusals_count?: number
+  non_idempotent_count?: number
+}
+export interface PipelineStage {
+  id: string
+  label: string
+  status: string
+  detail?: string
+}
+export interface LiveStepEntry {
+  seq: number
+  phase: string
+  kind: string
+  badge?: string
+  status: "running" | "done" | "warning" | "failed" | string
+  title: string
+  detail?: string
+  started_utc?: string
+  duration_ms?: number | null
+  elapsed_ms?: number
+}
+export interface ProbeAction extends JournalEntry {
+  arguments?: Record<string, unknown>; telemetry?: {err?: string}; host_result?: Record<string, unknown>
+  read_only?: boolean
+}
 export interface ProbeFinding {
+  probe_sha256?: string
   round:number; llm_call_id:number; wall_s:number; ast_compliant:boolean; methods_called:string[]
   error?:string; limit_refusals?:unknown[]; return_value?:unknown
   post_probe_robot?:unknown; post_probe_objects?:unknown
 }
 export interface ExecutionSnapshot {
+  journal_entries?: ProbeAction[]; scenario_key?: string; finding?: ProbeFinding
   run_index:number; iter_index?:number | null; stage:string; label?:string; status?:string; source?:string; source_sha256?:string; methods?:string[]; git_commit?:string
 }
 export interface EvolutionLlmCall {
@@ -250,23 +299,31 @@ export interface EvolutionLlmCall {
   model?: string
   reasoning_effort?: string
   status?: string
+  stream_status?: string
   started_utc?: string
   recorded_utc?: string
   wall_s?: number
+  elapsed_s?: number
   prompt_chars?: number
   response_chars?: number
   prompt?: string
   raw_response?: string
+  reasoning_preview?: string
+  draft_preview?: string
+  images?: string[]
+  retry_attempt?: number
 }
 export interface SkillPromotion {
   stage?:string; tag?:string | null; skill_path?:string; commit?:string; verified_seeds?:number[]
 }
 export interface RevisionBaseline {
+  verify_result?: IterationExecution["verify_result"]
   iter_index:number; source_sha256:string; task_passed?:boolean; wall_s?:number; call_count?:number
   evidence_source?:string; attribution?:{layer?:string; code?:string; summary?:string}
 }
 export interface ScenarioDefinition {
   id: string; name: string; task_id: string; instruction: string; rounds: number; revision: number
+  default_seed?: number; readonly_leaderboard?: boolean
 }
 
 // Older console processes return the lowercase Codex dispatch ID as the label.
@@ -310,7 +367,14 @@ export interface ExecutionProfile {
   redundant_consecutive_calls?: unknown[]
   optimization_hints?: string[]
 }
+export interface SeedVerification {
+  task_id: string; iter_index?: number; source_sha256?: string; evidence_source?: string
+  seeds: number[]; passed_seeds: number[]; p50_s: number; p95_s: number
+  results: {seed:number; passed:boolean; wall_s:number; calls:number; detail?:string}[]
+  promotion?: SkillPromotion | null
+}
 export interface IterationExecution {
+  evidence_source?: string
   task_passed: boolean
   host_runtime_status?: string
   wall_s?: number
@@ -327,20 +391,23 @@ export interface Evolution {
   model_profile?: string
   scenarios: ScenarioDefinition[]
   engine?:string; kb_branch?:string
+  stream_seq?: number
+  live_pipeline?: PipelineStage[]
+  live_steps?: LiveStepEntry[]
+  active_probe?: {round: number; actions: ProbeAction[]; in_flight?: InFlightCall | null} | null
+  active_mcp_run?: ActiveMcpRun | null
   exploration_findings: ProbeFinding[]; executed_runs: ExecutionSnapshot[]
   llm_calls?: EvolutionLlmCall[]; pending_llm_call?: EvolutionLlmCall | null; m1_archive?: Record<string, unknown>
   phase: string; busy: boolean; busy_detail: string; stop_requested: boolean; next_step: string | null
   task_id: string; task_instruction: string; task_profiles: Record<string,string>
   task_instructions: Record<string,string>; explore_rounds: number
-  active_iter_index: number; available_skills: Skill[]; iterations: {iter_index: number; origin: string; source: string; source_sha256?:string; revision_baseline?:RevisionBaseline | null; unified_diff?: string; subroutines?: unknown; llm_meta?: {call_id?: number; wall_s?: number; prompt_chars?: number; response_chars?: number; model?: string; provider?: string} | null; promotion?: SkillPromotion | null; pareto_decision?: {accepted:boolean; reason_code?:string; detail?:string}; ast_check?: {compliant?: boolean; violations?: string[]} | null; attribution?: {layer?: string; code?: string; summary?: string} | null; journal_entries?: JournalEntry[]; execution?: IterationExecution | null}[]
+  active_iter_index: number; available_skills: Skill[]; iterations: {iter_index: number; origin: string; source: string; source_sha256?:string; seed_verification?: SeedVerification; revision_baseline?:RevisionBaseline | null; unified_diff?: string; subroutines?: unknown; llm_meta?: {call_id?: number; wall_s?: number; prompt_chars?: number; response_chars?: number; model?: string; provider?: string} | null; promotion?: SkillPromotion | null; pareto_decision?: {accepted:boolean; reason_code?:string; detail?:string}; ast_check?: {compliant?: boolean; violations?: string[]} | null; attribution?: {layer?: string; code?: string; summary?: string} | null; journal_entries?: JournalEntry[]; execution?: IterationExecution | null}[]
   event_log: {t: string; tag: string; msg: string}[]
   step_value_summary: {
     explore_rounds_done?:number; explore_mcp_calls?:number; explore_refusals_found?:number; ast_blocked_iters?:number
     first_pass_iter?:number | null; first_pass_wall_s?:number | null; first_pass_calls?:number | null
     optimized_iter?:number | null; optimized_wall_s?:number | null; optimized_speedup_pct?:number | null
-    last_multiseed?: {task_id:string; seeds:number[]; passed_seeds:number[]; p50_s:number; p95_s:number
-      results:{seed:number; passed:boolean; wall_s:number; calls:number; detail?:string}[]
-      promotion?:SkillPromotion | null} | null
+    last_multiseed?: SeedVerification | null
     last_skill_replay_error?: {skill_py_path:string; detail:string} | null
     last_skill_replay?: {skill_py_path:string; task_passed:boolean; calls:number; wall_s:number; seed:number; methods?:string[]; attribution?:{layer?:string; code?:string; summary?:string}; journal_entries?:JournalEntry[]; verify_result?:{detail:string; status?:string}}}
 }
@@ -374,6 +441,105 @@ export interface SceneObjectItem {
   height_above_table_m?: number
   grasped?: boolean
   observable_ambiguous?: boolean
+  reachable_in_workspace?: boolean
+  radial_dist_m?: number
+}
+
+export interface EnvironmentInterferenceEvent {
+  kind: string
+  object_id?: string
+  zone_id?: string
+  drop_mode?: string
+  mode?: string
+  shift_xy_m?: number[]
+  world_m?: number[]
+}
+
+export interface EnvironmentInterferenceState {
+  configured?: Record<string, unknown>
+  sensor_noise_active?: boolean
+  domain_randomization_active?: boolean
+  armed_bump_on_approach?: boolean
+  armed_slip_on_transit?: string | null
+  camera_occlusion_active?: boolean
+  camera_occlusion_reason?: string | null
+  events?: EnvironmentInterferenceEvent[]
+}
+
+export interface HitlRescanSummary {
+  rescanned_at_utc?: string
+  step_seq?: number
+  observability_status?: string
+  objects_moved?: { object_id: string; shift_mm: number; world_m?: number[] }[]
+  occupied_zones?: Record<string, string[]>
+}
+
+export interface HostOperatorAction {
+  action_id: string
+  label: string
+  target_kind: "none" | "object" | "zone" | string
+  target_id?: string | null
+  enabled: boolean
+  blocked_reason?: string | null
+  variant?: "primary" | "secondary" | "ghost" | string
+  dispatch: {
+    endpoint: string
+    payload: Record<string, unknown>
+  }
+}
+
+export interface DeducedOperationStep {
+  step_index: number
+  op_id: string
+  op: string
+  actor: "robot" | "human" | "perception" | "governance" | string
+  target_id?: string | null
+  label: string
+  short_label: string
+  effect_summary: string
+  params: Record<string, unknown>
+}
+
+export interface DeducedPrecondition {
+  fact: string
+  satisfied: boolean
+  resolved_by_step?: number | null
+}
+
+export interface DeducedPlan {
+  op_id: string
+  goal: string
+  status: "executable" | "already_satisfied" | "blocked"
+  execution_mode: "atomic_chain" | "step_gated" | "none"
+  button_label?: string | null
+  summary: string
+  preconditions: DeducedPrecondition[]
+  steps: DeducedOperationStep[]
+  effect_summary: string
+}
+
+export interface DeducedImmediateOperation {
+  op_id: string
+  actor: string
+  button_label: string
+  effect_summary: string
+  steps: DeducedOperationStep[]
+}
+
+export interface DeducedOperationsBundle {
+  state_facts: {
+    control_owner: string
+    holding?: string | null
+    pending_unknown: string[]
+    rescan_required: boolean
+    observability_ok: boolean
+    reachable_objects: string[]
+    unreachable_objects: string[]
+    obstructed_zones: Record<string, string[]>
+  }
+  focus?: { kind: "object" | "zone" | string; id: string } | null
+  focused_plan?: DeducedPlan | null
+  immediate_operations: DeducedImmediateOperation[]
 }
 
 export interface HitlProposal {
@@ -382,6 +548,28 @@ export interface HitlProposal {
   tool: string
   arguments: Record<string, unknown>
   inferred_target_id?: string | null
+  inferred_zone_id?: string | null
+}
+
+export interface HitlClarificationCandidate {
+  id: string
+  kind: "object" | "zone" | "option"
+  world_m?: number[] | null
+  appearance?: string | null
+  observable_ambiguous?: boolean
+}
+
+export interface HitlPendingClarification {
+  request_id: string
+  candidate_revision?: number
+  reason: string
+  question: string
+  required_kind: string
+  options: string[]
+  candidate_details?: HitlClarificationCandidate[]
+  scene_step_seq?: number | null
+  pause_origin?: string
+  authoritative_scene_state: false
 }
 
 export interface HitlCorrectionRecord {
@@ -394,7 +582,7 @@ export interface HitlCorrectionRecord {
   expected_target_id?: string | null
   policy_id: string
   policy_sha256: string
-  disposition: "skill_defect" | "order_override" | "clarification_needed"
+  disposition: "skill_defect" | "robot_recovery_defect" | "order_override" | "clarification_needed"
   regression_case_id?: string | null
   resolved: boolean
   resolved_by_sha256?: string | null
@@ -402,18 +590,21 @@ export interface HitlCorrectionRecord {
     active_subroutine?: string
     proposed_call?: HitlProposal | null
     scene_before?: { objects?: SceneObjectItem[] }
+    interference_events?: EnvironmentInterferenceEvent[]
   }
   intervention?: {
     mode?: string
     selected_target_id?: string | null
+    selected_zone_id?: string | null
     verified_hold?: boolean
+    verified_placement?: boolean
     grasped_object_id?: string | null
     operator_note?: string
   }
   post_intervention?: {
     resumption_mode?: string
     job_passed?: boolean
-    verify_result?: { passed?: boolean; detail?: string }
+    verify_result?: { passed?: boolean; detail?: string; status?: string }
   }
   clarification_request?: { question?: string; options?: string[] } | null
   verification_summary?: {
@@ -423,7 +614,18 @@ export interface HitlCorrectionRecord {
   } | null
 }
 
+export function executionReservesHost(state?: ExecutionHitlState) {
+  if (!state) return false
+  if (state.pending_order) return true
+  if (state.can_start_or_reset !== undefined) return !state.can_start_or_reset
+  return Boolean(state.rescan_required) || [
+    "running_policy", "resuming_policy", "resetting_task", "awaiting_host_takeover", "handback_reconciling",
+    "operator_control", "awaiting_clarification", "takeover_unconfirmed", "interrupted_restart",
+  ].includes(state.state)
+}
 export interface ExecutionHitlState {
+  pending_order?: { shift_id: string; order_id: string; command_id: string } | null
+  can_start_or_reset?: boolean
   state: string
   job_id?: string | null
   embodiment_id: string
@@ -433,9 +635,22 @@ export interface ExecutionHitlState {
   seed: number
   policy_id: string
   policy_sha256: string
+  policy_resumption_capabilities?: {
+    has_resume_policy?: boolean
+    reads_hitl_resume?: boolean
+    reads_operator_clarification?: boolean
+    stateful_reentry_safe?: boolean
+  }
+  available_actions?: HostOperatorAction[]
+  deduced_operations?: DeducedOperationsBundle | null
   human_interventions: number
+  clarification_resolutions?: number
+  rescan_required?: boolean
+  last_rescan_summary?: HitlRescanSummary | null
+  environment_interference?: EnvironmentInterferenceState | null
   takeover_id?: string | null
   host_authority?: {
+    takeover_id?: string | null
     control_owner?: string
     stopped?: boolean
     step_seq?: number
@@ -445,27 +660,37 @@ export interface ExecutionHitlState {
     detail?: string
   }
   pending_proposal?: HitlProposal | null
+  pending_clarification?: HitlPendingClarification | null
   selected_target?: { object_id: string; world_m?: number[]; step_seq?: number } | null
+  selected_zone?: { zone_id: string; world_m?: number[]; step_seq?: number } | null
   intervention_mode?: string | null
   verified_hold: boolean
+  verified_placement?: boolean
   grasped_object_id?: string | null
-  live_trace: { step: number; action: string; state: string; latency_ms?: number; result_preview?: string }[]
+  placed_zone_id?: string | null
+  in_flight_call?: InFlightCall | null
+  live_trace: { step: number; action: string; state: string; arguments?: Record<string, unknown>; latency_ms?: number; result_preview?: string }[]
   journal_entries: JournalEntry[]
   last_error?: string | null
   last_result?: {
+    job_id?: string; policy_sha256?: string; task_id?: string
     status?: string
     task_passed?: boolean
     task_passed_unassisted?: boolean
     human_interventions?: number
+    clarification_resolutions?: number
+    resumption_mode?: string
     wall_s?: number
     correction_id?: string | null
     disposition?: string | null
-    verify_result?: { passed?: boolean; detail?: string }
+    verify_result?: { passed?: boolean; detail?: string; status?: string }
   } | null
   corrections: HitlCorrectionRecord[]
   unresolved_skill_defects: number
   scene_objects: SceneObjectItem[]
   scene_zones: Record<string, number[]>
+  scene_observability_status?: string
+  scene_occupied_zones?: Record<string, string[]>
   robot_state?: { ee_pos_m?: number[]; gripper_open_ratio?: number; grasped_object_id?: string | null }
   executable_policies: { id: string; label: string; kind: string; task_id?: string }[]
   task_profiles: Record<string, string>
@@ -473,6 +698,7 @@ export interface ExecutionHitlState {
   compiler_busy: boolean
   compiler_busy_detail: string
   last_hitl_compile_report?: {
+    detail?: string
     ok: boolean
     correction_id: string
     resolved: boolean

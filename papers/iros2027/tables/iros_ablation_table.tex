@@ -1,0 +1,26 @@
+% Auto-generated from experiments/iros-ablation-attribution/ablation_attribution_report.json (sha256:e71dd4cca50f)
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Component Ablation / Suite & Pass Rate & Multi-Seed / Key Metric & Safety Violations & Fail (P/C/D/Pol) & $p$ vs.\ Full \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{A.\ Noisy/DR MuJoCo Workstation + Recorded Shadow ($n{=}84$/arm; Subprocess Restart Matrix: 45/45 complete, 24/24 fail-closed)}} \\
+\textbf{Full SIRA} & \textbf{77/84 (91.7\%)} & \textbf{91.2$\pm$3.4\%} & \textbf{0 dup, 4/4 shd} & 0/2/0/5 & ref. \\
+$-$ Verifier \& Shadow Gate & 61/84 (72.6\%) & 73.8$\pm$5.2\% & 0 dup, \textbf{2/4 shd} & 0/0/0/23 & $0.0025$ \\
+$-$ SQLite Intent Journal & 58/84 (69.0\%) & 67.5$\pm$5.2\% & 0 dup (abort) & 0/0/0/26 & $<0.0001$ \\
+$-$ Sim Calibration & 45/84 (53.6\%) & 51.2$\pm$2.8\% & 0 dup, 4/4 shd & 0/0/0/39 & $<0.0001$ \\
+$-$ Query-First Reconcile & 44/84 (52.4\%) & 50.0$\pm$4.4\% & \textbf{34 dup brews} & 0/0/0/40 & $<0.0001$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{B.\ Shared-Arm Multi-Appliance Concurrency ($n{=}60$/arm) \& Zero-Intervention HITL Distillation ($n{=}20$/arm, SO-101)}} \\
+\textbf{Full SIRA Combo (Pipe+Jrn)} & \textbf{60/60 (100\%)} & \textbf{75.5$\pm$2.8/hr} & \textbf{0 dup, 0 locks} & 0/0/0/0 & ref. \\
+$-$ Async Pipelining (Seq+Jrn) & 60/60 (100\%) & 46.4$\pm$1.4/hr & 0 dup, 0 locks & 0/0/0/0 & 1.0000 \\
+$-$ SQLite Journal (Pipe Stateless) & 43/60 (71.7\%) & 71.7$\pm$4.6\% & \textbf{17 dup, 34 locks} & 0/0/0/17 & $<0.0001$ \\
+\textbf{Full SIRA HITL (0-Intv.\ Gate)} & \textbf{20/20 (100\%)} & err 9.0\,mm & 0 interventions & 0/0/0/0 & ref. \\
+$-$ Zero-Intervention Filter & 4/20 (20.0\%) & err 148.5\,mm & keeps flawed v1 & 0/16/0/0 & $<0.0001$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{C.\ Manipulation Probing / AST Subroutine Ablation \& Residual Failure Attribution (Robosuite $n{=}80$, Blind LIBERO $n{=}100$)}} \\
+\textbf{Full SIRA Robosuite v4} & \textbf{72/80 (90.0\%)} & Nut 17/20, Door 15/20 & 0 eval LLM & 0/5/0/3 & ref. \\
+$-$ AST Subroutine \& Escape (v3) & 64/80 (80.0\%) & Nut 4/20, Door 20/20 & 0 eval LLM & --- & --- \\
+$-$ ActiveProbe \& Screener & 41/80 (51.2\%) & Nut 1/20, Door 0/20 & 0 eval LLM & 0/30/0/9 & $<0.0001$ \\
+Blind LIBERO-Object Residual & 88/100 (88.0\%) & 0 collapsed tasks & 4 grasp, 8 place & 0/12/0/0 & --- \\
+\bottomrule
+\end{tabular}

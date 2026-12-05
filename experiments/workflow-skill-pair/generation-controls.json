@@ -1,0 +1,60 @@
+[
+  {
+    "task": "reconcile",
+    "arm": "python",
+    "draw": 0,
+    "input_chars": 0,
+    "response_chars": 13,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      24,
+      42
+    ],
+    "sim": [
+      58,
+      74
+    ],
+    "failed_scenarios": [
+      "v2_t2_08_pure_timeout",
+      "v2_t2_09_contradictory_nominal",
+      "v2_t2_10_contradictory_slip",
+      "v2_t4_01_slip_27mm_timeout",
+      "v2_t4_02_slip_30mm_shift",
+      "v2_t4_03_slip_35mm_green",
+      "v2_t4_04_slip_44mm_slot2",
+      "v2_t4_05_busy_slip_timeout",
+      "new-0-combined",
+      "new-1-combined",
+      "new-2-combined",
+      "new-3-combined",
+      "new-4-combined",
+      "new-5-combined",
+      "new-6-combined",
+      "new-7-combined"
+    ]
+  },
+  {
+    "task": "slot",
+    "arm": "python",
+    "draw": 0,
+    "input_chars": 0,
+    "response_chars": 13,
+    "python_nonblank": 0,
+    "submitted_graph_entries": 0,
+    "ast": true,
+    "unit": [
+      7,
+      9
+    ],
+    "sim": [
+      78,
+      80
+    ],
+    "failed_scenarios": [
+      "slot-A043-1",
+      "slot-A043-3"
+    ]
+  }
+]

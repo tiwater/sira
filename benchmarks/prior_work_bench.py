@@ -36,16 +36,16 @@ from pathlib import Path
 import time
 from typing import Any, Callable, Mapping, Sequence
 
-from trax.backends import invoke_backend
-from trax.benchmark import BenchmarkScenario, percentile, wilson_ci_95
+from sira.backends import invoke_backend
+from sira.benchmark import BenchmarkScenario, percentile, wilson_ci_95
 from .cafebench import _git_provenance, _write_json_atomic, cafebench_v1_scenarios
-from trax.contracts import digest
-from trax.dev_loop import _strip_code_fence, validate_host_policy_syntax
-from trax.host_driver import SceneHostDriver
-from trax.journal import Journal
-from trax.portability import check_policy_portability
-from trax.profiler import aggregate_trial_profiles, attribute_trial
-from trax.regression import RegressionSuite
+from sira.contracts import digest
+from sira.dev_loop import _strip_code_fence, validate_host_policy_syntax
+from sira.host_driver import SceneHostDriver
+from sira.journal import Journal
+from sira.portability import check_policy_portability
+from sira.profiler import aggregate_trial_profiles, attribute_trial
+from sira.regression import RegressionSuite
 
 
 PRIOR_WORK_BENCH_VERSION = "TRAX-CafeBench-PriorWork-v1.1"

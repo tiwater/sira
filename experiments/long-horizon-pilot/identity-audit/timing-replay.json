@@ -1,0 +1,242 @@
+[
+  {
+    "task": "libero_object_2",
+    "layout": 24,
+    "prefix_reproduced": true,
+    "prefix_ticks": 126,
+    "prefix_score": 0.0,
+    "samples": [
+      {
+        "tick": 131,
+        "depth_pixels_changed_2mm": 436
+      },
+      {
+        "tick": 136,
+        "depth_pixels_changed_2mm": 25
+      },
+      {
+        "tick": 141,
+        "depth_pixels_changed_2mm": 31
+      },
+      {
+        "tick": 146,
+        "depth_pixels_changed_2mm": 4
+      },
+      {
+        "tick": 151,
+        "depth_pixels_changed_2mm": 6
+      },
+      {
+        "tick": 156,
+        "depth_pixels_changed_2mm": 5
+      },
+      {
+        "tick": 161,
+        "depth_pixels_changed_2mm": 2
+      },
+      {
+        "tick": 166,
+        "depth_pixels_changed_2mm": 1
+      }
+    ],
+    "observed_outcome": {
+      "complete": false,
+      "end_reason": null,
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 166,
+      "native_reference_step_limit": 280,
+      "native_score": 0.0,
+      "native_success": null,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "incomplete",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": false
+    }
+  },
+  {
+    "task": "libero_object_2",
+    "layout": 25,
+    "prefix_reproduced": true,
+    "prefix_ticks": 126,
+    "prefix_score": 0.0,
+    "samples": [
+      {
+        "tick": 127,
+        "depth_pixels_changed_2mm": 391
+      }
+    ],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 127,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_3",
+    "layout": 24,
+    "prefix_reproduced": true,
+    "prefix_ticks": 135,
+    "prefix_score": 1.0,
+    "samples": [],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 135,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_3",
+    "layout": 25,
+    "prefix_reproduced": true,
+    "prefix_ticks": 143,
+    "prefix_score": 1.0,
+    "samples": [],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 143,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_8",
+    "layout": 24,
+    "prefix_reproduced": true,
+    "prefix_ticks": 236,
+    "prefix_score": 1.0,
+    "samples": [],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 236,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_8",
+    "layout": 25,
+    "prefix_reproduced": true,
+    "prefix_ticks": 235,
+    "prefix_score": 1.0,
+    "samples": [],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 235,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_9",
+    "layout": 24,
+    "prefix_reproduced": true,
+    "prefix_ticks": 111,
+    "prefix_score": 0.0,
+    "samples": [
+      {
+        "tick": 112,
+        "depth_pixels_changed_2mm": 674
+      }
+    ],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 112,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  },
+  {
+    "task": "libero_object_9",
+    "layout": 25,
+    "prefix_reproduced": true,
+    "prefix_ticks": 111,
+    "prefix_score": 0.0,
+    "samples": [
+      {
+        "tick": 112,
+        "depth_pixels_changed_2mm": 763
+      }
+    ],
+    "observed_outcome": {
+      "complete": true,
+      "end_reason": "task_complete",
+      "episode_step_limit": 280,
+      "invalid_reason": null,
+      "native_control_steps": 112,
+      "native_reference_step_limit": 280,
+      "native_score": 1.0,
+      "native_success": true,
+      "reason": "end_of_timing_diagnostic",
+      "score_source": "libero_success",
+      "status": "native_completed",
+      "step_limit_enforced": true,
+      "valid_for_score": true,
+      "valid_for_success_rate": true
+    }
+  }
+]

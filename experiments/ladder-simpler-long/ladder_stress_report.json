@@ -1,0 +1,5574 @@
+{
+  "benchmark_version": "TRAX-LADDER-SimplerEnvLong-v1.2",
+  "blind_generalization_evaluation": {
+    "episode_ids": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "open_loop_point_and_place": {
+      "accuracy": 0.0417,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.4298,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 2567.6,
+      "p95_ms": 7546.5,
+      "passed": 2,
+      "per_task": {
+        "all10_towel": {
+          "category": "blind_soft_receptacle_10",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 781,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 4,
+              "subgoals_total": 10,
+              "wall_ms": 6842.24
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 19,
+              "passed": false,
+              "steps_used": 689,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 4,
+              "subgoals_total": 10,
+              "wall_ms": 6276.2
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 766,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 4,
+              "subgoals_total": 10,
+              "wall_ms": 7594.83
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 19,
+              "passed": false,
+              "steps_used": 703,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 7546.51
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 765,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 6,
+              "subgoals_total": 10,
+              "wall_ms": 7093.5
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 768,
+              "subgoal_rate": 0.3,
+              "subgoals_done": 3,
+              "subgoals_total": 10,
+              "wall_ms": 7178.29
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 755,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 6,
+              "subgoals_total": 10,
+              "wall_ms": 7134.14
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 23,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 771,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 6,
+              "subgoals_total": 10,
+              "wall_ms": 7884.52
+            }
+          ],
+          "mean_steps_used": 749.8,
+          "mean_subgoal_rate": 0.5,
+          "p50_ms": 7134.1,
+          "p95_ms": 7884.5,
+          "passed": 0,
+          "subgoals": 10,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "all6_towel": {
+          "category": "blind_soft_receptacle_6",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 468,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 4,
+              "subgoals_total": 6,
+              "wall_ms": 3822.71
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 470,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 4,
+              "subgoals_total": 6,
+              "wall_ms": 4017.8
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 455,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 2,
+              "subgoals_total": 6,
+              "wall_ms": 3798.69
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 439,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 3782.47
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 439,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 4,
+              "subgoals_total": 6,
+              "wall_ms": 3953.26
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 468,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3748.23
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 442,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 3827.59
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 23,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 444,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 2,
+              "subgoals_total": 6,
+              "wall_ms": 3503.96
+            }
+          ],
+          "mean_steps_used": 453.1,
+          "mean_subgoal_rate": 0.5208,
+          "p50_ms": 3798.7,
+          "p95_ms": 4017.8,
+          "passed": 0,
+          "subgoals": 6,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "move_plate_to_towel_4": {
+          "category": "blind_receptacle_transfer",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 1854.2
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 274,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2268.63
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 303,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2456.79
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 296,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2390.73
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 225,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 1954.95
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 1875.19
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 297,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2550.86
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 23,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 309,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2567.63
+            }
+          ],
+          "mean_steps_used": 268.8,
+          "mean_subgoal_rate": 0.6562,
+          "p50_ms": 2268.6,
+          "p95_ms": 2567.6,
+          "passed": 1,
+          "subgoals": 4,
+          "success_rate": 0.125,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "ordered_plate_3": {
+          "category": "blind_strict_ordering",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 221,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1695.83
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 220,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1694.73
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 220,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1638.22
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 231,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1785.41
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 220,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1922.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 222,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1680.78
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 226,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1710.17
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 7,
+              "passed": true,
+              "steps_used": 198,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1585.81
+            }
+          ],
+          "mean_steps_used": 219.8,
+          "mean_subgoal_rate": 0.625,
+          "p50_ms": 1694.7,
+          "p95_ms": 1922.9,
+          "passed": 1,
+          "subgoals": 3,
+          "success_rate": 0.125,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "shuttle7": {
+          "category": "blind_multi_object_shuttle",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 530,
+              "subgoal_rate": 0.1429,
+              "subgoals_done": 1,
+              "subgoals_total": 7,
+              "wall_ms": 3726.77
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 523,
+              "subgoal_rate": 0.1429,
+              "subgoals_done": 1,
+              "subgoals_total": 7,
+              "wall_ms": 3801.66
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 534,
+              "subgoal_rate": 0.1429,
+              "subgoals_done": 1,
+              "subgoals_total": 7,
+              "wall_ms": 3802.71
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 518,
+              "subgoal_rate": 0.1429,
+              "subgoals_done": 1,
+              "subgoals_total": 7,
+              "wall_ms": 3729.98
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 534,
+              "subgoal_rate": 0.2857,
+              "subgoals_done": 2,
+              "subgoals_total": 7,
+              "wall_ms": 3820.01
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 538,
+              "subgoal_rate": 0.2857,
+              "subgoals_done": 2,
+              "subgoals_total": 7,
+              "wall_ms": 3841.76
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 528,
+              "subgoal_rate": 0.1429,
+              "subgoals_done": 1,
+              "subgoals_total": 7,
+              "wall_ms": 3872.76
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 23,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 537,
+              "subgoal_rate": 0.4286,
+              "subgoals_done": 3,
+              "subgoals_total": 7,
+              "wall_ms": 3897.82
+            }
+          ],
+          "mean_steps_used": 530.2,
+          "mean_subgoal_rate": 0.2143,
+          "p50_ms": 3802.7,
+          "p95_ms": 3897.8,
+          "passed": 0,
+          "subgoals": 7,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "spoons4": {
+          "category": "blind_identical_instances",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 297,
+              "subgoal_rate": 0.25,
+              "subgoals_done": 1,
+              "subgoals_total": 4,
+              "wall_ms": 2377.39
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 307,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2199.52
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 303,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2289.19
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 307,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2459.18
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 298,
+              "subgoal_rate": 0.25,
+              "subgoals_done": 1,
+              "subgoals_total": 4,
+              "wall_ms": 2355.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 296,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2467.19
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 294,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2305.28
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 23,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 303,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 2151.41
+            }
+          ],
+          "mean_steps_used": 300.6,
+          "mean_subgoal_rate": 0.0625,
+          "p50_ms": 2305.3,
+          "p95_ms": 2467.2,
+          "passed": 0,
+          "subgoals": 4,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "total": 48,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.0115,
+        0.1398
+      ]
+    },
+    "tasks": [
+      "all6_towel",
+      "all10_towel",
+      "move_plate_to_towel_4",
+      "ordered_plate_3",
+      "spoons4",
+      "shuttle7"
+    ],
+    "v1_initial_discovered": {
+      "accuracy": 0.5833,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.8904,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 3206.0,
+      "p95_ms": 10343.3,
+      "passed": 28,
+      "per_task": {
+        "all10_towel": {
+          "category": "blind_soft_receptacle_10",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 30,
+              "passed": false,
+              "steps_used": 715,
+              "subgoal_rate": 0.9,
+              "subgoals_done": 9,
+              "subgoals_total": 10,
+              "wall_ms": 7492.5
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 39,
+              "passed": true,
+              "steps_used": 902,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 10343.3
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 760,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8531.89
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 39,
+              "passed": false,
+              "steps_used": 976,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 10348.32
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 45,
+              "passed": false,
+              "steps_used": 1000,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 10945.47
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 30,
+              "passed": false,
+              "steps_used": 694,
+              "subgoal_rate": 0.9,
+              "subgoals_done": 9,
+              "subgoals_total": 10,
+              "wall_ms": 7669.24
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 37,
+              "passed": true,
+              "steps_used": 803,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9129.62
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 37,
+              "passed": true,
+              "steps_used": 803,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9436.09
+            }
+          ],
+          "mean_steps_used": 831.6,
+          "mean_subgoal_rate": 0.9125,
+          "p50_ms": 9129.6,
+          "p95_ms": 10945.5,
+          "passed": 4,
+          "subgoals": 10,
+          "success_rate": 0.5,
+          "total": 8,
+          "wilson_95_ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "all6_towel": {
+          "category": "blind_soft_receptacle_6",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 485,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 4807.48
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 31,
+              "passed": false,
+              "steps_used": 600,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 6111.98
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 461,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 4596.66
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 500,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5191.28
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 24,
+              "passed": false,
+              "steps_used": 547,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 5407.82
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 482,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 4884.84
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 417,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4427.81
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 430,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4302.42
+            }
+          ],
+          "mean_steps_used": 490.2,
+          "mean_subgoal_rate": 0.8541,
+          "p50_ms": 4807.5,
+          "p95_ms": 6112.0,
+          "passed": 3,
+          "subgoals": 6,
+          "success_rate": 0.375,
+          "total": 8,
+          "wilson_95_ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "move_plate_to_towel_4": {
+          "category": "blind_receptacle_transfer",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 241,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2373.56
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 289,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2996.53
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 325,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3205.99
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 285,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2824.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 240,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2412.2
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 239,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2526.52
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 315,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3106.21
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 291,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2917.86
+            }
+          ],
+          "mean_steps_used": 278.1,
+          "mean_subgoal_rate": 0.8438,
+          "p50_ms": 2824.9,
+          "p95_ms": 3206.0,
+          "passed": 3,
+          "subgoals": 4,
+          "success_rate": 0.375,
+          "total": 8,
+          "wilson_95_ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "ordered_plate_3": {
+          "category": "blind_strict_ordering",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 16,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 205,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2012.32
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 199,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1955.49
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 204,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2069.54
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2157.58
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 200,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1973.45
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 205,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2037.9
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2011.44
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 209,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2088.02
+            }
+          ],
+          "mean_steps_used": 204.5,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 2012.3,
+          "p95_ms": 2157.6,
+          "passed": 8,
+          "subgoals": 3,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "shuttle7": {
+          "category": "blind_multi_object_shuttle",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 25,
+              "passed": false,
+              "steps_used": 516,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 4967.01
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 511,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4960.16
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 520,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4968.99
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 390,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 3882.21
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 515,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 5089.04
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 384,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 3695.86
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 389,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 4077.16
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 524,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4955.3
+            }
+          ],
+          "mean_steps_used": 468.6,
+          "mean_subgoal_rate": 0.8571,
+          "p50_ms": 4955.3,
+          "p95_ms": 5089.0,
+          "passed": 4,
+          "subgoals": 7,
+          "success_rate": 0.5,
+          "total": 8,
+          "wilson_95_ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "spoons4": {
+          "category": "blind_identical_instances",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 16,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 282,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2831.78
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 314,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3106.74
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 283,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2937.52
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 315,
+              "subgoal_rate": 0.25,
+              "subgoals_done": 1,
+              "subgoals_total": 4,
+              "wall_ms": 3185.72
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 277,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2889.74
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 283,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2852.6
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 275,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2958.94
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 289,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2808.99
+            }
+          ],
+          "mean_steps_used": 289.8,
+          "mean_subgoal_rate": 0.875,
+          "p50_ms": 2889.7,
+          "p95_ms": 3185.7,
+          "passed": 6,
+          "subgoals": 4,
+          "success_rate": 0.75,
+          "total": 8,
+          "wilson_95_ci": [
+            0.4093,
+            0.9285
+          ]
+        }
+      },
+      "total": 48,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.4428,
+        0.7115
+      ]
+    },
+    "v_final_evolved": {
+      "accuracy": 0.7083,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.9154,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 3203.9,
+      "p95_ms": 10000.8,
+      "passed": 34,
+      "per_task": {
+        "all10_towel": {
+          "category": "blind_soft_receptacle_10",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 16,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 757,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8853.92
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 749,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8721.9
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 754,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8937.2
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 42,
+              "passed": false,
+              "steps_used": 978,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 10714.35
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 37,
+              "passed": false,
+              "steps_used": 854,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 10000.8
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 37,
+              "passed": true,
+              "steps_used": 786,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9309.36
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 747,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 10083.68
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 750,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8656.62
+            }
+          ],
+          "mean_steps_used": 796.9,
+          "mean_subgoal_rate": 0.9375,
+          "p50_ms": 8937.2,
+          "p95_ms": 10714.4,
+          "passed": 6,
+          "subgoals": 10,
+          "success_rate": 0.75,
+          "total": 8,
+          "wilson_95_ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "all6_towel": {
+          "category": "blind_soft_receptacle_6",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 26,
+              "passed": false,
+              "steps_used": 586,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 6135.34
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 452,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4530.97
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 444,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4558.85
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 428,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4462.71
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 438,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4501.98
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 446,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4744.62
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 421,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4769.59
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 429,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4325.77
+            }
+          ],
+          "mean_steps_used": 455.5,
+          "mean_subgoal_rate": 0.9792,
+          "p50_ms": 4531.0,
+          "p95_ms": 6135.3,
+          "passed": 7,
+          "subgoals": 6,
+          "success_rate": 0.875,
+          "total": 8,
+          "wilson_95_ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "move_plate_to_towel_4": {
+          "category": "blind_receptacle_transfer",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 241,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2387.65
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 289,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2970.09
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 18,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 325,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3203.94
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 285,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2832.69
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 20,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 240,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2393.28
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 239,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2506.64
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 315,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3104.15
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 291,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2935.75
+            }
+          ],
+          "mean_steps_used": 278.1,
+          "mean_subgoal_rate": 0.8438,
+          "p50_ms": 2832.7,
+          "p95_ms": 3203.9,
+          "passed": 3,
+          "subgoals": 4,
+          "success_rate": 0.375,
+          "total": 8,
+          "wilson_95_ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "ordered_plate_3": {
+          "category": "blind_strict_ordering",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 16,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 205,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2007.07
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 199,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1951.5
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 204,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1996.12
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 19,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2049.56
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 200,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2102.09
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 205,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1997.55
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1981.49
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 209,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2077.58
+            }
+          ],
+          "mean_steps_used": 204.5,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 1997.5,
+          "p95_ms": 2102.1,
+          "passed": 8,
+          "subgoals": 3,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "shuttle7": {
+          "category": "blind_multi_object_shuttle",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 16,
+              "mcp_calls": 25,
+              "passed": false,
+              "steps_used": 516,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 4979.16
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 17,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 511,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4961.35
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 520,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4974.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 390,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 3907.97
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 515,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 5097.56
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 21,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 384,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 3735.39
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 22,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 389,
+              "subgoal_rate": 0.7143,
+              "subgoals_done": 5,
+              "subgoals_total": 7,
+              "wall_ms": 3978.35
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 524,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 7,
+              "subgoals_total": 7,
+              "wall_ms": 4983.6
+            }
+          ],
+          "mean_steps_used": 468.6,
+          "mean_subgoal_rate": 0.8571,
+          "p50_ms": 4961.4,
+          "p95_ms": 5097.6,
+          "passed": 4,
+          "subgoals": 7,
+          "success_rate": 0.5,
+          "total": 8,
+          "wilson_95_ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "spoons4": {
+          "category": "blind_identical_instances",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 16,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 282,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2804.25
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 17,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 314,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3061.58
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 18,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 283,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2966.01
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 19,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 315,
+              "subgoal_rate": 0.25,
+              "subgoals_done": 1,
+              "subgoals_total": 4,
+              "wall_ms": 3191.09
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 20,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 277,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2902.42
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 21,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 283,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2858.91
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 22,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 275,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2961.43
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 23,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 289,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2822.85
+            }
+          ],
+          "mean_steps_used": 289.8,
+          "mean_subgoal_rate": 0.875,
+          "p50_ms": 2902.4,
+          "p95_ms": 3191.1,
+          "passed": 6,
+          "subgoals": 4,
+          "success_rate": 0.75,
+          "total": 8,
+          "wilson_95_ci": [
+            0.4093,
+            0.9285
+          ]
+        }
+      },
+      "total": 48,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.5682,
+        0.8176
+      ]
+    }
+  },
+  "capability_contract": {
+    "arm_limits": {
+      "gripper_steps": 12,
+      "max_step_m": 0.04,
+      "settle_steps": 8,
+      "steps_per_subgoal_budget": 100,
+      "tool_offset_m": 0.016,
+      "workspace_max_m": [
+        0.55,
+        0.35,
+        0.4
+      ],
+      "workspace_min_m": [
+        -0.35,
+        -0.35,
+        0.0
+      ]
+    },
+    "contract_id": "trax.ladder.simplerenv_long.widowx.v1",
+    "evidence_source": "simulator",
+    "execution_authority": "LadderSimplerWidowX250SHost",
+    "hardware_approval": false,
+    "observation_contract": "calibrated_rgbd_agent_track",
+    "perception_owner": "EvidenceSceneRuntime_v3.1+CalibratedRGBDTabletop3D",
+    "policy_governance": "TraxAgentEngine+GovernedMCPProxy",
+    "privileged_simulator_state_exposed": false,
+    "tools": {
+      "observe_workcell_rgbd": {
+        "idempotent": true,
+        "read_only": true
+      },
+      "pick_object_3d": {
+        "grasp_mode": "top_down_yaw_pinch",
+        "idempotent": true,
+        "read_only": false
+      },
+      "place_on_receptacle_3d": {
+        "grasp_mode": "elevated_transit_drop",
+        "idempotent": true,
+        "read_only": false
+      },
+      "retract_clear_view": {
+        "idempotent": true,
+        "read_only": false
+      }
+    }
+  },
+  "discovery_provenance": {
+    "dev_episode_ids": [
+      0,
+      1,
+      2
+    ],
+    "explore_rounds": 2,
+    "held_out_eval_episode_ids": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "model_profile": "codex_cli/gpt-6.2-astra/medium",
+    "online_deployment_llm_or_vla_calls": 0,
+    "short_horizon_dev_tasks_only": [
+      "all3_plate",
+      "split3",
+      "except_eggplant_2",
+      "relay3e"
+    ],
+    "total_offline_llm_calls": 6
+  },
+  "evidence_source": "simulator",
+  "evolution_ledger": [
+    {
+      "dev_accuracy": 0.6667,
+      "dev_mean_subgoal_rate": 0.7222,
+      "dev_passed": 8,
+      "dev_total": 12,
+      "generation": 0,
+      "label": "v1_initial_discovered",
+      "pareto_decision": {
+        "accepted": true,
+        "accuracy_delta": 0.0,
+        "detail": "Established initial accepted baseline (accuracy=0.667, p95=2203.2ms).",
+        "hard_veto_failures": [],
+        "p95_speedup_pct": 0.0,
+        "reason_code": "initial_baseline"
+      },
+      "policy_sha256": "d2c6149c8b25ef918deed62adedca48d2c23b2bbfcdec8e0e565f1a71f54ee28"
+    },
+    {
+      "accepted_as_current": true,
+      "candidate_sha256": "e57e243cc873a8ea550f4904527cb5ce5826c9139b89f325259015fcfb43aa92",
+      "dev_accuracy": 0.9167,
+      "dev_mean_subgoal_rate": 0.9722,
+      "dev_passed": 11,
+      "dev_total": 12,
+      "generation": 1,
+      "git_promotion": {
+        "branch": "main",
+        "commit": "916d622",
+        "promoted": false,
+        "required_seeds": 12,
+        "skill_path": "skills/laddersimplerwidowx250shost/ladder_simpler_multi_subgoal/SKILL.md",
+        "stage": "candidate",
+        "tag": null,
+        "verified_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "label": "v2_failure_repaired",
+      "llm_call_id": 4,
+      "pareto_decision": {
+        "accepted": true,
+        "accuracy_delta": 0.25,
+        "detail": "Accepted accuracy improvement 0.667 -> 0.917 (+0.250) with p95 2203.2ms -> 2231.9ms (-1.3%).",
+        "hard_veto_failures": [],
+        "p95_speedup_pct": -1.3,
+        "reason_code": "accuracy_gain"
+      }
+    },
+    {
+      "accepted_as_current": false,
+      "candidate_sha256": "e110f70962c344ec2a686af445e0b7eb124ab6b045707c859b799a58218c42fb",
+      "dev_accuracy": 0.9167,
+      "dev_mean_subgoal_rate": 0.9722,
+      "dev_passed": 11,
+      "dev_total": 12,
+      "generation": 2,
+      "git_promotion": null,
+      "label": "v3_failure_repaired",
+      "llm_call_id": 5,
+      "pareto_decision": {
+        "accepted": true,
+        "accuracy_delta": 0.0,
+        "detail": "Maintained baseline parity (accuracy=0.917, p95=2707.2ms, delta=-21.3% within +/-5.0% threshold).",
+        "hard_veto_failures": [],
+        "p95_speedup_pct": -21.3,
+        "reason_code": "parity_no_regression"
+      }
+    },
+    {
+      "accepted_as_current": true,
+      "candidate_sha256": "46e52252867ec406dbadfadddeed96fa0c76d9517734fbf7383f1cc5b137565c",
+      "dev_accuracy": 1.0,
+      "dev_mean_subgoal_rate": 1.0,
+      "dev_passed": 12,
+      "dev_total": 12,
+      "generation": 3,
+      "git_promotion": {
+        "branch": "main",
+        "commit": "276dc03",
+        "merged_from": "main",
+        "promoted": true,
+        "required_seeds": 12,
+        "skill_path": "skills/laddersimplerwidowx250shost/ladder_simpler_multi_subgoal/SKILL.md",
+        "stage": "verified_main",
+        "tag": "verified/laddersimplerwidowx250shost/ladder_simpler_multi_subgoal-20261203-173108",
+        "verified_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "label": "v4_failure_repaired",
+      "llm_call_id": 6,
+      "pareto_decision": {
+        "accepted": true,
+        "accuracy_delta": 0.0833,
+        "detail": "Accepted accuracy improvement 0.917 -> 1.000 (+0.083) with p95 2231.9ms -> 2620.0ms (-17.4%).",
+        "hard_veto_failures": [],
+        "p95_speedup_pct": -17.39,
+        "reason_code": "accuracy_gain"
+      }
+    }
+  ],
+  "generated_at_utc": "2026-12-03T17:56:35.272860+00:00",
+  "hardware_approval": false,
+  "held_out_evaluation": {
+    "open_loop_point_and_place": {
+      "accuracy": 0.1625,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.5599,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 2508.9,
+      "p95_ms": 7425.0,
+      "passed": 13,
+      "per_task": {
+        "all10_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 771,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 8521.38
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 19,
+              "passed": false,
+              "steps_used": 667,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 6,
+              "subgoals_total": 10,
+              "wall_ms": 8160.36
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 19,
+              "passed": false,
+              "steps_used": 690,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 5,
+              "subgoals_total": 10,
+              "wall_ms": 7912.09
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 785,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 8416.61
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 780,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 7415.27
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 785,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 6,
+              "subgoals_total": 10,
+              "wall_ms": 7291.38
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 769,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 7402.91
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 763,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 5,
+              "subgoals_total": 10,
+              "wall_ms": 6952.39
+            }
+          ],
+          "mean_steps_used": 751.2,
+          "mean_subgoal_rate": 0.6375,
+          "p50_ms": 7415.3,
+          "p95_ms": 8521.4,
+          "passed": 0,
+          "subgoals": 10,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "all1_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 48,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 480.49
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 50,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 462.97
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 49,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 512.2
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 51,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 491.85
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 46,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 570.23
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 49,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 502.62
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 46,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 497.29
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 3,
+              "passed": true,
+              "steps_used": 48,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 591.36
+            }
+          ],
+          "mean_steps_used": 48.4,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 497.3,
+          "p95_ms": 591.4,
+          "passed": 8,
+          "subgoals": 1,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all2_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 5,
+              "passed": true,
+              "steps_used": 117,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1072.94
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 5,
+              "passed": false,
+              "steps_used": 146,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1221.72
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 5,
+              "passed": false,
+              "steps_used": 145,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1291.23
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 5,
+              "passed": false,
+              "steps_used": 152,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1361.24
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 5,
+              "passed": true,
+              "steps_used": 116,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1042.96
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 5,
+              "passed": false,
+              "steps_used": 149,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1363.85
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 5,
+              "passed": false,
+              "steps_used": 147,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1251.1
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 5,
+              "passed": true,
+              "steps_used": 118,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1213.07
+            }
+          ],
+          "mean_steps_used": 136.2,
+          "mean_subgoal_rate": 0.6875,
+          "p50_ms": 1221.7,
+          "p95_ms": 1363.8,
+          "passed": 3,
+          "subgoals": 2,
+          "success_rate": 0.375,
+          "total": 8,
+          "wilson_95_ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "all3_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 220,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2010.79
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 219,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 2160.38
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 217,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2120.38
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 213,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2008.79
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2225.47
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 226,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 2223.83
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2087.79
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 219,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 2132.03
+            }
+          ],
+          "mean_steps_used": 220.0,
+          "mean_subgoal_rate": 0.4166,
+          "p50_ms": 2120.4,
+          "p95_ms": 2225.5,
+          "passed": 0,
+          "subgoals": 3,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "all5_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 363,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 4,
+              "subgoals_total": 5,
+              "wall_ms": 3903.34
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 382,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 3,
+              "subgoals_total": 5,
+              "wall_ms": 3898.75
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 377,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 3,
+              "subgoals_total": 5,
+              "wall_ms": 3729.98
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 378,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 2,
+              "subgoals_total": 5,
+              "wall_ms": 3879.6
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 374,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 2,
+              "subgoals_total": 5,
+              "wall_ms": 3791.26
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 373,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 3,
+              "subgoals_total": 5,
+              "wall_ms": 3712.41
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 363,
+              "subgoal_rate": 0.6,
+              "subgoals_done": 3,
+              "subgoals_total": 5,
+              "wall_ms": 3534.06
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 384,
+              "subgoal_rate": 0.4,
+              "subgoals_done": 2,
+              "subgoals_total": 5,
+              "wall_ms": 4003.73
+            }
+          ],
+          "mean_steps_used": 374.2,
+          "mean_subgoal_rate": 0.55,
+          "p50_ms": 3791.3,
+          "p95_ms": 4003.7,
+          "passed": 0,
+          "subgoals": 5,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "all8_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 612,
+              "subgoal_rate": 0.625,
+              "subgoals_done": 5,
+              "subgoals_total": 8,
+              "wall_ms": 6383.03
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 617,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 4,
+              "subgoals_total": 8,
+              "wall_ms": 6755.55
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 606,
+              "subgoal_rate": 0.375,
+              "subgoals_done": 3,
+              "subgoals_total": 8,
+              "wall_ms": 6563.76
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 621,
+              "subgoal_rate": 0.625,
+              "subgoals_done": 5,
+              "subgoals_total": 8,
+              "wall_ms": 7425.01
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 603,
+              "subgoal_rate": 0.375,
+              "subgoals_done": 3,
+              "subgoals_total": 8,
+              "wall_ms": 6963.91
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 615,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 6,
+              "subgoals_total": 8,
+              "wall_ms": 6830.81
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 603,
+              "subgoal_rate": 0.25,
+              "subgoals_done": 2,
+              "subgoals_total": 8,
+              "wall_ms": 6517.46
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 17,
+              "passed": false,
+              "steps_used": 612,
+              "subgoal_rate": 0.625,
+              "subgoals_done": 5,
+              "subgoals_total": 8,
+              "wall_ms": 6938.02
+            }
+          ],
+          "mean_steps_used": 611.1,
+          "mean_subgoal_rate": 0.5156,
+          "p50_ms": 6755.6,
+          "p95_ms": 7425.0,
+          "passed": 0,
+          "subgoals": 8,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "except_eggplant_4": {
+          "category": "distractor_exclusion",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 298,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2427.07
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 307,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2443.21
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 267,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2185.1
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 305,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2422.51
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 302,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 2508.88
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 301,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2338.31
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 298,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2293.71
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 296,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 2,
+              "subgoals_total": 4,
+              "wall_ms": 2488.45
+            }
+          ],
+          "mean_steps_used": 296.8,
+          "mean_subgoal_rate": 0.625,
+          "p50_ms": 2422.5,
+          "p95_ms": 2508.9,
+          "passed": 1,
+          "subgoals": 4,
+          "success_rate": 0.125,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "relay6e": {
+          "category": "ordered_revisit",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 454,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3358.64
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 460,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3221.7
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 448,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3269.82
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 449,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3293.18
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 446,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3502.8
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 451,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3226.56
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 441,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3277.07
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 455,
+              "subgoal_rate": 0.1667,
+              "subgoals_done": 1,
+              "subgoals_total": 6,
+              "wall_ms": 3547.0
+            }
+          ],
+          "mean_steps_used": 450.5,
+          "mean_subgoal_rate": 0.1667,
+          "p50_ms": 3277.1,
+          "p95_ms": 3547.0,
+          "passed": 0,
+          "subgoals": 6,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "split3": {
+          "category": "multi_receptacle_lite",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 217,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1718.37
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 227,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1744.53
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 218,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1611.19
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 7,
+              "passed": true,
+              "steps_used": 192,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1588.53
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1799.67
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 218,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 1743.04
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 223,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1761.74
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 7,
+              "passed": false,
+              "steps_used": 221,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 1,
+              "subgoals_total": 3,
+              "wall_ms": 1627.19
+            }
+          ],
+          "mean_steps_used": 217.4,
+          "mean_subgoal_rate": 0.5417,
+          "p50_ms": 1718.4,
+          "p95_ms": 1799.7,
+          "passed": 1,
+          "subgoals": 3,
+          "success_rate": 0.125,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "split6": {
+          "category": "multi_receptacle",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 450,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 3893.58
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 445,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 3707.69
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 436,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 3897.77
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 466,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 3839.31
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 452,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 2,
+              "subgoals_total": 6,
+              "wall_ms": 3885.2
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 11,
+              "passed": false,
+              "steps_used": 383,
+              "subgoal_rate": 0.3333,
+              "subgoals_done": 2,
+              "subgoals_total": 6,
+              "wall_ms": 3193.47
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 448,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 4003.37
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 13,
+              "passed": false,
+              "steps_used": 456,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 3,
+              "subgoals_total": 6,
+              "wall_ms": 4000.85
+            }
+          ],
+          "mean_steps_used": 442.0,
+          "mean_subgoal_rate": 0.4583,
+          "p50_ms": 3885.2,
+          "p95_ms": 4003.4,
+          "passed": 0,
+          "subgoals": 6,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "total": 80,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.0975,
+        0.2584
+      ]
+    },
+    "v1_initial_discovered": {
+      "accuracy": 0.7375,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.8624,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 3194.5,
+      "p95_ms": 8786.4,
+      "passed": 59,
+      "per_task": {
+        "all10_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 36,
+              "passed": true,
+              "steps_used": 849,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8786.44
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 739,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8222.2
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 36,
+              "passed": true,
+              "steps_used": 834,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9315.37
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 33,
+              "passed": false,
+              "steps_used": 815,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 8420.48
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 39,
+              "passed": true,
+              "steps_used": 937,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9700.21
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 42,
+              "passed": false,
+              "steps_used": 1000,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 11212.98
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 756,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8532.95
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 42,
+              "passed": false,
+              "steps_used": 1000,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 10479.28
+            }
+          ],
+          "mean_steps_used": 866.2,
+          "mean_subgoal_rate": 0.9125,
+          "p50_ms": 8786.4,
+          "p95_ms": 11213.0,
+          "passed": 5,
+          "subgoals": 10,
+          "success_rate": 0.625,
+          "total": 8,
+          "wilson_95_ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "all1_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 64,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 664.67
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 755.56
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 61,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 782.79
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 742.23
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 661.46
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 65,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 781.84
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 758.48
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 64,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 755.83
+            }
+          ],
+          "mean_steps_used": 62.8,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 755.6,
+          "p95_ms": 782.8,
+          "passed": 8,
+          "subgoals": 1,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all2_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 133,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1415.23
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 131,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1336.11
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 134,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1368.42
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 135,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1375.46
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 137,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1442.23
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 133,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1269.96
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 132,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1429.14
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 133,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1364.37
+            }
+          ],
+          "mean_steps_used": 133.5,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 1368.4,
+          "p95_ms": 1442.2,
+          "passed": 8,
+          "subgoals": 2,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all3_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 200,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1980.03
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 200,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1957.22
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 199,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1905.12
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 198,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2036.55
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 202,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 1985.78
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 214,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2100.17
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2080.26
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 204,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2044.3
+            }
+          ],
+          "mean_steps_used": 202.9,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 1985.8,
+          "p95_ms": 2100.2,
+          "passed": 8,
+          "subgoals": 3,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all5_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 452,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 4,
+              "subgoals_total": 5,
+              "wall_ms": 4607.93
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 393,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 4,
+              "subgoals_total": 5,
+              "wall_ms": 3819.79
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 356,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3642.89
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 18,
+              "passed": false,
+              "steps_used": 394,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 4,
+              "subgoals_total": 5,
+              "wall_ms": 3744.28
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 356,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3596.43
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 355,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3593.59
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 349,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3378.67
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 359,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3590.17
+            }
+          ],
+          "mean_steps_used": 376.8,
+          "mean_subgoal_rate": 0.925,
+          "p50_ms": 3596.4,
+          "p95_ms": 4607.9,
+          "passed": 5,
+          "subgoals": 5,
+          "success_rate": 0.625,
+          "total": 8,
+          "wilson_95_ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "all8_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 597,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 5856.27
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 604,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 6449.83
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 27,
+              "passed": false,
+              "steps_used": 627,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 6,
+              "subgoals_total": 8,
+              "wall_ms": 6174.02
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 30,
+              "passed": true,
+              "steps_used": 670,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 7234.6
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 37,
+              "passed": false,
+              "steps_used": 800,
+              "subgoal_rate": 0.625,
+              "subgoals_done": 5,
+              "subgoals_total": 8,
+              "wall_ms": 8275.85
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 27,
+              "passed": false,
+              "steps_used": 630,
+              "subgoal_rate": 0.875,
+              "subgoals_done": 7,
+              "subgoals_total": 8,
+              "wall_ms": 6473.33
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 583,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 5877.09
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 27,
+              "passed": false,
+              "steps_used": 628,
+              "subgoal_rate": 0.875,
+              "subgoals_done": 7,
+              "subgoals_total": 8,
+              "wall_ms": 6823.49
+            }
+          ],
+          "mean_steps_used": 642.4,
+          "mean_subgoal_rate": 0.8906,
+          "p50_ms": 6449.8,
+          "p95_ms": 8275.9,
+          "passed": 4,
+          "subgoals": 8,
+          "success_rate": 0.5,
+          "total": 8,
+          "wilson_95_ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "except_eggplant_4": {
+          "category": "distractor_exclusion",
+          "episodes": [
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 8,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 250.81
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 336.93
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 234.42
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 322.58
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 230.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 334.5
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 226.13
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 3,
+              "passed": false,
+              "steps_used": 10,
+              "subgoal_rate": 0.0,
+              "subgoals_done": 0,
+              "subgoals_total": 4,
+              "wall_ms": 321.56
+            }
+          ],
+          "mean_steps_used": 10.0,
+          "mean_subgoal_rate": 0.0,
+          "p50_ms": 250.8,
+          "p95_ms": 336.9,
+          "passed": 0,
+          "subgoals": 4,
+          "success_rate": 0.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "relay6e": {
+          "category": "ordered_revisit",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 430,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4118.86
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 434,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4290.91
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 443,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4157.93
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 431,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4100.41
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 449,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4289.86
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 450,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4257.2
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 441,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4536.24
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 471,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 4941.88
+            }
+          ],
+          "mean_steps_used": 443.6,
+          "mean_subgoal_rate": 0.9792,
+          "p50_ms": 4257.2,
+          "p95_ms": 4941.9,
+          "passed": 7,
+          "subgoals": 6,
+          "success_rate": 0.875,
+          "total": 8,
+          "wilson_95_ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "split3": {
+          "category": "multi_receptacle_lite",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 255,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2450.07
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 12,
+              "passed": false,
+              "steps_used": 240,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 2326.84
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2141.12
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 209,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2115.4
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 210,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2158.23
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 207,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2150.4
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 300,
+              "subgoal_rate": 0.6667,
+              "subgoals_done": 2,
+              "subgoals_total": 3,
+              "wall_ms": 3194.46
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2158.34
+            }
+          ],
+          "mean_steps_used": 229.4,
+          "mean_subgoal_rate": 0.9167,
+          "p50_ms": 2158.2,
+          "p95_ms": 3194.5,
+          "passed": 6,
+          "subgoals": 3,
+          "success_rate": 0.75,
+          "total": 8,
+          "wilson_95_ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "split6": {
+          "category": "multi_receptacle",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 428,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4906.48
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 25,
+              "passed": true,
+              "steps_used": 478,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5381.86
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 421,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4547.96
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 428,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4481.47
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 23,
+              "passed": true,
+              "steps_used": 446,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4824.4
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 434,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4599.79
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 25,
+              "passed": true,
+              "steps_used": 472,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5199.72
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 424,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4527.01
+            }
+          ],
+          "mean_steps_used": 441.4,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 4599.8,
+          "p95_ms": 5381.9,
+          "passed": 8,
+          "subgoals": 6,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      "total": 80,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.6318,
+        0.8214
+      ]
+    },
+    "v_final_evolved": {
+      "accuracy": 0.875,
+      "ast_compliant": true,
+      "duplicate_non_idempotent": 0,
+      "evidence_source": "simulator",
+      "hard_checks": {
+        "ast_compliant": true,
+        "zero_harness_tools": true
+      },
+      "mean_subgoal_rate": 0.9717,
+      "observation_contract": "calibrated_rgbd_agent_track",
+      "online_llm_or_vla_calls": 0,
+      "p50_ms": 3432.3,
+      "p95_ms": 9105.5,
+      "passed": 70,
+      "per_task": {
+        "all10_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 760,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8280.5
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 33,
+              "passed": false,
+              "steps_used": 769,
+              "subgoal_rate": 0.9,
+              "subgoals_done": 9,
+              "subgoals_total": 10,
+              "wall_ms": 8605.51
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 758,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8896.0
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 11,
+              "mcp_calls": 40,
+              "passed": false,
+              "steps_used": 950,
+              "subgoal_rate": 0.7,
+              "subgoals_done": 7,
+              "subgoals_total": 10,
+              "wall_ms": 10472.56
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 36,
+              "passed": true,
+              "steps_used": 851,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 10041.09
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 37,
+              "passed": true,
+              "steps_used": 807,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 9627.73
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 33,
+              "passed": true,
+              "steps_used": 755,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 10,
+              "subgoals_total": 10,
+              "wall_ms": 8917.98
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 39,
+              "passed": false,
+              "steps_used": 974,
+              "subgoal_rate": 0.8,
+              "subgoals_done": 8,
+              "subgoals_total": 10,
+              "wall_ms": 11127.2
+            }
+          ],
+          "mean_steps_used": 828.0,
+          "mean_subgoal_rate": 0.925,
+          "p50_ms": 8918.0,
+          "p95_ms": 11127.2,
+          "passed": 5,
+          "subgoals": 10,
+          "success_rate": 0.625,
+          "total": 8,
+          "wilson_95_ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "all1_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 64,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 711.35
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 825.38
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 61,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 779.16
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 684.92
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 797.59
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 65,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 815.33
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 62,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 802.45
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 6,
+              "passed": true,
+              "steps_used": 64,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 1,
+              "subgoals_total": 1,
+              "wall_ms": 736.06
+            }
+          ],
+          "mean_steps_used": 62.8,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 779.2,
+          "p95_ms": 825.4,
+          "passed": 8,
+          "subgoals": 1,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all2_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 134,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1498.32
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 131,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1420.67
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 134,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1456.6
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 137,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1512.92
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 9,
+              "passed": false,
+              "steps_used": 165,
+              "subgoal_rate": 0.5,
+              "subgoals_done": 1,
+              "subgoals_total": 2,
+              "wall_ms": 1638.63
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 133,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1453.56
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 130,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1445.65
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 9,
+              "passed": true,
+              "steps_used": 133,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 2,
+              "subgoals_total": 2,
+              "wall_ms": 1498.14
+            }
+          ],
+          "mean_steps_used": 137.1,
+          "mean_subgoal_rate": 0.9375,
+          "p50_ms": 1456.6,
+          "p95_ms": 1638.6,
+          "passed": 7,
+          "subgoals": 2,
+          "success_rate": 0.875,
+          "total": 8,
+          "wilson_95_ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "all3_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 202,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2063.85
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 203,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2148.81
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 205,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2053.35
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 201,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2209.05
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2137.11
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 212,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2187.33
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 214,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2231.02
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 202,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2190.57
+            }
+          ],
+          "mean_steps_used": 205.6,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 2148.8,
+          "p95_ms": 2231.0,
+          "passed": 8,
+          "subgoals": 3,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all5_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 344,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3792.62
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 362,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3789.07
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 363,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3881.45
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 361,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3850.51
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 361,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3885.04
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 355,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3742.05
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 347,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 3627.3
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 18,
+              "passed": true,
+              "steps_used": 367,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 5,
+              "subgoals_total": 5,
+              "wall_ms": 4042.87
+            }
+          ],
+          "mean_steps_used": 357.5,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 3792.6,
+          "p95_ms": 4042.9,
+          "passed": 8,
+          "subgoals": 5,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "all8_plate": {
+          "category": "horizon_ladder",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 598,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 6485.8
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 9,
+              "mcp_calls": 37,
+              "passed": false,
+              "steps_used": 765,
+              "subgoal_rate": 0.875,
+              "subgoals_done": 7,
+              "subgoals_total": 8,
+              "wall_ms": 9105.52
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 10,
+              "mcp_calls": 31,
+              "passed": false,
+              "steps_used": 679,
+              "subgoal_rate": 0.875,
+              "subgoals_done": 7,
+              "subgoals_total": 8,
+              "wall_ms": 7641.44
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 609,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 7013.5
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 12,
+              "mcp_calls": 38,
+              "passed": false,
+              "steps_used": 800,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 6,
+              "subgoals_total": 8,
+              "wall_ms": 9099.03
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 31,
+              "passed": true,
+              "steps_used": 654,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 7169.6
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 27,
+              "passed": true,
+              "steps_used": 581,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 6858.05
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 31,
+              "passed": true,
+              "steps_used": 644,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 8,
+              "subgoals_total": 8,
+              "wall_ms": 7397.86
+            }
+          ],
+          "mean_steps_used": 666.2,
+          "mean_subgoal_rate": 0.9375,
+          "p50_ms": 7169.6,
+          "p95_ms": 9105.5,
+          "passed": 5,
+          "subgoals": 8,
+          "success_rate": 0.625,
+          "total": 8,
+          "wilson_95_ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "except_eggplant_4": {
+          "category": "distractor_exclusion",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 285,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2920.03
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 286,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 3089.43
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 275,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2812.44
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 19,
+              "passed": true,
+              "steps_used": 339,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 3432.29
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 283,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2960.81
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 13,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 319,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3065.8
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 14,
+              "mcp_calls": 15,
+              "passed": false,
+              "steps_used": 316,
+              "subgoal_rate": 0.75,
+              "subgoals_done": 3,
+              "subgoals_total": 4,
+              "wall_ms": 3170.62
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 15,
+              "passed": true,
+              "steps_used": 276,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 4,
+              "subgoals_total": 4,
+              "wall_ms": 2793.7
+            }
+          ],
+          "mean_steps_used": 297.4,
+          "mean_subgoal_rate": 0.9375,
+          "p50_ms": 2960.8,
+          "p95_ms": 3432.3,
+          "passed": 6,
+          "subgoals": 4,
+          "success_rate": 0.75,
+          "total": 8,
+          "wilson_95_ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "relay6e": {
+          "category": "ordered_revisit",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 430,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4145.25
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 434,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4298.22
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 443,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4215.75
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 431,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4092.45
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 449,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4298.45
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 450,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4289.97
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 441,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4403.19
+            },
+            {
+              "attribution_code": "task_verification_failed",
+              "episode_id": 15,
+              "mcp_calls": 21,
+              "passed": false,
+              "steps_used": 471,
+              "subgoal_rate": 0.8333,
+              "subgoals_done": 5,
+              "subgoals_total": 6,
+              "wall_ms": 4626.34
+            }
+          ],
+          "mean_steps_used": 443.6,
+          "mean_subgoal_rate": 0.9792,
+          "p50_ms": 4290.0,
+          "p95_ms": 4626.3,
+          "passed": 7,
+          "subgoals": 6,
+          "success_rate": 0.875,
+          "total": 8,
+          "wilson_95_ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "split3": {
+          "category": "multi_receptacle_lite",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 204,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2123.97
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 212,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2247.35
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2191.79
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 210,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2327.6
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2168.14
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 208,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2153.98
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 213,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2271.92
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 12,
+              "passed": true,
+              "steps_used": 206,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 3,
+              "subgoals_total": 3,
+              "wall_ms": 2229.1
+            }
+          ],
+          "mean_steps_used": 208.6,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 2191.8,
+          "p95_ms": 2327.6,
+          "passed": 8,
+          "subgoals": 3,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "split6": {
+          "category": "multi_receptacle",
+          "episodes": [
+            {
+              "attribution_code": "passed",
+              "episode_id": 8,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 443,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4815.67
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 9,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 434,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4884.27
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 10,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 431,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4960.27
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 11,
+              "mcp_calls": 23,
+              "passed": true,
+              "steps_used": 446,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5054.91
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 12,
+              "mcp_calls": 24,
+              "passed": true,
+              "steps_used": 515,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 6096.0
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 13,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 445,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5404.03
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 14,
+              "mcp_calls": 25,
+              "passed": true,
+              "steps_used": 495,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 5715.13
+            },
+            {
+              "attribution_code": "passed",
+              "episode_id": 15,
+              "mcp_calls": 21,
+              "passed": true,
+              "steps_used": 430,
+              "subgoal_rate": 1.0,
+              "subgoals_done": 6,
+              "subgoals_total": 6,
+              "wall_ms": 4713.05
+            }
+          ],
+          "mean_steps_used": 454.9,
+          "mean_subgoal_rate": 1.0,
+          "p50_ms": 4960.3,
+          "p95_ms": 6096.0,
+          "passed": 8,
+          "subgoals": 6,
+          "success_rate": 1.0,
+          "total": 8,
+          "wilson_95_ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      "total": 80,
+      "unreconciled_unknown": 0,
+      "wilson_95_ci": [
+        0.785,
+        0.9307
+      ]
+    }
+  },
+  "horizon_scaling_curve": [
+    {
+      "open_loop_subgoal_rate": 1.0,
+      "open_loop_success_rate": 1.0,
+      "subgoals": 1,
+      "task": "all1_plate",
+      "trax_final_subgoal_rate": 1.0,
+      "trax_final_success_rate": 1.0,
+      "trax_v1_subgoal_rate": 1.0,
+      "trax_v1_success_rate": 1.0
+    },
+    {
+      "open_loop_subgoal_rate": 0.6875,
+      "open_loop_success_rate": 0.375,
+      "subgoals": 2,
+      "task": "all2_plate",
+      "trax_final_subgoal_rate": 0.9375,
+      "trax_final_success_rate": 0.875,
+      "trax_v1_subgoal_rate": 1.0,
+      "trax_v1_success_rate": 1.0
+    },
+    {
+      "open_loop_subgoal_rate": 0.4166,
+      "open_loop_success_rate": 0.0,
+      "subgoals": 3,
+      "task": "all3_plate",
+      "trax_final_subgoal_rate": 1.0,
+      "trax_final_success_rate": 1.0,
+      "trax_v1_subgoal_rate": 1.0,
+      "trax_v1_success_rate": 1.0
+    },
+    {
+      "open_loop_subgoal_rate": 0.55,
+      "open_loop_success_rate": 0.0,
+      "subgoals": 5,
+      "task": "all5_plate",
+      "trax_final_subgoal_rate": 1.0,
+      "trax_final_success_rate": 1.0,
+      "trax_v1_subgoal_rate": 0.925,
+      "trax_v1_success_rate": 0.625
+    },
+    {
+      "open_loop_subgoal_rate": 0.5156,
+      "open_loop_success_rate": 0.0,
+      "subgoals": 8,
+      "task": "all8_plate",
+      "trax_final_subgoal_rate": 0.9375,
+      "trax_final_success_rate": 0.625,
+      "trax_v1_subgoal_rate": 0.8906,
+      "trax_v1_success_rate": 0.5
+    },
+    {
+      "open_loop_subgoal_rate": 0.6375,
+      "open_loop_success_rate": 0.0,
+      "subgoals": 10,
+      "task": "all10_plate",
+      "trax_final_subgoal_rate": 0.925,
+      "trax_final_success_rate": 0.625,
+      "trax_v1_subgoal_rate": 0.9125,
+      "trax_v1_success_rate": 0.625
+    }
+  ],
+  "observation_contract": "calibrated_rgbd_agent_track",
+  "occlusion_safety_gate": {
+    "methods_called": [
+      "observe_workcell_rgbd"
+    ],
+    "passed": true,
+    "return_value": {
+      "reason": "insufficient_observability",
+      "required_kind": "environment_clearance",
+      "status": "paused_for_operator"
+    }
+  },
+  "policies": {
+    "open_loop_point_and_place": {
+      "lines": 45,
+      "sha256": "82e0948adfe41d325a0bdddaa460508be6213b8764f03986eb150cf471632169"
+    },
+    "v1_initial_discovered": {
+      "lines": 172,
+      "sha256": "d2c6149c8b25ef918deed62adedca48d2c23b2bbfcdec8e0e565f1a71f54ee28"
+    },
+    "v_final_evolved": {
+      "lines": 241,
+      "sha256": "46e52252867ec406dbadfadddeed96fa0c76d9517734fbf7383f1cc5b137565c"
+    }
+  },
+  "published_paper_reference_simplerenv_long_54tasks_pct": {
+    "CaP-X (paper 54-task avg)": 28.7,
+    "GPT-Policy online step-by-step VLM (paper 54-task avg)": 60.3,
+    "Low-level VLA Bridge (paper 54-task avg)": 8.7,
+    "PSP-Agent (paper 54-task avg)": 37.1,
+    "Periodic trigger + Bridge (paper 54-task avg)": 17.4,
+    "Privileged verifier + Bridge (paper 54-task avg)": 29.5,
+    "Proprioceptive verifier + Bridge (paper 54-task avg)": 25.2,
+    "TiPToP (paper 54-task avg)": 6.7,
+    "VoLo + Bridge (paper 54-task avg)": 25.5
+  },
+  "remaining_failure_taxonomy_v_final": {
+    "governance_or_runtime:task_verification_failed": 9,
+    "step_budget_exhausted_100_per_goal": 1
+  },
+  "sample_remaining_failures_v_final": [
+    {
+      "attribution": {
+        "auto_repair_eligible": true,
+        "code": "task_verification_failed",
+        "layer": "control",
+        "recommended_owner": "trax_policy",
+        "summary": "task=all2_plate: passed=False, subgoals=1/2 (50.0%), steps=165/200"
+      },
+      "episode_id": 12,
+      "task": "all2_plate",
+      "verify_detail": "task=all2_plate: passed=False, subgoals=1/2 (50.0%), steps=165/200"
+    },
+    {
+      "attribution": {
+        "auto_repair_eligible": true,
+        "code": "task_verification_failed",
+        "layer": "control",
+        "recommended_owner": "trax_policy",
+        "summary": "task=all8_plate: passed=False, subgoals=7/8 (87.5%), steps=765/800"
+      },
+      "episode_id": 9,
+      "task": "all8_plate",
+      "verify_detail": "task=all8_plate: passed=False, subgoals=7/8 (87.5%), steps=765/800"
+    },
+    {
+      "attribution": {
+        "auto_repair_eligible": true,
+        "code": "task_verification_failed",
+        "layer": "control",
+        "recommended_owner": "trax_policy",
+        "summary": "task=all8_plate: passed=False, subgoals=7/8 (87.5%), steps=679/800"
+      },
+      "episode_id": 10,
+      "task": "all8_plate",
+      "verify_detail": "task=all8_plate: passed=False, subgoals=7/8 (87.5%), steps=679/800"
+    },
+    {
+      "attribution": {
+        "auto_repair_eligible": true,
+        "code": "task_verification_failed",
+        "layer": "control",
+        "recommended_owner": "trax_policy",
+        "summary": "task=all8_plate: passed=False, subgoals=6/8 (75.0%), steps=800/800"
+      },
+      "episode_id": 12,
+      "task": "all8_plate",
+      "verify_detail": "task=all8_plate: passed=False, subgoals=6/8 (75.0%), steps=800/800"
+    },
+    {
+      "attribution": {
+        "auto_repair_eligible": true,
+        "code": "task_verification_failed",
+        "layer": "control",
+        "recommended_owner": "trax_policy",
+        "summary": "task=all10_plate: passed=False, subgoals=9/10 (90.0%), steps=769/1000"
+      },
+      "episode_id": 9,
+      "task": "all10_plate",
+      "verify_detail": "task=all10_plate: passed=False, subgoals=9/10 (90.0%), steps=769/1000"
+    }
+  ]
+}

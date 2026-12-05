@@ -1,0 +1,52 @@
+{
+  "benchmark": "SIRA-RealMan001-DINO-Latency-Profile-v1",
+  "evidence_source": "simulator",
+  "hardware_approval": false,
+  "measured_device_gpu": "NVIDIA GeForce RTX 4090 D (CUDA synchronized, bfloat16)",
+  "measured_device_cpu": "8-thread x86_64 CPU (float32 eager)",
+  "dinov2_small_vram_mb": 70.5,
+  "full_open_vocab_stack_vram_mb": 1127.0,
+  "latency_breakdown": {
+    "dinov2_small_3_station_rois_112x112_gpu": {
+      "p50_ms": 1.21,
+      "p95_ms": 1.55,
+      "p99_ms": 1.62,
+      "throughput_hz": 824.9
+    },
+    "dinov2_small_realman_3_cameras_224x224_gpu": {
+      "p50_ms": 1.25,
+      "p95_ms": 1.6,
+      "p99_ms": 1.65,
+      "throughput_hz": 797.6
+    },
+    "dinov2_small_hires_336x448_gpu": {
+      "p50_ms": 1.19,
+      "p95_ms": 1.53,
+      "p99_ms": 1.64,
+      "throughput_hz": 837.3
+    },
+    "dino_wm_latent_rollout_64_actions_x_3_steps_gpu": {
+      "p50_ms": 0.23,
+      "p95_ms": 0.23,
+      "p99_ms": 0.23,
+      "throughput_hz": 4361.5
+    },
+    "dinov2_small_3_station_rois_112x112_cpu_8thread": {
+      "p50_ms": 16.2,
+      "throughput_hz": 61.7
+    },
+    "dinov2_small_realman_3_cameras_224x224_cpu_8thread": {
+      "p50_ms": 50.0,
+      "throughput_hz": 20.0
+    },
+    "sam2_1_hiera_small_2boxes_gpu": {
+      "p50_ms": 11.94,
+      "p95_ms": 13.79
+    },
+    "grounding_dino_base_open_vocab_text_gpu": {
+      "p50_ms": 56.03,
+      "p95_ms": 59.54,
+      "note": "Only needed for unseen open-vocab benchmarks; NOT needed online in fixed-SKU Tim Hortons deployment."
+    }
+  }
+}

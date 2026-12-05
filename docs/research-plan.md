@@ -41,7 +41,7 @@ Goal: Eliminate all "home-court advantage" objections, establish scientific scal
 - Formalize and prove two safety propositions in Section III of `papers/sira/main.tex`:
   1. *At-Most-Once Physical Actuation under Cooperative Host Idempotency Keys* (and explicit impossibility without host persistence).
   2. *Fail-Closed Reconciliation and Perception-Drift Isolation.*
-- Consolidate the lightweight web observer under **`SIRA UI`** (`sira ui`, `src/trax/ui.py`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper`.
+- Consolidate the lightweight web observer under **`SIRA UI`** (`sira ui`, `src/sira/ui.py`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper`.
 
 ---
 
@@ -50,7 +50,7 @@ Goal: Eliminate all "home-court advantage" objections, establish scientific scal
 All physical tracks require a frozen, pre-verified Host Capability Contract (workspace/joint limits, hardware E-stop, timeouts, `query_action_status`, and dry-run preview) per `AGENTS.md`.
 
 1. **Cross-Embodiment Low-Cost Arm (LeRobot):**
-   - Thin `LeRobotHostDriver` with zero changes to `src/trax/` stdlib core.
+   - Thin `LeRobotHostDriver` with zero changes to `src/sira/` stdlib core.
    - 2–3 tabletop manipulation / physical switch-actuation tasks (`n >= 20` controlled trials per task), quantifying real-world ActiveProbe compensation for servo backlash and drift.
 2. **Commercial-Grade Arm + Live RGB-D Perception (RealMan + EvidenceScene):**
    - Real non-idempotent appliance crash/network-drop reconciliation (`n = 20`, `0` duplicate physical actuations).

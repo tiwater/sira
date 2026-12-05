@@ -21,11 +21,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from trax.config import SceneConfig
-from trax.host_driver import FixtureHostDriver
-from trax.mcp_protocol import MCPClient, build_driver_mcp_server
-from trax.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
-from trax.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
+from sira.config import SceneConfig
+from sira.host_driver import FixtureHostDriver
+from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
 
 
 def _git_sha() -> str:

@@ -1,5 +1,5 @@
 import pytest
-from trax import generation
+from sira import generation
 
 
 def test_generation_is_only_a_draft(monkeypatch):

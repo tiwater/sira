@@ -1,0 +1,86 @@
+[
+  {
+    "task": "libero_10_0",
+    "layout": 30,
+    "requested_lookups": 1,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 0.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      1,
+      1
+    ],
+    "unavailable_stop": "remaining_targets_unresolved"
+  },
+  {
+    "task": "libero_10_0",
+    "layout": 31,
+    "requested_lookups": 1,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 0.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      2,
+      1
+    ],
+    "unavailable_stop": "remaining_targets_unresolved"
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 30,
+    "requested_lookups": 0,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 0.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      0,
+      0
+    ],
+    "unavailable_stop": "source_approach_unconfirmed"
+  },
+  {
+    "task": "libero_10_1",
+    "layout": 31,
+    "requested_lookups": 1,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 1.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      2,
+      1
+    ],
+    "unavailable_stop": "remaining_targets_unresolved"
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 30,
+    "requested_lookups": 1,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 1.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      2,
+      1
+    ],
+    "unavailable_stop": "remaining_targets_unresolved"
+  },
+  {
+    "task": "libero_10_7",
+    "layout": 31,
+    "requested_lookups": 1,
+    "control_prefix_matches": true,
+    "actuation_after_missing_lookup": 0,
+    "available_score": 1.0,
+    "unavailable_score": 0.0,
+    "release_calls": [
+      2,
+      1
+    ],
+    "unavailable_stop": "remaining_targets_unresolved"
+  }
+]

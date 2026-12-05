@@ -1,0 +1,128 @@
+[
+  {
+    "task": "libero_10_1",
+    "layout": 31,
+    "instruction": "put both the cream cheese box and the butter in the basket",
+    "destination_requery": "unavailable",
+    "occlude_mode": "all",
+    "score": 0.0,
+    "success": false,
+    "policy_result": {
+      "reason": "remaining_targets_unresolved",
+      "released": [
+        "cream cheese box"
+      ]
+    },
+    "policy_error": null,
+    "post_release_actions": 0,
+    "evidencescene_events": [
+      {
+        "event": "register_initial_scene",
+        "revision": 2,
+        "region_reconstructed": true,
+        "rim_z_m": 0.5783454296764551,
+        "bound_entities": [
+          "cream cheese box",
+          "butter"
+        ]
+      },
+      {
+        "event": "refine_initial_grasp_geometry",
+        "entity_id": "cream cheese box",
+        "decision": "ready",
+        "reason": "3d_grasp_geometry_and_approach_corridor_certified",
+        "raw_xyz_m": [
+          -0.028951205321370077,
+          -0.2366102832494691,
+          0.45675229540641626
+        ],
+        "refined_xyz_m": [
+          -0.008375395698760633,
+          -0.24070982148312792,
+          0.46267224115533845
+        ],
+        "grasp_xyz_m": [
+          -0.008375395698760633,
+          -0.24070982148312792,
+          0.44467224115533843
+        ],
+        "table_clearance_m": 0.018000000000000016,
+        "jaw_clearance_m": 0.07316177774616864,
+        "refinement_shift_m": 0.02398963487155391,
+        "extents_xyz_m": [
+          0.08700000000000001,
+          0.04500000000000001,
+          0.03020970135580725
+        ]
+      },
+      {
+        "event": "refine_initial_grasp_geometry",
+        "entity_id": "butter",
+        "decision": "ready",
+        "reason": "3d_grasp_geometry_and_approach_corridor_certified",
+        "raw_xyz_m": [
+          -0.11063433928831767,
+          0.037600404979696675,
+          0.4552637975983477
+        ],
+        "refined_xyz_m": [
+          -0.08315874849880836,
+          0.04083533534321121,
+          0.46267224115533845
+        ],
+        "grasp_xyz_m": [
+          -0.08315874849880836,
+          0.04083533534321121,
+          0.44467224115533843
+        ],
+        "table_clearance_m": 0.018000000000000016,
+        "jaw_clearance_m": 0.08738455280664259,
+        "refinement_shift_m": 0.030507718879796787,
+        "extents_xyz_m": [
+          0.08099999999999999,
+          0.04200000000000001,
+          0.0296645395079016
+        ]
+      },
+      {
+        "event": "refine_initial_destination_clearance",
+        "ok": true,
+        "raw_destination_xyz_m": [
+          -0.05624161851815723,
+          0.2650660965713072,
+          0.5278141925811204
+        ],
+        "refined_destination_xyz_m": [
+          -0.021762785650009463,
+          0.27124371758974664,
+          0.5583454296764551
+        ],
+        "clearance_m": 0.028965979136738904,
+        "certifying_camera": "agentview"
+      },
+      {
+        "event": "obj1_release_verification",
+        "entity_id": "cream cheese box",
+        "revision": 4,
+        "detachment": "unknown",
+        "containment": "unknown",
+        "reason": "region_depth_occluded_or_missing"
+      },
+      {
+        "event": "query_verified_continuation",
+        "step": 146,
+        "completed": [
+          "cream cheese box"
+        ],
+        "ok": false,
+        "decision": "unknown",
+        "reason": "remaining_entity_unverified:butter:occluded:invalid_or_masked_current_depth",
+        "clearance_m": null,
+        "destination_xyz_m": null,
+        "destination_camera": null,
+        "occlude_mode": "all",
+        "revision": 4
+      }
+    ]
+  }
+]

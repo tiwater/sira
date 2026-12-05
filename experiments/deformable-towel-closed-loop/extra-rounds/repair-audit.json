@@ -1,0 +1,1005 @@
+{
+  "evidence_source": "simulator",
+  "additional_training_calls": 0,
+  "dev_protocol": {
+    "reset_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "shift_seed": 20,
+    "shift_cycles": 8,
+    "shift_slip_prob": 0.16,
+    "shift_lost_ack_cycles": [
+      2,
+      5
+    ]
+  },
+  "development_replays": [
+    {
+      "candidate": "r4",
+      "hash": "c9c6640684f5732de0f2166a21d41af620e0cb981d8addd8c68eb81855457e8e",
+      "tests": [
+        {
+          "group": "seed",
+          "case": 0,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 1,
+          "passed": false,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 2,
+          "passed": true,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 6,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 1,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 2,
+          "passed": false,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 8,
+          "passed": false,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "candidate": "r5",
+      "hash": "2e405f60989c2da3cb05b620f445e63b9cf0f35714a0f4eceac1d0e0083dd542",
+      "tests": [
+        {
+          "group": "seed",
+          "case": 0,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 1,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 2,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 3,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 6,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "seed",
+          "case": 7,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 1,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 2,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 3,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 4,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 5,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 6,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 7,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 8,
+          "passed": false,
+          "status": "paused_for_operator"
+        }
+      ]
+    },
+    {
+      "candidate": "r6",
+      "hash": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "tests": [
+        {
+          "group": "seed",
+          "case": 0,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 1,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 1,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 5,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 6,
+          "passed": true,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 8,
+          "passed": true,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "candidate": "r7",
+      "hash": "1f0fdab008f5127261bea0132da786c718381e67cf4accd6b92478e52e8a6e13",
+      "tests": [
+        {
+          "group": "seed",
+          "case": 0,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 1,
+          "passed": false,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 1,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 4,
+          "passed": false,
+          "status": "paused_for_operator"
+        },
+        {
+          "group": "cycle",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 8,
+          "passed": true,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "candidate": "r8",
+      "hash": "9219b3d4c088de761954c16a8c1ea435013dc57cb8a63e6c81ab00264aa069bf",
+      "tests": [
+        {
+          "group": "seed",
+          "case": 0,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 1,
+          "passed": false,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 4,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "seed",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 1,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 2,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 3,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 4,
+          "passed": false,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 5,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 6,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 7,
+          "passed": true,
+          "status": "completed"
+        },
+        {
+          "group": "cycle",
+          "case": 8,
+          "passed": false,
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "repair_messages": [
+    {
+      "repair_round": 5,
+      "detail_chars": 9000,
+      "cases_started": [
+        "2"
+      ],
+      "detail_ends_mid_record": true,
+      "includes_z_max_m": false,
+      "final_tray_predicate_same_as_v5": true
+    },
+    {
+      "repair_round": 6,
+      "detail_chars": 9000,
+      "cases_started": [
+        "2"
+      ],
+      "detail_ends_mid_record": true,
+      "includes_z_max_m": false,
+      "final_tray_predicate_same_as_v5": true
+    },
+    {
+      "repair_round": 7,
+      "detail_chars": 9000,
+      "cases_started": [
+        "5"
+      ],
+      "detail_ends_mid_record": true,
+      "includes_z_max_m": false,
+      "final_tray_predicate_same_as_v5": true
+    },
+    {
+      "repair_round": 8,
+      "detail_chars": 9000,
+      "cases_started": [
+        "5"
+      ],
+      "detail_ends_mid_record": true,
+      "includes_z_max_m": false,
+      "final_tray_predicate_same_as_v5": true
+    }
+  ],
+  "retrospective_height_check": {
+    "policy_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+    "initial_seeds": [
+      53,
+      54,
+      55
+    ],
+    "tray_top_mm": 10,
+    "threshold_above_tray_mm": 125,
+    "completed_cycles": [
+      {
+        "seed": 53,
+        "cycle": 3,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 130.3,
+        "oracle_height_above_tray_mm": 113.7,
+        "oracle_corner_spread_mm": 46.1
+      },
+      {
+        "seed": 53,
+        "cycle": 4,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 84.5,
+        "oracle_height_above_tray_mm": 80.4,
+        "oracle_corner_spread_mm": 59.4
+      },
+      {
+        "seed": 53,
+        "cycle": 5,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 147.5,
+        "oracle_height_above_tray_mm": 143.7,
+        "oracle_corner_spread_mm": 46.5
+      },
+      {
+        "seed": 53,
+        "cycle": 6,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 112.0,
+        "oracle_height_above_tray_mm": 100.1,
+        "oracle_corner_spread_mm": 58.5
+      },
+      {
+        "seed": 53,
+        "cycle": 7,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 87.8,
+        "oracle_height_above_tray_mm": 84.9,
+        "oracle_corner_spread_mm": 53.5
+      },
+      {
+        "seed": 53,
+        "cycle": 8,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 108.7,
+        "oracle_height_above_tray_mm": 104.7,
+        "oracle_corner_spread_mm": 31.7
+      },
+      {
+        "seed": 53,
+        "cycle": 10,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 104.8,
+        "oracle_height_above_tray_mm": 89.7,
+        "oracle_corner_spread_mm": 46.4
+      },
+      {
+        "seed": 53,
+        "cycle": 11,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 81.0,
+        "oracle_height_above_tray_mm": 76.5,
+        "oracle_corner_spread_mm": 50.2
+      },
+      {
+        "seed": 53,
+        "cycle": 12,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 128.4,
+        "oracle_height_above_tray_mm": 127.2,
+        "oracle_corner_spread_mm": 31.9
+      },
+      {
+        "seed": 53,
+        "cycle": 13,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 83.2,
+        "oracle_height_above_tray_mm": 80.7,
+        "oracle_corner_spread_mm": 61.8
+      },
+      {
+        "seed": 53,
+        "cycle": 14,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 104.1,
+        "oracle_height_above_tray_mm": 103.9,
+        "oracle_corner_spread_mm": 62.5
+      },
+      {
+        "seed": 53,
+        "cycle": 15,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 109.8,
+        "oracle_height_above_tray_mm": 106.8,
+        "oracle_corner_spread_mm": 70.6
+      },
+      {
+        "seed": 53,
+        "cycle": 16,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 165.4,
+        "oracle_height_above_tray_mm": 111.9,
+        "oracle_corner_spread_mm": 61.7
+      },
+      {
+        "seed": 53,
+        "cycle": 17,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 102.5,
+        "oracle_height_above_tray_mm": 102.4,
+        "oracle_corner_spread_mm": 64.3
+      },
+      {
+        "seed": 53,
+        "cycle": 18,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 106.3,
+        "oracle_height_above_tray_mm": 102.8,
+        "oracle_corner_spread_mm": 49.7
+      },
+      {
+        "seed": 53,
+        "cycle": 19,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 119.8,
+        "oracle_height_above_tray_mm": 116.1,
+        "oracle_corner_spread_mm": 46.9
+      },
+      {
+        "seed": 53,
+        "cycle": 20,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 96.0,
+        "oracle_height_above_tray_mm": 95.0,
+        "oracle_corner_spread_mm": 79.5
+      },
+      {
+        "seed": 54,
+        "cycle": 1,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 98.6,
+        "oracle_height_above_tray_mm": 94.0,
+        "oracle_corner_spread_mm": 27.4
+      },
+      {
+        "seed": 54,
+        "cycle": 2,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 103.5,
+        "oracle_height_above_tray_mm": 93.6,
+        "oracle_corner_spread_mm": 57.4
+      },
+      {
+        "seed": 54,
+        "cycle": 3,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 107.9,
+        "oracle_height_above_tray_mm": 101.8,
+        "oracle_corner_spread_mm": 55.5
+      },
+      {
+        "seed": 54,
+        "cycle": 4,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 110.9,
+        "oracle_height_above_tray_mm": 108.0,
+        "oracle_corner_spread_mm": 58.8
+      },
+      {
+        "seed": 54,
+        "cycle": 5,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 115.9,
+        "oracle_height_above_tray_mm": 107.5,
+        "oracle_corner_spread_mm": 56.1
+      },
+      {
+        "seed": 54,
+        "cycle": 6,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 101.0,
+        "oracle_height_above_tray_mm": 88.5,
+        "oracle_corner_spread_mm": 42.2
+      },
+      {
+        "seed": 54,
+        "cycle": 7,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 95.8,
+        "oracle_height_above_tray_mm": 86.3,
+        "oracle_corner_spread_mm": 40.1
+      },
+      {
+        "seed": 54,
+        "cycle": 8,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 105.5,
+        "oracle_height_above_tray_mm": 103.7,
+        "oracle_corner_spread_mm": 78.5
+      },
+      {
+        "seed": 54,
+        "cycle": 9,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 87.6,
+        "oracle_height_above_tray_mm": 84.3,
+        "oracle_corner_spread_mm": 77.5
+      },
+      {
+        "seed": 54,
+        "cycle": 10,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 129.3,
+        "oracle_height_above_tray_mm": 100.7,
+        "oracle_corner_spread_mm": 67.5
+      },
+      {
+        "seed": 54,
+        "cycle": 11,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 115.1,
+        "oracle_height_above_tray_mm": 112.6,
+        "oracle_corner_spread_mm": 61.9
+      },
+      {
+        "seed": 54,
+        "cycle": 12,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 101.3,
+        "oracle_height_above_tray_mm": 96.5,
+        "oracle_corner_spread_mm": 59.3
+      },
+      {
+        "seed": 54,
+        "cycle": 13,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 75.9,
+        "oracle_height_above_tray_mm": 71.6,
+        "oracle_corner_spread_mm": 31.1
+      },
+      {
+        "seed": 54,
+        "cycle": 14,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 107.3,
+        "oracle_height_above_tray_mm": 102.5,
+        "oracle_corner_spread_mm": 61.5
+      },
+      {
+        "seed": 54,
+        "cycle": 15,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 124.7,
+        "oracle_height_above_tray_mm": 121.0,
+        "oracle_corner_spread_mm": 47.9
+      },
+      {
+        "seed": 54,
+        "cycle": 16,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 125.9,
+        "oracle_height_above_tray_mm": 124.9,
+        "oracle_corner_spread_mm": 62.7
+      },
+      {
+        "seed": 54,
+        "cycle": 17,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 91.5,
+        "oracle_height_above_tray_mm": 89.7,
+        "oracle_corner_spread_mm": 57.7
+      },
+      {
+        "seed": 54,
+        "cycle": 18,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 111.0,
+        "oracle_height_above_tray_mm": 85.2,
+        "oracle_corner_spread_mm": 87.0
+      },
+      {
+        "seed": 54,
+        "cycle": 20,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 98.9,
+        "oracle_height_above_tray_mm": 88.0,
+        "oracle_corner_spread_mm": 90.2
+      },
+      {
+        "seed": 55,
+        "cycle": 1,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 96.0,
+        "oracle_height_above_tray_mm": 78.2,
+        "oracle_corner_spread_mm": 62.1
+      },
+      {
+        "seed": 55,
+        "cycle": 3,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 159.1,
+        "oracle_height_above_tray_mm": 84.2,
+        "oracle_corner_spread_mm": 88.5
+      },
+      {
+        "seed": 55,
+        "cycle": 5,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 105.1,
+        "oracle_height_above_tray_mm": 101.3,
+        "oracle_corner_spread_mm": 53.9
+      },
+      {
+        "seed": 55,
+        "cycle": 6,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 116.1,
+        "oracle_height_above_tray_mm": 109.9,
+        "oracle_corner_spread_mm": 52.2
+      },
+      {
+        "seed": 55,
+        "cycle": 7,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 125.2,
+        "oracle_height_above_tray_mm": 94.3,
+        "oracle_corner_spread_mm": 81.8
+      },
+      {
+        "seed": 55,
+        "cycle": 8,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 115.1,
+        "oracle_height_above_tray_mm": 110.9,
+        "oracle_corner_spread_mm": 53.1
+      },
+      {
+        "seed": 55,
+        "cycle": 9,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 112.7,
+        "oracle_height_above_tray_mm": 109.4,
+        "oracle_corner_spread_mm": 63.6
+      },
+      {
+        "seed": 55,
+        "cycle": 10,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 123.8,
+        "oracle_height_above_tray_mm": 90.8,
+        "oracle_corner_spread_mm": 66.5
+      },
+      {
+        "seed": 55,
+        "cycle": 11,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 113.0,
+        "oracle_height_above_tray_mm": 109.8,
+        "oracle_corner_spread_mm": 73.0
+      },
+      {
+        "seed": 55,
+        "cycle": 12,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 114.7,
+        "oracle_height_above_tray_mm": 111.6,
+        "oracle_corner_spread_mm": 34.4
+      },
+      {
+        "seed": 55,
+        "cycle": 13,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 127.0,
+        "oracle_height_above_tray_mm": 89.8,
+        "oracle_corner_spread_mm": 68.5
+      },
+      {
+        "seed": 55,
+        "cycle": 14,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 96.6,
+        "oracle_height_above_tray_mm": 93.4,
+        "oracle_corner_spread_mm": 79.4
+      },
+      {
+        "seed": 55,
+        "cycle": 15,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 116.6,
+        "oracle_height_above_tray_mm": 112.6,
+        "oracle_corner_spread_mm": 50.0
+      },
+      {
+        "seed": 55,
+        "cycle": 16,
+        "verified": false,
+        "rgbd_height_above_tray_mm": 129.1,
+        "oracle_height_above_tray_mm": 125.1,
+        "oracle_corner_spread_mm": 106.6
+      },
+      {
+        "seed": 55,
+        "cycle": 17,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 87.1,
+        "oracle_height_above_tray_mm": 88.2,
+        "oracle_corner_spread_mm": 67.8
+      },
+      {
+        "seed": 55,
+        "cycle": 20,
+        "verified": true,
+        "rgbd_height_above_tray_mm": 87.1,
+        "oracle_height_above_tray_mm": 81.9,
+        "oracle_corner_spread_mm": 68.2
+      }
+    ]
+  }
+}

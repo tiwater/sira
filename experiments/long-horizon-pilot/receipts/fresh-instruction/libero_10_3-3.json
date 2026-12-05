@@ -1,0 +1,117 @@
+{
+  "task": "libero_10_3",
+  "layout": 3,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "6fdc61f8c6ede800623c84991ababa238f4b168c83a6b40f901723b320ddfd67",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "ddac18e1dd9e4a3ab7fd1d6bd8e35155",
+  "result": {
+    "status": "stopped",
+    "reason": "The black bowl's near rim could not be located.",
+    "progress": []
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "near rim of black bowl",
+      "proposals": [
+        [
+          0.27736902236938477,
+          [
+            89.45941162109375,
+            56.81093978881836,
+            168.28326416015625,
+            86.55111694335938
+          ]
+        ],
+        [
+          0.25049033761024475,
+          [
+            0.0755462646484375,
+            0.5407085418701172,
+            76.26949310302734,
+            18.55162239074707
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "near rim of black bowl",
+      "proposals": [
+        [
+          0.27736902236938477,
+          [
+            89.45941162109375,
+            56.81093978881836,
+            168.28326416015625,
+            86.55111694335938
+          ]
+        ],
+        [
+          0.25049033761024475,
+          [
+            0.0755462646484375,
+            0.5407085418701172,
+            76.26949310302734,
+            18.55162239074707
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "calls": 2,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "near rim of black bowl"
+      },
+      "state": "done",
+      "latency_ms": 96.42,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "near rim of black bowl"
+      },
+      "state": "done",
+      "latency_ms": 93.53,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    }
+  ]
+}

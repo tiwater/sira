@@ -7,19 +7,19 @@ from typing import Any, Mapping
 
 import pytest
 
-from trax.attribution import classify_mcp_execution
-from trax.config import (
+from sira.attribution import classify_mcp_execution
+from sira.config import (
     CapabilityRequirementConfig,
     ExperimentBudgetConfig,
     HostConnectionConfig,
     ObjectBindingConfig,
     SceneConfig,
 )
-from trax.edge_adapter import EdgeHostAdapter
-from trax.journal import Journal
-from trax.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from trax.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
-from trax.spatial_contract import (
+from sira.edge_adapter import EdgeHostAdapter
+from sira.journal import Journal
+from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
+from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.spatial_contract import (
     ClockTimestamp,
     SceneCursor,
     SpatialChange,

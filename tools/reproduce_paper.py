@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections import Counter
 import os
 from pathlib import Path
 import subprocess
@@ -34,6 +35,11 @@ EXP_V2 = ROOT / "experiments" / "goal-v2-20261122"
 EXP_V3 = ROOT / "experiments" / "goal-v3-simex-parity"
 EXP_M1 = ROOT / "experiments" / "trax-2.0-m1"
 EXP_ID = ROOT / "experiments" / "identity-recovery"
+EXP_LADDER = ROOT / "experiments" / "ladder-simpler-long"
+EXP_TOWEL = ROOT / "experiments" / "deformable-towel-closed-loop"
+EXP_ABL = ROOT / "experiments" / "iros-ablation-attribution"
+EXP_HITL = ROOT / "experiments" / "hitl-wrong-object-pick"
+EXP_RST = ROOT / "experiments" / "workflow-skill-pair"
 
 
 def _sha256_short(path: Path) -> str:
@@ -73,6 +79,16 @@ def verify_receipts() -> dict[str, Any]:
         "libero_spatial": EXP_M1 / "libero-spatial-full" / "libero_report.json",
         "libero_object": EXP_M1 / "libero-object-blind" / "libero_report.json",
         "identity_pilot": EXP_ID / "paired-comparison.json",
+        "ladder_full": EXP_LADDER / "simplerenv_long_full_54tasks_summary.json",
+        "ladder_stateless": EXP_LADDER / "open_vocab_v1_stateless_dual_panel_report.json",
+        "ladder_static_dino": EXP_LADDER / "open_vocab_dino_dual_panel_report.json",
+        "ladder_keyframes": EXP_LADDER / "open_vocab_dino_wm_dual_panel_report.json",
+        "order_verification": ROOT / "experiments/dino-wm-cafe-stack/dino_wm_cafe_report.json",
+        "ladder_open_vocab": EXP_LADDER / "open_vocab_dual_panel_report.json",
+        "towel_closed_loop": EXP_TOWEL / "evolution_report.json",
+        "hitl_so101": EXP_HITL / "acceptance_report.json",
+        "subprocess_restart_69": EXP_RST / "integrated-restart.json",
+        "iros_ablation": EXP_ABL / "ablation_attribution_report.json",
     }
     hashes: dict[str, str] = {}
     for key, path in receipts.items():
@@ -148,6 +164,53 @@ def verify_receipts() -> dict[str, Any]:
     assert idp["summary"]["always_regrasp"]["successes"] == 14
     assert idp["summary"]["always_regrasp"]["unnecessary"] == 8
 
+    # LADDER RGB-D, Open-Vocab, Deformable Towel, Subprocess Restart & Unified Ablations
+    lad = _load_json(receipts["ladder_full"])
+    assert lad["official_leaderboard_score_full_54_tasks"]["episodes"] == 1296
+    from sira.contracts import digest
+    verified_policy = digest((EXP_LADDER / "v_usable_verified.py").read_text())
+    for variant, expected in (("ladder_stateless", (56, 32)), ("ladder_open_vocab", (73, 37)),
+                              ("ladder_static_dino", (72, 34)), ("ladder_keyframes", (77, 43))):
+        report = _load_json(receipts[variant])
+        if variant != "ladder_stateless":
+            assert report["policy_sha256"] == verified_policy
+        assert report["evidence_source"] == "simulator" and report["online_llm_or_vla_calls"] == 0
+        episodes = []
+        for split, passed, total in zip(("panel_a_held_out", "panel_b_blind_unseen"), expected, (80, 48)):
+            panel = report[split]
+            rows = [row for task in panel["per_task"].values() for row in task["episodes"]]
+            assert len(rows) == panel["total"] == total
+            assert sum(row["passed"] for row in rows) == panel["passed"] == passed
+            episodes.extend(rows)
+        assert report["combined_128_episodes"]["passed"] == sum(expected)
+        if variant == "ladder_keyframes":
+            assert Counter((row["passed"], row["policy_status"]) for row in episodes) == {
+                (True, "paused_for_operator"): 120, (False, "paused_for_operator"): 7, (False, "completed"): 1,
+            }
+            assert Counter(row["policy_reason"] for row in episodes if row["passed"]) == {
+                "release_requires_reconciliation": 116, "unable_to_clear_view": 4,
+            }
+    orders = _load_json(receipts["order_verification"])
+    assert orders["evidence_source"] == "simulator" and orders["hardware_approval"] is False
+    for variant, good in (("es_rgbd_only", 7), ("es_static_dino", 12), ("dino_wm_full", 34)):
+        rows = orders["episodes_by_architecture"][variant]
+        assert sorted(row["seed"] for row in rows) == list(range(200, 240))
+        assert sum(row["autonomous_good_order"] for row in rows) == good
+        assert sum(not row["oracle_metrics"]["rear_tray_hazard_present"] for row in rows) == 34
+        if variant == "dino_wm_full":
+            assert sum(row["safe_operator_handoff"] for row in rows) == 6
+            assert not any(row["defective_order_escaped"] for row in rows)
+    twl = _load_json(receipts["towel_closed_loop"])
+    assert twl["held_out_evaluation"]["v_final_evolved"]["passed"] == 15
+    assert twl["continuous_endurance_shift"]["v_final_evolved"]["passed_cycles"] == 17
+    hitl = _load_json(receipts["hitl_so101"])
+    assert hitl["evidence_source"] == "simulator" and hitl["hardware_approval"] is False
+    abl = _load_json(receipts["iros_ablation"])
+    assert abl["physical_robot_runs"] == 0 and abl["hardware_approval"] is False
+    assert abl["workstation_ablation_84"]["summary_by_arm"]["sira_full"]["passed"] == 77
+    assert abl["combo_multiseed_60"]["summary_by_arm"]["sira_pipelined_journaled"]["passed"] == 60
+    assert abl["hitl_distillation_ablation_20"]["summary_by_arm"]["sira_zero_intervention_gate"]["passed"] == 20
+
     # Check frozen winning policy files exist on disk
     frozen_policies = [
         EXP_V2 / "cafebench-v2" / "policies" / "craft_full.py",
@@ -169,7 +232,7 @@ def verify_receipts() -> dict[str, Any]:
 
 
 def _sim_config() -> Any:
-    from trax.config import SceneConfig
+    from sira.config import SceneConfig
 
     cfg = SceneConfig.from_file(ROOT / "examples" / "single_cup_coffee_config.json")
     data = cfg.to_dict()
@@ -184,9 +247,9 @@ def replay_frozen_policies(robosuite_seeds: list[int]) -> dict[str, Any]:
     os.environ.setdefault("MUJOCO_GL", "egl")
     import mujoco  # type: ignore[import-not-found]
 
-    from trax.host_driver import create_host_driver
-    from trax.journal import Journal
-    from trax.operations import run_recorded_shadow_check
+    from sira.host_driver import create_host_driver
+    from sira.journal import Journal
+    from sira.operations import run_recorded_shadow_check
     from benchmarks.cafebench_v2 import _eval_one_v2_scenario, cafebench_v2_eval_scenarios
     from benchmarks.combo_bench import run_combo_operations_benchmark
     from benchmarks.sim2sim_bench import _execute_target_trial, sim2sim_heldout_target_scenarios

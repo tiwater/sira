@@ -1,0 +1,253 @@
+{
+  "task": "libero_object_2",
+  "collection": 2,
+  "layout": 25,
+  "evidence_source": "simulator",
+  "grounding": "joint",
+  "wrist_view": false,
+  "reference_sha256": null,
+  "policy_sha256": "d108e18ebd159248ebdcc81e74a6059c25b4f7403a9268c59509bce07d4b26ad",
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 280,
+    "invalid_reason": null,
+    "native_control_steps": 126,
+    "native_reference_step_limit": 280,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "result": {
+    "reason": "releases_commanded",
+    "released": [
+      "salad dressing"
+    ]
+  },
+  "error": null,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": [
+          "salad dressing"
+        ]
+      },
+      "state": "done",
+      "latency_ms": 9768.34,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"sources\": [{\"label\": \"salad dressing\", \"xyz\": [-0.18659898800250563, -0.0810749004571947, 0.14900824188181971]}], \"destination\": [-0.06679067406520944, 0.26433436216008294, 0.10043403106305848]}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 138.97,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-grip-2-1796432142537896642",
+      "result_preview": "{\"xyz\": [-0.14846466056582386, 2.4323931880270313e-12, 0.2612794757296402], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.18659898800250563,
+          -0.0810749004571947,
+          0.2890082418818197
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 183.88,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-move-3-1796432142703820315",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.18659898800250563,
+          -0.0810749004571947,
+          0.13100824188181973
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 263.28,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-move-4-1796432142911470087",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 122.09,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-grip-5-1796432143204440632",
+      "result_preview": "{\"xyz\": [-0.18824922176427647, -0.08156825641712781, 0.12861239637092786], \"width\": 0.036838535166326104}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.18659898800250563,
+          -0.0810749004571947,
+          0.2890082418818197
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 233.99,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-move-6-1796432143355955914",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.06679067406520944,
+          0.26433436216008294,
+          0.2890082418818197
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 439.85,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-move-7-1796432143617689398",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.04,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.06553865827421909, 0.2702064427173392, 0.29053537909801785], \"width\": 0.03682417425641331}"
+    },
+    {
+      "step": 9,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 123.23,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "6a07cabdba4f4e4189cac06d55a4dbfd-grip-9-1796432144081943745",
+      "result_preview": "{\"xyz\": [-0.06214934904639888, 0.26767432364794874, 0.2930756622180396], \"width\": 0.07617272709286685}"
+    }
+  ],
+  "detections": [
+    {
+      "step": 0,
+      "image_sha256": "3d3b0fce78f621a63af7ffd5826a9b14d1372ee0a0e0d889a531bb35404b6eb8",
+      "packet": {
+        "sources": [
+          {
+            "label": "salad dressing",
+            "point": [
+              419,
+              351
+            ]
+          }
+        ],
+        "destination": [
+          791,
+          455
+        ]
+      }
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        -0.18659898800250563,
+        -0.0810749004571947,
+        0.2890082418818197
+      ],
+      "errors_m": [
+        0.09378833022241496,
+        0.028792189521552623,
+        0.018103679682271213,
+        0.008999030544296124
+      ]
+    },
+    {
+      "target": [
+        -0.18659898800250563,
+        -0.0810749004571947,
+        0.13100824188181973
+      ],
+      "errors_m": [
+        0.1515944654299854,
+        0.09565099332682825,
+        0.030841782729559335,
+        0.015693090604934443,
+        0.006669253854083274
+      ]
+    },
+    {
+      "target": [
+        -0.18659898800250563,
+        -0.0810749004571947,
+        0.2890082418818197
+      ],
+      "errors_m": [
+        0.16040509321316945,
+        0.10646969476295828,
+        0.04354762141580457,
+        0.012864894996199458,
+        0.007272797357795449
+      ]
+    },
+    {
+      "target": [
+        -0.06679067406520944,
+        0.26433436216008294,
+        0.2890082418818197
+      ],
+      "errors_m": [
+        0.36516313949025936,
+        0.29796906428429026,
+        0.22199054931377907,
+        0.1549010791105683,
+        0.08740840385756699,
+        0.0202174958960659,
+        0.015054503393314378,
+        0.0061952418587891585
+      ]
+    }
+  ]
+}

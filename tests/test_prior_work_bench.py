@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.cafebench import cafebench_v1_scenarios
-from trax.config import SceneConfig
-from trax.host_driver import FixtureHostDriver
+from sira.config import SceneConfig
+from sira.host_driver import FixtureHostDriver
 from benchmarks.prior_work_bench import (
     CapXSkillLibrary,
     PRIOR_WORK_LITERATURE_MATRIX,

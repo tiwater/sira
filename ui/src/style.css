@@ -367,3 +367,28 @@
     align-self: stretch;
   }
 }
+
+.sim-object-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border: 1px solid #85dbd9;
+  border-radius: 4px;
+  color: #fff;
+  background: #10292de8;
+  font: 11px/15px ui-monospace, monospace;
+  white-space: nowrap;
+}
+.sim-object-label::after {
+  content: "";
+  position: absolute;
+  left: var(--anchor-x);
+  top: var(--anchor-y);
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #1d3639;
+  border-radius: 50%;
+  background: #86f0e7;
+}

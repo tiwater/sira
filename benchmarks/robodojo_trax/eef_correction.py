@@ -7,7 +7,7 @@ the current request. Never reuse a response after timeout or uncertain execution
 import json
 import math
 
-from trax.backends import invoke_backend
+from sira.backends import invoke_backend
 
 ARMS = ("left", "right")
 

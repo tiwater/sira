@@ -1,0 +1,891 @@
+{
+  "evidence_source": "simulator",
+  "hardware_approval": false,
+  "starting_policy": "../extra-rounds/v_final_evolved.py",
+  "development": {
+    "reset_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "shift_seed": 53,
+    "cycles": 8,
+    "slip_probability": 0.16,
+    "lost_ack_cycles": [
+      2,
+      5
+    ]
+  },
+  "evaluation": {
+    "shift_seeds": [
+      61,
+      62,
+      63
+    ],
+    "cycles_per_shift": 20,
+    "slip_probability": 0.15,
+    "lost_ack_cycles": [
+      2,
+      6,
+      11
+    ]
+  },
+  "round_budget_per_arm": 2,
+  "training": {
+    "control": {
+      "model": "codex_cli/gpt-6.2-astra/medium",
+      "offline_calls": 2,
+      "starting_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "selected_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "candidates": [
+        {
+          "candidate_sha256": "5e9d402e8fe9465ac61c4c94adb3b8483343faa274e3a0a32b741c724c009a10",
+          "verified_autonomous": 2,
+          "false_completions": 0,
+          "operator_pauses": 14,
+          "accepted": false,
+          "decision": "accuracy_regression"
+        },
+        {
+          "candidate_sha256": "090123bc145d0179bb149c5557480ecfce50c472af149c900e2d4e5dc0cb15db",
+          "verified_autonomous": 11,
+          "false_completions": 0,
+          "operator_pauses": 5,
+          "accepted": false,
+          "decision": "accuracy_regression"
+        }
+      ]
+    },
+    "paired": {
+      "model": "codex_cli/gpt-6.2-astra/medium",
+      "offline_calls": 2,
+      "starting_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "selected_sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "candidates": [
+        {
+          "candidate_sha256": "4a7e21bc011967948a8fadb25da9da6ecf77b86d52b2c3069e4185d92a5162b4",
+          "verified_autonomous": 2,
+          "false_completions": 0,
+          "operator_pauses": 14,
+          "accepted": false,
+          "decision": "accuracy_regression",
+          "prompt_case_kinds": [
+            "false_completion",
+            "verified_but_held",
+            "unfinished"
+          ]
+        },
+        {
+          "candidate_sha256": "dcb824f730a51befab9c0e8bb4f61b29a9fb31766b0c9548a9d29475a7c76647",
+          "verified_autonomous": 12,
+          "false_completions": 0,
+          "operator_pauses": 4,
+          "accepted": false,
+          "decision": "accuracy_regression",
+          "prompt_case_kinds": [
+            "false_completion",
+            "verified_but_held",
+            "unfinished"
+          ]
+        }
+      ]
+    }
+  },
+  "evaluation_by_policy": {
+    "base": {
+      "sha256": "48c8e6d2c15e30edb7159e64a2b54b93cb9f9f44e88a984a9f0544f747add27e",
+      "counts": {
+        "verified_autonomous_completions": 36,
+        "false_completions": 17,
+        "paused_for_operator": 7,
+        "passed_cycles": 39,
+        "duplicate_non_idempotent": 0,
+        "unreconciled_unknown": 0,
+        "mid_shift_resets": 0
+      },
+      "pause_reasons": {
+        "tray_packet_geometry_unconfirmed": 7
+      },
+      "shifts": [
+        {
+          "seed": 61,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 7,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 11,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            }
+          ]
+        },
+        {
+          "seed": 62,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 9,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 13,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            }
+          ]
+        },
+        {
+          "seed": 63,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 13,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 14,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 19,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            }
+          ]
+        }
+      ]
+    },
+    "last-paired-proposal": {
+      "sha256": "dcb824f730a51befab9c0e8bb4f61b29a9fb31766b0c9548a9d29475a7c76647",
+      "counts": {
+        "verified_autonomous_completions": 27,
+        "false_completions": 5,
+        "paused_for_operator": 28,
+        "passed_cycles": 33,
+        "duplicate_non_idempotent": 0,
+        "unreconciled_unknown": 0,
+        "mid_shift_resets": 0
+      },
+      "pause_reasons": {
+        "tray_packet_geometry_unconfirmed": 13,
+        "fold_axes_inconsistent": 15
+      },
+      "shifts": [
+        {
+          "seed": 61,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 6,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 8,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 9,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 11,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 13,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 14,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 17,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 18,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 19,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 20,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "seed": 62,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 2,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 4,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 6,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 9,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 10,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 11,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 13,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 14,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 15,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 16,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 17,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 18,
+              "policy_status": "paused_for_operator",
+              "reason": "fold_axes_inconsistent",
+              "verified": false
+            },
+            {
+              "cycle": 19,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            }
+          ]
+        },
+        {
+          "seed": 63,
+          "cycles": [
+            {
+              "cycle": 1,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 2,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 3,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 4,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 5,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 6,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 7,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 8,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 9,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 10,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 11,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 12,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            },
+            {
+              "cycle": 13,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 14,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": false
+            },
+            {
+              "cycle": 15,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 16,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 17,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 18,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": true
+            },
+            {
+              "cycle": 19,
+              "policy_status": "paused_for_operator",
+              "reason": "tray_packet_geometry_unconfirmed",
+              "verified": true
+            },
+            {
+              "cycle": 20,
+              "policy_status": "completed",
+              "reason": null,
+              "verified": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "starting_development": {
+    "false_completions": 1,
+    "operator_pauses": 2,
+    "verified_autonomous": 13
+  }
+}

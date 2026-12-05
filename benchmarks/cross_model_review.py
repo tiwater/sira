@@ -5,7 +5,7 @@ from itertools import product
 import argparse
 import time
 
-from trax.backends import invoke_backend
+from sira.backends import invoke_backend
 
 MODELS = {"astra": ("codex_cli", "gpt-6.2-astra"), "carbon": ("agy_cli", "gemini-4-carbon-medium")}
 FIELDS = ("hold", "alignment", "release")

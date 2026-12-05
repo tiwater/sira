@@ -1,0 +1,65 @@
+{
+  "robot_type": "arx_sim",
+  "ee_type": "arx_gripper",
+  "prompt": "Pick up the cup by its handle and hook it onto the cup rack",
+  "episode_idx": 0,
+  "images": {
+    "head": {
+      "width": 640,
+      "height": 480,
+      "encoding": "JPEG",
+      "bytes": 85847,
+      "sha256": "f55301d58ef3572d0e93917efd8fa9f0dba55f6b554bab4dc082f3441ae9e3ba",
+      "calibration_available": true
+    },
+    "hand_left": {
+      "width": 640,
+      "height": 480,
+      "encoding": "JPEG",
+      "bytes": 83845,
+      "sha256": "2a99526d27c13099e435b23145fab7135ba27f5aa417d61c8581dc1d33381842",
+      "calibration_available": true
+    },
+    "hand_right": {
+      "width": 640,
+      "height": 480,
+      "encoding": "JPEG",
+      "bytes": 86613,
+      "sha256": "2ce9bb702a3f8641abfcab88e1f30a7adce52bb8a570379b0218f59c7fa72de5",
+      "calibration_available": true
+    },
+    "head_depth": {
+      "width": 640,
+      "height": 480,
+      "encoding": "RAW_UINT16",
+      "bytes": 614400,
+      "sha256": "b751cdd501c46f2d02b1947ba1934ecc2ce0741e6e2acd182b030f1f2b1cdaae",
+      "calibration_available": null
+    },
+    "hand_left_depth": {
+      "width": 640,
+      "height": 480,
+      "encoding": "RAW_UINT16",
+      "bytes": 614400,
+      "sha256": "9ef1d3373bfe7d449bd22faf080e493c9c01407d714f836898f621138df5dfe2",
+      "calibration_available": null
+    },
+    "hand_right_depth": {
+      "width": 640,
+      "height": 480,
+      "encoding": "RAW_UINT16",
+      "bytes": 614400,
+      "sha256": "7630a33600a4797529313ecb7ec2ffe060ff9f14b411fa27f3d1133e06c152ae",
+      "calibration_available": null
+    }
+  },
+  "state_groups": [
+    "arm_joint_states",
+    "end_pose",
+    "gripper_states",
+    "head_joint_states",
+    "waist_joint_states"
+  ],
+  "actions_issued": 0,
+  "receiver": "diagnostic capture only"
+}

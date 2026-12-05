@@ -1,0 +1,239 @@
+{
+  "task": "PickPlaceCounterToSink",
+  "seed": 10,
+  "split": "pretrain",
+  "evidence_source": "simulator",
+  "instruction": "Pick the dish brush from the counter and place it in the sink.",
+  "policy_sha256": "d108e18ebd159248ebdcc81e74a6059c25b4f7403a9268c59509bce07d4b26ad",
+  "visual": {
+    "instruction": "Pick the dish brush from the counter and place it in the sink.",
+    "image_sha256": "4aafb885cf20cdd0cb4238277f79f8eb1172e50480842a90275f54a9e916e813",
+    "packet": {
+      "sources": [
+        {
+          "label": "dish brush",
+          "point": [
+            208,
+            683
+          ]
+        }
+      ],
+      "destination": [
+        401,
+        634
+      ]
+    }
+  },
+  "result": {
+    "reason": "releases_commanded",
+    "released": [
+      "dish brush"
+    ]
+  },
+  "error": null,
+  "success": false,
+  "steps": 146,
+  "trace": [
+    {
+      "step": 1,
+      "action": "targets",
+      "arguments": {
+        "completed": [
+          "dish brush"
+        ]
+      },
+      "state": "done",
+      "latency_ms": 1.61,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"sources\": [{\"label\": \"dish brush\", \"xyz\": [0.3684658746218131, 0.5427902323729268, 0.2558981921331174]}], \"destination\": [0.6017402598174953, 0.2814286411015365, 0.0913670505933778]}"
+    },
+    {
+      "step": 2,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 10002.95,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-grip-2-1796406427290614831",
+      "result_preview": "{\"xyz\": [0.2498498409986496, -0.002950080903246999, 0.5879332423210144], \"width\": 0.07780925929546356}"
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.3684658746218131,
+          0.5427902323729268,
+          0.3958981921331174
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 33237.07,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-move-3-1796406437347521760",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.3684658746218131,
+          0.5427902323729268,
+          0.2378981921331174
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 10422.22,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-move-4-1796406470633920299",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 8036.32,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-grip-5-1796406481156142847",
+      "result_preview": "{\"xyz\": [0.36966001987457275, 0.538886308670044, 0.23220649361610413], \"width\": 0.030149919912219048}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.3684658746218131,
+          0.5427902323729268,
+          0.3958981921331174
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 13332.76,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-move-6-1796406489213795392",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.6017402598174953,
+          0.2814286411015365,
+          0.3958981921331174
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 20408.54,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-move-7-1796406502566190334",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 8,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.04,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.5999849438667297, 0.2760356068611145, 0.3969300091266632], \"width\": 0.022193405777215958}"
+    },
+    {
+      "step": 9,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 8190.02,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "766693b1ef8d412a8adb6ed877a335e1-grip-9-1796406522994558894",
+      "result_preview": "{\"xyz\": [0.5965818762779236, 0.27847376465797424, 0.39335572719573975], \"width\": 0.07430686056613922}"
+    }
+  ],
+  "waypoints": [
+    {
+      "target": [
+        0.3684658746218131,
+        0.5427902323729268,
+        0.3958981921331174
+      ],
+      "errors_m": [
+        0.5905757474430658,
+        0.5131768947197856,
+        0.4307923932462562,
+        0.3618234146352439,
+        0.2985304879821284,
+        0.23590821927180963,
+        0.17370470745137082,
+        0.11247066554302582,
+        0.05413366871208624,
+        0.009471395917465306
+      ]
+    },
+    {
+      "target": [
+        0.3684658746218131,
+        0.5427902323729268,
+        0.2378981921331174
+      ],
+      "errors_m": [
+        0.14941992672482785,
+        0.10609502993222057,
+        0.05220066601212528,
+        0.00819066785775818
+      ]
+    },
+    {
+      "target": [
+        0.3684658746218131,
+        0.5427902323729268,
+        0.3958981921331174
+      ],
+      "errors_m": [
+        0.1637425991199217,
+        0.11321950491603973,
+        0.05111963035734779,
+        0.012508758238391144,
+        0.011922393400635703
+      ]
+    },
+    {
+      "target": [
+        0.6017402598174953,
+        0.2814286411015365,
+        0.3958981921331174
+      ],
+      "errors_m": [
+        0.34673524445428244,
+        0.27907892898789777,
+        0.190148996605702,
+        0.09797017083735753,
+        0.019724166896114583,
+        0.019275395826995778,
+        0.005764598746968083
+      ]
+    }
+  ]
+}

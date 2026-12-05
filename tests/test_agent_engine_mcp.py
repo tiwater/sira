@@ -8,21 +8,21 @@ import time
 
 import pytest
 
-from trax.agent_engine import TraxAgentEngine
-from trax.config import SceneConfig
-from trax.mcp_protocol import MCPClient
-from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
-from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+from sira.agent_engine import SiraAgentEngine
+from sira.config import SceneConfig
+from sira.mcp_protocol import MCPClient
+from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
+from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
-def _wait_idle(eng: TraxAgentEngine, timeout_s: float = 30.0) -> dict:
+def _wait_idle(eng: SiraAgentEngine, timeout_s: float = 30.0) -> dict:
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
         st = eng.get_state()
         if not st["busy"]:
             return st
         time.sleep(0.05)
-    raise TimeoutError("TraxAgentEngine did not finish within timeout")
+    raise TimeoutError("SiraAgentEngine did not finish within timeout")
 
 
 def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -> None:
@@ -120,7 +120,7 @@ def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -
     try:
         mcp_url = f"http://127.0.0.1:{port}/mcp"
         with tempfile.TemporaryDirectory(prefix="trax-agent-mcp-") as tmp:
-            eng = TraxAgentEngine(
+            eng = SiraAgentEngine(
                 Path(tmp),
                 lambda: (MCPClient(transport="http", url=mcp_url, timeout_s=15.0), mcp_url),
                 llm_fn=mock_llm,

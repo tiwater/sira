@@ -1,0 +1,11 @@
+{
+  "order": {"valid": "bind"},
+  "bind": {"fresh": "align", "resumed": "wait"},
+  "align": {"safe": "start"},
+  "start": {"accepted": "wait", "uncertain": "query"},
+  "query": {"accepted": "wait"},
+  "wait": {"ready": "inspect"},
+  "inspect": {"verified": "deliver"},
+  "deliver": {"delivered": "close_order"},
+  "close_order": {"recorded": "complete"}
+}

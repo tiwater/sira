@@ -16,14 +16,14 @@ from pathlib import Path
 import time
 from typing import Any, Sequence
 
-from trax.attribution import classify_mcp_execution
-from trax.mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION
-from trax.sandbox import (
+from sira.attribution import classify_mcp_execution
+from sira.mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION
+from sira.sandbox import (
     GovernedMCPProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
-from trax.self_audit import profile_mcp_trace
+from sira.self_audit import profile_mcp_trace
 
 from .full_skill_report import report as full_skill_report
 from .mcp_embodiment import (
@@ -76,6 +76,7 @@ def _eval_case_worker(job: dict[str, Any]) -> dict[str, Any]:
     dojo_root = Path(rt["dojo"])
     dino_dir = Path(rt["dino_dir"])
     clip_dir = Path(rt.get("clip_dir") or (Path(rt["root"]) / "models" / "clip-vit-base-patch32"))
+    dinov2_dir = Path(rt.get("dinov2_dir") or (Path(rt["root"]) / "models" / "dinov2-small"))
 
     kin = BimanualKinematicsPlanner(dojo_root)
     vis = CalibratedVisionOwner(
@@ -83,6 +84,7 @@ def _eval_case_worker(job: dict[str, Any]) -> dict[str, Any]:
         kin,
         detector_path=dino_dir,
         clip_path=clip_dir if clip_dir.exists() else None,
+        dinov2_path=dinov2_dir if dinov2_dir.exists() else None,
     )
     runtime_task = str(identity["runtime_task"])
     eval_seed = int(identity["eval_seed"])

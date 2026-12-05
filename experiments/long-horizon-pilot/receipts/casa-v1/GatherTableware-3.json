@@ -1,0 +1,20 @@
+{
+  "task": "GatherTableware",
+  "seed": 3,
+  "evidence_source": "simulator",
+  "split": "pretrain",
+  "policy_sha256": "4e8074a1d6982a8b48adf3775bb21753ac3b9b9bbb271f022ab0d91e4d040408",
+  "port": "arm_only_rgbd",
+  "version": "1.0.1",
+  "instruction": "Gather all objects into one cabinet and sort the glasses and bowls to opposite sides.",
+  "result": {
+    "status": "stopped",
+    "reason": "Unsupported or incomplete action: gather all objects into one cabinet and sort the glasses and bowls to opposite sides"
+  },
+  "error": null,
+  "steps": 0,
+  "success": false,
+  "calls": 0,
+  "trace": [],
+  "detections": []
+}

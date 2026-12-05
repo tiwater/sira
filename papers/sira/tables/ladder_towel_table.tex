@@ -1,0 +1,18 @@
+% Auto-generated from experiments/ladder-simpler-long/simplerenv_long_full_54tasks_summary.json (sha256:0985a10aeab9) and experiments/deformable-towel-closed-loop/evolution_report.json (sha256:a0c560e0bc33)
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+System & Scope / Regime & Online VLM/VLA & Full ($1{,}296$ eps) & Lite ($48$ eps) & Subgoal Prog. \\
+\midrule
+\rowcolor{traxrow}
+\textbf{SIRA (Ours)} & Full 54 tasks ($N\le 3$ synth.) & \textbf{0 calls} & \textbf{85.6\%$\pm$2.0\% (1109/1296)} & \textbf{93.8\%$\pm$10.6\%} & \textbf{95.0\%} \\
+GPT-Policy (Paper \#1) & Full 54 tasks & Every atomic step & 60.3\% & --- & --- \\
+PSP-Agent (Paper \#2) & Full 54 tasks & Online VLM & 37.1\% & --- & --- \\
+CaP-X (Paper) & Full 54 tasks & Online VLM + SAM3 & 28.7\% & --- & --- \\
+VoLo + Bridge (Paper) & Full 54 tasks & Online VLM + VLA & 25.5\% & --- & --- \\
+PAT (Community) & Full 54 tasks & Qwen3.8 + Molmo2 & 23.2\% & --- & --- \\
+Bridge VLA / TiPToP & Full 54 tasks & Online VLA / TAMP & 8.7\% / 6.7\% & --- & --- \\
+PoliAct1-Preview (Lite \#1) & Lite 2 tasks only & Qwen3.8-Max & --- & 83.3\% & --- \\
+\midrule
+\textbf{SIRA Towel v5} & Closed-loop cloth ($n{=}16$ / 20-cyc) & \textbf{0 calls} & \textbf{15/16 (93.8\%)} & \textbf{17/20 (85.0\%)} & 19/19 recirc. \\
+\bottomrule
+\end{tabular}

@@ -6,7 +6,7 @@ or task success. Only host-supported responses pass through bind().
 """
 import hashlib
 
-from trax.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
+from sira.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
 from .eef_correction import bind, review_request
 
 

@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from trax.backends import invoke_backend
+from sira.backends import invoke_backend
 
 
 PROMPT = """The image shows one demonstrated stage in chronological columns: reset, closure,

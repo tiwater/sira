@@ -17,19 +17,22 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1"]
 ui = ["sira-console==0.3.0"]
+zenoh = ["eclipse-zenoh>=1.0.0", "numpy>=1.24,<2.3"]
+evidencescene = ["evidencescene>=3.2.0rc4"]
 mujoco = ["mujoco>=3.1,<3.4", "numpy>=1.24,<2.3", "Pillow>=10.0"]
 robosuite = ["mujoco>=3.1,<3.4", "numpy>=1.24,<2.3", "Pillow>=10.0", "scipy>=1.11", "robosuite>=1.4"]
 
 [project.scripts]
-sira = "trax.cli:main"
-trax = "trax.cli:main"
+sira = "sira.cli:main"
 
-[project.entry-points."trax.backends"]
-fixture = "trax.host_driver:FixtureHostDriver"
-http = "trax.host_driver:HttpHostDriver"
-recorded = "trax.recorded_driver:RecordedDataHostDriver"
-mujoco_so101 = "trax.mujoco_so101_driver:create_so101_backend"
-mujoco_cafe = "trax.mujoco_cafe_driver:MuJoCoCafeHostDriver"
+[project.entry-points."sira.backends"]
+fixture = "sira.host_driver:FixtureHostDriver"
+http = "sira.host_driver:HttpHostDriver"
+remote_mcp = "sira.remote_mcp_driver:RemoteMCPHostDriver"
+zenoh_mcp = "sira.zenoh_mcp_driver:ZenohMCPHostDriver"
+recorded = "sira.recorded_driver:RecordedDataHostDriver"
+mujoco_so101 = "sira.mujoco_so101_driver:create_so101_backend"
+mujoco_cafe = "sira.mujoco_cafe_driver:MuJoCoCafeHostDriver"
 
 [project.urls]
 Homepage = "https://tiwater.github.io/sira/"

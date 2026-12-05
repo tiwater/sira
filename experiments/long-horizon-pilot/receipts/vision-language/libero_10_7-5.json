@@ -1,0 +1,259 @@
+{
+  "task": "libero_10_7",
+  "layout": 5,
+  "collection": 2,
+  "grounder": "gpt-6.2-astra/low",
+  "policy_sha256": "ef224242a9d8cf97d69157e9430d37801873886d3fb2f921c62b8779a7a3772c",
+  "evidence_source": "simulator",
+  "episode": "1c03164011dd4acba822844b26cdc354",
+  "result": {
+    "status": "stopped",
+    "reason": "The observed alphabet soup can did not track the gripper lift.",
+    "progress": [
+      {
+        "object": "alphabet soup can",
+        "stage": "close attempted"
+      }
+    ]
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 69,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          1.0,
+          [
+            129.536,
+            114.432,
+            154.112,
+            150.272
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "exposed inner bottom of basket",
+      "proposals": [
+        [
+          1.0,
+          [
+            216.064,
+            141.056,
+            248.32,
+            148.736
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          1.0,
+          [
+            60.416,
+            108.8,
+            84.992,
+            143.616
+          ]
+        ]
+      ],
+      "step": 69
+    }
+  ],
+  "calls": 10,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 10723.66,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.11450897622894107, 0.03834069533809424, 0.49655122439198085]}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "exposed inner bottom of basket"
+      },
+      "state": "done",
+      "latency_ms": 11595.39,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.04303226173716701, 0.267154387251886, 0.5042600802337118]}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 114.95,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "1c03164011dd4acba822844b26cdc354-grip-3-1796405454158428901",
+      "result_preview": "{\"xyz\": [-0.05846466056582392, 2.4323931879406317e-12, 0.6812794757296401], \"width\": 0.07859908787045383}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.11450897622894107,
+          0.03834069533809424,
+          0.5965512243919808
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 223.48,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "1c03164011dd4acba822844b26cdc354-move-4-1796405454297488381",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.11450897622894107,
+          0.03834069533809424,
+          0.48155122439198084
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 108.87,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "1c03164011dd4acba822844b26cdc354-move-5-1796405454544290119",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 6,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 126.88,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "1c03164011dd4acba822844b26cdc354-grip-6-1796405454677663481",
+      "result_preview": "{\"xyz\": [-0.11059351833307526, 0.0388603016707568, 0.48150721138410557], \"width\": 0.029003459744969415}"
+    },
+    {
+      "step": 7,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.01,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.11059351833307526, 0.0388603016707568, 0.48150721138410557], \"width\": 0.029003459744969415}"
+    },
+    {
+      "step": 8,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          -0.11059351833307526,
+          0.0388603016707568,
+          0.5815072113841055
+        ],
+        "grip": 1
+      },
+      "state": "done",
+      "latency_ms": 170.65,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "1c03164011dd4acba822844b26cdc354-move-8-1796405454829877684",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 9,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.02,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [-0.1097228772453895, 0.03840776729572911, 0.5887773311762979], \"width\": 0.028325288520402184}"
+    },
+    {
+      "step": 10,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 9818.9,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [-0.14924187200229344, -0.15877281709385693, 0.4951964854386197]}"
+    }
+  ],
+  "visual_observations": [
+    {
+      "image_sha256": "ad068743cce5535d20cfd2dec59fc97e19552b3cc3c50705e1600257d60d5a87",
+      "label": "alphabet soup can",
+      "response": [
+        506,
+        447,
+        602,
+        587
+      ]
+    },
+    {
+      "image_sha256": "ad068743cce5535d20cfd2dec59fc97e19552b3cc3c50705e1600257d60d5a87",
+      "label": "exposed inner bottom of basket",
+      "response": [
+        844,
+        551,
+        970,
+        581
+      ]
+    },
+    {
+      "image_sha256": "31780e96dfef33e24eb9fdc34a68eb0d27fa099548bd95ac75029544f3b9ea31",
+      "label": "alphabet soup can",
+      "response": [
+        236,
+        425,
+        332,
+        561
+      ]
+    }
+  ]
+}

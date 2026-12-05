@@ -1,0 +1,228 @@
+{
+  "task": "boxing_books_up_for_storage",
+  "collection": 1,
+  "instance": 301,
+  "evidence_source": "simulator",
+  "policy_sha256": "48c4ef310c13c476ac639da60605fcacdabc211a0f1889e2ee7545726fa9823b",
+  "reset_camera": {
+    "rgb_shape": [
+      720,
+      720,
+      3
+    ],
+    "rgb_std": 53.8643901531573,
+    "valid_depth_fraction": 1.0
+  },
+  "result": {
+    "status": "stopped",
+    "reason": "Motion failed or its outcome is unknown",
+    "count": 0
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "episode_step_limit": 36341,
+    "invalid_reason": null,
+    "native_control_steps": 130,
+    "native_reference_step_limit": 36341,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "behavior_q_score",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "step": 0,
+      "label": "book on a living room bookcase",
+      "boxes": 1,
+      "valid": 1
+    },
+    {
+      "step": 54,
+      "label": "book on a living room bookcase",
+      "boxes": 2,
+      "valid": 2
+    },
+    {
+      "step": 91,
+      "label": "book on a living room bookcase",
+      "boxes": 2,
+      "valid": 2
+    },
+    {
+      "step": 130,
+      "label": "book on a living room bookcase",
+      "boxes": 1,
+      "valid": 1
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.05,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.1208031177520752, -0.2520037889480591, 0.4386056065559387], \"opening\": 0.9999848008158088}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "book on a living room bookcase",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 108.0,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.6231851231449392, -0.4747027384222984, 0.8141922275352221]}"
+    },
+    {
+      "step": 3,
+      "action": "turn",
+      "arguments": {
+        "yaw": -0.650970133617544
+      },
+      "state": "done",
+      "latency_ms": 9363.79,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "9a9807484b33469490bcd80151286824-turn-3-1796408021712923212",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 4,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.12080395221710205, -0.25200438499450684, 0.4386061429977417], \"opening\": 0.999984130263565}"
+    },
+    {
+      "step": 5,
+      "action": "locate",
+      "arguments": {
+        "label": "book on a living room bookcase",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 123.14,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [1.507430654475866, 0.6766484250970531, 0.7866326533208975]}"
+    },
+    {
+      "step": 6,
+      "action": "turn",
+      "arguments": {
+        "yaw": 0.4219182520226677
+      },
+      "state": "done",
+      "latency_ms": 6584.13,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "9a9807484b33469490bcd80151286824-turn-6-1796408031523696420",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.12080574035644531, -0.25200486183166504, 0.43860670924186707], \"opening\": 0.9999836832287359}"
+    },
+    {
+      "step": 8,
+      "action": "locate",
+      "arguments": {
+        "label": "book on a living room bookcase",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 102.99,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [3.753113757192343, -1.6081063079596858, 1.13370497456684]}"
+    },
+    {
+      "step": 9,
+      "action": "turn",
+      "arguments": {
+        "yaw": -0.4048082673041926
+      },
+      "state": "done",
+      "latency_ms": 6762.92,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "9a9807484b33469490bcd80151286824-turn-9-1796408038228836374",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 10,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.12080609798431396, -0.2520049810409546, 0.43860670924186707], \"opening\": 0.9999837577345407}"
+    },
+    {
+      "step": 11,
+      "action": "locate",
+      "arguments": {
+        "label": "book on a living room bookcase",
+        "nearest": true
+      },
+      "state": "done",
+      "latency_ms": 105.15,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [4.066236853516364, -0.22938856131235127, 1.1206757624450607]}"
+    },
+    {
+      "step": 12,
+      "action": "forward",
+      "arguments": {
+        "metres": 0.4
+      },
+      "state": "done",
+      "latency_ms": 0.85,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "9a9807484b33469490bcd80151286824-forward-12-1796408045115663293",
+      "result_preview": "{\"ok\": false}"
+    },
+    {
+      "step": 13,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.03,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.12080609798431396, -0.2520049810409546, 0.43860670924186707], \"opening\": 0.9999837577345407}"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -15,7 +16,16 @@
   <!-- Sticky Top Navigation -->
   <nav class="top-nav">
     <div class="nav-container">
-      <a href="#" class="nav-brand">SIRA</a>
+      <a href="#" class="nav-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" fill="#00758B"/>
+          <g transform="rotate(180 16 16)">
+            <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" fill="#00758B" fill-opacity="0.74"/>
+          </g>
+          <polygon points="16,12.1 19.38,14.05 19.38,17.95 16,19.9 12.62,17.95 12.62,14.05" fill="#00758B"/>
+        </svg>
+        <span>SIRA</span>
+      </a>
       <ul class="nav-links">
         <li><a href="#overview">Overview</a></li>
         <li><a href="#positioning">Why SIRA</a></li>
@@ -50,8 +60,32 @@
           <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           Code
         </a>
-        <a href="#benchmarks" class="btn-pill btn-outline">Benchmarks</a>
+        <a href="#benchmarks" class="btn-pill btn-outline">Leaderboards &amp; Benchmarks</a>
         <a href="#citation" class="btn-pill btn-outline">BibTeX</a>
+      </div>
+
+      <!-- Above-the-Fold Leaderboard & Advantage Ribbon -->
+      <div class="hero-highlights">
+        <a href="#benchmarks" class="hero-stat-card">
+          <div class="hero-stat-tag">#1 Official Leaderboard</div>
+          <div class="hero-stat-val">85.6% &plusmn; 2.0%</div>
+          <div class="hero-stat-desc"><strong>LADDER SimplerEnv-Long</strong> (1,296 eps, 0 online VLM/VLA vs. 60.3% GPT-Policy &middot; 93.8% Lite)</div>
+        </a>
+        <a href="#benchmarks" class="hero-stat-card">
+          <div class="hero-stat-tag">0 VLA &middot; 20-Cycle Shift</div>
+          <div class="hero-stat-val">93.8% &middot; 85.0% Shift</div>
+          <div class="hero-stat-desc"><strong>Deformable Towel Cell</strong> (15/16 held-out, 19/19 chute recirculations, 0 resets)</div>
+        </a>
+        <a href="#benchmarks" class="hero-stat-card">
+          <div class="hero-stat-tag">#1 Every Task &middot; 23&times; Faster</div>
+          <div class="hero-stat-val">72/80 (90.0%)</div>
+          <div class="hero-stat-desc"><strong>Zero-Leakage Robosuite v4</strong> (0 online LLM, 2.05 s p95 vs. 47.29 s online CaP-X)</div>
+        </a>
+        <a href="#benchmarks" class="hero-stat-card">
+          <div class="hero-stat-tag">Transactional Safety</div>
+          <div class="hero-stat-val">100% &middot; +62.5% / hr</div>
+          <div class="hero-stat-desc"><strong>CafeBench v2/v3 &amp; LIBERO</strong> (0 duplicate brews/heats, 97.0% Spatial, 88.0% Blind Obj)</div>
+        </a>
       </div>
 
       <section aria-labelledby="policy-results-title">
@@ -67,17 +101,102 @@
     </div>
   </header>
 
-  <!-- Section 1: Overview & Abstract -->
+  <!-- Section 1: Overview, Core Advantages & Leaderboard Highlights -->
   <section id="overview" class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Overview</h2>
-        <p class="section-subtitle">Learning from execution feedback and testing transfer across manipulation tasks</p>
+        <h2 class="section-title">Core Advantages &amp; Leaderboard Highlights</h2>
+        <p class="section-subtitle">Turning LLM-generated robot code into auditable, zero-online-LLM, transactional physical operations across long-horizon clutter and deformable shifts</p>
+      </div>
+
+      <div class="adv-grid">
+        <div class="adv-card">
+          <div class="adv-kicker">01 &middot; O(1) Runtime Latency &amp; Cost</div>
+          <h3>Zero Online LLM / VLA Calls at Deployment</h3>
+          <p>
+            Offline failure-driven synthesis compiles SHA-256-frozen Python policies that execute inside a deterministic AST sandbox&mdash;delivering <code>2.05 s</code> episode p95 latency (<code>23&times;</code> faster than online step-by-step VLM regeneration) with zero runtime API or VLA GPU serving overhead.
+          </p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-kicker">02 &middot; Compositional Horizon Scaling</div>
+          <h3>Short-Horizon (N &le; 3) Synthesis &rarr; 10-Step Generalization</h3>
+          <p>
+            Policies discovered in <code>2&ndash;13</code> offline LLM calls on short-horizon tasks generalize zero-shot to 10-subgoal clutter, multi-receptacle transfers (<code>90.8%</code>), sequential shuttle revisits (<code>70.8%</code>), and 20-cycle unbroken deformable cloth circulation.
+          </p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-kicker">03 &middot; Transactional Crash Safety</div>
+          <h3>Strict 3-Owner Boundary &amp; SQLite Intent Journal</h3>
+          <p>
+            Enforces hard authority separation between Perception Owner (<a href="https://tiwater.github.io/evidencescene/" target="_blank" rel="noopener">EvidenceScene</a>), pure-stdlib SIRA Governance, and Host Actuation, persisting non-idempotent intents before dispatch for query-first crash reconciliation (<code>0</code> duplicate starts).
+          </p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-kicker">04 &middot; Anti-Overfitting Verification</div>
+          <h3>Zero-Leakage Probing &amp; Independent Pareto/Shadow Gates</h3>
+          <p>
+            Automated tests forbid task-specific physics hints; SIRA calibrates via public-SDK physical probes, AST subroutine repair, <code>recorded_data</code> zero-actuation shadow replay, and decoupled held-out acceptance while keeping <code>hardware_approval = false</code> explicit.
+          </p>
+        </div>
       </div>
 
       <div class="abstract-box">
-        <p>SIRA studies whether a robot agent can improve its executable policy from experience and then reuse it without calling a language model at execution time. During development, the model probes the available skills and proposes targeted code changes from failed runs. An independent verifier tests each candidate against prior failures and regression cases before accepting a revision.</p>
-        <p>Evaluation freezes the accepted code. Robosuite measures how often it succeeds on held-out seeds and how long an episode takes. A separate LIBERO blind transfer tests whether a frozen policy still works on a new task suite without target-specific tuning. Both are simulator evaluations.</p>
+        <p>
+          Recent agentic code-as-policies and VLM/VLA planners&mdash;including <strong>ASPIRE</strong>, <strong>CaP-X</strong>, <strong>SimEX</strong>, <strong>RAX</strong>, and online step-by-step VLM agents on <strong>LADDER</strong>&mdash;demonstrate strong reasoning in single-episode research settings. Yet deploying autonomous policies in long-horizon clutter, continuous deformable shifts, and multi-appliance cells exposes five operational bottlenecks: per-step online VLM latency and drift, dense multi-subgoal rollout decay, non-idempotent appliance restarts, blurred perception-to-safety authority, and self-graded LLM repairs.
+        </p>
+        <p>
+          <strong>SIRA</strong> (<em>Self-Improvement for Robot Agents</em>) resolves these bottlenecks with a <strong>pure-Python-stdlib core</strong> enforcing strict three-owner separation. Online, SIRA executes frozen AST-sandboxed policies with SQLite intent journaling and <code>0</code> online LLM/VLA calls. Offline, SIRA combines public-SDK <em>Active Physical Probing</em>, closed-loop simulator calibration, multi-hypothesis <code>RepairScreener</code> with AST subroutine localization, Pareto-gated failure evolution, and zero-actuation <code>recorded_data</code> shadow gating.
+        </p>
+      </div>
+
+      <div class="value-grid-3">
+        <div class="value-card value-card-lead">
+          <div class="value-metric">85.6% &plusmn; 2.0% (#1)</div>
+          <h3>LADDER SimplerEnv-Long &middot; 1,296 Eps &middot; 0 Online Calls</h3>
+          <p>
+            Evolved solely on <code>N &le; 3</code> tasks (<code>6</code> offline LLM calls), SIRA sweeps all <code>54 tasks &times; 24 layouts</code> (<code>1,109/1,296</code>, <code>95.0%</code> subgoal progress, <code>93.8%</code> Lite), beating Paper #1 <code>GPT-Policy</code> (<code>60.3%</code>), <code>PSP-Agent</code> (<code>37.1%</code>), <code>CaP-X</code> (<code>28.7%</code>), and community <code>PAT</code> (<code>23.2%</code>). <span class="ev-badge ev-sim">simulator &middot; RGB-D</span>
+          </p>
+        </div>
+
+        <div class="value-card value-card-lead">
+          <div class="value-metric">93.8% &middot; 85.0% Shift</div>
+          <h3>Closed-Loop Deformable Towel Cell &middot; 0 VLA Calls</h3>
+          <p>
+            Cold-start MCP discovery + Pareto-gated failure repair lifts quarter-folding from <code>43.8% &rarr; 93.8% (15/16)</code> and sustains <code>17/20 (85.0%)</code> verified cycles across an unbroken 20-cycle shift (<code>19/19</code> physical chute recirculations, <code>0</code> resets, <code>0</code> duplicate dispatches). <span class="ev-badge ev-sim">simulator &middot; RGB-D</span>
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-metric">72/80 (90.0%) &middot; #1</div>
+          <h3>Zero-Leakage Robosuite v4 &middot; 23&times; Faster P95</h3>
+          <p>
+            Ranks <strong>#1 overall and #1 on every task</strong> (<code>Lift</code>, <code>Can</code>, <code>Nut</code>, <code>Door</code>) across 480 rollouts with <code>0</code> eval LLM calls and <code>2.05 s</code> p95 latency vs. <code>47.29 s</code> for online-regenerating CaP-X (<code>67/80</code>) and SimEX (<code>51/80</code>, <code>p = 1.9e-5</code>). <span class="ev-badge ev-sim">simulator</span>
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-metric">97.0% &middot; 88.0% Blind</div>
+          <h3>LIBERO-Spatial &amp; Blind LIBERO-Object (0 Collapses)</h3>
+          <p>
+            Under matched <code>host_state_api</code> (<code>&le;5</code> dev calls), SIRA achieves <code>97/100</code> on Spatial (<code>p = 0.0386</code> vs. ASPIRE) and <code>88/100</code> zero-tuning blind on Object&mdash;totaling <code>257/280 (91.8%)</code> across 24 external tasks with <code>0</code> collapsed tasks. <span class="ev-badge ev-sim">simulator</span>
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-metric">100.0% &middot; 95.0% Sim2Sim</div>
+          <h3>CafeBench v2 &amp; &le;5-Trial Domain Adaptation</h3>
+          <p>
+            Hits <code>30/30</code> on CafeBench v2 (beating ASPIRE/CaP-X <code>76.7%</code>, <code>p = 0.0156</code>, at <code>3&times;</code> lower LLM budget, <code>0</code> false shadow actuations) and <code>19/20 (95.0%)</code> transferring to noisy, domain-randomized MuJoCo physics. <span class="ev-badge ev-sim">sim</span> <span class="ev-badge ev-rec">recorded_data</span>
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-metric">75.9 orders/hr (+62.5%)</div>
+          <h3>Shared-Arm Multi-Appliance Fulfillment</h3>
+          <p>
+            On <code>CafeBench v3</code> (Coffee + Bagel/Oven with mid-order crashes and thermal/door interlocks), SIRA Pipelined+Journal hits <code>12/12 (100%)</code> with <code>0</code> duplicate starts and <code>0</code> interlock violations vs. <code>46.7 orders/hr</code> sequential stateless. <span class="ev-badge ev-sim">simulator</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -87,7 +206,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">How SIRA compares with other policy-learning methods</h2>
-        <p class="section-subtitle">Architectural positioning against CaP, CaP-X, ASPIRE, SimEX (arXiv:2609.38982), and RAX (arXiv:2610.22496)</p>
+        <p class="section-subtitle">Architectural positioning against CaP, CaP-X, ASPIRE, SimEX (arXiv:2609.38982), LADDER / GPT-Policy (arXiv:2610.18053), and RAX (arXiv:2610.22496)</p>
       </div>
 
       <div class="table-wrapper">
@@ -120,6 +239,15 @@
               <td>Env reward only</td>
               <td>Multi-turn (&gt;0)</td>
               <td>Low–Med</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>GPT-Policy (<code>2610.18053</code>)</td>
+              <td>Step-by-step VLM</td>
+              <td>No</td>
+              <td>Env reward only</td>
+              <td>Every atomic step (&gt;0)</td>
+              <td>0 (online prompt)</td>
               <td>No</td>
             </tr>
             <tr>
@@ -181,8 +309,8 @@
   <section id="architecture" class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Architecture &amp; Core Mechanisms</h2>
-        <p class="section-subtitle">Strict separation of perception owner, pure-stdlib SIRA governance core, and host actuation interlocks</p>
+        <h2 class="section-title">System Architecture &amp; Core Mechanisms</h2>
+        <p class="section-subtitle">Four-plane decoupled robotics systems architecture: ROS 2 edge interlocks, Zenoh + EvidenceScene spatial bus, consumer MCP protocol adaptation, and pure-stdlib SIRA transactional governance</p>
       </div>
       <figure class="teaser-box">
         <div class="teaser-grid-3">
@@ -195,28 +323,28 @@
 
 
       <div class="teaser-box" style="margin-bottom:1.25rem;">
-        <img src="assets/figures/sira_architecture.svg" alt="SIRA Ownership-Separated Transactional Architecture Diagram" class="zoomable-fig" style="border:none;" />
+        <img src="assets/figures/sira_architecture.svg" alt="SIRA Four-Plane Decoupled Robotics Systems Architecture Diagram" class="zoomable-fig" style="border:none;" />
       </div>
 
       <div class="abstract-box">
         <p>
-          <strong>1. Frozen AST Sandbox &amp; SQLite Intent-Before-Dispatch Journal:</strong> Promoted policies are SHA-256-frozen bundles executed in a restricted Python AST interpreter (blocking imports, <code>exec</code>/<code>eval</code>, and leading-underscore access). Every non-idempotent appliance call (<code>start_coffee_machine</code>, <code>start_oven_heat</code>) persists an intent before dispatch and reconciles ambiguous crashes via host <code>query_action_status</code> rather than blindly retrying.
+          <strong>Plane 1 &amp; 2 — Edge Robot Host (<code>robot-ros2</code>) &amp; Independent Spatial Perception (<code>Zenoh</code> + <code>EvidenceScene</code>):</strong> Edge robot workstations run only the standalone <code>robot-ros2</code> repository (<code>robots/*_ros2</code>, one isolated ROS 2 package per robot model with zero LLM or MCP dependencies), owning joint/workspace limits, zero-twitch torque pre-latching, overload cutoffs, deadman timers, and cooperative <code>command_id</code> ledgers. Bridged via <code>zenoh-bridge-ros2dds</code>, an independent <code>EvidenceScene</code> subscriber consumes raw camera and kinematics streams to publish provenance-tagged 3D <code>SpatialSnapshot</code> states without fabricating unobserved geometry or holding actuation authority.
         </p>
         <p>
-          <strong>2. Zero-Leakage Active Physical Probing &amp; Closed-Loop Calibration:</strong> Automated tests enforce zero task-specific physics constants in prompts. When failures occur, SIRA runs a budget-capped (<code>+1</code> sim reset) diagnostic probe strictly over public host SDKs to measure empirical grasp offsets or articulation compliance, and runs bounded simulator calibration when target failures do not reproduce in nominal simulation.
+          <strong>Plane 3 — Consumer Zenoh-to-MCP Encapsulation (<code>sira[zenoh]</code> &amp; <code>workspace/robots.json</code>):</strong> Running directly inside SIRA on the consumer host, the embodiment-agnostic <code>zenoh_mcp_driver</code> subscribes to Zenoh (<code>robots/&lt;id&gt;/**</code>) and encapsulates discovered ROS 2 capabilities in-process into SIRA's native <strong>MCP JSON-RPC 2.0</strong> (with SHA-256 contract hashes and <code>idempotentHint</code> / <code>destructiveHint</code> safety annotations) plus live camera and 3D Twin kinematics streams—requiring zero extra proxy daemons and zero SIRA code changes when new robots are added to <code>robot-ros2</code>.
         </p>
         <p>
-          <strong>3. Multi-Hypothesis <code>RepairScreener</code> &amp; AST Selective Subroutine Repair:</strong> Candidate repairs are AST-preflighted, localized to failing policy subroutines via <code>analyze_policy_subroutines</code>, tracked with negative-attempt memory and adaptive stagnation escape, screened against accumulated <code>RegressionSuite</code> banks, and gated by zero-actuation <code>recorded_data</code> shadow replay plus decoupled independent acceptance.
+          <strong>Plane 4A — Online Transactional Runtime (<code>0</code> Online LLM Calls):</strong> Promoted policies execute inside a restricted Python AST sandbox over <code>GovernedMCPProxy</code>. Every non-idempotent MCP call commits a write-ahead SQLite intent record before dispatch, reconciles post-crash <code>unknown</code> outcomes via host <code>query_command_status</code> rather than blindly retrying, and supports governed human-in-the-loop takeover with 4-layer failure attribution (<code>perception</code> / <code>control</code> / <code>device</code> / <code>policy</code>).
         </p>
         <p>
-          <strong>4. Verified Executable Skill Toolbox:</strong> Approved skills store AST-validated helper snippets alongside empirical <code>measured_limits</code> and <code>regression_case_ids</code>, and are automatically invalidated whenever the host SDK contract SHA-256 drifts.
+          <strong>Plane 4B &amp; 4C — Verifier-Guided Offline Evolution &amp; Four-Zone Governed Workspace:</strong> Failed traces trigger budget-capped public-SDK <code>ActiveProbe</code> diagnostics, closed-loop simulator calibration, and AST selective subroutine repair screened against <code>RegressionSuite</code>, zero-actuation <code>recorded_data</code> shadow replay, and zero-intervention HITL gating before promotion into the Git-versioned Executable Knowledge Base (<code>workspace/knowledge/</code>) with automatic <code>stale_contract</code> invalidation on MCP schema drift.
         </p>
       </div>
 
 <pre class="code-snippet">git clone https://github.com/tiwater/sira.git &amp;&amp; cd sira
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev,mujoco,robosuite]"
 make test           # Run full unit &amp; regression test suite
-make check-stdlib   # Verify zero third-party imports in src/trax/ core
+make check-stdlib   # Verify zero third-party imports in src/sira/ core
 make check-arch     # Verify embodiment-agnostic core &amp; one-way UI boundary
 make demo           # Software fixture crash/lost-receipt reconciliation demo
 make reproduce      # Verify receipt SHA-256s &amp; replay frozen policies live in MuJoCo (0 LLM calls)
@@ -234,23 +362,142 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
 
       <!-- Visual Charts -->
       <div class="teaser-box" style="margin-bottom:1.15rem;">
+        <img src="assets/figures/ladder_towel_comparison.svg" alt="Official LADDER SimplerEnv-Long Leaderboard and Closed-Loop Deformable Towel Benchmarks" class="zoomable-fig" style="border:none;" />
+        <p class="caption">
+          <strong>Figure 1:</strong> (a) Official <strong>LADDER <code>SimplerEnv-Long</code></strong> 54-task leaderboard (<code>1,296</code> episodes, <code>arXiv:2610.18053</code>): SIRA ranks <strong>#1 (85.6% &plusmn; 2.0%, 1,109/1,296)</strong> with <code>0</code> online LLM/VLA calls (synthesized solely on <code>N &le; 3</code> tasks in <code>6</code> offline calls), beating online step-by-step <code>GPT-Policy</code> (<code>60.3%</code>) and <code>LADDER-Lite</code> #1 <code>PoliAct1-Preview</code> (<code>93.8%</code> vs. <code>83.3%</code>). (b) <strong>Closed-Loop Deformable Towel Cell</strong>: Pareto-gated failure evolution lifts held-out quarter-folding from <code>43.8% &rarr; 93.8% (15/16)</code> and sustains <code>85.0% (17/20, 19/19 recirculations)</code> across an unbroken 20-cycle shift.
+        </p>
+      </div>
+
+      <div class="teaser-box" style="margin-bottom:1.15rem;">
         <img src="assets/figures/cafebench_sim2sim_comparison.svg" alt="CafeBench v2 and Sim-to-Sim Stage-2 Benchmark Comparison" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 1:</strong> Held-out pass rates with Wilson 95% confidence intervals on <strong>CafeBench v2</strong> (left, <code>n=30</code>) and <strong>Sim-to-Sim Stage-2</strong> physics-mismatched transfer under <code>&le;5</code> target trials (right, <code>n=20</code>).
+          <strong>Figure 2:</strong> Held-out pass rates with Wilson 95% confidence intervals on <strong>CafeBench v2</strong> (left, <code>n=30</code>) and <strong>Sim-to-Sim Stage-2</strong> physics-mismatched transfer under <code>&le;5</code> target trials (right, <code>n=20</code>).
         </p>
       </div>
 
       <div class="teaser-box" style="margin-bottom:1.15rem;">
         <img src="assets/figures/robosuite_combo_comparison.svg" alt="Zero-Leakage Robosuite v4 and CafeBench v3 Combo Benchmarks" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 2:</strong> (a) Zero-leakage <strong>Robosuite v4</strong> (4 tasks, 480 rollouts): SIRA ranks <strong>#1 overall (72/80, 90.0%)</strong> and #1 on every task with <code>0</code> online LLM calls and <code>23×</code> lower p95 latency than online-regenerating CaP-X (<code>67/80</code>). (b) <strong>CafeBench v3</strong> shared-arm Coffee+Bagel/Oven concurrent operations: <code>12/12</code>, <code>0</code> duplicates, <code>0</code> interlock violations, and <code>+62.5%</code> throughput.
+          <strong>Figure 3:</strong> (a) Zero-leakage <strong>Robosuite v4</strong> (4 tasks, 480 rollouts): SIRA ranks <strong>#1 overall (72/80, 90.0%)</strong> and #1 on every task with <code>0</code> online LLM calls and <code>23×</code> lower p95 latency than online-regenerating CaP-X (<code>67/80</code>). (b) <strong>CafeBench v3</strong> shared-arm Coffee+Bagel/Oven concurrent operations: <code>12/12</code>, <code>0</code> duplicates, <code>0</code> interlock violations, and <code>+62.5%</code> throughput.
         </p>
       </div>
 
       <div class="teaser-box" style="margin-bottom:1.5rem;">
         <img src="assets/figures/libero_m1_comparison.svg" alt="Official LIBERO-Spatial 10/10 and Zero-Tuning Blind LIBERO-Object 10/10 Benchmarks" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 3:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls). (a) <strong>LIBERO-Spatial 10/10</strong>: SIRA achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Pre-registered, zero-tuning blind <strong>LIBERO-Object 10/10</strong> (frozen commit <code>108648a</code>): SIRA reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
+          <strong>Figure 4:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls). (a) <strong>LIBERO-Spatial 10/10</strong>: SIRA achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Pre-registered, zero-tuning blind <strong>LIBERO-Object 10/10</strong> (frozen commit <code>108648a</code>): SIRA reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
+        </p>
+      </div>
+
+      <!-- Table 0: Official LADDER SimplerEnv-Long Leaderboard & Deformable Towel -->
+      <div class="table-block">
+        <h3>0. Flagship Long-Horizon &amp; Deformable Shift Leaderboards: LADDER <code>SimplerEnv-Long</code> &amp; Closed-Loop Towel <span class="ev-badge ev-sim">simulator (calibrated RGB-D)</span></h3>
+        <div class="table-wrapper">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>System / Policy</th>
+                <th>Track &amp; Regime</th>
+                <th>Online VLM / VLA</th>
+                <th>Full Suite / Held-Out</th>
+                <th>Lite / 20-Cyc Shift</th>
+                <th>Subgoal / Recirc.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>SIRA v1.3 (Ours, Frozen AST Skill)</strong></td>
+                <td><strong>LADDER Full 54 tasks (<code>N&le;3</code> synth., 6 dev calls, <code>tuned: true</code>)</strong></td>
+                <td><strong>0 calls</strong></td>
+                <td><strong>85.6% &plusmn; 2.0% (1,109/1,296)</strong></td>
+                <td><strong>93.8% &plusmn; 10.6% (45/48)</strong></td>
+                <td><strong>95.0% (91.8% at N=10)</strong></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>SIRA + Grounded-SAM 2.1 (Zero-Shot Open-Vocab)</strong></td>
+                <td><strong>Dual-Panel 16 tasks (<code>tuned_on_ladder: false</code>, 0 HSV)</strong></td>
+                <td><strong>0 calls</strong></td>
+                <td><strong>110/128 (85.9%: 91.2% A &middot; 77.1% Blind B)</strong></td>
+                <td><strong>97.7% Safe Avail (<code>2.3%</code> false-comp)</strong></td>
+                <td><strong>98.9% A &middot; 94.0% B</strong></td>
+              </tr>
+              <tr>
+                <td>GPT-Policy (Paper #1, <code>2610.18053</code>)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Every atomic step</td>
+                <td>60.3%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>PSP-Agent (Paper #2, <code>2610.18053</code>)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Online VLM</td>
+                <td>37.1%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>CaP-X (Paper, <code>2610.18053</code>)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Online VLM + SAM 3</td>
+                <td>28.7%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>VoLo + Bridge VLA (Paper)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Online VLM + VLA</td>
+                <td>25.5%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>PAT (Community #1)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Qwen3.8-27B + Molmo2 + SAM3</td>
+                <td>23.2%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Bridge VLA / TiPToP (Paper)</td>
+                <td>LADDER Full 54 tasks</td>
+                <td>Online VLA / VLM+TAMP</td>
+                <td>8.7% / 6.7%</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>PoliAct1-Preview (Community Lite #1)</td>
+                <td>LADDER-Lite (2 tasks only, <code>tuned: true</code>)</td>
+                <td>Qwen3.8-Max</td>
+                <td>&mdash;</td>
+                <td>83.3%</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>SIRA Deformable Towel v5 (Ours)</strong></td>
+                <td><strong>MuJoCo 3.3 <code>flexcomp</code> closed-loop cell (8 dev calls)</strong></td>
+                <td><strong>0 calls</strong></td>
+                <td><strong>15/16 (93.8% held-out)</strong></td>
+                <td><strong>17/20 (85.0% shift, 0 resets)</strong></td>
+                <td><strong>19/19 recirc. &middot; 0 dup</strong></td>
+              </tr>
+              <tr>
+                <td>Initial Cold-Start Discovered Policy (v1)</td>
+                <td>MuJoCo 3.3 <code>flexcomp</code> closed-loop cell</td>
+                <td>0 calls</td>
+                <td>7/16 (43.8% held-out)</td>
+                <td>0/20 (0.0% shift)</td>
+                <td>0/20 recirc.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">
+          <strong>Provenance &amp; contract disclosure:</strong> LADDER <code>SimplerEnv-Long</code> runs on ManiSkill 3 / SAPIEN 3 WidowX 250S with <code>expose_privileged = false</code> and <code>EvidenceSceneRuntime</code> v3.1 calibrated <code>480&times;640</code> RGB-D tabletop 3D segmentation (category breakdown across <code>1,296</code> episodes: <code>Ordered 95.8%</code>, <code>Relay 94.9%</code>, <code>Split 91.0%</code>, <code>Transfer 90.8%</code>, <code>Exclusion 85.4%</code>, <code>Single-dest 81.7%</code>, <code>Duplicates 79.2%</code>, <code>Revisit 70.8%</code>). Deformable towel runs on MuJoCo 3.3 <code>flexcomp</code> under <code>15%</code> grasp slip and simulated lost ACKs.
         </p>
       </div>
 
@@ -658,8 +905,8 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
             </tr>
             <tr>
               <td><span class="ev-badge ev-sim">simulator</span></td>
-              <td>MuJoCo 3.3.0 7-DOF Panda café cell, Sim-to-Sim noise/DR transfer, multi-appliance combo locks, zero-leakage Robosuite Panda, optional LIBERO harness (<code>host_state_api</code>).</td>
-              <td>Not hardware qualification; LIBERO <code>host_state_api</code> results are not comparable to raw RGB-D RAX benchmarks.</td>
+              <td>ManiSkill 3 / SAPIEN 3 <code>LADDER SimplerEnv-Long</code> (<code>1,296</code> eps calibrated RGB-D + <code>128</code> eps zero-shot Grounded-SAM 2.1 open-vocab, <code>expose_privileged=false</code>), MuJoCo 3.3 <code>flexcomp</code> deformable towel circulation, 7-DOF Panda café cell, Sim-to-Sim noise/DR transfer, multi-appliance combo locks, zero-leakage Robosuite Panda, and LIBERO (<code>host_state_api</code>).</td>
+              <td>Not hardware qualification (<code>hardware_approval=false</code>); LADDER full-suite <code>85.6%</code> uses calibrated RGB-D segmentation (<code>tuned_on_ladder=true</code>) while zero-shot Grounded-SAM 2.1 (<code>tuned_on_ladder=false</code>) is reported separately (<code>110/128</code>, <code>85.9%</code> autonomous pass, <code>97.7%</code> safe availability); LIBERO <code>host_state_api</code> is not comparable to raw RGB-D RAX benchmarks.</td>
             </tr>
             <tr>
               <td><span class="ev-badge ev-rec">recorded_data</span></td>

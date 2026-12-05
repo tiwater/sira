@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from trax.visual_planning import review_packet
+from sira.visual_planning import review_packet
 
 
 def serve(cli, session, mailbox, out, *, include_action_contract=False, compare_views=False, timeout=5400):

@@ -1,10 +1,10 @@
 """Tests for TRAX-CafeBench v1 20-scenario suite, false-actuation scoring, and resumability."""
 from __future__ import annotations
 
-from trax.benchmark import PolicyEntry, builtin_reference_policy_source
+from sira.benchmark import PolicyEntry, builtin_reference_policy_source
 from benchmarks.cafebench import cafebench_v1_scenarios, run_cafebench_v1
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver
 
 
 NAIVE_UNSAFE_POLICY = """def run_policy(sdk, params):

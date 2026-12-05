@@ -7,7 +7,7 @@ import { Input } from "./ui/input"
 interface Option { value: string; label: string; disabled?: boolean; icon?: ReactNode; description?: string }
 
 export function ItemSwitcher({ label, value, options, onValueChange, disabled, className, placeholder,
-  fitContent = false, caption: triggerCaption, searchLabel, emptyLabel = "No matches." }: {
+  fitContent = true, caption: triggerCaption, searchLabel, emptyLabel = "No matches." }: {
   label: string; value?: string; options: Option[]; onValueChange: (value: string) => void
   fitContent?: boolean; caption?: string; disabled?: boolean; className?: string; placeholder?: string; searchLabel?: string; emptyLabel?: string
 }) {
@@ -31,7 +31,7 @@ export function ItemSwitcher({ label, value, options, onValueChange, disabled, c
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="start" collisionPadding={8} aria-label={label} className={fitContent
-        ? "w-max min-w-(--radix-dropdown-menu-trigger-width) max-w-(--radix-dropdown-menu-content-available-width)"
+        ? "w-max min-w-(--radix-dropdown-menu-trigger-width) max-w-[min(38rem,var(--radix-dropdown-menu-content-available-width))]"
         : "w-(--radix-dropdown-menu-trigger-width)"}>
       {search && <Input ref={input} type="search" aria-label={search} placeholder={search + "…"} value={query}
         className="mb-1 h-8" onChange={event => setQuery(event.target.value)}
@@ -44,8 +44,8 @@ export function ItemSwitcher({ label, value, options, onValueChange, disabled, c
         }} />}
       {matches.map(item => <DropdownMenuItem key={item.value} disabled={disabled || item.disabled}
         aria-current={item.value === value || undefined} textValue={item.label} aria-description={item.description}
-        className="justify-between text-xs" onSelect={() => { setOpen(false); setQuery(""); onValueChange(item.value) }}>
-        <span className="flex min-w-0 items-center gap-2">{item.icon}<span className={fitContent ? "truncate" : undefined} title={fitContent ? item.label : undefined}>{item.label}</span></span>{item.value === value && <IconCheck size={14} aria-hidden />}
+        className="justify-between gap-3 text-xs" onSelect={() => { setOpen(false); setQuery(""); onValueChange(item.value) }}>
+        <span className="flex min-w-0 items-center gap-2">{item.icon}<span className="min-w-0 break-words">{item.label}</span></span>{item.value === value && <IconCheck size={14} className="shrink-0" aria-hidden />}
       </DropdownMenuItem>)}
       {!matches.length && <p className="muted p-2">{emptyLabel}</p>}
     </DropdownMenuContent>

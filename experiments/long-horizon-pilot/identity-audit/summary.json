@@ -1,0 +1,232 @@
+[
+  {
+    "group": "control",
+    "cases": 12,
+    "policy_errors": 0,
+    "native_successes": 0,
+    "non_target_toward_container_cases": 6,
+    "requested_objects_toward_container": 7,
+    "no_native_steps": 4,
+    "native_success_by_task": {
+      "libero_10_0": 0,
+      "libero_10_1": 0,
+      "libero_10_7": 0
+    }
+  },
+  {
+    "group": "binding-only",
+    "cases": 12,
+    "policy_errors": 0,
+    "native_successes": 1,
+    "non_target_toward_container_cases": 5,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 4,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 0,
+      "libero_10_7": 0
+    }
+  },
+  {
+    "group": "bound-exemplars",
+    "cases": 12,
+    "policy_errors": 0,
+    "native_successes": 4,
+    "non_target_toward_container_cases": 1,
+    "requested_objects_toward_container": 13,
+    "no_native_steps": 4,
+    "native_success_by_task": {
+      "libero_10_0": 2,
+      "libero_10_1": 0,
+      "libero_10_7": 2
+    }
+  },
+  {
+    "group": "single-view",
+    "cases": 12,
+    "policy_errors": 0,
+    "native_successes": 3,
+    "non_target_toward_container_cases": 2,
+    "requested_objects_toward_container": 14,
+    "no_native_steps": 3,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 1,
+      "libero_10_7": 1
+    }
+  },
+  {
+    "group": "two-view",
+    "cases": 12,
+    "policy_errors": 0,
+    "native_successes": 5,
+    "non_target_toward_container_cases": 2,
+    "requested_objects_toward_container": 18,
+    "no_native_steps": 1,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 3,
+      "libero_10_7": 1
+    }
+  },
+  {
+    "group": "object-control",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 2,
+    "non_target_toward_container_cases": 2,
+    "requested_objects_toward_container": 6,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 0,
+      "libero_object_3": 0,
+      "libero_object_8": 2,
+      "libero_object_9": 0
+    }
+  },
+  {
+    "group": "object-references",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 4,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 0,
+      "libero_object_3": 2,
+      "libero_object_8": 2,
+      "libero_object_9": 0
+    }
+  },
+  {
+    "group": "heldout-live-long",
+    "cases": 6,
+    "policy_errors": 0,
+    "native_successes": 3,
+    "non_target_toward_container_cases": 1,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_10_0": 0,
+      "libero_10_1": 1,
+      "libero_10_7": 2
+    }
+  },
+  {
+    "group": "heldout-live-object",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 6,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 1,
+      "libero_object_3": 2,
+      "libero_object_8": 2,
+      "libero_object_9": 1
+    }
+  },
+  {
+    "group": "release-live-object",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 5,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 1,
+      "libero_object_3": 2,
+      "libero_object_8": 2,
+      "libero_object_9": 0
+    }
+  },
+  {
+    "group": "release-control-object",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 5,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 1,
+      "libero_object_3": 2,
+      "libero_object_8": 2,
+      "libero_object_9": 0
+    }
+  },
+  {
+    "group": "release-final-object",
+    "cases": 8,
+    "policy_errors": 0,
+    "native_successes": 7,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 8,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_object_2": 2,
+      "libero_object_3": 2,
+      "libero_object_8": 2,
+      "libero_object_9": 1
+    }
+  },
+  {
+    "group": "release-each-long",
+    "cases": 6,
+    "policy_errors": 0,
+    "native_successes": 0,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 4,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_10_0": 0,
+      "libero_10_1": 0,
+      "libero_10_7": 0
+    }
+  },
+  {
+    "group": "release-live-long",
+    "cases": 6,
+    "policy_errors": 1,
+    "native_successes": 4,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 10,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 1,
+      "libero_10_7": 2
+    }
+  },
+  {
+    "group": "release-control-long",
+    "cases": 6,
+    "policy_errors": 1,
+    "native_successes": 4,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 10,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 1,
+      "libero_10_7": 2
+    }
+  },
+  {
+    "group": "release-final-long",
+    "cases": 6,
+    "policy_errors": 1,
+    "native_successes": 4,
+    "non_target_toward_container_cases": 0,
+    "requested_objects_toward_container": 10,
+    "no_native_steps": 0,
+    "native_success_by_task": {
+      "libero_10_0": 1,
+      "libero_10_1": 1,
+      "libero_10_7": 2
+    }
+  }
+]

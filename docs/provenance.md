@@ -1,6 +1,6 @@
 # Source provenance
 
-The generation transport in `src/trax/backends.py` was extracted from the
+The generation transport in `src/sira/backends.py` was extracted from the
 Tiwater ticos-edge `tools/cap_llm_backends.py` implementation on 2026-11-19.
 Its mocked regression tests were adapted from `tools/test_cap_llm_backends.py`.
 Changes: TRAX-specific environment variables, explicit model selection, removal

@@ -3,13 +3,16 @@ import { LoadingState } from "./loading-state"
 import { CodeView } from "./code-view"
 import { EvidenceBadge } from "./evidence-badge"
 import { Suspense, lazy, useEffect, useRef, useState } from "react"
+import { Popover } from "radix-ui"
 import {
   IconAdjustmentsHorizontal,
   IconAlertTriangle,
   IconArrowsMaximize,
+  IconBolt,
   IconCheck,
   IconCopy,
   IconEraser,
+  IconEyeCheck,
   IconLayoutGrid,
   IconLayoutSidebarRight,
   IconRefresh,
@@ -24,10 +27,12 @@ import {
   SceneMap,
   endEffectorPosition,
   extractSceneMarkers,
+  normalizeSceneObjects,
   type LiveObservation,
   type ScenePosition,
 } from "./scene-map"
-import { base, useRead, type Host } from "../lib/api"
+import { base, invalidateReadCache, request, useRead, type Host } from "../lib/api"
+import { useStoredState } from "../lib/storage"
 
 const SimSceneViewer = lazy(() => import("./sim-scene-viewer"))
 
@@ -385,6 +390,16 @@ function ObservationDetailsSheet({
     ["Clock", obs?.clock_id || "—"],
     ["Snapshot age", typeof obs?.age_ms === "number" ? `${obs.age_ms.toFixed(1)} ms` : "—"],
     ["Observation ID", snapshot?.observation_id ? snapshot.observation_id.slice(0, 12) : "—"],
+    ...(snapshot?.live_runtime?.status && snapshot.live_runtime.status !== "idle"
+      ? ([
+          [
+            "Host runtime",
+            snapshot.live_runtime.command_id
+              ? `${snapshot.live_runtime.status} · ${snapshot.live_runtime.command_id}`
+              : snapshot.live_runtime.status,
+          ],
+        ] as [string, string][])
+      : []),
   ]
 
   async function copyRaw() {
@@ -671,20 +686,39 @@ function ObservationDetailsSheet({
   )
 }
 
-export function LiveContext({ host, active = true }: { host?: Host; active?: boolean }) {
+export function LiveContext({
+  host,
+  active = true,
+  evoBusy = false,
+}: {
+  host?: Host
+  active?: boolean
+  evoBusy?: boolean
+}) {
   const viewer = useRef<HTMLIFrameElement>(null)
-  const [view, setView] = useState("")
+  const [view, setView] = useStoredState("sira.live.view", "", (v) =>
+    typeof v === "string" && ["", "simulation", "twin", "map", "state"].includes(v) ? v : undefined
+  )
   const [twinMounted, setTwinMounted] = useState(false)
   const [cameraDialog, setCameraDialog] = useState<string | null>(null)
   const [detailsTab, setDetailsTab] = useState<DetailsTab | null>(null)
-  const [observerCamera, setObserverCamera] = useState<ObserverCamera>(defaultObserver)
+  const [observerCamera, setObserverCamera] = useStoredState<ObserverCamera>("sira.live.observerCamera", defaultObserver, (raw) => {
+    if (!raw || typeof raw !== "object") return undefined
+    const r = raw as Record<string, unknown>
+    if (typeof r.azimuth === "number" && typeof r.elevation === "number" && typeof r.distance === "number") {
+      return { azimuth: r.azimuth, elevation: r.elevation, distance: r.distance }
+    }
+    return undefined
+  })
   const [cameraSyncVersion, setCameraSyncVersion] = useState(0)
   const [resetVersion, setResetVersion] = useState(0)
-  const [preferRasterSim, setPreferRasterSim] = useState(false)
+  const [preferRasterSim, setPreferRasterSim] = useStoredState("sira.live.preferRasterSim", false, (v) =>
+    typeof v === "boolean" ? v : undefined
+  )
   const [webglFallback, setWebglFallback] = useState(false)
   const [showSimControls, setShowSimControls] = useState(false)
   const cameras = host?.cameras ?? []
-  const snapshot = useRead<LiveObservation>("live", 0, 3000, undefined, { enabled: active, keepPrevious: true })
+  const snapshot = useRead<LiveObservation>("live", 0, evoBusy ? 900 : 3000, undefined, { enabled: active, keepPrevious: true })
   const [track, setTrack] = useState<{ id?: string; points: ScenePosition[] }>({ points: [] })
   const currentSnapshot = snapshot?.data
   const observationId = currentSnapshot?.observation_id
@@ -722,7 +756,6 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
 
   const live = matchingHost ? currentSnapshot : undefined
   const obs = live?.scene_observation
-  const sceneStatus = obs?.status
   const freshness = obs?.freshness_status
   const obsStatus = obs?.observability_status
   const ageMs = typeof obs?.age_ms === "number" && Number.isFinite(obs.age_ms) ? obs.age_ms : null
@@ -732,6 +765,11 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
   const runtimeActive = Boolean(
     (liveRuntime?.status && liveRuntime.status !== "idle") || runState?.running
   )
+  const runtimeSummary = runtimeActive
+    ? `Host ${liveRuntime?.status && liveRuntime.status !== "idle" ? liveRuntime.status : runState?.label || "running"}${
+        liveRuntime?.command_id ? ` · ${liveRuntime.command_id}` : ""
+      }`
+    : null
   const [staleClockMs, setStaleClockMs] = useState(() => Date.now())
   useEffect(() => {
     if (!snapshot?.error) return
@@ -758,6 +796,7 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
         ? `${freshness.replaceAll("_", " ")}${ageMs != null ? ` · ${ageMs < 10 ? ageMs.toFixed(1) : Math.round(ageMs)}ms` : ""}`
         : null
   const perceptionTitle = [
+    runtimeSummary,
     freshness ? `Freshness: ${freshness.replaceAll("_", " ")}` : null,
     ageMs != null ? `Snapshot age: ${ageMs.toFixed(1)} ms` : null,
     obsStatus ? `Observability: ${obsStatus.replaceAll("_", " ")}` : null,
@@ -766,20 +805,6 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
   ]
     .filter(Boolean)
     .join(" · ")
-  const robot = live?.mcp_telemetry?.robot
-  const position = robot?.ee_pos_m
-  const coordinates =
-    Array.isArray(position) && position.length >= 3 && position.slice(0, 3).every(Number.isFinite)
-      ? position
-          .slice(0, 3)
-          .map((value) => value.toFixed(3))
-          .join(", ")
-      : null
-  const gripperPct =
-    typeof robot?.gripper_open_ratio === "number" && Number.isFinite(robot.gripper_open_ratio)
-      ? `${Math.round(robot.gripper_open_ratio * 100)}%`
-      : null
-  const grasped = robot?.grasped_object_id || null
 
   const activeDialogCam =
     cameraDialog === "all"
@@ -790,6 +815,46 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
 
   const previewCameras = cameras.slice(0, 4)
   const hiddenCameraCount = Math.max(0, cameras.length - previewCameras.length)
+
+  const envInterf = live?.environment_interference ?? null
+  const mcpScene = live?.mcp_telemetry?.scene
+  const occupiedZones = mcpScene?.occupied_zones ?? {}
+  const zoneNames = Object.keys(mcpScene?.zones ?? {})
+  const defaultZone = zoneNames.includes("station_pad") ? "station_pad" : zoneNames[0] || "target_zone_a"
+  const sceneObjects = normalizeSceneObjects(mcpScene?.objects)
+  const unreachableObj = sceneObjects.find((o) => o.reachable_in_workspace === false)
+  const outOfReachObj = unreachableObj?.id || unreachableObj?.object_id || null
+  const hasActiveDisturbance = Boolean(
+    envInterf &&
+      (envInterf.sensor_noise_active ||
+        envInterf.domain_randomization_active ||
+        envInterf.armed_bump_on_approach ||
+        (envInterf.armed_slip_on_transit && envInterf.armed_slip_on_transit !== "none") ||
+        envInterf.camera_occlusion_active ||
+        Object.keys(occupiedZones).length > 0)
+  )
+  const [simBusy, setSimBusy] = useState<string | null>(null)
+  const [simFeedback, setSimFeedback] = useState<string | null>(null)
+  async function runSimAction(subpath: "interference" | "rescan_scene", payload: object, tag: string) {
+    setSimBusy(tag)
+    setSimFeedback(null)
+    try {
+      const res = await request<{ ok?: boolean; status?: string; detail?: string; error?: string }>("execution/" + subpath, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      if (res && (res.ok === false || res.status === "busy" || res.status === "unavailable" || Boolean(res.error))) {
+        setSimFeedback(res.detail || res.error || `Simulator action declined (${res.status || "rejected"}).`)
+      }
+      invalidateReadCache("live")
+      invalidateReadCache("execution/state")
+    } catch (err) {
+      setSimFeedback(err instanceof Error ? err.message : String(err))
+    } finally {
+      setSimBusy(null)
+    }
+  }
 
   return (
     <section
@@ -844,6 +909,17 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
               (activeView === "twin" ? "mr-10" : "")
             }
           >
+            {runtimeActive && !perceptionLabel && (
+              <button
+                type="button"
+                onClick={() => setDetailsTab("overview")}
+                title={runtimeSummary || "Host running"}
+                aria-label={runtimeSummary || "Host running"}
+                className="inline-flex items-center px-1.5 py-1"
+              >
+                <span className="status-dot shrink-0" data-busy={true} aria-hidden />
+              </button>
+            )}
             {perceptionLabel && (
               <button
                 type="button"
@@ -857,18 +933,232 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
                       : "text-muted-foreground"
                 }`}
               >
-                <span
-                  aria-hidden
-                  className={`size-1.5 shrink-0 rounded-full ${
-                    perceptionTone === "error"
-                      ? "bg-destructive"
-                      : perceptionTone === "warning"
-                        ? "bg-warning"
-                        : "bg-success"
-                  }`}
-                />
+                {runtimeActive ? (
+                  <span className="status-dot shrink-0" data-busy={true} aria-hidden />
+                ) : (
+                  <span
+                    aria-hidden
+                    className={`size-1.5 shrink-0 rounded-full ${
+                      perceptionTone === "error"
+                        ? "bg-destructive"
+                        : perceptionTone === "warning"
+                          ? "bg-warning"
+                          : "bg-success"
+                    }`}
+                  />
+                )}
                 <span>{perceptionLabel}</span>
               </button>
+            )}
+            {simAvailable && envInterf && host?.evidence_source !== "physical_robot" && (
+              <Popover.Root>
+                <Popover.Trigger asChild>
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant={hasActiveDisturbance ? "secondary" : "ghost"}
+                    title="Simulator disturbances & tabletop actions"
+                    aria-label="Simulator disturbances"
+                    className="relative"
+                  >
+                    <IconBolt size={13} />
+                    {hasActiveDisturbance && (
+                      <span aria-hidden className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-warning" />
+                    )}
+                  </Button>
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Content
+                    align="end"
+                    sideOffset={8}
+                    collisionPadding={8}
+                    className="z-50 w-80 max-w-[calc(100vw-1rem)] space-y-2.5 rounded-lg border bg-popover p-3 text-xs text-popover-foreground shadow-md"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">Simulator Environment</span>
+                      <button
+                        type="button"
+                        disabled={Boolean(simBusy)}
+                        onClick={() => void runSimAction("interference", { kind: "reset_disturbances", params: {} }, "reset")}
+                        className="text-2xs text-muted-foreground underline hover:text-foreground disabled:opacity-50"
+                      >
+                        Reset clean
+                      </button>
+                    </div>
+
+                    {simFeedback && (
+                      <div
+                        role="alert"
+                        className="flex items-start justify-between gap-2 rounded-md border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-2xs text-foreground"
+                      >
+                        <span className="min-w-0 flex-1 break-words">{simFeedback}</span>
+                        <button
+                          type="button"
+                          onClick={() => setSimFeedback(null)}
+                          className="shrink-0 text-muted-foreground underline hover:text-foreground"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    )}
+
+                    <label className="flex cursor-pointer items-center justify-between gap-2 rounded-md border bg-muted/40 px-2.5 py-1.5">
+                      <span>Sensor noise &amp; servo backlash</span>
+                      <input
+                        type="checkbox"
+                        className="rounded border-border"
+                        disabled={Boolean(simBusy)}
+                        checked={Boolean(envInterf.sensor_noise_active)}
+                        onChange={() =>
+                          void runSimAction(
+                            "interference",
+                            {
+                              kind: "configure_environment",
+                              params: {
+                                sensor_noise: !envInterf.sensor_noise_active,
+                                domain_randomization: !envInterf.domain_randomization_active,
+                              },
+                            },
+                            "noise"
+                          )
+                        }
+                      />
+                    </label>
+
+                    <div className="space-y-1">
+                      <p className="text-2xs text-muted-foreground">Inject disturbance</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant={envInterf.armed_bump_on_approach ? "secondary" : "outline"}
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "configure_environment", params: { arm_bump_on_approach: true } },
+                              "bump"
+                            )
+                          }
+                        >
+                          Bump on approach
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant={envInterf.armed_slip_on_transit === "in_workspace" ? "secondary" : "outline"}
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "configure_environment", params: { arm_slip_on_transit: "in_workspace" } },
+                              "slip_in"
+                            )
+                          }
+                        >
+                          Slip (in reach)
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant={envInterf.armed_slip_on_transit === "out_of_reach" ? "secondary" : "outline"}
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "configure_environment", params: { arm_slip_on_transit: "out_of_reach" } },
+                              "slip_out"
+                            )
+                          }
+                        >
+                          Slip (out of reach)
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant={Object.keys(occupiedZones).length > 0 ? "secondary" : "outline"}
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction("interference", { kind: "obstruct_zone", params: { zone_id: defaultZone } }, "obstruct")
+                          }
+                        >
+                          Block zone
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant={envInterf.camera_occlusion_active ? "secondary" : "outline"}
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "occlude_camera", params: { mode: "persistent", clear_on_home: false } },
+                              "occlude"
+                            )
+                          }
+                        >
+                          Occlude camera
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 border-t pt-2">
+                      <p className="text-2xs text-muted-foreground">Simulated human tabletop hands</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "human_clear_zone", params: { zone_id: Object.keys(occupiedZones)[0] || defaultZone } },
+                              "clear_zone"
+                            )
+                          }
+                        >
+                          Clear zone
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          disabled={Boolean(simBusy)}
+                          onClick={() =>
+                            void runSimAction(
+                              "interference",
+                              { kind: "human_move_object_into_workspace", params: outOfReachObj ? { object_id: outOfReachObj } : {} },
+                              "move_in"
+                            )
+                          }
+                        >
+                          Move into reach
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          disabled={Boolean(simBusy)}
+                          onClick={() => void runSimAction("interference", { kind: "human_clear_occlusion", params: {} }, "clear_cam")}
+                        >
+                          Clear camera
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          disabled={Boolean(simBusy)}
+                          onClick={() => void runSimAction("rescan_scene", {}, "rescan")}
+                        >
+                          <IconEyeCheck size={12} />
+                          Re-scan
+                        </Button>
+                      </div>
+                    </div>
+                  </Popover.Content>
+                </Popover.Portal>
+              </Popover.Root>
             )}
             {activeView === "simulation" && matchingHost && (
               <>
@@ -972,6 +1262,9 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
                   }
                 >
                   <SimSceneViewer
+                    observation={snapshot?.error || resnapshotRequired ||
+                      (freshness && !["fresh", "unknown"].includes(freshness)) ? undefined : live?.mcp_telemetry?.scene}
+                    observedAt={snapshot?.fetchedAt}
                     observationId={observationId}
                     active={active && activeView === "simulation"}
                     camera={observerCamera}
@@ -1019,6 +1312,7 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
         >
           {twinMounted && (
             <iframe
+              key={host?.active_embodiment?.id || host?.driver || "twin"}
               ref={viewer}
               className="h-72 w-full rounded-lg border-0 bg-muted min-[960px]:h-full min-[960px]:min-h-0 min-[960px]:flex-1"
               src={base + "static/viewer.html?embed=1"}
@@ -1120,65 +1414,6 @@ export function LiveContext({ host, active = true }: { host?: Host; active?: boo
               </button>
             )
           })}
-        </div>
-      )}
-
-      {runtimeActive && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md border border-primary/25 bg-primary/10 px-2 py-1 font-mono text-2xs text-foreground tabular-nums"
-        >
-          <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-            <span className="status-dot shrink-0" data-busy={true} aria-hidden />
-            <span className="truncate font-medium">
-              Host {liveRuntime?.status && liveRuntime.status !== "idle" ? liveRuntime.status : runState?.label || "running"}
-            </span>
-            {liveRuntime?.command_id && (
-              <span className="truncate text-muted-foreground">· {liveRuntime.command_id}</span>
-            )}
-          </span>
-          <span className="shrink-0 text-muted-foreground">
-            {typeof runState?.elapsed_s === "number" && runState.elapsed_s > 0
-              ? `${runState.elapsed_s.toFixed(1)}s`
-              : liveRuntime?.steps?.length
-                ? `${liveRuntime.steps.length} steps`
-                : "active"}
-          </span>
-        </div>
-      )}
-
-      {(sceneStatus || coordinates || gripperPct || grasped) && (
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-0.5 pt-0.5 text-2xs tabular-nums">
-          <div className="flex min-w-0 items-center gap-2 truncate text-muted-foreground">
-            {sceneStatus && (
-              <span className="shrink-0">
-                Scene <strong className="font-medium text-foreground">{sceneStatus.replaceAll("_", " ")}</strong>
-              </span>
-            )}
-            {gripperPct && (
-              <span className="shrink-0 font-mono">
-                grip <span className="text-foreground">{gripperPct}</span>
-              </span>
-            )}
-            {grasped && <span className="truncate font-mono text-foreground">held:{grasped}</span>}
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {coordinates && (
-              <span className="font-mono text-muted-foreground">
-                EE <span className="text-foreground">{coordinates} m</span>
-              </span>
-            )}
-            <Button
-              type="button"
-              size="xs"
-              variant="ghost"
-              className="h-5 px-1.5 text-2xs text-muted-foreground hover:text-foreground"
-              onClick={() => setDetailsTab("overview")}
-            >
-              Details
-            </Button>
-          </div>
         </div>
       )}
 

@@ -1,0 +1,10 @@
+{
+  "prompt": "Write def run_policy(mcp,params) as Python, no imports, exceptions, lambda or classes. Compile this public human instruction into a reusable mobile-manipulator simulator policy. Do not assume where objects are, use only current public perception. Use short noun phrases, prefer the nearest visible item in a plural category, search a bounded number of turns; monitor before/after gripper opening and motion, stop on unknown actuation, do not infer success, count only observed progress. Use sensible approach offsets and permit supported subtasks even if the full request is difficult. Output only code. Tools: mcp.locate(label=..., nearest=True or False) returns {ok:bool,xyz:[x,y,z]} robot base frame x forward, y left z up. nearest=True only for interchangeable members. mcp.turn(yaw=...) radians positive left, maximum .8 per call; mcp.forward(metres=...) up to .40 forward, host checks depth and odometry; both return {ok:bool}. Reobserve after moving base. mcp.move(xyz=...) uses right wrist's existing orientation and cuRobo arm/trunk planner, returns {ok:bool}. mcp.grip(close=bool) returns {opening:float} between -1 closed and 1 open; intermediate value alone does not prove object held. mcp.state() returns {xyz:[...],opening:float}. 90 tool calls total. Return dict status and reason. Available builtins: ['Exception', 'KeyError', 'RuntimeError', 'TypeError', 'ValueError', 'abs', 'all', 'any', 'bool', 'chr', 'dict', 'divmod', 'enumerate', 'filter', 'float', 'int', 'isinstance', 'iter', 'len', 'list', 'map', 'math', 'max', 'min', 'next', 'ord', 'pow', 'range', 'reversed', 'round', 'set', 'sorted', 'str', 'sum', 'tuple', 'zip']\nInstruction: In the child's room, clean up the desk: put both folders and both paperback books into the bookcase; put the pencil and both pens into the pencil case and leave the case on the desk; take the stapler out of the bookcase and place it on the desk; move the laptop from the bed onto the desk and close it.",
+  "gate": {
+    "compliant": true,
+    "violations": [],
+    "called_tools": []
+  },
+  "model": "gpt-6.2-astra",
+  "wall_s": 53.19
+}

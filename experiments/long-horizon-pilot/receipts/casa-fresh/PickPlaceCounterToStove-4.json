@@ -1,0 +1,193 @@
+{
+  "task": "PickPlaceCounterToStove",
+  "seed": 4,
+  "evidence_source": "simulator",
+  "split": "pretrain",
+  "compiler": "public_instruction",
+  "port": "arm_only_rgbd",
+  "version": "1.0.1",
+  "policy_sha256": "363fbc36716222a336114ca303390e71e760e21a7fe56188c27c7a92acf3cc7e",
+  "instruction": "Pick the lime from the plate and place it in the pan.",
+  "result": {
+    "status": "stopped",
+    "reason": "Jaw separation after closing did not support a grasp.",
+    "progress": [
+      "Located lime on plate"
+    ]
+  },
+  "error": null,
+  "steps": 69,
+  "success": false,
+  "calls": 8,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "lime on plate"
+      },
+      "state": "done",
+      "latency_ms": 7506.3,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.32332158078019657, 0.4194229740032013, 0.26973046994879946]}"
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "center of pan interior"
+      },
+      "state": "done",
+      "latency_ms": 137.93,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": true, \"xyz\": [0.7916669621937334, -0.2376210062030015, 0.8443506095830542]}"
+    },
+    {
+      "step": 3,
+      "action": "grip",
+      "arguments": {
+        "value": -1
+      },
+      "state": "done",
+      "latency_ms": 6396.54,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "e354a5c33c984d4a87199a87005f4d74-grip-3-1796405388480320512",
+      "result_preview": "{\"xyz\": [0.24003756046295166, 0.00420024711638689, 0.5995045304298401], \"width\": 0.07780925929546356}"
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.32332158078019657,
+          0.4194229740032013,
+          0.3597304699487994
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 17882.67,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "e354a5c33c984d4a87199a87005f4d74-move-4-1796405396681375877",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 5,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.09,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.32497313618659973, 0.4262264668941498, 0.3613487780094147], \"width\": 0.07952474802732468}"
+    },
+    {
+      "step": 6,
+      "action": "move",
+      "arguments": {
+        "xyz": [
+          0.32332158078019657,
+          0.4194229740032013,
+          0.25473046994879944
+        ],
+        "grip": -1
+      },
+      "state": "done",
+      "latency_ms": 5834.89,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "e354a5c33c984d4a87199a87005f4d74-move-6-1796405421096669105",
+      "result_preview": "{\"ok\": true}"
+    },
+    {
+      "step": 7,
+      "action": "state",
+      "arguments": {},
+      "state": "done",
+      "latency_ms": 0.06,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"xyz\": [0.32263046503067017, 0.42099353671073914, 0.25740665197372437], \"width\": 0.07967695593833923}"
+    },
+    {
+      "step": 8,
+      "action": "grip",
+      "arguments": {
+        "value": 1
+      },
+      "state": "done",
+      "latency_ms": 6230.05,
+      "non_idempotent": true,
+      "read_only": false,
+      "journal_id": "e354a5c33c984d4a87199a87005f4d74-grip-8-1796405428207771138",
+      "result_preview": "{\"xyz\": [0.30945485830307007, 0.421892374753952, 0.23796702921390533], \"width\": 0.00575752230361104}"
+    }
+  ],
+  "detections": [
+    {
+      "label": "lime on plate",
+      "proposals": [
+        [
+          0.4072069823741913,
+          [
+            70.94782257080078,
+            166.53692626953125,
+            85.50513458251953,
+            182.76593017578125
+          ]
+        ],
+        [
+          0.30164507031440735,
+          [
+            75.2381362915039,
+            169.35379028320312,
+            80.70194244384766,
+            176.92926025390625
+          ]
+        ],
+        [
+          0.27301740646362305,
+          [
+            72.59600067138672,
+            165.6066131591797,
+            90.6426773071289,
+            188.35218811035156
+          ]
+        ],
+        [
+          0.2532872259616852,
+          [
+            64.05537414550781,
+            150.52993774414062,
+            99.81008911132812,
+            203.19479370117188
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "center of pan interior",
+      "proposals": [
+        [
+          0.267450213432312,
+          [
+            143.79156494140625,
+            9.810686111450195,
+            220.81277465820312,
+            49.780303955078125
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ]
+}

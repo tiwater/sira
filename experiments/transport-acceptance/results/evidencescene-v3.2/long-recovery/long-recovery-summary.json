@@ -1,0 +1,455 @@
+{
+  "evidencescene_spatial_relations_sha256": "8247297996a7ba6ca2bb1473a8601d10972d377ee88ffea98dc0475915fb69dd",
+  "evidencescene_recovery_unavailable": [
+    {
+      "task": "libero_10_0",
+      "layout": 30,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 0.0,
+      "success": false,
+      "policy_result": {
+        "reason": "remaining_targets_unresolved",
+        "released": [
+          "alphabet soup"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 0,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5784307987802707,
+          "bound_entities": [
+            "alphabet soup",
+            "tomato sauce"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "alphabet soup",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 136,
+          "completed": [
+            "alphabet soup"
+          ],
+          "ok": false,
+          "decision": "unknown",
+          "reason": "no_verified_free_clearance_in_region",
+          "clearance_m": 0.0121174885358783,
+          "destination_xyz_m": null,
+          "destination_camera": null,
+          "occlude_mode": "none",
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "task": "libero_10_0",
+      "layout": 31,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 1.0,
+      "success": true,
+      "policy_result": {
+        "reason": "native_terminal",
+        "previously_released": [
+          "alphabet soup"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 6,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5783201883286287,
+          "bound_entities": [
+            "alphabet soup",
+            "tomato sauce"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "alphabet soup",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 136,
+          "completed": [
+            "alphabet soup"
+          ],
+          "ok": true,
+          "decision": "yes",
+          "reason": "verified_remaining_entity_identity_and_fresh_free_space_drop_clearance",
+          "clearance_m": 0.023268342364775464,
+          "destination_xyz_m": [
+            0.006685327542350045,
+            0.2425472145242381,
+            0.5583201883286287
+          ],
+          "destination_camera": "robot0_eye_in_hand",
+          "occlude_mode": "none",
+          "revision": 4
+        },
+        {
+          "event": "incremental_obj2_release_verification",
+          "entity_id": "tomato sauce",
+          "compare_against_revision": 4,
+          "current_revision": 6,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        }
+      ]
+    },
+    {
+      "task": "libero_10_1",
+      "layout": 30,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 0.0,
+      "success": false,
+      "policy_result": {
+        "reason": "source_approach_unconfirmed",
+        "released": []
+      },
+      "policy_error": null,
+      "post_release_actions": 0,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5784080350897989,
+          "bound_entities": [
+            "cream cheese box",
+            "butter"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "libero_10_1",
+      "layout": 31,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 1.0,
+      "success": true,
+      "policy_result": {
+        "reason": "native_terminal",
+        "previously_released": [
+          "cream cheese box"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 6,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5783454296764551,
+          "bound_entities": [
+            "cream cheese box",
+            "butter"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "cream cheese box",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "unknown",
+          "reason": "insufficient_3d_interior_evidence_requiring_reobservation"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 151,
+          "completed": [
+            "cream cheese box"
+          ],
+          "ok": true,
+          "decision": "yes",
+          "reason": "verified_remaining_entity_identity_and_fresh_free_space_drop_clearance",
+          "clearance_m": 0.026237460658590995,
+          "destination_xyz_m": [
+            -0.0017627856500094588,
+            0.2512437175897466,
+            0.5583454296764551
+          ],
+          "destination_camera": "robot0_eye_in_hand",
+          "occlude_mode": "none",
+          "revision": 4
+        },
+        {
+          "event": "incremental_obj2_release_verification",
+          "entity_id": "butter",
+          "compare_against_revision": 4,
+          "current_revision": 6,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        }
+      ]
+    },
+    {
+      "task": "libero_10_7",
+      "layout": 30,
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 1.0,
+      "success": true,
+      "policy_result": {
+        "reason": "native_terminal",
+        "previously_released": [
+          "alphabet soup"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 6,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5784431646583191,
+          "bound_entities": [
+            "alphabet soup",
+            "cream cheese box"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "alphabet soup",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "unknown",
+          "reason": "insufficient_3d_interior_evidence_requiring_reobservation"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 156,
+          "completed": [
+            "alphabet soup"
+          ],
+          "ok": true,
+          "decision": "yes",
+          "reason": "verified_remaining_entity_identity_and_fresh_free_space_drop_clearance",
+          "clearance_m": 0.022075659743268118,
+          "destination_xyz_m": [
+            -0.009574763462040357,
+            0.23713570812710033,
+            0.5584431646583191
+          ],
+          "destination_camera": "robot0_eye_in_hand",
+          "occlude_mode": "none",
+          "revision": 4
+        },
+        {
+          "event": "incremental_obj2_release_verification",
+          "entity_id": "cream cheese box",
+          "compare_against_revision": 4,
+          "current_revision": 6,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        }
+      ]
+    },
+    {
+      "task": "libero_10_7",
+      "layout": 31,
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "none",
+      "score": 1.0,
+      "success": true,
+      "policy_result": {
+        "reason": "native_terminal",
+        "previously_released": [
+          "alphabet soup"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 6,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5784772380054908,
+          "bound_entities": [
+            "alphabet soup",
+            "cream cheese box"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "alphabet soup",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "unknown",
+          "reason": "insufficient_3d_interior_evidence_requiring_reobservation"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 161,
+          "completed": [
+            "alphabet soup"
+          ],
+          "ok": true,
+          "decision": "yes",
+          "reason": "verified_remaining_entity_identity_and_fresh_free_space_drop_clearance",
+          "clearance_m": 0.020902148630651356,
+          "destination_xyz_m": [
+            -0.02967690868737162,
+            0.23173664293149776,
+            0.5584772380054908
+          ],
+          "destination_camera": "robot0_eye_in_hand",
+          "occlude_mode": "none",
+          "revision": 4
+        },
+        {
+          "event": "incremental_obj2_release_verification",
+          "entity_id": "cream cheese box",
+          "compare_against_revision": 4,
+          "current_revision": 6,
+          "detachment": "yes",
+          "containment": "yes",
+          "reason": "bound_entity_vacated_initial_support_and_3d_region_occupancy_confirmed"
+        }
+      ]
+    }
+  ],
+  "recovered_count": 4,
+  "total_count": 6,
+  "three_completable_recovered": true,
+  "occlusion_all_control": [
+    {
+      "task": "libero_10_1",
+      "layout": 31,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "all",
+      "score": 0.0,
+      "success": false,
+      "policy_result": {
+        "reason": "remaining_targets_unresolved",
+        "released": [
+          "cream cheese box"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 0,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5783454296764551,
+          "bound_entities": [
+            "cream cheese box",
+            "butter"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "cream cheese box",
+          "revision": 4,
+          "detachment": "unknown",
+          "containment": "unknown",
+          "reason": "region_depth_occluded_or_missing"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 151,
+          "completed": [
+            "cream cheese box"
+          ],
+          "ok": false,
+          "decision": "unknown",
+          "reason": "remaining_entity_unverified:butter:occluded:invalid_or_masked_current_depth",
+          "clearance_m": null,
+          "destination_xyz_m": null,
+          "destination_camera": null,
+          "occlude_mode": "all",
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "occlusion_container_only_control": [
+    {
+      "task": "libero_10_1",
+      "layout": 31,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "destination_requery": "unavailable",
+      "occlude_mode": "container_only",
+      "score": 0.0,
+      "success": false,
+      "policy_result": {
+        "reason": "remaining_targets_unresolved",
+        "released": [
+          "cream cheese box"
+        ]
+      },
+      "policy_error": null,
+      "post_release_actions": 0,
+      "evidencescene_events": [
+        {
+          "event": "register_initial_scene",
+          "revision": 2,
+          "region_reconstructed": true,
+          "rim_z_m": 0.5783454296764551,
+          "bound_entities": [
+            "cream cheese box",
+            "butter"
+          ]
+        },
+        {
+          "event": "obj1_release_verification",
+          "entity_id": "cream cheese box",
+          "revision": 4,
+          "detachment": "yes",
+          "containment": "unknown",
+          "reason": "region_depth_occluded_or_missing"
+        },
+        {
+          "event": "query_verified_continuation",
+          "step": 151,
+          "completed": [
+            "cream cheese box"
+          ],
+          "ok": false,
+          "decision": "unknown",
+          "reason": "no_verified_free_clearance_in_region",
+          "clearance_m": null,
+          "destination_xyz_m": null,
+          "destination_camera": null,
+          "occlude_mode": "container_only",
+          "revision": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "source": "Completed native simulator operator traces, offline analysis only. Displacement is the hammer actor origin from tick 1, not the center-of-mass success predicate. No operator state was sent to perception or policy.",
+  "rows": [
+    {
+      "collection": 0,
+      "layout": 0,
+      "mode": "first",
+      "native_control_steps": 1500,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.2784,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0402,
+      "final_hammer_origin_relative_height_m": -0.0399
+    },
+    {
+      "collection": 0,
+      "layout": 0,
+      "mode": "nearest",
+      "native_control_steps": 1134,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.0387,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    },
+    {
+      "collection": 0,
+      "layout": 1,
+      "mode": "first",
+      "native_control_steps": 1475,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.039,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    },
+    {
+      "collection": 0,
+      "layout": 1,
+      "mode": "nearest",
+      "native_control_steps": 1134,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.0387,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    },
+    {
+      "collection": 1,
+      "layout": 0,
+      "mode": "first",
+      "native_control_steps": 2000,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.068,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.008,
+      "final_hammer_origin_relative_height_m": -0.0388
+    },
+    {
+      "collection": 1,
+      "layout": 0,
+      "mode": "nearest",
+      "native_control_steps": 1134,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.0387,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    },
+    {
+      "collection": 1,
+      "layout": 1,
+      "mode": "first",
+      "native_control_steps": 2000,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.0387,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    },
+    {
+      "collection": 1,
+      "layout": 1,
+      "mode": "nearest",
+      "native_control_steps": 1134,
+      "native_score": 0.0,
+      "max_hammer_origin_displacement_m": 0.0387,
+      "highest_hammer_origin_relative_to_first_tick_m": 0.0,
+      "final_hammer_origin_relative_height_m": -0.0387
+    }
+  ]
+}

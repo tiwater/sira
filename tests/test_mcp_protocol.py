@@ -5,10 +5,10 @@ from pathlib import Path
 import tempfile
 import threading
 
-from trax.config import SceneConfig
-from trax.host_driver import FixtureHostDriver
-from trax.mcp_protocol import MCPClient, MCPInspectorController, build_driver_mcp_server
-from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+from sira.config import SceneConfig
+from sira.host_driver import FixtureHostDriver
+from sira.mcp_protocol import MCPClient, MCPInspectorController, build_driver_mcp_server
+from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
 def test_mcp_server_over_http_discovery_call_and_resources() -> None:
@@ -94,7 +94,7 @@ def test_inspector_records_unknown_tool_receipt(tmp_path):
     import json
     import sqlite3
 
-    from trax.mcp_protocol import MCPServer, MCPToolSpec
+    from sira.mcp_protocol import MCPServer, MCPToolSpec
 
     fixture = MCPServer("unknown-receipt-fixture")
     fixture.register_tool(

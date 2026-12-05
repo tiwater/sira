@@ -1,3 +1,5 @@
+import { Exploration } from "./components/exploration"
+import { LiveRunMonitor } from "./components/live-run-monitor"
 import { ProviderLogo } from "./components/provider-logo"
 import { ScenarioSwitcher } from "./components/scenario-switcher"
 import { EmptyState } from "./components/empty-state"
@@ -6,7 +8,7 @@ import { IntentJournal } from "./components/intent-journal"
 import { CodeView } from "./components/code-view"
 import { EventLogView } from "./components/event-log-view"
 import { EvidenceBadge } from "./components/evidence-badge"
-import { PerformanceConvergence, PerformanceScorecard } from "./components/iteration-timeline"
+import { PerformanceConvergence } from "./components/iteration-timeline"
 import { Link, Navigate, useLocation, useSearchParams } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import { useEffect, useId, useRef, useState } from "react"
@@ -20,6 +22,7 @@ import {
   IconPlayerSkipForward,
   IconPlayerStop,
   IconRotate,
+  IconSparkles,
 } from "@tabler/icons-react"
 import {
   AlertDialog,
@@ -35,14 +38,26 @@ import {
 import { Button } from "./components/ui/button"
 import { Textarea } from "./components/ui/textarea"
 import { ItemSwitcher } from "./components/item-switcher"
-import { agentLabel, modelLabel, useRead, type ModelCatalog, type Evolution, type SkillPromotion } from "./lib/api"
+import {
+  agentLabel,
+  invalidateReadCache,
+  executionReservesHost,
+  modelLabel,
+  request,
+  useRead,
+  type ExecutionHitlState,
+  type HitlCorrectionRecord,
+  type ModelCatalog,
+  type Evolution,
+  type SkillPromotion,
+} from "./lib/api"
 import { useWorkspace } from "./workspace"
 
-function ResetScenario() {
+function ResetScenario({ hostReserved }: { hostReserved: boolean }) {
   const { pending, command, host, evo } = useWorkspace()
   const source = host?.evidence_source
   if (source !== "simulator" && source !== "fixture") return null
-  const disabled = pending || !evo || evo.busy || host?.run_state?.running
+  const disabled = hostReserved || pending || !evo || evo.busy || host?.run_state?.running
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -95,7 +110,7 @@ function ScenarioInstruction({ text }: { text: string }) {
   </div>
 }
 
-function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }) {
+function TrainToolbar({ evo, hostReserved }: { evo: Evolution; hostReserved: boolean }) {
   const { pending, canStop, command, scenario, runProfile, setRunProfile } = useWorkspace()
   const [params, setParams] = useSearchParams()
   const { task, instruction, rounds, active } = scenario
@@ -115,25 +130,31 @@ function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number 
   }
 
   const pinned = params.has("revision") || params.has("probe")
-  const promotedSkill = evo.available_skills?.find(
-    (s) => s.skill_name === task && ["active", "advisory_sim_prior", "candidate"].includes(s.status)
-  )
-
   return (
     <section className="shrink-0 space-y-1.5" aria-label="Scenario controls and run status">
+      <header className="mb-3 flex items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold tracking-tight">Policy training</h1>
+        <a href="#live-context" className="text-xs underline min-[960px]:hidden">View scene</a>
+      </header>
       <div className="flex flex-wrap items-center gap-1.5">
         {!active && !evo.scenarios?.length ? (
           <Link to="/settings/scenario" className="flex-1 text-sm underline">Add a scenario in Settings</Link>
         ) : (
           <ScenarioSwitcher scenarios={evo.scenarios ?? []} selected={scenario.selected?.id}
             label={((active ? evo.task_profiles[task] ?? task : scenario.selected?.name) || "Choose scenario").replaceAll("->", "→")}
-            disabled={active || pending} onChange={scenario.selectTask} />
+            disabled={active || pending} onChange={(nextId) => {
+              scenario.selectTask(nextId)
+              const nextSc = (evo.scenarios ?? []).find((s) => s.id === nextId)
+              if (nextSc?.readonly_leaderboard && !hostReserved && !active) {
+                void command("execution/reset_task", { task_id: nextSc.task_id, seed: nextSc.default_seed ?? 0 })
+              }
+            }} />
         )}
         <div className="flex flex-wrap items-center gap-1">
           {!active && (
             <Button
               size="xs"
-              disabled={pending || !instruction.trim() || (!active && !profile)}
+              disabled={hostReserved || pending || !instruction.trim() || (!active && !profile)}
               onClick={() => command("run/loop", { ...setup, max_iters: 3, fresh: true })}
             >
               <IconPlayerPlay size={13} />
@@ -144,7 +165,7 @@ function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number 
             <Button
               size="xs"
               variant={active ? "default" : "outline"}
-              disabled={pending || !instruction.trim() || (!active && !profile)}
+              disabled={hostReserved || pending || !instruction.trim() || (!active && !profile)}
               onClick={() => command("run/step", { ...setup, step: evo.next_step })}
             >
               <IconPlayerSkipForward size={13} />
@@ -189,7 +210,7 @@ function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number 
               </AlertDialogContent>
             </AlertDialog>
           )}
-          <ResetScenario />
+          <ResetScenario hostReserved={hostReserved} />
           <Button asChild size="icon-xs" variant="ghost">
             <Link to="/settings/scenario" aria-label="Scenario configuration" title="Scenario configuration">
               <IconAdjustmentsHorizontal size={15} />
@@ -237,107 +258,16 @@ function TrainToolbar({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number 
         <ScenarioInstruction key={instruction} text={instruction} />
       )}
 
-      <PerformanceScorecard evo={evo} promotedSkill={promotedSkill} elapsedSec={elapsedSec} />
+      {hostReserved && <p className="text-sm">Execution is using this host. <Link to="/execution" className="font-medium underline">View the job</Link></p>}
+      {evo.busy ? <p role="status" className="text-sm">{evo.busy_detail || evo.phase}</p>
+        : !hostReserved && !evo.iterations.length && <p className="text-sm">{active
+          ? "No revision yet. Continue the run to generate a policy."
+          : "Choose a scenario and model, then run to generate a policy revision."}</p>}
     </section>
   )
 }
 
-function ProbeEvidence({ evo }: { evo: Evolution }) {
-  const [params] = useSearchParams()
-  const probe = params.get("probe")
-  const { hash } = useLocation()
-  const selectedSummary = useRef<HTMLElement>(null)
-  const exists = evo.exploration_findings?.some(finding => String(finding.round) === probe)
-  useEffect(() => {
-    if (exists && (hash === "#exploration" || hash === `#probe-${probe}`)) {
-      selectedSummary.current?.focus()
-    }
-  }, [exists, hash, probe])
-  if (!evo.exploration_findings?.length) return null
-  return (
-    <div id="exploration" className="space-y-1.5">
-      {evo.exploration_findings.map((finding) => {
-        const run = evo.executed_runs?.find((snapshot) => snapshot.stage === `01_explore_r${finding.round}`)
-        return (
-          <details
-            className="border-b py-2"
-            key={finding.round}
-            open={
-              params.get("probe") === String(finding.round) ||
-              (!params.has("probe") && finding.round === evo.exploration_findings.at(-1)?.round) ||
-              undefined
-            }
-          >
-            <summary id={`probe-${finding.round}`} ref={String(finding.round) === probe ? selectedSummary : undefined}
-              className="text-xs font-medium tabular-nums">
-              Probe {finding.round} · {finding.methods_called.length} calls · {finding.wall_s}s · syntax{" "}
-              {finding.ast_compliant ? "ok" : "blocked"}
-            </summary>
-            <div className="mt-2 space-y-2">
-              {finding.error && <p className="text-xs text-destructive">{finding.error}</p>}
-              <Tabs defaultValue="measurements">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <TabsList className="h-7">
-                    {run?.source && (
-                      <TabsTrigger value="source" className="text-xs">
-                        Python
-                      </TabsTrigger>
-                    )}
-                    <TabsTrigger value="measurements" className="text-xs">
-                      Measurements
-                    </TabsTrigger>
-                    <TabsTrigger value="calls" className="text-xs">
-                      Calls
-                    </TabsTrigger>
-                  </TabsList>
-                  <div className="ml-auto flex gap-1">
-                    <Button asChild size="xs" variant="ghost">
-                      <Link to={"/diagnostics?model=" + finding.llm_call_id}>Model</Link>
-                    </Button>
-                    {run && (
-                      <Button asChild size="xs" variant="ghost">
-                        <Link to={"/diagnostics?run=" + run.run_index}>Run #{run.run_index}</Link>
-                      </Button>
-                    )}
-                  </div>
-                </div>
-                {run?.source && (
-                  <TabsContent value="source" className="mt-1.5">
-                    <CodeView code={run.source} lang="python" className="max-h-[calc(100dvh-16rem)]" />
-                  </TabsContent>
-                )}
-                <TabsContent value="measurements" className="mt-1.5">
-                  <CodeView
-                    lang="json"
-                    className="max-h-[calc(100dvh-16rem)]"
-                    code={JSON.stringify(
-                      {
-                        result: finding.return_value,
-                        robot: finding.post_probe_robot,
-                        objects: finding.post_probe_objects,
-                      },
-                      null,
-                      2
-                    )}
-                  />
-                </TabsContent>
-                <TabsContent value="calls" className="mt-1.5">
-                  <CodeView
-                    lang="json"
-                    className="max-h-[calc(100dvh-16rem)]"
-                    code={JSON.stringify({ calls: finding.methods_called, refusals: finding.limit_refusals }, null, 2)}
-                  />
-                </TabsContent>
-              </Tabs>
-            </div>
-          </details>
-        )
-      })}
-    </div>
-  )
-}
-
-function PolicyEditor({ source, taskId, disabled }: { source: string; taskId: string; disabled: boolean }) {
+function PolicyEditor({ source, taskId, disabled, hostReserved }: { source: string; taskId: string; disabled: boolean; hostReserved: boolean }) {
   const { command, host } = useWorkspace()
   const policyId = useId()
   const [draft, setDraft] = useState<string>()
@@ -368,7 +298,7 @@ function PolicyEditor({ source, taskId, disabled }: { source: string; taskId: st
       <div className="flex flex-wrap gap-1.5">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="xs" disabled={disabled || !policy.trim()}>
+            <Button size="xs" disabled={disabled || hostReserved || !policy.trim()}>
               Execute policy
             </Button>
           </AlertDialogTrigger>
@@ -384,7 +314,7 @@ function PolicyEditor({ source, taskId, disabled }: { source: string; taskId: st
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction disabled={disabled} onClick={() => command("evolve/execute", { task_id: taskId, source: policy })}>
+              <AlertDialogAction disabled={disabled || hostReserved} onClick={() => command("evolve/execute", { task_id: taskId, source: policy })}>
                 Execute
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -434,7 +364,7 @@ function HardeningResults({ evo }: { evo: Evolution }) {
       {verification && (
         <div className="space-y-1.5">
           <p className="font-medium">
-            {verification.passed_seeds.length}/{verification.seeds.length} seeds passed · {verification.task_id} · p50{" "}
+            {verification.source_sha256 ? `Rev ${verification.iter_index} · ${verification.source_sha256.slice(0, 10)}` : "Historical check · revision not recorded"} · {verification.passed_seeds.length}/{verification.seeds.length} seeds passed · {verification.task_id} · p50{" "}
             {verification.p50_s}s · p95 {verification.p95_s}s
           </p>
           <PromotionEvidence promotion={verification.promotion} evo={evo} />
@@ -539,7 +469,7 @@ function StructuredVerification({
         <div className="rounded-lg border bg-card px-2.5 py-2">
           <div className="text-2xs text-muted-foreground">Independent verifier</div>
           <div className="mt-0.5 font-medium text-foreground">
-            {exec ? (exec.task_passed ? "Pass" : "Fail") : "Not executed"}
+            {verdict(verify?.passed, verify?.status)}
           </div>
           {verify?.detail && <p className="mt-0.5 line-clamp-2 text-2xs text-muted-foreground">{verify.detail}</p>}
         </div>
@@ -647,8 +577,13 @@ function StructuredVerification({
   )
 }
 
-function RevisionEvidence({ evo }: { evo: Evolution }) {
-  const { pending, command, host, trainingLogs } = useWorkspace()
+function verdict(passed?: boolean, status?: string) {
+  if (status === "unverified" || passed == null) return "Unverified"
+  return passed ? "Passed" : "Failed"
+}
+
+function RevisionEvidence({ evo, hostReserved }: { evo: Evolution; hostReserved: boolean }) {
+  const { pending, command, trainingLogs } = useWorkspace()
   const [params, setParams] = useSearchParams()
   const [copiedTrace, setCopiedTrace] = useState(false)
   const selected =
@@ -672,18 +607,33 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
   const active = evo.iterations[evo.active_iter_index]?.iter_index === selected.iter_index
   const disabled = pending || evo.busy
   const attr = selected.attribution as { layer?: string; code?: string } | undefined
-  const journalCount = selected.journal_entries?.length ?? 0
   const matchedCallId =
     selected.llm_meta?.call_id ??
     evo.llm_calls?.find((c) => c.iter_index === selected.iter_index)?.call_id
   const matchedRun = evo.executed_runs
-    ?.filter((r) => r.iter_index === selected.iter_index || r.stage?.includes(`iter_${selected.iter_index}`))
+    ?.filter((r) => r.iter_index === selected.iter_index && (!r.source_sha256 || r.source_sha256 === selected.source_sha256))
     .at(-1)
+
+  const execution = selected.execution
+  const gate = [selected.seed_verification, evo.step_value_summary.last_multiseed].find(report =>
+    report && report.task_id === evo.task_id && report.iter_index === selected.iter_index &&
+    selected.source_sha256 && report.source_sha256 === selected.source_sha256)
+  const promotion = gate?.promotion ?? selected.promotion
+  const skillDecision = promotion?.stage === "verified_main" ? "Adopted into the skill library"
+    : promotion?.stage === "candidate" ? "Candidate in the skill library"
+    : promotion?.stage?.replaceAll("_", " ") || "No decision recorded"
+  const cause = baseline?.attribution
+  const next = !active ? "Set this revision active to run checks."
+    : !execution ? "Open Python and choose Execute policy to collect task evidence."
+    : !execution.task_passed ? "Inspect the verifier and failure detail before revising."
+    : !gate ? "Choose Verify 3 seeds to check this revision across layouts."
+    : gate.passed_seeds.length < gate.seeds.length ? "Inspect the failing seeds before refining."
+    : "Review the skill decision before starting another revision."
 
   async function copyDebugBundle() {
     const bundle = {
       task_id: evo.task_id,
-      evidence_source: host?.evidence_source ?? null,
+      evidence_source: selected!.execution?.evidence_source ?? null,
       kb_branch: evo.kb_branch ?? null,
       iter_index: selected!.iter_index,
       origin: selected!.origin,
@@ -693,7 +643,7 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
       attribution: selected!.attribution ?? null,
       execution: selected!.execution ?? null,
       journal_entries: selected!.journal_entries ?? [],
-      recent_events: trainingLogs.slice(-25),
+      recent_session_events: trainingLogs.slice(-25),
     }
     try {
       await navigator.clipboard.writeText(JSON.stringify(bundle, null, 2))
@@ -704,27 +654,54 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
 
   return (
     <div ref={section} id="policy-revisions" tabIndex={-1} className="space-y-2">
-      <Tabs defaultValue="policy" className="space-y-2">
+      <Tabs defaultValue="comparison" className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <ItemSwitcher value={String(selected.iter_index)} onValueChange={(value) => setParams({ revision: value })}
             label="Revision" className="h-7 w-fit min-w-36 font-mono text-xs"
             options={evo.iterations.map(item => ({ value: String(item.iter_index), label: `Rev ${item.iter_index} · ${item.origin}` }))}
           />
-          <span className="tag">
-            {selected.execution ? (selected.execution.task_passed ? "Pass" : "Fail") : "Draft"}
-          </span>
-          {attr?.layer && (
+          {attr?.layer && attr.layer !== "none" && (
             <span className="tag font-mono">
               {attr.layer}{attr.code ? ` · ${attr.code}` : ""}
             </span>
           )}
-          {journalCount > 0 && (
-            <span className="inline-flex items-center gap-1 rounded bg-warning/15 px-1.5 py-0.5 font-mono text-2xs text-foreground ring-1 ring-warning/35">
-              <IconLock size={10} aria-hidden />
-              {journalCount} journaled
-            </span>
-          )}
-          <TabsList className="h-7">
+
+
+          <div className="ml-auto flex flex-wrap items-center gap-1">
+            {active ? (
+              <>
+                <Button
+                  size="xs"
+                  variant={execution?.task_passed && !gate ? "default" : "outline"}
+                  disabled={disabled || hostReserved}
+                  onClick={() => command("evolve/verify_seeds", { task_id: evo.task_id, seeds: [0, 1, 2], iter_index: selected.iter_index, source_sha256: selected.source_sha256 })}
+                >
+                  Verify 3 seeds
+                </Button>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  disabled={disabled || hostReserved || !selected.execution?.task_passed}
+                  onClick={() => command("evolve/optimize_speed", {})}
+                >
+                  Optimize
+                </Button>
+              </>
+            ) : (
+              <Button
+                size="xs"
+                variant="outline"
+                disabled={disabled}
+                onClick={() => command("evolve/select", { iter_index: selected.iter_index })}
+              >
+                Set active
+              </Button>
+            )}
+          </div>
+        </div>
+
+          <TabsList className="h-auto flex-wrap">
+            <TabsTrigger value="comparison" className="text-xs">Overview</TabsTrigger>
             <TabsTrigger value="policy" className="text-xs">
               Python
             </TabsTrigger>
@@ -738,7 +715,66 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
               Verify
             </TabsTrigger>
           </TabsList>
-          <div className="ml-auto flex flex-wrap items-center gap-1">
+
+        <TabsContent value="comparison" className="space-y-3 text-sm">
+          {!evo.busy && !hostReserved && <p className="font-medium">{next}</p>}
+          <table className="w-full text-left text-xs tabular-nums">
+            <thead><tr className="border-b text-muted-foreground">
+              <th scope="col" className="py-2 font-medium">Run evidence</th>
+              {baseline && <th scope="col">Baseline · Rev {baseline.iter_index}</th>}
+              <th scope="col">Selected · Rev {selected.iter_index}</th>
+            </tr></thead>
+            <tbody>
+              {[
+                ["Development run", verdict(baseline?.task_passed, baseline?.verify_result?.status), verdict(execution?.task_passed, execution?.verify_result?.status)],
+                ["Evidence source", baseline?.evidence_source, execution?.evidence_source],
+                ["Wall time", baseline?.wall_s != null && baseline.wall_s + " s", execution?.wall_s != null && execution.wall_s + " s"],
+                ["Host calls", baseline?.call_count, execution?.methods?.length],
+              ].map(([label, before, after]) => <tr key={String(label)} className="border-b">
+                <th scope="row" className="py-1.5 font-normal text-muted-foreground">{label}</th>
+                {baseline && <td>{before === false ? "—" : before ?? "—"}</td>}
+                <td>{after === false ? "—" : after ?? "—"}</td>
+              </tr>)}
+            </tbody>
+          </table>
+          {!baseline && <p className="muted">No recorded baseline for comparison.</p>}
+          {baselineRevision && <button className="text-xs underline" onClick={() => setParams({revision: String(baselineRevision.iter_index)})}>Inspect baseline revision</button>}
+          {cause?.layer && cause.layer !== "none" && <p>Baseline failure · {cause.summary || cause.code || cause.layer}</p>}
+          {execution?.verify_result?.detail && <p>{execution.verify_result.detail}</p>}
+          <div className="space-y-1 border-l-2 border-primary/50 pl-3">
+            <p><strong>Multi-seed verification</strong> · {gate
+              ? `${gate.passed_seeds.length}/${gate.seeds.length} passed · ${gate.evidence_source || "source unrecorded"}`
+              : "No check recorded for this revision"}</p>
+            {gate && <details className="text-xs"><summary className="cursor-pointer">Seed results</summary>
+              {gate.results.map(row => <p key={row.seed}>Seed {row.seed} · {row.passed ? "Passed" : "Failed"} · {row.detail}</p>)}
+            </details>}
+            <p>Skill decision · {skillDecision}</p>
+            {selected.pareto_decision && <p>Refinement {selected.pareto_decision.accepted ? "accepted" : "declined"} · {selected.pareto_decision.detail || selected.pareto_decision.reason_code}</p>}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="policy" forceMount className="mt-1 data-[state=inactive]:hidden">
+          {active ? (
+            <PolicyEditor
+              key={`${evo.task_id}:${selected.iter_index}:${selected.source}`}
+              hostReserved={hostReserved}
+              source={selected.source}
+              taskId={evo.task_id}
+              disabled={disabled}
+            />
+          ) : (
+            <CodeView code={selected.source} lang="python" className="max-h-[28rem]" />
+          )}
+        </TabsContent>
+        <TabsContent value="diff" className="mt-1">
+          {selected.unified_diff ? <CodeView code={selected.unified_diff} lang="diff" className="max-h-[28rem]" /> : <EmptyState compact message="No diff recorded." />}
+        </TabsContent>
+        <TabsContent value="subroutines" className="mt-1">
+          {selected.subroutines == null ? <EmptyState compact message="No subroutines recorded." /> : <CodeView code={JSON.stringify(selected.subroutines, null, 2)} lang="json" className="max-h-[28rem]" />}
+        </TabsContent>
+        <TabsContent value="verification" className="mt-1">
+          <StructuredVerification selected={selected} evo={evo} />
+          <div className="flex flex-wrap gap-2">
             {matchedCallId != null && (
               <Button asChild size="xs" variant="ghost" className="font-mono text-2xs" title="Inspect LLM prompt and response for this revision">
                 <Link to={`/diagnostics?model=${matchedCallId}`}>Model #{matchedCallId}</Link>
@@ -760,81 +796,9 @@ function RevisionEvidence({ evo }: { evo: Evolution }) {
               {copiedTrace ? <IconCheck size={12} /> : <IconCopy size={12} />}
               {copiedTrace ? "Copied" : "Trace"}
             </Button>
-            {active ? (
-              <>
-                <Button
-                  size="xs"
-                  variant="outline"
-                  disabled={disabled}
-                  onClick={() => command("evolve/verify_seeds", { task_id: evo.task_id, seeds: [0, 1, 2] })}
-                >
-                  3-seed gate
-                </Button>
-                <Button
-                  size="xs"
-                  variant="outline"
-                  disabled={disabled || !selected.execution?.task_passed}
-                  onClick={() => command("evolve/optimize_speed", {})}
-                >
-                  Optimize
-                </Button>
-              </>
-            ) : (
-              <Button
-                size="xs"
-                variant="outline"
-                disabled={disabled}
-                onClick={() => command("evolve/select", { iter_index: selected.iter_index })}
-              >
-                Set active
-              </Button>
-            )}
           </div>
-        </div>
-
-        {baseline && (
-          <div className="flex flex-wrap items-center gap-2 py-0.5 text-2xs tabular-nums">
-            <span className="font-medium">Baseline rev {baseline.iter_index}</span>
-            {baseline.task_passed != null && <span className="tag">{baseline.task_passed ? "Pass" : "Fail"}</span>}
-            {baseline.evidence_source && <span className="muted">{baseline.evidence_source}</span>}
-            {baseline.wall_s != null && <span className="muted font-mono">{baseline.wall_s}s</span>}
-            {baseline.call_count != null && <span className="muted font-mono">{baseline.call_count} calls</span>}
-            {baselineRevision && (
-              <Button
-                size="xs"
-                variant="ghost"
-                className="ml-auto h-5 text-2xs"
-                onClick={() => setParams({ revision: String(baselineRevision.iter_index) })}
-              >
-                Open
-              </Button>
-            )}
-          </div>
-        )}
-
-        <TabsContent value="policy" forceMount className="mt-1 data-[state=inactive]:hidden">
-          {active ? (
-            <PolicyEditor
-              key={`${evo.task_id}:${selected.iter_index}:${selected.source}`}
-              source={selected.source}
-              taskId={evo.task_id}
-              disabled={disabled}
-            />
-          ) : (
-            <CodeView code={selected.source} lang="python" className="max-h-[28rem]" />
-          )}
-        </TabsContent>
-        <TabsContent value="diff" className="mt-1">
-          {selected.unified_diff ? <CodeView code={selected.unified_diff} lang="diff" className="max-h-[28rem]" /> : <EmptyState compact message="No diff recorded." />}
-        </TabsContent>
-        <TabsContent value="subroutines" className="mt-1">
-          {selected.subroutines == null ? <EmptyState compact message="No subroutines recorded." /> : <CodeView code={JSON.stringify(selected.subroutines, null, 2)} lang="json" className="max-h-[28rem]" />}
-        </TabsContent>
-        <TabsContent value="verification" className="mt-1">
-          <StructuredVerification selected={selected} evo={evo} />
         </TabsContent>
       </Tabs>
-      <HardeningResults evo={evo} />
     </div>
   )
 }
@@ -860,7 +824,146 @@ function useElapsedSeconds(active: boolean, startedIso?: string) {
   return elapsed
 }
 
-function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }) {
+const CORRECTION_DISPOSITIONS: { value: HitlCorrectionRecord["disposition"]; label: string }[] = [
+  { value: "skill_defect", label: "Skill defect → regression test" },
+  { value: "robot_recovery_defect", label: "Physical disturbance → self-correction" },
+  { value: "order_override", label: "Order override → ignore" },
+  { value: "clarification_needed", label: "Ambiguous scene → learn to ask" },
+]
+
+function OperatorInterventionsInbox({ evoBusy }: { evoBusy: boolean }) {
+  const { hostEpoch, refreshWorkspace } = useWorkspace()
+  const { hash } = useLocation()
+  const [rev, setRev] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const execRead = useRead<ExecutionHitlState>("execution/state", rev, 4000, hostEpoch, { keepPrevious: true })
+  const exec = execRead?.data
+  const corrections = exec?.corrections ?? []
+  const unresolved = exec?.unresolved_skill_defects ?? 0
+
+  if (corrections.length === 0 && !feedback) return null
+
+  async function postExec(subpath: string, payload: object) {
+    setBusy(true)
+    setFeedback(null)
+    try {
+      const res = await request<{ ok?: boolean; status?: string; detail?: string; error?: string }>("execution/" + subpath, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      if (res && (res.ok === false || res.status === "busy" || res.status === "unavailable" || Boolean(res.error))) {
+        setFeedback(res.detail || res.error || `Request declined (${res.status || "rejected"}).`)
+      }
+      invalidateReadCache("execution/state")
+      invalidateReadCache("evolve/state")
+      invalidateReadCache("kb/")
+      setRev((v) => v + 1)
+      refreshWorkspace()
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <details
+      id="interventions"
+      className="rounded-lg border bg-card px-3 py-2"
+      open={unresolved > 0 || Boolean(feedback) || hash === "#interventions" || undefined}
+    >
+      <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-xs font-semibold text-foreground">
+        <span>
+          Operator interventions ({corrections.length})
+          {unresolved > 0 ? <span className="ml-1.5 font-normal text-warning">· {unresolved} open</span> : null}
+        </span>
+        <Button
+          type="button"
+          size="xs"
+          disabled={unresolved === 0 || evoBusy || Boolean(exec?.compiler_busy) || busy}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            void postExec("compile_correction", { verify_seeds: [0, 1], control_tasks: ["pick_and_place_zone"] })
+          }}
+        >
+          <IconSparkles size={12} />
+          {exec?.compiler_busy ? "Compiling…" : "Compile & verify skill"}
+        </Button>
+      </summary>
+
+      <div className="mt-2 space-y-2 text-xs">
+        {feedback && (
+          <div role="alert" className="notice notice-warning flex items-center justify-between gap-2">
+            <span>{feedback}</span>
+            <Button type="button" size="xs" variant="ghost" onClick={() => setFeedback(null)}>
+              Dismiss
+            </Button>
+          </div>
+        )}
+        {exec?.last_hitl_compile_report && (
+          <div className="rounded-md border bg-muted/40 p-2 space-y-1">
+            <p className="font-medium">
+              Unaided replay:{" "}
+              {exec.last_hitl_compile_report.resolved
+                ? "PASS — 0 human interventions & 0 online LLM calls"
+                : exec.last_hitl_compile_report.detail || "Unresolved — candidate failed one or more unaided checks"}
+            </p>
+            <ul className="space-y-0.5 font-mono text-2xs text-muted-foreground">
+              {(exec.last_hitl_compile_report.trials ?? []).map((t, idx) => (
+                <li key={idx}>
+                  [{t.passed_unaided ? "PASS" : "FAIL"}] {t.role} · {t.task_id} (seed {t.seed})
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {corrections.slice(0, 6).map((rec) => {
+          const prop =
+            rec.pre_intervention?.proposed_call?.inferred_zone_id ||
+            rec.pre_intervention?.proposed_call?.inferred_target_id ||
+            rec.pre_intervention?.proposed_call?.tool ||
+            "none"
+          const chosen =
+            rec.intervention?.selected_zone_id ||
+            rec.intervention?.selected_target_id ||
+            rec.intervention?.grasped_object_id ||
+            "manual"
+          return (
+            <div key={rec.correction_id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-2">
+              <div className="min-w-0 space-y-0.5">
+                <p className="truncate font-mono font-medium">
+                  {rec.task_id} · `{prop}` → `{chosen}`
+                </p>
+                <p className="text-2xs text-muted-foreground">
+                  {rec.resolved ? "Resolved (0-intervention verified)" : "Open"}
+                  {rec.pre_intervention?.interference_events?.length
+                    ? ` · disturbances: ${rec.pre_intervention.interference_events.map((e) => e.kind).join(", ")}`
+                    : ""}
+                </p>
+              </div>
+              <ItemSwitcher
+                value={rec.disposition}
+                onValueChange={(nextDisp) =>
+                  void postExec("classify_correction", { correction_id: rec.correction_id, disposition: nextDisp })
+                }
+                label="Disposition"
+                disabled={busy || evoBusy}
+                className="h-6 text-2xs"
+                options={CORRECTION_DISPOSITIONS}
+              />
+            </div>
+          )
+        })}
+      </div>
+    </details>
+  )
+}
+
+function RunEvidence({ evo, elapsedSec, hostReserved }: { evo: Evolution; elapsedSec: number; hostReserved: boolean }) {
   const { trainingLogs } = useWorkspace()
   const [params, setParams] = useSearchParams()
   const probes = evo.exploration_findings ?? []
@@ -876,7 +979,7 @@ function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }
   const summary = evo.step_value_summary
   const mcpCallsCount =
     (summary.explore_mcp_calls ?? probes.reduce((acc, p) => acc + p.methods_called.length, 0)) +
-    runs.reduce((acc, r) => acc + (r.methods?.length ?? 0), 0)
+    runs.filter(r => !r.stage.startsWith("01_explore_r")).reduce((acc, r) => acc + (r.methods?.length ?? 0), 0)
   const refusalsCount = summary.explore_refusals_found ?? probes.reduce((acc, p) => acc + (p.limit_refusals?.length ?? 0), 0)
   const astBlocksCount = summary.ast_blocked_iters ?? 0
   const hasArtifacts = probes.length > 0 || evo.iterations.length > 0
@@ -917,26 +1020,14 @@ function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }
       className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-0.5"
       aria-label="Training workflow artifacts and activity"
     >
-      {/* 1. Performance convergence across autonomous iterations */}
-      <PerformanceConvergence
-        evo={evo}
-        selectedIterIndex={selectedIter?.iter_index}
-        elapsedSec={elapsedSec}
-        onSelectIter={(iterIndex) =>
-          setParams((current) => {
-            current.delete("probe")
-            current.set("revision", String(iterIndex))
-            return current
-          })
-        }
-      />
-
+      <LiveRunMonitor evo={evo} elapsedSec={elapsedSec} />
+      <Exploration evo={evo} revision={selectedIter} />
       {/* 2. Selected revision inspector: Python, Diff, Subroutines, Verify + Hardening */}
       {evo.iterations.length > 0 && (
         <div className="rounded-lg border bg-card p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-xs font-semibold text-foreground">
-              Policy revision inspector
+              Revision review
             </h2>
             {evo.kb_branch && (
               <span className="truncate font-mono text-2xs text-muted-foreground" title={evo.kb_branch}>
@@ -944,46 +1035,31 @@ function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }
               </span>
             )}
           </div>
-          <RevisionEvidence evo={evo} />
+          <RevisionEvidence evo={evo} hostReserved={hostReserved} />
         </div>
       )}
 
-      {/* 3. Exploration probes (collapsible evidence; auto-expanded before first revision or when probe selected) */}
-      {probes.length > 0 && (
-        <details
-          className="rounded-lg border bg-card px-3 py-2"
-          open={evo.iterations.length === 0 || params.has("probe") || undefined}
-        >
-          <summary className="flex cursor-pointer items-center justify-between gap-2 text-xs font-semibold text-foreground">
-            <span>Exploration probes ({probes.length})</span>
-            <span className="flex items-center gap-1.5 font-mono text-2xs font-normal text-muted-foreground tabular-nums">
-              {probes.map((p) => (
-                <Link
-                  key={p.round}
-                  to={`?probe=${p.round}#probe-${p.round}`}
-                  aria-label={`Inspect probe ${p.round}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="rounded border border-border/70 px-1 py-0.25 hover:bg-accent hover:text-foreground"
-                >
-                  R{p.round}
-                </Link>
-              ))}
-              <span>
-                {probes.reduce((acc, p) => acc + p.methods_called.length, 0)} MCP calls ·{" "}
-                {probes.reduce((acc, p) => acc + (p.limit_refusals?.length ?? 0), 0)} refusals
-              </span>
-            </span>
-          </summary>
-          <div className="mt-1.5">
-            <ProbeEvidence evo={evo} />
-          </div>
+      <OperatorInterventionsInbox evoBusy={Boolean(evo.busy)} />
+      {(evo.iterations.length > 1 || summary.last_multiseed || summary.first_pass_wall_s != null || summary.optimized_iter != null) && (
+        <details className="rounded-lg border bg-card px-3 py-2">
+          <summary className="cursor-pointer text-xs font-medium">Run history and checks</summary>
+          {evo.iterations.length > 1 && (
+            <PerformanceConvergence
+              evo={evo} selectedIterIndex={selectedIter?.iter_index} elapsedSec={elapsedSec}
+              onSelectIter={(iterIndex) => setParams(current => {
+                current.delete("probe")
+                current.set("revision", String(iterIndex))
+                return current
+              })}
+            />
+          )}
+          <HardeningResults evo={evo} />
         </details>
       )}
 
       {/* 4. Closed-loop trace & execution log */}
       <details
         className="rounded-lg border bg-card px-3 py-2"
-        open={!hasArtifacts || evo.busy || undefined}
       >
         <summary className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium text-foreground">
           <span className="inline-flex min-w-0 items-center gap-2">
@@ -1052,15 +1128,16 @@ function RunEvidence({ evo, elapsedSec }: { evo: Evolution; elapsedSec: number }
 }
 
 export function Train() {
-  const { evo, evolutionLoading, trainingLogs } = useWorkspace()
+  const { evo, evolutionLoading, trainingLogs, hostEpoch } = useWorkspace()
+  const execution = useRead<ExecutionHitlState>("execution/state", 0, 4000, hostEpoch, { keepPrevious: true })
+  const hostReserved = executionReservesHost(execution?.data)
   const elapsedSec = useElapsedSeconds(Boolean(evo?.busy), evo?.pending_llm_call?.started_utc)
   return (
     <>
-      <h1 className="sr-only">Train</h1>
       {evo ? (
-        <div className="work-stack gap-3">
-          <TrainToolbar evo={evo} elapsedSec={elapsedSec} />
-          <RunEvidence evo={evo} elapsedSec={elapsedSec} />
+        <div className="work-stack mx-auto w-full max-w-5xl gap-3 p-2 sm:p-3">
+          <TrainToolbar evo={evo} hostReserved={hostReserved} />
+          <RunEvidence evo={evo} elapsedSec={elapsedSec} hostReserved={hostReserved} />
         </div>
       ) : evolutionLoading ? (
         <LoadingState label="Loading training workspace" />

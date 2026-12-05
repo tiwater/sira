@@ -1,0 +1,124 @@
+{
+  "task": "libero_10_7",
+  "layout": 5,
+  "collection": 2,
+  "evidence_source": "simulator",
+  "policy_sha256": "ef224242a9d8cf97d69157e9430d37801873886d3fb2f921c62b8779a7a3772c",
+  "recovery": true,
+  "resolution": 256,
+  "episode": "15b9bd7ab83d4aeaac48e4721378fafc",
+  "result": {
+    "status": "stopped",
+    "reason": "Could not visually identify the alphabet soup can.",
+    "progress": [
+      {
+        "object": "alphabet soup can",
+        "stage": "requested"
+      }
+    ]
+  },
+  "error": null,
+  "outcome": {
+    "complete": false,
+    "end_reason": null,
+    "episode_step_limit": 520,
+    "invalid_reason": null,
+    "native_control_steps": 0,
+    "native_reference_step_limit": 520,
+    "native_score": 0.0,
+    "native_success": null,
+    "reason": "policy_returned",
+    "score_source": "libero_success",
+    "status": "incomplete",
+    "step_limit_enforced": true,
+    "valid_for_score": true,
+    "valid_for_success_rate": false
+  },
+  "detections": [
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          0.38694170117378235,
+          [
+            80.46611022949219,
+            132.938232421875,
+            109.06094360351562,
+            192.2373046875
+          ]
+        ],
+        [
+          0.371715784072876,
+          [
+            130.4507293701172,
+            114.17398071289062,
+            154.87379455566406,
+            151.08984375
+          ]
+        ]
+      ],
+      "step": 0
+    },
+    {
+      "label": "alphabet soup can",
+      "proposals": [
+        [
+          0.38694170117378235,
+          [
+            80.46611022949219,
+            132.938232421875,
+            109.06094360351562,
+            192.2373046875
+          ]
+        ],
+        [
+          0.371715784072876,
+          [
+            130.4507293701172,
+            114.17398071289062,
+            154.87379455566406,
+            151.08984375
+          ]
+        ]
+      ],
+      "step": 0
+    }
+  ],
+  "waypoints": [],
+  "servo_stride": 5,
+  "calls": 2,
+  "trace": [
+    {
+      "step": 1,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 119.74,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    },
+    {
+      "step": 2,
+      "action": "locate",
+      "arguments": {
+        "label": "alphabet soup can"
+      },
+      "state": "done",
+      "latency_ms": 117.35,
+      "non_idempotent": false,
+      "read_only": true,
+      "journal_id": null,
+      "result_preview": "{\"ok\": false, \"reason\": \"missing_or_ambiguous_detection\"}",
+      "telemetry": {
+        "err": "missing_or_ambiguous_detection"
+      }
+    }
+  ]
+}

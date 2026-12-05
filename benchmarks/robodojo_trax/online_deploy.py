@@ -11,8 +11,8 @@ from zipfile import ZipFile
 import numpy as np
 from PIL import Image
 
-from trax.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
-from trax.visual_planning import CAMERAS, CHANNELS, joint_vector, validate_decision
+from sira.sandbox import check_sandbox_ast_compliance, execute_sandboxed_python
+from sira.visual_planning import CAMERAS, CHANNELS, joint_vector, validate_decision
 
 
 def request_review(mailbox, obs, current, proposals, step, previous):

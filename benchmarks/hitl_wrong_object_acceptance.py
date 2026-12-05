@@ -8,7 +8,7 @@ Executes the live operator intervention & closed-loop LLM compilation acceptance
   2. When `v1` proposes `move_ee` toward `red_cylinder`, operator triggers `Take over`, receives
      explicit host stop/control confirmation, uses `Select target -> Pick up` on `green_cylinder`,
      and calls `Return control` — resuming placement automatically (`human_interventions == 1`).
-  3. Live `TraxAgentEngine` compiles revised 0-LLM skill `v2` from the persisted `CorrectionRecord`
+  3. Live `SiraAgentEngine` compiles revised 0-LLM skill `v2` from the persisted `CorrectionRecord`
      and verifies `v2` unaided (`human_interventions == 0`, `0` online LLM calls) across:
      - `pick_green_and_place_zone` `seed=0` (original positions),
      - `pick_green_and_place_zone` `seed=1` (objects moved & swapped XY positions),
@@ -24,12 +24,12 @@ import threading
 import time
 from typing import Any
 
-from trax.agent_engine import TraxAgentEngine
-from trax.config import SceneConfig
-from trax.contracts import digest
-from trax.hitl import DISPOSITION_SKILL_DEFECT, HITLSessionController
-from trax.mcp_protocol import MCPClient, build_driver_mcp_server
-from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
+from sira.agent_engine import SiraAgentEngine
+from sira.config import SceneConfig
+from sira.contracts import digest
+from sira.hitl import DISPOSITION_SKILL_DEFECT, HITLSessionController
+from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO_ROOT / "experiments" / "hitl-wrong-object-pick"
@@ -130,7 +130,7 @@ def main() -> int:
             assert corr_rec is not None
 
             # 4. Real live LLM compilation from the captured HITL CorrectionRecord + unaided multi-layout replay
-            engine = TraxAgentEngine(ws, mcp_factory)
+            engine = SiraAgentEngine(ws, mcp_factory)
             t_compile = time.monotonic()
             compile_rep = engine.compile_and_verify_from_correction_sync(
                 correction_id=corr_rec.correction_id,

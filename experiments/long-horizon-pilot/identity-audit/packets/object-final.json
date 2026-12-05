@@ -1,0 +1,130 @@
+{
+  "pick the salad dressing and place it in the basket": {
+    "f4c1a55154efc6019e68a61fef3b5bb9877207db8dde5308b54e0f95fc2bc470": {
+      "sources": [
+        {
+          "label": "salad dressing",
+          "point": [
+            419,
+            351
+          ]
+        }
+      ],
+      "destination": [
+        795,
+        468
+      ]
+    },
+    "8670ce383f92adba30727a0430884c1f6d3cb75894e317e438203feb99314b4a": {
+      "sources": [
+        {
+          "label": "salad dressing",
+          "point": [
+            419,
+            349
+          ]
+        }
+      ],
+      "destination": [
+        786,
+        464
+      ]
+    }
+  },
+  "pick the bbq sauce and place it in the basket": {
+    "d6713f155807aa9d08f5a62ceef33f37ac59791e9eeb1ec4dc2df3a6a4af429a": {
+      "sources": [
+        {
+          "label": "bbq sauce",
+          "point": [
+            250,
+            417
+          ]
+        }
+      ],
+      "destination": [
+        803,
+        458
+      ]
+    },
+    "2ae00f751fc2d38538bbef89fc9ba9f60e6ac4d25160a0c733ff2e4429de8cbf": {
+      "sources": [
+        {
+          "label": "bbq sauce",
+          "point": [
+            240,
+            419
+          ]
+        }
+      ],
+      "destination": [
+        814,
+        473
+      ]
+    }
+  },
+  "pick the chocolate pudding and place it in the basket": {
+    "5b8f99da635f9c615f4ad27bd51390fa6d0e73c7d47d5924b6ba71bc9b64f65e": {
+      "sources": [
+        {
+          "label": "chocolate pudding",
+          "point": [
+            260,
+            632
+          ]
+        }
+      ],
+      "destination": [
+        806,
+        466
+      ]
+    },
+    "cb89f21e582bc45c071e7f09f67ab8e3f2cd88a9703055832c2fbd7abdc59ac6": {
+      "sources": [
+        {
+          "label": "chocolate pudding",
+          "point": [
+            260,
+            631
+          ]
+        }
+      ],
+      "destination": [
+        795,
+        465
+      ]
+    }
+  },
+  "pick the orange juice and place it in the basket": {
+    "8d3affb3ce0d58b6a9c16938fdfcf0c3eca51f0fd0c1a993de420e91c7783d64": {
+      "sources": [
+        {
+          "label": "orange juice",
+          "point": [
+            561,
+            386
+          ]
+        }
+      ],
+      "destination": [
+        790,
+        466
+      ]
+    },
+    "e42f751dc91562e85701261e4163bcf005f3f26a8795c3cf21905655dcede5d7": {
+      "sources": [
+        {
+          "label": "orange juice",
+          "point": [
+            561,
+            378
+          ]
+        }
+      ],
+      "destination": [
+        809,
+        466
+      ]
+    }
+  }
+}

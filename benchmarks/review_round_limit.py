@@ -8,7 +8,7 @@ import secrets
 from benchmarks import reviewer_transfer as pilot
 from benchmarks.review_calls import BudgetedCalls
 from benchmarks.review_fingerprint import review_fingerprint
-from trax.review_settings import review_round_limit
+from sira.review_settings import review_round_limit
 
 
 def dump(path, data):

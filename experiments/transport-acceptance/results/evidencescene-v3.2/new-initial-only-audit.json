@@ -1,0 +1,488 @@
+{
+  "public_dir": "experiments/transport-acceptance/public",
+  "initial_only": true,
+  "evidencescene_spatial_relations_sha256": "4b3169d2017ccac14c73439ab633b61f46c14ca09ef0749845c6ab8ec52f181d",
+  "identity_references_sha256": null,
+  "cases": [
+    {
+      "case": "3236c859e3a97a61",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the ketchup and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "4e992ec0-41ff-4aca-9faa-f82f84bac4f5",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911561703344,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911561956767,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the ketchup and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            0.0024999999999999745,
+            0.24500000000000005,
+            0.36266190702975587
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "54c37748f3e55977",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the tomato sauce and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "b0e2af15-d632-4cbd-b740-c0a0d93260ab",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911646384722,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911646608959,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the tomato sauce and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            0.004999999999999977,
+            0.26250000000000007,
+            0.3623892121425973
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "576cbe100fbc6f8f",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the cream cheese and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "05e9b3fa-7b4b-4b60-9234-7f36627bd5c0",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911665656050,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911665818440,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the cream cheese and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            -0.012500000000000011,
+            0.24500000000000005,
+            0.3624575311596344
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "61f9023a9a87c4e1",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the tomato sauce and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "e3bc751d-979c-497f-a8fe-af4a37ba79e1",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911681500870,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911681653952,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the tomato sauce and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            -0.0025000000000000022,
+            0.24500000000000005,
+            0.3625920594335482
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "9cd48be6f19bc811",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the alphabet soup and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "1ebe927b-9ab5-4ec5-b699-9eac1100f6ab",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911697329369,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911697486298,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the alphabet soup and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            0.0024999999999999745,
+            0.26500000000000007,
+            0.36248300714033166
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "a2a39f6169384df2",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the cream cheese and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "cfcb2327-9747-4d9e-8163-5288873f70a1",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911712337535,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911712499764,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the cream cheese and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            -0.0025000000000000022,
+            0.26000000000000006,
+            0.36265807350131624
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "f23121161fabad1f",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the ketchup and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "654a10a4-3b35-4c3e-8a04-e391bbb223a1",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911728698558,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911728852111,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the ketchup and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            -0.0025000000000000022,
+            0.25000000000000006,
+            0.362614162919358
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    },
+    {
+      "case": "f5ad322ee39ed6c2",
+      "decision": "unknown",
+      "reason": "post_baseline_observation_unavailable",
+      "audit": {
+        "relation": "inside_region",
+        "decision": "unknown",
+        "entity_id": "pick the alphabet soup and place it in the basket",
+        "related_id": "container",
+        "scene_cursor": {
+          "scene_id": "cc9795a5-cd60-4703-a2e4-ff735a34a603",
+          "epoch": 0,
+          "revision": 2
+        },
+        "supporting_observations": [
+          {
+            "camera_id": "agentview",
+            "observation_id": "before_agentview",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911745608487,
+            "revision": 1,
+            "epoch": 0
+          },
+          {
+            "camera_id": "robot0_eye_in_hand",
+            "observation_id": "before_robot0_eye_in_hand",
+            "sensor_clock_id": "recording_sim_step",
+            "observation_ns": 0,
+            "publication_ns": 1644911745914851,
+            "revision": 2,
+            "epoch": 0
+          }
+        ],
+        "decision_ns": 10000000,
+        "decision_clock_id": "recording_sim_step",
+        "freshness_status": "unknown",
+        "reason": "post_baseline_observation_unavailable",
+        "metrics": {},
+        "missing_evidence": [
+          "post_baseline_rgbd"
+        ],
+        "reobservation_hint": {
+          "missing_evidence": [
+            "post_baseline_rgbd"
+          ],
+          "target_entity_id": "pick the alphabet soup and place it in the basket",
+          "region_id": "container",
+          "recommended_camera_role": "wrist",
+          "recommended_camera_id": "robot0_eye_in_hand",
+          "recommended_viewpoint_xyz_m": [
+            -0.012500000000000011,
+            0.26500000000000007,
+            0.3624665850038089
+          ],
+          "reason": "Acquire post-action calibrated RGB-D before evaluating region occupancy."
+        },
+        "supersedes_revision": null
+      }
+    }
+  ]
+}

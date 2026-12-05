@@ -7,9 +7,9 @@ import tempfile
 
 import pytest
 
-from trax.config import SceneConfig
-from trax.host_driver import create_host_driver, list_host_drivers
-from trax.journal import Journal
+from sira.config import SceneConfig
+from sira.host_driver import create_host_driver, list_host_drivers
+from sira.journal import Journal
 
 HAS_MUJOCO = importlib.util.find_spec("mujoco") is not None
 
@@ -24,7 +24,7 @@ def test_mujoco_so101_driver_registered() -> None:
 
 @pytest.mark.skipif(not HAS_MUJOCO, reason="mujoco optional dependency not installed")
 def test_mujoco_so101_capabilities_ik_and_cameras() -> None:
-    from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
+    from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 
     driver = create_host_driver("mujoco_so101", _load_cfg())
     assert isinstance(driver, MuJoCoSO101HostDriver)
@@ -76,7 +76,7 @@ def test_mujoco_so101_capabilities_ik_and_cameras() -> None:
         assert recon["total_surfels"] > 100
 
         # URDF mesh URI rewriting handles /assets/robot/ -> api/robot/assets/ (subpath-safe browser STL loading)
-        from trax.plugin import rewrite_urdf_mesh_uris
+        from sira.plugin import rewrite_urdf_mesh_uris
         raw_urdf = (driver._so101_dir / "robot.urdf").read_text(encoding="utf-8")
         mcp_urdf = rewrite_urdf_mesh_uris(raw_urdf, asset_url_prefix="/assets/robot")
         browser_urdf = rewrite_urdf_mesh_uris(mcp_urdf, asset_url_prefix="api/robot/assets")
@@ -86,7 +86,7 @@ def test_mujoco_so101_capabilities_ik_and_cameras() -> None:
         # URDF forward kinematics matches live MuJoCo link positions (< 2mm, no gimbal-lock drift)
         import math, xml.etree.ElementTree as ET
         import numpy as np
-        from trax.mujoco_so101_driver import SO101_BASE_XYZ
+        from sira.mujoco_so101_driver import SO101_BASE_XYZ
 
         def _rpy_to_R(r: float, p: float, y: float) -> np.ndarray:
             cr, sr, cp, sp, cy, sy = math.cos(r), math.sin(r), math.cos(p), math.sin(p), math.cos(y), math.sin(y)
@@ -160,5 +160,31 @@ def test_mujoco_so101_policy_execution_and_lost_receipt_reconciliation() -> None
         assert res["queried_after_unknown"] is True
         assert res["oracle_post_run"]["cup_filled"] is True
         assert res["oracle_post_run"]["delivery_error_mm"] <= 15.0
+    finally:
+        driver.close()
+
+
+@pytest.mark.skipif(not HAS_MUJOCO, reason="mujoco optional dependency not installed")
+def test_viewer_labels_follow_sim_observations_without_consuming_them() -> None:
+    driver = create_host_driver("mujoco_so101", _load_cfg())
+    try:
+        driver.reset_scenario({"preset": "sim_dual_cup", "ambiguous_targets": True, "sensor_noise": True})
+        before = driver._noise_rng.getstate()
+        poses = driver.get_sim_scene_poses()
+        observed = poses["object_observation"]
+        assert observed["step_seq"] == poses["step_seq"]
+        assert observed["evidence_source"] == "simulator" and observed["frame_id"] == "sim_world"
+        assert {o["id"] for o in observed["objects"]} == {"cylinder_a", "cylinder_b", "brown_block"}
+        for item in observed["objects"]:
+            body = driver._body_ids[driver._resolve_body_key(item["id"])]
+            assert item["geom_ids"] and set(item["geom_ids"]) & set(poses["geom_ids"])
+            assert all(driver._model.geom_bodyid[g] == body for g in item["geom_ids"])
+        assert driver._noise_rng.getstate() == before
+        assert driver.get_sim_scene_poses()["object_observation"] == observed
+        driver._camera_occlusion_state = {"active": True, "remaining_polls": 1}
+        for _ in range(2):
+            report = driver.get_sim_scene_poses()["object_observation"]
+            assert report["status"] == "insufficient_observability" and report["objects"] == []
+        assert driver._camera_occlusion_state["remaining_polls"] == 1
     finally:
         driver.close()

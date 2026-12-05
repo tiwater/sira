@@ -11,10 +11,10 @@ import pytest
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
-from trax.config import SceneConfig
-from trax.knowledge_base import ExecutableKnowledgeBase
-from trax.mcp_protocol import MCPClient, build_driver_mcp_server
-from trax.spatial_contract import SpatialRequirementSpec, parse_spatial_snapshot_meta
+from sira.config import SceneConfig
+from sira.knowledge_base import ExecutableKnowledgeBase
+from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.spatial_contract import SpatialRequirementSpec, parse_spatial_snapshot_meta
 
 def _has_module(name: str) -> bool:
     try:
@@ -29,9 +29,9 @@ HAS_ES_V3 = _has_module("evidencescene") and _has_module("evidencescene.spatial_
 
 def test_twin_release_manifest_matches_distributed_meshes() -> None:
     root = Path("assets/robots/so101")
-    manifest_path = Path("ui/python/trax_console/static/so101-meshes.json")
+    manifest_path = Path("ui/python/sira_console/static/so101-meshes.json")
     if not manifest_path.is_file():
-        manifest_path = Path("src/trax/ui/static/so101-meshes.json")
+        manifest_path = Path("src/sira/ui/static/so101-meshes.json")
     manifest = json.loads(manifest_path.read_text())
     assert manifest == {
         path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -41,7 +41,7 @@ def test_twin_release_manifest_matches_distributed_meshes() -> None:
 
 @pytest.mark.skipif(not (HAS_MUJOCO and HAS_ES_V3), reason="Requires optional mujoco and evidencescene v3 spatial_state")
 def test_so101_unified_scene_store_task_observability_revalidation_and_active_perception() -> None:
-    from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
+    from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     drv = MuJoCoSO101HostDriver(cfg)
@@ -96,9 +96,13 @@ def test_so101_unified_scene_store_task_observability_revalidation_and_active_pe
             reason="pick_left_zone",
         )
         assert sel1["ok"] is True
+        from evidencescene.spatial_state import RevisionConflict
+        with pytest.raises(RevisionConflict):
+            drv.low_level_select_surface_target(entity_id="fixed_tabletop", point_index=0, expected_cursor=snap["cursor"])
+        assert drv.get_spatial_snapshot_dict()["cursor"] == sel1["cursor"]
         assert sel1["cursor"]["revision"] > snap["cursor"]["revision"]
 
-        plan1 = drv.low_level_assess_spatial_requirements(task_mode="selected_point")
+        plan1 = drv.low_level_assess_spatial_requirements(task_mode="selected_point", expected_cursor=sel1["cursor"])
         assert plan1["status"] == "satisfied"
         reval_ok = drv.low_level_revalidate_spatial_requirements(plan1["assessment_id"])
         assert reval_ok["decision"] == "target_available"
@@ -140,6 +144,15 @@ def test_so101_unified_scene_store_task_observability_revalidation_and_active_pe
         snap_via_mcp = json.loads(res_resp["result"]["contents"][0]["text"])
         assert snap_via_mcp["schema_version"] == 1
         assert snap_via_mcp["cursor"] == snap_after["cursor"]
+
+        # 7. Camera occlusion propagates cleanly into EvidenceScene v3.1 RGB-D ingestion (`unavailable_poses`)
+        drv.apply_physical_interference(kind="occlude_camera", params={"mode": "persistent"})
+        snap_occl = drv.get_spatial_snapshot_dict(refresh=True)
+        assert "red_cylinder" not in snap_occl["entities"]
+        assert snap_occl["unavailable_poses"]["red_cylinder"]["reason"] == "insufficient_visible_surfels"
+        drv.apply_physical_interference(kind="human_clear_occlusion", params={})
+        snap_cleared = drv.get_spatial_snapshot_dict(refresh=True)
+        assert "red_cylinder" in snap_cleared["entities"]
     finally:
         drv.close()
 
@@ -174,11 +187,11 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
     import urllib.request
 
     from evidencescene.spatial_runtime import EvidenceSceneRuntime
-    from trax.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
+    from sira.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
     from evidencescene.surface.mesh_codec import decode_surface_mesh_binary
-    from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
-    from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
-    from trax.ui.server import TraxUIApp, create_ui_server
+    from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
+    from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+    from sira.ui.server import SiraUIApp, create_ui_server
 
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     driver = MuJoCoSO101HostDriver(cfg)
@@ -195,7 +208,7 @@ def test_three_service_architecture_sim_host_evidencescene_and_trax_ui(tmp_path:
     # Wire sim_host spatial MCP tools to the standalone EvidenceScene HTTP service
     driver.set_evidencescene_url(es_url)
 
-    ui_app = TraxUIApp(cfg, driver, tmp_path / "ws", evidencescene_url=es_url)
+    ui_app = SiraUIApp(cfg, driver, tmp_path / "ws", evidencescene_url=es_url)
     ui_server = create_ui_server(ui_app, host="127.0.0.1", port=0)
     ui_port = ui_server.server_address[1]
     ui_url = f"http://127.0.0.1:{ui_port}"

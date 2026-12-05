@@ -11,22 +11,22 @@ import urllib.request
 
 import pytest
 
-from trax.agent_engine import TraxAgentEngine
-from trax.config import SceneConfig
-from trax.knowledge_base import ExecutableKnowledgeBase
-from trax.mcp_protocol import MCPClient
-from trax.plugin import (
+from sira.agent_engine import SiraAgentEngine
+from sira.config import SceneConfig
+from sira.knowledge_base import ExecutableKnowledgeBase
+from sira.mcp_protocol import MCPClient
+from sira.plugin import (
     list_backend_plugins,
     read_safe_robot_asset,
     register_backend_plugin,
     resolve_backend_factory,
     rewrite_urdf_mesh_uris,
 )
-from trax.sandbox import CancellationToken, ExecutionAbortedError, GovernedMCPProxy
-from trax.sim_host_server import StandaloneSimHostApp, create_sim_host_server
+from sira.sandbox import CancellationToken, ExecutionAbortedError, GovernedMCPProxy
+from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
-def test_unknown_robot_persistent_stdio_mcp_end_to_end() -> None:
+def test_unknown_robot_persistent_stdio_mcp_end_to_end(monkeypatch) -> None:
     """Any unknown external robot plugs into SIRA over persistent stdio MCP with zero core changes."""
     script = Path("examples/custom_mcp_robot/unknown_arm_mcp.py").resolve()
     assert script.is_file()
@@ -48,7 +48,7 @@ def test_unknown_robot_persistent_stdio_mcp_end_to_end() -> None:
             assert r_resp["result"]["structuredContent"]["x_mm"] == 50.0
             assert r_resp["result"]["structuredContent"]["y_mm"] == 25.0
 
-            # 2. Run full TraxAgentEngine closed loop against the unknown robot
+            # 2. Run full SiraAgentEngine closed loop against the unknown robot
             responses = iter(
                 [
                     {
@@ -73,14 +73,30 @@ def test_unknown_robot_persistent_stdio_mcp_end_to_end() -> None:
                     },
                 ]
             )
-            engine = TraxAgentEngine(
+            engine = SiraAgentEngine(
                 ws,
                 lambda: (client, "stdio:custom-xy-gantry-v1"),
                 llm_fn=lambda prompt: next(responses),
             )
+            live_rounds = []
+            observe = engine._read_initial_observation
+
+            def observe_and_check_progress(client, tools):
+                live = engine.get_state()["active_probe"]
+                if live:
+                    live_rounds.append(live)
+                return observe(client, tools)
+
+            monkeypatch.setattr(engine, "_read_initial_observation", observe_and_check_progress)
             findings = engine._run_explore_sync(rounds=1, task_id="custom_dispense", seed=0)
+            assert [r["round"] for r in live_rounds] == [1]
+            assert [a["action"] for a in live_rounds[0]["actions"]] == findings[0]["methods_called"]
             assert len(findings) == 1
             assert len(findings[0]["limit_refusals"]) == 1
+            state = engine.get_state()
+            assert state["active_probe"] is None
+            attempts = [row for row in state["executed_runs"][-1]["journal_entries"] if "host_result" in row]
+            assert [row["action"] for row in attempts] == findings[0]["methods_called"]
 
             engine._synthesize_sync(force_fresh=True)
             it = engine._execute_sync(task_id="custom_dispense")
@@ -123,7 +139,7 @@ def test_so101_plugin_serves_urdf_manifest_and_assets_over_http() -> None:
 
     os.environ.setdefault("MUJOCO_GL", "egl")
     pytest.importorskip("mujoco")
-    from trax.mujoco_so101_driver import MuJoCoSO101HostDriver
+    from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     driver = MuJoCoSO101HostDriver(cfg)
@@ -256,3 +272,42 @@ def test_backend_plugin_registry() -> None:
     factory = resolve_backend_factory("test_custom_plugin")
     assert factory is not None
     assert factory(SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))) is sentinel
+
+
+def test_probe_preserves_attempt_when_host_receipt_is_lost(tmp_path):
+    class LostReplyClient:
+        def rpc(self, method, params):
+            raise TimeoutError("reply lost")
+
+    tools = [{"name": "move", "annotations": {"idempotentHint": False}}]
+    proxy = GovernedMCPProxy(LostReplyClient(), tools, journal_path=tmp_path / "claims.sqlite",
+                             run_tag="probe", capture_probe_results=True)
+    with pytest.raises(TimeoutError):
+        proxy.move(distance=1)
+    assert proxy.methods == ["move"]
+    assert len(proxy.journal_entries) == 1
+    assert proxy.trace == proxy.journal_entries
+    assert proxy.trace[0]["state"] == "outcome_unconfirmed"
+    assert proxy.trace[0]["arguments"] == {"distance": 1}
+    assert "host_result" not in proxy.trace[0]
+
+
+@pytest.mark.parametrize("lost", [False, True])
+def test_trace_preserves_nested_arguments_as_dispatched(tmp_path, lost):
+    class Client:
+        def rpc(self, method, params):
+            params["arguments"]["completed"].append("host mutation")
+            if lost:
+                raise TimeoutError("reply lost")
+            return {}, {"result": {"content": [{"type": "text", "text": "{}"}]}}, 1
+
+    proxy = GovernedMCPProxy(Client(), [{"name": "targets"}], journal_path=tmp_path / "claims.sqlite",
+                             run_tag="observations", capture_probe_results=True)
+    completed = []
+    if lost:
+        with pytest.raises(TimeoutError):
+            proxy.targets(completed=completed)
+    else:
+        proxy.targets(completed=completed)
+    completed.append("subsequent policy step")
+    assert proxy.trace[0]["arguments"] == {"completed": []}

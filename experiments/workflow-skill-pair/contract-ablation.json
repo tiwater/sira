@@ -1,0 +1,68 @@
+[
+  {
+    "draw": 1,
+    "output_sha256": "57625925bdbbdfb470109250460e59fab84f82b6237eb9ac906d43ab7ce8a48d",
+    "with_contract": {
+      "task": "slot",
+      "arm": "workflow",
+      "draw": 1,
+      "input_chars": 1055,
+      "response_chars": 344,
+      "python_nonblank": 4,
+      "submitted_graph_entries": 2,
+      "error": "ValueError: Incomplete or unknown outcome at slot_check"
+    },
+    "without_contract": {
+      "task": "slot",
+      "arm": "workflow",
+      "draw": 1,
+      "input_chars": 1055,
+      "response_chars": 344,
+      "python_nonblank": 4,
+      "submitted_graph_entries": 2,
+      "ast": true,
+      "unit": [
+        9,
+        9
+      ],
+      "sim": [
+        80,
+        80
+      ],
+      "failed_scenarios": []
+    }
+  },
+  {
+    "draw": 3,
+    "output_sha256": "e2993d5a5c141c7187e9d4b641859d161db3d2794d52e300116c14d31106b134",
+    "with_contract": {
+      "task": "slot",
+      "arm": "workflow",
+      "draw": 3,
+      "input_chars": 1055,
+      "response_chars": 340,
+      "python_nonblank": 4,
+      "submitted_graph_entries": 2,
+      "error": "ValueError: Incomplete or unknown outcome at slot_check"
+    },
+    "without_contract": {
+      "task": "slot",
+      "arm": "workflow",
+      "draw": 3,
+      "input_chars": 1055,
+      "response_chars": 340,
+      "python_nonblank": 4,
+      "submitted_graph_entries": 2,
+      "ast": true,
+      "unit": [
+        9,
+        9
+      ],
+      "sim": [
+        80,
+        80
+      ],
+      "failed_scenarios": []
+    }
+  }
+]
