@@ -336,6 +336,7 @@ class ContactActionReceipt:
     halted_segment_index: int | None
     halt_reason: str
     evidence_source: str
+    push_direction_xyz: tuple[float, float, float] | None = None
     contract_version: str = CONTACT_GUARD_CONTRACT_VERSION
     hardware_approval: bool = False
 
@@ -358,6 +359,9 @@ class ContactActionReceipt:
             "accepted_ref_xyz_m": [round(v, 5) for v in self.accepted_ref_xyz_m],
             "measured_xyz_m": [round(v, 5) for v in self.measured_xyz_m],
             "contact_point_xyz_m": [round(v, 5) for v in self.measured_xyz_m],
+            "push_direction_xyz": (
+                [round(v, 5) for v in self.push_direction_xyz] if self.push_direction_xyz is not None else None
+            ),
             "setpoint_lag_xyz_m": [round(v, 5) for v in self.setpoint_lag_xyz_m],
             "clipped_axes": list(self.clipped_axes),
             "yielded_axes": list(self.yielded_axes),
@@ -404,6 +408,7 @@ class ProprioceptiveContactMonitor:
         self._steps: int = 0
         self._last_effort_res: float = 0.0
         self._last_tared_wrench: tuple[float, float, float] | None = None
+        self._last_contact_lag: tuple[float, float, float] | None = None
 
     @property
     def accepted_ref_xyz_m(self) -> tuple[float, float, float]:
@@ -430,9 +435,11 @@ class ProprioceptiveContactMonitor:
         raw_lag = [cand_ref[i] - meas[i] for i in range(3)]
         w_norm = _norm(w_tared) if w_tared is not None else 0.0
 
-        # 1. Hard guard check: immediate halt & latch reference to measured pose
+        # 1. Hard guard check: immediate halt & latch reference to measured pose (preserving pre-latch lag)
         for idx in range(3):
             if abs(raw_lag[idx]) >= self.spec.hard_lag_limit_m[idx]:
+                self._last_contact_lag = (raw_lag[0], raw_lag[1], raw_lag[2])
+                self._ever_clipped.add(idx)
                 self._x_ref = [meas[0], meas[1], meas[2]]
                 self._last_meas = meas
                 self._aborted = True
@@ -443,9 +450,10 @@ class ProprioceptiveContactMonitor:
                     "halt": True,
                     "reason": self._abort_reason,
                     "accepted_ref_xyz_m": self.accepted_ref_xyz_m,
-                    "clipped_axes": [AXIS_NAMES[i] for i in sorted(self._ever_clipped | {idx})],
+                    "clipped_axes": [AXIS_NAMES[i] for i in sorted(self._ever_clipped)],
                 }
         if eff_res >= self.spec.hard_effort_limit or w_norm >= self.spec.hard_wrench_limit_n:
+            self._last_contact_lag = (raw_lag[0], raw_lag[1], raw_lag[2])
             self._x_ref = [meas[0], meas[1], meas[2]]
             self._last_meas = meas
             self._aborted = True
@@ -506,6 +514,12 @@ class ProprioceptiveContactMonitor:
             if tan_disp >= 0.0008 and (tan_lag >= 0.0012 or eff_res >= 0.25 * self.spec.soft_effort_limit):
                 self._tangential_friction = True
 
+        if step_clipped:
+            self._last_contact_lag = (
+                cand_ref[0] - meas[0],
+                cand_ref[1] - meas[1],
+                cand_ref[2] - meas[2],
+            )
         self._x_ref = cand_ref
         self._last_meas = meas
         return {
@@ -538,12 +552,16 @@ class ProprioceptiveContactMonitor:
             else self._last_tared_wrench
         )
 
-        # Evaluate raw lag BEFORE optional `unloaded_kissing` relaxation so observer-vs-sensor check sees true state
-        pre_unload_lag = (
+        # Evaluate active/pre-latch lag BEFORE optional `unloaded_kissing` or `hard_guard_aborted` zeroing
+        live_lag = (
             self._x_ref[0] - meas[0],
             self._x_ref[1] - meas[1],
             self._x_ref[2] - meas[2],
         )
+        if (self._aborted or (self._ever_clipped and _norm(live_lag) <= 1e-6)) and self._last_contact_lag is not None:
+            pre_unload_lag = self._last_contact_lag
+        else:
+            pre_unload_lag = live_lag
         obs_sens_status, obs_sens_detail = evaluate_observer_sensor_consistency(
             setpoint_lag_xyz_m=pre_unload_lag,
             effort_residual=eff_res,
@@ -594,6 +612,14 @@ class ProprioceptiveContactMonitor:
             self._x_ref[1] - meas[1],
             self._x_ref[2] - meas[2],
         )
+        push_dir: tuple[float, float, float] | None = None
+        if post_state in ("sustained_preload", "unloaded_kissing", "hard_guard_aborted"):
+            lag_n = _norm(pre_unload_lag)
+            if lag_n > 1e-6:
+                push_dir = (pre_unload_lag[0] / lag_n, pre_unload_lag[1] / lag_n, pre_unload_lag[2] / lag_n)
+            elif w_tared is not None and _norm(w_tared) > 1e-6:
+                wn = _norm(w_tared)
+                push_dir = (-w_tared[0] / wn, -w_tared[1] / wn, -w_tared[2] / wn)
         return ContactActionReceipt(
             status=status,
             post_stop_state=post_state,
@@ -614,4 +640,5 @@ class ProprioceptiveContactMonitor:
             halted_segment_index=halt_idx,
             halt_reason=halt_reason,
             evidence_source=self.evidence_source,
+            push_direction_xyz=push_dir,
         )

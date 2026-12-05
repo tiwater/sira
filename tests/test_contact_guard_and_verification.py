@@ -4,9 +4,13 @@ and `evidencescene.contact_verification` (`v3.5.0`).
 from __future__ import annotations
 
 import base64
+import os
 from pathlib import Path
 import threading
 import urllib.error
+
+if not os.environ.get("MUJOCO_GL") and not os.environ.get("DISPLAY"):
+    os.environ["MUJOCO_GL"] = "egl"
 
 import pytest
 
@@ -67,7 +71,8 @@ def test_post_stop_disambiguation_preload_vs_kissing_vs_contact_lost() -> None:
     assert rec_a["hardware_approval"] is False
     assert rec_a["evidence_source"] == "fixture"
 
-    # Case B: Unloaded kissing (`preload_hold_policy="unloaded_kissing"` zeroes steady lag on stop)
+    # Case B: Unloaded kissing (`preload_hold_policy="unloaded_kissing"` zeroes steady lag on stop
+    # while preserving pre-unload `push_direction_xyz` for downstream EvidenceScene normal checks!)
     mon_kiss = ProprioceptiveContactMonitor(
         [0.30, 0.00, 0.004],
         spec=resolve_guard_spec("gentle_touchdown", preload_hold_policy="unloaded_kissing"),
@@ -78,6 +83,31 @@ def test_post_stop_disambiguation_preload_vs_kissing_vs_contact_lost() -> None:
     rec_b = mon_kiss.finalize([0.30, 0.00, 0.000], joint_effort=[0.6, -0.3, 0.2]).to_dict()
     assert rec_b["post_stop_state"] == "unloaded_kissing"
     assert rec_b["setpoint_lag_xyz_m"] == [0.0, 0.0, 0.0]
+    assert rec_b["push_direction_xyz"] == [0.0, 0.0, -1.0]
+
+    # Case B2: Hard lag abort preserves pre-latch `push_direction_xyz`, `clipped_axes`, and dead-sensor detection
+    mon_hard = ProprioceptiveContactMonitor(
+        [0.30, 0.00, 0.050],
+        spec="gentle_touchdown",
+        tare=tare,
+        evidence_source="fixture",
+    )
+    upd_h = mon_hard.step(
+        [0.0, 0.0, -0.040],
+        [0.30, 0.00, 0.050],
+        joint_effort=[11.0, -0.3, 0.2],
+        measured_wrench_n=[0.0, 0.0, 0.0],
+    )
+    assert upd_h["halt"] is True
+    rec_h = mon_hard.finalize(
+        [0.30, 0.00, 0.050],
+        joint_effort=[11.0, -0.3, 0.2],
+        measured_wrench_n=[0.0, 0.0, 0.0],
+    ).to_dict()
+    assert rec_h["post_stop_state"] == "hard_guard_aborted"
+    assert rec_h["clipped_axes"] == ["z"]
+    assert rec_h["push_direction_xyz"] == [0.0, 0.0, -1.0]
+    assert rec_h["observer_sensor_status"] == "sensor_blind_or_upstream_link_collision"
 
     # Case C: Contact lost when door/surface yields forward and swallows the virtual preload
     mon_yield = ProprioceptiveContactMonitor(
@@ -314,6 +344,26 @@ def test_evidencescene_http_contact_verification_roundtrip() -> None:
         )
         assert ok_hit["verdict"] == "expected_surface_contact"
         assert ok_hit["consistent"] is True
+
+        # End-to-end SIRA `unloaded_kissing` receipt preserves pre-unload `push_direction_xyz` across HTTP bridge
+        kiss_mon = ProprioceptiveContactMonitor(
+            [0.25, 0.00, 0.006],
+            spec=resolve_guard_spec("gentle_touchdown", preload_hold_policy="unloaded_kissing"),
+            evidence_source="simulator",
+        )
+        kiss_mon.step([0.0, 0.0, -0.015], [0.25, 0.00, 0.004], joint_effort=[4.0, 0.0, 0.0])
+        kiss_rec = kiss_mon.finalize([0.25, 0.00, 0.004], joint_effort=[0.5, 0.0, 0.0]).to_dict()
+        assert kiss_rec["setpoint_lag_xyz_m"] == [0.0, 0.0, 0.0]
+        assert kiss_rec["push_direction_xyz"] == [0.0, 0.0, -1.0]
+        kiss_ver = cli.verify_contact_event(kiss_rec, expected_cursor=cur)
+        assert kiss_ver["verdict"] == "expected_surface_contact"
+        assert kiss_ver["normal_opposition_cos"] is not None and kiss_ver["normal_opposition_cos"] > 0.95
+
+        # Flipping push direction upward (+Z away from tabletop) on an unloaded receipt is caught!
+        bad_kiss = dict(kiss_rec, push_direction_xyz=[0.0, 0.0, 1.0])
+        bad_ver = cli.verify_contact_event(bad_kiss, expected_cursor=cur)
+        assert bad_ver["verdict"] == "direction_inconsistent_contact"
+        assert bad_ver["consistent"] is False
 
         free_err = cli.verify_contact_event(
             {
