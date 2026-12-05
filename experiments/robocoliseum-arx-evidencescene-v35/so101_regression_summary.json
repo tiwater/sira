@@ -1,0 +1,61 @@
+{
+  "evidence_source": "simulator",
+  "hardware_approval": false,
+  "sdk_versions": {
+    "sira": "0.4.0",
+    "evidencescene": "3.5.0",
+    "mujoco": "3.3.0"
+  },
+  "so101_predispatch_90_trials": {
+    "trials_per_policy": 30,
+    "tolerance_mm": 15,
+    "policies": {
+      "reread_object": {
+        "released": 30,
+        "replanned": 24,
+        "wrong_release": 6,
+        "hindsight_unnecessary_hold": 0,
+        "reached": 24,
+        "median_common_success_wall_ms": 8.193517,
+        "median_decision_ms": 0.099019
+      },
+      "replan_on_revision": {
+        "released": 21,
+        "replanned": 27,
+        "wrong_release": 0,
+        "hindsight_unnecessary_hold": 3,
+        "reached": 21,
+        "median_common_success_wall_ms": 7.819463,
+        "median_decision_ms": 0.299983
+      },
+      "revalidate_dependencies": {
+        "released": 21,
+        "replanned": 24,
+        "wrong_release": 0,
+        "hindsight_unnecessary_hold": 3,
+        "reached": 21,
+        "median_common_success_wall_ms": 7.698332,
+        "median_decision_ms": 0.321193
+      }
+    }
+  },
+  "so101_revision_and_reset_12_trials": {
+    "backend": "sira-mujoco-so101",
+    "dependencies_policy": {
+      "trials": 4,
+      "success_15mm": 4,
+      "stale_dispatch": 0,
+      "unnecessary_replan_on_unrelated_reference": 0,
+      "endpoint_error_mm_range": [
+        2.502,
+        2.516
+      ]
+    }
+  },
+  "blinded_transport_acceptance": {
+    "withheld_views_trials": 8,
+    "unknown_abstentions": 8,
+    "false_positives": 0,
+    "withheld_views_gate": true
+  }
+}

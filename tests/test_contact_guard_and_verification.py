@@ -438,3 +438,67 @@ def test_mujoco_robosuite_panda_guarded_touchdown_slide_and_reconcile() -> None:
         assert after_reset["ledger_state"] == "not_dispatched"
     finally:
         drv.close()
+
+
+def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(tmp_path: Path) -> None:
+    """EvidenceScene 3.5.0 (`a531950d`) `multi_view_ray_conflict` and `direction_inconsistent_contact` gate SIRA actuation."""
+    from sira.attribution import classify_mcp_execution
+    from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
+    from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast
+
+    def _build_client(verdict: str) -> tuple[MCPClient, list[dict[str, Any]]]:
+        srv = MCPServer("es35-test")
+        srv.register_tool(
+            MCPToolSpec(
+                name="verify_contact",
+                description="Read-only EvidenceScene 3.5.0 contact verification.",
+                input_schema={"type": "object", "properties": {}},
+                read_only=True,
+                idempotent=True,
+            ),
+            lambda _args: {
+                "verdict": verdict,
+                "consistent": False,
+                "observability": "multi_view_conflict" if verdict == "multi_view_ray_conflict" else "observed_surface",
+                "ray_free_contradiction": verdict == "multi_view_ray_conflict",
+                "detail": f"Simulated {verdict}",
+                "cursor": {"scene_id": "ws_1", "epoch": 0, "revision": 2},
+            },
+        )
+        srv.register_tool(
+            MCPToolSpec(
+                name="close_gripper",
+                description="Non-idempotent gripper close.",
+                input_schema={"type": "object", "properties": {}},
+                read_only=False,
+                idempotent=False,
+                destructive=True,
+            ),
+            lambda _args: {"status": "done"},
+        )
+        cli = MCPClient(transport="local", local_server=srv)
+        tools = (cli.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
+        return cli, tools
+
+    ast_ok = check_mcp_policy_ast(
+        "def run_policy(mcp, params):\n    return {}\n",
+        allowed_tools=["verify_contact", "close_gripper"],
+    )
+
+    # 1. Policy halts on `multi_view_ray_conflict` -> attributed to `perception`
+    cli1, tools1 = _build_client("multi_view_ray_conflict")
+    p1 = GovernedMCPProxy(cli1, tools1, journal_path=tmp_path / "j1.db", run_tag="t1")
+    p1.verify_contact()
+    attr1 = classify_mcp_execution(ast_check=ast_ok, proxy=p1, verify_result={"passed": False}, runtime_error=None)
+    assert attr1["layer"] == "perception"
+    assert attr1["code"] == "multi_view_ray_conflict"
+
+    # 2. Policy ignores `direction_inconsistent_contact` and dispatches non-idempotent action -> `acted_on_unverified_perception`
+    cli2, tools2 = _build_client("direction_inconsistent_contact")
+    p2 = GovernedMCPProxy(cli2, tools2, journal_path=tmp_path / "j2.db", run_tag="t2")
+    p2.verify_contact()
+    p2.close_gripper()
+    attr2 = classify_mcp_execution(ast_check=ast_ok, proxy=p2, verify_result={"passed": False}, runtime_error=None)
+    assert attr2["layer"] == "policy"
+    assert attr2["code"] == "acted_on_unverified_perception"
+

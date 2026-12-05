@@ -19,7 +19,11 @@ from typing import Any, Callable, Mapping, Sequence
 
 from .journal import Journal
 from .mcp_protocol import MCPClient
-from .spatial_contract import PERCEPTION_BLOCK_STATUSES, SceneCursor
+from .spatial_contract import (
+    CONTACT_VERIFICATION_BLOCK_VERDICTS,
+    PERCEPTION_BLOCK_STATUSES,
+    SceneCursor,
+)
 
 
 class ExecutionAbortedError(RuntimeError):
@@ -829,16 +833,24 @@ class GovernedMCPProxy:
                         pass
 
                 p_status = str(payload.get("status") or "").strip().lower()
+                verdict = str(payload.get("verdict") or "").strip().lower()
                 obs_map = payload.get("observability") if isinstance(payload.get("observability"), Mapping) else None
                 obs_st = str((obs_map or {}).get("status") or "").strip().lower()
+                is_contact_verdict_block = (
+                    verdict in CONTACT_VERIFICATION_BLOCK_VERDICTS
+                    or (bool(verdict) and payload.get("consistent") is False)
+                )
                 is_perception_block = (
                     p_status in PERCEPTION_BLOCK_STATUSES
                     or obs_st in ("insufficient", "not_observable", "degenerate", "rejected")
                     or bool(payload.get("resnapshot_required"))
+                    or is_contact_verdict_block
                 )
                 if is_perception_block:
                     if bool(payload.get("resnapshot_required")):
                         block_code = "resnapshot_required"
+                    elif is_contact_verdict_block:
+                        block_code = verdict or "contact_verification_inconsistent"
                     elif obs_st in ("insufficient", "not_observable", "degenerate", "rejected") and p_status in (
                         "",
                         "unsatisfied",
@@ -864,7 +876,10 @@ class GovernedMCPProxy:
                         }
                     )
                     self._unresolved_perception_block = True
-                elif is_read_only and p_status in ("ok", "satisfied", "fresh", "ready"):
+                elif is_read_only and (
+                    p_status in ("ok", "satisfied", "fresh", "ready")
+                    or (verdict in ("expected_surface_contact", "consistent_free_motion") and payload.get("consistent") is True)
+                ):
                     self._unresolved_perception_block = False
 
                 contact_rec = (

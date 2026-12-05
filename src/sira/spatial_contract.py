@@ -40,6 +40,14 @@ PERCEPTION_BLOCK_STATUSES = frozenset(
         "unsatisfied",
     }
 )
+CONTACT_VERIFICATION_BLOCK_VERDICTS = frozenset(
+    {
+        "multi_view_ray_conflict",
+        "unexpected_free_space_obstruction",
+        "direction_inconsistent_contact",
+        "unreported_surface_penetration_or_stale_map",
+    }
+)
 
 
 @dataclass(frozen=True)

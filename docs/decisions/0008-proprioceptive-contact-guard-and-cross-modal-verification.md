@@ -47,8 +47,12 @@ For high-gear-ratio servos where gearbox stiction masks static current deltas, `
 
 ## 3. Read-Only Spatial Cross-Modal Verification (`evidencescene.contact_verification.v1`)
 
-`evidencescene` (`v3.5.0`) provides a strictly read-only verification module (`evidencescene/contact_verification.py` and `EvidenceSceneRuntime.verify_contact_event`) that cross-checks a host `ContactActionReceipt` against observed 3D scene geometry without issuing commands or fabricating surfaces:
-- `expected_surface_contact`: Contact locus lies within `surface_tol_m` of an observed planar support surface or tracked `ObjectSurface` with opposing surface normal.
-- `unexpected_free_space_obstruction`: Contact guard tripped inside a 3D region actively observed as `free` space by camera depth rays (indicating dynamic intruder, cable snag, or calibration/sensor fault).
-- `unobserved_occlusion_contact`: Contact locus falls in an uninspected or occluded region (`observability="unknown"`); abstains from fabricating geometry and reports explicit occlusion provenance.
-- `surface_yielded_or_slipped`: Host reports `contact_lost` or penetration past a prior static surface, flagging scene change for re-observation.
+`evidencescene` (`v3.5.0`) provides a strictly read-only verification module (`evidencescene/contact_verification.py` and `EvidenceSceneRuntime.verify_contact_event`) that cross-checks a host `ContactActionReceipt` (including pre-unload `push_direction_xyz`) against observed 3D scene geometry and calibrated depth rays without issuing commands or fabricating surfaces:
+- `expected_surface_contact`: Contact locus lies within `surface_tol_m` of an observed planar support surface or tracked `ObjectSurface` with consistent outward surface normal opposition (`opp_cos >= -0.35`, disambiguated via observing `surface_cameras` rays and `[5%, 95%]` volumetric slab bounds).
+- `multi_view_ray_conflict`: Simultaneous conflict between a camera observing the surface and another calibrated camera observing free space (`consistent=False`, `ray_free_contradiction=True`), requiring multi-view calibration or transient-occluder reconciliation.
+- `unexpected_free_space_obstruction`: Contact guard tripped inside a 3D region actively observed as `free` space by calibrated depth rays (`consistent=False`, `ray_free_contradiction=True`).
+- `direction_inconsistent_contact`: Contact locus is near a measured surface, but `push_direction_xyz` points strongly away from the disambiguated outward surface normal (`opp_cos < -0.35`, `consistent=False`).
+- `unobserved_occlusion_contact`: Contact locus falls in an uninspected or occluded region (`observability="unknown"`, `consistent=None`); abstains from fabricating geometry and reports explicit occlusion provenance.
+- `surface_yielded_or_separated`: Host reports `contact_lost` after prior contact, flagging scene change for re-observation.
+- `unreported_surface_penetration_or_stale_map`: Host reports `free_space` while penetrating past a measured surface beyond `penetration_tol_m` (`consistent=False`).
+- `consistent_free_motion`: Free-space motion receipt agrees with spatial evidence (`consistent=True`).
