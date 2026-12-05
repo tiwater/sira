@@ -159,3 +159,22 @@ class EvidenceSceneClient:
                 "reason": str(reason),
             },
         )
+
+    def verify_contact_event(
+        self,
+        contact: Mapping[str, Any],
+        *,
+        surface_tol_m: float = 0.022,
+        free_margin_m: float = 0.028,
+        expected_cursor: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Cross-check a host `ContactActionReceipt` against read-only EvidenceScene 3D geometry."""
+        return self._post_json(
+            "/v1/contact/verify",
+            {
+                "contact": dict(contact),
+                "surface_tol_m": float(surface_tol_m),
+                "free_margin_m": float(free_margin_m),
+                "expected_cursor": dict(expected_cursor) if expected_cursor is not None else None,
+            },
+        )

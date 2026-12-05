@@ -459,6 +459,18 @@ def create_evidencescene_server(
                     )
                     return
 
+                if path == "/v1/contact/verify":
+                    contact_payload = body.get("contact") if isinstance(body.get("contact"), Mapping) else body
+                    self._send_json(
+                        app.runtime.verify_contact_event(
+                            contact_payload,
+                            surface_tol_m=float(body.get("surface_tol_m", 0.022)),
+                            free_margin_m=float(body.get("free_margin_m", 0.028)),
+                            expected_cursor=body.get("expected_cursor"),
+                        )
+                    )
+                    return
+
                 self._send_json({"error": f"Not found: {path}"}, HTTPStatus.NOT_FOUND)
             except RevisionConflict as exc:
                 self._send_json({"ok": False, "status": "revision_conflict", "error": str(exc)}, HTTPStatus.CONFLICT)

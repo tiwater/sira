@@ -44,6 +44,7 @@ AGNOSTIC_CORE_FILES = (
     "spatial_contract.py",
     "world_model_contract.py",
     "manipulation_contract.py",
+    "contact_guard.py",
     "evidencescene_client.py",
     "sandbox.py",
     "attribution.py",

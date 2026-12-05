@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sira-console"
-version = "0.3.0"
+version = "0.4.0"
 description = "Optional web console for SIRA"
 requires-python = ">=3.10"
-dependencies = ["sira-robot-agents==0.3.0"]
+dependencies = ["sira-robot-agents==0.4.0"]
 license = {text = "Apache-2.0"}
 
 [project.scripts]

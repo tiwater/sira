@@ -90,7 +90,7 @@ class MCPServer:
     def __init__(
         self,
         name: str,
-        version: str = "0.3.0",
+        version: str = "0.4.0",
         *,
         embodiment_meta: Mapping[str, Any] | None = None,
     ) -> None:
@@ -311,7 +311,7 @@ def build_driver_mcp_server(
 
     srv = MCPServer(
         name=f"trax-mcp-{authority}",
-        version="0.3.0",
+        version="0.4.0",
         embodiment_meta={
             "execution_authority": authority,
             "perception_owner": disc.perception_owner if disc else "host",
@@ -797,7 +797,7 @@ class MCPInspectorController:
                 {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {},
-                    "clientInfo": {"name": "sira-ui-inspector", "version": "0.3.0"},
+                    "clientInfo": {"name": "sira-ui-inspector", "version": "0.4.0"},
                 },
             )
             tools_req, tools_resp, tools_ms = client.rpc("tools/list", {})

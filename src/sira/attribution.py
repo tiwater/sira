@@ -91,6 +91,15 @@ def classify_mcp_execution(
             "summary": obs_detail,
         }
 
+    if proxy is not None and getattr(proxy, "sensor_mismatches", None):
+        mm = proxy.sensor_mismatches[0]
+        return {
+            "layer": "device",
+            "code": str(mm["code"]),
+            "recommended_owner": "host",
+            "auto_repair_eligible": False,
+            "summary": str(mm["detail"]),
+        }
     if proxy is not None and proxy.limit_refusals:
         first = proxy.limit_refusals[0]
         return {
@@ -99,6 +108,15 @@ def classify_mcp_execution(
             "recommended_owner": "trax_policy",
             "auto_repair_eligible": True,
             "summary": f"Backend safeguard refused `{first['tool']}`: {first['violated_limit']}",
+        }
+    if proxy is not None and getattr(proxy, "contact_aborts", None):
+        ca = proxy.contact_aborts[0]
+        return {
+            "layer": "control",
+            "code": "hard_contact_guard_aborted",
+            "recommended_owner": "trax_policy",
+            "auto_repair_eligible": True,
+            "summary": f"Host contact guard halted `{ca['tool']}`: {ca['reason']}",
         }
     if runtime_error:
         return {

@@ -824,7 +824,7 @@ class ZenohMCPHostDriver:
         discovered = DiscoveredCapabilities(
             execution_authority=str(rb.manifest.get("execution_authority") or f"ros2-zenoh-{self.robot_id}"),
             perception_owner="evidencescene-zenoh-subscriber",
-            sdk_version="sira-zenoh-mcp-0.3.0",
+            sdk_version="sira-zenoh-mcp-0.4.0",
             allowed_methods=methods,
             sdk_contract_sha256=digest(caps),
             device_bundle_id=str(rb.manifest.get("serial_bus_id") or self.robot_id),

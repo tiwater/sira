@@ -31,6 +31,15 @@ if not os.environ.get("MUJOCO_GL") and not os.environ.get("DISPLAY"):
     os.environ["MUJOCO_GL"] = "egl"
 
 from .config import SceneConfig
+from .contact_guard import (
+    AXIS_NAMES,
+    ContactBaselineTare,
+    ProprioceptiveContactMonitor,
+    capture_contact_tare,
+    compute_tared_effort_residual,
+    evaluate_micro_unloading_probe,
+    resolve_guard_spec,
+)
 from .contracts import digest
 from .edge_adapter import (
     CapabilityCheckResult,
@@ -115,6 +124,10 @@ class MuJoCoRobosuiteHostDriver:
         "get_state",
         "move_to",
         "move_delta",
+        "tare_contact",
+        "move_guarded_segments",
+        "probe_contact_state",
+        "query_command_status",
         "set_gripper",
         "step_raw",
         "reset_task",
@@ -165,6 +178,9 @@ class MuJoCoRobosuiteHostDriver:
         self._render_height = 360
         self._render_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="robosuite-egl")
         self._last_command: dict[str, Any] = {"command_id": None, "status": "idle", "steps": []}
+        self._contact_tare: ContactBaselineTare | None = None
+        self._last_contact_receipt: dict[str, Any] | None = None
+        self._command_ledger: dict[str, dict[str, Any]] = {}
 
         # Episode telemetry for factual verification & diagnostics
         self._init_obj_pos: list[float] | None = None
@@ -263,6 +279,9 @@ class MuJoCoRobosuiteHostDriver:
         self._steps_used = 0
         self._step_seq += 1
         self._grip_cmd = -1.0
+        self._contact_tare = None
+        self._last_contact_receipt = None
+        self._command_ledger = {}
         self._min_eef_to_obj_m = 9.99
         self._min_obj_to_goal_m = 9.99
         self._max_handle_qpos = 0.0
@@ -491,6 +510,242 @@ class MuJoCoRobosuiteHostDriver:
         ]
         target_yaw = (st["eef_yaw"] + float(dyaw)) if abs(float(dyaw)) > 1e-6 else None
         return self.move_to(target, yaw=target_yaw, gripper=gripper, max_steps=max(5, int(steps)), tol=0.008)
+
+    def _read_arm_effort_and_speed_locked(self) -> tuple[list[float], list[float]]:
+        """Read gravity/Coriolis-compensated 7-DoF Panda joint actuator torque residual and speed."""
+        d = self._data
+        n_arm = min(7, len(d.qfrc_actuator), len(d.qfrc_bias), len(d.qvel))
+        effort = [float(d.qfrc_actuator[i] - d.qfrc_bias[i]) for i in range(n_arm)]
+        speed = [float(d.qvel[i]) for i in range(n_arm)]
+        return effort, speed
+
+    def tare_contact(self) -> dict[str, Any]:
+        """Capture zero-motion baseline joint effort residual before contact-rich phases."""
+        with self._lock:
+            eff, spd = self._read_arm_effort_and_speed_locked()
+            tare = capture_contact_tare(eff, joint_velocities=spd, max_static_speed=0.25)
+            if tare.valid:
+                self._contact_tare = tare
+            return {
+                "status": "ok" if tare.valid else "non_static_tare_rejected",
+                "valid": tare.valid,
+                "reason": tare.reason,
+                "joint_speed_norm": tare.joint_speed_norm,
+                "evidence_source": self.evidence_source,
+            }
+
+    def move_guarded_segments(
+        self,
+        segments: Sequence[Mapping[str, Any]],
+        *,
+        guard_mode: str = "gentle_touchdown",
+        preload_hold_policy: str | None = None,
+        tare_before_motion: bool = False,
+        command_id: str | None = None,
+        non_idempotent: bool = False,
+    ) -> dict[str, Any]:
+        """Execute up to 16 guarded Cartesian micro-segments (`--next` style) under `ProprioceptiveContactMonitor`."""
+        if not segments or len(segments) > 16:
+            raise ValueError("move_guarded_segments requires 1..16 segment dicts")
+        spec = resolve_guard_spec(guard_mode, preload_hold_policy=preload_hold_policy)
+        cid = str(command_id or f"guarded-{self._task_name}-{self._step_seq + 1}")
+        if tare_before_motion:
+            self.tare_contact()
+        with self._lock:
+            st0 = self._build_state_locked()
+            monitor = ProprioceptiveContactMonitor(
+                st0["eef_pos"],
+                spec=spec,
+                tare=self._contact_tare,
+                evidence_source=self.evidence_source,
+            )
+
+        exec_segs = 0
+        halted_seg: int | None = None
+        for seg_idx, seg in enumerate(segments):
+            if seg.get("gripper") is not None:
+                with self._lock:
+                    self._grip_cmd = 1.0 if str(seg["gripper"]).lower() == "close" else -1.0
+            seg_steps = max(1, min(80, int(seg.get("steps", 20))))
+            with self._lock:
+                cur_st = self._build_state_locked()
+            cur_ref = monitor.accepted_ref_xyz_m
+            if "pos" in seg and seg["pos"] is not None:
+                p_tgt = seg["pos"]
+                total_d = [float(p_tgt[i]) - cur_ref[i] for i in range(3)]
+            else:
+                dp = seg.get("dpos") or [0.0, 0.0, 0.0]
+                total_d = [float(dp[0]), float(dp[1]), float(dp[2])]
+            tgt_yaw = (
+                float(seg["yaw"])
+                if seg.get("yaw") is not None
+                else (
+                    cur_st["eef_yaw"] + float(seg["dyaw"])
+                    if seg.get("dyaw") is not None and abs(float(seg["dyaw"])) > 1e-6
+                    else None
+                )
+            )
+            step_delta = [total_d[i] / float(seg_steps) for i in range(3)]
+            seg_halted = False
+            for _ in range(seg_steps):
+                with self._lock:
+                    if self._steps_used >= self._max_steps:
+                        seg_halted = True
+                        break
+                    st = self._build_state_locked()
+                    eff, _ = self._read_arm_effort_and_speed_locked()
+                    grip_cmd = self._grip_cmd
+                upd = monitor.step(step_delta, st["eef_pos"], joint_effort=eff)
+                if upd["halt"]:
+                    halted_seg = seg_idx
+                    seg_halted = True
+                    break
+                ref_xyz = upd["accepted_ref_xyz_m"]
+                clipped_set = set(upd["clipped_axes"])
+                dx, dy, dz = ref_xyz[0] - st["eef_pos"][0], ref_xyz[1] - st["eef_pos"][1], ref_xyz[2] - st["eef_pos"][2]
+                yaw_err = _wrap_angle(float(tgt_yaw) - st["eef_yaw"]) if tgt_yaw is not None else 0.0
+                kp_osc = 20.0
+                ff_x = 0.0 if "x" in clipped_set else step_delta[0] * kp_osc
+                ff_y = 0.0 if "y" in clipped_set else step_delta[1] * kp_osc
+                ff_z = 0.0 if "z" in clipped_set else step_delta[2] * kp_osc
+                act = [
+                    max(-1.0, min(1.0, dx * kp_osc + ff_x)),
+                    max(-1.0, min(1.0, dy * kp_osc + ff_y)),
+                    max(-1.0, min(1.0, dz * kp_osc + ff_z)),
+                    0.0,
+                    0.0,
+                    max(-1.0, min(1.0, yaw_err * 2.5)) if tgt_yaw is not None else 0.0,
+                    grip_cmd,
+                ]
+                if not self._step_once(act):
+                    seg_halted = True
+                    break
+            if seg_halted and halted_seg is not None:
+                break
+            exec_segs += 1
+            if seg_halted:
+                break
+
+        with self._lock:
+            final_st = self._build_state_locked()
+            final_eff, _ = self._read_arm_effort_and_speed_locked()
+            receipt = monitor.finalize(
+                final_st["eef_pos"],
+                joint_effort=final_eff,
+                executed_segments=exec_segs,
+                total_segments=len(segments),
+                halted_segment_index=halted_seg,
+            ).to_dict()
+            self._last_contact_receipt = receipt
+            req_reconcile = bool(non_idempotent and receipt["status"] == "hard_guard_aborted")
+            ledger_rec = {
+                "command_id": cid,
+                "status": "partial_halt" if receipt["status"] == "hard_guard_aborted" else "committed",
+                "executed_segments": exec_segs,
+                "total_segments": len(segments),
+                "halted_segment_index": halted_seg,
+                "post_stop_state": receipt["post_stop_state"],
+                "eef_pos": final_st["eef_pos"],
+                "step_seq": self._step_seq,
+                "evidence_source": self.evidence_source,
+            }
+            self._command_ledger[cid] = ledger_rec
+            self._last_command = {
+                "command_id": cid,
+                "status": ledger_rec["status"],
+                "steps": [{"action": "move_guarded_segments", "executed_segments": exec_segs}],
+            }
+        return {
+            "status": receipt["status"],
+            "command_id": cid,
+            "eef_pos": final_st["eef_pos"],
+            "executed_segments": exec_segs,
+            "total_segments": len(segments),
+            "requires_reconciliation": req_reconcile,
+            "contact_receipt": receipt,
+            "steps_used": final_st["steps_used"],
+            "remaining_steps": final_st["remaining_steps"],
+        }
+
+    def probe_contact_state(
+        self,
+        axis: str = "z",
+        direction_sign: float = -1.0,
+        probe_retract_m: float = 0.0010,
+    ) -> dict[str, Any]:
+        """Execute a sub-mm micro-unloading pulse to distinguish `sustained_preload`, `unloaded_kissing`, and `contact_lost`."""
+        ax = str(axis or "z").strip().lower()
+        if ax not in AXIS_NAMES:
+            raise ValueError(f"axis must be one of {AXIS_NAMES}")
+        ax_i = AXIS_NAMES.index(ax)
+        sign = 1.0 if float(direction_sign) >= 0.0 else -1.0
+        cmd_r = max(0.0004, min(0.0030, abs(float(probe_retract_m))))
+
+        with self._lock:
+            st_before = self._build_state_locked()
+            eff_b, _ = self._read_arm_effort_and_speed_locked()
+            e_before = compute_tared_effort_residual(eff_b, self._contact_tare)
+            grip_cmd = self._grip_cmd
+        p0 = list(st_before["eef_pos"])
+
+        # 1. Micro-retract opposite to contact direction `sign`
+        act_ret = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, grip_cmd]
+        act_ret[ax_i] = max(-0.25, min(0.25, -sign * cmd_r * 65.0))
+        self._step_once(act_ret)
+        with self._lock:
+            st_ret = self._build_state_locked()
+            eff_r, _ = self._read_arm_effort_and_speed_locked()
+            e_ret = compute_tared_effort_residual(eff_r, self._contact_tare)
+        actual_retract = max(0.0, (st_ret["eef_pos"][ax_i] - p0[ax_i]) * (-sign))
+
+        # 2. Micro-readvance slightly past prior stop (+0.6 mm) to detect yielded/separated surface
+        act_adv = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, grip_cmd]
+        act_adv[ax_i] = max(-0.30, min(0.30, sign * (cmd_r + 0.0006) * 65.0))
+        self._step_once(act_adv)
+        with self._lock:
+            st_after = self._build_state_locked()
+            eff_a, _ = self._read_arm_effort_and_speed_locked()
+            e_after = compute_tared_effort_residual(eff_a, self._contact_tare)
+        actual_readv = max(0.0, (st_after["eef_pos"][ax_i] - st_ret["eef_pos"][ax_i]) * sign)
+
+        probe_res = evaluate_micro_unloading_probe(
+            probe_retract_m=cmd_r,
+            actual_retract_m=actual_retract,
+            effort_before=e_before,
+            effort_at_retract=e_ret,
+            actual_readvance_m=actual_readv,
+            effort_after_readvance=e_after,
+        )
+        return {
+            "status": "ok",
+            "axis": ax,
+            "eef_pos": st_after["eef_pos"],
+            "evidence_source": self.evidence_source,
+            "hardware_approval": False,
+            **probe_res,
+        }
+
+    def query_command_status(self, command_id: str) -> dict[str, Any]:
+        """Reconcile outcome of a dispatched host command from the authoritative host ledger."""
+        cid = str(command_id or "").strip()
+        with self._lock:
+            st = self._build_state_locked()
+            rec = self._command_ledger.get(cid)
+            if rec is None:
+                return {
+                    "status": "ok",
+                    "command_id": cid,
+                    "ledger_state": "not_dispatched",
+                    "eef_pos": st["eef_pos"],
+                    "step_seq": self._step_seq,
+                    "evidence_source": self.evidence_source,
+                }
+            return {
+                "status": "ok",
+                "ledger_state": rec["status"],
+                **rec,
+                "live_eef_pos": st["eef_pos"],
+            }
 
     def step_raw(self, action_7d: Sequence[float], steps: int = 1) -> dict[str, Any]:
         vals = [float(x) for x in action_7d]
@@ -1131,6 +1386,83 @@ class MuJoCoRobosuiteHostDriver:
                 idempotent=True,
             ),
             lambda args: self.verify_task(task_id=args.get("task_id")),
+        )
+        server.register_tool(
+            MCPToolSpec(
+                name="tare_contact",
+                description="Capture static baseline joint effort residual before contact-rich motion phases.",
+                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
+                read_only=False,
+                idempotent=True,
+            ),
+            lambda _args: self.tare_contact(),
+        )
+        server.register_tool(
+            MCPToolSpec(
+                name="move_guarded_segments",
+                description=(
+                    "Execute 1..16 Cartesian micro-segments under axis-wise soft/hard proprioceptive contact guard "
+                    "(`guard_mode` in {'free_transit','gentle_touchdown','firm_seat','sliding_align'}), returning "
+                    "`contact_receipt` with `post_stop_state` in {'free_space','sustained_preload','unloaded_kissing','contact_lost','hard_guard_aborted'}."
+                ),
+                input_schema={
+                    "type": "object",
+                    "required": ["segments"],
+                    "properties": {
+                        "segments": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "object"}},
+                        "guard_mode": {"type": "string", "default": "gentle_touchdown"},
+                        "preload_hold_policy": {"type": ["string", "null"], "default": None},
+                        "tare_before_motion": {"type": "boolean", "default": False},
+                        "command_id": {"type": ["string", "null"], "default": None},
+                        "non_idempotent": {"type": "boolean", "default": False},
+                    },
+                },
+                read_only=False,
+                idempotent=True,
+            ),
+            lambda args: self.move_guarded_segments(
+                args["segments"],
+                guard_mode=str(args.get("guard_mode", "gentle_touchdown")),
+                preload_hold_policy=args.get("preload_hold_policy"),
+                tare_before_motion=bool(args.get("tare_before_motion", False)),
+                command_id=args.get("command_id"),
+                non_idempotent=bool(args.get("non_idempotent", False)),
+            ),
+        )
+        server.register_tool(
+            MCPToolSpec(
+                name="probe_contact_state",
+                description="Run sub-mm micro-unloading pulse along `axis` ('x'|'y'|'z') to disambiguate sustained preload vs unloaded kissing vs contact lost.",
+                input_schema={
+                    "type": "object",
+                    "properties": {
+                        "axis": {"type": "string", "enum": ["x", "y", "z"], "default": "z"},
+                        "direction_sign": {"type": "number", "default": -1.0},
+                        "probe_retract_m": {"type": "number", "default": 0.0010},
+                    },
+                },
+                read_only=False,
+                idempotent=True,
+            ),
+            lambda args: self.probe_contact_state(
+                axis=str(args.get("axis", "z")),
+                direction_sign=float(args.get("direction_sign", -1.0)),
+                probe_retract_m=float(args.get("probe_retract_m", 0.0010)),
+            ),
+        )
+        server.register_tool(
+            MCPToolSpec(
+                name="query_command_status",
+                description="Reconcile execution status (`committed`, `partial_halt`, `not_dispatched`) of a host command.",
+                input_schema={
+                    "type": "object",
+                    "required": ["command_id"],
+                    "properties": {"command_id": {"type": "string"}},
+                },
+                read_only=True,
+                idempotent=True,
+            ),
+            lambda args: self.query_command_status(str(args["command_id"])),
         )
 
         server.register_resource(

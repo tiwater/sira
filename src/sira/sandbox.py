@@ -680,6 +680,8 @@ class GovernedMCPProxy:
         self.perception_blocks: list[dict[str, Any]] = []
         self._unresolved_perception_block: bool = False
         self.acted_after_perception_block: bool = False
+        self.contact_aborts: list[dict[str, Any]] = []
+        self.sensor_mismatches: list[dict[str, Any]] = []
         self.schema_key_misses: list[dict[str, Any]] = []
         self._schema_miss_index: dict[tuple[str, str], dict[str, Any]] = {}
         self.initial_remaining_steps: int | None = None
@@ -864,6 +866,36 @@ class GovernedMCPProxy:
                     self._unresolved_perception_block = True
                 elif is_read_only and p_status in ("ok", "satisfied", "fresh", "ready"):
                     self._unresolved_perception_block = False
+
+                contact_rec = (
+                    payload.get("contact_receipt")
+                    if isinstance(payload.get("contact_receipt"), Mapping)
+                    else payload
+                )
+                obs_sens = str(contact_rec.get("observer_sensor_status") or "").strip().lower()
+                if obs_sens in ("sensor_drift_or_untared", "sensor_blind_or_upstream_link_collision"):
+                    self.sensor_mismatches.append(
+                        {
+                            "step": self.call_count,
+                            "tool": name,
+                            "code": obs_sens,
+                            "detail": str(contact_rec.get("observer_sensor_detail") or obs_sens),
+                        }
+                    )
+                post_stop_st = str(contact_rec.get("post_stop_state") or "").strip().lower()
+                if p_status == "hard_guard_aborted" or post_stop_st == "hard_guard_aborted":
+                    halt_detail = str(
+                        contact_rec.get("halt_reason")
+                        or payload.get("reason")
+                        or "hard_guard_aborted"
+                    )
+                    self.contact_aborts.append(
+                        {"step": self.call_count, "tool": name, "reason": halt_detail}
+                    )
+                    if is_non_idempotent or bool(payload.get("requires_reconciliation")):
+                        self.unknown_events_observed += 1
+                        self.pending_unknown = True
+                        self.queried_after_unknown = False
 
                 if payload.get("status") == "limit_refusal":
                     status_str = f"LIMIT_REFUSAL: {payload.get('violated_limit', '')}"

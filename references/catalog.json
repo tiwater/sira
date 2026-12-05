@@ -1,6 +1,6 @@
 {
   "scope": "CaP literature and directly used research dependencies; reconstruction surveys excluded; discovery is not exhaustive",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "entries": [
     {
       "key": "liang2022cap",
@@ -1832,6 +1832,32 @@
         "Labatut, Patrick",
         "Joulin, Armand",
         "Bojanowski, Piotr"
+      ],
+      "metadata_status": "verified_primary_metadata"
+    },
+    {
+      "key": "shan2026contactharness",
+      "arxiv_id": "2611.29377",
+      "title": "Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2611.29377",
+      "category": "agentic_control",
+      "relevance_zh": "用宿主层轴向软/硬力阈值合规守卫运动（motion_server）与冻结多模态代理分离高低频接触控制；其轴向接触裁剪、参考位姿滞后残差与执行回执机制可供 SIRA 在无在线 VLM 延迟下扩展接触密集型宿主能力契约。",
+      "reading_status": "abstract_or_project_page_reviewed",
+      "reading_scope": "Project page (https://ntumars.github.io/ContactHarness/), GitHub repository README, Franka agent_prompt.txt, Contact-4 README, and citation metadata reviewed; PDF full text not read.",
+      "full_text_reviewed": false,
+      "reproduced": false,
+      "checked_on": "2026-12-05",
+      "authors": [
+        "Shan, Shilin",
+        "Hu, Yuxuan",
+        "Zhou, Chuhao",
+        "Dong, Yimeng",
+        "Hou, Bohan",
+        "Bai, Jiaqi",
+        "Ma, Boyu",
+        "Dong, Jiahua",
+        "Yang, Jianfei"
       ],
       "metadata_status": "verified_primary_metadata"
     }
