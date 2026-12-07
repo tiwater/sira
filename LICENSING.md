@@ -29,7 +29,7 @@ A **Tiwater Commercial License** is required if you wish to use SIRA without the
 - Offering SIRA (or a derivative robot-agent service) as a **commercial hosted API, cloud service, or proprietary SDK**;
 - Enterprise support, SLA, custom embodiment bring-up, or indemnification.
 
-To request a **Tiwater Commercial License**, contact **[research@tiwater.com](mailto:research@tiwater.com)**.
+To request a **Tiwater Commercial License**, contact **[sales@tiwater.com](mailto:sales@tiwater.com)**.
 
 ---
 

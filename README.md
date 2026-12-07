@@ -157,7 +157,7 @@ sira/
 }
 ```
 
-See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`LICENSING.md`](LICENSING.md), and [`references/references.bib`](references/references.bib). Dual-licensed under **[GNU AGPL-3.0](LICENSE)** and the **[Tiwater Commercial License](LICENSING.md)** ([research@tiwater.com](mailto:research@tiwater.com)). Copyright © 2026 Tiwater.
+See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`LICENSING.md`](LICENSING.md), and [`references/references.bib`](references/references.bib). Dual-licensed under **[GNU AGPL-3.0](LICENSE)** and the **[Tiwater Commercial License](LICENSING.md)** ([sales@tiwater.com](mailto:sales@tiwater.com)). Copyright © 2026 Tiwater.
 
 
 ### EvidenceScene integration
