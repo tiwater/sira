@@ -8,7 +8,7 @@ version = "0.4.0"
 description = "SIRA: Verifier-Guided Self-Improvement for Robot Agents"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "Apache-2.0"}
+license = {text = "AGPL-3.0-only"}
 authors = [{name = "Tiwater"}]
 keywords = ["robotics", "code-as-policies", "transactional-execution", "skill-reuse", "crash-recovery"]
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]

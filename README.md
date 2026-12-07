@@ -6,9 +6,9 @@
 [research@tiwater.com](mailto:research@tiwater.com)
 
 [![CI](https://github.com/tiwater/sira/actions/workflows/ci.yml/badge.svg)](https://github.com/tiwater/sira/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
-[**Project Page**](https://tiwater.github.io/sira/) • [**Paper Draft (PDF)**](docs/assets/papers/sira.pdf) • [**Benchmarks**](#-quantitative-results) • [**Quick Start**](#-quick-start) • [**License (Apache 2.0)**](LICENSE)
+[**Project Page**](https://tiwater.github.io/sira/) • [**Paper Draft (PDF)**](docs/assets/papers/sira.pdf) • [**Benchmarks**](#-quantitative-results) • [**Quick Start**](#-quick-start) • [**License (AGPL-3.0 / Commercial)**](LICENSING.md)
 
 </div>
 
@@ -157,9 +157,9 @@ sira/
 }
 ```
 
-See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`references/references.bib`](references/references.bib). Licensed under Apache-2.0. Copyright 2026 Tiwater.
+See also [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`LICENSING.md`](LICENSING.md), and [`references/references.bib`](references/references.bib). Dual-licensed under **[GNU AGPL-3.0](LICENSE)** and the **[Tiwater Commercial License](LICENSING.md)** ([research@tiwater.com](mailto:research@tiwater.com)). Copyright © 2026 Tiwater.
 
 
 ### EvidenceScene integration
 
-The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK (`evidencescene>=3.5.0`, Apache-2.0) owns perception, pure-sensor 3D/6-DoF reconstruction, read-only cross-modal contact verification, and committed spatial state (`SceneStore` / `SpatialSnapshot`). SIRA owns HTTP exposure, the browser viewer, proprioceptive contact guard governance (`sira.contact_guard.v1`), and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install `sira-robot-agents[evidencescene]` in the SIRA environment and run `python -m sira.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.
+The sensor host supplies calibrated RGB-D frames. The EvidenceScene SDK (`evidencescene>=4.0.0`, dual-licensed under GNU AGPL-3.0 / Tiwater Commercial License) owns perception, pure-sensor 3D/6-DoF reconstruction, read-only cross-modal contact verification, and committed spatial state (`SceneStore` / `SpatialSnapshot`). SIRA owns HTTP exposure, the browser viewer, proprioceptive contact guard governance (`sira.contact_guard.v1`), and robot execution. The SO-101 driver uses the SDK in process by default. For a separate adapter process, install `sira-robot-agents[evidencescene]` in the SIRA environment and run `python -m sira.evidencescene_server --sensor-host http://127.0.0.1:8880`. Point the UI and sim host at that adapter with `--evidencescene-url`.
