@@ -148,7 +148,7 @@ sira/
 ## Citation
 
 ```bibtex
-@article{tiwater2026sira,
+@article{sira2026,
   title   = {{SIRA}: Verifier-Guided Self-Improvement for Robot Agents},
   author  = {{Tiwater}},
   journal = {arXiv preprint},
