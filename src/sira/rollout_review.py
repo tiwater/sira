@@ -1,4 +1,4 @@
-"""SIRA controller for offline RoboDojo diagnosis and simulator repair drafts."""
+"""SIRA controller for offline rollout diagnosis and simulator repair drafts."""
 import hashlib
 import json
 import math
@@ -79,7 +79,7 @@ def review(archives, policy, output, *, worker=invoke_backend):
     save()
     try:
         keys = sorted(set.intersection(*(set(r["measurements"]) for r in runs)))
-        query = ask("Analyze recorded RoboDojo sweep_blocks outcomes. Choose relevant measurements "
+        query = ask("Analyze recorded rollout outcomes. Choose relevant measurements "
                     'to diagnose failure. Return only JSON {"metrics":["metric key", ...]}. '
                     + json.dumps({"available": keys, "native": [r["native"] for r in runs]}))
         selected = query["metrics"]

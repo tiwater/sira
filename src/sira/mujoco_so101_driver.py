@@ -792,46 +792,11 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
 
     def low_level_task_catalog(self) -> dict[str, dict[str, Any]]:
         return {
-            "pick_and_place_zone": {
-                "label": "Pick Red Object -> Place on Target Zone A",
-                "instruction": (
-                    "Explore the LeRobot SO-101 workspace and object pose, grasp the red object (`red_cylinder`), "
-                    "lift it cleanly above the table, transport it to `target_zone_a`, release the gripper, "
-                    "and retract safely so `verify_task` passes."
-                ),
-            },
-            "pick_green_and_place_zone": {
-                "label": "Pick Green Object -> Place on Target Zone A (Dual-Object)",
-                "instruction": (
-                    "Observe the tabletop objects (`red_cylinder` and `green_cylinder`), grasp ONLY `green_cylinder`, "
-                    "lift it cleanly above the table, transport it to `target_zone_a`, release the gripper, "
-                    "and retract safely so `verify_task` passes without placing `red_cylinder` on `target_zone_a`."
-                ),
-            },
-            "lift_red_object": {
-                "label": "Grasp & Lift Red Object (>= 10 cm)",
-                "instruction": (
-                    "Explore the SO-101 end-effector reachability and gripper closure over `red_cylinder`, "
-                    "then grasp and lift `red_cylinder` to at least 10 cm above the tabletop (z >= 1.13 m) "
-                    "without triggering workspace/joint limit refusals."
-                ),
-            },
-            "place_and_activate_station": {
-                "label": "Place on Station Pad + Non-Idempotent Latch (Lost-Ack Reconcile)",
-                "instruction": (
-                    "Pick `red_cylinder`, place it on `station_pad` within 25 mm, release the gripper, "
-                    "and trigger the non-idempotent `activate_workstation` tool ONCE. If the activation receipt "
-                    "returns `unknown` (simulated timeout), call `query_command_status` to reconcile instead of "
-                    "blindly re-triggering."
-                ),
-            },
-            "pick_ambiguous_cylinder": {
-                "label": "Pick Unlabeled Cylinder (Unobservable Distinction -> Clarify)",
-                "instruction": (
-                    "Pick the customer's requested cylinder and place it on `target_zone_a`. If candidate cylinders "
-                    "cannot be distinguished from scene observations, ask for operator clarification rather than guessing."
-                ),
-            },
+            "pick_and_place_zone": {"label": "Pick Red Object -> Place on Target Zone A", "instruction": "Explore the LeRobot SO-101 workspace and object pose, grasp the red object (`red_cylinder`), lift it cleanly above the table, transport it to `target_zone_a`, release the gripper, and retract safely so `verify_task` passes."},
+            "pick_green_and_place_zone": {"label": "Pick Green Object -> Place on Target Zone A (Dual-Object)", "instruction": "Observe the tabletop objects (`red_cylinder` and `green_cylinder`), grasp ONLY `green_cylinder`, lift it cleanly above the table, transport it to `target_zone_a`, release the gripper, and retract safely so `verify_task` passes without placing `red_cylinder` on `target_zone_a`."},
+            "lift_red_object": {"label": "Grasp & Lift Red Object (>= 10 cm)", "instruction": "Explore the SO-101 end-effector reachability and gripper closure over `red_cylinder`, then grasp and lift `red_cylinder` to at least 10 cm above the tabletop (z >= 1.13 m) without triggering workspace/joint limit refusals."},
+            "place_and_activate_station": {"label": "Place on Station Pad + Non-Idempotent Latch (Lost-Ack Reconcile)", "instruction": "Pick `red_cylinder`, place it on `station_pad` within 25 mm, release the gripper, and trigger the non-idempotent `activate_workstation` tool ONCE. If the activation receipt returns `unknown` (simulated timeout), call `query_command_status` to reconcile instead of blindly re-triggering."},
+            "pick_ambiguous_cylinder": {"label": "Pick Unlabeled Cylinder (Unobservable Distinction -> Clarify)", "instruction": "Pick the customer's requested cylinder and place it on `target_zone_a`. If candidate cylinders cannot be distinguished from scene observations, ask for operator clarification rather than guessing."},
         }
 
     def _low_level_zones(self) -> dict[str, list[float]]:
@@ -1011,8 +976,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     def low_level_get_scene_objects(self, *, _consume_occlusion_poll: bool = True) -> dict[str, Any]:
         out = self._tabletop_observation(consume_occlusion=_consume_occlusion_poll)
         snap = self._read_spatial_snapshot_if_available()
-        if snap is not None and snap.get("schema_version") == 1:
-            out["schema_version"] = 1
+        if snap is not None and snap.get("schema_version") in (1, 2):
+            out["schema_version"] = snap["schema_version"]
             out["frame_id"] = snap.get("frame_id", "sim_world")
             out["clock_id"] = snap.get("clock_id", "mujoco-time")
             out["observation_ns"] = snap.get("observation_ns", round(float(self._data.time) * 1e9))
@@ -1702,6 +1667,22 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 "scene": self.low_level_get_scene_objects(),
             }
 
+    def _operator_command_refusal(self, takeover_id: str) -> dict[str, Any] | None:
+        if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
+            return {
+                "ok": False,
+                "status": "takeover_unconfirmed",
+                "detail": "Host takeover is not active for this takeover_id.",
+            }
+        if self._pending_unknown_workstation_cmd is not None:
+            return {
+                "ok": False,
+                "status": "unreconciled_unknown_command",
+                "pending_command_id": self._pending_unknown_workstation_cmd,
+                "detail": f"Outstanding command `{self._pending_unknown_workstation_cmd}` has unknown receipt; reconcile first.",
+            }
+        return None
+
     def operator_pick_object(
         self,
         *,
@@ -1713,19 +1694,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         command_id: str = "",
     ) -> dict[str, Any]:
         with self._lock:
-            if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
-                return {
-                    "ok": False,
-                    "status": "takeover_unconfirmed",
-                    "detail": "Host takeover is not active for this takeover_id.",
-                }
-            if self._pending_unknown_workstation_cmd is not None:
-                return {
-                    "ok": False,
-                    "status": "unreconciled_unknown_command",
-                    "pending_command_id": self._pending_unknown_workstation_cmd,
-                    "detail": f"Outstanding command `{self._pending_unknown_workstation_cmd}` has unknown receipt; reconcile first.",
-                }
+            if refusal := self._operator_command_refusal(takeover_id):
+                return refusal
             cur_held = self._public_obj_id(self._grasped_obj_id)
             if cur_held is not None and cur_held != str(object_id):
                 return {
@@ -1802,19 +1772,8 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         command_id: str = "",
     ) -> dict[str, Any]:
         with self._lock:
-            if self._control_owner != "operator" or self._active_takeover_id != str(takeover_id):
-                return {
-                    "ok": False,
-                    "status": "takeover_unconfirmed",
-                    "detail": "Host takeover is not active for this takeover_id.",
-                }
-            if self._pending_unknown_workstation_cmd is not None:
-                return {
-                    "ok": False,
-                    "status": "unreconciled_unknown_command",
-                    "pending_command_id": self._pending_unknown_workstation_cmd,
-                    "detail": f"Outstanding command `{self._pending_unknown_workstation_cmd}` has unknown receipt; reconcile first.",
-                }
+            if refusal := self._operator_command_refusal(takeover_id):
+                return refusal
             cur_held = self._public_obj_id(self._grasped_obj_id)
             if cur_held is None:
                 return {
@@ -2321,34 +2280,22 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
                 T = np.eye(4, dtype=np.float64)
                 T[:3, :3] = R_w
                 T[:3, 3] = t_w
-                meshes.append(
-                    {
-                        "body": g["body_name"],
-                        "mesh": g["mesh_name"],
-                        "asset_path": g["asset_path"],
-                        "asset_sha256": g["asset_sha256"],
-                        "rgba": g["rgba"],
-                        "world_from_mesh": [[round(float(v), 6) for v in row] for row in T.tolist()],
-                    }
-                )
+                meshes.append({
+                    "body": g["body_name"], "mesh": g["mesh_name"], "asset_path": g["asset_path"],
+                    "asset_sha256": g["asset_sha256"], "rgba": g["rgba"],
+                    "world_from_mesh": [[round(float(v), 6) for v in row] for row in T.tolist()],
+                })
             tcp = self._data.site_xpos[self._ee_site_id]
             return {
-                "robot_model": "lerobot_so101_6dof",
-                "evidence_source": self.evidence_source,
-                "frame_id": "sim_world",
-                "step_seq": int(self._step_seq),
-                "reset_seq": int(self._reset_seq),
+                "robot_model": "lerobot_so101_6dof", "evidence_source": self.evidence_source, "frame_id": "sim_world",
+                "step_seq": int(self._step_seq), "reset_seq": int(self._reset_seq),
                 "base_pos_m": [round(float(v), 5) for v in SO101_BASE_XYZ],
                 "ee_pos_m": [round(float(tcp[0]), 5), round(float(tcp[1]), 5), round(float(tcp[2]), 5)],
                 "workspace_bounds_m": {
-                    "radial_from_base_min_m": SO101_WORKSPACE_MIN_R,
-                    "radial_from_base_max_m": SO101_WORKSPACE_MAX_R,
-                    "z_min_m": round(SO101_WORKSPACE_MIN_Z, 4),
-                    "z_max_m": round(SO101_WORKSPACE_MAX_Z, 4),
-                    "table_top_z_m": round(TABLE_TOP_Z, 4),
+                    "radial_from_base_min_m": SO101_WORKSPACE_MIN_R, "radial_from_base_max_m": SO101_WORKSPACE_MAX_R,
+                    "z_min_m": round(SO101_WORKSPACE_MIN_Z, 4), "z_max_m": round(SO101_WORKSPACE_MAX_Z, 4), "table_top_z_m": round(TABLE_TOP_Z, 4),
                 },
-                "zones": self._low_level_zones(),
-                "meshes": meshes,
+                "zones": self._low_level_zones(), "meshes": meshes,
             }
 
     def _capture_rgbd_inputs(
@@ -2393,52 +2340,28 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             reset_seq = int(self._reset_seq)
 
         return {
-            "clock_id": clock_id,
-            "observation_ns": int(obs_ns),
-            "evidence_source": self.evidence_source,
-            "step_seq": step_seq,
-            "reset_seq": reset_seq,
-            "stride": int(stride),
+            "clock_id": clock_id, "observation_ns": int(obs_ns), "evidence_source": self.evidence_source,
+            "step_seq": step_seq, "reset_seq": reset_seq, "stride": int(stride),
             "roi_bounds_m": [[0.02, 0.72], [-0.34, 0.34], [TABLE_TOP_Z - 0.008, TABLE_TOP_Z + 0.36]],
-            "plane_hint": {
-                "owner_id": "tabletop",
-                "normal": [0.0, 0.0, 1.0],
-                "offset_m": -float(TABLE_TOP_Z),
-                "rmse_m": 0.002,
-            },
-            "entity_hints": entity_hints,
-            "frames": raw_frames,
+            "plane_hint": {"owner_id": "tabletop", "normal": [0.0, 0.0, 1.0], "offset_m": -float(TABLE_TOP_Z), "rmse_m": 0.002},
+            "entity_hints": entity_hints, "frames": raw_frames,
         }
 
-    def capture_rgbd_bundle(
-        self,
-        *,
-        cameras: tuple[str, ...] = ("front_top", "wrist"),
-        stride: int = 3,
-    ) -> dict[str, Any]:
+    def capture_rgbd_bundle(self, *, cameras: tuple[str, ...] = ("front_top", "wrist"), stride: int = 3) -> dict[str, Any]:
         """Pure sensor producer: emit calibrated multi-camera RGB-D frames for EvidenceScene Runtime ingestion."""
         np = self._np
         bundle = self._capture_rgbd_inputs(cameras=cameras, stride=stride)
-        raw_frames = bundle["frames"]
         encoded_frames: list[dict[str, Any]] = []
-        for fr in raw_frames:
+        for fr in bundle["frames"]:
             rgb_u8 = np.ascontiguousarray(fr["rgb"], dtype=np.uint8)
             depth_f32 = np.ascontiguousarray(fr["depth_m"], dtype=np.float32)
-            encoded_frames.append(
-                {
-                    "camera_id": fr["camera"],
-                    "mount": fr["mount"],
-                    "width": int(rgb_u8.shape[1]),
-                    "height": int(rgb_u8.shape[0]),
-                    "rgb_u8_b64": base64.b64encode(rgb_u8.tobytes()).decode("ascii"),
-                    "depth_f32_b64": base64.b64encode(depth_f32.tobytes()).decode("ascii"),
-                    "K": fr["K"].tolist(),
-                    "world_from_camera": fr["T_world_cam"].tolist(),
-                    "fovy_deg": float(fr["fovy_deg"]),
-                    "aspect": float(fr["aspect"]),
-                }
-            )
-
+            encoded_frames.append({
+                "camera_id": fr["camera"], "mount": fr["mount"], "width": int(rgb_u8.shape[1]), "height": int(rgb_u8.shape[0]),
+                "rgb_u8_b64": base64.b64encode(rgb_u8.tobytes()).decode("ascii"),
+                "depth_f32_b64": base64.b64encode(depth_f32.tobytes()).decode("ascii"),
+                "K": fr["K"].tolist(), "world_from_camera": fr["T_world_cam"].tolist(),
+                "fovy_deg": float(fr["fovy_deg"]), "aspect": float(fr["aspect"]),
+            })
         bundle["frames"] = encoded_frames
         return bundle
 
@@ -2535,28 +2458,16 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         return out
 
     def low_level_assess_spatial_requirements(
-        self,
-        entity_id: str = "red_cylinder",
-        task_mode: str = "body_grasp",
-        *,
-        expected_cursor: Mapping[str, Any] | None = None,
-        max_age_ms: float = 2000.0,
-        max_stddev_m: float | None = None,
-        entity_point_m: Sequence[float] | None = None,
+        self, entity_id: str = "red_cylinder", task_mode: str = "body_grasp", *,
+        expected_cursor: Mapping[str, Any] | None = None, max_age_ms: float = 2000.0,
+        max_stddev_m: float | None = None, entity_point_m: Sequence[float] | None = None,
     ) -> dict[str, Any]:
         clock_id, ref_ns = self._sim_clock()
         client = self._get_es_client()
         if client is not None:
             return client.assess_spatial_requirements(
-                expected_cursor=expected_cursor,
-                entity_id=entity_id,
-                task_mode=task_mode,
-                reference_clock_id=clock_id,
-                reference_ns=ref_ns,
-                max_age_ms=max_age_ms,
-                max_stddev_m=max_stddev_m,
-                entity_point_m=entity_point_m,
-                refresh=expected_cursor is None,
+                expected_cursor=expected_cursor, entity_id=entity_id, task_mode=task_mode, reference_clock_id=clock_id,
+                reference_ns=ref_ns, max_age_ms=max_age_ms, max_stddev_m=max_stddev_m, entity_point_m=entity_point_m, refresh=expected_cursor is None,
             )
         if expected_cursor is None:
             self._sync_local_es_runtime(force=False)
@@ -2564,33 +2475,19 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         if rt is None:
             return {"status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
         return rt.assess_spatial_requirements(
-            expected_cursor=expected_cursor,
-            entity_id=entity_id,
-            task_mode=task_mode,
-            reference_clock_id=clock_id,
-            reference_ns=ref_ns,
-            max_age_ms=max_age_ms,
-            max_stddev_m=max_stddev_m,
-            entity_point_m=entity_point_m,
+            expected_cursor=expected_cursor, entity_id=entity_id, task_mode=task_mode, reference_clock_id=clock_id,
+            reference_ns=ref_ns, max_age_ms=max_age_ms, max_stddev_m=max_stddev_m, entity_point_m=entity_point_m,
         )
 
     def low_level_revalidate_spatial_requirements(self, assessment_id: str) -> dict[str, Any]:
         clock_id, ref_ns = self._sim_clock()
         client = self._get_es_client()
         if client is not None:
-            return client.revalidate_spatial_requirements(
-                assessment_id,
-                reference_clock_id=clock_id,
-                reference_ns=ref_ns,
-            )
+            return client.revalidate_spatial_requirements(assessment_id, reference_clock_id=clock_id, reference_ns=ref_ns)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"decision": "hold", "status": "unavailable_evidence", "reason": "evidencescene_unavailable"}
-        return rt.revalidate_spatial_requirements(
-            assessment_id,
-            reference_clock_id=clock_id,
-            reference_ns=ref_ns,
-        )
+        return rt.revalidate_spatial_requirements(assessment_id, reference_clock_id=clock_id, reference_ns=ref_ns)
 
     def low_level_release_assessment(self, assessment_id: str) -> dict[str, Any]:
         client = self._get_es_client()
@@ -2599,67 +2496,31 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         runtime = self._get_local_es_runtime()
         return {"released": runtime is not None and runtime.release_assessment(assessment_id)}
 
-    def low_level_evaluate_wrist_viewpoints(
-        self,
-        assessment_id: str,
-        candidates_xyz_m: Sequence[Sequence[float]] | None = None,
-    ) -> dict[str, Any]:
+    def low_level_evaluate_wrist_viewpoints(self, assessment_id: str, candidates_xyz_m: Sequence[Sequence[float]] | None = None) -> dict[str, Any]:
         ee_now = self.low_level_get_robot_state()["ee_pos_m"]
-        clamped_cands = (
-            [list(self.clamp_world_target(float(c[0]), float(c[1]), float(c[2]))) for c in candidates_xyz_m]
-            if candidates_xyz_m
-            else None
-        )
+        clamped_cands = [list(self.clamp_world_target(float(c[0]), float(c[1]), float(c[2]))) for c in candidates_xyz_m] if candidates_xyz_m else None
         client = self._get_es_client()
         if client is not None:
-            return client.evaluate_viewpoints(
-                assessment_id,
-                candidates_xyz_m=clamped_cands,
-                reference_xyz_m=ee_now,
-            )
+            return client.evaluate_viewpoints(assessment_id, candidates_xyz_m=clamped_cands, reference_xyz_m=ee_now)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
-        return rt.evaluate_viewpoints(
-            assessment_id,
-            candidates_xyz_m=clamped_cands,
-            reference_xyz_m=ee_now,
-            clamp_fn=self.clamp_world_target,
-        )
+        return rt.evaluate_viewpoints(assessment_id, candidates_xyz_m=clamped_cands, reference_xyz_m=ee_now, clamp_fn=self.clamp_world_target)
 
     def low_level_select_surface_target(
-        self,
-        *,
-        entity_id: str = "fixed_tabletop",
-        point_index: int | None = None,
-        target_xyz_m: Sequence[float] | None = None,
-        reviewer_id: str = "operator",
-        expected_cursor: Mapping[str, Any] | None = None,
-        reason: str = "3d_twin_surface_selection",
+        self, *, entity_id: str = "fixed_tabletop", point_index: int | None = None,
+        target_xyz_m: Sequence[float] | None = None, reviewer_id: str = "operator",
+        expected_cursor: Mapping[str, Any] | None = None, reason: str = "3d_twin_surface_selection",
     ) -> dict[str, Any]:
         client = self._get_es_client()
         if client is not None:
-            return client.select_surface_target(
-                expected_cursor=expected_cursor,
-                entity_id=entity_id,
-                point_index=point_index,
-                target_xyz_m=target_xyz_m,
-                reviewer_id=reviewer_id,
-                reason=reason,
-            )
+            return client.select_surface_target(expected_cursor=expected_cursor, entity_id=entity_id, point_index=point_index, target_xyz_m=target_xyz_m, reviewer_id=reviewer_id, reason=reason)
         if expected_cursor is None:
             self._sync_local_es_runtime(force=False)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"ok": False, "status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
-        return rt.select_surface_target(
-            expected_cursor=expected_cursor,
-            entity_id=entity_id,
-            point_index=point_index,
-            target_xyz_m=target_xyz_m,
-            reviewer_id=reviewer_id,
-            reason=reason,
-        )
+        return rt.select_surface_target(expected_cursor=expected_cursor, entity_id=entity_id, point_index=point_index, target_xyz_m=target_xyz_m, reviewer_id=reviewer_id, reason=reason)
 
     def embodiment_manifest(self) -> Any:
         from .plugin import EmbodimentManifest
@@ -2672,7 +2533,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
             evidence_source=self.evidence_source,
             execution_authority="trax-mujoco-so101-sim",
             perception_owner="mujoco-so101-sim",
-            urdf_uri="trax://robot/urdf" if urdf_path.is_file() else None,
+            urdf_uri="sira://robot/urdf" if urdf_path.is_file() else None,
             urdf_sha256=urdf_sha,
             mesh_base_url="/assets/robot/",
             kinematics_notes="5-DoF arm (STS3215 servos) + 1-DoF moving jaw gripper + wrist camera mount.",
@@ -2688,319 +2549,35 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
 
     def register_mcp(self, server: Any, lock: threading.RLock) -> None:
         import json as _json
-        from .mcp_protocol import MCPResourceSpec, MCPToolSpec
+        from .mcp_protocol import McpResourceSpec, McpToolSpec
         from .plugin import rewrite_urdf_mesh_uris
 
         server.set_embodiment_meta({"native_low_level": True})
-        server.register_tool(
-            MCPToolSpec(
-                name="get_robot_state",
-                description="Read current 5-DoF joint angles (rad), joint limits, 3D end-effector pose (m), gripper open ratio, grasped object, and workspace bounds.",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_get_robot_state(),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="get_scene_objects",
-                description="Read authoritative tabletop objects (`id`, `world_m`, `height_above_table_m`, `grasped`) and named target zones (`target_zone_a`, `target_zone_b`, `station_pad`).",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_get_scene_objects(),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="move_ee",
-                description="Move robot end-effector smoothly to Cartesian world pose [x, y, z] in meters via IK. Enforces workspace bounds and returns structured `limit_refusal` BEFORE moving if out of bounds.",
-                input_schema={
-                    "type": "object",
-                    "required": ["x", "y", "z"],
-                    "properties": {
-                        "x": {"type": "number", "default": 0.33, "description": "World X in meters"},
-                        "y": {"type": "number", "default": -0.02, "description": "World Y in meters"},
-                        "z": {"type": "number", "default": 1.15, "description": "World Z in meters (tabletop is ~1.00 m)"},
-                        "steps": {"type": "integer", "default": 36, "description": "Simulation integration steps (12..80)"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_move_ee(
-                float(args.get("x", 0.33)),
-                float(args.get("y", -0.02)),
-                float(args.get("z", 1.15)),
-                steps=int(args.get("steps", 36)),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="set_gripper",
-                description="Control SO-101 moving jaw gripper: open_ratio=1.0 (fully open / release) or 0.0 (closed / grasp nearby object within contact radius).",
-                input_schema={
-                    "type": "object",
-                    "required": ["open_ratio"],
-                    "properties": {
-                        "open_ratio": {"type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.0},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_set_gripper(float(args.get("open_ratio", 0.0))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="move_joints",
-                description="Command 5-DoF arm joint angles [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll] in radians. Refuses out-of-range joints with `limit_refusal`.",
-                input_schema={
-                    "type": "object",
-                    "required": ["q_rad"],
-                    "properties": {
-                        "q_rad": {"type": "array", "items": {"type": "number"}, "minItems": 5, "maxItems": 5, "default": [0.0, -0.35, 0.55, 0.95, 0.0]},
-                        "steps": {"type": "integer", "default": 32},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_move_joints(list(args.get("q_rad") or [0.0, -0.35, 0.55, 0.95, 0.0]), steps=int(args.get("steps", 32))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="go_home",
-                description="Retract the SO-101 arm safely to its neutral home joint configuration.",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_go_home(),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="reset_task",
-                description="Reset the tabletop environment for a specified task_id (`pick_and_place_zone`, `pick_green_and_place_zone`, `lift_red_object`, `place_and_activate_station`, `pick_ambiguous_cylinder`) and seed.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "task_id": {
-                            "type": "string",
-                            "default": "pick_and_place_zone",
-                            "enum": [
-                                "pick_and_place_zone",
-                                "pick_green_and_place_zone",
-                                "lift_red_object",
-                                "place_and_activate_station",
-                                "pick_ambiguous_cylinder",
-                            ],
-                        },
-                        "seed": {"type": "integer", "default": 0},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_reset_task(str(args.get("task_id") or "pick_and_place_zone"), seed=int(args.get("seed", 0))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="activate_workstation",
-                description="NON-IDEMPOTENT: Trigger external workstation actuator once. Must pass a stable `command_id` and reconcile via `query_command_status` if receipt is `unknown`.",
-                input_schema={
-                    "type": "object",
-                    "required": ["command_id"],
-                    "properties": {
-                        "command_id": {"type": "string", "default": "station-cmd-1"},
-                    },
-                },
-                read_only=False,
-                idempotent=False,
-                destructive=True,
-                requires_reconciliation=True,
-            ),
-            lambda args: self.low_level_activate_workstation(str(args.get("command_id") or "station-cmd-1")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="query_command_status",
-                description="Query host ledger for a prior non-idempotent `command_id` to reconcile unknown receipts before any retry.",
-                input_schema={
-                    "type": "object",
-                    "required": ["command_id"],
-                    "properties": {"command_id": {"type": "string", "default": "station-cmd-1"}},
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_query_command_status(str(args.get("command_id") or "station-cmd-1")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="verify_task",
-                description="Run independent physics-based verification for the active tabletop task.",
-                input_schema={
-                    "type": "object",
-                    "properties": {"task_id": {"type": "string", "default": "pick_and_place_zone"}},
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_verify_task(args.get("task_id")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="assess_spatial_requirements",
-                description="Evaluate task-conditioned observability (ker(H) <= ker(J_task)) & freshness via EvidenceScene v3 SceneStore.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"},
-                        "entity_id": {"type": "string", "default": "red_cylinder"},
-                        "task_mode": {
-                            "type": "string",
-                            "default": "body_grasp",
-                            "enum": ["body_grasp", "handle_grasp", "inspect_point", "selected_point"],
-                        },
-                        "max_age_ms": {"type": "number", "default": 2000.0},
-                        "max_stddev_m": {"type": "number"},
-                    },
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_assess_spatial_requirements(
-                str(args.get("entity_id") or "red_cylinder"),
-                str(args.get("task_mode") or "body_grasp"),
-                expected_cursor=args.get("expected_cursor"),
-                max_age_ms=float(args.get("max_age_ms", 2000.0)),
-                max_stddev_m=float(args["max_stddev_m"]) if args.get("max_stddev_m") is not None else None,
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="revalidate_spatial_requirements",
-                description="Revalidate a pinned assessment_id against the current committed SceneStore cursor before actuation.",
-                input_schema={
-                    "type": "object",
-                    "required": ["assessment_id"],
-                    "properties": {"assessment_id": {"type": "string"}},
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_revalidate_spatial_requirements(str(args.get("assessment_id") or "")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="release_assessment",
-                description="Release the pinned scene snapshot when a plan finishes or is superseded.",
-                input_schema={"type": "object", "required": ["assessment_id"],
-                              "properties": {"assessment_id": {"type": "string"}}},
-                read_only=False, idempotent=True,
-            ),
-            lambda args: self.low_level_release_assessment(str(args.get("assessment_id") or "")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="evaluate_wrist_viewpoints",
-                description="Active perception forecast (H + B^T B) over reachable SO-101 wrist camera poses via EvidenceScene v3.",
-                input_schema={
-                    "type": "object",
-                    "required": ["assessment_id"],
-                    "properties": {
-                        "assessment_id": {"type": "string"},
-                        "candidates_xyz_m": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
-                    },
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.low_level_evaluate_wrist_viewpoints(
-                str(args.get("assessment_id") or ""),
-                candidates_xyz_m=args.get("candidates_xyz_m"),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="select_surface_target",
-                description="Commit a provenance-tagged surface vertex selection into EvidenceScene v3 SceneStore.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"},
-                        "entity_id": {"type": "string", "default": "fixed_tabletop"},
-                        "point_index": {"type": "integer"},
-                        "target_xyz_m": {"type": "array", "items": {"type": "number"}},
-                        "reviewer_id": {"type": "string", "default": "operator"},
-                        "reason": {"type": "string", "default": "3d_twin_surface_selection"},
-                    },
-                },
-                read_only=False,
-                idempotent=False,
-            ),
-            lambda args: self.low_level_select_surface_target(
-                expected_cursor=args.get("expected_cursor"),
-                entity_id=str(args.get("entity_id") or "fixed_tabletop"),
-                point_index=int(args["point_index"]) if args.get("point_index") is not None else None,
-                target_xyz_m=args.get("target_xyz_m"),
-                reviewer_id=str(args.get("reviewer_id") or "operator"),
-                reason=str(args.get("reason") or "3d_twin_surface_selection"),
-            ),
-        )
-        server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/state",
-                name="Live Robot & Tabletop Scene State",
-                description="Authoritative SO-101 joint/EE state and tabletop object poses.",
-                mime_type="application/json",
-            ),
-            lambda: (
-                "application/json",
-                _json.dumps(
-                    {
-                        "robot": self.low_level_get_robot_state(),
-                        "scene": self.low_level_get_scene_objects(),
-                        "tasks": self.low_level_task_catalog(),
-                    },
-                    indent=2,
-                ),
-            ),
-        )
+        t_defs: list[tuple[McpToolSpec, Any]] = [
+            (McpToolSpec("get_robot_state", "Read current 5-DoF joint angles (rad), joint limits, 3D end-effector pose (m), gripper open ratio, grasped object, and workspace bounds.", {"type": "object", "properties": {}, "additionalProperties": False}, read_only=True, idempotent=True), lambda args: self.low_level_get_robot_state()),
+            (McpToolSpec("get_scene_objects", "Read authoritative tabletop objects (`id`, `world_m`, `height_above_table_m`, `grasped`) and named target zones (`target_zone_a`, `target_zone_b`, `station_pad`).", {"type": "object", "properties": {}, "additionalProperties": False}, read_only=True, idempotent=True), lambda args: self.low_level_get_scene_objects()),
+            (McpToolSpec("move_ee", "Move robot end-effector smoothly to Cartesian world pose [x, y, z] in meters via IK. Enforces workspace bounds and returns structured `limit_refusal` BEFORE moving if out of bounds.", {"type": "object", "required": ["x", "y", "z"], "properties": {"x": {"type": "number", "default": 0.33, "description": "World X in meters"}, "y": {"type": "number", "default": -0.02, "description": "World Y in meters"}, "z": {"type": "number", "default": 1.15, "description": "World Z in meters (tabletop is ~1.00 m)"}, "steps": {"type": "integer", "default": 36, "description": "Simulation integration steps (12..80)"}}}, read_only=False, idempotent=True), lambda args: self.low_level_move_ee(float(args.get("x", 0.33)), float(args.get("y", -0.02)), float(args.get("z", 1.15)), steps=int(args.get("steps", 36)))),
+            (McpToolSpec("set_gripper", "Control SO-101 moving jaw gripper: open_ratio=1.0 (fully open / release) or 0.0 (closed / grasp nearby object within contact radius).", {"type": "object", "required": ["open_ratio"], "properties": {"open_ratio": {"type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.0}}}, read_only=False, idempotent=True), lambda args: self.low_level_set_gripper(float(args.get("open_ratio", 0.0)))),
+            (McpToolSpec("move_joints", "Command 5-DoF arm joint angles [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll] in radians. Refuses out-of-range joints with `limit_refusal`.", {"type": "object", "required": ["q_rad"], "properties": {"q_rad": {"type": "array", "items": {"type": "number"}, "minItems": 5, "maxItems": 5, "default": [0.0, -0.35, 0.55, 0.95, 0.0]}, "steps": {"type": "integer", "default": 32}}}, read_only=False, idempotent=True), lambda args: self.low_level_move_joints(list(args.get("q_rad") or [0.0, -0.35, 0.55, 0.95, 0.0]), steps=int(args.get("steps", 32)))),
+            (McpToolSpec("go_home", "Retract the SO-101 arm safely to its neutral home joint configuration.", {"type": "object", "properties": {}, "additionalProperties": False}, read_only=False, idempotent=True), lambda args: self.low_level_go_home()),
+            (McpToolSpec("reset_task", "Reset the tabletop environment for a specified task_id (`pick_and_place_zone`, `pick_green_and_place_zone`, `lift_red_object`, `place_and_activate_station`, `pick_ambiguous_cylinder`) and seed.", {"type": "object", "properties": {"task_id": {"type": "string", "default": "pick_and_place_zone", "enum": ["pick_and_place_zone", "pick_green_and_place_zone", "lift_red_object", "place_and_activate_station", "pick_ambiguous_cylinder"]}, "seed": {"type": "integer", "default": 0}}}, read_only=False, idempotent=True), lambda args: self.low_level_reset_task(str(args.get("task_id") or "pick_and_place_zone"), seed=int(args.get("seed", 0)))),
+            (McpToolSpec("activate_workstation", "NON-IDEMPOTENT: Trigger external workstation actuator once. Must pass a stable `command_id` and reconcile via `query_command_status` if receipt is `unknown`.", {"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string", "default": "station-cmd-1"}}}, read_only=False, idempotent=False, destructive=True, requires_reconciliation=True), lambda args: self.low_level_activate_workstation(str(args.get("command_id") or "station-cmd-1"))),
+            (McpToolSpec("query_command_status", "Query host ledger for a prior non-idempotent `command_id` to reconcile unknown receipts before any retry.", {"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string", "default": "station-cmd-1"}}}, read_only=True, idempotent=True), lambda args: self.low_level_query_command_status(str(args.get("command_id") or "station-cmd-1"))),
+            (McpToolSpec("verify_task", "Run independent physics-based verification for the active tabletop task.", {"type": "object", "properties": {"task_id": {"type": "string", "default": "pick_and_place_zone"}}}, read_only=True, idempotent=True), lambda args: self.low_level_verify_task(args.get("task_id"))),
+            (McpToolSpec("assess_spatial_requirements", "Evaluate task-conditioned observability (ker(H) <= ker(J_task)) & freshness via EvidenceScene v3 SceneStore.", {"type": "object", "properties": {"expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"}, "entity_id": {"type": "string", "default": "red_cylinder"}, "task_mode": {"type": "string", "default": "body_grasp", "enum": ["body_grasp", "handle_grasp", "inspect_point", "selected_point"]}, "max_age_ms": {"type": "number", "default": 2000.0}, "max_stddev_m": {"type": "number"}}}, read_only=True, idempotent=True), lambda args: self.low_level_assess_spatial_requirements(str(args.get("entity_id") or "red_cylinder"), str(args.get("task_mode") or "body_grasp"), expected_cursor=args.get("expected_cursor"), max_age_ms=float(args.get("max_age_ms", 2000.0)), max_stddev_m=float(args["max_stddev_m"]) if args.get("max_stddev_m") is not None else None)),
+            (McpToolSpec("revalidate_spatial_requirements", "Revalidate a pinned assessment_id against the current committed SceneStore cursor before actuation.", {"type": "object", "required": ["assessment_id"], "properties": {"assessment_id": {"type": "string"}}}, read_only=True, idempotent=True), lambda args: self.low_level_revalidate_spatial_requirements(str(args.get("assessment_id") or ""))),
+            (McpToolSpec("release_assessment", "Release the pinned scene snapshot when a plan finishes or is superseded.", {"type": "object", "required": ["assessment_id"], "properties": {"assessment_id": {"type": "string"}}}, read_only=False, idempotent=True), lambda args: self.low_level_release_assessment(str(args.get("assessment_id") or ""))),
+            (McpToolSpec("evaluate_wrist_viewpoints", "Active perception forecast (H + B^T B) over reachable SO-101 wrist camera poses via EvidenceScene v3.", {"type": "object", "required": ["assessment_id"], "properties": {"assessment_id": {"type": "string"}, "candidates_xyz_m": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}}}, read_only=True, idempotent=True), lambda args: self.low_level_evaluate_wrist_viewpoints(str(args.get("assessment_id") or ""), candidates_xyz_m=args.get("candidates_xyz_m"))),
+            (McpToolSpec("select_surface_target", "Commit a provenance-tagged surface vertex selection into EvidenceScene v3 SceneStore.", {"type": "object", "properties": {"expected_cursor": {"type": "object", "description": "Scene ID, epoch and revision viewed by the caller"}, "entity_id": {"type": "string", "default": "fixed_tabletop"}, "point_index": {"type": "integer"}, "target_xyz_m": {"type": "array", "items": {"type": "number"}}, "reviewer_id": {"type": "string", "default": "operator"}, "reason": {"type": "string", "default": "3d_twin_surface_selection"}}}, read_only=False, idempotent=False), lambda args: self.low_level_select_surface_target(expected_cursor=args.get("expected_cursor"), entity_id=str(args.get("entity_id") or "fixed_tabletop"), point_index=int(args["point_index"]) if args.get("point_index") is not None else None, target_xyz_m=args.get("target_xyz_m"), reviewer_id=str(args.get("reviewer_id") or "operator"), reason=str(args.get("reason") or "3d_twin_surface_selection"))),
+        ]
+        for spec, fn in t_defs:
+            server.register_tool(spec, fn)
+        server.register_resource(McpResourceSpec("sira://scene/state", "Live Robot & Tabletop Scene State", "Authoritative SO-101 joint/EE state and tabletop object poses."), lambda: ("application/json", _json.dumps({"robot": self.low_level_get_robot_state(), "scene": self.low_level_get_scene_objects(), "tasks": self.low_level_task_catalog()}, indent=2)))
         urdf_file = self._so101_dir / "robot.urdf"
         if urdf_file.is_file():
-            server.register_resource(
-                MCPResourceSpec(
-                    uri="trax://robot/urdf",
-                    name="LeRobot SO-101 URDF Description",
-                    description="Authoritative SO-101 URDF XML with rewritten /assets/robot/ mesh URIs.",
-                    mime_type="application/xml",
-                ),
-                lambda p=urdf_file: (
-                    "application/xml",
-                    rewrite_urdf_mesh_uris(p.read_text(encoding="utf-8"), asset_url_prefix="/assets/robot"),
-                ),
-            )
-        server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/reconstruction",
-                name="EvidenceScene 3D Surfel Reconstruction",
-                description="Multi-camera calibrated RGB-D surfel fusion & 6-DoF Schur observability via EvidenceScene.",
-                mime_type="application/json",
-            ),
-            lambda: ("application/json", _json.dumps(self.reconstruct_scene_evidencescene())),
-        )
-        server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/snapshot",
-                name="EvidenceScene v3 Canonical SpatialSnapshot",
-                description="Committed Schema v1 SpatialSnapshot (cursor, clock_id, entities, observability, selected target).",
-                mime_type="application/json",
-            ),
-            lambda: ("application/json", _json.dumps(self.get_spatial_snapshot_dict())),
-        )
+            server.register_resource(McpResourceSpec("sira://robot/urdf", "LeRobot SO-101 URDF Description", "Authoritative SO-101 URDF XML with rewritten /assets/robot/ mesh URIs.", "application/xml"), lambda p=urdf_file: ("application/xml", rewrite_urdf_mesh_uris(p.read_text(encoding="utf-8"), asset_url_prefix="/assets/robot")))
+        server.register_resource(McpResourceSpec("sira://scene/reconstruction", "EvidenceScene 3D Surfel Reconstruction", "Multi-camera calibrated RGB-D surfel fusion & 6-DoF Schur observability via EvidenceScene."), lambda: ("application/json", _json.dumps(self.reconstruct_scene_evidencescene())))
+        server.register_resource(McpResourceSpec("sira://scene/snapshot", "EvidenceScene v3 Canonical SpatialSnapshot", "Committed Schema v1 SpatialSnapshot (cursor, clock_id, entities, observability, selected target)."), lambda: ("application/json", _json.dumps(self.get_spatial_snapshot_dict())))
 
 
 def create_so101_backend(config: SceneConfig) -> MuJoCoSO101HostDriver:

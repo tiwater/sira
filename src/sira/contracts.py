@@ -3,8 +3,26 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from dataclasses import asdict, dataclass, fields
 from typing import Any, Mapping, Protocol
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def record_fields(record, declared_type, **serialized):
+    """Export declared receipt fields, preserving explicit wire conversions and field order."""
+    return {f.name: serialized[f.name] if f.name in serialized else getattr(record, f.name) for f in fields(declared_type)}
 
 
 def canonical(value: Any) -> str:

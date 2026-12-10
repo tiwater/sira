@@ -21,7 +21,7 @@ from .config import SceneConfig
 from .contracts import digest
 
 if TYPE_CHECKING:
-    from .mcp_protocol import MCPServer
+    from .mcp_protocol import McpServer
 
 
 SIRA_BACKEND_ENTRYPOINT_GROUP = "sira.backends"
@@ -90,7 +90,7 @@ class EmbodimentBackendPlugin(Protocol):
 
     def embodiment_manifest(self) -> EmbodimentManifest: ...
 
-    def register_mcp(self, server: MCPServer, lock: threading.RLock) -> None: ...
+    def register_mcp(self, server: McpServer, lock: threading.RLock) -> None: ...
 
 
 BackendPluginFactory = Callable[[SceneConfig], Any]

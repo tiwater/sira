@@ -512,5 +512,3 @@ def create_engine_server(
                 self._send_json({"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
     return ThreadingHTTPServer((host, port), Handler)
-
-TraxEngineService = SiraEngineService

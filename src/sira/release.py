@@ -5,25 +5,13 @@ Any policy edit requires a fresh passing independent AcceptanceReport before pro
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
+from dataclasses import asdict, dataclass, fields
 import json
 from pathlib import Path
 from typing import Any, Mapping
 
 from .acceptance import AcceptanceReport, FrozenArtifact, compare_improvement_candidate
-from .contracts import digest
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
+from .contracts import digest, utc_now as _utc_now, write_json_atomic as _write_json_atomic
 
 
 @dataclass(frozen=True)
@@ -41,35 +29,12 @@ class ReleaseVersion:
     notes: str = ""
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "version": self.version,
-            "policy_sha256": self.policy_sha256,
-            "config_sha256": self.config_sha256,
-            "sdk_contract_sha256": self.sdk_contract_sha256,
-            "criteria_sha256": self.criteria_sha256,
-            "deployment_scope": self.deployment_scope,
-            "report_id": self.report_id,
-            "policy_path": self.policy_path,
-            "report_path": self.report_path,
-            "published_at_utc": self.published_at_utc,
-            "notes": self.notes,
-        }
+        return asdict(self)
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> ReleaseVersion:
-        return cls(
-            version=str(data["version"]),
-            policy_sha256=str(data["policy_sha256"]),
-            config_sha256=str(data["config_sha256"]),
-            sdk_contract_sha256=str(data["sdk_contract_sha256"]),
-            criteria_sha256=str(data["criteria_sha256"]),
-            deployment_scope=str(data["deployment_scope"]),
-            report_id=str(data["report_id"]),
-            policy_path=str(data["policy_path"]),
-            report_path=str(data["report_path"]),
-            published_at_utc=str(data["published_at_utc"]),
-            notes=str(data.get("notes", "")),
-        )
+        required = {field.name: str(data[field.name]) for field in fields(cls) if field.name != "notes"}
+        return cls(**required, notes=str(data.get("notes", "")))
 
 
 class ReleaseRegistry:

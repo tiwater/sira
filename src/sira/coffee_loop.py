@@ -14,7 +14,6 @@ are persisted in the workspace. No endpoints or private paths are hardcoded.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
@@ -28,7 +27,7 @@ from .acceptance import (
     evaluate_acceptance,
 )
 from .config import CapabilityRequirementConfig, SceneConfig
-from .contracts import digest
+from .contracts import digest, utc_now as _utc_now
 from .dev_loop import (
     DevelopmentLoop,
     GeneratorFn,
@@ -72,10 +71,6 @@ EDGE_SANDBOX_CONTRACT_NOTES = """Host EdgeZeroGtCoffeeSDK Sandbox Contract (enfo
 - After place_cup_under_machine, re-observe via sdk.observe_scene(); if not l2_pouring_safety.get("safe_to_pour"), call recenter_cup_under_spout and re-observe.
 - For start_coffee_machine, if receipt == "unknown", call sdk.query_command_status(brew_cmd_id) ONCE and NEVER call start_coffee_machine a second time.
 - Return {"status": "completed", ...} only after complete_order_delivery returns receipt == "done"."""
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
 
 
 def _write_json(path: Path, payload: Mapping[str, Any]) -> None:

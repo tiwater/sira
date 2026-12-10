@@ -12,7 +12,7 @@ Producer & State Ownership Boundaries (`AGENTS.md` invariants):
    - **Advisory & Screening Role Only (`authoritative_completion = False`)**:
      World-model outputs NEVER fabricate scene entities, NEVER override physical/sensor completion checks,
      and NEVER trigger automatic retries of non-idempotent host actions.
-3. **SIRA Policy Execution (`sandbox.py` / `GovernedMCPProxy`)**:
+3. **SIRA Policy Execution (`sandbox.py` / `GovernedMcpProxy`)**:
    - Owns control-flow branching (re-centering, operator handoff, reconciliation) and SQLite intent journaling.
 4. **Host Actuation**:
    - Owns high-rate (`100-200 Hz`) joint/impedance control and hardware safety limits.
@@ -28,7 +28,7 @@ from .contracts import digest
 from .spatial_contract import ClockTimestamp, SceneCursor
 
 if TYPE_CHECKING:
-    from .mcp_protocol import MCPServer
+    from .mcp_protocol import McpServer
 
 
 WORLD_MODEL_CONTRACT_VERSION = "sira.world_model_gate.v1"
@@ -390,20 +390,20 @@ class LatentWorldModelGatePlugin(Protocol):
 
 
 def register_world_model_mcp_tools(
-    server: MCPServer,
+    server: McpServer,
     gate: LatentWorldModelGatePlugin,
     *,
     lock: threading.RLock | None = None,
     tool_prefix: str = "wm",
 ) -> tuple[str, ...]:
-    """Register read-only, idempotent world-model keyframe & screening tools onto an `MCPServer`.
+    """Register read-only, idempotent world-model keyframe & screening tools onto an `McpServer`.
 
     Registered tools (`read_only=True, idempotent=True`):
     - `<prefix>_capture_keyframe`: Capture & cache a cursor-bound latent keyframe (`~1.2 ms` GPU).
     - `<prefix>_assess_transition`: Evaluate post-action transition surprise residual (`< 0.3 ms` GPU).
     - `<prefix>_screen_actions`: Score counterfactual action parameterizations before execution (`< 0.5 ms` GPU).
     """
-    from .mcp_protocol import MCPToolSpec
+    from .mcp_protocol import McpToolSpec
 
     pfx = (tool_prefix or "wm").strip().rstrip("_")
     guard = lock or threading.RLock()
@@ -444,7 +444,7 @@ def register_world_model_mcp_tools(
             return res.to_dict()
 
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name=t_cap,
             description="Capture cursor-bound DINOv2 latent keyframe from active EvidenceScene camera streams.",
             input_schema={"type": "object", "properties": {}},
@@ -454,7 +454,7 @@ def register_world_model_mcp_tools(
         _handle_capture,
     )
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name=t_ass,
             description="Advisory post-action latent transition surprise check (never overrides completion truth).",
             input_schema={
@@ -475,7 +475,7 @@ def register_world_model_mcp_tools(
         _handle_assess,
     )
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name=t_scr,
             description="Batch-screen candidate action parameterizations in latent space before execution.",
             input_schema={

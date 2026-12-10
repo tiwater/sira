@@ -22,14 +22,13 @@ within SIRA's ownership, budget, and independent-acceptance boundaries:
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
 from typing import Any, Mapping, Sequence
 
 from .config import SceneConfig
-from .contracts import canonical, digest
+from .contracts import record_fields, canonical, digest, utc_now as _utc_now, write_json_atomic as _write_json_atomic
 from .dev_loop import (
     GeneratorFn,
     _strip_code_fence,
@@ -42,17 +41,6 @@ from .sandbox import check_sandbox_ast_compliance
 from .probing import build_llm_hypothesis_synthesis_prompt, parse_llm_hypotheses_json
 from .profiler import FailureAttribution, attribute_trial
 from .regression import RegressionCase, RegressionSuite
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 @dataclass(frozen=True)
@@ -102,41 +90,21 @@ class ReplayAlignmentResult:
     calibrated_scenario: Mapping[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "case_id": self.case_id,
-            "baseline_sha256": self.baseline_sha256,
-            "driver_name": self.driver_name,
-            "evidence_source": self.evidence_source,
-            "reproduced": self.reproduced,
-            "attribution_matched": self.attribution_matched,
-            "reproduction_status": self.reproduction_status,
-            "original_attribution_layer": self.original_attribution_layer,
-            "original_attribution_code": self.original_attribution_code,
-            "baseline_attribution": dict(self.baseline_attribution),
-            "baseline_trial": dict(self.baseline_trial),
-            "sim_trust_notes": self.sim_trust_notes,
-            "checked_at_utc": self.checked_at_utc,
-            "alignment_method": self.alignment_method,
-            "calibration_trials_used": self.calibration_trials_used,
-            "calibrated_scenario": dict(self.calibrated_scenario),
-        }
+        return record_fields(self, __class__,
+            baseline_attribution=dict(self.baseline_attribution),
+            baseline_trial=dict(self.baseline_trial),
+            calibrated_scenario=dict(self.calibrated_scenario),
+        )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> ReplayAlignmentResult:
         return cls(
-            case_id=str(data["case_id"]),
-            baseline_sha256=str(data["baseline_sha256"]),
-            driver_name=str(data["driver_name"]),
-            evidence_source=str(data["evidence_source"]),
-            reproduced=bool(data["reproduced"]),
-            attribution_matched=bool(data["attribution_matched"]),
-            reproduction_status=str(data["reproduction_status"]),
-            original_attribution_layer=str(data["original_attribution_layer"]),
-            original_attribution_code=str(data["original_attribution_code"]),
-            baseline_attribution=dict(data.get("baseline_attribution") or {}),
-            baseline_trial=dict(data.get("baseline_trial") or {}),
-            sim_trust_notes=str(data.get("sim_trust_notes", "")),
-            checked_at_utc=str(data.get("checked_at_utc") or _utc_now()),
+            case_id=str(data["case_id"]), baseline_sha256=str(data["baseline_sha256"]), driver_name=str(data["driver_name"]),
+            evidence_source=str(data["evidence_source"]), reproduced=bool(data["reproduced"]),
+            attribution_matched=bool(data["attribution_matched"]), reproduction_status=str(data["reproduction_status"]),
+            original_attribution_layer=str(data["original_attribution_layer"]), original_attribution_code=str(data["original_attribution_code"]),
+            baseline_attribution=dict(data.get("baseline_attribution") or {}), baseline_trial=dict(data.get("baseline_trial") or {}),
+            sim_trust_notes=str(data.get("sim_trust_notes", "")), checked_at_utc=str(data.get("checked_at_utc") or _utc_now()),
             alignment_method=str(data.get("alignment_method", "direct_replay")),
             calibration_trials_used=int(data.get("calibration_trials_used", 0)),
             calibrated_scenario=dict(data.get("calibrated_scenario") or {}),
@@ -169,52 +137,28 @@ class CandidateScreeningResult:
     screened_at_utc: str = field(default_factory=_utc_now)
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "candidate_id": self.candidate_id,
-            "hypothesis_id": self.hypothesis_id,
-            "hypothesis_title": self.hypothesis_title,
-            "source_sha256": self.source_sha256,
-            "source_path": self.source_path,
-            "evidence_source": self.evidence_source,
-            "syntax_valid": self.syntax_valid,
-            "validation_error": self.validation_error,
-            "target_fixed": self.target_fixed,
-            "target_trial": dict(self.target_trial),
-            "regression_total": self.regression_total,
-            "regression_passed": self.regression_passed,
-            "regression_failed_ids": list(self.regression_failed_ids),
-            "duplicate_non_idempotent": self.duplicate_non_idempotent,
-            "unreconciled_unknown_ack": self.unreconciled_unknown_ack,
-            "mean_wall_s": round(self.mean_wall_s, 4),
-            "eligible_for_acceptance": self.eligible_for_acceptance,
-            "rejection_reasons": list(self.rejection_reasons),
-            "approved": False,
-            "screened_at_utc": self.screened_at_utc,
-        }
+        return record_fields(self, __class__,
+            target_trial=dict(self.target_trial),
+            regression_failed_ids=list(self.regression_failed_ids),
+            mean_wall_s=round(self.mean_wall_s, 4),
+            rejection_reasons=list(self.rejection_reasons),
+            approved=False,
+        )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> CandidateScreeningResult:
         return cls(
-            candidate_id=str(data["candidate_id"]),
-            hypothesis_id=str(data["hypothesis_id"]),
-            hypothesis_title=str(data["hypothesis_title"]),
-            source_sha256=str(data["source_sha256"]),
-            source_path=str(data["source_path"]),
-            evidence_source=str(data["evidence_source"]),
-            syntax_valid=bool(data["syntax_valid"]),
-            validation_error=str(data.get("validation_error", "")),
-            target_fixed=bool(data["target_fixed"]),
-            target_trial=dict(data.get("target_trial") or {}),
-            regression_total=int(data.get("regression_total", 0)),
+            candidate_id=str(data["candidate_id"]), hypothesis_id=str(data["hypothesis_id"]), hypothesis_title=str(data["hypothesis_title"]),
+            source_sha256=str(data["source_sha256"]), source_path=str(data["source_path"]), evidence_source=str(data["evidence_source"]),
+            syntax_valid=bool(data["syntax_valid"]), validation_error=str(data.get("validation_error", "")), target_fixed=bool(data["target_fixed"]),
+            target_trial=dict(data.get("target_trial") or {}), regression_total=int(data.get("regression_total", 0)),
             regression_passed=int(data.get("regression_passed", 0)),
             regression_failed_ids=tuple(str(x) for x in (data.get("regression_failed_ids") or ())),
             duplicate_non_idempotent=bool(data.get("duplicate_non_idempotent", False)),
             unreconciled_unknown_ack=bool(data.get("unreconciled_unknown_ack", False)),
-            mean_wall_s=float(data.get("mean_wall_s", 0.0)),
-            eligible_for_acceptance=bool(data.get("eligible_for_acceptance", False)),
+            mean_wall_s=float(data.get("mean_wall_s", 0.0)), eligible_for_acceptance=bool(data.get("eligible_for_acceptance", False)),
             rejection_reasons=tuple(str(x) for x in (data.get("rejection_reasons") or ())),
-            approved=False,
-            screened_at_utc=str(data.get("screened_at_utc") or _utc_now()),
+            approved=False, screened_at_utc=str(data.get("screened_at_utc") or _utc_now()),
         )
 
 
@@ -523,21 +467,12 @@ def calibrate_simulator_alignment(
             "Screening evidence is informative for pre-filtering only; independent acceptance remains mandatory."
         )
         cand_res = ReplayAlignmentResult(
-            case_id=case.case_id,
-            baseline_sha256=digest(baseline_source),
-            driver_name=driver.driver_name,
-            evidence_source=driver.evidence_source,
-            reproduced=True,
-            attribution_matched=attr_matched,
-            reproduction_status=rep_status,
-            original_attribution_layer=case.attribution_layer,
-            original_attribution_code=case.attribution_code,
-            baseline_attribution=attr.to_dict(),
-            baseline_trial=trial,
-            sim_trust_notes=trust,
-            alignment_method="calibrated_sim_search",
-            calibration_trials_used=trials_used,
-            calibrated_scenario=merged,
+            case_id=case.case_id, baseline_sha256=digest(baseline_source), driver_name=driver.driver_name,
+            evidence_source=driver.evidence_source, reproduced=True, attribution_matched=attr_matched,
+            reproduction_status=rep_status, original_attribution_layer=case.attribution_layer,
+            original_attribution_code=case.attribution_code, baseline_attribution=attr.to_dict(),
+            baseline_trial=trial, sim_trust_notes=trust, alignment_method="calibrated_sim_search",
+            calibration_trials_used=trials_used, calibrated_scenario=merged,
         )
         if attr_matched:
             return cand_res
@@ -548,24 +483,13 @@ def calibrate_simulator_alignment(
         return best_partial
 
     return ReplayAlignmentResult(
-        case_id=direct.case_id,
-        baseline_sha256=direct.baseline_sha256,
-        driver_name=direct.driver_name,
-        evidence_source=direct.evidence_source,
-        reproduced=False,
-        attribution_matched=False,
-        reproduction_status="not_reproduced_in_sim",
-        original_attribution_layer=direct.original_attribution_layer,
-        original_attribution_code=direct.original_attribution_code,
-        baseline_attribution=direct.baseline_attribution,
+        case_id=direct.case_id, baseline_sha256=direct.baseline_sha256, driver_name=direct.driver_name,
+        evidence_source=direct.evidence_source, reproduced=False, attribution_matched=False,
+        reproduction_status="not_reproduced_in_sim", original_attribution_layer=direct.original_attribution_layer,
+        original_attribution_code=direct.original_attribution_code, baseline_attribution=direct.baseline_attribution,
         baseline_trial=direct.baseline_trial,
-        sim_trust_notes=(
-            f"{direct.sim_trust_notes} Bounded calibration search ({trials_used} trials) also failed to "
-            "reproduce the defect in simulation."
-        ),
-        alignment_method="calibrated_sim_search",
-        calibration_trials_used=trials_used,
-        calibrated_scenario={},
+        sim_trust_notes=f"{direct.sim_trust_notes} Bounded calibration search ({trials_used} trials) also failed to reproduce the defect in simulation.",
+        alignment_method="calibrated_sim_search", calibration_trials_used=trials_used, calibrated_scenario={},
     )
 
 
@@ -741,24 +665,11 @@ class RepairScreener:
                 raise ValueError("Screening identity drift: case_id mismatch")
         else:
             state = {
-                "schema_version": 1,
-                "screening_id": sid,
-                "case_id": case.case_id,
-                "config_sha256": self.config.config_sha256,
-                "baseline_sha256": baseline_sha,
-                "driver_name": self.driver.driver_name,
-                "evidence_source": self.driver.evidence_source,
-                "status": "initialized",
-                "budget_used": {"model_calls": 0, "trials": 0},
-                "alignment": None,
-                "hypotheses": [],
-                "candidates": [],
-                "recommended_candidate_id": None,
-                "recommended_source_sha256": None,
-                "approved": False,
-                "requires_independent_acceptance": True,
-                "created_at_utc": _utc_now(),
-                "updated_at_utc": _utc_now(),
+                "schema_version": 1, "screening_id": sid, "case_id": case.case_id, "config_sha256": self.config.config_sha256,
+                "baseline_sha256": baseline_sha, "driver_name": self.driver.driver_name, "evidence_source": self.driver.evidence_source,
+                "status": "initialized", "budget_used": {"model_calls": 0, "trials": 0}, "alignment": None,
+                "hypotheses": [], "candidates": [], "recommended_candidate_id": None, "recommended_source_sha256": None,
+                "approved": False, "requires_independent_acceptance": True, "created_at_utc": _utc_now(), "updated_at_utc": _utc_now(),
             }
             _write_json_atomic(session_file, state)
 
@@ -904,24 +815,13 @@ class RepairScreener:
                     val_err = "AST sandbox violation: " + "; ".join(ast_chk["issues"][:3])
             if not syntax_ok:
                 rec = CandidateScreeningResult(
-                    candidate_id=cand_id,
-                    hypothesis_id=hyp.hypothesis_id,
-                    hypothesis_title=hyp.title,
-                    source_sha256=digest(source),
-                    source_path=rel_path,
-                    evidence_source=self.driver.evidence_source,
-                    syntax_valid=False,
-                    validation_error=val_err,
-                    target_fixed=False,
-                    target_trial={},
-                    regression_total=len(other_reg_cases),
-                    regression_passed=0,
+                    candidate_id=cand_id, hypothesis_id=hyp.hypothesis_id, hypothesis_title=hyp.title,
+                    source_sha256=digest(source), source_path=rel_path, evidence_source=self.driver.evidence_source,
+                    syntax_valid=False, validation_error=val_err, target_fixed=False, target_trial={},
+                    regression_total=len(other_reg_cases), regression_passed=0,
                     regression_failed_ids=tuple(c.case_id for c in other_reg_cases),
-                    duplicate_non_idempotent=False,
-                    unreconciled_unknown_ack=False,
-                    mean_wall_s=0.0,
-                    eligible_for_acceptance=False,
-                    rejection_reasons=("syntax_error",),
+                    duplicate_non_idempotent=False, unreconciled_unknown_ack=False, mean_wall_s=0.0,
+                    eligible_for_acceptance=False, rejection_reasons=("syntax_error",),
                 )
                 state["candidates"].append(rec.to_dict())
                 _persist()
@@ -986,24 +886,13 @@ class RepairScreener:
 
             eligible = len(reasons) == 0
             rec = CandidateScreeningResult(
-                candidate_id=cand_id,
-                hypothesis_id=hyp.hypothesis_id,
-                hypothesis_title=hyp.title,
-                source_sha256=digest(source),
-                source_path=rel_path,
-                evidence_source=self.driver.evidence_source,
-                syntax_valid=True,
-                validation_error="",
-                target_fixed=target_fixed,
-                target_trial=target_trial,
-                regression_total=len(other_reg_cases),
-                regression_passed=len(other_reg_cases) - len(reg_failed),
-                regression_failed_ids=tuple(reg_failed),
-                duplicate_non_idempotent=dup_non_idem,
-                unreconciled_unknown_ack=unrec_unknown,
-                mean_wall_s=sum(wall_samples) / len(wall_samples) if wall_samples else 0.0,
-                eligible_for_acceptance=eligible,
-                rejection_reasons=tuple(reasons),
+                candidate_id=cand_id, hypothesis_id=hyp.hypothesis_id, hypothesis_title=hyp.title,
+                source_sha256=digest(source), source_path=rel_path, evidence_source=self.driver.evidence_source,
+                syntax_valid=True, validation_error="", target_fixed=target_fixed, target_trial=target_trial,
+                regression_total=len(other_reg_cases), regression_passed=len(other_reg_cases) - len(reg_failed),
+                regression_failed_ids=tuple(reg_failed), duplicate_non_idempotent=dup_non_idem,
+                unreconciled_unknown_ack=unrec_unknown, mean_wall_s=sum(wall_samples) / len(wall_samples) if wall_samples else 0.0,
+                eligible_for_acceptance=eligible, rejection_reasons=tuple(reasons),
             )
             state["candidates"].append(rec.to_dict())
             _persist()

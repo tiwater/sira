@@ -29,7 +29,7 @@ def _read_json(path: Path) -> dict[str, Any] | None:
 
 
 def _suite_configs(workspace_dir: Path) -> dict[str, dict[str, Any]]:
-    cand_exp = workspace_dir.parent / "experiments"
+    cand_exp = workspace_dir.parent / "benchmarks" / "receipts"
     exp_root = cand_exp if cand_exp.is_dir() else workspace_dir.parent
     return {
         "libero_object_blind": {
@@ -241,7 +241,7 @@ def load_archived_policy_comparison(
 
 def build_rax_coverage_matrix(workspace_dir: Path) -> list[dict[str, Any]]:
     """Build honest multi-embodiment coverage matrix mapped against RAX (arXiv:2610.22496)."""
-    cand_exp = workspace_dir.parent / "experiments"
+    cand_exp = workspace_dir.parent / "benchmarks" / "receipts"
     exp_root = cand_exp if cand_exp.is_dir() else workspace_dir.parent
     has_lib_sp = (exp_root / "trax-2.0-m1" / "libero-spatial-full" / "libero_report.json").is_file()
     has_lib_ob = (exp_root / "trax-2.0-m1" / "libero-object-blind" / "libero_report.json").is_file()
@@ -261,6 +261,18 @@ def build_rax_coverage_matrix(workspace_dir: Path) -> list[dict[str, Any]]:
             "trax_result": "Live 4-cam IK + Closed-Loop Explore -> Synthesize -> AST Exec + SQLite Journal",
             "action_type": "switch",
             "action_target": "primary_live",
+        },
+        {
+            "id": "realman_dual_drip_cafe",
+            "family": "Dual-Arm (7-DoF x 2)",
+            "platform": "RealMan RM75 Dual-Arm · Drip Coffee & Cup Dispenser (MuJoCo)",
+            "domain": "simulation",
+            "evidence_source": "simulator",
+            "rax_scope": "Bimanual drip-coffee carafe + vertical drop-down cup dispenser workcell (canonical MCP primitives)",
+            "trax_status": "LIVE_SWITCHABLE",
+            "trax_result": "Live Dual 7-DoF IK + 5-Cam RGB-D + 60 FPS WebGL 3D Scene",
+            "action_type": "switch",
+            "action_target": "mujoco_realman_cafe",
         },
         {
             "id": "cafe_6dof_mujoco",
@@ -483,6 +495,15 @@ class EmbodimentManager:
         self._catalog_presets: list[dict[str, Any]] = [
             self._meta["primary_live"],
             {
+                "id": "mujoco_realman_cafe",
+                "label": "RealMan RM75 Dual-Arm · Drip Coffee & Cup Dispenser (MuJoCo)",
+                "driver": "mujoco_realman_cafe",
+                "execution_authority": "sira-mujoco-realman-cafe",
+                "evidence_source": "simulator",
+                "domain": "simulation",
+                "builtin": True,
+            },
+            {
                 "id": "mujoco_robosuite",
                 "label": "Robosuite v4 · Franka Panda (4-Task Leaderboard)",
                 "driver": "mujoco_robosuite",
@@ -543,10 +564,6 @@ class EmbodimentManager:
     @property
     def active_id(self) -> str:
         return self._active_id
-
-    @property
-    def active_driver(self) -> SceneHostDriver:
-        return self._drivers[self._active_id]
 
     def list_targets(self) -> list[dict[str, Any]]:
         out = []
@@ -620,18 +637,18 @@ class EmbodimentManager:
             raise KeyError(f"Unknown embodiment target: {tid}")
 
         if preset["driver"] == "zenoh_mcp" and preset.get("zenoh_connect"):
-            from .zenoh_mcp_driver import ZenohMCPHostDriver
+            from .zenoh_mcp_driver import ZenohMcpHostDriver
 
-            drv = ZenohMCPHostDriver(
+            drv = ZenohMcpHostDriver(
                 self.config,
                 robot_id=str(preset.get("robot_id") or preset["id"]),
                 zenoh_connect=str(preset["zenoh_connect"]),
                 local_assets_dir=preset.get("local_assets_dir") or None,
             )
         elif preset["driver"] == "remote_mcp" and preset.get("base_url"):
-            from .remote_mcp_driver import RemoteMCPHostDriver
+            from .remote_mcp_driver import RemoteMcpHostDriver
 
-            drv = RemoteMCPHostDriver(
+            drv = RemoteMcpHostDriver(
                 self.config,
                 base_url=str(preset["base_url"]),
                 evidencescene_url=str(preset.get("evidencescene_url") or preset["base_url"]),

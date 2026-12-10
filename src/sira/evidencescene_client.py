@@ -1,6 +1,6 @@
-"""Pure-stdlib HTTP client for the standalone EvidenceScene v3 Spatial State Runtime Service.
+"""Pure-stdlib HTTP client for the standalone EvidenceScene v4 Spatial State Runtime Service.
 
-Consumes the transport-independent EvidenceScene v3 Machine Spatial API (`/v1/*`)
+Consumes the transport-independent EvidenceScene v4 Machine Spatial API (`/v1/*`)
 without importing any EvidenceScene internal Python/NumPy/C11 modules into SIRA core.
 """
 from __future__ import annotations
@@ -60,9 +60,6 @@ class EvidenceSceneClient:
     def get_surfels(self) -> dict[str, Any]:
         return self._get_json("/v1/surfels")
 
-    def get_surface_estm(self, owner_id: str = "tabletop") -> tuple[bytes, str, str]:
-        return self._get_bytes(f"/v1/surfaces/{owner_id}.estm")
-
     def changes_since(self, *, scene_id: str, epoch: int, revision: int) -> dict[str, Any]:
         return self._get_json("/v1/changes", {"scene_id": scene_id, "epoch": int(epoch), "revision": int(revision)})
 
@@ -72,13 +69,10 @@ class EvidenceSceneClient:
     def reset(self, *, reason: str = "host_reset") -> dict[str, Any]:
         return self._post_json("/v1/reset", {"reason": reason})
 
-    def ingest_rgbd(self, bundle: Mapping[str, Any]) -> dict[str, Any]:
-        return self._post_json("/v1/ingest/rgbd", bundle)
-
     def assess_spatial_requirements(
         self,
         *,
-        entity_id: str = "red_cylinder",
+        entity_id: str = "",
         task_mode: str = "body_grasp",
         reference_clock_id: str | None = None,
         reference_ns: int | None = None,
@@ -176,5 +170,88 @@ class EvidenceSceneClient:
                 "surface_tol_m": float(surface_tol_m),
                 "free_margin_m": float(free_margin_m),
                 "expected_cursor": dict(expected_cursor) if expected_cursor is not None else None,
+            },
+        )
+
+    def get_entity_states(self, *, entity_id: str | None = None) -> dict[str, Any]:
+        """Fetch Pillar 1 volumetric 3D entity states (`entity_states_3d`)."""
+        return self._get_json("/v1/entities", {"entity_id": entity_id} if entity_id else None)
+
+    def compute_scene_delta(
+        self,
+        *,
+        before_cursor: Mapping[str, Any],
+        after_cursor: Mapping[str, Any] | None = None,
+        entity_ids: Sequence[str] | None = None,
+    ) -> dict[str, Any]:
+        """Compute Pillar 1 occlusion-honest structured 3D scene delta between cursors."""
+        return self._post_json(
+            "/v1/scene_delta",
+            {
+                "before_cursor": dict(before_cursor),
+                "after_cursor": dict(after_cursor) if after_cursor is not None else None,
+                "entity_ids": list(entity_ids) if entity_ids is not None else None,
+            },
+        )
+
+    def check_swept_clearance(
+        self,
+        waypoints: Sequence[Sequence[Any]],
+        *,
+        tool_radius_m: float = 0.026,
+        tool_length_m: float = 0.085,
+        held_entity_id: str | None = None,
+        exclude_entity_ids: Sequence[str] = (),
+        exclude_initial_tool_volume: bool = False,
+        robot_link_capsules_world: Sequence[Mapping[str, Any]] | None = None,
+        use_merged_region_memory: bool = True,
+        exclude_goal_radius_m: float = 0.0,
+        exclude_target_xyz_m: Sequence[float] | None = None,
+        unknown_policy: str = "conservative",
+        step_m: float = 0.015,
+        safety_margin_m: float = 0.008,
+    ) -> dict[str, Any]:
+        """Query Pillar 2 tri-state 3D swept clearance (`blocked > unknown > clear`)."""
+        return self._post_json(
+            "/v1/swept_clearance",
+            {
+                "waypoints": [list(w) for w in waypoints],
+                "tool_radius_m": float(tool_radius_m),
+                "tool_length_m": float(tool_length_m),
+                "held_entity_id": held_entity_id,
+                "exclude_entity_ids": list(exclude_entity_ids),
+                "exclude_initial_tool_volume": bool(exclude_initial_tool_volume),
+                "robot_link_capsules_world": (
+                    None if robot_link_capsules_world is None else [dict(c) for c in robot_link_capsules_world]
+                ),
+                "use_merged_region_memory": bool(use_merged_region_memory),
+                "exclude_goal_radius_m": float(exclude_goal_radius_m),
+                "exclude_target_xyz_m": None if exclude_target_xyz_m is None else [float(v) for v in exclude_target_xyz_m[:3]],
+                "unknown_policy": str(unknown_policy),
+                "step_m": float(step_m),
+                "safety_margin_m": float(safety_margin_m),
+            },
+        )
+
+    def query_precision_feature(
+        self,
+        *,
+        roi_center_xyz_m: Sequence[float],
+        radius_m: float = 0.045,
+        expected_kind: str | None = None,
+        camera_ids: Sequence[str] | None = None,
+        male_pose: Mapping[str, Any] | None = None,
+        target_insertion_depth_m: float | None = None,
+    ) -> dict[str, Any]:
+        """Query Pillar 3 sub-centimeter bimodal foreground, precision feature & mating alignment."""
+        return self._post_json(
+            "/v1/precision_feature",
+            {
+                "roi_center_xyz_m": [float(v) for v in roi_center_xyz_m[:3]],
+                "radius_m": float(radius_m),
+                "expected_kind": expected_kind,
+                "camera_ids": list(camera_ids) if camera_ids is not None else None,
+                "male_pose": dict(male_pose) if male_pose is not None else None,
+                "target_insertion_depth_m": target_insertion_depth_m,
             },
         )

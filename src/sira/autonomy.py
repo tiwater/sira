@@ -8,11 +8,11 @@ autonomy as verified evidence accumulates.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from .contracts import utc_now as _utc_now, write_json_atomic as _write_json_atomic
 
 AUTONOMY_STAGES: tuple[str, ...] = (
     "fixture",
@@ -32,17 +32,6 @@ STAGE_PREREQUISITES: Mapping[str, tuple[str, ...]] = {
     "physical_step_gated": ("simulator", "physical_dry_run"),
     "physical_live": ("simulator", "physical_dry_run", "physical_step_gated"),
 }
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 def actuation_policy_for_stage(stage: str) -> dict[str, Any]:

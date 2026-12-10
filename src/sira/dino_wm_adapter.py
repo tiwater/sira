@@ -96,7 +96,7 @@ class DinoWorldModelGateAdapter:
 
         env_cache = os.environ.get("SIRA_HF_CACHE")
         cache_path = hf_cache_dir or (
-            Path(env_cache) if env_cache else (Path(tempfile.gettempdir()) / "ladder-home" / "hf_cache")
+            Path(env_cache) if env_cache else (Path(tempfile.gettempdir()) / "sira-cache" / "hf_cache")
         )
         resolved_dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         dtype_name = "bfloat16" if resolved_dev.startswith("cuda") else "float32"

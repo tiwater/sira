@@ -5,7 +5,7 @@ Contains zero robot-model, joint-name, or task-domain assumptions (enforced by `
 
 Connects SIRA directly to a Zenoh data bus bridged from pure ROS 2 robot hardware nodes
 (`robot-ros2` + `zenoh-bridge-ros2dds`), encapsulates each discovered `robots/<id>/**` namespace
-as a native in-process SIRA `MCPServer` (`register_mcp`), and includes an independent read-only
+as a native in-process SIRA `McpServer` (`register_mcp`), and includes an independent read-only
 spatial perception subscriber publishing `evidencescene.spatial_snapshot.v1` states.
 """
 from __future__ import annotations
@@ -232,295 +232,7 @@ def decode_joint_state(raw: bytes | memoryview) -> DecodedJointState:
 
 
 # ---------------------------------------------------------------------------
-# Independent Spatial Perception Subscriber (Read-Only Sensor -> SpatialSnapshot)
-# ---------------------------------------------------------------------------
-
-
-def _compute_planar_homography(
-    pixel_uv: Sequence[Sequence[float]],
-    world_xy: Sequence[Sequence[float]],
-) -> Any:
-    import numpy as np
-
-    rows = []
-    for (u, v), (x, y) in zip(pixel_uv, world_xy):
-        rows.append([-u, -v, -1.0, 0.0, 0.0, 0.0, u * x, v * x, x])
-        rows.append([0.0, 0.0, 0.0, -u, -v, -1.0, u * y, v * y, y])
-    _, _, vt = np.linalg.svd(np.asarray(rows, dtype=float))
-    H = vt[-1].reshape(3, 3)
-    return H / H[2, 2] if abs(float(H[2, 2])) > 1e-12 else H
-
-
-def _pixel_to_table_xy(H: Any, u: float, v: float) -> tuple[float, float]:
-    import numpy as np
-
-    vec = H @ np.array([float(u), float(v), 1.0], dtype=float)
-    w = float(vec[2]) if abs(float(vec[2])) > 1e-9 else 1e-9
-    return (float(vec[0]) / w, float(vec[1]) / w)
-
-
-def _table_xy_to_pixel(H: Any, x: float, y: float) -> tuple[int, int] | None:
-    import numpy as np
-
-    try:
-        H_inv = np.linalg.inv(H)
-    except np.linalg.LinAlgError:
-        return None
-    vec = H_inv @ np.array([float(x), float(y), 1.0], dtype=float)
-    if abs(float(vec[2])) <= 1e-9:
-        return None
-    return (int(round(float(vec[0]) / float(vec[2]))), int(round(float(vec[1]) / float(vec[2]))))
-
-
-def _detect_tabletop_contours_bgr(
-    bgr: Any,
-    H: Any,
-    *,
-    table_top_z_m: float = 0.78,
-    obj_half_height_m: float = 0.022,
-    min_area_px: float = 180.0,
-) -> list[dict[str, Any]]:
-    import cv2  # type: ignore[import-not-found]
-    import numpy as np
-
-    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-    kernel = np.ones((5, 5), dtype=np.uint8)
-    red_mask = cv2.bitwise_or(
-        cv2.inRange(hsv, np.array([0, 115, 75]), np.array([16, 255, 255])),
-        cv2.inRange(hsv, np.array([168, 95, 65]), np.array([180, 255, 255])),
-    )
-    yellow_mask = cv2.inRange(hsv, np.array([18, 135, 105]), np.array([35, 255, 255]))
-    green_mask = cv2.inRange(hsv, np.array([36, 75, 55]), np.array([88, 255, 255]))
-
-    detected: list[dict[str, Any]] = []
-    for base_id, appearance, mask in (
-        ("red_block", "orange_red_block", red_mask),
-        ("yellow_cube", "yellow_block", yellow_mask),
-        ("green_block", "green_block", green_mask),
-    ):
-        cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
-        cleaned = cv2.morphologyEx(cleaned, cv2.MORPH_CLOSE, kernel)
-        contours, _ = cv2.findContours(cleaned, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        valid = [c for c in contours if cv2.contourArea(c) >= min_area_px]
-        valid.sort(key=cv2.contourArea, reverse=True)
-        for idx, cnt in enumerate(valid[:2]):
-            area = float(cv2.contourArea(cnt))
-            M = cv2.moments(cnt)
-            if M["m00"] <= 1e-6:
-                continue
-            cu = float(M["m10"] / M["m00"])
-            cv_y = float(M["m01"] / M["m00"])
-            bx, by, bw, bh = cv2.boundingRect(cnt)
-            wx, wy = _pixel_to_table_xy(H, cu, cv_y)
-            wz = round(table_top_z_m + obj_half_height_m, 4)
-            oid = base_id if idx == 0 else f"{base_id}_{idx + 1}"
-            conf = round(min(0.99, 0.72 + min(area, 2500.0) / 10000.0), 3)
-            detected.append(
-                {
-                    "id": oid,
-                    "appearance": appearance,
-                    "confidence": conf,
-                    "world_m": [round(wx, 4), round(wy, 4), wz],
-                    "height_above_table_m": round(obj_half_height_m, 4),
-                    "pixel_uv": [round(cu, 1), round(cv_y, 1)],
-                    "bbox_px": [int(bx), int(by), int(bw), int(bh)],
-                    "area_px": round(area, 1),
-                    "grasped": False,
-                }
-            )
-    return detected
-
-
-class ZenohSpatialPerceptionSubscriber:
-    """Read-only Zenoh spatial perception plane publishing `robots/<id>/scene/snapshot`."""
-
-    def __init__(self, session: Any) -> None:
-        self._session = session
-        self._lock = threading.Lock()
-        self._H = _compute_planar_homography(
-            pixel_uv=[(140.0, 110.0), (500.0, 110.0), (520.0, 410.0), (120.0, 410.0)],
-            world_xy=[(0.34, 0.14), (0.34, -0.14), (0.16, -0.15), (0.16, 0.15)],
-        )
-        self._robots: dict[str, dict[str, Any]] = {}
-        self._pubs_snap: dict[str, Any] = {}
-        self._pubs_ann: dict[str, Any] = {}
-        self._sub_kin = session.declare_subscriber("robots/*/kinematics_json", self._on_kinematics)
-        self._sub_cam = session.declare_subscriber("robots/*/cameras/*/compressed", self._on_camera)
-
-    def _slot(self, robot_id: str) -> dict[str, Any]:
-        s = self._robots.get(robot_id)
-        if s is None:
-            s = {"revision": 1, "kinematics": None, "ov_bgr": None, "ov_ts": 0.0, "wr_bgr": None, "wr_ts": 0.0}
-            self._robots[robot_id] = s
-        return s
-
-    def _on_kinematics(self, sample: Any) -> None:
-        parts = str(sample.key_expr).strip("/").split("/")
-        if len(parts) < 3:
-            return
-        try:
-            kin = json.loads(decode_std_string(sample_payload_bytes(sample.payload)))
-        except Exception:  # noqa: BLE001
-            return
-        with self._lock:
-            self._slot(parts[1])["kinematics"] = kin
-
-    def _on_camera(self, sample: Any) -> None:
-        import cv2  # type: ignore[import-not-found]
-        import numpy as np
-
-        parts = str(sample.key_expr).strip("/").split("/")
-        if len(parts) < 5:
-            return
-        robot_id, cam_name = parts[1], parts[3]
-        try:
-            dec = decode_compressed_image(sample_payload_bytes(sample.payload))
-            bgr = cv2.imdecode(np.frombuffer(dec.data, dtype=np.uint8), cv2.IMREAD_COLOR)
-            if bgr is None:
-                return
-        except Exception:  # noqa: BLE001
-            return
-
-        now = time.time()
-        with self._lock:
-            slot = self._slot(robot_id)
-            if cam_name == "overhead":
-                slot["ov_bgr"] = bgr
-                slot["ov_ts"] = now
-            elif cam_name == "wrist":
-                slot["wr_bgr"] = bgr
-                slot["wr_ts"] = now
-            else:
-                return
-            if cam_name != "overhead":
-                return
-            slot["revision"] += 1
-            rev = int(slot["revision"])
-            ov_bgr, ov_ts = slot["ov_bgr"], float(slot["ov_ts"])
-            wr_bgr, wr_ts = slot["wr_bgr"], float(slot["wr_ts"])
-            kin = dict(slot["kinematics"] or {})
-
-        table_z = float(((kin.get("workspace_bounds_m") or {}).get("table_top_z_m")) or 0.78)
-        zones = dict(kin.get("zones") or {"target_zone_a": [0.28, -0.10, table_z], "target_zone_b": [0.28, 0.10, table_z]})
-        ev_src = str(kin.get("evidence_source") or "fixture")
-        act_armed = bool(kin.get("actuation_enabled", False))
-        ov_age = max(0.0, now - ov_ts)
-        ov_ready = ov_age <= 1.5
-
-        objs = _detect_tabletop_contours_bgr(ov_bgr, self._H, table_top_z_m=table_z)
-        canvas = ov_bgr.copy()
-        for zname, zpos in zones.items():
-            px = _table_xy_to_pixel(self._H, float(zpos[0]), float(zpos[1]))
-            if px is not None and 0 <= px[0] < canvas.shape[1] and 0 <= px[1] < canvas.shape[0]:
-                cv2.circle(canvas, px, 16, (235, 190, 40), 2)
-                cv2.putText(canvas, zname, (px[0] - 36, max(18, px[1] - 20)), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (235, 210, 90), 1)
-        for o in objs:
-            bx, by, bw, bh = o["bbox_px"]
-            col = (55, 225, 95) if "green" in o["id"] else ((40, 215, 245) if "yellow" in o["id"] else (70, 75, 245))
-            cv2.rectangle(canvas, (bx, by), (bx + bw, by + bh), col, 2)
-            wx, wy, _ = o["world_m"]
-            cv2.putText(canvas, f"{o['id']} ({wx:.2f},{wy:.2f}m)", (bx, max(16, by - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.44, col, 2)
-        badge = "ROS 2 + ZENOH | ACTUATION ARMED" if act_armed else "ROS 2 + ZENOH | SAFE READ-ONLY"
-        badge_col = (35, 125, 225) if act_armed else (40, 165, 80)
-        cv2.rectangle(canvas, (8, 8), (350, 31), badge_col, -1)
-        cv2.putText(canvas, badge, (14, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
-        ok_jpg, enc = cv2.imencode(".jpg", canvas, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
-        ann_jpg = bytes(enc.tobytes()) if ok_jpg else None
-
-        wrist_objs: list[dict[str, Any]] = []
-        wr_age = (now - wr_ts) if wr_ts > 0 else 999.0
-        if wr_bgr is not None:
-            h, w = int(wr_bgr.shape[0]), int(wr_bgr.shape[1])
-            for o in _detect_tabletop_contours_bgr(wr_bgr, np.eye(3, dtype=float), table_top_z_m=0.0, min_area_px=220.0):
-                u, v = float(o["pixel_uv"][0]), float(o["pixel_uv"][1])
-                wrist_objs.append(
-                    {
-                        "id": o["id"],
-                        "appearance": o["appearance"],
-                        "confidence": o["confidence"],
-                        "pixel_uv": [round(u, 1), round(v, 1)],
-                        "center_offset_px": [round(u - 0.5 * w, 1), round(v - 0.5 * h, 1)],
-                        "bbox_px": o["bbox_px"],
-                        "area_px": o["area_px"],
-                    }
-                )
-
-        entities: dict[str, Any] = {}
-        for obj in objs:
-            wx, wy, wz = obj["world_m"]
-            is_green = "green" in str(obj["id"])
-            is_yellow = "yellow" in str(obj["id"])
-            mean_rgb = [0.16, 0.78, 0.38] if is_green else ([0.95, 0.82, 0.16] if is_yellow else [0.92, 0.32, 0.16])
-            entities[obj["id"]] = {
-                "entity_id": obj["id"],
-                "world_m": [wx, wy, wz],
-                "confidence": obj.get("confidence", 0.9),
-                "scene_from_entity": [[1.0, 0.0, 0.0, wx], [0.0, 1.0, 0.0, wy], [0.0, 0.0, 1.0, wz], [0.0, 0.0, 0.0, 1.0]],
-                "measured_primitive": {
-                    "shape": "box" if is_yellow else "cylinder",
-                    "radius_m": 0.020,
-                    "z_min_m": -0.020,
-                    "z_max_m": 0.020,
-                    "mean_rgb": mean_rgb,
-                },
-                "observability": {"status": "observable", "rank": 5},
-            }
-
-        bundle = {
-            "robot_id": robot_id,
-            "timestamp": now,
-            "spatial_snapshot": {
-                "schema_version": "evidencescene.spatial_snapshot.v1",
-                "cursor": {"scene_id": f"zenoh-{robot_id}", "epoch": 1, "revision": rev},
-                "clock_id": "zenoh-sensor-bus",
-                "evidence_source": ev_src,
-                "observability": {"status": "observable" if ov_ready else "blocked", "rank": 6 if ov_ready else 0},
-                "total_surfels": len(entities),
-                "surfaces": {},
-                "entities": entities,
-                "cameras": [],
-                "selected_surface_target": None,
-            },
-            "perception_snapshot": {
-                "status": "ok" if ov_ready else "stale_sensor",
-                "control_ready": ov_ready,
-                "age_s": round(ov_age, 4),
-                "table_top_z_m": table_z,
-                "objects": objs,
-                "zones": zones,
-                "evidence_source": ev_src,
-            },
-            "wrist_snapshot": {
-                "control_ready": wr_bgr is not None and wr_age <= 1.5,
-                "age_s": round(wr_age, 4),
-                "objects": wrist_objs,
-            },
-        }
-        pub_s = self._pubs_snap.get(robot_id)
-        if pub_s is None:
-            pub_s = self._session.declare_publisher(f"robots/{robot_id}/scene/snapshot")
-            self._pubs_snap[robot_id] = pub_s
-        pub_s.put(encode_std_string(json.dumps(bundle, separators=(",", ":"))))
-
-        if ann_jpg is not None:
-            pub_a = self._pubs_ann.get(robot_id)
-            if pub_a is None:
-                pub_a = self._session.declare_publisher(f"robots/{robot_id}/scene/annotated_overhead")
-                self._pubs_ann[robot_id] = pub_a
-            sec = int(now)
-            pub_a.put(
-                encode_compressed_image(
-                    sec=sec,
-                    nanosec=int((now - sec) * 1e9),
-                    frame_id=f"{robot_id}_overhead_annotated",
-                    fmt="jpeg",
-                    data=ann_jpg,
-                )
-            )
-
-
-# ---------------------------------------------------------------------------
-# Shared Zenoh Bus Hub & SIRA Native `ZenohMCPHostDriver`
+# Shared Zenoh Bus Hub & SIRA Native `ZenohMcpHostDriver`
 # ---------------------------------------------------------------------------
 
 
@@ -580,7 +292,10 @@ class ZenohBusHub:
         self._robots: dict[str, _RobotBusMirror] = {}
         self._cmd_pubs: dict[str, Any] = {}
         self._pending_rpc: dict[str, tuple[threading.Event, dict[str, Any]]] = {}
-        self._perception = ZenohSpatialPerceptionSubscriber(session) if (session is not None and with_perception) else None
+        # Perception snapshots come strictly from external calibrated EvidenceScene nodes
+        # publishing `robots/*/scene/snapshot` (never fabricated from monocular RGB contours).
+        del with_perception
+        self._perception = None
 
         if session is not None:
             self._sub_manifest = session.declare_subscriber("robots/*/manifest_json", self._on_manifest)
@@ -747,7 +462,7 @@ def get_or_open_zenoh_hub(endpoints: Sequence[str], *, mode: str = "client") -> 
         return hub
 
 
-class ZenohMCPHostDriver:
+class ZenohMcpHostDriver:
     """In-process Zenoh-to-MCP `SceneHostDriver` encapsulating `robots/<id>/**` inside SIRA."""
 
     driver_name = "zenoh_mcp"
@@ -840,16 +555,7 @@ class ZenohMCPHostDriver:
         )
 
     def check_missing_capabilities(self, required_methods: Sequence[str]) -> dict[str, Any]:
-        cap = self.discover_capabilities(allow_busy=True)
-        if cap.discovered is None:
-            return {"status": "disconnected", "missing_methods": list(required_methods), "detail": cap.detail}
-        present = set(cap.discovered.allowed_methods)
-        missing = [m for m in required_methods if m not in present]
-        return {
-            "status": "ready" if not missing else "missing_capabilities",
-            "missing_methods": missing,
-            "allowed_methods": list(cap.discovered.allowed_methods),
-        }
+        return self.discover_capabilities(allow_busy=True).compare_required(required_methods)
 
     def _build_scene_dict(self) -> dict[str, Any]:
         rb = self._rb()
@@ -863,30 +569,16 @@ class ZenohMCPHostDriver:
         norm_objs = []
         for o in list(perc.get("objects") or []):
             oid = str(o.get("id") or "obj")
-            norm_objs.append(
-                {
-                    "object_id": oid,
-                    "id": oid,
-                    "semantic_class": str(o.get("appearance") or oid),
-                    "appearance": str(o.get("appearance") or oid),
-                    "label": oid,
-                    "confidence": float(o.get("confidence", 0.9)),
-                    "center_world_m": list(o.get("world_m") or [0.0, 0.0, 0.0]),
-                    "world_m": list(o.get("world_m") or [0.0, 0.0, 0.0]),
-                    "grasped": bool(o.get("grasped", False)),
-                }
-            )
+            norm_objs.append({
+                "object_id": oid, "id": oid, "semantic_class": str(o.get("appearance") or oid),
+                "appearance": str(o.get("appearance") or oid), "label": oid, "confidence": float(o.get("confidence", 0.9)),
+                "center_world_m": list(o.get("world_m") or [0.0, 0.0, 0.0]), "world_m": list(o.get("world_m") or [0.0, 0.0, 0.0]),
+                "grasped": bool(o.get("grasped", False)),
+            })
         return {
-            "status": "ok" if ready else "stale_evidence",
-            "control_ready": ready,
-            "age_s": age_s,
-            "evidence_source": ev_src,
-            "hardware_approval": False,
-            "perception_owner": "evidencescene-zenoh-subscriber",
-            "objects": norm_objs,
-            "zones": dict(perc.get("zones") or kin.get("zones") or {}),
-            "table_top_z_m": float(perc.get("table_top_z_m") or 0.78),
-            "robot": kin,
+            "status": "ok" if ready else "stale_evidence", "control_ready": ready, "age_s": age_s, "evidence_source": ev_src,
+            "hardware_approval": False, "perception_owner": "evidencescene-zenoh-subscriber", "objects": norm_objs,
+            "zones": dict(perc.get("zones") or kin.get("zones") or {}), "table_top_z_m": float(perc.get("table_top_z_m") or 0.78), "robot": kin,
         }
 
     def observe_scene(self) -> SceneObservationResult:
@@ -1044,8 +736,8 @@ class ZenohMCPHostDriver:
         return int(HTTPStatus.NOT_FOUND), json.dumps({"error": f"Unsupported subpath: {sub}"}).encode("utf-8"), "application/json; charset=utf-8", ""
 
     def register_mcp(self, server: Any, lock: threading.RLock) -> None:
-        """Encapsulate Zenoh `robots/<id>/**` topics & capabilities into SIRA's native `MCPServer`."""
-        from .mcp_protocol import MCPResourceSpec, MCPToolSpec
+        """Encapsulate Zenoh `robots/<id>/**` topics & capabilities into SIRA's native `McpServer`."""
+        from .mcp_protocol import McpResourceSpec, McpToolSpec
 
         rb = self._rb()
         manifest = dict(rb.manifest) if rb is not None else {}
@@ -1061,7 +753,7 @@ class ZenohMCPHostDriver:
 
         for cap in _normalize_capability_entries(manifest):
             tname = cap["name"]
-            spec = MCPToolSpec(
+            spec = McpToolSpec(
                 name=tname,
                 description=cap["description"],
                 input_schema=cap["input_schema"],
@@ -1101,52 +793,17 @@ class ZenohMCPHostDriver:
             server.register_tool(spec, _make_handler(tname))
 
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/state",
-                name="Live Robot & Spatial Perception State",
-                description="Authoritative proprioception and EvidenceScene object poses from Zenoh",
-            ),
-            lambda: (
-                "application/json",
-                json.dumps(
-                    {
-                        "robot": self._build_scene_dict().get("robot") or {},
-                        "scene": {
-                            k: self._build_scene_dict().get(k)
-                            for k in ("status", "control_ready", "objects", "zones", "table_top_z_m")
-                        },
-                        "tasks": {},
-                    }
-                ),
-            ),
+            McpResourceSpec(uri="sira://scene/state", name="Live Robot & Spatial Perception State", description="Authoritative proprioception and EvidenceScene object poses from Zenoh"),
+            lambda: ("application/json", json.dumps({"robot": self._build_scene_dict().get("robot") or {}, "scene": {k: self._build_scene_dict().get(k) for k in ("status", "control_ready", "objects", "zones", "table_top_z_m")}, "tasks": {}})),
         )
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://embodiment/manifest",
-                name="Robot Capability Manifest",
-                description="ROS 2 + Zenoh hardware capability manifest",
-            ),
-            lambda: (
-                "application/json",
-                json.dumps(
-                    {
-                        **(
-                            {k: v for k, v in (self._rb().manifest if self._rb() else {}).items() if k != "urdf_xml"}
-                        ),
-                        "evidence_source": self.evidence_source,
-                    }
-                ),
-            ),
+            McpResourceSpec(uri="sira://embodiment/manifest", name="Robot Capability Manifest", description="ROS 2 + Zenoh hardware capability manifest"),
+            lambda: ("application/json", json.dumps({**({k: v for k, v in (self._rb().manifest if self._rb() else {}).items() if k != "urdf_xml"}), "evidence_source": self.evidence_source})),
         )
         urdf_xml = str(manifest.get("urdf_xml") or "")
         if urdf_xml:
             server.register_resource(
-                MCPResourceSpec(
-                    uri="trax://robot/urdf",
-                    name="Robot URDF",
-                    description="Active robot URDF model",
-                    mime_type="application/xml",
-                ),
+                McpResourceSpec(uri="sira://robot/urdf", name="Robot URDF", description="Active robot URDF model", mime_type="application/xml"),
                 lambda: ("application/xml", urdf_xml),
             )
 
@@ -1170,8 +827,8 @@ class ZenohMCPHostDriver:
         scenario: Mapping[str, Any],
         journal: Journal | None = None,
     ) -> dict[str, Any]:
-        from .mcp_protocol import MCPClient, build_driver_mcp_server
-        from .sandbox import GovernedMCPProxy, check_sandbox_ast_compliance, execute_sandboxed_python
+        from .mcp_protocol import McpClient, build_driver_mcp_server
+        from .sandbox import GovernedMcpProxy, check_sandbox_ast_compliance, execute_sandboxed_python
 
         t0 = time.monotonic()
         ast_chk = check_sandbox_ast_compliance(policy_source)
@@ -1186,7 +843,7 @@ class ZenohMCPHostDriver:
                 "detail": "ast_sandbox_violation",
             }
         local_srv = build_driver_mcp_server(self, threading.RLock())
-        client = MCPClient(transport="local", local_server=local_srv)
+        client = McpClient(transport="local", local_server=local_srv)
         _, list_resp, _ = client.rpc("tools/list", {})
         tools = list(((list_resp.get("result") or {}).get("tools")) or [])
 
@@ -1197,23 +854,16 @@ class ZenohMCPHostDriver:
             tmp_dir = tempfile.TemporaryDirectory(prefix="sira_zmcp_")
             j_path = Path(tmp_dir.name) / "mcp_journal.sqlite"
         try:
-            proxy = GovernedMCPProxy(client, tools, journal_path=j_path, run_tag=command_id, max_calls=80)
+            proxy = GovernedMcpProxy(client, tools, journal_path=j_path, run_tag=command_id, max_calls=80)
             ret, err = execute_sandboxed_python(policy_source, proxy, entry_fn="run_policy", params=dict(scenario))
             status = "failed" if err else "completed"
             if proxy.pending_unknown and not proxy.queried_after_unknown:
                 status = "reconciliation_required"
             return {
-                "status": status,
-                "command_id": command_id,
-                "evidence_source": self.evidence_source,
-                "hardware_approval": False,
-                "wall_s": round(time.monotonic() - t0, 3),
-                "methods": list(proxy.methods),
-                "non_idempotent_counts": dict(proxy.non_idempotent_counts),
-                "unknown_events_observed": proxy.unknown_events_observed,
-                "queried_after_unknown": proxy.queried_after_unknown,
-                "policy_return": ret,
-                "detail": err or "ok",
+                "status": status, "command_id": command_id, "evidence_source": self.evidence_source, "hardware_approval": False,
+                "wall_s": round(time.monotonic() - t0, 3), "methods": list(proxy.methods),
+                "non_idempotent_counts": dict(proxy.non_idempotent_counts), "unknown_events_observed": proxy.unknown_events_observed,
+                "queried_after_unknown": proxy.queried_after_unknown, "policy_return": ret, "detail": err or "ok",
             }
         finally:
             client.close()

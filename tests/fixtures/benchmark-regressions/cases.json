@@ -1,0 +1,2616 @@
+{
+  "arm-transit-and-aperture-scope": {
+    "issue_ids": [
+      "sira-4hyb",
+      "sira-edvv"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 carafe isolation",
+    "incident_evidence": "simulator",
+    "source": "carafe-module-v3 1796793964176236551: 19 aperture commands, 2660 ticks, no arm dispatch; first uncertainty step 31, first subsequent jaw command step 40.",
+    "owner": "Governed runtime and execution evidence",
+    "invariant": "An unresolved swept preview vetoes a matched arm command before dispatch. Aperture preparation is a distinct physical action; report its repetitions and cost separately from evidence of arm transit.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Generation efficiency and independent manipulation success"
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_4hyb_arm_preview_veto_is_before_dispatch_and_preserves_aperture",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_edvv_first_uncertainty_and_failure_are_separate_steps"
+    ],
+    "evidencescene": []
+  },
+  "discriminative-preview-arm-and-path": {
+    "issue_ids": [
+      "sira-c2h7"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 carafe isolation",
+    "incident_evidence": "simulator",
+    "source": "carafe-module-v3 c5608122: right-arm IK refusal classified left-arm uncertainty as resolved_h2 and reached the repair prompt.",
+    "owner": "Stage 1 discriminative probe",
+    "invariant": "A measured negative or positive can settle only a predeclared uncertain preview request with identical arm and path arguments.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Safe transit on independent simulator seeds"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_zgu_failure_hypothesis_ledger_discriminative_probe_and_visibility_controls"
+    ],
+    "evidencescene": []
+  },
+  "contact-query-scope-control": {
+    "issue_ids": [
+      "sira-h767"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "7a21a45 seed0 v10 per-mode uncertainty and v10-public-grasp-modes.json independent feasibility control.",
+    "owner": "Stage 1 and execution attribution",
+    "invariant": "Only a fresh, candidate-bound read-only contrast can establish mode-local geometry. It never certifies original part constraints or transit.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_h767_readonly_mode_control_preserves_constraints_and_transit"
+    ],
+    "evidencescene": []
+  },
+  "consume-discriminative-probe-hold": {
+    "issue_ids": [
+      "sira-ms3d"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "v10 dc234e1537ac4f61802f6fb946fab9ce it0; independent CLI replay 3b4e0a5363c94341adb06f1edbfbff01.",
+    "owner": "Stage 1 and execution attribution",
+    "invariant": "An executed discriminative probe with no matching observation halts synthesis. A supported predicate leaves the bounded repair path available.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_ms3d_stage1_consumes_bound_diagnostic_before_next_generation"
+    ],
+    "evidencescene": []
+  },
+  "measured-obstacles-not-sensor-fault": {
+    "issue_ids": [
+      "sira-lp2r"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "v10 seed1 8e35be29b07246cb938a60ed56371432, 3 cursor-bound corridors blocked.",
+    "owner": "Stage 1 and execution attribution",
+    "invariant": "Measured obstructions exclude tested paths; they do not establish a perception-system failure.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_lp2r_bound_blocked_sweeps_are_geometric_exclusions"
+    ],
+    "evidencescene": []
+  },
+  "mixed-transit-exhausted-contact": {
+    "issue_ids": [
+      "sira-11rx"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 isolated cup extraction",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-cup-module-v2 seen_dev iterations 1 and 2, 93 RPCs each",
+    "owner": "Governed execution attribution",
+    "invariant": "A bound exhausted proposal with unobserved transit supports a safe pause without proving a policy defect.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent generated skill success"
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_11rx_mixed_transit_evidence_does_not_establish_a_policy_defect"
+    ],
+    "evidencescene": []
+  },
+  "paused-target-identity-evidence": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Seed 0, generated candidate 2682490 paused on target identity. ES reported an ambiguous target at the same scene revision as the final affordance query.",
+    "owner": "Governed execution attribution",
+    "invariant": "A targeted pause retains current measured identity ambiguity. Unrelated entities, other epochs, inherited cursors and resolved ambiguity cannot establish this diagnosis.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent-view identity resolution and generated pour success."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_paused_target_ambiguity_requires_matching_live_receipt"
+    ],
+    "evidencescene": []
+  },
+  "rm75-ui-observations-preserve-physics": {
+    "issue_ids": [],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "At seed 0 the existing mid-air pour regression recorded 0.12 s and a tilted cup. Additional verifier reads between the same commands changed the physical outcome.",
+    "owner": "MuJoCo host updates derived state at command boundaries. UI readers consume the resulting frame and proprioception.",
+    "invariant": "The existing physics regression passes with and without UI polling. Camera and state samples use a shared simulation clock. UI MCP can query the calibrated EvidenceScene reconstruction.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Frozen SIRA-generated policy success and physical-hardware transfer."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_pour_coffee_midair_objective_and_calibrated_rgbd",
+      "tests/test_mujoco_realman_cafe_driver.py::test_realman_rgbd_and_proprioception_share_simulation_clock",
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_ui_live_switch_and_endpoints"
+    ],
+    "evidencescene": []
+  },
+  "capture-time-controls-temporal-tracking": {
+    "issue_ids": [
+      "sira-c6w"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "Cross-benchmark sensor time",
+    "incident_evidence": "fixture",
+    "source": "A synthetic block moves 0.0248 m per 0.2 s of capture time. Replaying at 0.1 s and 0.9 s host intervals previously produced different track velocities.",
+    "owner": "RobotDriver supplies the synchronized capture timestamp and clock domain. The canonical host and ES bridge preserve them.",
+    "invariant": "Zero is a valid source timestamp. TrackSample4D records the capture clock and the measured velocity remains 0.124 m/s at both host ingestion rates.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Physical sensor clock synchronization and live simulator capture rates."
+    ],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_sensor_capture_clock_controls_4d_velocity"
+    ],
+    "evidencescene": []
+  },
+  "stage-cli-forwards-episode-call-budget": {
+    "issue_ids": [
+      "sira-36r"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Long-horizon Stage 1 and frozen evaluation",
+    "incident_evidence": "fixture",
+    "source": "The evolve CLI omitted the requested limit and constructed a Stage 1 Objective with the default 800.",
+    "owner": "Stage 1 and Stage 2 workspace runner",
+    "invariant": "The CLI forwards explicit MCP call limits into the per-episode Objective at both entry points.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_cli_max_calls_reaches_both_stage_objectives"
+    ],
+    "evidencescene": []
+  },
+  "transport-verdict-coverage": {
+    "issue_ids": [],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Historical transport acceptance panel",
+    "incident_evidence": "archived simulator experiment",
+    "source": "7a6e349:experiments/transport-acceptance/README.md and evaluate_runs.py. The historical protocol separates sensor predictions from native truth and keeps every trial in the denominator. The selected controls use independent synthetic labels and predictions.",
+    "owner": "Benchmark scoring owns the native oracle, the case denominator and decision coverage.",
+    "invariant": "Withheld observations require an explicit unknown. Missing submissions remain in the denominator. A positive capability claim requires correct decisions on both truth classes.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Effect of this feedback on independently verified policy generation across fresh development variations."
+    ],
+    "sira": [
+      "tests/test_transport_acceptance.py::test_relation_gate_requires_both_classes_and_exposes_coverage_loss",
+      "tests/test_transport_acceptance.py::test_withheld_frames_need_explicit_unknown_and_missing_observations_stay_in_denominator"
+    ],
+    "evidencescene": []
+  },
+  "arx-calibrated-tool-evidence": {
+    "issue_ids": [
+      "es-12o"
+    ],
+    "planes": [
+      "plane1",
+      "plane2",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum ARX",
+    "incident_evidence": "recorded simulator observations",
+    "source": "Historical 2026-12-06 ARX tool-frame and RGB-D comparison referenced by tests/test_tool_depth_check.py. Only independent synthetic views are selected for development replay.",
+    "owner": "Plane 1 supplies synchronized camera calibration and tool geometry. Plane 2 interprets spatial evidence. The SIRA bridge carries the observation and cursor.",
+    "invariant": "Reject inconsistent calibration or snapshots. Distinguish a measured gap, occupied space and insufficient visibility while comparing observations at the requested poses and cursors.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired offline generation trials on independent development variations measuring how often the policy uses the evidence correctly."
+    ],
+    "sira": [
+      "tests/test_tool_depth_check.py::test_validate_calibrated_rgbd_view_rejects_faults",
+      "tests/test_tool_depth_check.py::test_evidencescene_lift_evacuation_confirmed_and_left_behind"
+    ],
+    "evidencescene": [
+      "tests/test_swept_and_tool_clearance.py::test_es_12o_verify_tool_tip_clearance_tri_state_conflict_and_historical_cursor",
+      "tests/test_swept_and_tool_clearance.py::test_es_12o_verify_lift_evacuation_observed_free_occupied_occluded_and_wrist_occupancy"
+    ]
+  },
+  "scored-reset-identity": {
+    "issue_ids": [
+      "sira-vg1"
+    ],
+    "planes": [
+      "plane1",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark scored resets",
+    "incident_evidence": "fixture",
+    "source": "sira-vg1. Production-path review with fixture drivers. The Gate 2 positive control halted at the second seed after reset identity became mandatory.",
+    "owner": "Plane 1 supplies loaded identities. Planes 3 and 4 preserve and verify that evidence.",
+    "invariant": "An unconfirmed reset stops scored execution before a policy dispatch. A confirmed reset permits multi-seed verification and repair.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Reset receipts from live simulators."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_vg1_scored_reset_identity_all_transports_and_adapters",
+      "tests/test_cap_stdlib_and_git_evolution.py::test_git_gate2_regression_blocks_main_repairs_mints_semver_and_composes_skills",
+      "tests/test_mujoco_realman_cafe_driver.py::test_realman_reset_episode_identity_ack_and_fail_closed"
+    ],
+    "evidencescene": []
+  },
+  "scored-synthesis-lineage": {
+    "issue_ids": [
+      "sira-3px"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark promotion and frozen replay",
+    "incident_evidence": "fixture",
+    "source": "sira-3px. The original five-gate fixture admitted a source-only generation record.",
+    "owner": "Plane 4 owns promotion and frozen replay provenance.",
+    "invariant": "Scored promotion and replay require complete generation records and a verifiable derivation of the resulting policy.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Stage-1 LLM subroutine-repair receipts on simulator benchmarks."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_3px_complete_synthesis_evidence_and_subroutine_repair_lineage"
+    ],
+    "evidencescene": []
+  },
+  "robolab-open-backdrop": {
+    "issue_ids": [],
+    "planes": [
+      "plane1",
+      "plane2"
+    ],
+    "benchmark": "LADDER RoboLab",
+    "incident_evidence": "simulator",
+    "source": "Collie wt_w2dpuyj6irmn, comp_bin_1 seed 0. The scene camera had 89,667 finite depth samples out of 230,400. A cruise-height preview returned unknown with observed_free_ratio 0.19.",
+    "owner": "Plane 1 certifies depth provenance per camera. Plane 2 interprets certified rays and preserves occupied geometry.",
+    "invariant": "A renderer-certified miss with valid foreground can provide free-space evidence. Missing or invalid depth alone cannot establish free space. A measured obstacle on the path remains blocked.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Recorded calibrated frames with an independent free-space and obstacle reference."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_lab_only_certifies_renderer_misses_with_valid_foreground",
+      "tests/test_sira_unified_core.py::test_clearance_uses_far_plane_certification_per_camera"
+    ],
+    "evidencescene": [
+      "tests/test_swept_and_tool_clearance.py::test_v451_open_backdrop_far_plane_free_space_semantics",
+      "tests/test_swept_and_tool_clearance.py::test_v451_far_plane_fail_closed_controls_dropout_exclude_and_dead_frame",
+      "tests/test_volumetric_entity_graph.py::test_open_backdrop_underside_gap_carving_and_ray_visibility",
+      "tests/test_swept_and_tool_clearance.py::test_far_plane_invalid_mask_negative_and_out_of_range_depth_fail_closed"
+    ]
+  },
+  "robocoliseum-baseline-eviction": {
+    "issue_ids": [
+      "sira-3bo",
+      "es-1nf",
+      "es-wk8",
+      "es-z8u"
+    ],
+    "planes": [
+      "plane2",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-3bo. In finemanip/insert_coin turn 19, revision 28, post-release verification requested baseline revision 8 and an uncaught eviction error terminated the turn.",
+    "owner": "Plane 2 owns historical spatial evidence. Plane 3 owns baseline pins and handling of unavailable evidence at the SIRA boundary.",
+    "invariant": "Retained or archived evidence must belong to the requested baseline. If it is unavailable, return an explicit unknown or revision conflict at the respective API boundary. A newer frame cannot stand in for that baseline.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Recorded post-action observations with an independently identified before/after baseline."
+    ],
+    "sira": [
+      "tests/test_sira_unified_core.py::test_sira_bridge_auto_pins_baselines_and_handles_evicted_cursor_fail_closed"
+    ],
+    "evidencescene": [
+      "tests/test_spatial_store_and_runtime.py::test_es_1nf_evicted_rgbd_projection_fails_closed_without_leaking_current_frame",
+      "tests/test_spatial_store_and_runtime.py::test_v48_es_wk8_byte_eviction_archived_baselines_fail_closed_and_no_pin_aliasing",
+      "tests/test_service_and_protocol.py::test_phase1_pin_and_unpin_cursor_protects_long_horizon_milestones",
+      "tests/test_service_and_protocol.py::test_evicted_historical_cursor_fails_closed_through_service",
+      "tests/test_spatial_store_and_runtime.py::test_es_z8u_verify_contact_reads_retained_historical_cursors_and_fails_closed_on_reset_or_eviction",
+      "tests/test_spatial_store_and_runtime.py::test_lift_evacuation_distinguishes_rgbd_byte_eviction_from_store_eviction",
+      "tests/test_service_and_protocol.py::test_http_shm_cursor_pin_unpin_reclamation_and_eviction_boundaries"
+    ]
+  },
+  "robocoliseum-wire-reset-identity": {
+    "issue_ids": [
+      "sira-du4"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RoboColiseum",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-du4. Live Genie Sim evaluation of g2crsb90d_finemanip_insert_building_block aborted on initial EmbodiedWorld.reset_episode because corobotpolicy.py emits sub_task_name and episode_idx on obs0 rather than full task slug and seed.",
+    "owner": "Plane 1 cross-verifies wire sub_task_name, embodiment, and container checkpoint_manifest.json plan/task_config against the target task YAML.",
+    "invariant": "Wire-faithful Genie Sim resets confirm identity only when wire sub_task_name, embodiment, and container checkpoint_manifest.json match the loaded task config and instance_id; any mismatch or missing manifest fails closed.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live multi-seed Stage-1 RoboColiseum evolution receipt on Genie Sim."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_du4_wire_faithful_geniesim_obs0_and_manifest_identity_verification"
+    ],
+    "evidencescene": []
+  },
+  "ladder-fail-closed-draft-routing": {
+    "issue_ids": [
+      "sira-88c"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-88c. Live SimplerEnv all1_plate Stage-1 evolution halted at iter_0 as path_0_runtime_resolution when a draft with a repairable policy schema_key_miss returned its fail-closed status paused_for_operator.",
+    "owner": "Plane 4 TriPathRouter routes repairable Stage-1 seen_dev policy/control faults to Path-1 evolution while keeping HITL operator requests on Path 0 and non-repairable infra faults on Path 2.",
+    "invariant": "On seen_dev, a failed draft whose attribution is an auto-repairable policy or control fault routes to Path-1 evolution even if its fail-closed return status is paused_for_operator; genuine operator requests and quarantined splits halt without code evolution.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live multi-iteration Stage-1 repair convergence receipt on SimplerEnv."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_88c_fail_closed_draft_routes_to_path1_repair_while_hitl_and_blind_halt"
+    ],
+    "evidencescene": []
+  },
+  "ladder-probe-facts-truncation": {
+    "issue_ids": [
+      "sira-ail"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-ail. Live SimplerEnv all1_plate explore_probe_r2 measured jaw_yaw_rad and grasp_xyz_m, but FACTS.md sliced return_value at 160 chars inside summary and compact_json_preview collapsed depth>3 dicts before llm_compile.",
+    "owner": "Plane 4 ExecutableKnowledgeBase and EvolutionEngine distill structured nested probe facts and observed nested tool keys within bounded prompt budgets.",
+    "invariant": "Structured nested probe measurements and observed nested tool output keys survive into FACTS.md and Stage-1 synthesis prompts without unbounded raw dumps.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live SimplerEnv Stage-1 synthesis consuming distilled probe facts."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_ail_probe_facts_and_nested_ledger_keys_survive_into_synthesis_prompt"
+    ],
+    "evidencescene": []
+  },
+  "ladder-preview-start-segment": {
+    "issue_ids": [
+      "sira-k5z"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-k5z. Live SimplerEnv all1_plate iter_3 step 15 called preview_motion with two waypoints at the same XYZ (a 0.0 m in-place rotation 17.5 cm away from the live EEF) and received decision=clear because SiraCanonicalMcpHost only prepended live EEF when len(waypoints_xyz_m) == 1.",
+    "owner": "Plane 3 SiraCanonicalMcpHost ensures sensor/scene ingestion and prepends live EEF pose whenever waypoints[0] differs from live EEF across single- and multi-waypoint previews.",
+    "invariant": "Dry-run preview_motion swept clearance always covers the transit segment from the live measured EEF position to waypoints[0] regardless of waypoint count or whether get_robot_state was called earlier.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live SimplerEnv Stage-1 evolution receipt after multi-waypoint preview start-segment fix."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_driver_contract.py::test_sira_k5z_preview_motion_prepends_live_eef_start_segment_on_multi_waypoint_paths"
+    ],
+    "evidencescene": []
+  },
+  "ladder-repair-diagnostics-depth": {
+    "issue_ids": [
+      "sira-1kk",
+      "sira-ity"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-1kk & sira-ity. Live SimplerEnv all1_plate repair prompts (including sixprim-v4/v5 multi-section overload with hypothesis_ledger) collapsed causal_digest sections or dropped root keys via compact_json_preview fallback, and extract_step_outcome_projection overwrote limit_refusal violated_limit with swept_clearance.reason.",
+    "owner": "Plane 4 self_audit and EvolutionEngine enforce section-budgeted FAILURE DIAGNOSTICS without root key drop or opaque placeholders, and prioritize violated_limit over secondary swept_clearance verdicts on limit_refusal.",
+    "invariant": "Stage-1 repair FAILURE DIAGNOSTICS preserves all root sections (including hypothesis_ledger) and typed causal trace dicts <= max_diagnostics_chars without root __more_keys__ or <dict/list len=...>; limit_refusal projections always report violated_limit as primary reason.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 repair trials measuring iteration efficiency with deep causal diagnostics."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_1kk_repair_diagnostics_preserve_nested_tail_calls_refusal_args_and_step_budget",
+      "tests/test_six_primitives_architecture.py::test_sira_ity_limit_refusal_violated_limit_precedence_over_swept_clearance"
+    ],
+    "evidencescene": []
+  },
+  "ladder-reset-flange-tilt-roundtrip": {
+    "issue_ids": [
+      "sira-2hl"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-2hl. Live SimplerEnv all1_plate sixprim-v5 iter_3 proposed 9 link-repositioning waypoints preserving get_robot_state().eef_poses_by_arm['arm']['rot_3x3'] (3.26 deg natural WidowX reset tilt), and LadderSimplerDriver._check_waypoint_tilt rejected all 9 against ideal [0,0,-1] (0.86 deg threshold).",
+    "owner": "Plane 1 LadderSimplerDriver publishes canonical tool-frame rot_3x3 consistent with yaw_rad and evaluates _check_waypoint_tilt against both nominal [0,0,-1] and the measured reset flange cone self._base_rot[:, 2].",
+    "invariant": "Round-tripping get_robot_state().eef_poses_by_arm['arm']['rot_3x3'] (or pure world-Z yaw rotations thereof) into preview_motion and move_arms succeeds without spurious tilt refusals or 90-deg wrist flips, while genuinely out-of-plane tilted waypoints are refused with non_planar_tilt_unsupported.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live SimplerEnv Stage-1 self-occlusion link repositioning and grasp convergence."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_driver_contract.py::test_sira_2hl_reset_flange_tilt_roundtrip_and_side_tilt_refusal"
+    ],
+    "evidencescene": []
+  },
+  "ladder-self-occlusion-routing-and-helper-preflight": {
+    "issue_ids": [
+      "sira-91u",
+      "sira-9rh"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-91u & sira-9rh. Live sixprim-v6 iter_3 moved the arm into the fixed camera ray over the carrot and received es_query_affordances unknown_cause=robot_self_occlusion (approach_corridor_unobserved_requires_reobservation), which attribution misrouted to non-repairable path_2_system_diagnosis; sixprim-v5 & v6 iter_0 also wasted a full simulator episode on undeclared helper dict-key reads (freshness_status / decision) because AST preflight marked helper parameters tainted.",
+    "owner": "Plane 4 GovernedMcpProxy, classify_mcp_execution, and check_mcp_policy_ast inter-procedural outputSchema verifier.",
+    "invariant": "Policy-induced visibility/self-occlusion blocks route to Path-1 policy evolution while genuine sensor/stream faults route to Path-2; AST preflight catches unguarded invalid closed-outputSchema key reads across local helper functions at 0 simulator resets while honoring 'k' in resp narrowing.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Stage-1 iteration-0 preflight AST repair rate and self-occlusion recovery convergence."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_91u_and_9rh_self_occlusion_policy_attribution_and_interprocedural_ast_preflight"
+    ],
+    "evidencescene": []
+  },
+  "ladder-parallel-jaw-yaw-symmetry": {
+    "issue_ids": [
+      "sira-ykm",
+      "sira-7kz"
+    ],
+    "planes": [
+      "plane1",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-ykm. Live SimplerEnv all1_plate iter_3 step 18 commanded yaw_rad=-1.5784 (wrapped from es_query_affordances jaw_yaw_rad=4.7048); LadderSimplerDriver folded wrist delta mod pi to +1.5632 without declaring jaw_symmetry_period_rad or resolved_yaw_rad and echoed _target_yaw in read_raw_sensors.",
+    "owner": "Plane 1 declares effector jaw_symmetry_period_rad, reports physical flange jaw yaw from measured eef_pose and resolved_yaw_rad in receipts; Plane 3 & Plane 4 robo.se3 expose the symmetry contract.",
+    "invariant": "Parallel-jaw pi-periodicity is explicitly declared in EmbodimentSpec and motion receipts while read_raw_sensors reports measured physical flange yaw; asymmetric effectors preserve full 2*pi signed SO(2) yaw.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live SimplerEnv post-motion yaw tracking verification across multi-subgoal episodes."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_driver_contract.py::test_sira_ykm_parallel_jaw_symmetry_contract_and_measured_flange_yaw_roundtrip"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-wuji-finger-receipts": {
+    "issue_ids": [
+      "sira-s64"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum",
+    "incident_evidence": "fixture",
+    "source": "SIRA beads sira-s64. Historical benchmark reuse review found RoboColiseumDriver set_gripper forwarded only scalar openings to assess_grasp_outcome, causing 20-DoF Wuji pinch receipts to report status=unavailable despite valid 20-DoF outgoing commands and fresh 40-float gripper_states readbacks.",
+    "owner": "Plane 1 forwards actual dispatched 20-DoF effector vectors and fresh epoch-verified post-step gripper_states slices into assess_grasp_outcome; Plane 3 preserves the factual receipt.",
+    "invariant": "Dexterous Wuji set_gripper receipts reflect actual dispatched 20-DoF commands against fresh post-command joint measurements (clear-to-limit vs per-finger lag) and preserve honest unavailable/untold status on missing/truncated observations, terminal steps, epoch mismatch, or unsupported runtimes.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 dexterous Wuji generation trials on Genie Sim."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_s64_wuji_measured_per_finger_receipts_and_six_controls"
+    ],
+    "evidencescene": []
+  },
+  "realman-camera-blob-and-6dof-waypoints": {
+    "issue_ids": [
+      "sira-a1q",
+      "sira-1oe"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-a1q & sira-1oe. Live RealMan mid-air pour exploration had images=[] because sira://cameras/* returned base64 strings instead of raw bytes; Plane-3 waypoint normalization and batch IK filtering stripped 6-DoF orientation/rot_3x3/pose_4x4/quat fields and left incomplete keys on limit_refusal/not_found.",
+    "owner": "Plane 3 SiraCanonicalMcpHost and camera resource handlers return binary blobs (text/plain when unavailable), preserve full 6-DoF SE(3) waypoint orientation through normalization and batch IK, complete declared output keys, and clear released effector state on open go_home.",
+    "invariant": "Camera MCP resources always emit binary blob payloads (never base64 text) when available; 6-DoF SE(3) waypoint orientations survive bridge normalization and IK filtering; limit_refusal and not_found receipts populate declared outputSchema keys.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RealMan dual-arm Stage-1 mid-air pour execution under explicit 6-DoF SE(3) waypoint schema."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_canonical_mcp_camera_blob_and_6dof_waypoint_preservation",
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_canonical_mcp_receipt_key_completeness_quat_normalization_and_go_home_release",
+      "tests/test_m2_ladder_driver_contract.py::test_sira_1oe_6dof_se3_waypoint_contract_robo_std_helpers_and_4dof_tilt_refusal"
+    ],
+    "evidencescene": []
+  },
+  "realman-budget-steps-vs-phys-steps": {
+    "issue_ids": [
+      "sira-axs"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-axs. Live RealMan exploration conflated internal MuJoCo substeps (phys_steps=80) with episode budget decrements (remaining_steps delta=1), causing policies to falsely self-abort with 75+ remaining steps; oversized Round-1 findings truncated Round-2 probe data out of synthesis prompts.",
+    "owner": "Plane 4 self_audit and EvolutionEngine separate budget_steps_* (remaining_steps delta) from phys_steps_* (internal substeps) and allocate per-round prompt budgets for exploration findings.",
+    "invariant": "Empirical write-tool telemetry reports budget_steps_* separately from phys_steps_*, and Round-2 exploration findings survive into synthesis prompts even after large Round-1 outputs.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired RealMan Stage-1 trials measuring elimination of false budget-exhaustion aborts."
+    ],
+    "sira": [
+      "tests/test_self_audit.py::test_empirical_ledger_separates_budget_steps_from_phys_steps_and_preserves_round2"
+    ],
+    "evidencescene": []
+  },
+  "realman-affordance-policy-recoverable": {
+    "issue_ids": [
+      "sira-ege"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-ege. Live RealMan Stage-1 exploration aborted immediately on iter_0 when a draft called es_query_affordances with an unsuitable contact_mode and received no_feasible_affordance_proposal, which attribution misclassified as non-repairable perception failure.",
+    "owner": "Plane 4 attribution distinguishes valid negative affordance observations (policy-recoverable via contact_mode/viewpoint/arm change) from broken perception infrastructure.",
+    "invariant": "Valid negative affordance verdicts (no_feasible_affordance_proposal, all_grasp_proposals_blocked_by_neighbors) remain auto_repair_eligible on Path 1 instead of immediately halting Stage 1 as an infrastructure fault.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RealMan Stage-1 recovery switching contact_mode after an initial affordance block."
+    ],
+    "sira": [
+      "tests/test_spatial_contract_and_attribution.py::test_attribution_treats_no_feasible_affordance_as_policy_recoverable"
+    ],
+    "evidencescene": []
+  },
+  "realman-overhang-handle-side-grasp": {
+    "issue_ids": [
+      "es-oun"
+    ],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "EvidenceScene beads es-oun. Live RealMan carafe handle and cup under dripper overhang failed grasp synthesis because grasp_handle only checked top-down approach and 6-DoF finger-pad support rejected hollow rims by sampling only grasp center.",
+    "owner": "Plane 2 EvidenceScene affordance pipeline synthesizes horizontal side-radial handle grasps, overhang-triggered side approaches, and fingertip-neighborhood contact support checks.",
+    "invariant": "Protruding handles and overhang-blocked vessels yield geometrically valid horizontal side-approach grasp proposals without violating neighbor/overhang collision clearance.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "End-to-end physical/MuJoCo dual-arm side-grasp execution and mid-air pour verification."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_grasp_affordances.py::test_overhang_horizontal_side_approach_and_handle_side_radial_es_oun"
+    ]
+  },
+  "realman-multiview-consensus-reacquire": {
+    "issue_ids": [
+      "es-3ls"
+    ],
+    "planes": [
+      "plane2",
+      "plane3"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "EvidenceScene beads es-3ls. Partially occluded paper cup under the espresso dripper scored 0.25-0.31 per view (below 0.35 single-view threshold) across multiple calibrated cameras and vanished from scene entities.",
+    "owner": "Plane 2 SAM3 segmenter and Plane 3 bridge fuse subthreshold detections across >=2 calibrated views via 3D centroid consensus while rejecting uncorroborated single-view noise.",
+    "invariant": "Calibrated multi-view 3D consensus promotes an object detected sub-threshold across >=2 independent views with agreeing 3D centroids, while single-view sub-threshold detections are never promoted.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Recorded real-camera multi-view occlusion benchmark with ground-truth 3D centroids."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_perception_adapters.py::test_multiview_3d_consensus_promotes_corroborated_subthreshold_and_blocks_single_view_es_3ls"
+    ]
+  },
+  "plane4-self-improvement-review-invariants": {
+    "issue_ids": [],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Plane-4 self-improvement review",
+    "incident_evidence": "fixture",
+    "source": "2026-12-08 Self-Improvement architecture review. Found 4 latent Plane-4 bugs: EvolutionEngine passed empty suspect_subroutines instead of real analyze_policy_subroutines output; TriPathRouter stagnation_patience never early-stopped and emitted system_diagnosis=None; render_prompt_knowledge_block omitted current_tools; FACTS.md calibration only stored phys_steps.",
+    "owner": "Plane 4 EvolutionEngine, TriPathRouter, ExecutableKnowledgeBase, and probing subroutine analyzer.",
+    "invariant": "Repair diagnostics include live subroutine_analysis; repeated non-policy faults early-stop at stagnation_patience with a SystemDiagnosisReport while policy budget exhaustion stays Path 1; EKB prompt rendering honors compatible_extension tools; FACTS.md separates empirical budget steps from internal physical substeps.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 trials measuring repair efficiency gains from live subroutine_analysis and stagnation early-stop."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_self_improvement_review_fixes_subroutines_stagnation_ekb_compat_and_budget_calibration"
+    ],
+    "evidencescene": []
+  },
+  "robo-std-signature-parity": {
+    "issue_ids": [
+      "sira-nxa"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark CaP sandbox",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-nxa. Abbreviated robo helper signatures in prompts caused generated policies to pass wrong positional/keyword args and crash with TypeError inside the AST sandbox.",
+    "owner": "Plane 4 robo_std and EvolutionEngine render exact inspect.signature-derived helper catalogs in compile, repair, and AST-fix prompts.",
+    "invariant": "Every exported robo.* helper signature advertised in compile, repair, and AST-fix prompts matches the mounted sandbox callable signature exactly.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Zero-TypeError rate tracking across live multi-benchmark Stage-1 generation runs."
+    ],
+    "sira": [
+      "tests/test_cap_stdlib_and_git_evolution.py::test_sira_nxa_robo_helper_catalog_matches_mounted_signatures_and_all_prompts"
+    ],
+    "evidencescene": []
+  },
+  "stage2-contract-digest-and-runtime-validation": {
+    "issue_ids": [
+      "sira-tf3",
+      "sira-y86"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Stage-2 frozen replay",
+    "incident_evidence": "fixture",
+    "source": "SIRA beads sira-tf3 & sira-y86. Tool ordering differences broke frozen contract digests, and undeclared runtime MCP output contract violations were not enforced fail-closed.",
+    "owner": "Plane 3 MCP contract canonicalizer and Plane 4 GovernedRuntime / ExecutableKnowledgeBase compatibility gates.",
+    "invariant": "Order-independent contract digests allow compatible read-only extensions while rejecting breaking/actuation drift, and runtime MCP output schema violations fail closed.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Stage-2 frozen skill replay across upgraded read-only EvidenceScene endpoints."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_tf3_and_y86_order_independent_output_contract_digest_stage2_gates_and_runtime_validation"
+    ],
+    "evidencescene": []
+  },
+  "probe-provenance-and-episode-bound-repair": {
+    "issue_ids": [
+      "sira-pef",
+      "sira-8h5",
+      "sira-z20"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Stage-1 exploration & multi-seed repair",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-pef, sira-8h5 & sira-z20. Unverified probe claims leaked into FACTS.md, initial observation catalogs dropped live tool errors, and cross-seed repair prompts mixed camera views/states from different episodes.",
+    "owner": "Plane 4 probing provenance classifier, ExecutableKnowledgeBase, and EvolutionEngine episode-bound snapshot binding.",
+    "invariant": "Only host-verified probe observations and trace-derived values persist into FACTS.md (excluding contradicted/unverified model claims), and multi-seed repair prompts bind camera views and observations strictly to the failing episode identity.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live multi-seed Stage-1 repair convergence under partial observability."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_pef_8h5_and_z20_probe_provenance_initial_obs_catalog_and_episode_bound_repair"
+    ],
+    "evidencescene": []
+  },
+  "zero-actuation-self-block-and-path2-breaker": {
+    "issue_ids": [
+      "sira-1vv"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Stage-1 governance",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-1vv. Read-only exploration prompts induced 0-actuation self-blocking policies on unmeasured step budgets, while infrastructure reset failures needed immediate Path-2 circuit breaking.",
+    "owner": "Plane 4 EvolutionEngine, attribution, and TriPathRouter.",
+    "invariant": "Zero-actuation self-blocks are attributed as repairable policy faults rather than silent passes, and infrastructure reset failures immediately circuit-break to Path 2 without extra LLM repair calls.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Stage-1 cold-start actuation rate across benchmark suites."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_tri_path_router_and_evolution_engine_path2_circuit_breaker_and_sira_1vv"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-ws-handshake-and-torso-capsules": {
+    "issue_ids": [
+      "sira-gow",
+      "sira-7fa"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RoboColiseum",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-gow & sira-7fa. Genie Sim container bus closed WS before terminal handshake (losing evaluate_ret_*.json and leaking GPU containers), and omitted G2 torso/pedestal link capsules caused robot chest voxels to appear as obj_0.",
+    "owner": "Plane 1 RoboColiseumDriver container lifecycle and full-body URDF capsule registration.",
+    "invariant": "Genie Sim driver completes terminal WS handshake, reaps containers cleanly on teardown, and registers torso/pedestal capsules so robot structure is excluded from scene entities.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live multi-episode Genie Sim GPU container teardown stress test."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_gow_and_7fa_ws_terminal_handshake_container_reap_and_torso_capsules"
+    ],
+    "evidencescene": []
+  },
+  "mcp-enums-summary-dedup-and-perception-attribution": {
+    "issue_ids": [
+      "sira-5wq",
+      "sira-5z7",
+      "sira-05o",
+      "sira-lle"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark MCP & EvidenceScene bridge",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-5wq, sira-5z7, sira-05o & sira-lle. Tool signatures truncated enum values, es_get_scene_summary duplicated 100KB payloads, EvidenceScene JSON-RPC -32000 errors were misattributed to policy, and cursor pins lacked bounded cleanup.",
+    "owner": "Plane 3 MCP server/bridge and Plane 4 attribution.",
+    "invariant": "MCP tool signatures render and enforce JSON Schema enums; scene summaries avoid duplicate entity bloat; EvidenceScene RPC crashes attribute to perception; bridge cursor pins stay bounded while preserving waypoint orientation.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "End-to-end latency and payload-size audit on dense multi-object scenes."
+    ],
+    "sira": [
+      "tests/test_m0_arch_and_protocol_gates.py::test_sira_5wq_enum_validation_and_non_truncating_signatures",
+      "tests/test_m0_arch_and_protocol_gates.py::test_sira_lle_bridge_pin_budget_and_waypoint_rotation_preserved",
+      "tests/test_new_arch_e2e_acceptance.py::test_sira_5wq_5z7_05o_lle_mcp_enums_summary_dedup_perception_attribution_and_pin_bounds"
+    ],
+    "evidencescene": []
+  },
+  "bridge-robot-state-merge-and-whole-arm": {
+    "issue_ids": [
+      "sira-891"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "Cross-benchmark EvidenceScene bridge",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-891. SiraEvidenceSceneBridge overwrote robot state with UNSET/None merges, leaked ephemeral capsules after preview checks, and dropped held_obb forwarding on whole-arm queries.",
+    "owner": "Plane 3 SiraEvidenceSceneBridge robot-state synchronization and whole-arm swept-clearance forwarding.",
+    "invariant": "Bridge robot-state updates preserve valid prior fields against None/UNSET, restore ephemeral capsules after preview queries, and forward held_obb accurately on whole-arm clearance checks.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live whole-arm collision replay with held rigid vessels."
+    ],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_sira_891_robot_state_merge_ephemeral_restore_and_whole_arm_forwarding"
+    ],
+    "evidencescene": []
+  },
+  "prompt-schema-alignment-and-fixed-cam-clearance": {
+    "issue_ids": [
+      "sira-c3c",
+      "sira-fw7",
+      "sira-dl8"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "LADDER & Cross-benchmark",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-c3c, sira-fw7 & sira-dl8. Prompts coached undeclared output keys causing guaranteed schema_key_miss, offline repair ranker let 0-actuation stubs overwrite active progress, and oversized default vertical tool capsules clipped above fixed tabletop cameras.",
+    "owner": "Plane 3 preview tool-capsule defaults and Plane 4 prompt/ranking integrity.",
+    "invariant": "Prompts never coach undeclared MCP output keys; active progress outranks 0-actuation stubs; default preview tool-capsule geometry respects tabletop camera FOV envelopes.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Multi-embodiment fixed-camera clearance validation across tabletop and dual-arm robots."
+    ],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_sira_c3c_fw7_dl8_prompt_schema_alignment_repair_ranking_and_fixed_cam_clearance"
+    ],
+    "evidencescene": []
+  },
+  "realman-preview-clear-reobservation-and-ledger-budget": {
+    "issue_ids": [],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v3 iter_3 (steps 10/26/27/29). After an exploratory es_query_affordances on occluded obj_16 returned unknown with reobservation_hint(wrist), the policy verified preview_motion(swept_clearance.decision='clear') and moved left_arm to reobserve, yet GovernedMcpProxy ignored nested swept_clearance.decision='clear' and fired a P0 acted_on_unverified_perception veto. Repair prompts also repeated 11KB of observed_nested_keys when schema_key_misses was empty.",
+    "owner": "Plane 4 GovernedMcpProxy perception-block gate and EvolutionEngine repair prompt budget compaction.",
+    "invariant": "preview_motion returning ok=True with swept_clearance.decision='clear' clears pending perception blocks for verified reobservation moves (while unknown/blocked previews and get_robot_state do not); clean repair prompts elide redundant observed_nested_keys while preserving them on initial compile and schema_key_miss repairs.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RealMan Stage-1 multi-step wrist reobservation and mid-air pour convergence."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_preview_motion_clear_unblocks_reobservation_and_repair_ledger_elides_nested_keys"
+    ],
+    "evidencescene": []
+  },
+  "realman-side-grasp-max-tilt-and-honest-rejection": {
+    "issue_ids": [],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v3 iter_1/2/3 step 3-4. Querying es_query_affordances(entity_id='glass coffee carafe', contact_mode='handle_wrap', keep_upright=True, max_tilt_rad=0.08) wiped out valid level horizontal side grasps (treating az=0 as 90-deg top-down tilt) and fell through to falsely report ungraspable_exceeds_jaw_width.",
+    "owner": "Plane 2 EvidenceScene grasp_pipeline max_tilt_rad gate and empty-proposal rejection reason.",
+    "invariant": "Horizontal side approaches under handle_wrap or keep_upright=True evaluate tilt from the horizontal plane (abs(asin(az))) so level side grasps pass tight max_tilt_rad; when max_tilt_rad eliminates all surviving proposals, the verdict reports decision='blocked', reason='all_grasp_proposals_filtered_by_max_tilt_rad', ungraspable_exceeds_jaw_width=False.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RealMan Stage-1 handle_wrap grasp execution on glass coffee carafe with keep_upright=True."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_grasp_affordances.py::test_handle_wrap_and_keep_upright_horizontal_side_grasp_respects_max_tilt_rad"
+    ]
+  },
+  "ladder-pd-settling-and-gripper-closure": {
+    "issue_ids": [
+      "sira-cyg"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "LADDER RobotArena",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-cyg. Genesis 5 Hz WidowX PD gravity sag missed hardcoded 15 mm waypoint tolerance, cubic ramp ease-in triggered false arrest stalls against final targets, and single-tick set_gripper read transient jaw width before closure settled.",
+    "owner": "Plane 1 SingleArmDriver / LadderRobotArenaDriver EmbodimentSpec compliance tolerances, instantaneous ramp-lag stall check, and multi-tick gripper settling.",
+    "invariant": "Compliant PD arm motion evaluates instantaneous cubic-ramp tracking lag and steady-state compliance tolerances while set_gripper settles until target or contact arrest.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Genesis RobotArena multi-object grasp-and-place verification."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_driver_contract.py::test_sira_cyg_compliant_pd_sag_instantaneous_ramp_stall_and_multitick_gripper_closure"
+    ],
+    "evidencescene": []
+  },
+  "hitl-takeover-identity-and-cafe-reconciliation": {
+    "issue_ids": [
+      "sira-7mn",
+      "sira-aer",
+      "sira-jg1",
+      "sira-07u"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "MuJoCo SO-101 HITL, CafeBench & SimplerEnv Dual-Panel Audit",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-7mn, sira-aer, sira-jg1 & sira-07u. Host restart mid-takeover drifted control_owner/takeover_id/grasped_object_id; Cafe order cup binding and post-crash delivery/closure reconciliation required zero duplicate resend; dual-panel 128-episode report needed explicit separation of verifier pass vs unaided policy completion.",
+    "owner": "Plane 4 HITLSessionController authority mismatch latch, _JournaledMuJoCoSDKProxy cup/receipt reconciliation, and self_audit completion accounting.",
+    "invariant": "Takeover authority or gripper-hold drift latches takeover_unconfirmed with zero command resend; incomplete orders refuse cup-switching and post-crash recovery reconciles retained receipts without duplicate host calls; evaluation accounting separates verifier pass from unaided policy completion.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Physical robot station power-loss command reconciliation (sira-93m)."
+    ],
+    "sira": [
+      "tests/test_hitl_execution.py::test_sira_7mn_takeover_host_restart_and_identity_mismatch_recovery_without_resend",
+      "tests/test_mujoco_cafe_driver.py::test_sira_aer_and_jg1_retained_vs_lost_receipts_and_incomplete_cup_switch_stop",
+      "tests/test_self_audit.py::test_sira_07u_dual_panel_128_episode_environment_pass_vs_policy_completion_reconciliation"
+    ],
+    "evidencescene": []
+  },
+  "self-evolution-usage-staging-probing-and-memory": {
+    "issue_ids": [
+      "sira-2n9",
+      "sira-xqf",
+      "sira-zgu",
+      "sira-gyb"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark SELF_EVOLUTION Slices A-D",
+    "incident_evidence": "simulator",
+    "source": "SELF_EVOLUTION.md §§3-7 (sira-gyb, sira-2n9, sira-xqf, sira-zgu). Stage-1 traces dropped provider token/retry costs, lacked task-neutral first-failed-stage localization and visibility-vs-obstacle separation for discriminative probing, and needed retractable/idempotent/CAS-guarded EKB memory.",
+    "owner": "Plane 4 llm, self_audit, probing, knowledge_base, and EvolutionEngine.",
+    "invariant": "Provider token and retry/failure costs reconcile without zero/char proxies; stage localization separates recovered, undetermined, not_entered, and infra states; visibility unknowns never solidify as obstacles; EKB blocks quarantined splits, supports retraction, deduplicates replays, and enforces parent-SHA CAS on main promotion.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent cross-task Stage-1 -> Stage-2 generation effect experiments under equal token/reset budgets (sira-41i, sira-bqs)."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_2n9_model_usage_retry_failure_cache_and_budget_comparison",
+      "tests/test_six_primitives_architecture.py::test_sira_xqf_task_neutral_stage_localization_denominators_and_robodojo_replay",
+      "tests/test_six_primitives_architecture.py::test_sira_zgu_failure_hypothesis_ledger_discriminative_probe_and_visibility_controls",
+      "tests/test_six_primitives_architecture.py::test_sira_gyb_slice_c_retractable_knowledge_quarantine_idempotency_and_parent_cas"
+    ],
+    "evidencescene": []
+  },
+  "plane4-challenge-ledger-and-inspector": {
+    "issue_ids": [
+      "sira-zkb"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Plane-4 Stage-1 Challenge Ledger",
+    "incident_evidence": "fixture",
+    "source": "docs/self-improvement.md §4.1 & SIRA beads sira-zkb. Multi-seed Stage-1 evolution lacked a persistent cross-iteration failure cluster ledger and read-only diagnostic drill-down helpers; initial ledger also marked clusters FIXED after partial retests, mixed cross-seed parent/rep evidence, and missed step-level verdict/argument divergences.",
+    "owner": "Plane 4 ChallengeLedger in execution_evidence.py wired into EvolutionEngine.",
+    "invariant": "ChallengeLedger tracks per-variant state and evaluation history, only marks a cluster FIXED when one candidate passes every affected variant, keeps rep_case/parent-child evidence strictly same-seed, pinpoints step verdict/argument divergences, is invariant to batch ordering, renders a bounded <=1800-char prompt map, and persists to runtime/challenge_ledger.json.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired multi-seed Stage-1 evolution trials measuring regression-prevention impact of ChallengeLedger prompt maps."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_challenge_ledger_clustering_regression_tracking_inspection_and_evolution_wiring"
+    ],
+    "evidencescene": []
+  },
+  "ekb-multiprocess-locking-and-promotion-identity": {
+    "issue_ids": [
+      "sira-abm",
+      "sira-ngq",
+      "sira-ygm"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Plane-4 EKB Concurrency & Freeze Identity",
+    "incident_evidence": "fixture",
+    "source": "SIRA beads sira-abm, sira-ngq & sira-ygm. Two processes opening the same EKB silently overwrote each other's committed calibration facts; idempotent promotion replay matched only source/MCP hashes while ignoring URDF digest and verified_seeds scope; omitting verified_seeds on direct promote_verified_skill_to_main calls fabricated verified_seeds=[0] on main.",
+    "owner": "Plane 4 ExecutableKnowledgeBase cross-process lock and promotion identity verification.",
+    "invariant": "Concurrent processes writing to the same EKB serialize via cross-process file locking with disk reload-merge (preserving independent receipts, idempotency, and retractions); promote_verified_skill_to_main requires explicit non-empty integer verified_seeds (rejecting omitted/empty seeds while accepting explicit 0 and non-zero seeds) and idempotent promotion replay requires identical URDF digest, evidence tier, and verified_seeds scope.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Multi-process concurrent branch promotion under live Stage-1 parallel runs."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_abm_and_ngq_multiprocess_ekb_locking_and_strict_promotion_replay"
+    ],
+    "evidencescene": []
+  },
+  "realman-handle-ik-ranking-and-cartesian-tracking": {
+    "issue_ids": [
+      "sira-zzc"
+    ],
+    "planes": [
+      "plane1",
+      "plane2",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "RealMan Drip-Cafe Dual-Arm",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-zzc (workspaces/realman-midair-pour-v4 iter_1..3). Back-occluded coffee carafe handle was missed by polar-median handle detection, Plane-3 affordance IK filtering ignored pregrasp poses and returned status='ready' on 0 IK-feasible candidates, and RealMan move_arms executed curved joint-space arcs colliding with the carafe while still returning status='done' at 108-154mm tracking error.",
+    "owner": "Plane 2 EvidenceScene directional handle lobe detector, Plane 3 canonical_mcp_host IK oversampling/ranking, Plane 4 attribution, and Plane 1 MuJoCoRealManCafeHostDriver Cartesian-subdivided IK execution.",
+    "invariant": "Partially back-occluded vessels detect narrow protruding handles without false positives on bare cylinders/boxes; Plane-3 affordances oversample geometric candidates, validate [pregrasp, grasp] IK, rank ik_feasible=True first, and return policy-recoverable blocked verdict when 0 pass IK; RealMan move_arms tracks subdivided Cartesian corridors with honest final_pos_error_m and contact_stopped receipts.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "End-to-end Stage-1 autonomous convergence and Stage-2 frozen perturbed multi-seed mid-air coffee pour."
+    ],
+    "sira": [
+      "tests/test_mujoco_cafe_driver.py::test_sira_zzc_realman_affordance_ik_ranking_and_cartesian_move_arms"
+    ],
+    "evidencescene": [
+      "tests/test_grasp_affordances.py::test_occluded_back_vessel_directional_protruding_handle_detection"
+    ]
+  },
+  "ekb-relevance-budget-prompt-knowledge-selection": {
+    "issue_ids": [
+      "sira-1s5"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Plane-4 Stage-1 Knowledge Retrieval",
+    "incident_evidence": "fixture",
+    "source": "docs/self-improvement.md §5 & SIRA beads sira-1s5 (workspaces/self-evolution-audit-RwS0ts/acceptance-dec08/controls.py). Rendering Stage-1 knowledge for an unrelated task injected the entire 5424-char manipulation policy source from EKB without relevance filtering, char/token budgeting, or retrieval receipts.",
+    "owner": "Plane 4 ExecutableKnowledgeBase.select_prompt_knowledge and EvolutionEngine/SiraAgentEngine LLM call trace receipts.",
+    "invariant": "Stage-1 prompt knowledge selection filters skills by embodiment/contract/URDF/tier and task relevance under explicit char and available_input_tokens budgets: related tasks receive composable skill contracts (`skills.invoke(...)`) without full source dumps, unrelated tasks with zero content-token overlap exclude old policy source, and every LLM call logs selected/excluded knowledge entries.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Equal-budget cross-task transfer effect evaluation in sira-bqs."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_1s5_relevance_and_budget_selected_prompt_knowledge_stage1_capture"
+    ],
+    "evidencescene": []
+  },
+  "stage1-selection-gate2-rollback-ledger-and-incremental-usage": {
+    "issue_ids": [
+      "sira-1ps",
+      "sira-4v6",
+      "sira-5ap",
+      "sira-eyv",
+      "sira-ew5"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark Plane-4 Stage-1 Candidate Selection, Gate-2 & Budget Accounting",
+    "incident_evidence": "fixture",
+    "source": "SIRA beads sira-1ps, sira-4v6, sira-5ap, sira-eyv & sira-ew5 (workspaces/self-evolution-audit-RwS0ts/selection-audit/replay.py & recheck-dec09-Gg94J6/zero_slo.py). Extra failed physical steps or higher iter_index outranked parent baselines; rolling back a regressed child still passed the child's hypothesis_ledger into the next parent repair prompt; Gate 2 pooled same-task verify_seeds and regression_cases causing false blocked_regression, substitution of failed required verify_seeds, or verified_main promotion of failed/unexecuted required seeds under zero aggregate SLOs; resource_usage counted inherited historical llm_calls.jsonl records as current-run treatment cost.",
+    "owner": "Plane 4 Objective.evaluate, EvolutionEngine.evolve, probing, and self_audit.summarize_workspace_resource_usage.",
+    "invariant": "Objective.progress_rank rewards only verifiable state/verifier progress and ties keep the parent baseline; rollback binds repair target, hypothesis_ledger (slim and wide budgets), and discriminative probes to the retained parent SHA/episode; Gate 2 tracks required verify_seeds separately from regression_cases with overlap deduplication and unified objective/route/promotion verdicts; EvolutionOutcome.resource_usage reports incremental run cost separately from inherited/cumulative workspace lineage without mutating historical trace lines.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent cross-task real-model evolution trials in sira-41i and sira-bqs."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_1ps_4v6_5ap_eyv_selection_gate2_rollback_ledger_and_incremental_usage"
+    ],
+    "evidencescene": []
+  },
+  "ladder-v7-post-action-telemetry-stage-hypotheses-and-loop-preflight": {
+    "issue_ids": [
+      "sira-u76",
+      "sira-3ob",
+      "sira-cnv"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv-Long (sixprim-v7)",
+    "incident_evidence": "simulator",
+    "source": "SIRA beads sira-u76 (P0), sira-3ob (P1) & sira-cnv (P1) from workspaces/ladder-simpler-sixprim-v7. Call #6 FAILURE DIAGNOSTICS sliced result_preview[:120] before eef_poses_by_arm and symmetry-folded yaw telemetry, emitted stale step-7 clearance hypotheses after stage recovery at post_action_verification, flagged healthy state='ready' calls as anomalies, missed nested subroutines inside run_policy, and missed constant-tuple for-loop key reads at AST preflight.",
+    "owner": "Plane 4 self_audit, probing, EvolutionEngine, and sandbox AST preflight.",
+    "invariant": "FAILURE DIAGNOSTICS preserves typed post-action measured_state (eef_poses_by_arm, gripper_widths_by_arm, and symmetry/error telemetry) across all budget profiles; ready/clear receipts are not flagged as anomalies; hypothesis_ledger scopes hypotheses to first_failed_stage without upstream stale clearance noise; analyze_policy_subroutines localizes nested helper functions; check_mcp_policy_ast validates constant-sequence loop keys on closed outputSchemas while honoring 'key in resp' guards.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live LADDER SimplerEnv-Long Stage-1 multi-seed convergence verification in sixprim-v8."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_u76_3ob_cnv_post_action_measured_state_stage_hypotheses_and_loop_key_preflight"
+    ],
+    "evidencescene": []
+  },
+  "realman-so3-jaw-symmetry-and-closeup-depth-reclaim": {
+    "issue_ids": [
+      "sira-zzc"
+    ],
+    "planes": [
+      "plane1",
+      "plane2"
+    ],
+    "benchmark": "RealMan RM75 Dual-Arm Cafe (pour_coffee_midair v6)",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v6 (iter_0..7). RealMan get_embodiment_spec left jaw_symmetry_period_rad=None and _solve_ik used cross-product error (0.45*cross(R[:,2],tz)+0.35*cross(R[:,0],tx)), creating a 180-deg deadzone (3.135 rad orientation error when commanding jaw=[0,-1,0] from [0,+1,0]); moving left_wrist to pregrasp caused close-up 2D mask dropout on the carafe handle, shrinking the entity OBB and leaking live handle voxels into unlabeled residual res_*/obj_12 which blocked preview_motion even with exclude_entity_ids=['glass coffee carafe'].",
+    "owner": "Plane 1 MuJoCoRealManCafeHostDriver (SO(3) log-map IK, geodesic SE(3) interpolation, jaw_symmetry_period_rad=pi) and Plane 2 EvidenceScene build_volumetric_entity_graph (ratchet-free live-depth reclaim strictly inside stationary entity prior OBB).",
+    "invariant": "RealMan RM75 declares parallel-jaw symmetry (jaw_symmetry_period_rad=pi) and converges cleanly (<10mm, <0.06rad) on 180-deg opposite jaw targets via exact SO(3) log-map IK; stationary named non-concave entities experiencing close-up 2D mask dropout reclaim live non-robot foreground depth strictly inside their prior OBB without outward creep, without leaking handle voxels to residuals, and without reclaiming after genuine relocation.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live RealMan pour_coffee_midair Stage-1 multi-seed convergence and Stage-2 unseen perturbation evaluation."
+    ],
+    "sira": [
+      "tests/test_mujoco_cafe_driver.py::test_realman_so3_180deg_jaw_flip_and_jaw_symmetry_spec"
+    ],
+    "evidencescene": [
+      "tests/test_volumetric_entity_graph.py::test_stationary_entity_closeup_partial_mask_live_depth_reclaim_and_no_creep"
+    ]
+  },
+  "es-uniform-cursor-freshness-envelope": {
+    "issue_ids": [
+      "sira-y98"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv-Long (sixprim-v8) + cross-board es_* consumers",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-simpler-sixprim-v8/traces/llm_calls.jsonl Calls #4/#6/#8/#10: shared Stage-1 evidence helpers read res.get('scene_cursor')/res.get('freshness_status') across es_get_scene_summary, es_register_receptacle, es_propose_drop_slots and es_verify_relocation; the closed outputSchemas declared those keys inconsistently, so 40% of LLM calls were redundant ast_fix retries.",
+    "owner": "Plane 3 SiraCanonicalMcpHost es_* outputSchema envelope and per-receipt cursor/freshness binding plus Plane 4 sandbox AST preflight.",
+    "invariant": "Every es_* read tool declares and returns the same cursor/scene_cursor/freshness_status envelope; cursor freshness is derived only from an observed receipt cursor (fresh = newest published revision, stale = pinned older revision, unknown = no cursor), EvidenceScene-measured freshness is preserved, and a polymorphic helper reading that envelope passes AST preflight while undeclared keys still fail.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Paired Stage-1 dev rerun on the GPU/Simulator host to measure the actual ast_fix call reduction."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_es_tools_share_uniform_cursor_freshness_envelope_and_preflight",
+      "tests/test_six_primitives_architecture.py::test_sira_91u_and_9rh_self_occlusion_policy_attribution_and_interprocedural_ast_preflight"
+    ],
+    "evidencescene": []
+  },
+  "es-mating-alignment-query-passthrough": {
+    "issue_ids": [
+      "sira-2ss"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum FineManip (8 insertion tasks) + RoboDojo/RoboCasa365 precision consumers",
+    "incident_evidence": "simulator",
+    "source": "workspaces/robocoliseum-finemanip-v013-sam3/traces/mcp_wire.jsonl wire[34..41]: all 8 es_query_precision_feature calls returned mating_alignment=null because the canonical MCP inputSchema/handler dropped male_pose, target_insertion_depth_m, max_radial_error_m and max_tilt_deg even though SiraEvidenceSceneBridge implements the full MatingAlignmentQuery.",
+    "owner": "Plane 3 SiraCanonicalMcpHost es_query_precision_feature schema and handler.",
+    "invariant": "es_query_precision_feature accepts and forwards optional male_pose, target_insertion_depth_m, max_radial_error_m, max_tilt_deg, camera_ids, min_separation_m and cursor, returning a populated mating_alignment receipt (radial offset, tilt, insertion depth, clearance) instead of null.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Closed-loop seating success on RoboColiseum FineManip under a fresh Stage-1 run."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_canonical_mcp_host_live_evidencescene_passthrough",
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_es_query_precision_feature_forwards_mating_alignment_arguments"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-6dof-se3-waypoint-contract": {
+    "issue_ids": [
+      "sira-hze"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum Season II (FineManip, WBC, CrSemb, DexManip)",
+    "incident_evidence": "simulator",
+    "source": "Static Plane-1/Plane-3 contract audit of benchmarks/drivers/robocoliseum_driver.py: _extract_waypoint treated 4x4 SE(3) matrices as [x,y,z,yaw] and ignored rot_3x3/pose_4x4, while _resolve_flange_quat ignored orientation.roll_rad, silently falling back to the measured flange orientation.",
+    "owner": "Plane 1 RoboColiseumDriver waypoint parser and flange-orientation solver (with Plane 3 ES pose_4x4 column convention parity).",
+    "invariant": "preview_motion and move_arms accept [x,y,z], [x,y,z,yaw_rad], 4x4 SE(3) matrices, {xyz_m, rot_3x3|pose_4x4} and {orientation: {approach_axis_xyz, jaw_open_axis_xyz, roll_rad}}, solve the exact URDF flange rotation (round-tripping to the same ES pose rotation), and fail closed with limit_refusal plus zero dispatch on non-orthonormal rotations or malformed SE(3) matrices.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live RoboColiseum 6-DoF closed-loop episodes with a real GenieSim container and GPU."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_hze_6dof_se3_waypoints_preserve_exact_orientation_and_reject_invalid"
+    ],
+    "evidencescene": []
+  },
+  "failure-diagnostics-retain-spatial-entity-evidence": {
+    "issue_ids": [
+      "sira-zsv"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv-Long (workspace ladder-simpler-sixprim-v8, all1_plate it2 seed 1)",
+    "incident_evidence": "simulator",
+    "source": "Recording sira-evidence-s1-g2-all1_plate-it2-s1: step 27 es_get_scene_summary(entity_id='carrot', refresh=True) failed the post-lift retention check, but FAILURE DIAGNOSTICS tail_calls carried only {decision:ok} - no carrot center/visibility/voxel_count/lifecycle - and subroutine_analysis.subroutines[:6] kept declaration-order utilities (require/evidence/state) instead of move/preview/run_policy.",
+    "owner": "Plane 4 GovernedMcpProxy trace instrumentation and self_audit build_causal_episode_digest / format_repair_failure_diagnostics.",
+    "invariant": "Every es_* receipt records a bounded (<=4 entities) per-entity projection {center_xyz_m, visibility, voxel_count, lifecycle_state, matched_centroid_xyz_m} from the live payload, FAILURE DIAGNOSTICS tail_calls surface it, collapsed historical previews never fabricate geometry, and subroutine capping keeps suspect_subroutines plus non-trivial control/action helpers ahead of tiny utilities.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Archived v8 trace predates geometry capture, so a fresh Stage-1 rerun is required to observe the enriched prompt end-to-end."
+    ],
+    "sira": [
+      "tests/test_sira_zsv_spatial_failure_diagnostics.py::test_spatial_receipt_projects_entity_evidence_into_tail_calls",
+      "tests/test_sira_zsv_spatial_failure_diagnostics.py::test_collapsed_previews_never_fabricate_entity_geometry",
+      "tests/test_sira_zsv_spatial_failure_diagnostics.py::test_subroutine_cap_keeps_suspect_and_action_helpers_over_tiny_utilities"
+    ],
+    "evidencescene": []
+  },
+  "es-roi-change-and-scene-delta-tools": {
+    "issue_ids": [
+      "sira-uo7"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "RoboCasa365 Target50 + RoboDojo non-relocation interactions + RoboColiseum CrSemb",
+    "incident_evidence": "simulator",
+    "source": "Static cross-board audit: SiraEvidenceSceneBridge already implemented assess_local_roi_change and compute_scene_delta, but SiraCanonicalMcpHost exposed only es_verify_relocation, so button/knob/switch/fill-level state changes could not be verified by 0-LLM Stage-2 policies.",
+    "owner": "Plane 3 SiraCanonicalMcpHost es_* allowlist, schemas and bridge passthrough.",
+    "invariant": "es_assess_local_roi_change and es_query_scene_delta are cursor/turn-pinned read-only MCP tools with the uniform evidence envelope; a static ROI returns decision=unchanged with zero depth delta, a locally perturbed ROI returns decision=changed with corroborating depth/appearance metrics, and scene deltas report changed/disappeared entities between two SceneCursors.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live RoboCasa365/RoboDojo episodes under an operator-approved board restart."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_es_roi_change_and_scene_delta_tools_are_cursor_pinned"
+    ],
+    "evidencescene": []
+  },
+  "primitive-evolution-raw-mcp-wire-ledger": {
+    "issue_ids": [
+      "sira-5wn"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RoboColiseum FineManip six-primitive Stage-1 evolution + Stage-2 online eval",
+    "incident_evidence": "simulator",
+    "source": "workspaces/robocoliseum-finemanip-sixprim-v2/traces contained only llm_calls.jsonl: the six-primitive EvolutionEngine/GovernedRuntime path never called AuditTraceStore.append_mcp_wire, so raw JSON-RPC requests/responses for probes, governed episodes and frozen Stage-2 replay were unauditable (the same workspace also deadlocked on exit under --use-sam3).",
+    "owner": "Plane 1 _GenieSimContainerBus WebSocket loop, Plane 2/3 SAM3/EvidenceSceneBridge teardown, Plane 4 GovernedRuntime, EvolutionEngine, SiraAgentEngine.execute_compiled_policy and the canonical Stage-2 runner.",
+    "invariant": "evolve_with_primitives probes/episodes, execute_compiled_policy with a workspace_dir and tools/run_cap_workspace.run_stage2_eval all tee every raw MCP wire event into traces/mcp_wire.jsonl; SiraEvidenceSceneBridge.close() releases SAM3 segmenter resources, and _GenieSimContainerBus uses native asyncio.Queue without run_in_executor threads so process teardown exits cleanly within 5s with zero atexit futex deadlock.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_5wn_mcp_wire.py::test_governed_runtime_forward_wire_events_for_probe_and_episode",
+      "tests/test_sira_5wn_mcp_wire.py::test_execute_compiled_policy_writes_workspace_mcp_wire",
+      "tests/test_sira_5wn_mcp_wire.py::test_evolve_with_primitives_threads_append_only_wire_sink",
+      "tests/test_sira_5wn_mcp_wire.py::test_sira_5wn_bridge_close_releases_segmenter_and_bus_exits_without_atexit_hang"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-non-isaac-runtime-contract": {
+    "issue_ids": [
+      "sira-37x"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RoboColiseum Season II DexManip/WBC (libuipc x3, mujoco x1, newton x1)",
+    "incident_evidence": "simulator",
+    "source": "52-task RoboColiseum manifest/YAML audit: _GenieSimContainerBus.reset always passed Isaac-only CLI flags, __init__ kept native_runtime=isaac for non-Isaac tasks so _pack_reply emitted illegal waist/head/wheels keys, and _resolve_geniesim_backend_identity assumed Isaac checkpoint_manifest/sub_task_name structure on libuipc/mujoco/newton runners.",
+    "owner": "Plane 1 RoboColiseumDriver runtime detection, CLI construction, reply packing and backend episode-identity resolution.",
+    "invariant": "Runtime (isaac|libuipc|mujoco|newton) is detected from the task YAML (runtime or benchmark.backend) at construction AND reset; Isaac-only flags (--benchmark.instance_ids, --benchmark.pause_physics_during_inference, --app.headless) appear only on Isaac; waist/head/wheels reply keys are emitted only on Isaac; and backend episode identity (task, seed) is read from the runtime checkpoint_manifest for all four runtimes, failing closed on runtime or embodiment mismatches with no synthetic fallback.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live libuipc/mujoco/newton container launches on a GPU/GenieSim host.",
+      "The checkout with only eval_tasks/sending_food_g2_90d.json (no task YAML) still falls back to the default isaac runtime."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_37x_non_isaac_runtime_detection_cli_reply_and_identity",
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_37x_reset_switches_native_runtime_from_task_yaml"
+    ],
+    "evidencescene": []
+  },
+  "move-base-evidence-scene-epoch-rebase": {
+    "issue_ids": [
+      "sira-u9k"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum WBC 8/8 mobile-manipulation tasks + RoboCasa365 mobile tasks (paused)",
+    "incident_evidence": "simulator",
+    "source": "Cross-board WBC contract audit: SiraCanonicalMcpHost._handle_move_base refreshed post-drive RGB-D frames without advancing the EvidenceScene base_motion_epoch or supplying an epoch transform, so base_link voxels from before the drive survived as ghost walls/doors/shelves; RoboColiseumDriver also dead-reckoned base_pose_xyyaw from commanded deltas and reported no chassis stall.",
+    "owner": "Plane 3 SiraCanonicalMcpHost move_base -> EvidenceScene epoch/rebasing (with Plane 1 RoboColiseumDriver measured chassis odometry, stall telemetry and set_body lean/yaw).",
+    "invariant": "After a move_base with physical_steps>0 the host advances a monotonic base_motion_epoch BEFORE ingesting post-drive frames and passes T_new_base_from_old_base when both measured planar base poses are available, otherwise it performs a clean epoch reset with no fabricated transform; healthy reads reuse the same epoch. Base pose and stall come only from fresh explicitly authoritative chassis odometry, otherwise they are unknown.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live GenieSim WBC ghost-voxel sweep and swept-clearance check across a real drive.",
+      "RoboCasa365 mobile-manipulation runs remain paused by the operator."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_sira_u9k_move_base_advances_scene_epoch_with_measured_rebase",
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_sira_u9k_unmeasured_odometry_forces_clean_epoch_reset",
+      "tests/test_m3_robocoliseum_driver_contract.py::test_driver_full_lifecycle_interlocks_idempotency_unknown_and_verify",
+      "tests/test_m3_robocoliseum_driver_contract.py::test_packet_without_paired_clock_and_declared_odometry"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-bimanual-phase-and-dexterous-fingers": {
+    "issue_ids": [
+      "sira-ufy"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RoboColiseum DexManip/FineManip dual-arm tasks + RoboDojo bimanual tasks (paused)",
+    "incident_evidence": "simulator",
+    "source": "Cross-board RoboColiseum audit: move_arms padded the shorter arm by repeating its last planned row while the longer arm kept moving (rigid/tension dual-arm tasks drag or drop the object), and Wuji 20-DoF hands were limited to 4 static presets plus one scalar ratio with no canonical MCP exposure for per-finger/joint targets.",
+    "owner": "Plane 1 RoboColiseumDriver bimanual trajectory phase + dexterous effector resolver, and Plane 3 SiraCanonicalMcpHost set_gripper contract.",
+    "invariant": "Dual-arm move_arms with equal-length waypoint lists uses one synchronized per-segment row count for both arms so each waypoint pair is reached on the same simulation row (unequal segment counts resample to a shared row budget); set_gripper on effector_dof_per_arm>1 validates and dispatches bounded finger_ratios (5 ratios, array or finger map) and joint_targets (URDF-limit checked) while 1-DoF grippers fail closed and invalid inputs return limit_refusal with zero dispatch.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live GenieSim bimanual cloth/rigid-object episodes on a GPU host.",
+      "In-hand manipulation quality beyond command/receipt validation remains unmeasured."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_ufy_bimanual_move_arms_synchronizes_waypoint_phase",
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_ufy_dexterous_finger_targets_validate_and_dispatch"
+    ],
+    "evidencescene": []
+  },
+  "robocoliseum-wire-capture-clock": {
+    "issue_ids": [
+      "sira-5de"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RoboColiseum Season II (all sub-boards)",
+    "incident_evidence": "simulator",
+    "source": "Static review: read_raw_sensors synthesized each frame observation time as max(1,_obs_seq)*1e9 with a sim_clock tag, so multi-row actions and repeated reads created fake physical seconds and false velocities.",
+    "owner": "Plane 1 RoboColiseumDriver capture timestamp ingestion and RawSensorBundle/CalibratedRGBDFrame clock propagation.",
+    "invariant": "Frame and bundle timestamps come only from a paired wire capture stamp (equal integer head/states values) in a reset-epoch-scoped clock domain; multi-row actions and repeated reads never advance source time, reset starts a new clock-domain epoch from the new receipt, and missing/mismatched/malformed stamps stay explicitly unavailable.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Physical camera capture simultaneity and live multi-row/late-observation evidence on a real GenieSim transport."
+    ],
+    "sira": [
+      "tests/test_m3_robocoliseum_driver_contract.py::test_sira_5de_capture_timestamps_are_wire_clock_not_observation_counts",
+      "tests/test_m3_robocoliseum_driver_contract.py::test_packet_without_paired_clock_and_declared_odometry"
+    ],
+    "evidencescene": []
+  },
+  "realman-move-arms-terminal-tracking-truthfulness": {
+    "issue_ids": [
+      "sira-901",
+      "sira-v0g8"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RealMan RM75 dual-arm drip cafe (pour_coffee_midair, seed 1)",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-rm75-identity-verification/recordings/sira-evidence-0pd-independent-s1-1796786627508261334.json step 10: preview IK error 1 mm, then move_arms returned ok/done after 2300 physical steps while the measured final error was 69.4 mm / 0.1245 rad (declared 12 mm / 0.10 rad); a driver-only replay reproduced 67.12 mm / 0.11884 rad at the carafe-handle contact. For sira-v0g8 a 1206-tick roundtrip had real contact at ticks 472–629 with a terminal false. See realman-rm75-clearance-proctor/recordings/transient-contact-guard-before.json.",
+    "owner": "Plane 1 MuJoCoRealManCafeHostDriver move_arms terminal settle/contact truthfulness, guard advertisement and command-id ledger.",
+    "invariant": "move_arms reports done/ok only when the measured terminal TCP pose is within the declared steady-state position/angular tolerances; an over-tolerance contact-limited stop reports halted_contact with measured per-arm errors and contact_detected=True (never done), an over-tolerance non-contact stop fails closed, a same-command-id/ same-payload replay returns the recorded receipt without re-execution, and a different payload on the same id returns command_id_conflict with zero motion.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Contact-force attribution beyond MuJoCo contact-manifold presence.",
+      "Live hardware trajectory tracking."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_901_move_arms_truthful_terminal_status_replay_and_ordinary_motion",
+      "tests/test_mujoco_realman_cafe_driver.py::test_transient_contact_control_and_unimplemented_guard_refusal"
+    ],
+    "evidencescene": []
+  },
+  "nested-swept-clearance-attribution": {
+    "issue_ids": [
+      "sira-al1"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 extraction baseline (pour_coffee_midair it1 seed 1)",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-rm75-extraction-baseline-s1/recordings/*it1-s1*.json: after 2975 physical steps preview_motion returned top-level ok/done while nested swept_clearance.decision=blocked (safe_travel_fraction=0.1429, blocker obj_14); the policy paused correctly but attribution was control/task_verification_failed, losing the measured clearance discriminant.",
+    "owner": "Plane 4 GovernedMcpProxy perception-block recording and attribution.classify_mcp_execution.",
+    "invariant": "A nested swept_clearance blocked/unknown/unavailable receipt is recorded as a swept_corridor_blocked perception block plus a dry-run refusal (blocker, safe fraction, cursor) even when the top-level dry-run status is done/ok; attribution routes it to policy/swept_corridor_blocked; a later clear preview at the same-or-newer cursor resolves the block, while a stale (older-cursor) clear does not; genuinely missing verifier receipts still attribute control/verification_unavailable.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Repair-prompt localization of the recorded blocker on a live Stage-1 iteration."
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_nested_swept_block_is_attributed_even_when_preview_says_done",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_later_clear_preview_at_newer_cursor_resolves_block",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_stale_clear_preview_does_not_resolve_block",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_missing_verifier_controls_remain_verification_unavailable"
+    ],
+    "evidencescene": []
+  },
+  "es-affordance-nested-contract-discoverability": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 extraction baseline seed 1 (generated 2682490 / a9e97e8)",
+    "incident_evidence": "simulator",
+    "source": "Generated policies guessed `grasp_pose`/`pose` from es_query_affordances.best_candidate although the live receipt carries grasp_pose_4x4/pregrasp_pose_4x4, and read preview_motion.decision although the output schema does not declare it; the nested fields were rendered as `any` in the tool catalog so neither the model nor the AST preflight saw the real contract.",
+    "owner": "Plane 3 SiraCanonicalMcpHost nested es_query_affordances output contract and mcp_protocol prompt formatter; Plane 4 sandbox AST checker.",
+    "invariant": "The prompt tool catalog expands closed nested candidate/grasp/entity/clearance schemas (grasp_pose_4x4, pregrasp_pose_4x4, jaw_axis_xyz, ...); a guessed nested key fails AST preflight; and a helper that dispatches dynamically over MCP tool callables is checked against the intersection of their output schemas so undeclared `decision` access is rejected.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Generation A/B on independent seed(s) with the updated contract.",
+      "Static checking of keys accessed through robo.guards.extract_best_grasp remains outside the AST contract."
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_es_affordance_nested_contract_is_discoverable_and_preflight_checked"
+    ],
+    "evidencescene": []
+  },
+  "stage1-resume-of-development-checkpoint": {
+    "issue_ids": [
+      "sira-6le"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 Stage 1 checkpoint resume",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-entity-contract-v1 session commit 19f5929 and corresponding development execution receipt",
+    "owner": "Stage 1 workspace runner",
+    "invariant": "Offline continuation accepts an engine-authored session checkpoint with a matching development receipt, contract and synthesis lineage. Frozen evaluation still requires an active promoted skill.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_failed_checkpoint_is_admitted_only_for_offline_resume"
+    ],
+    "evidencescene": []
+  },
+  "post-motion-pause-after-affordance-read": {
+    "issue_ids": [
+      "sira-ast"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 Stage 1 seen_dev",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-entity-contract-v2 iteration 1 paused after the final fresh affordance receipt, with 2195 physics steps and no later MCP call",
+    "owner": "Governed runtime failure attribution",
+    "invariant": "A paused policy following physical execution and a terminal direct fresh clear approach receipt reports its observed exit boundary. Prior blocking and stale or inherited spatial evidence cannot establish that boundary. Candidate contact certification remains unresolved.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "The archived preview does not expose which local candidate predicate rejected the final proposal."
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_post_motion_pause_uses_only_the_last_fresh_approach_receipt",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_stale_clear_preview_does_not_resolve_block"
+    ],
+    "evidencescene": []
+  },
+  "rm75-gripper-terminal-measurement": {
+    "issue_ids": [
+      "sira-poy"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RealMan RM75 actuator verification",
+    "incident_evidence": "simulator",
+    "source": "RM75 empty wrap measured at 60, 140 and 400 MuJoCo ticks on both arms",
+    "owner": "RM75 MuJoCo thin driver",
+    "invariant": "The bounded gripper command exposes terminal aperture, measured separation rate and servo effort in SI units. Status distinguishes a reached motor target from budget exhaustion, and the next same-tick read agrees.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_gripper_command_reports_terminal_servo_measurements"
+    ],
+    "evidencescene": []
+  },
+  "unverified-payload-occupancy": {
+    "issue_ids": [
+      "sira-wkv"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 seen_dev gripper and clearance",
+    "incident_evidence": "simulator",
+    "source": "Independent stationary RGB-D fixture reproduced a 35 mm jaw aperture changing a blocked path to clear through an inferred attachment.",
+    "owner": "Canonical host gripper lifecycle and EvidenceScene bridge swept query",
+    "invariant": "Aperture cannot establish object identity. A proposed payload adds a measured swept OBB while preserving static occupancy. Confirmed bindings apply only at their cursor.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Physical-robot attachment verification"
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_intermediate_jaw_width_does_not_confirm_attachment",
+      "tests/test_sira_unified_core.py::test_payload_hypothesis_preserves_measured_occupancy"
+    ],
+    "evidencescene": []
+  },
+  "stage2-frozen-product-entry": {
+    "issue_ids": [
+      "sira-w0k"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Canonical Stage 2 evaluation runner",
+    "incident_evidence": "fixture",
+    "source": "A method spy observed zero compiled-policy calls despite two scored episodes.",
+    "owner": "SiraAgentEngine and Stage 2 workspace runner",
+    "invariant": "Each scored case executes once via the product compiled-policy entry and keeps the promoted source hash, WAL and verifier evidence. Post-reset drift blocks all actuation.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_scored_dispatch_gate_rejects_duplicate_or_bypassed_execution",
+      "tests/test_new_arch_e2e_acceptance.py::test_runner_frozen_evaluation_and_repeatable_publication",
+      "tests/test_six_primitives_architecture.py::test_arch_review_round2_wt_xg1bilbzrh1y_five_production_gates"
+    ],
+    "evidencescene": []
+  },
+  "cross-workspace-development-exposure": {
+    "issue_ids": [
+      "sira-4nr"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 quarantine audit",
+    "incident_evidence": "simulator",
+    "source": "realman-midair-pour-v5 through v8 registered development seed 2; the later workspace's local manifest did not include it",
+    "owner": "Stage 2 evaluation admission",
+    "invariant": "Blind admission checks matching sibling development history and frozen verified seeds before reset. Explicitly distinct drivers and evidence tiers remain independent.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Driver class was absent in old manifests, so legacy records for the same embodiment and evidence tier are conservatively included."
+    ],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_split_quarantine_spans_workspaces_and_frozen_skill_history"
+    ],
+    "evidencescene": []
+  },
+  "observed-entity-effector-comotion": {
+    "issue_ids": [
+      "sira-934",
+      "es-vvv"
+    ],
+    "planes": [
+      "plane2",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 development retention evidence",
+    "incident_evidence": "simulator",
+    "source": "An entity ID and two scene geometry deltas do not establish surface motion relative to an effector.",
+    "owner": "EvidenceScene read-only verification and the canonical SIRA scene delta MCP",
+    "invariant": "Co-motion uses a measured RGB-D surface and ordered, synchronized full effector poses. The optional verifier preserves ordinary geometry, returns unknown for missing evidence and never writes a held binding.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Physical-robot retention evidence"
+    ],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_scene_delta_discovery_and_observed_comotion"
+    ],
+    "evidencescene": [
+      "tests/test_spatial_relations_contract.py::test_two_cursor_retention_requires_observed_motion_of_bound_patch"
+    ]
+  },
+  "articulated-effector-sweep-bounds": {
+    "issue_ids": [
+      "sira-ea5"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 measured tool geometry",
+    "incident_evidence": "simulator",
+    "source": "v4 seed 1 it2 preview and independent open-hand FK check on both arms",
+    "owner": "Plane 1 calibrated effector bounds and Plane 3 clearance dispatch",
+    "invariant": "Both swept-clearance entry points use the measured TCP-local palm, fingertip, joint and camera bounds for the selected arm. An open cavity stays open and the palm stays occupied. Enclosing geometry cannot remove scene surfaces at the motion start.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Independent ES ownership of surfaces near the robot and evidence for successful manipulation."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_tool_sweep_geometry_tracks_pads_and_preserves_open_cavity_and_palm"
+    ],
+    "evidencescene": []
+  },
+  "failed-episode-terminal-probe": {
+    "issue_ids": [
+      "sira-7mw"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Development episode causal diagnosis",
+    "incident_evidence": "fixture",
+    "source": "Stage 1 reset the failure's task/seed after verification and attributed a different episode's reads to the prior failure.",
+    "owner": "EvolutionEngine, GovernedRuntime and failure hypothesis evaluation",
+    "invariant": "A discriminative probe can read the current verified failure's terminal episode through read-only tools. Strong two-cursor relative-motion receipts must match its measured arm, entity, ordered capture pair and action interval. A rollback, weak spatial delta or reset leaves the hypothesis unresolved.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_7mw_terminal_motion_probe_checks_receipt_windows_and_read_only_dispatch",
+      "tests/test_six_primitives_architecture.py::test_sira_zgu_failure_hypothesis_ledger_discriminative_probe_and_visibility_controls"
+    ],
+    "evidencescene": []
+  },
+  "terminal-affordance-and-helper-shape": {
+    "issue_ids": [
+      "sira-19z"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 offline CaP repair",
+    "incident_evidence": "simulator",
+    "source": "Byte-matched seed 1 replay of 3c3fd9d and candidate 4fdf525",
+    "owner": "SIRA attribution and pure helper discovery",
+    "invariant": "A fresh terminal affordance refusal remains query-specific. Generated code can discover that an entity footprint contains two scalar extents.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_paused_geometry_diagnosis_requires_direct_fresh_final_receipt",
+      "tests/test_cap_stdlib_and_git_evolution.py::test_sira_nxa_robo_helper_catalog_matches_mounted_signatures_and_all_prompts"
+    ],
+    "evidencescene": []
+  },
+  "rm75-robot-only-calibrated-reference": {
+    "issue_ids": [
+      "sira-d0y"
+    ],
+    "planes": [
+      "plane1",
+      "plane2",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 calibrated robot-surface ownership",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-gripper-evidence-v4/recordings/sira-ea5-tool-shape-ab.json with left-link first blocking location checked against independent robot CAD, handle and fixed-machine controls",
+    "owner": "Plane 1 isolated FK renderer, Plane 3 reference transport, EvidenceScene query-scoped ownership",
+    "invariant": "Each effector supplies separate robot-only depth from robot joints at the RGB-D capture time. Raw RGB-D remains globally visible. Opposite-arm returns, foreground occlusion and real fixture obstacles remain available to clearance.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "End-to-end frozen policy success."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_robot_depth_references_are_capture_and_effector_scoped",
+      "tests/test_mujoco_realman_cafe_driver.py::test_swept_clearance_consumes_only_matching_robot_reference"
+    ],
+    "evidencescene": []
+  },
+  "exhausted-probe-repeated-uncertainty": {
+    "issue_ids": [
+      "sira-t9rt"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development",
+    "incident_evidence": "simulator",
+    "source": "observation-v7 v8 repair iterations 1–4 retained zero certified travel across 1/8/11/10 previews. Iteration 2 acquired another view and verified entity, iteration 3 repeated it. Independent observation-v9 iteration 1 examined a second arm across 51 previews.",
+    "owner": "Offline evolution and failure hypothesis evidence",
+    "invariant": "When diagnostic probe budget is exhausted, compare separately executed candidates on the bound task/seed/target and measured changes. Repeated unknown previews, command counters, holds or physics ticks do not demonstrate progress. New arms, calibrated viewpoints, measured target identities and safe travel remain distinct.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired fresh generation cost"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_t9rt_exhausted_probe_budget_stops_only_repeated_bound_clearance"
+    ],
+    "evidencescene": []
+  },
+  "stage1-audit-run-identity": {
+    "issue_ids": [
+      "sira-geve"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development",
+    "incident_evidence": "simulator",
+    "source": "observation-v7 retained two run IDs in LLM lineage but resumed exploration overwrote its first same-named receipt and images.",
+    "owner": "Stage 1 engine and audit storage",
+    "invariant": "Published records survive restarts, truncated names and concurrent publishers. LLM source, wire, evidence and calibrated views remain identifiable by run while old receipts continue to inform exposure quarantine.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_geve_run_receipts_survive_resume_and_remain_discoverable",
+      "tests/test_six_primitives_architecture.py::test_sira_geve_parallel_publication_preserves_all_completed_bytes"
+    ],
+    "evidencescene": []
+  },
+  "tuple-unpacked-closed-receipt": {
+    "issue_ids": [
+      "sira-b5e"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development seeds 0 and 1",
+    "incident_evidence": "simulator",
+    "source": "In observation-v5, 7a08af5 passed static preflight but a scene summary missing reobservation_hint was consumed at runtime step 6.",
+    "owner": "Sandbox MCP schema preflight",
+    "invariant": "Fixed-length helper returns retain proven closed receipt schemas per element across tuple unpacking. Open user dictionaries, uncertain arity and explicitly guarded reads remain valid.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_b5e_tuple_receipt_unpacking_requires_proven_per_slot_schema"
+    ],
+    "evidencescene": []
+  },
+  "lexically-scoped-stage1-repair": {
+    "issue_ids": [
+      "sira-37h"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development",
+    "incident_evidence": "simulator",
+    "source": "observation-v5 calls 4 and 6 targeted a nested identity helper but replaced its signature and regressed a separate previously validated closed-schema evidence accessor.",
+    "owner": "Offline evolution and frozen lineage verification",
+    "invariant": "A uniquely diagnosed nested helper edit preserves its parent and sibling functions; changed signatures and unavailable dependencies require a separately budgeted broader repair. Replay recomputes the derivation from the logged path, parent and original model reply.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired fresh model-generation efficiency"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_37h_nested_scope_applied_in_evolve_and_recomputed_at_freeze"
+    ],
+    "evidencescene": []
+  },
+  "untried-owner-observation": {
+    "issue_ids": [
+      "sira-n8a"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development seed 1",
+    "incident_evidence": "simulator",
+    "source": "1452704 recorded a fresh ES request for another contact view, then paused on an adjacent revision's ambiguous continuity peer.",
+    "owner": "Execution evidence and offline failure attribution",
+    "invariant": "Offline repair eligibility requires a bound fresh ES hint, independently observed mobile mount, preview and motion capabilities, matching prior identity and no prior observation attempt. The terminal identity and reachability remain unresolved.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_owner_observation_opportunity_requires_bound_untried_view"
+    ],
+    "evidencescene": []
+  },
+  "caught-helper-fault-at-policy-exit": {
+    "issue_ids": [
+      "sira-u58"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development seed 1",
+    "incident_evidence": "simulator",
+    "source": "Generated 4fdf525 called a vector helper with scalar extent values, caught its exception and returned a pause after an ambiguous scene read.",
+    "owner": "Governed sandbox and failure attribution",
+    "invariant": "A failed verified episode reaches policy repair when a pure-helper exception handler returns the final pause. A recovered exception or unrelated exit does not override independent perception or successful verifier evidence.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_u58_helper_exception_must_cause_actual_pause"
+    ],
+    "evidencescene": []
+  },
+  "sampled-collision-after-unknown-prefix": {
+    "issue_ids": [
+      "sira-8vk"
+    ],
+    "planes": [
+      "plane2",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 cup development seed 1",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-clearance-proctor/recordings/cup-path-progress.json, steps 4 and 5",
+    "owner": "EvidenceScene clearance and SIRA receipt transport",
+    "invariant": "A zero certified prefix may precede a later measured collision. Preserve separate sampled collision and unobserved translational arclengths in the receipt and repair evidence.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_zero_safe_prefix_preserves_independent_sampled_collision_distance"
+    ],
+    "evidencescene": [
+      "tests/test_swept_and_tool_clearance.py::test_robot_surface_scope_preserves_raw_sibling_foreground_and_pinned_occupancy"
+    ]
+  },
+  "candidate-waypoint-path-preview": {
+    "issue_ids": [
+      "sira-ywr"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 simulator",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-clearance-proctor/recordings/carafe-path-ik-vs-endpoints.json",
+    "owner": "Canonical MCP host and Cartesian driver",
+    "invariant": "An intermediate IK refusal keeps the candidate path blocked without claiming its endpoint pose is unreachable.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_cafe_driver.py::test_sira_zzc_realman_affordance_ik_ranking_and_cartesian_move_arms"
+    ],
+    "evidencescene": []
+  },
+  "synchronized-camera-mount-discovery": {
+    "issue_ids": [
+      "sira-eui"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 simulator",
+    "incident_evidence": "simulator",
+    "source": "RealMan development wrist reobservation hint and simulator camera rig",
+    "owner": "RobotDriver and canonical MCP host",
+    "invariant": "Expose synchronized optical poses, only map proven rigid camera owners, and omit stale or absent poses.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_camera_extrinsics_expose_only_synchronized_capture_and_rigid_effector"
+    ],
+    "evidencescene": []
+  },
+  "rm75-ui-reobservation-discovery": {
+    "issue_ids": [
+      "sira-cue"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "RM75 observation development seed 1",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-clearance-proctor/recordings/observation-v5-start-rays.json and ui-concepts-{local-ml,no-ml}.json",
+    "owner": "Canonical MCP observation discovery and RM75 UI composition",
+    "invariant": "Preserve an unknown first pose when RGB-D cannot certify its swept probes; expose the matching camera hint and clock-bound optical pose in ordinary UI and report missing local perception capabilities.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_ui_mcp_advertises_and_delivers_reobservation_after_unknown_start"
+    ],
+    "evidencescene": []
+  },
+  "probe-failure-query-scope": {
+    "issue_ids": [
+      "sira-mo8"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development seed 1",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-observation-v5/recordings/discriminative-probe-pour_coffee_midair-it2.json",
+    "owner": "Evolution Engine probe evidence evaluation",
+    "invariant": "Local affordance and contact-only swept evidence cannot resolve a missing live-start motion preview. Preserve direct clear, direct blocked and conflicting candidate controls.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_zgu_failure_hypothesis_ledger_discriminative_probe_and_visibility_controls"
+    ],
+    "evidencescene": []
+  },
+  "terminal-affordance-pause-and-probe": {
+    "issue_ids": [
+      "sira-xru"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 development seed 1",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-clearance-proctor/recordings/v7-it0-entity-aperture-attribution.json and v8-it0-terminal-hypothesis-ledger.json",
+    "owner": "Execution attribution and discriminative probe selection",
+    "invariant": "A matched fresh terminal candidate supplies pause context without claiming its local branch. Earlier unrelated unknowns remain in evidence but do not drive the terminal probe. Preserve explicit aperture refusal.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_terminal_affordance_pause_binds_target_and_preserves_aperture_uncertainty",
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_terminal_target_keeps_historical_observations_out_of_probe_selection"
+    ],
+    "evidencescene": []
+  },
+  "rm75-owned-continuous-pour": {
+    "issue_ids": [
+      "sira-d9oo"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RealMan RM75 development",
+    "incident_evidence": "simulator",
+    "source": "RM75 v1 geometry-only scorer and calibrated driver trajectory regression",
+    "owner": "Simulator harness verifier",
+    "invariant": "Require correct bilateral pad contact and uninterrupted geometry throughout the pour, plus left handle engagement during withdrawal. Preserve old receipts.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_rm75_verifier_requires_owned_continuous_contact",
+      "tests/test_mujoco_realman_cafe_driver.py::test_pour_coffee_midair_objective_and_calibrated_rgbd"
+    ],
+    "evidencescene": []
+  },
+  "preflight-build-and-reassigned-command-receipt": {
+    "issue_ids": [
+      "sira-lt8v"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 simulator seen_dev",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-observation-v11 it1, policy 46dd3018; s0/s1 control receipts",
+    "owner": "Governed Runtime AST admission",
+    "invariant": "Bind preflight to the loaded checker and the live tool schema. A later reconciliation does not change the earlier command result type. Reject invalid later reads and preserve both builds in receipts.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_new_arch_e2e_acceptance.py::test_preflight_receipt_build_and_sequential_command_result_types"
+    ],
+    "evidencescene": []
+  },
+  "same-parent-scoped-repair-repeated-after-rank-tie": {
+    "issue_ids": [
+      "sira-zhz4"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 simulator seen_dev",
+    "incident_evidence": "simulator",
+    "source": "realman-rm75-observation-v11, parent 23b38eb1, successor 46dd3018, repeated edit 51df0afc",
+    "owner": "Evolution Engine",
+    "invariant": "When an equal-ranked scoped repair exposes a different localized failure, retain its original receipts on restart. Stop before repeating the same edit with the same observational inputs. Allow new owner evidence and independently verified promotion.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_zhz4_evolve_consumes_equal_rank_successor_on_restart",
+      "tests/test_scoped_repair_history.py::test_scoped_repair_history_restart_and_isolation",
+      "tests/test_six_primitives_architecture.py::test_sira_37h_nested_scope_applied_in_evolve_and_recomputed_at_freeze"
+    ],
+    "evidencescene": []
+  },
+  "cross-episode-command-id-scoping-and-query-status": {
+    "issue_ids": [
+      "sira-5n40"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "LADDER RobotArena-Long and RoboLab-Long",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robotarena-v01/traces/mcp_wire.jsonl and workspaces/ladder-robolab-v01/traces/mcp_wire.jsonl (25x stale_episode_command + 55x query_command_status not_found)",
+    "owner": "Plane 1 SingleArmDriver and Plane 3 SiraCanonicalMcpHost",
+    "invariant": "Deterministic policies passing episode-local command_ids succeed across episode resets and host instances, direct driver lost-ack cross-episode replay protection stays intact, and query_command_status reports truthful current/stale ledger status.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_sira_5n40_cross_episode_deterministic_command_id_and_query_status",
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_lost_ack_blocks_redispatch_and_reset_recovers"
+    ],
+    "evidencescene": []
+  },
+  "drop-slot-fixed-yaw-lock-contract": {
+    "issue_ids": [
+      "sira-tmvc"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "LADDER RoboLab-Long",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robolab-v01/traces/mcp_wire.jsonl (54x decision=full on empty rectangular bin when policy passed initial table item_yaw_rad)",
+    "owner": "Plane 3 CanonicalMcpHost and SiraEvidenceSceneBridge",
+    "invariant": "es_propose_drop_slots inputSchema documents item_yaw_rad fixed-orientation lock vs omit-to-search optimal yaw, and fixed-yaw fit rejections surface fixed_yaw_locked=True and fits_with_searched_yaw without fabricating slots.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_sira_tmvc_es_propose_drop_slots_fixed_yaw_lock_schema_and_receipt"
+    ],
+    "evidencescene": []
+  },
+  "realman-tool-self-model-strict-interior": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RealMan RM75 simulator",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-rm75-clearance-proctor/recordings/es-seed0-native-preview-matrix.json (0/336 clear because D435 camera primitives and 4-bar linkage solids were omitted from robot_link_capsules_world while tool_base_vis was bloated as a 121.4mm double box)",
+    "owner": "Plane 1 MuJoCoRealManCafeHostDriver tool geometry",
+    "invariant": "Every tool self-mask capsule lies strictly inside its physical geom (exact box/cylinder inscription + ray-parity-verified watertight mesh cores, zero cavity invasion); unobstructed pregrasp sweeps clear while unexcluded obstacle collisions remain blocked.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_tool_self_model_strictly_interior_and_clears_open_workspace"
+    ],
+    "evidencescene": []
+  },
+  "stationary-entity-zero-mask-dropout-no-fixture-swallow": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "RealMan RM75 simulator",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v9/traces/mcp_wire.jsonl ([110]->[119]: SAM3 0-mask dropout on glass coffee carafe at pregrasp caused verified_entity_anchors to bind carafe onto a 4010-voxel coffee-maker blob)",
+    "owner": "Plane 2 EvidenceScene volumetric entity_graph",
+    "invariant": "Transient 0-mask dropout preserves a stationary verified named entity using only live foreground depth strictly inside its prior OBB (zero fabrication); removed objects are never retained and anchor/prior matching rejects unmasked size-exploding fixture clusters.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_volumetric_entity_graph.py::test_stationary_entity_zero_mask_dropout_live_depth_continuity_and_no_appliance_swallow"
+    ]
+  },
+  "scoped-repair-broadens-on-downstream-policy-bug": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 simulator seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v10 (iter_1..iter_9 repeated SCOPED REPAIR on run_policy.identify 9x because fixing identify exposed downstream paused_after_ready_candidate at equal progress_rank without triggering broadening)",
+    "owner": "Plane 4 EvolutionEngine and ScopedRepairHistory",
+    "invariant": "When an equal-rank scoped subroutine repair resolves the local fault and exposes a different downstream policy bug (without unresolved environmental uncertainty), broaden the next repair to full policy with the child failure note while preserving sira-zhz4 unresolved-uncertainty stops.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_scoped_repair_history.py::test_scoped_repair_broadens_when_equal_rank_child_exposes_downstream_policy_bug",
+      "tests/test_scoped_repair_history.py::test_objective_progress_rank_counts_real_passed_stages_and_broadening_does_not_oscillate"
+    ],
+    "evidencescene": []
+  },
+  "post-actuation-observability-loss-attribution": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 simulator seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v11/traces/mcp_wire.jsonl ([29] es_query_affordances(carafe) ready -> [34] move_arms -> [38] close-up re-query returned opposing_handle_contacts_require_reobservation and falsely halted Stage-1 as perception fault)",
+    "owner": "Plane 4 Execution Attribution",
+    "invariant": "Non-transport observability unknown on a (tool, entity_id) that already returned ready/clear earlier in the same episode before a physical robot actuation routes to Path-1 policy repair; t=0 unobservability, stationary collapse, different entities, and stale/calibration faults stay perception faults.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_post_actuation_observability_loss_after_prior_ready_routes_to_policy_repair"
+    ],
+    "evidencescene": []
+  },
+  "ladder-robolab-process-factory-sim-server": {
+    "issue_ids": [
+      "sira-sklv"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "LADDER RoboLab-Long seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robolab-v014-postfix (LadderRoboLabDriver._start_process imported deleted benchmarks.ladder_robolab_bench.RoboLabSimProcess, causing 100% ModuleNotFoundError at reset())",
+    "owner": "Plane 1 LadderRoboLabDriver and benchmarks/ladder_robolab_sim_server.py",
+    "invariant": "LadderRoboLabDriver default process_factory constructs RoboLabSimProcess from benchmarks/ladder_robolab_sim_server.py without importing any deleted legacy module or container-only libraries on host import, within <=800 MRO LOC and legacy ladder ratchets.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Isaac Sim 6.1 podman container reset('comp_bin_1', seed=0) smoke check."
+    ],
+    "sira": [
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_sira_sklv_robolab_default_process_factory_uses_sim_server_without_legacy_bench"
+    ],
+    "evidencescene": []
+  },
+  "es-hardware-approval-and-uniform-envelope": {
+    "issue_ids": [
+      "sira-rebk"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "LADDER SimplerEnv-Long & RobotArena-Long & RoboColiseum FineManip seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robotarena-v014-postfix & ladder-simpler-v014-postfix (SiraEvidenceSceneBridge hardcoded hardware_approval=False on certified es_propose_drop_slots and es_verify_relocation receipts, causing 0-step self-blocks; es_query_precision_feature lacked uniform decision key)",
+    "owner": "Plane 3 SiraEvidenceSceneBridge, SiraCanonicalMcpHost, and mcp_protocol schema formatting",
+    "invariant": "Certified es_propose_drop_slots and verified es_verify_relocation receipts emit hardware_approval=None (never False and never True) while uncertified/failed receipts fail closed; all 12 es_* tools share {status, decision, cursor, scene_cursor, freshness_status}; prompt catalog deduplicates repeated affordance candidate schemas and documents hardware_approval as a perception disclaimer.",
+    "replay_evidence": "simulator",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_sira_rebk_hardware_approval_non_blocking_uniform_es_envelope_and_compact_catalog",
+      "tests/test_m1_canonical_mcp_and_two_phase_cap.py::test_interprocedural_ast_preflight_catches_closed_schema_misses_across_or_and_extract_best_grasp"
+    ],
+    "evidencescene": []
+  },
+  "ladder-synchronized-camera-poses-discovery": {
+    "issue_ids": [
+      "sira-n7no"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "LADDER & RoboColiseum seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-simpler-v014-postfix, ladder-robotarena-v014-postfix, robocoliseum-finemanip-v014-postfix (get_robot_state emitted camera_poses=[] despite calibrated RGB-D frames in RawSensorBundle)",
+    "owner": "Plane 1 drivers (SingleArmDriver, LadderSimplerDriver, RoboColiseumDriver) and sira.robot_driver.camera_poses_from_frames",
+    "invariant": "Calibrated drivers publish synchronized capture-bound camera_poses matching sensor_timestamp_ns and sensor_clock_id with truthful parent_effector_id (None for fixed cameras, arm ID for rigidly mounted wrist cameras), while unsynchronized timestamps or empty camera_poses continue to fail closed.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_sira_n7no_ladder_drivers_publish_synchronized_camera_poses"
+    ],
+    "evidencescene": []
+  },
+  "probe-provenance-and-subgoal-evolution-progress": {
+    "issue_ids": [
+      "sira-rebk"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "LADDER & RoboColiseum Stage-1 seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-simpler-v014-postfix, ladder-robotarena-v014-postfix, robocoliseum-finemanip-v014-postfix (classify_probe_finding_provenance discarded tainted nested facts dicts on any ungrounded sibling string and falsely marked top-level status='paused_for_operator' as contradicted; Objective.evaluate ignored LADDER num_subgoals_complete; regressed/non-improving scoped repairs stayed locked on one helper)",
+    "owner": "Plane 4 probing.py, objective.py, and evolution_engine.py",
+    "invariant": "Probe provenance recurses into nested dicts preserving tainted measured leaves while quarantining ungrounded strings and rejecting untainted contradictions, exempting top-level probe envelope status; Objective.evaluate ranks num_subgoals_complete and max_subgoals_complete progress; non-improving scoped repairs broaden to full policy.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_scoped_repair_history.py::test_probe_provenance_preserves_nested_tainted_facts_and_catches_ungrounded_leaves",
+      "tests/test_scoped_repair_history.py::test_objective_recognizes_ladder_subgoal_progress_and_broadens_regressed_scoped_repair"
+    ],
+    "evidencescene": []
+  },
+  "es-dark-purple-lab-colorimetry": {
+    "issue_ids": [
+      "sira-nhxl"
+    ],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "RoboColiseum FineManip seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/robocoliseum-finemanip-v014-postfix/traces/mcp_wire.jsonl L15 (all 3 dark-purple star blocks with OpenCV Lab [36.47, 150.22, 98.94], [28.93, 146.51, 101.88], [32.73, 147.98, 93.56] misclassified as 'blue')",
+    "owner": "Plane 2 EvidenceScene volumetric/graph_types.py dominant_color_from_lab",
+    "invariant": "Dark-purple surfaces with strong positive a* and negative b* at low L* classify as 'purple', while true dark navy/blue and all other canonical colors retain their classifications.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RoboColiseum FineManip seen_dev verification rerun."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_es_3c4_c8c_u0z.py::test_dominant_color_from_lab_dark_purple_vs_dark_navy_and_all_colors"
+    ]
+  },
+  "overlapping-concept-superseded-entity-attribution": {
+    "issue_ids": [
+      "sira-tg9y"
+    ],
+    "planes": [
+      "plane2",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "LADDER RobotArena-Long seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robotarena-v015-postfix iter_1 (es_get_scene_summary overlapping concepts ['blue bowl'] then ['bowl'] demoted 'blue bowl' to visibility=unknown while 'bowl' remained verified at the exact same 3D OBB and lifecycle stayed in_fov_verified, falsely halting Stage 1 on path_2_system_diagnosis)",
+    "owner": "Plane 2 EvidenceScene volumetric/entity_graph.py, Plane 3 self_audit.py & canonical_mcp_host.py, Plane 4 attribution.py",
+    "invariant": "Plane 2 overlapping-concept co-located static object matches (strict 3D co-occupancy + Lab appearance agreement) preserve verified visibility and emit ObjectState3D.metrics['superseded_by_entity_id'] cleared on occlusion/OOF/unknown; Plane 4 requires ES-owned explicit superseded_by_entity_id bound to exact matching fresh complete step_receipt cursors (with zero intervening robot motion and verified replacement entity) to route entity_unknown to Path-1 policy repair, while adjacent unrelated objects, stale/refreshed/incomplete cursors, color/geometry swaps, and genuine occlusion all preserve uncertainty.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_tg9y_superseded_verified_alias_routes_to_policy_while_genuine_occlusion_stays_perception"
+    ],
+    "evidencescene": [
+      "tests/test_es_3c4_c8c_u0z.py::test_overlapping_concept_co_located_alias_preserves_verified_visibility_and_negative_controls"
+    ]
+  },
+  "native-score-progress-and-regressed-ambiguity-rollback": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v14 iter_4 and iter_10: iter_4 achieved verifier metrics.native_score_100=2.5 (1780 physical steps, carafe_displacement_m=0.0163m) but GovernedRuntime._extract_episode_score_100 ignored native_score_100 and zeroed ExecutionEvidence.score_100 to 0.0 so iter_4 never replaced iter_0 as best_source; then iter_10 (regressed 0-step draft querying broad concept 'kraft paper cup') aborted the entire Stage-1 run via path_2_system_diagnosis [perception/target_label_ambiguity] even though best_evidence on the same (task_id, seed) had zero ambiguity.",
+    "owner": "Plane 4 GovernedRuntime._extract_episode_score_100 and EvolutionEngine regressed ambiguity rollback guard.",
+    "invariant": "GovernedRuntime._extract_episode_score_100 extracts metrics.native_score_100 alongside pbw and score_100 so verified partial progress promotes to best_source; EvolutionEngine rolls back a strictly regressed candidate's query-induced target_label_ambiguity when best_evidence on the exact same (task_id, seed) had no ambiguity and no infra failure, while preserving immediate Path-2 halts on t=0 ambiguity, perception/device backend errors, and repeated ambiguity reaching stagnation_patience.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RealMan RM75 Cafe Stage-1 convergence and Stage-2 unseen generalization receipts."
+    ],
+    "sira": [
+      "tests/test_scoped_repair_history.py::test_native_score_100_extraction_and_regressed_ambiguity_rollback"
+    ],
+    "evidencescene": []
+  },
+  "affordance-tool-capsule-parity-and-fixed-fov-attribution": {
+    "issue_ids": [
+      "sira-trce"
+    ],
+    "planes": [
+      "plane2",
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "LADDER SimplerEnv-Long seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-simpler-v015-postfix traces/mcp_wire.jsonl L21->L22/L60/L88/L92: SiraCanonicalMcpHost._sync_es_robot_spec omitted tool_capsules_local (bridge defaulted to +0.085 instead of canonical -Z tool frame), Plane 2 propose_contacts did not check gripper.tool_capsules_local at pregrasp_pose_4x4 against camera FOV, and fixed-camera es_query_affordances out_of_camera_fov routed to policy repair.",
+    "owner": "Plane 2 EvidenceScene grasp_synthesizers/clearance_field/_query_dispatch; Plane 3 canonical_mcp_host.py & evidencescene_bridge.py; Plane 4 attribution.py.",
+    "invariant": "Plane 3 registers and passes identical canonical -Z tool_capsules_local (preferring driver dynamic per-arm capsules when present) across upsert_robot_spec, es_query_affordances, and preview_motion; Plane 2 verifies gripper.tool_capsules_local at pregrasp_pose_4x4 using the same VolumetricClearanceField probe model as check_swept_path (lowering pregrasp standoff along the certified approach axis down to >=3cm above top_surface_z_m when needed, or failing closed as unknown/out_of_camera_fov); Plane 4 attributes unrecoverable fixed-camera es_query_affordances out_of_camera_fov (without post_act_obs_loss) to perception.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live LADDER SimplerEnv-Long all1_plate v017 verification."
+    ],
+    "sira": [
+      "tests/test_sira_al1_nested_clearance_attribution.py::test_sira_trce_tool_capsule_parity_and_fixed_camera_fov_attribution"
+    ],
+    "evidencescene": [
+      "tests/test_v016_plane2_fixes.py::test_propose_contacts_pregrasp_tool_capsule_fov_adjustment_and_swept_clearance_parity"
+    ]
+  },
+  "single-cam-fragment-and-nested-part-containment": {
+    "issue_ids": [
+      "sira-wyea"
+    ],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "LADDER RobotArena-Long & RoboColiseum FineManip seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/ladder-robotarena-v016-postfix L2/L9/L11-L13 (single fixed-cam overlapping low-conf fragment purple cloth_1 deadlocking via label_ambiguity=True) and workspaces/robocoliseum-finemanip-v016-postfix L2/L4/L24/L37/L45 (nested star cutout inside shape sorter box flagged contradicted_distinct_peers with part_of=[]).",
+    "owner": "Plane 2 EvidenceScene volumetric/pile_clustering.py",
+    "invariant": "High-overlap lower-confidence same-concept single-camera mask sub-fragments reconcile into the primary entity without false label_ambiguity while genuine touching/comparable-confidence peers stay ambiguous; voxel-sparse nested distinct-concept cutouts emit part_of and contained_in without marking parent and child as label_ambiguity peers.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live LADDER RobotArena-Long and RoboColiseum FineManip v017 verification."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_v016_plane2_fixes.py::test_single_camera_overlapping_lower_conf_fragment_reconciled_while_touching_peers_stay_ambiguous",
+      "tests/test_v016_plane2_fixes.py::test_sparse_through_hole_nested_part_sets_part_of_without_ambiguity_and_sibling_holes_separate"
+    ]
+  },
+  "recessed-aperture-and-small-bowl-hollow-rim": {
+    "issue_ids": [
+      "sira-slfm"
+    ],
+    "planes": [
+      "plane2"
+    ],
+    "benchmark": "RoboColiseum FineManip & LADDER RobotArena-Long seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/robocoliseum-finemanip-v016-postfix L2/L4/L24/L37/L45 (is_recessed_aperture=False on every star cutout) and workspaces/ladder-robotarena-v016-postfix L5 (hollow_rim.is_hollow=False on blue bowl with measured depression_m=0.02687m, wall_thickness_m=0.00724m).",
+    "owner": "Plane 2 EvidenceScene volumetric/shape_descriptors.py, affordance/parts.py, affordance/grasp_6dof.py",
+    "invariant": "Planar rim depth-plane recess detection classifies recessed cutout apertures as is_recessed_aperture=True even under oblique views and 1-2px rim bleed while solid/flush/occluded controls remain False; small concave bowls (>=15mm depression, r_max>=28mm) report hollow_rim.is_hollow=True and synthesize rim_pinch candidates while solid pucks remain False.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live RoboColiseum FineManip and LADDER RobotArena-Long v017 verification."
+    ],
+    "sira": [],
+    "evidencescene": [
+      "tests/test_v016_plane2_fixes.py::test_planar_rim_recessed_aperture_oblique_and_rim_bleed_vs_solid_and_occluded",
+      "tests/test_v016_plane2_fixes.py::test_small_concave_bowl_hollow_rim_and_rim_pinch_vs_solid_puck"
+    ]
+  },
+  "repeated-zero-actuation-pause-grounding-and-stop": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RoboColiseum FineManip & RealMan RM75 Cafe seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/robocoliseum-finemanip-v016-postfix it0..it3 and workspaces/realman-ui-sam3-pour it0..it2: consecutive 0-step paused_for_operator runs on unresolved target identity routed indefinitely to policy/zero_actuation_self_block without triggering discriminative probing or halting when no materially new verified observation evidence appeared; trailing same-cursor untargeted es_observe_roi calls also masked _paused_target_ambiguity and es_query_affordances entity geometry was omitted from FAILURE DIAGNOSTICS.",
+    "owner": "Plane 4 self_audit.py, attribution.py, probing.py, evolution_engine.py",
+    "invariant": "project_spatial_entity_evidence surfaces es_query_affordances geometry and extract_step_outcome_projection surfaces es_observe_roi observation support and measurement content (bbox_px, image_size_hw, dominant_color, observability, shape_status/reason/summary, symbol_readout); _paused_target_ambiguity looks back within the exact same fresh step_receipt cursor past trailing untargeted es_observe_roi calls; build_failure_hypothesis_ledger enables read-only discriminative probing on zero-actuation spatial pauses; and repeated_zero_actuation_pause compares ROI support via pairwise bbox IoU (>=0.80, suppressing 1-2px jitter without collapsing disjoint crops or distinct entity_id targets) and host-verified measurement content, halting stagnant repeats while continuing on disjoint crops, distinct targets, measurement changes, new cameras, new affordance/preview queries, camera motion, or actuation.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired live Stage-1 generation comparison on independent RoboColiseum FineManip and RM75 dev seeds after Plane-2 sira-wyea/sira-slfm fixes."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_0pd_repeated_zero_actuation_pause_grounding_and_controls"
+    ],
+    "evidencescene": []
+  },
+  "rm75-gripper-convergence-and-ik-steady-state-parity": {
+    "issue_ids": [
+      "sira-b8bv"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v15/traces/mcp_wire.jsonl and RM75 backward causal audit (seed 0): default set_gripper(hold_steps=140) stopped mid-travel (w=23.2mm, vel=-0.16m/s on close; frac=0.79<0.92 on open) due to overdamped gripper actuator (kp=35, kv=4), while preview_motion/move_arms IK tolerances (15/18mm, 0.28/0.32rad) exceeded steady_state tolerances (12mm, 0.10rad).",
+    "owner": "Plane 1 MuJoCoRealManCafeHostDriver and assets/robots/realman_rm75_dual/scene.xml",
+    "invariant": "Default set_gripper(open_ratio=0.0) converges cleanly to pad-contact stall and open_ratio=1.0 converges to target_reached (>=0.92 release gate); preview_motion and move_arms derive shared IK tolerances <= steady_state_pos_tol_m / steady_state_ang_tol_rad so accepted unobstructed poses finish done and infeasible boundary poses are refused consistently.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live Stage-1 realman-midair-pour-v16 run after Plane-2 handoff completes."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_b8bv_gripper_default_convergence_and_ik_steady_state_parity"
+    ],
+    "evidencescene": []
+  },
+  "waypoint-orientation-parity-and-jaw-symmetry-batch-ik": {
+    "issue_ids": [
+      "sira-jfbz"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "RM75 backward causal audit (seed 0): Plane-3 _normalize_es_waypoints mapped yaw_rad to vertical R_z(yaw) and xyz_only to raw 3-vectors (R=I), causing a 120 deg mismatch vs Plane-1 horizontal _parse_waypoint (which also dropped pitch_rad); _filter_candidates_with_driver_ik tested only +jaw_axis even when jaw_symmetry_period_rad=pi.",
+    "owner": "Plane 1 MuJoCoRealManCafeHostDriver and Plane 3 SiraCanonicalMcpHost",
+    "invariant": "Plane-3 preview_motion swept orientation matches Plane-1 move_arms (<1 deg error) across xyz_only, [x,y,z,yaw], {xyz_m, yaw_rad}, {xyz_m, yaw_rad, pitch_rad}, and {xyz_m, orientation} via Plane-1 resolved_waypoints_4x4 and 6-DoF cur_rot fallback; _filter_candidates_with_driver_ik tests jaw_symmetry_period_rad equivalents and updates candidate pose fields on symmetric IK feasibility while keeping asymmetric effectors fail-closed.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Live Stage-1 realman-midair-pour-v16 run after Plane-2 handoff completes."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_jfbz_waypoint_orientation_parity_and_jaw_symmetry_batch_ik"
+    ],
+    "evidencescene": []
+  },
+  "repair-prompt-reverted-dedup-and-compact-schemas": {
+    "issue_ids": [
+      "sira-ojxs"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v15/traces/llm_calls.jsonl call 16 (76,456 chars): full verbatim MCP JSON schemas (28,380 chars) repeated on every repair call and unclustered reverted regression notes allowed repeated CH-01 failures to crowd out earlier distinct signatures.",
+    "owner": "Plane 4 EvolutionEngine, ChallengeLedger, self_audit.py, mcp_protocol.py",
+    "invariant": "Reverted regression attempts are clustered by failure signature with count and latest witness under a strict <=3,500 char combined budget for Challenge Ledger + Reverted Attempts, ChallengeLedger prioritizes REGRESSED and FIXED invariants so fixed invariants survive truncation, and repair prompts render compact MCP tool signatures while keeping full JSON schemas for initial synthesis and any tool with schema_key_misses.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Live Stage-1 realman-midair-pour-v16 prompt-size telemetry."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_ojxs_reverted_attempt_dedup_ledger_budget_and_compact_repair_schemas"
+    ],
+    "evidencescene": []
+  },
+  "unconfirmed-caller-exclusion-authority-boundary": {
+    "issue_ids": [
+      "sira-934"
+    ],
+    "planes": [
+      "plane3"
+    ],
+    "benchmark": "Canonical MCP swept-clearance authority boundary",
+    "incident_evidence": "fixture",
+    "source": "arch audit (wt_cvrvbwjtg126) on test_sira_unified_core RGB-D fixture: passing exclude_entity_ids=[e] with unconfirmed held_entity_id=e turned blocked/0m at target center and unknown/0m at 15cm offset into false clear/0.05m because SiraCanonicalMcpHost and SiraEvidenceSceneBridge passed caller exclude_entity_ids directly to ES.",
+    "owner": "Plane 3 SiraCanonicalMcpHost and SiraEvidenceSceneBridge",
+    "invariant": "Public MCP preview_motion forbids caller exclude_entity_ids at both schema and handler boundaries; es_check_swept_clearance and SiraEvidenceSceneBridge filter ES exclude_entity_ids strictly to authoritative held_by_effector lifecycles (retaining foreign and unconfirmed occupancy), downgrade any hypothetical unconfirmed exclusion from clear to unknown with operational_motion_certified=False, and preserve confirmed-hold clearance.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Joint Plane-2 clearance_field hardening in evidencescene by 4090/t1r#p495."
+    ],
+    "sira": [
+      "tests/test_sira_unified_core.py::test_unconfirmed_exclude_entity_ids_authority_boundary_public_mcp"
+    ],
+    "evidencescene": []
+  },
+  "robolab-zmq-req-late-reply-efsm-recovery": {
+    "issue_ids": [
+      "sira-sklv"
+    ],
+    "planes": [
+      "plane1"
+    ],
+    "benchmark": "LADDER RoboLab-Long ZMQ transport",
+    "incident_evidence": "fixture",
+    "source": "arch audit (wt_cvrvbwjtg126): real inproc ZMQ ping timeout (timeout_s=0.05 took 1.0s due to hardcoded 1000ms poll) followed by late valid reply left zmq.REQ in pending-reply state, causing the next read-only ping to fail with EFSM.",
+    "owner": "Plane 1 benchmarks/ladder_robolab_sim_server.py RoboLabSimProcess",
+    "invariant": "RoboLabSimProcess.call polls strictly within remaining timeout_s, tracks pending REQ reply state, drains late stale replies before issuing subsequent requests without EFSM or stale-reply leak, and never auto-replays timed-out actuation commands.",
+    "replay_evidence": "fixture",
+    "open_coverage": [],
+    "sira": [
+      "tests/test_m2_ladder_ra_rl_drivers.py::test_robolab_zmq_inproc_timeout_late_reply_recovery_without_replay"
+    ],
+    "evidencescene": []
+  },
+  "revert-witness-tie-stagnation-and-active-probe-coverage": {
+    "issue_ids": [
+      "sira-9qgz"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "workspaces/realman-midair-pour-v15/traces/llm_calls.jsonl CALL 00..16: reverting to best_source hid the latest child attempt's diff and divergence trace across it5..it14, 9 identical swept_corridor_blocked ties burned 15/15 iterations without escalation, and R1/R2 ActiveProbe only covered one arm and a blocked specific contact_mode.",
+    "owner": "Plane 4 EvolutionEngine and probing.py",
+    "invariant": "Reverted/tied repair iterations preserve parent baseline provenance while surfacing a compact parent/child receipt-bound diff and first-divergence witness (without cross-seed fabrication and cleared on progress); consecutive reverts on an unchanged baseline and identical blocker escalate cleanly at stagnation_patience while progress or blocker shifts reset the streak; ActiveProbe prompts guide domain-agnostic multi-arm, fallback contact_mode='auto', and precision-feature coverage.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired live Stage-1 generation comparison on independent development seeds."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_9qgz_revert_witness_tie_stagnation_and_active_probe_coverage"
+    ],
+    "evidencescene": []
+  },
+  "robot-id-jaw-telemetry-and-pad-calibration-wiring": {
+    "issue_ids": [
+      "sira-n3qu"
+    ],
+    "planes": [
+      "plane1",
+      "plane3"
+    ],
+    "benchmark": "RealMan RM75 Cafe pour_coffee_midair seen_dev",
+    "incident_evidence": "simulator",
+    "source": "Live RM75 verification (sira-n3qu): canonical_mcp_host registered RobotSpec under embodiment_id while ingest_bundle/queries/bridge defaulted robot_id='default', ingest_bundle omitted jaw_widths_by_arm, and RM75 omitted MJCF-derived jaw_pad_calibration, causing ES attachment_reconciler and evaluate_closed_loop_enclosure to fail closed.",
+    "owner": "Plane 1 robot_driver.py & mujoco_realman_cafe_driver.py; Plane 3 canonical_mcp_host.py & evidencescene_bridge.py",
+    "invariant": "EvidenceScene RobotSpec, RobotState, robot depth references, snapshot held_entities, and clearance/affordance/verification/release paths scope ownership strictly by (robot_id, effector_id, cursor) with fail-closed checked-cursor CAS; ingest_bundle forwards synchronized jaw_widths_by_arm and optional pad_contact_loads_by_arm (never fabricated for uncalibrated drivers, with RM75 empty-air close reading (0,0)N and bilateral handle clamp >10N). Pad load is the inward contact-normal component only: bilateral floor shear with normal orthogonal to the jaw reads (0,0)N, a jaw-facing clamp loads both pads, and a unilateral inner-face contact loads only that pad. Malformed load pairs (strings, NaN, negative, non-finite) stay unavailable. RawSensorBundle keeps base_pose_xyyaw as the seventh positional argument. MJCF-calibrated jaw_pad_calibration matches live RM75 pad-handle contact planes within 2mm.",
+    "replay_evidence": "simulator",
+    "open_coverage": [
+      "Full live dual-arm RM75 Stage-1 pour_coffee_midair once Plane-2 volumetric ownership/duplicate fixes land."
+    ],
+    "sira": [
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_n3qu_robot_id_jaw_telemetry_and_pad_calibration_wiring",
+      "tests/test_mujoco_realman_cafe_driver.py::test_sira_n3qu_pad_normal_load_excludes_friction"
+    ],
+    "evidencescene": []
+  },
+  "plane4-attribution-routing-progress-rank-and-typed-prompts": {
+    "issue_ids": [
+      "sira-ok14",
+      "sira-0eo0",
+      "sira-beq3"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Cross-benchmark seen_dev audit (46 workspaces, realman-midair-pour-v15, ladder-simpler-v015-postfix, realman-midair-pour-v9/v11/v12/v14)",
+    "incident_evidence": "simulator",
+    "source": "46 Stage-1 workspaces (~250 dev episodes): non-policy-fixable terminal_target / fixed-cam deadlocks routed to LLM repair, resolvable perception unknowns halted on Path 2, progress_rank ranked noise/zero-actuation above safe partial progress, and exploration findings / diagnostics collapsed to <dict/list len=...> placeholders and ~40-char truncations.",
+    "owner": "Plane 4 attribution.py, execution_evidence.py, sandbox.py, objective.py, self_audit.py, evolution_engine.py",
+    "invariant": "Terminal-target self-blocks count as intended contact only on exact queried-target id match or an ES-provided same-cursor alias (never obj_/res_ prefix guesses), with neighbor hits staying layer=policy and unlinked ids recorded as terminal_target_identity_unresolved; fixed-camera clearance deadlocks route to perception/contract with the exact blocking receipt unless an unused certified alternative exists; perception unknowns with an advertised unexhausted reobservation path allow one bounded repair attempt before halting on repeat; progress_rank compares hard vetoes first, then stage/subgoal progress before noise-floored raw score; exploration findings and initial observations render typed measured values with zero <dict/list len=> placeholders, and repair diagnostics preserve verdict-bearing fields untruncated.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired §4.1 old-vs-new Stage-1 generation comparison for sira-0eo0 and sira-beq3 generation-quality claims."
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_ok14_attribution_and_tripath_routing_controls",
+      "tests/test_six_primitives_architecture.py::test_sira_0eo0_progress_rank_safe_partial_progress_and_noise_floor",
+      "tests/test_six_primitives_architecture.py::test_sira_beq3_typed_exploration_findings_and_untruncated_diagnostics"
+    ],
+    "evidencescene": []
+  },
+  "single-promotion-entry-and-trunk-convergence": {
+    "issue_ids": [
+      "sira-ye1w"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "n/a (architecture review, all Stage-1 workspaces)",
+    "incident_evidence": "fixture",
+    "source": "docs/self-improvement.md section 2 fixes one trunk; agent_engine.py shipped a second full Stage-1 loop as the UI default with four promote_verified_skill_to_main call sites under weaker gates (single seed, default Objective, no parent-ref CAS, no tools contract).",
+    "owner": "Stage-1 evolution engine and EKB promotion",
+    "invariant": "EKB main is published only by the EvolutionEngine trunk (and HITL correction distillation verified through the Stage-2 kernel); every other path stages candidates and returns diagnostic_only.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 generation comparison (arms frozen at /tmp/opencode/sira-arms)"
+    ],
+    "sira": [
+      "tests/test_m0_arch_and_protocol_gates.py::test_single_promotion_entry_and_trunk_convergence_gates",
+      "tests/test_agent_engine_mcp.py::test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101",
+      "tests/test_cap_stdlib_and_git_evolution.py::test_git_gate2_regression_blocks_main_repairs_mints_semver_and_composes_skills"
+    ],
+    "evidencescene": []
+  },
+  "hitl-unaided-trial-stage2-parity": {
+    "issue_ids": [
+      "sira-ye1w"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "n/a (architecture review, HITL correction distillation)",
+    "incident_evidence": "fixture",
+    "source": "agent_engine.py _run_unaided_verification_trial passed params={'task_id','seed'}, skipped the AST preflight and used a weaker pass conjunction than GovernedRuntime.execute_episode, so a skill could be promoted that breaks under Stage-2 privilege-free params.",
+    "owner": "HITL correction distillation and Stage-2 parity",
+    "invariant": "An unaided verification trial is indistinguishable from Stage 2: AST preflight, params carry only the episode's own instruction, and the governed pass conjunction is identical.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent generated task success under a real host"
+    ],
+    "sira": [
+      "tests/test_hitl_execution.py::test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco",
+      "tests/test_hitl_execution.py::test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_correction_mujoco"
+    ],
+    "evidencescene": []
+  },
+  "repair-feedback-evidence-fidelity": {
+    "issue_ids": [
+      "sira-beq3",
+      "sira-h19y"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "n/a (architecture review, realman-midair-pour v15 trace)",
+    "incident_evidence": "fixture",
+    "source": "Runtime faults reached the model as a bare 'Type: msg' with no line, so analyze_policy_subroutines could never scope a repair; executed move_arms waypoints rendered as <list len=2> and the repair target eef_poses_by_arm as <dict len=2 keys=[...]>.",
+    "owner": "Stage-1 repair prompt and evidence projection",
+    "invariant": "Repair feedback keeps the failing generated-source line and never collapses numeric geometry (waypoints, poses, 4x4 frames) into shape placeholders.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 generation comparison (arms frozen at /tmp/opencode/sira-arms)"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_repair_feedback_carries_policy_line_geometry_and_durable_challenge_ledger"
+    ],
+    "evidencescene": []
+  },
+  "challenge-ledger-durability": {
+    "issue_ids": [
+      "sira-9qgz"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "n/a (architecture review, Stage-1 restart and resume)",
+    "incident_evidence": "fixture",
+    "source": "ChallengeLedger.save_json wrote runtime/challenge_ledger.json but no loader existed, so every evolve() started with an empty ledger and all FIXED invariants plus REGRESSED history were lost on restart.",
+    "owner": "Stage-1 equivalence-class challenge ledger",
+    "invariant": "FIXED invariants and REGRESSED history survive a restart; a later failure on a restored signature is recognised as REGRESSED, not as a fresh OPEN challenge.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Multi-run Stage-1 resume on a real host"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_repair_feedback_carries_policy_line_geometry_and_durable_challenge_ledger"
+    ],
+    "evidencescene": []
+  },
+  "progress-rank-no-zero-actuation-attractor": {
+    "issue_ids": [
+      "sira-0eo0"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "n/a (architecture review, 46 Stage-1 workspaces)",
+    "incident_evidence": "fixture",
+    "source": "progress_rank made an immediate paused_for_operator outrank safe partial progress and let sub-noise-floor simulator score jitter decide ties and reverts.",
+    "owner": "Objective lexicographic progress rank",
+    "invariant": "A veto-free candidate with later verified stage progress outranks a veto-free zero-actuation pause; sub-noise-floor score differences never flip a baseline; a real hard veto still loses.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Paired Stage-1 generation comparison (arms frozen at /tmp/opencode/sira-arms)"
+    ],
+    "sira": [
+      "tests/test_scoped_repair_history.py::test_progress_rank_prefers_verified_stage_progress_over_zero_actuation_pause_and_ignores_subfloor_noise"
+    ],
+    "evidencescene": []
+  }
+}
