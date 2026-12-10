@@ -446,6 +446,35 @@ def validate_mcp_tool_output(
     return None if err is None else f"MCP output contract violation on `{tool_name}`: {err}"
 
 
+def reconciled_command_status(payload: Any, command_id: str) -> str | None:
+    """Read a terminal command outcome from a status query tied to the dispatched id."""
+    if not isinstance(payload, Mapping) or payload.get("command_id") != command_id or payload.get("found") is False:
+        return None
+    ledger = payload.get("ledger")
+    sources = [payload]
+    if isinstance(ledger, Mapping):
+        if ledger.get("command_id", command_id) != command_id or ledger.get("found") is False:
+            return None
+        sources.append(ledger)
+    terminal = {"done", "settled", "completed", "committed", "reconciled", "executed",
+                "limit_refusal", "refused", "aborted", "failed", "cancelled", "canceled", "rejected",
+                "not_executed", "not_dispatched", "halted_contact", "hard_guard_aborted", "partial_halt", "stopped"}
+    outcome = None
+    for source in sources:
+        if source.get("requires_reconciliation") is True:
+            return None
+        for key in ("ledger_state", "command_status", "state", "receipt", "status"):
+            if key not in source:
+                continue
+            value = source[key]
+            if key == "status" and value == "ok":
+                continue  # Success of the lookup alone says nothing about the command.
+            if not isinstance(value, str) or value.strip().lower() not in terminal:
+                return None
+            outcome = value.strip().lower()
+    return outcome
+
+
 def validate_mcp_tool_arguments(
     tool_name: str,
     input_schema: Mapping[str, Any] | None,

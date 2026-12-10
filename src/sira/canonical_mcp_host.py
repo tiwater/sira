@@ -532,15 +532,9 @@ class SiraCanonicalMcpHost:
             yaw_ref = cur_yaw if (isinstance(cur_pose, Mapping) and cur_pose.get("yaw_rad") is not None) else (math.atan2(cur_rot[1][2], cur_rot[0][2]) if (cur_rot is not None and abs(cur_rot[2][2]) < 0.5) else cur_yaw)
             res_wps = receipt.telemetry.get("resolved_waypoints_4x4") if (receipt.ok and isinstance(receipt.telemetry, Mapping)) else None
             use_res = isinstance(res_wps, Sequence) and len(res_wps) == len(waypoints) and all(isinstance(m, Sequence) and len(m) == 4 and isinstance(m[0], Sequence) and len(m[0]) == 4 for m in res_wps)
-            # A BOUND query certifies the REQUESTED path against the candidate corridor (EvidenceScene gate: the
-            # terminal goal must equal cand.grasp_pose_4x4 within 15 mm / 0.20 rad). Submitting an IK re-solve that
-            # drifted off the certified corridor would ask perception to certify contact for a path it never
-            # certified, so a bound query always forwards the requested poses; the resolved path stays a separate
-            # Plane-1 concern.
-            _cc_arg = args.get("contact_candidate")
-            bound_query = isinstance(_cc_arg, Mapping)
-            req_orient = "full_so3" if (use_res and not bound_query) else _classify_requested_waypoint_orientation(waypoints)
-            norm_wps = (_normalize_es_waypoints(res_wps) if (use_res and not bound_query)
+            # A candidate changes which contact region ES may exclude, never the driver's path.
+            req_orient = "full_so3" if use_res else _classify_requested_waypoint_orientation(waypoints)
+            norm_wps = (_normalize_es_waypoints(res_wps) if use_res
                         else _normalize_es_waypoints(waypoints, base_rot=cur_rot, base_yaw=yaw_ref))
             unmeas_comp: list[str] = []
             if len(norm_wps) >= 1:
@@ -681,14 +675,16 @@ class SiraCanonicalMcpHost:
                 drv_res = drv_q(wire_cid)
             except Exception:
                 drv_res = None
-            if isinstance(drv_res, Mapping):
-                drv_cid = drv_res.get("command_id")
-                if drv_cid is not None and str(drv_cid).strip() not in (cid, wire_cid):
-                    return {**defaults, "command_id": cid, "reported_command_id": str(drv_cid).strip(), "status": "id_mismatch", "found": False}
-                if drv_res.get("found") is True or str(drv_res.get("status") or "").strip().lower() not in ("", "not_found"):
-                    merged = {**defaults, **(self._command_ledger.get(cid) or {}), **dict(drv_res), "command_id": cid, "found": True}
-                    self._command_ledger[cid] = merged
-                    return merged
+            if not isinstance(drv_res, Mapping):
+                return {**defaults, "command_id": cid, "status": "unknown", "found": False}
+            ledger = drv_res.get("ledger")
+            if drv_res.get("command_id") != wire_cid or (isinstance(ledger, Mapping) and ledger.get("command_id", wire_cid) != wire_cid):
+                return {**defaults, "command_id": cid, "status": "id_mismatch", "found": False}
+            found = drv_res.get("found", drv_res.get("status") not in (None, "", "not_found"))
+            reply = {**defaults, **drv_res, "command_id": cid, "found": found}
+            if isinstance(ledger, Mapping) and "command_id" in ledger:
+                reply["ledger"] = {**ledger, "command_id": cid}
+            return reply
         rec = self._command_ledger.get(cid)
         return {**defaults, "command_id": cid, "status": "not_found", "found": False} if rec is None else {**defaults, **dict(rec), "found": True}
 

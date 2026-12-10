@@ -43,6 +43,14 @@ class Journal:
         row = self.db.execute("SELECT receipt FROM commands WHERE id=?", (command_id,)).fetchone()
         return (False, None) if row is None else (True, json.loads(row[0]) if row[0] else None)
 
+    def unresolved_for_run(self, run_tag: str) -> tuple[str, str] | None:
+        prefix = run_tag + "::"
+        row = self.db.execute(
+            "SELECT id, request FROM commands WHERE receipt IS NULL AND substr(id, 1, ?) = ? ORDER BY rowid LIMIT 1",
+            (len(prefix), prefix),
+        ).fetchone()
+        return (row[0], json.loads(row[1])["command_id"]) if row else None
+
     def claim(self, command_id: str, request: dict) -> tuple[bool, dict | None]:
         value = canonical(request)
         with self.db:

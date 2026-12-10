@@ -22,7 +22,7 @@ import time
 from typing import Any, Callable, Mapping, Sequence
 
 from .journal import Journal
-from .mcp_protocol import McpClient, _utc_hms, validate_mcp_tool_arguments, validate_mcp_tool_output
+from .mcp_protocol import McpClient, _utc_hms, reconciled_command_status, validate_mcp_tool_arguments, validate_mcp_tool_output
 from .robo_std import ROBO_SANDBOX_NAMESPACE, _ReadOnlyNamespace
 from .self_audit import loaded_code_identity, compact_json_preview, compact_json_value, extract_step_outcome_projection, format_policy_runtime_error, project_spatial_entity_evidence
 from .spatial_contract import CONTACT_VERIFICATION_BLOCK_VERDICTS, PERCEPTION_BLOCK_STATUSES, SceneCursor, refused_motion_preview
@@ -819,7 +819,7 @@ class GovernedMcpProxy:
         self.call_count = self.actuation_call_count = self.readonly_call_count = self.duplicate_non_idempotent_count = 0
         self.unknown_events_observed = self.total_physical_steps = 0
         self.last_command_id = self.last_journal_id = self.pending_unknown_command_id = self.in_flight_call = None
-        self._pending_unknown_requested_id = None
+        self._pending_claim_key = None
         self._terminal_helper_fault = self.last_spatial_cursor = self.last_rpc_error = None
         self.initial_remaining_steps = self.final_remaining_steps = self.terminal_stationary_ticks = self._last_step_id = self._last_rem_steps = None
         self.pending_unknown = self._unresolved_perception_block = self.acted_after_perception_block = False
@@ -831,6 +831,15 @@ class GovernedMcpProxy:
         self.non_idempotent_counts: dict[str, int] = {}
         self.non_idempotent_intent_counts: dict[str, int] = {}
         self._schema_miss_index: dict[tuple[str, str], dict[str, Any]] = {}
+
+        if self._block_actuation_on_pending_unknown and Path(self._journal_path).is_file():
+            with Journal(self._journal_path) as journal:
+                self._restore_pending(journal)
+
+    def _restore_pending(self, journal: Journal) -> None:
+        if pending := journal.unresolved_for_run(self._run_tag):
+            claim_key, command_id = pending
+            self._mark_unknown(command_id, claim_key)
 
     def budget_snapshot(self) -> dict[str, Any]:
         """Return remaining read-only vs actuation MCP call budget telemetry (sira-bgo)."""
@@ -846,15 +855,12 @@ class GovernedMcpProxy:
         return {**counts, "mode": "combined", "max_calls": int(self._max_calls), "remaining_calls": rem,
                 "remaining_actuation_calls": rem, "remaining_readonly_calls": rem}
 
-    def _mark_unknown(self, command_id: str | None, requested_command_id: str | None = None) -> None:
+    def _mark_unknown(self, command_id: str | None, claim_key: str | None = None) -> None:
         self.unknown_events_observed += 1
         self.pending_unknown = True
         self.queried_after_unknown = False
         self.pending_unknown_command_id = command_id
-        # A host that does not echo the id leaves the proxy with only its journal id, while the policy reconciles
-        # with the command id it dispatched -- the one the host actually knows. Remember both so a correct
-        # reconciliation is not mistaken for an unreconciled outcome (which would wedge every later actuation).
-        self._pending_unknown_requested_id = requested_command_id
+        self._pending_claim_key = claim_key
 
     def snapshot_in_flight(self) -> dict[str, Any] | None:
         cur = self.in_flight_call
@@ -868,7 +874,11 @@ class GovernedMcpProxy:
 
     def mark_reconciled_by_operator(self, command_id: str = "") -> None:
         """Record that an outstanding unknown receipt was reconciled via host status query during takeover."""
-        if self.pending_unknown:
+        if self.pending_unknown and self.pending_unknown_command_id in command_id.split(","):
+            if self._pending_claim_key is not None:
+                with Journal(self._journal_path) as journal:
+                    journal.record(self._pending_claim_key, {"status": "reconciled", "command_id": self.pending_unknown_command_id})
+            self._pending_claim_key = self.pending_unknown_command_id = None
             self.queried_after_unknown = True
             self.pending_unknown = False
             self.journal_entries.append(
@@ -896,8 +906,8 @@ class GovernedMcpProxy:
         ann = spec.get("annotations") or {}
         is_non_idempotent = (ann.get("idempotentHint") is False) or bool(ann.get("destructiveHint"))
         requires_reconciliation = bool(ann.get("traxReconciliationRequired"))
-        should_journal = is_non_idempotent or requires_reconciliation
         is_read_only = bool(ann.get("readOnlyHint"))
+        should_journal = not is_read_only and (is_non_idempotent or requires_reconciliation or "command_id" in prop_names)
 
         def _invoke(*args: Any, **kwargs: Any) -> Any:
             if self._cancel_token is not None:
@@ -950,7 +960,7 @@ class GovernedMcpProxy:
             # Preserve the dispatch-time arguments for both success and lost-reply evidence.
             recorded_args = deepcopy(call_args)
 
-            is_reconcile_tool = name in ("query_command_status", "query_action_status", "reconcile_command") or "command_status" in name or "action_status" in name or "reconcil" in name
+            is_reconcile_tool = is_read_only and name in ("query_command_status", "query_action_status", "reconcile_command")
             refusal_payload = refused_motion_preview(self.trace, call_args) if name == "move_arms" and not is_read_only else None
             if not is_read_only and self._block_actuation_on_pending_unknown and self.pending_unknown and not is_reconcile_tool:
                 refusal_payload = {"ok": False, "status": "reconciliation_required", "receipt": "refused_pending_unknown",
@@ -1009,15 +1019,14 @@ class GovernedMcpProxy:
                             self._notify_step("completed", self.trace[-1])
                             return dict(prior_receipt)
                         # Claimed but unresolved: uncertainty never authorizes redispatch.
-                        self._mark_unknown(claim_key)
-                        self.last_command_id = claim_key
+                        self._mark_unknown(dispatched_command_id or journal_id, claim_key)
+                        self.last_command_id = self.pending_unknown_command_id
                         raise RuntimeError(f"Command `{claim_key}` was already dispatched and its outcome is unknown; reconcile with query_command_status before retrying.")
 
             def contract_violation(boundary: str, detail: str) -> None:
                 self.output_contract_violations.append({"step": self.call_count, "tool": name, "boundary": boundary, "detail": detail})
-                if journal_id is not None:
-                    with Journal(self._journal_path) as journal:
-                        journal.record(journal_id, {"status": "CONTRACT_VIOLATION", "latency_ms": ms})
+                if should_journal:
+                    self._mark_unknown(dispatched_command_id or journal_id, claim_key)
                 v_entry = {"step": self.call_count, "action": name, "arguments": recorded_args, "state": "CONTRACT_VIOLATION", "latency_ms": ms, "non_idempotent": is_non_idempotent, "read_only": is_read_only, "output_contract_violation": detail}
                 self.methods.append(name); self.trace.append(v_entry); self.journal_entries.append(v_entry)
                 raise McpOutputContractError(detail)
@@ -1049,19 +1058,15 @@ class GovernedMcpProxy:
                     self.last_rpc_error = {"tool": name, "code": err_obj.get("code"), "message": err_msg, "data": dict(err_data)}
                     if err_data.get("kind") == "mcp_output_contract_violation":
                         contract_violation("producer_server", err_msg)
-                    definitive_rejection = True
+                    definitive_rejection = err_obj.get("code") in (-32700, -32600, -32601, -32602)
                     raise RuntimeError(f"Host rejected `{name}`: {err_msg}")
                 payload = extract_mcp_payload(resp_obj)
             except McpOutputContractError:
-                # The handler already ran (and may have actuated) before its output failed validation.
-                if should_journal:
-                    self._mark_unknown(claim_key or journal_id)
                 raise
             except Exception:
                 self.in_flight_call = None
                 if definitive_rejection:
-                    # The host answered with a JSON-RPC error: nothing was dispatched, so this is NOT an unknown
-                    # physical outcome. Record a terminal rejection instead of blocking actuation forever.
+                    # Protocol validation rejected the request before the tool handler ran.
                     eff_cid = claim_key or journal_id
                     if eff_cid is not None:
                         with Journal(self._journal_path) as journal:
@@ -1078,7 +1083,7 @@ class GovernedMcpProxy:
                     # Rule 6: transport/timeout failure after claim leaves physical outcome unknown;
                     # require reconciliation against the exact host-dispatched command_id.
                     eff_cid = dispatched_command_id or journal_id
-                    self._mark_unknown(eff_cid)
+                    self._mark_unknown(eff_cid, claim_key)
                     if eff_cid is not None:
                         self.last_command_id = eff_cid
                     if journal_id is not None:
@@ -1109,7 +1114,6 @@ class GovernedMcpProxy:
             if self._after_call is not None:
                 payload = self._after_call(name, call_args, payload)
             canonical_command_id: str | None = None
-            _req_cid = str(recorded_args.get("command_id")) if isinstance(recorded_args, Mapping) and recorded_args.get("command_id") else None
             if journal_id is not None:
                 if isinstance(payload, Mapping):
                     existing_cmd = payload.get("command_id")
@@ -1117,7 +1121,7 @@ class GovernedMcpProxy:
                     if not existing_cmd or not existing_jid:
                         payload = dict(payload)
                         if not existing_cmd:
-                            payload["command_id"] = journal_id
+                            payload["command_id"] = dispatched_command_id or journal_id
                         if not existing_jid:
                             payload["journal_id"] = journal_id
                     canonical_command_id = str(payload.get("command_id") or journal_id)
@@ -1287,9 +1291,8 @@ class GovernedMcpProxy:
                     self.contact_aborts.append(
                         {"step": self.call_count, "tool": name, "reason": halt_detail}
                     )
-                    if is_non_idempotent or bool(payload.get("requires_reconciliation")):
-                        self._mark_unknown(canonical_command_id or journal_id,
-                                           str(recorded_args.get("command_id")) if isinstance(recorded_args, Mapping) and recorded_args.get("command_id") else None)
+                    if not is_read_only and (is_non_idempotent or bool(payload.get("requires_reconciliation"))):
+                        self._mark_unknown(dispatched_command_id or canonical_command_id, claim_key)
 
                 if payload.get("status") == "limit_refusal":
                     status_str = f"LIMIT_REFUSAL: {payload.get('violated_limit', '')}"
@@ -1304,54 +1307,31 @@ class GovernedMcpProxy:
                         self.dry_run_refusals.append(ref_item)
                     else:
                         self.limit_refusals.append(ref_item)
-                elif payload.get("receipt") == "unknown":
+                elif not is_read_only and (payload.get("receipt") == "unknown" or p_status == "unknown"):
                     status_str = "UNKNOWN (ack timeout)"
-                    self._mark_unknown(canonical_command_id or journal_id, _req_cid)
+                    self._mark_unknown(dispatched_command_id or canonical_command_id, claim_key)
                 elif payload.get("receipt"):
                     status_str = str(payload["receipt"])
                 elif payload.get("status"):
                     status_str = str(payload["status"])
 
             if self.pending_unknown and is_reconcile_tool:
-                # Only a DEFINITE outcome lifts the veto. A partial halt or a guard abort is definite (the command
-                # stopped at a known point), so those count; `running` / `in_flight` / `unknown` do not, because the
-                # physical outcome is still open and a further dispatch could double-execute or collide with it.
-                terminal_statuses = {
-                    "done", "ok", "settled", "completed", "committed", "reconciled", "executed",
-                    "limit_refusal", "refused", "aborted", "failed", "cancelled", "canceled", "rejected",
-                    "not_executed", "halted_contact", "hard_guard_aborted", "partial_halt", "stopped",
-                }
                 req_cid = recorded_args.get("command_id")
-                resp_cid = payload.get("command_id") if isinstance(payload, Mapping) else None
-                exp_ids = {str(v) for v in (self.pending_unknown_command_id,
-                                            getattr(self, "_pending_unknown_requested_id", None)) if v}
-                if not exp_ids:
-                    # No pending id to match (e.g. a read-only tool reported an unknown receipt): an unrelated
-                    # command id must NOT clear the veto.
-                    cid_ok = False
-                else:
-                    # The request must name a pending command, and a response that identifies a DIFFERENT command
-                    # must never lift the veto (a host that ignores the queried id cannot authorise a retry).
-                    req_match = req_cid is not None and str(req_cid) in exp_ids
-                    resp_conflict = resp_cid is not None and str(resp_cid) not in exp_ids
-                    cid_ok = req_match and not resp_conflict
-                terminal_ok = False
-                if isinstance(payload, Mapping) and payload.get("found") is not False:
-                    for k in ("status", "receipt", "ledger_state", "state"):
-                        v = payload.get(k)
-                        if isinstance(v, str) and v.strip().lower() in terminal_statuses:
-                            terminal_ok = True
-                            break
-                if cid_ok and terminal_ok:
+                if req_cid and req_cid == self.pending_unknown_command_id and reconciled_command_status(payload, req_cid):
+                    resolved_key = self._pending_claim_key
                     self.queried_after_unknown = True
                     self.pending_unknown = False
                     self.pending_unknown_command_id = None
-                    self._pending_unknown_requested_id = None
+                    self._pending_claim_key = None
+                    if resolved_key is not None:
+                        with Journal(self._journal_path) as journal:
+                            journal.record(resolved_key, dict(payload))
+                            self._restore_pending(journal)
                     status_str = f"RECONCILED ({status_str})"
                     if isinstance(payload, Mapping) and isinstance(payload.get("physical_steps"), (int, float)) and not isinstance(payload.get("physical_steps"), bool):
                         self.total_physical_steps += max(0, int(payload["physical_steps"]))
 
-            if claim_key is not None:
+            if claim_key is not None and claim_key != self._pending_claim_key:
                 with Journal(self._journal_path) as journal:
                     journal.record(claim_key, {"status": status_str, "latency_ms": ms})
 

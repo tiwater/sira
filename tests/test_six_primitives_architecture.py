@@ -297,6 +297,60 @@ def run_policy(mcp, params):
     assert ev.physical_steps == 5
 
 
+def test_post_dispatch_sensor_failure_requires_terminal_driver_receipt(tmp_path, monkeypatch):
+    from sira.journal import Journal
+    from sira.sandbox import GovernedMcpProxy
+
+    driver = _MiniArmDriver()
+    driver.reset("reach", seed=0)
+    world = EmbodiedWorld(driver=driver)
+    db = tmp_path / "dispatch.sqlite"
+
+    def new_proxy():
+        return GovernedMcpProxy(world.mcp_client, world.policy_tools(), journal_path=db, run_tag="fixture",
+                                block_actuation_on_pending_unknown=True)
+
+    proxy = new_proxy()
+    move = {"waypoints_by_arm": {"arm": [[0.35, 0.0, 0.2]]}, "command_id": "motion"}
+
+    def sensor_error():
+        raise OSError("fixture observation failed")
+
+    with monkeypatch.context() as m:
+        m.setattr(driver, "read_raw_sensors", sensor_error)
+        with pytest.raises(RuntimeError, match="fixture observation failed"):
+            proxy.move_arms(**move)
+    assert driver._steps == 4 and proxy.pending_unknown
+    with Journal(db) as journal:
+        assert journal.lookup("fixture::motion") == (True, None)
+    assert proxy.hold(steps=1)["status"] == "reconciliation_required"
+
+    # A restart with the original intent must reconcile against the wire id.
+    proxy = new_proxy()
+    assert proxy.hold(steps=1)["status"] == "reconciliation_required"
+    assert proxy.move_arms(**move)["status"] == "reconciliation_required"
+    assert proxy.pending_unknown_command_id == "motion" and driver._steps == 4
+    for reply in ({"status": "ok", "ledger_state": "running"},
+                  {"command_id": "motion", "status": "ok", "ledger_state": "running"},
+                  {"command_id": "motion", "status": "ok", "ledger": {"status": "in_flight"}},
+                  {"command_id": "motion", "status": "done", "requires_reconciliation": True},
+                  {"command_id": "motion", "status": "not_found"},
+                  {"command_id": "other", "status": "done"},
+                  {"command_id": "motion", "found": False, "status": "done"}):
+        with monkeypatch.context() as m:
+            m.setattr(driver, "query_command_status", lambda _cid: reply)
+            proxy.query_command_status(command_id="motion")
+        assert proxy.pending_unknown and proxy.hold(steps=1)["status"] == "reconciliation_required"
+    resolved = proxy.query_command_status(command_id="motion")
+    assert resolved["status"] == "done" and not proxy.pending_unknown
+    with Journal(db) as journal:
+        assert journal.lookup("fixture::motion") == (True, resolved)
+    proxy.move_arms(**move)
+    assert driver._steps == 4
+    proxy.hold(steps=1)
+    assert driver._steps == 5
+
+
 def test_tri_path_router_and_evolution_engine_path2_circuit_breaker_and_sira_1vv(tmp_path: Path) -> None:
     """Primitives 3, 4, 6 (`EvolutionEngine`, `ExecutableKnowledge`, `TriPathRouter`) & sira-1vv."""
     # 1. sira-1vv: Honest budget note after read-only probe + zero_actuation_self_block on <100 step budgets
@@ -1457,6 +1511,15 @@ def test_sira_3px_complete_synthesis_evidence_and_subroutine_repair_lineage(tmp_
     )
     assert promo_t["promoted"] is True
     runner._record_stage1_exposure(ws_tamper, dev_task="reach", dev_seed=0, verify_seeds=[0], regression_tasks=None)
+    # The same frozen skill uses a stable command_id. Each independent reset must dispatch it once.
+    receipts = []
+    for _ in range(2):
+        replay = runner.run_stage2_eval(ws_dir=ws_tamper, driver=drv, bridge=None, policy_source=policy_src,
+                                        policy_origin="ekb_main", policy_version=promo_t["policy_version"],
+                                        eval_tasks=[("reach", 0)], split_kind="seen_dev")
+        assert replay["passed"] == 1 and replay["episodes"][0]["physical_steps"] == drv._steps == 4
+        receipts.append(Path(replay["receipt_path"]))
+    assert receipts[0] != receipts[1] and all(path.is_file() for path in receipts)
     # Overwrite llm_calls.jsonl with records omitting `prompt_chars`, omitting `response_chars`, or source-only -> Stage 2 replay MUST refuse each!
     for replay_bad_rec in (
         {"extracted_source": policy_src},
@@ -1552,6 +1615,8 @@ def test_sira_3px_complete_synthesis_evidence_and_subroutine_repair_lineage(tmp_
     )
     out_sub = evo_sub.evolve()
     assert out_sub.converged is True and out_sub.promoted_skill is not None
+    scope = json.loads((ws_sub / "runtime" / "stage1_exposure.json").read_text())["exposure_domain"]
+    assert scope == {"driver": f"{_MiniArmDriver.__module__}:_MiniArmDriver", "embodiment_id": "mini_arm", "evidence_tier": "fixture"}
     runner._record_stage1_exposure(ws_sub, dev_task="reach", dev_seed=0, verify_seeds=[0, 1], regression_tasks=None)
 
     promoted_rel = out_sub.promoted_skill["skill_py_path"]
@@ -5622,11 +5687,26 @@ def test_sira_ok14_attribution_and_tripath_routing_controls(tmp_path: Path) -> N
 
     # 5. Control: policy genuinely chose a blocked path while a certified alternative was available -> MUST stay layer=policy!
     tr_ctrl = [
-        {"step": 1, "action": "es_query_affordances", "read_only": True, "arguments": {"entity_id": "carafe"}, "spatial_entities": {"carafe": {"candidate_count": 3}}, "outcome": {"decision": "clear", "cursor": cur}},
+        {"step": 1, "action": "es_query_affordances", "read_only": True, "arguments": {"entity_id": "carafe", "arm": "left_arm"}, "spatial_entities": {"carafe": {"candidate_count": 3}}, "outcome": {"decision": "clear", "cursor": cur}},
         {"step": 2, "action": "preview_motion", "read_only": True, "arguments": {"arm": "left_arm"}, "outcome": {"decision": "blocked", "collision_phase": "terminal_target", "blocking_entity_id": "carafe", "cursor": cur}},
     ]
     a_ctrl = _run_attr(tr_ctrl, blk_term)
     assert a_ctrl["layer"] == "policy" and a_ctrl["auto_repair_eligible"] is True
+
+    # Only the candidate on the failing sweep can explain a corridor miss.
+    binding = {"entity_id": "carafe", "candidate_id": "handle-1", "cursor": cur}
+    failing = {**tr_term[-1], "arguments": {"arm": "left_arm", "contact_candidate": binding}}
+    reason = "terminal_segment_outside_candidate_approach_corridor"
+    blocked = [{**blk_term[0], "detail": reason}]
+    bound = _run_attr([tr_term[0], failing], blocked)
+    assert (bound["code"], bound["contact_candidate_id"]) == ("bound_terminal_corridor_miss", "handle-1")
+    assert _run_attr([tr_term[0], failing], blk_term)["layer"] == "perception"
+    for other in ({"arm": "right_arm"}, {"contact_candidate": {**binding, "entity_id": "another"}},
+                  {"contact_candidate": {**binding, "cursor": {**cur, "revision": 1}}}, {}):
+        prior = {**failing, "step": 2, "arguments": {**failing["arguments"], **other}}
+        last = {**tr_term[-1], "step": 3}
+        unrelated = _run_attr([tr_term[0], prior, last], [{**blocked[0], "step": 3}])
+        assert unrelated["layer"] == "perception" and "contact_candidate_id" not in unrelated
 
     # 6. Neighbor-entity control (AGENTS.md §5): terminal_target hitting a known NEIGHBOR at the same cursor MUST stay layer=policy!
     tr_nbr = [

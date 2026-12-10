@@ -1563,7 +1563,8 @@
       "Driver class was absent in old manifests, so legacy records for the same embodiment and evidence tier are conservatively included."
     ],
     "sira": [
-      "tests/test_new_arch_e2e_acceptance.py::test_split_quarantine_spans_workspaces_and_frozen_skill_history"
+      "tests/test_new_arch_e2e_acceptance.py::test_split_quarantine_spans_workspaces_and_frozen_skill_history",
+      "tests/test_new_arch_e2e_acceptance.py::test_direct_engine_exposure_is_checked_without_workspace_metadata"
     ],
     "evidencescene": []
   },
@@ -2610,6 +2611,50 @@
     ],
     "sira": [
       "tests/test_scoped_repair_history.py::test_progress_rank_prefers_verified_stage_progress_over_zero_actuation_pause_and_ignores_subfloor_noise"
+    ],
+    "evidencescene": []
+  },
+  "post-dispatch-sensor-failure-and-command-reconciliation": {
+    "issue_ids": [
+      "sira-yneq",
+      "sira-mji1"
+    ],
+    "planes": [
+      "plane3",
+      "plane4"
+    ],
+    "benchmark": "Miniature arm contract fixture",
+    "incident_evidence": "fixture",
+    "source": "The fixture driver advances four steps, then sensor acquisition fails before the MCP reply.",
+    "owner": "Canonical MCP host and governed runtime",
+    "invariant": "An ambiguous command remains pending across restart until its driver reports a terminal outcome for the same command ID.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Lost replies on physical hardware"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_post_dispatch_sensor_failure_requires_terminal_driver_receipt"
+    ],
+    "evidencescene": []
+  },
+  "independent-stage2-attempt-journals": {
+    "issue_ids": [
+      "sira-okpd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "Miniature arm Stage 2 fixture",
+    "incident_evidence": "fixture",
+    "source": "Two evaluations in one workspace execute the same frozen fixture skill with a fixed command ID.",
+    "owner": "Stage 2 evaluation runner",
+    "invariant": "Each new evaluation dispatches the command in its own episode and retains a separate receipt.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Physical robot execution"
+    ],
+    "sira": [
+      "tests/test_six_primitives_architecture.py::test_sira_3px_complete_synthesis_evidence_and_subroutine_repair_lineage"
     ],
     "evidencescene": []
   }

@@ -1228,7 +1228,12 @@ def project_spatial_entity_evidence(
             if (ctr := _compact_xyz(eg.get("centroid_xyz_m"))) is not None: aff_e.setdefault("center_xyz_m", ctr)
             if isinstance(eg.get("top_z_m"), (int, float)) and not isinstance(eg.get("top_z_m"), bool): aff_e["top_z_m"] = round(float(eg["top_z_m"]), 4)
             if (gxyz := _compact_xyz(bc.get("grasp_xyz_m"))) is not None: aff_e["grasp_xyz_m"] = gxyz
-            if cands: aff_e["candidate_count"] = len(cands)
+            if cands:
+                aff_e["candidate_count"] = len(cands)
+                ids = [c["candidate_id"] for c in cands
+                                          if isinstance(c, Mapping) and isinstance(c.get("candidate_id"), str)]
+                if ids:
+                    aff_e["candidate_ids"] = ids
     return out
 
 

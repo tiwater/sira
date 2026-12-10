@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import json
 from pathlib import Path
@@ -234,115 +235,105 @@ def read_stage1_checkpoint(
     raise ValueError("Checkpoint has no matching development receipt for its source and live contract")
 
 
+def stage1_exposure_domain(driver: Any, contract: WorldContractDigest) -> dict[str, str]:
+    domain = {"embodiment_id": contract.embodiment_id, "evidence_tier": contract.evidence_source}
+    if driver is not None:
+        domain["driver"] = f"{type(driver).__module__}:{type(driver).__qualname__}"
+    return domain
+
+
+def load_or_reconstruct_stage1_exposure(ws_dir: Path, *, persist: bool = True) -> tuple[set[str], set[str], str]:
+    """Read the exposure manifest or conservatively reconstruct it from development evidence."""
+    exp_path = ws_dir / "runtime" / "stage1_exposure.json"
+    if exp_path.is_file():
+        try:
+            raw = json.loads(exp_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise ValueError(f"Unreadable Stage-1 exposure manifest {exp_path}: {exc}") from exc
+        if not isinstance(raw, dict) or not isinstance(raw.get("exposed_task_seeds"), list):
+            raise ValueError(f"Malformed Stage-1 exposure manifest {exp_path}: missing `exposed_task_seeds` list")
+        pairs = {str(x) for x in raw["exposed_task_seeds"] if str(x).strip()}
+        unseeded = {str(x) for x in (raw.get("unseeded_exposed_tasks") or ()) if str(x).strip()}
+        st = str(raw.get("status") or "verified_manifest")
+        return pairs, unseeded, st
+
+    pairs, unseeded = set(), set()
+
+    def observe(task, seed):
+        if task:
+            if seed is None:
+                unseeded.add(str(task))
+            else:
+                pairs.add(f"{task}:{int(seed)}")
+
+    recordings = ws_dir / "recordings"
+    for p in recordings.glob("explore-*.json"):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        stem = p.stem.removeprefix("explore-")
+        task = doc.get("task_id") or (stem.rsplit("-r", 1)[0] if "-r" in stem else "")
+        observe(task, doc.get("seed", (doc.get("finding") or {}).get("seed")))
+    for p in recordings.glob("sira-evidence-s1-*.json"):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if doc.get("split_kind") == "seen_dev":
+            observe(doc.get("task_id"), doc.get("seed"))
+    for p in recordings.glob("trax-exec-*.json"):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        ex = doc.get("execution") or {}
+        task = doc.get("task_id")
+        diagnostics = ex.get("multiseed_diagnostics") or ()
+        seed = ((ex.get("verify_result") or {}).get("metrics") or {}).get("seed")
+        if seed is not None or not any(d.get("task_id") == task for d in diagnostics if isinstance(d, dict)):
+            observe(task, seed)
+        for row in diagnostics:
+            if isinstance(row, dict):
+                observe(row.get("task_id"), row.get("seed"))
+    for p in (ws_dir / "knowledge" / "skills").glob("*/*/meta.json"):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        for seed in doc.get("verified_seeds") or (None,):
+            observe(doc.get("skill_name"), seed)
+
+    if unseeded or (not pairs and (ws_dir / "traces" / "llm_calls.jsonl").is_file()):
+        return pairs, unseeded, "unverified_legacy_exposure"
+    if not pairs:
+        return pairs, unseeded, "fresh_workspace"
+    if persist:
+        # Re-read under the writer's lock so reconstruction cannot overwrite a concurrent exposure.
+        manifest = record_stage1_exposure(ws_dir, task_seeds=())
+        return set(manifest["exposed_task_seeds"]), set(manifest["unseeded_exposed_tasks"]), manifest["status"]
+    return pairs, unseeded, "reconstructed_from_traces"
+
+
 def record_stage1_exposure(
     ws_dir: Path,
     *,
     task_seeds: Sequence[tuple[str, int]],
     exposure_domain: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Merge Stage-1 development exposure into `runtime/stage1_exposure.json` (docs/self-improvement.md §5).
-
-    Exposure must be recorded no matter how Stage 1 was entered — CLI runner or a direct `EvolutionEngine`
-    call — otherwise a later held-out receipt cannot prove the absence of overlap and must be refused.
-    """
-    import fcntl
-    import json
-    import os
-    import threading
+    """Merge development cases atomically for both the runner and direct engine callers."""
+    from .knowledge_base import _atomic_write_text
 
     exp_path = Path(ws_dir) / "runtime" / "stage1_exposure.json"
     exp_path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = exp_path.with_name("stage1_exposure.lock")
     with lock_path.open("a+", encoding="utf-8") as lock_fh:
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
-        try:
-            existing = json.loads(exp_path.read_text(encoding="utf-8")) if exp_path.is_file() else {}
-            if not isinstance(existing, dict):
-                existing = {}
-            # Never conflict with a runner-written domain: the engine records exposure for ANY entry path and must
-            # not invalidate a manifest that already carries a driver-scoped domain.
-            stored_domain = existing.get("exposure_domain")
-            exposed = {str(p) for p in (existing.get("exposed_task_seeds") or ())}
-            unseeded = {str(t) for t in (existing.get("unseeded_exposed_tasks") or ())}
-            if not exp_path.is_file():
-                # No manifest yet: never under-count. Reconstruct prior Stage-1 exposure exactly as the canonical
-                # runner does (explore recordings, Stage-1 evidence, legacy exec recordings, promoted skill seeds).
-                all_seen: set[str] = set()
-                seeded: set[str] = set()
-                rec_dir = Path(ws_dir) / "recordings"
-                if rec_dir.is_dir():
-                    for rec in sorted(rec_dir.glob("explore-*.json")):
-                        try:
-                            doc = json.loads(rec.read_text(encoding="utf-8"))
-                        except (OSError, ValueError):
-                            continue
-                        finding = doc.get("finding") if isinstance(doc.get("finding"), dict) else {}
-                        stem = rec.stem[len("explore-"):]
-                        tid = str(doc.get("task_id") or (stem.rsplit("-r", 1)[0] if "-r" in stem else "") or "").strip()
-                        if tid:
-                            all_seen.add(tid)
-                            seed = doc.get("seed", finding.get("seed"))
-                            if seed is not None:
-                                exposed.add(f"{tid}:{int(seed)}")
-                                seeded.add(tid)
-                    for rec in rec_dir.glob("sira-evidence-s1-*.json"):
-                        try:
-                            doc = json.loads(rec.read_text(encoding="utf-8"))
-                        except (OSError, ValueError):
-                            continue
-                        if doc.get("split_kind") == "seen_dev" and doc.get("task_id"):
-                            tid = str(doc["task_id"])
-                            all_seen.add(tid)
-                            if type(doc.get("seed")) is int:
-                                exposed.add(f"{tid}:{doc['seed']}")
-                                seeded.add(tid)
-                    for rec in sorted(rec_dir.glob("trax-exec-*.json")):
-                        try:
-                            doc = json.loads(rec.read_text(encoding="utf-8"))
-                        except (OSError, ValueError):
-                            continue
-                        tid = str(doc.get("task_id") or "").strip()
-                        if tid:
-                            all_seen.add(tid)
-                        ex = doc.get("execution") if isinstance(doc.get("execution"), dict) else {}
-                        for d in ex.get("multiseed_diagnostics") or ():
-                            if isinstance(d, dict) and d.get("task_id") and d.get("seed") is not None:
-                                dt = str(d["task_id"]).strip()
-                                exposed.add(f"{dt}:{int(d['seed'])}")
-                                seeded.add(dt)
-                        vr_m = ((ex.get("verify_result") or {}).get("metrics") or {}) if isinstance(ex.get("verify_result"), dict) else {}
-                        if tid and vr_m.get("seed") is not None:
-                            exposed.add(f"{tid}:{int(vr_m['seed'])}")
-                            seeded.add(tid)
-                skills_dir = Path(ws_dir) / "knowledge" / "skills"
-                if skills_dir.is_dir():
-                    for mf in sorted(skills_dir.glob("*/*/meta.json")):
-                        try:
-                            meta = json.loads(mf.read_text(encoding="utf-8"))
-                        except (OSError, ValueError):
-                            continue
-                        tid = str(meta.get("skill_name") or "").strip()
-                        if tid:
-                            all_seen.add(tid)
-                            for sd in meta.get("verified_seeds") or ():
-                                exposed.add(f"{tid}:{int(sd)}")
-                                seeded.add(tid)
-                unseeded |= (all_seen - seeded)
-            exposed.update(f"{str(t)}:{int(s)}" for t, s in task_seeds)
-            status = "unverified_legacy_exposure" if (existing.get("status") == "unverified_legacy_exposure" or unseeded) else "verified_manifest"
-            payload: dict[str, Any] = {
-                "status": status,
-                "exposed_task_seeds": sorted(exposed),
-                "unseeded_exposed_tasks": sorted(unseeded),
-            }
-            if stored_domain:
-                payload["exposure_domain"] = stored_domain
-            tmp_path = exp_path.with_name(f".stage1_exposure.{os.getpid()}.{threading.get_ident()}.tmp")
-            with tmp_path.open("w", encoding="utf-8") as fh:
-                fh.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-                fh.flush()
-                os.fsync(fh.fileno())
-            os.replace(tmp_path, exp_path)
-            return payload
-        finally:
-            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+        exposed, unseeded, previous = load_or_reconstruct_stage1_exposure(ws_dir, persist=False)
+        existing = json.loads(exp_path.read_text(encoding="utf-8")) if exp_path.is_file() else {}
+        stored_domain = existing.get("exposure_domain")
+        if stored_domain and exposure_domain:
+            if any(stored_domain[k] != exposure_domain[k] for k in stored_domain.keys() & exposure_domain.keys()):
+                raise ValueError("Stage-1 exposure manifest belongs to a different driver or embodiment")
+            stored_domain = {k: v for k, v in stored_domain.items() if k in exposure_domain}
+        elif previous == "fresh_workspace":
+            stored_domain = exposure_domain
+        exposed.update(f"{str(t)}:{int(s)}" for t, s in task_seeds)
+        status = previous if not task_seeds or previous == "unverified_legacy_exposure" else "verified_manifest"
+        payload: dict[str, Any] = {
+            "status": status,
+            "exposed_task_seeds": sorted(exposed),
+            "unseeded_exposed_tasks": sorted(unseeded),
+        }
+        if stored_domain:
+            payload["exposure_domain"] = stored_domain
+        _atomic_write_text(exp_path, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        return payload

@@ -12,16 +12,14 @@ from __future__ import annotations
 import argparse
 import ast
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import importlib
 import json
-import os
 import re
 from pathlib import Path
 import subprocess
 import sys
-import threading
+from uuid import uuid4
 import time
 from typing import Any, Mapping, Sequence
 
@@ -40,7 +38,10 @@ from sira.knowledge_base import AuditTraceStore, ExecutableKnowledge, Executable
 from sira.mcp_protocol import check_mcp_contract_compatibility
 from sira.objective import HardInvariants, Objective, OperationalSLOs, VariationEnvelope
 from sira.self_audit import summarize_workspace_resource_usage
-from sira.workspace_registry import WorkspaceRegistry, read_stage1_checkpoint as _read_stage1_checkpoint
+from sira.workspace_registry import (
+    WorkspaceRegistry, load_or_reconstruct_stage1_exposure as _load_or_reconstruct_stage1_exposure,
+    read_stage1_checkpoint as _read_stage1_checkpoint, record_stage1_exposure, stage1_exposure_domain,
+)
 
 
 def _load_class(spec: str) -> Any:
@@ -189,9 +190,6 @@ def verify_sira_policy_provenance(
     }
 
 
-_EXPOSURE_LOCK = threading.Lock()
-
-
 def _record_stage1_exposure(
     ws_dir: Path,
     *,
@@ -201,160 +199,11 @@ def _record_stage1_exposure(
     regression_tasks: list[tuple[str, int]] | None,
     exposure_domain: Mapping[str, str] | None = None,
 ) -> None:
-    """Persist Stage-1 task/seed exposure transactionally with cross-thread and cross-process writer serialization."""
-    exp_path = ws_dir / "runtime" / "stage1_exposure.json"
-    exp_path.parent.mkdir(parents=True, exist_ok=True)
-    lock_path = exp_path.parent / "stage1_exposure.lock"
-    with _EXPOSURE_LOCK, lock_path.open("a+", encoding="utf-8") as lock_fh:
-        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
-        try:
-            prev_pairs, prev_unseeded, prev_status = _load_or_reconstruct_stage1_exposure(ws_dir)
-            existing = json.loads(exp_path.read_text()) if exp_path.is_file() else {}
-            stored_domain = existing.get("exposure_domain")
-            if stored_domain and exposure_domain and stored_domain != exposure_domain:
-                raise ValueError("Stage-1 exposure manifest belongs to a different driver or embodiment")
-            exposed: set[str] = set(prev_pairs)
-            exposed.add(f"{dev_task}:{int(dev_seed)}")
-            for s in verify_seeds or ():
-                exposed.add(f"{dev_task}:{int(s)}")
-            for tid, s in regression_tasks or ():
-                exposed.add(f"{tid}:{int(s)}")
-            merged_status = (
-                "unverified_legacy_exposure"
-                if (prev_status == "unverified_legacy_exposure" or prev_unseeded)
-                else "verified_manifest"
-            )
-            payload = {
-                "status": merged_status,
-                "exposed_task_seeds": sorted(exposed),
-                "unseeded_exposed_tasks": sorted(prev_unseeded),
-            }
-            # Keep legacy history conservatively scoped when its exact driver was never recorded.
-            if stored_domain or (exposure_domain and prev_status == "fresh_workspace"):
-                payload["exposure_domain"] = stored_domain or dict(exposure_domain)
-            tmp_path = exp_path.with_name(f".stage1_exposure.{os.getpid()}.{threading.get_ident()}.tmp")
-            with tmp_path.open("w", encoding="utf-8") as fh:
-                fh.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-                fh.flush()
-                os.fsync(fh.fileno())
-            os.replace(tmp_path, exp_path)
-        finally:
-            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
-
-
-def _load_or_reconstruct_stage1_exposure(ws_dir: Path, *, persist: bool = True) -> tuple[set[str], set[str], str]:
-    """Load `runtime/stage1_exposure.json`, or reconstruct Stage-1 exposure from workspace recordings/skills.
-
-    Returns ``(exposed_task_seeds, unseeded_exposed_tasks, status)`` where ``status`` is one of
-    ``"verified_manifest"``, ``"reconstructed_from_traces"``, ``"fresh_workspace"``, or ``"unverified_legacy_exposure"``.
-    Raises ``ValueError`` if an existing ``stage1_exposure.json`` is corrupt or malformed.
-    """
-    exp_path = ws_dir / "runtime" / "stage1_exposure.json"
-    if exp_path.is_file():
-        try:
-            raw = json.loads(exp_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise ValueError(f"Unreadable Stage-1 exposure manifest {exp_path}: {exc}") from exc
-        if not isinstance(raw, dict) or not isinstance(raw.get("exposed_task_seeds"), list):
-            raise ValueError(f"Malformed Stage-1 exposure manifest {exp_path}: missing `exposed_task_seeds` list")
-        pairs = {str(x) for x in raw["exposed_task_seeds"] if str(x).strip()}
-        unseeded = {str(x) for x in (raw.get("unseeded_exposed_tasks") or ()) if str(x).strip()}
-        st = str(raw.get("status") or "verified_manifest")
-        return pairs, unseeded, st
-
-    pairs: set[str] = set()
-    seeded_tasks: set[str] = set()
-    all_seen_tasks: set[str] = set()
-    rec_dir = ws_dir / "recordings"
-    if rec_dir.is_dir():
-        for p in sorted(rec_dir.glob("explore-*.json")):
-            # Filename convention: explore-<task_id>-r<round>-<call_id>.json
-            stem = p.stem[len("explore-") :]
-            m_tid = stem.rsplit("-r", 1)[0] if "-r" in stem else ""
-            try:
-                doc = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            finding = doc.get("finding") if isinstance(doc.get("finding"), dict) else {}
-            tid = str(doc.get("task_id") or m_tid or "").strip()
-            if tid:
-                all_seen_tasks.add(tid)
-                seed = doc.get("seed", finding.get("seed"))
-                if seed is not None:
-                    pairs.add(f"{tid}:{int(seed)}")
-                    seeded_tasks.add(tid)
-        for p in rec_dir.glob("sira-evidence-s1-*.json"):
-            doc = json.loads(p.read_text(encoding="utf-8"))
-            if doc.get("split_kind") == "seen_dev" and doc.get("task_id"):
-                tid = str(doc["task_id"])
-                all_seen_tasks.add(tid)
-                if type(doc.get("seed")) is int:
-                    pairs.add(f"{tid}:{doc['seed']}")
-                    seeded_tasks.add(tid)
-        for p in sorted(rec_dir.glob("trax-exec-*.json")):
-            try:
-                doc = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            tid = str(doc.get("task_id") or "").strip()
-            if tid:
-                all_seen_tasks.add(tid)
-            ex = doc.get("execution") if isinstance(doc.get("execution"), dict) else {}
-            for d in ex.get("multiseed_diagnostics") or ():
-                if isinstance(d, dict) and d.get("task_id") and d.get("seed") is not None:
-                    dt = str(d["task_id"]).strip()
-                    pairs.add(f"{dt}:{int(d['seed'])}")
-                    seeded_tasks.add(dt)
-            vr_m = ((ex.get("verify_result") or {}).get("metrics") or {}) if isinstance(ex.get("verify_result"), dict) else {}
-            if tid and vr_m.get("seed") is not None:
-                pairs.add(f"{tid}:{int(vr_m['seed'])}")
-                seeded_tasks.add(tid)
-
-    skills_dir = ws_dir / "knowledge" / "skills"
-    if skills_dir.is_dir():
-        for mf in sorted(skills_dir.glob("*/*/meta.json")):
-            try:
-                meta = json.loads(mf.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            tid = str(meta.get("skill_name") or "").strip()
-            if tid:
-                all_seen_tasks.add(tid)
-                for s in meta.get("verified_seeds") or ():
-                    pairs.add(f"{tid}:{int(s)}")
-                    seeded_tasks.add(tid)
-
-    unseeded_tasks = all_seen_tasks - seeded_tasks
-    has_prior_stage1 = bool(pairs or all_seen_tasks or (ws_dir / "traces" / "llm_calls.jsonl").is_file())
-    if not has_prior_stage1:
-        return set(), set(), "fresh_workspace"
-    if unseeded_tasks or not pairs:
-        return pairs, unseeded_tasks, "unverified_legacy_exposure"
-
-    if not persist:
-        return pairs, set(), "reconstructed_from_traces"
-    exp_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_recon = exp_path.with_name(f".stage1_exposure.recon.{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp_recon.write_text(
-        json.dumps(
-            {
-                "status": "reconstructed_from_traces",
-                "exposed_task_seeds": sorted(pairs),
-                "unseeded_exposed_tasks": [],
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-        + "\n",
-        encoding="utf-8",
+    record_stage1_exposure(
+        ws_dir,
+        task_seeds=[(dev_task, dev_seed), *((dev_task, seed) for seed in verify_seeds or ()), *(regression_tasks or ())],
+        exposure_domain=exposure_domain,
     )
-    os.replace(tmp_recon, exp_path)
-    return pairs, set(), "reconstructed_from_traces"
-
-
-def _exposure_domain(driver: Any, contract: WorldContractDigest) -> dict[str, str]:
-    return {"driver": f"{type(driver).__module__}:{type(driver).__qualname__}",
-            "embodiment_id": contract.embodiment_id, "evidence_tier": contract.evidence_source}
 
 
 def _verify_split_quarantine(
@@ -365,6 +214,8 @@ def _verify_split_quarantine(
     exposed, unseeded_tasks, status = _load_or_reconstruct_stage1_exposure(ws_dir)
     consulted = [ws_dir.name]
     if split_kind != "seen_dev":
+        if status == "unverified_legacy_exposure" and not unseeded_tasks:
+            raise ValueError(f"Unverified Stage-1 exposure in {ws_dir}: development tasks are unknown")
         if frozen_skill:
             for tid, seed in eval_tasks:
                 if _slug(tid) == frozen_skill["skill_name"] and seed in frozen_skill["frozen_verified_seeds"]:
@@ -386,12 +237,12 @@ def _verify_split_quarantine(
                         if not info or info.get("embodiment_id") == exposure_domain["embodiment_id"]:
                             raise ValueError(f"Unreadable Stage-1 exposure manifest {manifest}")
                 if archived is not None:
-                    if not isinstance(archived, Mapping) or not all(isinstance(archived.get(key), str) and archived[key] for key in exposure_domain):
+                    if not isinstance(archived, Mapping) or not all(isinstance(archived.get(key), str) and archived[key] for key in ("embodiment_id", "evidence_tier")):
                         raise ValueError(f"Malformed Stage-1 exposure domain in {manifest}")
-                    if archived != exposure_domain:
+                    if any(key in archived and archived[key] != value for key, value in exposure_domain.items()):
                         continue
-                elif (info.get("embodiment_id") != exposure_domain["embodiment_id"]
-                      or info.get("evidence_tier") != exposure_domain["evidence_tier"]):
+                elif any(info.get(key) not in (None, "", "unknown", exposure_domain[key])
+                         for key in ("embodiment_id", "evidence_tier")):
                     continue
                 pairs, unknown, archive_status = _load_or_reconstruct_stage1_exposure(sibling, persist=False)
                 exposed.update(pairs)
@@ -446,7 +297,7 @@ def run_stage1_evolve(
         dev_seed=dev_seed,
         verify_seeds=verify_seeds,
         regression_tasks=regression_tasks,
-        exposure_domain=_exposure_domain(driver, contract),
+        exposure_domain=stage1_exposure_domain(driver, contract),
     )
 
     eff_vseeds = tuple(dict.fromkeys([int(dev_seed), *[int(s) for s in (verify_seeds or ())]]))
@@ -573,7 +424,7 @@ def run_stage2_eval(
         current_tools=world.policy_tools(),
     )
     quarantine_info = _verify_split_quarantine(ws_dir, eval_tasks=eval_tasks, split_kind=split_kind,
-                                              exposure_domain=_exposure_domain(driver, frozen_contract), frozen_skill=provenance)
+                                              exposure_domain=stage1_exposure_domain(driver, frozen_contract), frozen_skill=provenance)
     policy_sha = _sha256_text(policy_source)
 
     objective = Objective(
@@ -609,6 +460,7 @@ def run_stage2_eval(
             return 0
 
     llm_rows_before = _llm_trace_rows()
+    eval_run_id = uuid4().hex
 
     for idx, (task_id, seed) in enumerate(eval_tasks):
         t0 = time.monotonic()
@@ -619,7 +471,7 @@ def run_stage2_eval(
             split_kind=split_kind,
             expected_contract=frozen_contract,
             max_calls=int(max_calls),
-            run_tag=f"s2-{task_id}-s{seed}-{idx}",
+            run_tag=f"s2-{eval_run_id}-{task_id}-s{seed}-{idx}",
             on_wire=AuditTraceStore(ws_dir).append_mcp_wire,
         )
         evidence_batch.append(ev)
@@ -701,7 +553,7 @@ def run_stage2_eval(
     if e2e_vals:
         receipt["e2e_rate"] = round(sum(e2e_vals) / len(e2e_vals), 6)
     ts_slug = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    out_path = ws_dir / "recordings" / f"cap_eval_{split_kind}_{ts_slug}.json"
+    out_path = ws_dir / "recordings" / f"cap_eval_{split_kind}_{ts_slug}_{eval_run_id}.json"
     out_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     receipt["receipt_path"] = out_path.as_posix()
     if (ws_dir / "knowledge").is_dir():

@@ -463,51 +463,58 @@ def _classify_mcp_execution_core(
             return None
 
         blk_cur_key = _norm_cur(last_block.get("cursor") or blk_out.get("cursor"))
-        queried_targets, certified_alt_avail, tried_previews = set(), False, 0
-        certified_for_target, bound_query_seen = False, False
+        queried_targets, tried_previews = set(), 0
+        def effector(tool_name, args):
+            explicit = args.get("arm") or args.get("effector_id")
+            if explicit:
+                return explicit
+            tool = getattr(proxy, "_tools_by_name", {}).get(tool_name, {})
+            props = (tool.get("inputSchema") or {}).get("properties") or {}
+            arms = (props.get("arm") or props.get("effector_id") or {}).get("enum") or ()
+            if arms and (tool_name != "es_check_swept_clearance" or len(arms) == 1):
+                return arms[0]
+            return None
+
+        block_arm = effector(blk_tool, blk_args)
+        current_binding_id = None
+        offered_ids: set[str] = set()
         bound_candidate_ids: set[str] = set()
         candidate_count_for_target = 0
-        same_cursor_entities: dict[str, Mapping[str, Any]] = {}
+        same_cursor_entities: dict[str, dict[str, Any]] = {}
         same_cursor_entity_ids: set[str] = set()
         for r in trace_rows:
             st = int(r.get("step") or 0)
-            if blk_step and st >= blk_step: break
+            if blk_step and st > blk_step: break
             ra, rargs, rout = str(r.get("action") or ""), r.get("arguments") or {}, r.get("outcome") or {}
             rcur_key = _norm_cur(rout.get("cursor"))
-            if isinstance(r.get("spatial_entities"), Mapping) and (blk_cur_key is not None and rcur_key == blk_cur_key):
-                for se_k, se_v in r["spatial_entities"].items():
-                    if isinstance(se_v, Mapping):
-                        prev_se = same_cursor_entities.get(str(se_k))
-                        same_cursor_entities[str(se_k)] = {**prev_se, **se_v} if isinstance(prev_se, Mapping) else dict(se_v)
-            for eid in (r.get("spatial_entity_ids") or ()) if (blk_cur_key is not None and rcur_key == blk_cur_key) else ():
-                if isinstance(eid, str) and eid.strip():
-                    same_cursor_entity_ids.add(eid.strip())
-            if ra in ("preview_motion", "es_check_swept_clearance") and isinstance(rargs.get("contact_candidate"), Mapping):
-                bound_query_seen = True
-                _cid = str((rargs.get("contact_candidate") or {}).get("candidate_id") or "").strip()
-                if _cid: bound_candidate_ids.add(_cid)
-            if ra == "es_query_affordances" and isinstance(rargs.get("entity_id"), str) and rargs["entity_id"].strip():
-                queried_targets.add(rargs["entity_id"].strip())
-                if isinstance(r.get("spatial_entities"), Mapping):
-                    for se_v in r["spatial_entities"].values():
-                        if isinstance(se_v, Mapping) and int(se_v.get("candidate_count") or 0) > 1:
-                            certified_alt_avail = True
-                # A certified candidate for THIS entity (not merely some other entity) is what a bound terminal
-                # query could exclude; record it so an omitted binding is attributable to the policy.
-                if blk_target and str(rargs["entity_id"]).strip() == blk_target and str(rout.get("decision") or "").lower() in ("clear", "ready", "ok", "verified"):
-                    ents_r = r.get("spatial_entities") if isinstance(r.get("spatial_entities"), Mapping) else {}
-                    for se_v in ents_r.values():
-                        # An AVAILABLE ALTERNATIVE (>1 certified candidate) is what makes an omitted binding a
-                        # policy choice; a single candidate stays a contract/perception block (sira-ok14 control).
-                        if isinstance(se_v, Mapping):
-                            _cc = int(se_v.get("candidate_count") or 0)
-                            candidate_count_for_target = max(candidate_count_for_target, _cc)
-                            if _cc > 1:
-                                certified_for_target = True
-            elif ra == "preview_motion":
-                tried_previews += 1
-                if str(rout.get("decision") or "").lower() == "clear":
-                    certified_alt_avail = True
+            if blk_cur_key is None or rcur_key != blk_cur_key:
+                continue
+            for entity_id, entity in (r.get("spatial_entities") or {}).items():
+                if isinstance(entity, Mapping):
+                    same_cursor_entities.setdefault(str(entity_id), {}).update(entity)
+            same_cursor_entity_ids.update(r.get("spatial_entity_ids") or ())
+            arm = effector(ra, rargs)
+            if ra == "es_query_affordances":
+                target = rargs.get("entity_id")
+                if not isinstance(target, str):
+                    continue
+                queried_targets.add(target)
+                if arm != block_arm or target != blk_target or rout.get("decision") not in ("clear", "ready", "ok", "verified"):
+                    continue
+                entity = (r.get("spatial_entities") or {}).get(target) or {}
+                candidate_count_for_target = int(entity.get("candidate_count") or 0)
+                offered_ids = set(entity.get("candidate_ids") or ())
+            elif ra in ("preview_motion", "es_check_swept_clearance") and (r is blk_row or arm == block_arm):
+                binding = rargs.get("contact_candidate")
+                if isinstance(binding, Mapping) and _norm_cur(binding.get("cursor")) == blk_cur_key:
+                    cid = binding.get("candidate_id")
+                    entity_id = binding.get("entity_id")
+                    if isinstance(cid, str) and cid and (entity_id == blk_target or (entity_id is None and cid in offered_ids)):
+                        bound_candidate_ids.add(cid)
+                        if r is blk_row:
+                            current_binding_id = cid
+                if ra == "preview_motion" and st < blk_step:
+                    tried_previews += 1
         # Resolve exact target match or ES-provided alias at the same cursor (never prefix-guess obj_/res_!).
         same_cursor_aliases = set(queried_targets)
         for q_id in list(queried_targets):
@@ -522,9 +529,9 @@ def _classify_mcp_execution_core(
                 av = blk_same_cur.get(ak)
                 if isinstance(av, str) and av.strip() and av.strip() in queried_targets:
                     same_cursor_aliases.add(blk_target)
-        unused_certified_alt = certified_alt_avail and tried_previews == 0
+        unused_certified_alt = candidate_count_for_target > 1 and tried_previews == 0
         is_terminal_target_self = (
-            c_phase == "terminal_target" and bool(blk_target) and (blk_target in same_cursor_aliases) and not unused_certified_alt
+            c_phase == "terminal_target" and bool(blk_target) and (blk_target in same_cursor_aliases)
         )
         # If terminal_target names a raw id absent from the same-cursor summary (neither exact target nor known neighbor),
         # identity is unresolved (§4.1 row 4): never claim intended contact or route to blind Path-1 repair.
@@ -557,21 +564,16 @@ def _classify_mcp_execution_core(
             for r in trace_rows
         ) if blk_step else False
         reobs_available = bool(has_reobs_hint and not reobs_tried and not any(t in low_det for t in ("stale", "clock", "calibrat", "timeout", "rpc", "transport", "historical")))
-        # The block is the commanded target's own intended contact region AND perception certified candidates for
-        # that target exist AND the policy never attempted a bound query: the policy omitted an available certified
-        # alternative (AGENTS.md 4.1), so this is a bounded Path-1 repair, not a Path-2 halt. Nothing is relaxed:
-        # without a certified candidate the verdict stays a contract/perception block.
-        omitted_certified_binding = bool(is_terminal_target_self and certified_for_target and not bound_query_seen)
+        omitted_certified_binding = bool(is_terminal_target_self and candidate_count_for_target > 1 and not current_binding_id)
         # The policy bound a candidate and was still blocked, but perception certified MORE candidates than it tried:
         # an untried certified alternative is a policy choice, so this is a bounded repair rather than a halt.
         unexhausted_certified_alternatives = bool(
             is_terminal_target_self and candidate_count_for_target > 1
-            and len(bound_candidate_ids) < candidate_count_for_target
+            and bool(offered_ids - bound_candidate_ids) and current_binding_id is not None
         )
-        # A bound query that is still blocked at the terminal target is a corridor miss: the policy held a
-        # certified candidate and commanded a terminal segment outside its certified corridor. That is a policy
-        # path error (bounded repair), not a perception fault — perception still refuses to certify it.
-        bound_corridor_miss = bool(is_terminal_target_self and bound_query_seen)
+        # Binding a candidate does not establish why its sweep was blocked. Use the producer's reason.
+        bound_corridor_miss = bool(current_binding_id and "terminal_segment_outside_candidate_approach_corridor"
+                                   in (low_det, u_cause, blk_out.get("reason")))
         if omitted_certified_binding or unexhausted_certified_alternatives or bound_corridor_miss:
             is_terminal_target_self = False
         is_contract_or_perception_block = is_terminal_target_self or is_terminal_target_unresolved or is_fixed_cam_unrecoverable or is_fixed_self_occ_deadlock
@@ -605,35 +607,15 @@ def _classify_mcp_execution_core(
         }
         if unexhausted_certified_alternatives and not omitted_certified_binding:
             out_attr["code"] = "unexhausted_certified_contact_candidates"
-            out_attr["summary"] = (f"{detail_txt} The policy bound {len(bound_candidate_ids)} of {candidate_count_for_target} certified "
-                                   "candidates for this target and was still blocked; untried certified alternatives remain a "
-                                   "policy choice, so this stays a bounded repair.")
+            out_attr["summary"] = f"{detail_txt} Untried certified candidates remain for `{blk_target}` at this cursor."
         if omitted_certified_binding:
             out_attr["code"] = "omitted_certified_contact_candidate"
-            out_attr["summary"] = (f"{detail_txt} Perception certified contact candidates for `{blk_target}` and the policy "
-                                   "never attempted a bound query (`contact_candidate`), so the intended contact region was "
-                                   "not excluded. Binding a certified candidate is a policy choice; this stays a bounded repair.")
+            out_attr["summary"] = f"{detail_txt} The blocked sweep omitted a certified contact candidate for `{blk_target}`."
         if bound_corridor_miss and not (omitted_certified_binding or unexhausted_certified_alternatives):
             out_attr["code"] = "bound_terminal_corridor_miss"
-            out_attr["summary"] = (f"{detail_txt} The policy bound a certified candidate but its terminal segment did not "
-                                   "satisfy the certified corridor (goal within 15 mm / 0.20 rad of the candidate grasp "
-                                   "pose, segment starting >= 24 mm back, lateral <= 18 mm / 0.25 rad). Perception still "
-                                   "refuses to certify it; correcting the commanded path is a bounded policy repair.")
-        if bound_query_seen and c_phase == "terminal_target":
-            # The perception corridor gate for a bound terminal segment (contract fact, not task coaching): the
-            # terminal goal must equal the bound candidate grasp pose within 15 mm / 0.20 rad, the segment must
-            # start at least 24 mm back, and stay within 18 mm / 0.25 rad laterally. Without these numbers a
-            # corridor miss is indistinguishable from a genuine collision in the repair prompt.
-            _blk_args = (blk_row or {}).get("arguments") or {}
-            out_attr["corridor_gate"] = {
-                "bound_candidate_ids": sorted(bound_candidate_ids),
-                "goal_pos_tol_m": 0.015, "goal_rot_tol_rad": 0.20,
-                "lateral_tol_m": 0.018, "lateral_rot_tol_rad": 0.25, "min_standoff_m": 0.024,
-                "commanded_terminal_waypoint": (_blk_args.get("waypoints_xyz_m") or [None])[-1],
-            }
-            out_attr["summary"] = (f"{out_attr['summary']} Bound corridor gate: the terminal goal must equal the bound "
-                                   "candidate grasp pose within 15 mm / 0.20 rad, start >= 24 mm back, and stay within "
-                                   "18 mm / 0.25 rad laterally.")
+            out_attr["summary"] = f"{detail_txt} The terminal segment was outside the bound candidate's approach corridor."
+        if current_binding_id:
+            out_attr["contact_candidate_id"] = current_binding_id
         if (out_attr.get("layer") == "perception" and not is_contract_or_perception_block
                 and out_attr.get("code") not in ("perception_backend_error", "mcp_output_contract_violation")):
             # A plain query verdict (unknown/blocked the policy may work around) is a legitimate negative

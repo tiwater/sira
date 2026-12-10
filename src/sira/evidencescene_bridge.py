@@ -374,7 +374,7 @@ class SiraEvidenceSceneBridge:
         self._grasp_pin_by_entity: dict[str, dict[str, Any]] = {}
         self._auto_pinned_epochs: set[int] = set()
         self._last_reference_poses_xyz_m: dict[str, Any] = {}
-        self._last_reference_poses_xyz_m: dict[str, Any] = {}
+        self._reference_pose_cursors = ()
         eff_rgbd_bytes = (
             max(16 * 1024 * 1024, int(max_retained_rgbd_bytes))
             if max_retained_rgbd_bytes is not None
@@ -1438,14 +1438,12 @@ class SiraEvidenceSceneBridge:
                 self._auto_pinned_epochs.add(ep_idx)
                 self._auto_pin_cursor_bounded(ingest_cursor, label=f"epoch_{ep_idx}_baseline")
 
-        # EvidenceScene keeps the field on the receipt but no longer populates it from effector_poses_world, so echo
-        # the effector poses this ingest actually carried; a receipt that silently loses them leaves the caller
-        # unable to tell which frame the measurements refer to.
-        ref_poses = dict(ingest_out.get("reference_poses_xyz_m") or {
-            str(k): [float(v) for v in (pose if isinstance(pose, (list, tuple)) else list(pose))[:3]]
-            for k, pose in (effector_poses_world or {}).items()
-            if pose is not None
-        })
+        # Echo the translation from the same normalized robot state sent with these frames.
+        ref_poses = dict(ingest_out.get("reference_poses_xyz_m") or {})
+        if not ref_poses and r_state is not None:
+            ref_poses = {aid: [float(pose[i][3]) for i in range(3)] for aid, eff in r_state.effectors.items()
+                         if (pose := eff.pose_se3) is not None}
+        self._reference_pose_cursors = (ingest_cursor, final_cursor)
         self._last_reference_poses_xyz_m = ref_poses
 
         return {
@@ -2331,13 +2329,7 @@ class SiraEvidenceSceneBridge:
         cur = self._resolve_cursor(cursor=cursor, turn=turn)
         q = getattr(self._scene, "queries", None)
         out = _unpack_receipt_dict(q.views_metadata(at_cursor=cur)) if hasattr(q, "views_metadata") else _unpack_receipt_dict(self._scene.viewer.views_metadata(at_cursor=cur))
-        if not out.get("reference_poses_xyz_m"):
-            # The view-plane receipt no longer carries the ingest's effector poses; report the ones this bridge
-            # actually sent with the last ingest instead of an empty mapping a caller cannot interpret.
-            out["reference_poses_xyz_m"] = dict(self._last_reference_poses_xyz_m)
-        if not out.get("reference_poses_xyz_m"):
-            # The view-plane receipt no longer carries the ingest's effector poses; report the ones this bridge
-            # actually sent with the last ingest instead of an empty mapping a caller cannot interpret.
+        if not out.get("reference_poses_xyz_m") and cur is not None and cur in self._reference_pose_cursors:
             out["reference_poses_xyz_m"] = dict(self._last_reference_poses_xyz_m)
         out.setdefault("status", "ok")
         out.setdefault("source", self.source_tag)

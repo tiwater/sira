@@ -38,7 +38,7 @@ from .robo_std import ROBO_STD_API_SUMMARY
 from .sandbox import CancellationToken
 from .self_audit import _summarize_initial_obs_for_prompt, build_causal_episode_digest, compact_probe_finding, compact_json_preview, compact_json_value, extract_empirical_tool_ledger, format_repair_failure_diagnostics, format_reverted_regression_notes, summarize_workspace_resource_usage
 from .universal_prompt import UNIVERSAL_CAP_SYSTEM_PROMPT
-from .workspace_registry import read_stage1_checkpoint, record_stage1_exposure
+from .workspace_registry import read_stage1_checkpoint, record_stage1_exposure, stage1_exposure_domain
 
 
 def resolve_model_profile(raw: str | ModelProfile | None, workspace_dir: Path | None = None) -> ModelProfile:
@@ -376,6 +376,18 @@ class EvolutionEngine:
         contract = self.world.discover_contract(force=True)
         if resume_git_rev and contract != checkpoint_contract:
             resume_policy_source = read_stage1_checkpoint(self.workspace_dir, resume_git_rev, dev_tid, contract)
+        # Stage-1 development exposure must be recorded for EVERY entry path (docs/self-improvement.md §5):
+        # a direct engine call that skips the canonical runner must not leave a held-out receipt unverifiable.
+        try:
+            record_stage1_exposure(
+                self.workspace_dir,
+                exposure_domain=stage1_exposure_domain(self.world.driver, contract),
+                task_seeds=[(dev_tid, dev_seed), *[(dev_tid, int(s)) for s in verify_seeds], *[(str(t), int(sd)) for t, sd in reg_cases]],
+            )
+        except Exception as exc:
+            # Fail closed: an unrecorded development exposure would make every later held-out receipt unverifiable.
+            raise RuntimeError(f"Stage-1 exposure manifest could not be recorded for {dev_tid}:s{dev_seed}: {exc}") from exc
+
         obs0 = self.world.read_initial_observation()
         cam_dir = self.workspace_dir / "recordings" / "camera_views" / self._active_run_id
         dev_init_views = self.world.capture_camera_views(cam_dir, f"init_{dev_tid}_s{dev_seed}_step0")
@@ -385,17 +397,6 @@ class EvolutionEngine:
             "instruction": instr, "observation": obs0, "camera_views": dev_init_views,
             "omitted_camera_views_reason": None if dev_init_views else "no_calibrated_image_resource_exposed",
         }
-        # Stage-1 development exposure must be recorded for EVERY entry path (docs/self-improvement.md §5):
-        # a direct engine call that skips the canonical runner must not leave a held-out receipt unverifiable.
-        try:
-            record_stage1_exposure(
-                self.workspace_dir,
-                task_seeds=[(dev_tid, dev_seed), *[(dev_tid, int(s)) for s in verify_seeds], *[(str(t), int(sd)) for t, sd in reg_cases]],
-            )
-        except Exception as exc:
-            # Fail closed: an unrecorded development exposure would make every later held-out receipt unverifiable.
-            raise RuntimeError(f"Stage-1 exposure manifest could not be recorded for {dev_tid}:s{dev_seed}: {exc}") from exc
-
         session_base_main_sha = self.knowledge.get_main_head_sha() if hasattr(self.knowledge, "get_main_head_sha") else ""
         if self.knowledge.current_branch() == "main":
             br = self.knowledge.begin_session_branch(contract.execution_authority, dev_tid)

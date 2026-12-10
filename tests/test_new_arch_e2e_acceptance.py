@@ -1182,7 +1182,7 @@ def test_sira_5wq_5z7_05o_lle_mcp_enums_summary_dedup_perception_attribution_and
             d_img = np.full((48, 64), 0.70 + 0.005 * t_idx, dtype=np.float32)
             d_img[18:30, 24:40] = 0.52  # foreground object
             fr_t = replace(frame, depth_m=d_img)
-            bridge.ingest_bundle(
+            ingested = bridge.ingest_bundle(
                 [fr_t],
                 turn=t_idx,
                 stride=1,
@@ -1192,7 +1192,9 @@ def test_sira_5wq_5z7_05o_lle_mcp_enums_summary_dedup_perception_attribution_and
             lbl = "episode_baseline" if t_idx == 1 else f"user_pin_{t_idx}"
             pin_out = bridge.pin_cursor(label=lbl)
             assert pin_out["status"] == "ok", pin_out
-            assert len(bridge.scene.pinned_cursors()) <= 4
+            assert ingested["reference_poses_xyz_m"]["right"] == pytest.approx([0.25, -0.10, -0.52])
+            receipt = bridge.scene.pinned_cursors()
+            assert 0 < len(getattr(receipt, "pinned_cursors", receipt)) <= 4
 
         eids = list((bridge.get_entity_states().get("entity_states_3d") or {}).keys())
         target_eid = eids[0] if eids else "obj_0"
@@ -1221,10 +1223,6 @@ def test_sira_5wq_5z7_05o_lle_mcp_enums_summary_dedup_perception_attribution_and
         # Releasing the effector automatically unpins grasp_<eid>
         bridge.mark_effector_released("right")
         assert target_eid not in bridge._grasp_pin_by_entity
-        live_revs = {
-            (p.get("cursor") if isinstance(p, dict) and "cursor" in p else p).get("revision")
-            for p in (bridge.scene.pinned_cursors() or ())
-        }
         # Only remains if explicitly caller-pinned; auto grasp pin is removed from _auto_pinned_cursors
         assert all(c.get("revision") != grasp_rev for c in bridge._auto_pinned_cursors)
 
@@ -1614,6 +1612,24 @@ def test_split_quarantine_spans_workspaces_and_frozen_skill_history(tmp_path):
             check(seed)
     assert set(check(4)["checked_workspaces"]) == {"current", "legacy", "sibling"}
     assert check(2, "seen_dev")["checked_workspaces"] == ["current"]
+
+
+def test_direct_engine_exposure_is_checked_without_workspace_metadata(tmp_path):
+    from sira.workspace_registry import record_stage1_exposure
+
+    scope = {"driver": "test:Arm", "embodiment_id": "arm", "evidence_tier": "fixture"}
+    trained, legacy, evaluation = (tmp_path / name for name in ("trained", "legacy", "evaluation"))
+    assert record_stage1_exposure(trained, task_seeds=[("reach", 7)], exposure_domain=scope)["exposure_domain"] == scope
+    record_stage1_exposure(legacy, task_seeds=[("reach", 8)])
+    with pytest.raises(ValueError, match="different driver"):
+        record_stage1_exposure(trained, task_seeds=[("reach", 9)], exposure_domain={**scope, "driver": "other:Arm"})
+    for seed in (7, 8):
+        with pytest.raises(ValueError, match="overlaps Stage-1"):
+            runner._verify_split_quarantine(evaluation, eval_tasks=[("reach", seed)], split_kind="unseen_blind",
+                                            exposure_domain=scope)
+    result = runner._verify_split_quarantine(evaluation, eval_tasks=[("reach", 9)], split_kind="unseen_blind",
+                                             exposure_domain=scope)
+    assert set(result["checked_workspaces"]) == {"evaluation", "trained", "legacy"}
 
 
 def test_ui_resume_consumes_only_attested_workspace_bytes(promoted):

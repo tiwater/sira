@@ -1016,12 +1016,14 @@ def test_sira_jfbz_waypoint_orientation_parity_and_jaw_symmetry_batch_ik(driver)
         {"xyz_m": [0.46, 0.25, 0.98], "orientation": {"approach_axis_xyz": [0.9, 0.435, 0.0], "jaw_open_axis_xyz": [-0.435, 0.9, 0.0]}},
     ]
     for wp in cases:
-        res = host._handle_preview_motion({"arm": "left_arm", "waypoints_xyz_m": [wp]})
-        assert res["ok"] is True, wp
         xyz, app, jaw = _parse_waypoint(wp, arm="left_arm")
         r_move = _axes_to_rot(app, jaw)
-        r_prev = [row[:3] for row in br.paths[-1][-1][:3]]
-        assert _rot_deg(r_prev, r_move) < 1.0, (wp, r_prev, r_move.tolist())
+        binding = {"candidate_id": "fixture", "cursor": {"scene_id": "fixture", "epoch": 1, "revision": 2}}
+        for extra in ({}, {"contact_candidate": binding}):
+            res = host._handle_preview_motion({"arm": "left_arm", "waypoints_xyz_m": [wp], **extra})
+            assert res["ok"] is True, wp
+            r_prev = [row[:3] for row in br.paths[-1][-1][:3]]
+            assert _rot_deg(r_prev, r_move) < 1.0, (wp, extra, r_prev, r_move.tolist())
     # Verify pitch_rad actually pitches approach_axis_xyz (not silently dropped)
     _, app_no_pitch, _ = _parse_waypoint({"xyz_m": [0.46, 0.25, 0.98], "yaw_rad": 0.20}, arm="left_arm")
     _, app_pitched, _ = _parse_waypoint({"xyz_m": [0.46, 0.25, 0.98], "yaw_rad": 0.20, "pitch_rad": 0.25}, arm="left_arm")
