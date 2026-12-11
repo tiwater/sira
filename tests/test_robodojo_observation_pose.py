@@ -11,6 +11,7 @@ import pytest
 from benchmarks.robodojo.eef_replay import WaypointSkill
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_observation_motion_requires_open_grips_and_reconciled_arrival():
     bank = (Path(__file__).resolve().parents[1] /
             "tests/fixtures/robodojo-eef-correction/native-pack-development/selected-object")
@@ -37,6 +38,7 @@ def test_observation_motion_requires_open_grips_and_reconciled_arrival():
         policy(dict(packet, episode_id="mismatch"), previous=(initial,command), head_axes=None)
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_head_registration_uses_verified_apex_image(monkeypatch, tmp_path):
     import cv2
     from benchmarks.robodojo import grasp_registration

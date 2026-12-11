@@ -25,6 +25,7 @@ def packets():
         return json.load(stream)
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_native_incident_stops_waypoint_replay_before_receiver_closure(tmp_path):
     records = packets()
     with (CARRY / "paired-carry-review.json").open() as stream:

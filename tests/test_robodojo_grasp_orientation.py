@@ -22,6 +22,7 @@ def test_planar_rotation_sign_for_overhead_camera():
     assert np.degrees(yaw) == pytest.approx(30.)
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_registered_rotation_preserves_grasp_location_and_handoff():
     root = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction"
     plan = json.loads((root / "nominal/sweep_blocks.json").read_bytes())
@@ -53,6 +54,7 @@ def test_alignment_finishes_before_descent_and_preserves_release():
         0., .5, 1., 1., 1., .5, 0.]
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_rigid_approach_rotates_descent_about_registered_grasp():
     from scipy.spatial.transform import Rotation
     from benchmarks.robodojo.observation_pose import observation_index

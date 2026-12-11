@@ -18,6 +18,7 @@ BANK = (Path(__file__).resolve().parents[1] /
         "tests/fixtures/robodojo-eef-correction/native-pack-development/selected-object")
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_wrist_geometry_and_abstention(tmp_path):
     skill = WaypointSkill(BANK / "waypoints.json", grasp_reference=BANK / "reference.npz")
     review = WristRefinement(skill, BANK / "wrist-reference.npz")

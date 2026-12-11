@@ -47,6 +47,7 @@ def test_continuation_requires_the_selected_object_at_the_reviewed_location(monk
     assert not accepted()
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_replay_camera_decisions_from_archived_native_runs():
     import json
     from pathlib import Path

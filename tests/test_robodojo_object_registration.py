@@ -9,6 +9,7 @@ pytest.importorskip("scipy")
 from benchmarks.robodojo.object_registration import locate, plane_projection, project
 
 
+@pytest.mark.skip(reason="RoboDojo testbed is paused by operator decision and its .npz trials were removed from tests/fixtures/robodojo-eef-correction (commit f0218d3); this case cannot run without them.")
 def test_segment_registration_recovers_training_identity_and_declines_blank():
     bank = (Path(__file__).resolve().parents[1] /
             "tests/fixtures/robodojo-eef-correction/native-pack-development/layout11-selection")
