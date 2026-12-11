@@ -2933,5 +2933,30 @@
       "tests/test_scorer_feedback_boundary.py::test_free_text_scrubber_redacts_vectors_and_pose_values"
     ],
     "evidencescene": []
+  },
+  "recovered-refusal-is-history-not-cause": {
+    "issue_ids": [
+      "sira-96w6"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Workspace S it1 (workspaces/realman-midair-pour-goal-20261211-s): zero-dispatch tare refusal at step 27, the same command arguments completed at step 31, terminal spatial unknown at step 37; it0 is the unrecovered terminal-refusal control.",
+    "owner": "Plane 4 attribution and reverted-attempt witness",
+    "invariant": "A confirmed zero-dispatch refusal that a later equivalent command (same action and arguments, command id ignored) completed with dispatched physical steps is history, not the terminal cause: the episode is classified from its terminal state, the refusal stays in the immutable trace and in the attribution and witness as recovered history, and an outstanding refusal, an unconfirmed or partial command, a changed objective or action, a P0 veto and an unrelated later success are never treated as recovered.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent seen_dev reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_recovered_refusal_attribution.py::test_recovered_refusal_is_history_not_the_terminal_cause",
+      "tests/test_recovered_refusal_attribution.py::test_unrecovered_and_partial_controls_stay_refusal_attributed",
+      "tests/test_recovered_refusal_attribution.py::test_unconfirmed_refusal_is_never_recovered",
+      "tests/test_recovered_refusal_attribution.py::test_reverted_witness_marks_the_recovered_refusal_as_history"
+    ],
+    "evidencescene": []
   }
 }

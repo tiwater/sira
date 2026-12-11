@@ -1691,22 +1691,30 @@ def build_reverted_attempt_witness(
     # The first divergence is usually early, while the candidate's repairable refusal can be much later: attach the
     # final typed refusal of each side with its measured telemetry and remedy inside the existing budget, so a
     # reverted child is not reduced to a refusal code (sira-9qgz). A side without such a receipt stays absent.
-    from .self_audit import _extract_refusal_evidence
+    from .self_audit import _extract_refusal_evidence, recovered_refusal_rows
 
-    def _final_refusal(rows: list[Any]) -> dict[str, Any] | None:
+    def _final_refusal(rows: list[Any], recovered_steps: set[Any]) -> dict[str, Any] | None:
         for row in reversed(rows):
-            if not isinstance(row, Mapping) or row.get("read_only"):
+            if not isinstance(row, Mapping) or row.get("read_only") or row.get("step") in recovered_steps:
                 continue
             refusal = _extract_refusal_evidence(row)
             if refusal:
                 return {"step": row.get("step"), "tool": str(row.get("action") or ""), **refusal}
         return None
 
-    _parent_refusal, _child_refusal = _final_refusal(pt), _final_refusal(ct)
+    # A refusal that a later equivalent command confirmed as recovered is history, not the child's failure
+    # (sira-96w6): it is reported as recovered history and never as the final refusal.
+    _parent_recovered, _child_recovered = recovered_refusal_rows(pt), recovered_refusal_rows(ct)
+    _parent_refusal = _final_refusal(pt, {r.get("step") for r in _parent_recovered})
+    _child_refusal = _final_refusal(ct, {r.get("step") for r in _child_recovered})
     if _parent_refusal is not None:
         payload["parent_final_refusal"] = _parent_refusal
     if _child_refusal is not None:
         payload["child_final_refusal"] = _child_refusal
+    if _parent_recovered:
+        payload["parent_recovered_refusals"] = _parent_recovered
+    if _child_recovered:
+        payload["child_recovered_refusals"] = _child_recovered
     if same_ep:
         div = next((i for i in range(min(len(pt), len(ct))) if _key(pt[i]) != _key(ct[i])), min(len(pt), len(ct)))
         payload["first_diverged_index"] = div

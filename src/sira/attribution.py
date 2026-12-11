@@ -247,6 +247,12 @@ def _annotate_skill_fault_origin(attr: dict[str, Any], proxy: GovernedMcpProxy |
     return out
 
 
+def recovered_refusal_rows(trace):  # re-exported for the classifier; implemented in self_audit
+    from .self_audit import recovered_refusal_rows as _impl
+
+    return _impl(trace)
+
+
 def _controlled_verifier_text(verify_result: Mapping[str, Any] | None) -> str:
     """Controlled, non-disclosing description of the independent verifier outcome (`sira-kwzo`).
 
@@ -268,7 +274,15 @@ def classify_mcp_execution(
     revision_change: Mapping[str, Any] | Any | None = None, policy_return: Any = None,
 ) -> dict[str, Any]:
     """Classify an MCP execution into `{perception, policy, control, device, operator, none}`."""
-    return _annotate_skill_fault_origin(_classify_mcp_execution_core(ast_check=ast_check, proxy=proxy, verify_result=verify_result, runtime_error=runtime_error, aborted=aborted, spatial_observation=spatial_observation, revision_change=revision_change, policy_return=policy_return), proxy, runtime_error)
+    from .self_audit import recovered_refusal_rows
+
+    out = _annotate_skill_fault_origin(_classify_mcp_execution_core(ast_check=ast_check, proxy=proxy, verify_result=verify_result, runtime_error=runtime_error, aborted=aborted, spatial_observation=spatial_observation, revision_change=revision_change, policy_return=policy_return), proxy, runtime_error)
+    recovered = recovered_refusal_rows(getattr(proxy, "trace", None) or ()) if proxy is not None else []
+    if recovered:
+        # The refusal and its command identity stay in the immutable trace and in the attribution as history; the
+        # classified cause above is the terminal one (sira-96w6).
+        out = {**out, "recovered_refusals": recovered}
+    return out
 
 
 def _classify_mcp_execution_core(
@@ -319,8 +333,15 @@ def _classify_mcp_execution_core(
     if proxy is not None and getattr(proxy, "sensor_mismatches", None):
         mm = proxy.sensor_mismatches[0]
         return {"layer": "device", "code": str(mm["code"]), "recommended_owner": "host", "auto_repair_eligible": False, "summary": str(mm["detail"])}
-    if proxy is not None and proxy.limit_refusals:
-        first = proxy.limit_refusals[0]
+    # A refusal that a later equivalent command confirmed as recovered is history, not the terminal cause
+    # (sira-96w6): the episode is classified from its terminal state and the refusal stays in the trace and in the
+    # attribution as recorded history. The proxy itself is never mutated here.
+    _active_refusals = list(getattr(proxy, "limit_refusals", None) or ()) if proxy is not None else []
+    if _active_refusals:
+        _recovered_steps = {r.get("step") for r in recovered_refusal_rows(getattr(proxy, "trace", None) or ())}
+        _active_refusals = [r for r in _active_refusals if r.get("step") not in _recovered_steps]
+    if _active_refusals:
+        first = _active_refusals[0]
         if first.get("refusal_source") == "governed_runtime" and first.get("violated_limit") == "unresolved_motion_preview":
             return _policy_repair("refused_unverified_motion", f"Governed runtime refused {first['tool']} before dispatch: {first.get('telemetry')}.")
         return {"layer": "control", "code": "backend_limit_refusal", "recommended_owner": "trax_policy", "auto_repair_eligible": True, "summary": f"Backend safeguard refused `{first['tool']}`: {first['violated_limit']}"}

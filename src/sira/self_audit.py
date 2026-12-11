@@ -693,6 +693,65 @@ def project_verifier_feedback_for_model(verifier_result: Any) -> dict[str, Any]:
     return out
 
 
+_RECOVERED_NOMINAL_DECISIONS = frozenset({"done", "ok", "completed", "committed", "applied", "clear", "ready", "verified"})
+
+
+def recovered_refusal_rows(trace: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Refusals that a later equivalent command confirmed as recovered (`sira-96w6`).
+
+    A refusal counts as recovered only on authoritative evidence: a confirmed zero-dispatch limit refusal whose
+    receipt needs no reconciliation, plus a later row with the SAME action and equivalent arguments (command id
+    ignored) that completed AND actually dispatched physical steps. An outstanding refusal, an unconfirmed or
+    partial command, a changed objective or action, a P0 veto and an unrelated later success are never recovered.
+    The refusal itself stays in the immutable trace; this only decides whether it is the terminal cause.
+    """
+    rows = [r for r in trace if isinstance(r, Mapping)]
+
+    def _confirmed_zero_dispatch(row: Mapping[str, Any]) -> dict[str, Any] | None:
+        state = str(row.get("state") or "")
+        outcome = row.get("outcome") if isinstance(row.get("outcome"), Mapping) else {}
+        if not (state.startswith("LIMIT_REFUSAL") or str(outcome.get("decision") or "").lower() == "limit_refusal"):
+            return None
+        evidence = _extract_refusal_evidence(row)
+        if not evidence or evidence.get("requires_reconciliation") is not False or evidence.get("physical_steps") != 0:
+            return None
+        return evidence
+
+    def _equivalent(a: Mapping[str, Any], b: Mapping[str, Any]) -> bool:
+        if str(a.get("action") or "") != str(b.get("action") or ""):
+            return False
+        args_a = {k: v for k, v in (a.get("arguments") or {}).items() if k != "command_id"} if isinstance(a.get("arguments"), Mapping) else {}
+        args_b = {k: v for k, v in (b.get("arguments") or {}).items() if k != "command_id"} if isinstance(b.get("arguments"), Mapping) else {}
+        return json.dumps(args_a, sort_keys=True, default=str) == json.dumps(args_b, sort_keys=True, default=str)
+
+    def _completed_and_dispatched(row: Mapping[str, Any]) -> bool:
+        outcome = row.get("outcome") if isinstance(row.get("outcome"), Mapping) else {}
+        if str(outcome.get("decision") or "").strip().lower() not in _RECOVERED_NOMINAL_DECISIONS:
+            return False
+        if str(row.get("state") or "").startswith("LIMIT_REFUSAL"):
+            return False
+        receipt = row.get("probe_payload") if isinstance(row.get("probe_payload"), Mapping) else _parse_preview_or_partial_json(str(row.get("result_preview") or ""))
+        steps = receipt.get("physical_steps") if isinstance(receipt, Mapping) else None
+        if not isinstance(steps, int) or isinstance(steps, bool) or steps <= 0:
+            telemetry = row.get("telemetry") if isinstance(row.get("telemetry"), Mapping) else {}
+            steps = telemetry.get("phys_steps")
+            if not isinstance(steps, int) or isinstance(steps, bool) or steps <= 0:
+                return False
+        return True
+
+    out: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows):
+        evidence = _confirmed_zero_dispatch(row)
+        if evidence is None:
+            continue
+        recovered_by = next((later for later in rows[idx + 1:]
+                             if _equivalent(row, later) and _completed_and_dispatched(later)), None)
+        if recovered_by is not None:
+            out.append({"step": row.get("step"), "tool": str(row.get("action") or ""),
+                        "violated_limit": evidence.get("violated_limit"), "recovered_by_step": recovered_by.get("step")})
+    return out[:4]
+
+
 def build_target_evidence(evidence: Any) -> dict[str, Any] | None:
     """Bounded query-target vs returned-target evidence with their cursors and identity status (`sira-0pd`).
 
