@@ -2958,5 +2958,28 @@
       "tests/test_recovered_refusal_attribution.py::test_reverted_witness_marks_the_recovered_refusal_as_history"
     ],
     "evidencescene": []
+  },
+  "diagnostics-completeness-last-resort": {
+    "issue_ids": [
+      "sira-beq3"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Workspace T seed2 (12 MCP calls): the first repair was never issued because the diagnostics fell back to a placeholder preview at the default 7600-character budget.",
+    "owner": "Plane 4 self-audit (repair diagnostics completeness)",
+    "invariant": "When no budget profile fits, the repair diagnostics drop the optional bulk and keep the completeness-critical fields -- attribution, the causal digest with real decision outcomes and the hypothesis ledger -- with no root placeholder key, so the completeness gate can still issue the repair.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent seen_dev reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_diagnostics_completeness_fallback.py::test_oversized_payload_keeps_the_completeness_critical_fields",
+      "tests/test_diagnostics_completeness_fallback.py::test_normal_payload_still_uses_the_full_profiles"
+    ],
+    "evidencescene": []
   }
 }

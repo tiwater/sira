@@ -2299,7 +2299,44 @@ def format_repair_failure_diagnostics(diag_payload: Mapping[str, Any], *, max_ch
         last_txt = json.dumps(compacted, ensure_ascii=False)
         if len(last_txt) <= max_chars:
             return last_txt
-    return last_txt if len(last_txt) <= max_chars else compact_json_preview(shaped, max_chars=max_chars, max_depth=9, max_dict_items=max(32, len(shaped) + 4), max_list_items=4, max_str_chars=40)
+    if len(last_txt) <= max_chars:
+        return last_txt
+
+    def _minimal_structured_block() -> str | None:
+        """Last resort that keeps the completeness-critical fields instead of a placeholder preview (`sira-beq3`).
+
+        When even the smallest profile exceeds the budget -- a real candidate with a terminal snapshot did exactly
+        that at the default 7600 characters -- the old fallback emitted a compact preview with a root
+        `__more_keys__` and no hypothesis ledger, and the completeness gate then refused to issue the first repair
+        at all. The required fields are kept and the optional bulk is dropped instead.
+        """
+        _cd_src = shaped.get("causal_digest") if isinstance(shaped.get("causal_digest"), Mapping) else {}
+        _outs = [_slim_outcome(o, slim_sample=True) for o in list(_cd_src.get("decision_outcomes") or ())[:3]
+                 if isinstance(o, Mapping)]
+        _cd_min: dict[str, Any] = {}
+        if _outs:
+            _cd_min["decision_outcomes"] = _outs
+        for _k in ("stage_localization", "receipt_ref"):
+            if _k in _cd_src:
+                _cd_min[_k] = _cd_src[_k]
+        _base: dict[str, Any] = {}
+        for _k in ("attribution", "runtime_error", "physical_steps", "non_readonly_calls"):
+            if _k in shaped:
+                _base[_k] = shaped[_k]
+        if _cd_min:
+            _base["causal_digest"] = _cd_min
+        _hl_src = shaped.get("hypothesis_ledger")
+        for _with_ledger in (True, False):
+            _block = dict(_base)
+            if _with_ledger and isinstance(_hl_src, Mapping):
+                _block["hypothesis_ledger"] = _slim_ledger(_hl_src, n_items=1, keep_full=False, str_lim=44)
+            _txt = json.dumps(_block, ensure_ascii=False, separators=(",", ":"))
+            if len(_txt) <= max_chars:
+                return _txt
+        return None
+
+    _minimal = _minimal_structured_block()
+    return _minimal if _minimal is not None else compact_json_preview(shaped, max_chars=max_chars, max_depth=9, max_dict_items=max(32, len(shaped) + 4), max_list_items=4, max_str_chars=40)
 
 
 _REV_NOTE_RE = re.compile(r"^iter_(\d+)\s+candidate\s+sha=([0-9a-f]+)\s+\(([^,()]+),\s*receipt=([^)]+)\)\s+(tied without verifiable progress|regressed)\s+\(([^,()]+),\s*score=([^,]+),\s*phys_steps=([^,]+),\s*act_refusals=([^,]+),\s*detail=(.*?)\);\s*kept baseline sha=([^.]+)\.?$")
