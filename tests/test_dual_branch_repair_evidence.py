@@ -81,9 +81,11 @@ def test_digest_and_budgeted_diagnostics_carry_the_branch_evidence():
         json.loads(text)
         assert _CARRIED in text and _ENCLOSURE in text, cap
     # Below the engine's budget floor the formatter falls back to its bounded preview for ANY payload of this size;
-    # the block must still be parseable and must never invent a branch that the receipt did not carry.
+    # the branch evidence is reserved, so it still survives and the block stays parseable without inventing a branch.
     tight = _diagnostics(step, cap=1800)
-    assert len(tight) <= 1800 and json.loads(tight) is not None
+    assert len(tight) <= 1800
+    assert _CARRIED in tight and _ENCLOSURE in tight
+    json.loads(tight)
     control = _diagnostics(_step(_payload(carried_decision="clear", carried_reason="fixture_calibrated_free",
                                           enclosure_reason="fixture_missing_calibration")), cap=3600)
     assert "fixture_calibrated_free" in control and _CARRIED not in control

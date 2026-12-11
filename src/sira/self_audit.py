@@ -639,6 +639,156 @@ def _extract_branch_evidence(payload: Any) -> dict[str, Any] | None:
     return out or None
 
 
+# --- independent-scorer feedback boundary (sira-kwzo) -----------------------------------------
+# The product LLM may see the authorized outcome and sensor-derived evidence, never simulator ground truth. An
+# independent scorer publishes object poses in its own metrics, so NO scorer field reaches a model-visible channel
+# unless it is on this explicit list; anything unknown or renamed is dropped rather than passed through.
+# Controlled outcome fields only: no scorer free text, because an independent scorer's own wording can carry exact
+# simulator state (a tilt angle, a distance) that no pose filter can enumerate (sira-kwzo).
+_SAFE_VERIFIER_TOP_KEYS = frozenset({"passed", "status", "evidence_source", "verifier_revision"})
+_SAFE_VERIFIER_METRIC_KEYS = frozenset({"native_score_100", "score_100", "score"})
+_MODEL_VISIBLE_VECTOR_RE = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:\s*[,;]\s*-?\d+(?:\.\d+)?)+(?![\w.])")
+_MODEL_VISIBLE_POSE_KV_RE = re.compile(r"(?i)\b[\w.]*(?:xyz|xpos|qpos|pose|position)[\w.]*\s*[:=]\s*-?[\d.]+")
+
+
+def scrub_model_visible_text(text: str) -> str:
+    """Redact coordinate-like vectors and pose-named values from scorer free text (`sira-kwzo`)."""
+    out = _MODEL_VISIBLE_POSE_KV_RE.sub("<redacted-pose>", str(text))
+    return _MODEL_VISIBLE_VECTOR_RE.sub("[redacted-vector]", out)
+
+
+def _scrub_model_visible_value(value: Any) -> Any:
+    if isinstance(value, bool) or isinstance(value, (int, float)):
+        return value
+    if isinstance(value, str):
+        return scrub_model_visible_text(value)
+    if isinstance(value, Mapping):
+        return {str(k): _scrub_model_visible_value(v) for k, v in list(value.items())[:12]}
+    if isinstance(value, (list, tuple)) and not isinstance(value, (str, bytes)):
+        if len(value) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value):
+            return "[redacted-vector]"
+        return [_scrub_model_visible_value(v) for v in list(value)[:12]]
+    return None
+
+
+def project_verifier_feedback_for_model(verifier_result: Any) -> dict[str, Any]:
+    """Explicitly safe projection of independent-scorer feedback for ANY model-visible channel (`sira-kwzo`).
+
+    Only the authorized outcome (passed / status / score scalars), the evidence tier and scrubbed free text survive.
+    Every other scorer field -- including object poses and any renamed or future private field -- is dropped, so two
+    receipts that differ only in private scorer values produce identical model-visible input. The raw receipt stays
+    untouched in the evidence record for the proctor.
+    """
+    if not isinstance(verifier_result, Mapping):
+        return {}
+    out: dict[str, Any] = {}
+    for key in _SAFE_VERIFIER_TOP_KEYS:
+        if key in verifier_result:
+            out[key] = _scrub_model_visible_value(verifier_result[key])
+    metrics = verifier_result.get("metrics")
+    if isinstance(metrics, Mapping):
+        kept = {k: _scrub_model_visible_value(metrics[k]) for k in _SAFE_VERIFIER_METRIC_KEYS if k in metrics}
+        if kept:
+            out["metrics"] = kept
+    return out
+
+
+def build_target_evidence(evidence: Any) -> dict[str, Any] | None:
+    """Bounded query-target vs returned-target evidence with their cursors and identity status (`sira-0pd`).
+
+    The entity a policy QUERIED and the entity it RETURNED are separate facts, and so is the contact evidence that
+    stayed unobserved. A diagnosis that keeps only one of them cannot tell a stale same-label sibling from a missing
+    opposing surface, so it must not claim a root cause it has not established. Every value is producer-sourced and
+    bounded; an entity with no bounded projection row is reported as unknown rather than invented.
+    """
+    ev_d = (evidence.to_dict() if hasattr(evidence, "to_dict")
+            else (dict(evidence) if isinstance(evidence, Mapping) else dict(getattr(evidence, "__dict__", {}) or {})))
+    trace = list(ev_d.get("mcp_trace") or ())
+    if not trace:
+        return None
+    terminal_cursor = next((r.get("outcome", {}).get("cursor") for r in reversed(trace)
+                            if isinstance(r.get("outcome"), Mapping) and isinstance(r["outcome"].get("cursor"), Mapping)), None)
+
+    def _cur_eq(a: Any, b: Any) -> bool:
+        if not isinstance(a, Mapping) or not isinstance(b, Mapping):
+            return False
+        return all(a.get(k) == b.get(k) for k in ("scene_id", "epoch", "revision"))
+
+    def _view(eid: str) -> dict[str, Any]:
+        for row in reversed(trace):
+            entities = row.get("spatial_entities")
+            if isinstance(entities, Mapping) and isinstance(entities.get(eid), Mapping):
+                entry = entities[eid]
+                row_cursor = row.get("outcome", {}).get("cursor") if isinstance(row.get("outcome"), Mapping) else None
+                verified_at = entry.get("last_verified_cursor")
+                if entry.get("label_ambiguity") is True:
+                    status = "ambiguous"
+                elif _cur_eq(verified_at, terminal_cursor) and str(entry.get("visibility") or "") not in ("", "unknown"):
+                    status = "current"
+                elif isinstance(verified_at, Mapping):
+                    status = "stale"
+                else:
+                    status = "unknown"
+                view = {"entity_id": eid, "identity_status": status, "observed_at_cursor": row_cursor,
+                        "last_verified_cursor": verified_at, "visibility": entry.get("visibility")}
+                if isinstance(entry.get("concept_label"), str):
+                    view["label"] = entry["concept_label"][:80]
+                if isinstance(entry.get("exact_label_match_count"), int):
+                    view["exact_label_match_count"] = entry["exact_label_match_count"]
+                return view
+        return {"entity_id": eid, "identity_status": "unknown", "observed_at_cursor": None,
+                "last_verified_cursor": None, "visibility": None}
+
+    queried: dict[str, dict[str, Any]] = {}
+    reasons: list[str] = []
+    reason_tools: list[str] = []
+    for row in trace:
+        action = str(row.get("action") or "")
+        if not action.startswith("es_"):
+            continue
+        args = row.get("arguments") if isinstance(row.get("arguments"), Mapping) else {}
+        eid = next((str(args[k]) for k in ("entity_id", "item_entity_id", "target_entity_id")
+                    if isinstance(args.get(k), str) and str(args[k]).strip()), None)
+        if not eid:
+            continue
+        outcome = row.get("outcome") if isinstance(row.get("outcome"), Mapping) else {}
+        view = _view(eid)
+        rec = queried.setdefault(eid, {**view, "tools": [], "query_cursor": outcome.get("cursor")})
+        if action not in rec["tools"] and len(rec["tools"]) < 4:
+            rec["tools"].append(action)
+        if isinstance(outcome.get("cursor"), Mapping):
+            rec["query_cursor"] = outcome["cursor"]
+        decision = str(outcome.get("decision") or "").strip().lower()
+        if decision in _NON_NOMINAL_DECISIONS:
+            reason = outcome.get("reason") or outcome.get("unknown_cause")
+            if isinstance(reason, str) and reason.strip() and reason not in reasons and len(reasons) < 4:
+                reasons.append(reason.strip()[:120])
+            if action not in reason_tools and len(reason_tools) < 4:
+                reason_tools.append(action)
+    if not queried:
+        return None
+    ret = ev_d.get("return_value") if isinstance(ev_d.get("return_value"), Mapping) else {}
+    returned_id = str(ret.get("blocked_entity_id") or "").strip()
+    out: dict[str, Any] = {"queried_entities": list(queried.values())[:4]}
+    if reasons:
+        out["contact_evidence"] = {"reasons": reasons, "tools": reason_tools}
+    if returned_id:
+        returned = _view(returned_id)
+        returned["returned_cursor"] = ret.get("scene_cursor") if isinstance(ret.get("scene_cursor"), Mapping) else None
+        terminal_ids = next((r.get("spatial_entity_ids") for r in reversed(trace)
+                             if isinstance(r.get("spatial_entity_ids"), Sequence)), None)
+        if isinstance(terminal_ids, Sequence) and not isinstance(terminal_ids, (str, bytes)):
+            returned["present_in_terminal_scene"] = returned_id in {str(x) for x in terminal_ids}
+        out["returned_entity"] = returned
+        out["queried_equals_returned"] = returned_id in queried
+        # A root cause is established only when the returned target is one of the queried targets AND is current at
+        # the terminal cursor; a later unique reference certifies neither contact nor motion.
+        out["root_cause_established"] = bool(out["queried_equals_returned"] and returned["identity_status"] == "current")
+    else:
+        out["root_cause_established"] = False
+    return out
+
+
 def extract_step_outcome_projection(
     step: Mapping[str, Any],
     *,
@@ -1218,6 +1368,11 @@ _ENTITY_EVIDENCE_KEYS = (
     "center_xyz_m", "lifecycle_world_xyz_m", "visibility", "voxel_count", "label_ambiguity", "observing_camera_ids", "physical_continuity_peers",
     "lifecycle_state", "contained_in", "supported_by", "superseded_by_entity_id", "promoted_from_residual_id", "matched_centroid_xyz_m", "added_volume_cm3",
     "surface_subregion_evidence", "mask_evidence_by_camera", "top_z_m", "grasp_xyz_m", "candidate_count",
+    # Identity binding and provenance must reach the offline repair input, not only the ledger: the typed peer
+    # verdict, the label and the cursor that verified it, the full-scene label multiplicity and the producer's
+    # extent/provenance markers (sira-3ry7, sira-zgu, es-fph).
+    "concept_label", "last_verified_cursor", "exact_label_match_count", "exact_label_match_ids",
+    "identity_evidence", "provenance_sources", "obb_extent_provenance", "obb_extent_underdetermined", "height",
 )
 
 
@@ -1271,6 +1426,57 @@ def project_spatial_entity_evidence(
         obb = state.get("obb") if isinstance(state.get("obb"), Mapping) else {}
         lc = lifecycles.get(eid) if isinstance(lifecycles.get(eid), Mapping) else {}
         entry: dict[str, Any] = {"center_xyz_m": _compact_xyz(obb.get("center_xyz_m"))}
+        # Plane 2 publishes a typed peer-identity verdict for same-label records: independent-view support,
+        # counter-evidence, unproven, or nothing at all. Dropping it made all four indistinguishable in the offline
+        # repair input (sira-3ry7). It is disclosure only: the published ambiguity bit, every contact certificate
+        # and every motion veto stay exactly as the producer published them. The evidence is bound to this
+        # receipt's own cursor and names its peers, so stale or different-peer evidence cannot be cross-used.
+        _metrics_state = state.get("metrics") if isinstance(state.get("metrics"), Mapping) else {}
+        ie = _metrics_state.get("identity_evidence")
+        if isinstance(ie, Mapping) and isinstance(ie.get("status"), str) and ie["status"].strip():
+            ie_out: dict[str, Any] = {"status": ie["status"].strip()[:80]}
+            for sk in ("subject_id", "anti_split_mode", "concept_label"):
+                sv = ie.get(sk)
+                if isinstance(sv, str) and sv.strip():
+                    ie_out[sk] = sv.strip()[:80]
+            for lk in ("peer_ids", "independent_corroborating_cameras", "independent_contradicting_cameras",
+                       "conflicting_cameras", "derived_mask_cameras"):
+                lv = ie.get(lk)
+                if isinstance(lv, (list, tuple)) and not isinstance(lv, (str, bytes)):
+                    kept_l = [str(v)[:80] for v in lv if isinstance(v, str) and v.strip()][:4]
+                    if kept_l:
+                        ie_out[lk] = kept_l
+            for bk in ("same_concept_label", "derived_masks_excluded_from_identity"):
+                if isinstance(ie.get(bk), bool):
+                    ie_out[bk] = ie[bk]
+            support = ie.get("cross_view_depth_support")
+            if isinstance(support, Mapping):
+                sup_out: dict[str, Any] = {}
+                for cam, rec in list(support.items())[:2]:
+                    if not isinstance(rec, Mapping):
+                        continue
+                    r_out: dict[str, Any] = {}
+                    for fk in ("camera_role", "is_conflicting_camera", "independent_baseline",
+                               "synchronized_with_conflicting", "min_baseline_to_conflicting_m",
+                               "subject_points_total", "subject_depth_consistent_samples"):
+                        fv = rec.get(fk)
+                        if isinstance(fv, bool):
+                            r_out[fk] = fv
+                        elif isinstance(fv, (int, float)) and not isinstance(fv, bool):
+                            r_out[fk] = round(float(fv), 5)
+                        elif isinstance(fv, str) and fv.strip():
+                            r_out[fk] = fv.strip()[:40]
+                    if r_out:
+                        sup_out[str(cam)[:60]] = r_out
+                if sup_out:
+                    ie_out["cross_view_depth_support"] = sup_out
+            _ev_cursor = payload.get("scene_cursor") if isinstance(payload.get("scene_cursor"), Mapping) else (
+                payload.get("cursor") if isinstance(payload.get("cursor"), Mapping) else None)
+            if isinstance(_ev_cursor, Mapping):
+                cur_out = {k: _ev_cursor[k] for k in ("scene_id", "epoch", "revision") if k in _ev_cursor}
+                if cur_out:
+                    ie_out["evidence_cursor"] = cur_out
+            entry["identity_evidence"] = ie_out
         # The concept label and the cursor that verified it decide whether an identity is ESTABLISHED or merely
         # ambiguous; dropping them made a resolvable identity look ambiguous (sira-zgu, case J).
         for lk in ("concept_label", "last_verified_cursor"):
@@ -1758,8 +1964,49 @@ def format_repair_failure_diagnostics(diag_payload: Mapping[str, Any], *, max_ch
     # before the operand types and the policy line left the repair prompt without the only thing it had to act on
     # (sira-je9o/H). The rest of the payload is serialized against the remaining budget and the result stays valid
     # JSON because the evolution loop parses it.
+    if isinstance(diag_payload.get("verifier_result"), Mapping):
+        # Last boundary before the model: an independent scorer's raw receipt never reaches a prompt, whoever built
+        # the payload (sira-kwzo).
+        diag_payload = {**diag_payload, "verifier_result": project_verifier_feedback_for_model(diag_payload["verifier_result"])}
     _ledger = diag_payload.get("hypothesis_ledger")
     _reserved: dict[str, Any] = {}
+    # Per-branch verdicts and the enclosure result decide whether a blocked receipt is blocked-carried or
+    # clear-carried, so the first one found is reserved like a repair target: on a long receipt every profile can
+    # fall back to the bounded preview at a tighter budget, and the evidence must survive that (sira-6qtg).
+    _cd_payload = diag_payload.get("causal_digest")
+    _branch_evidence: dict[str, Any] | None = None
+    if isinstance(_cd_payload, Mapping):
+        for _list_key in ("decision_outcomes", "anomalous_and_negative_calls", "tail_calls", "actuation_timeline"):
+            for _row in (_cd_payload.get(_list_key) or ()):
+                if not isinstance(_row, Mapping):
+                    continue
+                _be = (_row.get("sample") or {}).get("branch_evidence") if isinstance(_row.get("sample"), Mapping) else None
+                if not isinstance(_be, Mapping) and isinstance(_row.get("outcome"), Mapping):
+                    _be = _row["outcome"].get("branch_evidence")
+                if isinstance(_be, Mapping):
+                    _branch_evidence = dict(_be)
+                    break
+            if _branch_evidence is not None:
+                break
+    if _branch_evidence is not None:
+        _reserved["branch_evidence"] = _branch_evidence
+    # The producer's typed peer-identity verdict decides between independent-view support, counter-evidence,
+    # unproven and missing, so the first one found is reserved too: on a real-size receipt it entered the digest
+    # but every budget profile still dropped it before the repair prompt (sira-3ry7).
+    _identity_evidence: dict[str, Any] | None = None
+    if isinstance(_cd_payload, Mapping):
+        for _row in (_cd_payload.get("tail_calls") or ()):
+            _ee = _row.get("entity_evidence") if isinstance(_row, Mapping) else None
+            if not isinstance(_ee, Mapping):
+                continue
+            for _eid, _ev in _ee.items():
+                if isinstance(_ev, Mapping) and isinstance(_ev.get("identity_evidence"), Mapping):
+                    _identity_evidence = {"entity_id": str(_eid), **_ev["identity_evidence"]}
+                    break
+            if _identity_evidence is not None:
+                break
+    if _identity_evidence is not None:
+        _reserved["identity_evidence"] = _identity_evidence
     if isinstance(_ledger, Mapping):
         for _rk in ("local_program_fault", "typed_local_refusal"):
             if isinstance(_ledger.get(_rk), Mapping):
@@ -1774,6 +2021,34 @@ def format_repair_failure_diagnostics(diag_payload: Mapping[str, Any], *, max_ch
             if isinstance(_ledger, Mapping):
                 # The body must NOT carry the reserved keys, or the recursive call would reserve them again.
                 _body["hypothesis_ledger"] = {k: v for k, v in _ledger.items() if k not in _reserved}
+            if (_branch_evidence is not None or _identity_evidence is not None) and isinstance(_cd_payload, Mapping):
+                _cd_body = dict(_cd_payload)
+                for _list_key in ("decision_outcomes", "anomalous_and_negative_calls", "tail_calls", "actuation_timeline"):
+                    _rows = _cd_body.get(_list_key)
+                    if not isinstance(_rows, Sequence) or isinstance(_rows, (str, bytes)):
+                        continue
+                    _new_rows: list[Any] = []
+                    for _row in _rows:
+                        if isinstance(_row, Mapping):
+                            _row = dict(_row)
+                            if isinstance(_row.get("sample"), Mapping) and "branch_evidence" in _row["sample"]:
+                                _row["sample"] = {k: v for k, v in _row["sample"].items() if k != "branch_evidence"}
+                            if isinstance(_row.get("outcome"), Mapping) and "branch_evidence" in _row["outcome"]:
+                                _row["outcome"] = {k: v for k, v in _row["outcome"].items() if k != "branch_evidence"}
+                        _new_rows.append(_row)
+                    _cd_body[_list_key] = _new_rows
+                if _identity_evidence is not None:
+                    _tail_body = []
+                    for _row in (_cd_body.get("tail_calls") or ()):
+                        if isinstance(_row, Mapping) and isinstance(_row.get("entity_evidence"), Mapping):
+                            _row = dict(_row)
+                            _row["entity_evidence"] = {
+                                _eid: ({k: v for k, v in _ev.items() if k != "identity_evidence"}
+                                       if isinstance(_ev, Mapping) and "identity_evidence" in _ev else _ev)
+                                for _eid, _ev in _row["entity_evidence"].items()}
+                        _tail_body.append(_row)
+                    _cd_body["tail_calls"] = _tail_body
+                _body["causal_digest"] = _cd_body
             _budget = max(900, max_chars - len(_fault_json) - 32)
             _merged = ""
             for _attempt in range(3):
@@ -1847,7 +2122,10 @@ def format_repair_failure_diagnostics(diag_payload: Mapping[str, Any], *, max_ch
         return {mk: (list(mv)[:8] if mk in ("available_keys", "valid_keys") and isinstance(mv, Sequence) and not isinstance(mv, (str, bytes)) else mv) for mk, mv in m.items()}
 
     def _slim_ledger(hl: Mapping[str, Any], *, n_items: int, keep_full: bool, str_lim: int) -> dict[str, Any]:
-        if keep_full: return dict(hl)
+        # The queried-vs-returned target evidence is diagnosis-level: the Path-2 record and the ledger keep it, while
+        # the repair block omits it so a tight budget cannot push the digest into `<dict len=...>` placeholders
+        # (sira-0pd / sira-u76). The per-step entity evidence in the digest already carries the raw facts.
+        if keep_full: return {k: v for k, v in hl.items() if k != "target_evidence"}
         keep_ev = ("tool", "decision", "reason", "count", "first_step")
         return {
             **{k: hl.get(k) for k in ("evidence_id", "candidate_skill_sha256", "receipt_ref", "task_id", "seed", "first_failed_stage", "probe_decision", "uncertainty_signature")},
@@ -1905,8 +2183,12 @@ def format_repair_failure_diagnostics(diag_payload: Mapping[str, Any], *, max_ch
                 # Keep the outcomes that carry an actionable re-observation hint FIRST: under a tight budget they
                 # are exactly the ones a repair cannot do without, and a plain head-truncation dropped them.
                 _outs = list(cd.get("decision_outcomes") or ())
+                # An outcome that carries per-branch verdicts or an enclosure result ranks with the hinted ones:
+                # a head-truncation dropped exactly the evidence that separates blocked-carried from clear-carried
+                # on real long receipts (sira-6qtg).
                 _hinted = [o for o in _outs if isinstance(o, Mapping)
-                           and isinstance(((o.get("sample") or {}).get("reobservation_hint")), Mapping)]
+                           and (isinstance(((o.get("sample") or {}).get("reobservation_hint")), Mapping)
+                                or isinstance(((o.get("sample") or {}).get("branch_evidence")), Mapping))]
                 _rest = [o for o in _outs if o not in _hinted]
                 # Under a tight budget also keep CAUSE DIVERSITY: a plain truncation dropped the outcomes carrying
                 # the distinct unknown causes, leaving a repair prompt that repeated a single cause. Distinct

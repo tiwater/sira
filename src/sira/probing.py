@@ -1296,7 +1296,7 @@ def build_failure_hypothesis_ledger(
     *, initial_cursor: Mapping[str, Any] | None = None, terminal_cursor: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Group failure outcomes into excluded blocked candidates vs visibility gaps & competing hypotheses (`sira-zgu`)."""
-    from .self_audit import build_causal_episode_digest, extract_step_outcome_projection
+    from .self_audit import build_causal_episode_digest, build_target_evidence, extract_step_outcome_projection
 
     ev_d = evidence.to_dict() if hasattr(evidence, "to_dict") else (dict(evidence) if isinstance(evidence, Mapping) else dict(getattr(evidence, "__dict__", {}) or {}))
     ev_id, cd, trace = str(ev_d.get("evidence_id") or ""), dict(ev_d.get("causal_digest") or {}), list(ev_d.get("mcp_trace") or ())
@@ -1331,6 +1331,14 @@ def build_failure_hypothesis_ledger(
     local_program_fault: dict[str, Any] | None = None
     typed_local_refusal: dict[str, Any] | None = None
     typed_refusal = _typed_terminal_refusal(trace, ev_d)
+    # The entity a policy QUERIED and the entity it RETURNED are separate facts (sira-0pd): when the returned target
+    # is not one of the queried targets and is not current at the terminal cursor, no root cause is established and
+    # a repair would only churn on an identity switch. Contact evidence stays separate either way.
+    target_evidence = build_target_evidence(ev_d)
+    _returned_view = (target_evidence or {}).get("returned_entity") or {}
+    target_mismatch_unresolved = bool(
+        target_evidence and target_evidence.get("queried_equals_returned") is False
+        and _returned_view.get("identity_status") != "current")
     clearance_disc = {"preview_motion", "es_check_swept_clearance", "es_check_whole_arm_clearance", "es_query_affordances", "es_propose_drop_slots", "es_assess_local_roi_change", "es_observe_local_roi"}
     verify_disc = {"es_verify_relocation", "es_verify_contact", "es_verify_containment", "es_verify_lift_evacuation", "es_verify_separation", "es_verify_tool_tip_clearance", "es_verify_post_action", "es_assess_local_roi_change", "es_query_scene_delta"}
     resolved_upstream_obs: list[dict[str, Any]] = []
@@ -1402,6 +1410,10 @@ def build_failure_hypothesis_ledger(
         typed_local_refusal = typed_refusal
     elif terminal or (not bool(ev_d.get("ast_compliant", True))) or schema_misses or (act_refs and not missing_observations and attr_code in ("backend_limit_refusal", "schema_key_miss", "ast_sandbox_violation")):
         probe_decision = "skip_direct_diagnosis_sufficient"
+    elif target_mismatch_unresolved:
+        # The policy named a target it did not query, and that target is not current: the honest disposition is
+        # unresolved rather than a probe or a repair built on a switch the evidence does not explain (sira-0pd).
+        probe_decision = "unresolved_target_evidence"
     elif identity_ambiguous and not gripper_actuated:
         # A terminal identity pause with no engagement: no read-only probe can supply the missing identity evidence,
         # so the honest disposition is unresolved rather than a probe (or a repair) built on inapplicable hypotheses.
@@ -1523,6 +1535,7 @@ def build_failure_hypothesis_ledger(
         "probe_decision": probe_decision, "hypotheses": hypotheses, "uncertainty_signature": digest(sig_payload)[:16],
         **({"local_program_fault": local_program_fault} if local_program_fault else {}),
         **({"typed_local_refusal": typed_local_refusal} if typed_local_refusal else {}),
+        **({"target_evidence": target_evidence} if target_evidence else {}),
     }
 
 
@@ -1675,6 +1688,25 @@ def build_reverted_attempt_witness(
         "child": {"sha256": str(child_evidence.skill_sha256), "evidence_id": str(child_evidence.evidence_id), "receipt_ref": f"sira-evidence-{child_evidence.evidence_id}.json", "episode": f"{child_evidence.task_id}:s{child_evidence.seed}", "score_100": child_evidence.score_100, "physical_steps": child_evidence.physical_steps, "actuation_refusals": len(child_evidence.actuation_refusals or ()), "attribution": {"layer": cattr.get("layer"), "code": cattr.get("code"), "summary": str(cattr.get("summary") or "")[:160]}},
         "code_diff_vs_baseline": diff_txt[:650],
     }
+    # The first divergence is usually early, while the candidate's repairable refusal can be much later: attach the
+    # final typed refusal of each side with its measured telemetry and remedy inside the existing budget, so a
+    # reverted child is not reduced to a refusal code (sira-9qgz). A side without such a receipt stays absent.
+    from .self_audit import _extract_refusal_evidence
+
+    def _final_refusal(rows: list[Any]) -> dict[str, Any] | None:
+        for row in reversed(rows):
+            if not isinstance(row, Mapping) or row.get("read_only"):
+                continue
+            refusal = _extract_refusal_evidence(row)
+            if refusal:
+                return {"step": row.get("step"), "tool": str(row.get("action") or ""), **refusal}
+        return None
+
+    _parent_refusal, _child_refusal = _final_refusal(pt), _final_refusal(ct)
+    if _parent_refusal is not None:
+        payload["parent_final_refusal"] = _parent_refusal
+    if _child_refusal is not None:
+        payload["child_final_refusal"] = _child_refusal
     if same_ep:
         div = next((i for i in range(min(len(pt), len(ct))) if _key(pt[i]) != _key(ct[i])), min(len(pt), len(ct)))
         payload["first_diverged_index"] = div
@@ -1861,6 +1893,7 @@ class ChallengeLedger:
     def list_challenges(self) -> list[dict[str, Any]]: return [json.loads(json.dumps(v, default=str)) for v in self._entries.values()]
 
     def inspect_challenge(self, challenge_id: str, *, case_id: str | None = None, view: str = "first_divergence", step_range: tuple[int, int] | None = None) -> dict[str, Any]:
+        from .self_audit import project_verifier_feedback_for_model
         ent = self._entries.get(str(challenge_id))
         if ent is None: return {"error": f"unknown_challenge:{challenge_id}"}
         tc = str(case_id) if case_id is not None else str(ent["rep_case"])
@@ -1873,7 +1906,7 @@ class ChallengeLedger:
             return {"challenge_id": challenge_id, "case_id": tc, "rep_case": ent["rep_case"], "evidence_id": ev.evidence_id, "steps": [s for s in trace if lo <= int(s.get("step") or 0) <= hi][:12]}
         anoms = list((ev.causal_digest or {}).get("anomalous_and_negative_calls") or ())
         div_step = int(anoms[0].get("step") or 1) if anoms else (int(trace[-1].get("step") or 1) if trace else 1)
-        return {"challenge_id": challenge_id, "status": ent["status"], "case_id": tc, "rep_case": ent["rep_case"], "evidence_id": ev.evidence_id, "case_states": {k: v["status"] for k, v in ent["case_states"].items()}, "attribution": ev.attribution, "first_diverged_step": div_step, "steps": [s for s in trace if abs(int(s.get("step") or 0) - div_step) <= 1][:5], "verifier_result": ev.verifier_result}
+        return {"challenge_id": challenge_id, "status": ent["status"], "case_id": tc, "rep_case": ent["rep_case"], "evidence_id": ev.evidence_id, "case_states": {k: v["status"] for k, v in ent["case_states"].items()}, "attribution": ev.attribution, "first_diverged_step": div_step, "steps": [s for s in trace if abs(int(s.get("step") or 0) - div_step) <= 1][:5], "verifier_result": project_verifier_feedback_for_model(ev.verifier_result)}
 
     def diff_parent_child(self, challenge_id: str, *, case_id: str | None = None, window: int = 4) -> dict[str, Any]:
         ent = self._entries.get(str(challenge_id))

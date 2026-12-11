@@ -11,6 +11,7 @@ import json
 from types import SimpleNamespace
 
 from sira.evolution_engine import EvolutionEngine
+from sira.execution_evidence import ExecutionEvidence
 from sira.self_audit import build_causal_episode_digest, format_repair_failure_diagnostics, render_validated_contract_notes
 
 _FAULT_ERROR = "'<=' not supported between instances of 'dict' and 'int' at policy line 255"
@@ -80,3 +81,60 @@ def test_sira_wtem_runtime_schema_miss_notes_still_render():
                     "valid_keys": ["camera_id", "roi"]}}
     assert render_validated_contract_notes(notes) == "es_observe_local_roi: `frame_from_camera_4x4` is undeclared (valid: camera_id, roi)"
     assert render_validated_contract_notes({}) == ""
+
+
+def _reverted_child_evidence(*, with_refusal: bool) -> tuple[ExecutionEvidence, ExecutionEvidence]:
+    """Parent and child whose first divergence is early while the child's refusal is the LAST step (sira-9qgz)."""
+    parent_rows = [
+        {"step": i, "action": "es_observe_local_roi", "read_only": True, "state": "ok", "arguments": {"entity_id": "cup"},
+         "outcome": {"step": i, "tool": "es_observe_local_roi", "decision": "ok", "reason": None, "cursor": None},
+         "telemetry": {}, "result_preview": "{}"}
+        for i in (1, 2, 3)
+    ]
+    child_rows = [
+        {"step": i, "action": "es_observe_local_roi", "read_only": True, "state": "ok", "arguments": {"entity_id": "cup"},
+         "outcome": {"step": i, "tool": "es_observe_local_roi", "decision": "unknown" if i == 2 else "ok",
+                     "reason": "out_of_camera_fov" if i == 2 else None, "cursor": None},
+         "telemetry": {}, "result_preview": "{}"}
+        for i in (1, 2, 3)
+    ]
+    if with_refusal:
+        child_rows.append({
+            "step": 36, "action": "move_arms", "read_only": False, "state": "LIMIT_REFUSAL: non_static_tare_rejected",
+            "arguments": {"waypoints_by_arm": {"left_arm": [[[1, 0, 0, 0.4], [0, 1, 0, 0.1], [0, 0, 1, 0.9], [0, 0, 0, 1]]]}},
+            "outcome": {"step": 36, "tool": "move_arms", "decision": "limit_refusal", "reason": "non_static_tare_rejected", "cursor": None},
+            "telemetry": {"rem": 79, "phys_steps": 0},
+            "result_preview": json.dumps({"ok": False, "status": "limit_refusal", "violated_limit": "non_static_tare_rejected",
+                                          "physical_steps": 0, "requires_reconciliation": False,
+                                          "telemetry": {"arm": "left_arm", "joint_speed_norm": 0.09333,
+                                                        "remedy": "arm_not_at_rest_settle_before_contact_guarded_motion"}}),
+        })
+    common = {"task_id": "pour_coffee_midair", "seed": 0, "split_kind": "seen_dev"}
+    parent = ExecutionEvidence(evidence_id="ev-p-it0", skill_sha256="a" * 64, mcp_trace=tuple(parent_rows),
+                               attribution={"layer": "policy", "code": "premature_exit_with_budget"}, **common)
+    child = ExecutionEvidence(evidence_id="ev-c-it2", skill_sha256="b" * 64, mcp_trace=tuple(child_rows),
+                              attribution={"layer": "control", "code": "backend_limit_refusal"}, **common)
+    return parent, child
+
+
+def test_sira_9qgz_reverted_witness_carries_the_final_refusal_telemetry():
+    from sira.probing import build_reverted_attempt_witness
+
+    parent, child = _reverted_child_evidence(with_refusal=True)
+    witness = build_reverted_attempt_witness("def run_policy(mcp, params):\n    return {}", parent,
+                                             "def run_policy(mcp, params):\n    mcp.hold()\n    return {}", child,
+                                             iter_index=2, why="regressed")
+    parsed = json.loads(witness)
+    refusal = parsed["child_final_refusal"]
+    assert refusal["step"] == 36 and refusal["tool"] == "move_arms"
+    assert refusal["violated_limit"] == "non_static_tare_rejected"
+    assert "joint_speed_norm" in witness and "arm_not_at_rest_settle_before_contact_guarded_motion" in witness
+    # The selected baseline and the candidate keep their own identity and receipt reference.
+    assert parsed["parent"]["receipt_ref"] == "sira-evidence-ev-p-it0.json"
+    assert parsed["child"]["receipt_ref"] == "sira-evidence-ev-c-it2.json"
+    # A candidate without such a receipt stays absent: nothing is invented.
+    _, child_without = _reverted_child_evidence(with_refusal=False)
+    without = json.loads(build_reverted_attempt_witness("def run_policy(mcp, params):\n    return {}", parent,
+                                                        "def run_policy(mcp, params):\n    mcp.hold()\n    return {}",
+                                                        child_without, iter_index=2, why="regressed"))
+    assert "child_final_refusal" not in without

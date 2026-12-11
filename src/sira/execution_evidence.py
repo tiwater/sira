@@ -74,6 +74,7 @@ class SystemDiagnosisReport:
     """Structured Path-2 outer-loop defect payload when perception/driver/core hits a capability fault."""
     diagnosis_id: str; layer: str; code: str; recommended_owner: str; summary: str
     failing_tool: str | None = None; rpc_error: dict[str, Any] | None = None
+    target_evidence: dict[str, Any] | None = None
     world_contract: dict[str, Any] = field(default_factory=dict)
     task_id: str = ""; seed: int = 0; evidence_id: str = ""
     recorded_utc: str = field(default_factory=_utc_iso)
@@ -102,12 +103,41 @@ class TriPathRouter:
         ev_attr = (ev.attribution or {}) if ev is not None else {}
         rpc_err = ev.last_rpc_error if ev is not None else None
         fail_tool = str(rpc_err.get("tool")) if isinstance(rpc_err, Mapping) and rpc_err.get("tool") else None
+        target_ev: dict[str, Any] | None = None
+        if ev is not None:
+            from .self_audit import _NON_NOMINAL_DECISIONS, build_target_evidence
+            target_ev = build_target_evidence(ev)
+            if fail_tool is None:
+                # No RPC error does not mean no failing tool: name the tool whose non-nominal decisions drove the
+                # attribution instead of leaving the diagnosis with an empty failing_tool (sira-0pd).
+                # Prefer the tool whose decisions MATCH the attribution code (decision_unknown -> unknown), so the
+                # diagnosis names the query that actually drove it rather than any blocked step.
+                preferred = next((d for d in _NON_NOMINAL_DECISIONS if str(code or "").endswith(d)), None)
+                reason_pref = str(summary or "").strip()
+                counts: dict[str, int] = {}
+                matched: dict[str, int] = {}
+                by_reason: dict[str, int] = {}
+                for row in ev.mcp_trace:
+                    outcome = row.get("outcome") if isinstance(row.get("outcome"), Mapping) else {}
+                    decision = str(outcome.get("decision") or "").strip().lower()
+                    tool_name = str(row.get("action") or "")
+                    if not tool_name or decision not in _NON_NOMINAL_DECISIONS:
+                        continue
+                    counts[tool_name] = counts.get(tool_name, 0) + 1
+                    if preferred and decision == preferred:
+                        matched[tool_name] = matched.get(tool_name, 0) + 1
+                        row_reason = str(outcome.get("reason") or outcome.get("unknown_cause") or "").strip()
+                        if reason_pref and row_reason == reason_pref:
+                            by_reason[tool_name] = by_reason.get(tool_name, 0) + 1
+                chosen = by_reason or matched or counts
+                if chosen:
+                    fail_tool = max(chosen.items(), key=lambda kv: (kv[1], kv[0]))[0]
         last = ev.mcp_trace[-1] if ev is not None and ev.mcp_trace else None
         return SystemDiagnosisReport(
             diagnosis_id=f"diag-it{iter_index}-{ev.evidence_id if ev is not None else 'batch'}",
             layer=layer or "infrastructure", code=code or "system_fault",
             recommended_owner=str(ev_attr.get("recommended_owner") or layer or "infrastructure"),
-            summary=summary, failing_tool=fail_tool,
+            summary=summary, failing_tool=fail_tool, target_evidence=target_ev,
             rpc_error=dict(rpc_err) if isinstance(rpc_err, Mapping) else None,
             world_contract=dict(ev.world_contract) if ev is not None else {},
             task_id=ev.task_id if ev is not None else "", seed=ev.seed if ev is not None else 0,

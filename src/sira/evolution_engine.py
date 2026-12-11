@@ -36,7 +36,7 @@ from .probing import (
 )
 from .robo_std import ROBO_STD_API_SUMMARY
 from .sandbox import CancellationToken
-from .self_audit import _summarize_initial_obs_for_prompt, build_causal_episode_digest, compact_probe_finding, compact_json_preview, compact_json_value, extract_empirical_tool_ledger, format_repair_failure_diagnostics, format_reverted_regression_notes, render_validated_contract_notes, summarize_workspace_resource_usage
+from .self_audit import _summarize_initial_obs_for_prompt, build_causal_episode_digest, compact_probe_finding, compact_json_preview, compact_json_value, extract_empirical_tool_ledger, format_repair_failure_diagnostics, format_reverted_regression_notes, project_verifier_feedback_for_model, render_validated_contract_notes, summarize_workspace_resource_usage
 from .universal_prompt import UNIVERSAL_CAP_SYSTEM_PROMPT
 from .workspace_registry import read_stage1_checkpoint, record_stage1_exposure, stage1_exposure_domain
 
@@ -344,7 +344,8 @@ class EvolutionEngine:
                                   "first_seen_evidence_id": baseline_evidence.evidence_id}
             diag_payload = {
                 "repair_target_provenance": rep_prov, "attribution": baseline_evidence.attribution,
-                "verifier_result": baseline_evidence.verifier_result, "physical_steps": baseline_evidence.physical_steps,
+                "verifier_result": project_verifier_feedback_for_model(baseline_evidence.verifier_result),
+                "physical_steps": baseline_evidence.physical_steps,
                 "non_readonly_calls": baseline_evidence.non_readonly_calls, "actuation_refusals": list(baseline_evidence.actuation_refusals),
                 "dry_run_preview_refusals_info_only": list(baseline_evidence.dry_run_refusals)[:4],
                 "schema_key_misses": list(baseline_evidence.schema_key_misses), "runtime_error": baseline_evidence.runtime_error,
@@ -759,6 +760,13 @@ class EvolutionEngine:
                         iter_summaries[-1]["stagnation_escalation"] = stag
                         return _finish(False, "stopped_unresolved_uncertainty", replace(route, reason=stag["reason"], allow_code_evolution=False, halt_evolution_loop=True), verdict, src=best_source)
                 if enabled and (p_dec := latest_hyp_ledger.get("probe_decision")):
+                    if p_dec == "unresolved_target_evidence":
+                        # The returned target is not one of the queried targets and is not current: no root cause is
+                        # established, so neither a read-only probe nor a policy repair can be built on it (sira-0pd).
+                        return _finish(False, "stopped_unresolved_uncertainty",
+                                       replace(route, reason="unresolved_target_evidence",
+                                               allow_code_evolution=False, halt_evolution_loop=True),
+                                       verdict, src=best_source)
                     if p_dec == "unresolved_identity_ambiguity":
                         # A pre-contact identity pause with no engagement: no read-only probe can supply the missing
                         # identity evidence and a policy repair cannot resolve it either, so the honest disposition is

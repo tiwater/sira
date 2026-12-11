@@ -2825,7 +2825,7 @@
     "incident_evidence": "simulator",
     "source": "RM75 run O seed 0, it0 step 24 and it1 step 17 (workspaces/realman-midair-pour-goal-20261211-o); controlled replay with the carried verdict flipped to clear.",
     "owner": "Plane 4 self-audit (step projection, causal digest, repair diagnostics)",
-    "invariant": "A receipt that carries several hypothesis branches plus a separate enclosure result keeps each branch verdict and the reason an enclosure stayed unproven through the projection, the causal digest and the bounded repair diagnostics, so a replay that changes only the carried branch produces a different diagnostic; absent branches stay absent and no decision, veto or actuation permission changes.",
+    "invariant": "A receipt that carries several hypothesis branches plus a separate enclosure result keeps each branch verdict and the reason an enclosure stayed unproven through the projection, the causal digest and the bounded repair diagnostics at every budget (the evidence is reserved like a repair target), so a replay that changes only the carried branch produces a different diagnostic; absent branches stay absent and no decision, veto or actuation permission changes.",
     "replay_evidence": "fixture",
     "open_coverage": [
       "Independent generated task success"
@@ -2834,6 +2834,103 @@
       "tests/test_dual_branch_repair_evidence.py::test_projection_keeps_every_branch_and_the_enclosure_reason",
       "tests/test_dual_branch_repair_evidence.py::test_digest_and_budgeted_diagnostics_carry_the_branch_evidence",
       "tests/test_dual_branch_repair_evidence.py::test_normal_non_payload_preview_control_has_no_branch_evidence"
+    ],
+    "evidencescene": []
+  },
+  "queried-vs-returned-target-evidence": {
+    "issue_ids": [
+      "sira-0pd"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Run O resume it4/it5/it6 (workspaces/realman-midair-pour-goal-20261211-o): queries targeted the current primary cup while the policy returned a stale same-label sibling; system diagnosis had failing_tool null.",
+    "owner": "Plane 4 failure-hypothesis ledger and Path-2 system diagnosis",
+    "invariant": "The queried target, the returned target and the unobserved contact evidence stay separate in the diagnosis, each with its own cursor and identity status (current / stale / ambiguous / unknown); a root cause is established only when the returned target is one of the queried targets and is current at the terminal cursor, otherwise the disposition stays unresolved and the diagnosis names the tool whose decisions drove it.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent seen_dev reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_target_evidence_diagnosis.py::test_target_evidence_separates_queried_returned_and_contact",
+      "tests/test_target_evidence_diagnosis.py::test_ledger_keeps_the_evidence_and_refuses_repair_on_a_mismatch",
+      "tests/test_target_evidence_diagnosis.py::test_system_diagnosis_names_the_failing_tool_and_keeps_the_distinction"
+    ],
+    "evidencescene": []
+  },
+  "peer-identity-evidence-in-repair-input": {
+    "issue_ids": [
+      "sira-3ry7"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "carafe-dev a it0-s1 epoch4/rev4 (confirmed_single_entity_independent_view), pour i it12-s1 epoch16/rev8 (contradicted_distinct_peers), pour g it0-s2 epoch4/rev2 (unknown_uncorroborated); deleted-field controls.",
+    "owner": "Plane 4 self-audit (spatial projection, causal digest, repair diagnostics)",
+    "invariant": "The producer's typed peer-identity evidence reaches the offline repair input and stays distinct from a missing field: independent-view support, counter-evidence and unproven keep their status, subject, peers, corroborating and contradicting cameras and their own cursor, stale or different-peer evidence is never cross-used, and an identity agreement never rewrites the published ambiguity bit, certifies contact or unlocks motion.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent seen_dev reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_peer_identity_evidence_feedback.py::test_typed_identity_evidence_is_distinct_from_missing",
+      "tests/test_peer_identity_evidence_feedback.py::test_identity_evidence_reaches_the_budgeted_repair_input",
+      "tests/test_peer_identity_evidence_feedback.py::test_stale_cursor_and_other_peer_evidence_is_not_cross_used",
+      "tests/test_peer_identity_evidence_feedback.py::test_identity_agreement_does_not_certify_contact_or_unlock_motion"
+    ],
+    "evidencescene": []
+  },
+  "reverted-witness-final-refusal-telemetry": {
+    "issue_ids": [
+      "sira-9qgz"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Run P it0/it2 reverted child (workspaces/realman-midair-pour-goal-20261211-p): three reverted candidates received zero-dispatch non_static_tare_rejected with measured speed and remedy; the two later repair prompts carried only the refusal code.",
+    "owner": "Plane 4 probing (reverted-attempt witness)",
+    "invariant": "A reverted candidate's witness carries its final typed refusal with the measured telemetry and remedy inside the existing budget, keeps the selected baseline and the candidate with their own identities and receipt references, and leaves a side without such a receipt absent; it never directs the generated policy or cancels the static zeroing guard.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent seen_dev reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_repair_feedback_preservation.py::test_sira_9qgz_reverted_witness_carries_the_final_refusal_telemetry"
+    ],
+    "evidencescene": []
+  },
+  "scorer-feedback-model-input-boundary": {
+    "issue_ids": [
+      "sira-kwzo"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "RM75 dual-arm drip cafe",
+    "incident_evidence": "simulator",
+    "source": "Run P it0 scorer receipt (workspaces/realman-midair-pour-goal-20261211-p): 45/45 archived repair diagnostics carried both scorer object-pose triples; the scorer's own detail text carried an exact tilt angle.",
+    "owner": "Plane 4 model-input boundary (repair diagnostics, attribution, challenge ledger, knowledge base, online plan prompt)",
+    "invariant": "Independent-scorer feedback reaches a model-visible channel only through an explicit allowlist of controlled outcome fields (passed, status, evidence tier, verifier revision, score scalars); object poses, unknown or renamed private scorer fields and the scorer's own free text never reach a prompt, an attribution summary, the challenge ledger, the knowledge base or a later resume, while the raw proctor receipt stays untouched and distinguishable.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent fresh-workspace reproduction",
+      "Independent generated task success"
+    ],
+    "sira": [
+      "tests/test_scorer_feedback_boundary.py::test_projection_keeps_the_controlled_outcome_and_drops_everything_private",
+      "tests/test_scorer_feedback_boundary.py::test_engine_prompt_is_invariant_to_private_scorer_values",
+      "tests/test_scorer_feedback_boundary.py::test_attribution_never_carries_scorer_free_text",
+      "tests/test_scorer_feedback_boundary.py::test_formatter_projects_any_payload_it_is_handed",
+      "tests/test_scorer_feedback_boundary.py::test_free_text_scrubber_redacts_vectors_and_pose_values"
     ],
     "evidencescene": []
   }

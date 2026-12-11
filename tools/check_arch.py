@@ -158,7 +158,7 @@ ALLOWED_SIRA_CORE_MODULES = frozenset(
 # P0 sandbox security fixes (policy-visible proxy facade, format-field escape gate, args-based duplicate-intent
 # key, journal claim honoured + definitive rejection is not an unknown physical outcome) and Stage-1 exposure
 # recording for every entry path. Per-file numbers keep a small headroom; they should still trend down.
-SIRA_CORE_MAX_TOTAL_LOC = 56180
+SIRA_CORE_MAX_TOTAL_LOC = 56540
 SIRA_CORE_FILE_LOC_CEILINGS: dict[str, int] = {
     "objective.py": 320,
     "embodied_world.py": 380,

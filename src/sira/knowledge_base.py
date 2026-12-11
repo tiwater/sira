@@ -37,6 +37,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from .contracts import digest
 from .llm import strip_code_fence
+from .self_audit import project_verifier_feedback_for_model
 from .mcp_protocol import MCP_CONTRACT_DIGEST_VERSION, canonicalize_mcp_tool_contracts, check_mcp_contract_compatibility
 from .probing import classify_probe_finding_provenance, splice_repaired_subroutines
 from .self_audit import _utc_iso, compact_json_preview
@@ -688,7 +689,11 @@ class ExecutableKnowledgeBase:
                 "lineage_mode": None if lineage_info is None else lineage_info["lineage_mode"],
                 "verified_utc": _utc_iso(), "verified_seeds": unique_seeds, "required_seeds": req_seeds,
                 "promotion_stage": promo_stage, "policy_version": semver_tag,
-                "verify_metrics": verify_result.get("metrics") or {}, "verify_detail": str(verify_result.get("detail") or verify_result.get("summary") or ""),
+                # The knowledge base is a model-visible prompt summary and the source of later resumes, so it stores
+                # the safe scorer projection only: no object poses, no unknown private scorer field (sira-kwzo).
+                "verify_metrics": dict(project_verifier_feedback_for_model(verify_result).get("metrics") or {}),
+                "verify_detail": str(project_verifier_feedback_for_model(verify_result).get("detail")
+                                     or project_verifier_feedback_for_model(verify_result).get("summary") or ""),
                 "spatial_requirements": spatial_reqs, "regression_summary": dict(regression_summary) if regression_summary is not None else None,
             }
             skill_md = "\n".join([

@@ -247,6 +247,21 @@ def _annotate_skill_fault_origin(attr: dict[str, Any], proxy: GovernedMcpProxy |
     return out
 
 
+def _controlled_verifier_text(verify_result: Mapping[str, Any] | None) -> str:
+    """Controlled, non-disclosing description of the independent verifier outcome (`sira-kwzo`).
+
+    The scorer's own wording stays on the independent scoring side: it can carry exact simulator state that no
+    filter can enumerate, and attribution summaries reach prompts, the challenge ledger and FORBIDDEN.md.
+    """
+    if not isinstance(verify_result, Mapping):
+        return ""
+    if bool(verify_result.get("passed")):
+        return "Passed independent task verification."
+    if str(verify_result.get("status") or "") == "unverified":
+        return "Independent verification unavailable."
+    return "Independent verification reported the task criteria as not satisfied."
+
+
 def classify_mcp_execution(
     *, ast_check: Mapping[str, Any], proxy: GovernedMcpProxy | None, verify_result: Mapping[str, Any] | None,
     runtime_error: str | None, aborted: bool = False, spatial_observation: Mapping[str, Any] | Any | None = None,
@@ -340,7 +355,7 @@ def _classify_mcp_execution_core(
         misses = list(getattr(proxy, "schema_key_misses", None) or [])
         if misses:
             m0 = misses[0]
-            detail_msg = str((verify_result or {}).get("detail") or "")
+            detail_msg = ""  # scorer free text never enters a model-visible summary (sira-kwzo)
             return _policy_repair(
                 "schema_key_miss",
                 (
@@ -354,7 +369,7 @@ def _classify_mcp_execution_core(
             "code": "passed",
             "recommended_owner": "none",
             "auto_repair_eligible": False,
-            "summary": str(verify_result.get("detail") or "Passed independent task verification."),
+            "summary": _controlled_verifier_text(verify_result),
         }
 
     terminal_fault = getattr(proxy, "_terminal_helper_fault", None)
@@ -658,10 +673,12 @@ def _classify_mcp_execution_core(
         return {
             "layer": "control", "code": "verification_unavailable",
             "recommended_owner": "host", "auto_repair_eligible": False,
-            "summary": str(verify_result.get("detail")),
+            "summary": _controlled_verifier_text(verify_result),
         }
 
-    detail = str((verify_result or {}).get("detail") or "Task verification criteria not yet satisfied.")
+    raw_detail = str((verify_result or {}).get("detail") or "")  # classification input only, never emitted
+    detail = _controlled_verifier_text(verify_result) or "Task verification criteria not yet satisfied."
+    detail_lc_source = raw_detail.lower()
     raw_metrics = (verify_result or {}).get("metrics")
     metrics: Mapping[str, Any] = raw_metrics if isinstance(raw_metrics, Mapping) else {}
 
@@ -674,7 +691,7 @@ def _classify_mcp_execution_core(
             active_steps = getattr(proxy, "total_physical_steps", 0)
         final_rem = getattr(proxy, "final_remaining_steps", None)
         init_rem = getattr(proxy, "initial_remaining_steps", None)
-        detail_lc = detail.lower()
+        detail_lc = detail_lc_source
         tail_methods = list(proxy.methods[-2:])
         unsettled = (
             (isinstance(stat_ticks, (int, float)) and int(stat_ticks) == 0 and int(active_steps or 0) > 0)

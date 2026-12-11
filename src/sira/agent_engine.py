@@ -1260,6 +1260,7 @@ class SiraAgentEngine:
             return findings
 
     def _build_compile_prompt(self, *, tools: Sequence[Mapping[str, Any]], obs: Mapping[str, Any], prev_iter: Mapping[str, Any] | None, negative_history: Sequence[str], reverted_regressions: Sequence[str] = ()) -> tuple[str, str]:
+        from .self_audit import project_verifier_feedback_for_model, scrub_model_visible_text
         tool_doc = format_mcp_tools_for_prompt(tools)
         kb_block = self.kb.render_prompt_knowledge_block(
             embodiment_id=self._active_embodiment_id(), mcp_tools_sha256=self._mcp_tools_sha256,
@@ -1392,7 +1393,7 @@ class SiraAgentEngine:
                 f"- 4-Layer Attribution: layer={attr.get('layer')} code={attr.get('code')} ({attr.get('summary')})",
                 f"- Behavioral Acceptance Gate Verdict: {json.dumps(beh_acc, ensure_ascii=False)}",
                 f"- Policy-reported outcome (self-report): {json.dumps(ex.get('return_value'), ensure_ascii=False, default=str)[:4500]}",
-                f"- Independent Verifier: {json.dumps(ex.get('verify_result') or {}, ensure_ascii=False)}",
+                f"- Independent Verifier: {json.dumps(project_verifier_feedback_for_model(ex.get('verify_result')), ensure_ascii=False)}",
                 f"- Backend Limit Refusals: {json.dumps(ex.get('limit_refusals') or [], ensure_ascii=False)}",
                 f"- Non-idempotent calls: {json.dumps(ex.get('non_idempotent_counts') or {})} | unknown={ex.get('unknown_events_observed')} | reconciled={ex.get('queried_after_unknown')}",
                 *([mseed_block] if mseed_block else []),
@@ -1620,6 +1621,7 @@ class SiraAgentEngine:
         task_id: str | None = None,
         defer_promotion: bool = False,
     ) -> dict[str, Any]:
+        from .self_audit import scrub_model_visible_text
         with self._exec_lock:
             client, _, info, tools, resources = self._discover_mcp_sync()
             tool_names = [str(t["name"]) for t in tools]
@@ -1853,7 +1855,7 @@ class SiraAgentEngine:
                 self._log(
                     "EXEC",
                     f"iter_{cur_idx} -> {verdict} | {exec_res['wall_s']}s | {len(exec_res['methods'])} MCP calls | "
-                    f"git={git_commit or '-'} | {(exec_res.get('verify_result') or {}).get('detail', '')}",
+                    f"git={git_commit or '-'} | {scrub_model_visible_text(str((exec_res.get('verify_result') or {}).get('detail', '')))}",
                 )
                 if promotion_info:
                     self._log("GIT", f"Skill decision: stage={promotion_info.get('stage')} — {promotion_info.get('reason')}")
@@ -2913,6 +2915,7 @@ class SiraAgentEngine:
         control_tasks: Sequence[str] = ("pick_and_place_zone",),
         max_repair_rounds: int = 2,
     ) -> dict[str, Any]:
+        from .self_audit import project_verifier_feedback_for_model
         """Compile a revised 0-LLM skill from an unresolved HITL correction and verify unaided (0 interventions) across moved layouts & controls."""
         if not verify_seeds:
             raise ValueError("Select at least one verification layout")
@@ -3155,7 +3158,7 @@ class SiraAgentEngine:
                             f"Passed {passed_cnt}/{len(trials)} unaided trials; failed on {first_fail['task_id']} "
                             f"(seed={first_fail['seed']}, role={first_fail['role']}): "
                             f"return={json.dumps(first_fail.get('return_value'), ensure_ascii=False)} | "
-                            f"verify={json.dumps(first_fail.get('verify_result'), ensure_ascii=False)}"
+                            f"verify={json.dumps(project_verifier_feedback_for_model(first_fail.get('verify_result')), ensure_ascii=False)}"
                         ),
                     }
 
