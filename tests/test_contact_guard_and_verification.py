@@ -25,7 +25,6 @@ from sira.contact_guard import (
     evaluate_observer_sensor_consistency,
     resolve_guard_spec,
 )
-from sira.evidencescene_client import EvidenceSceneClient
 from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
 from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 

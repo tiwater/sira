@@ -7,7 +7,8 @@ via `SceneConfig` or `workspace/robots.json`.
 Governance & Provenance Invariants:
 1. Strict Three-Owner Separation:
    - Scene geometry and object poses come strictly from the remote gateway's independent
-     perception stream (`/scene` and `/v1/snapshot`); this driver never infers or fabricates state.
+     perception stream (`/scene` and the EvidenceScene v2 service `/v2/scenes/<id>/view/snapshot`);
+     this driver never infers or fabricates state.
    - Policy execution runs locally inside SIRA's restricted AST sandbox + `GovernedMcpProxy` +
      SQLite WAL `Journal` (`0` online LLM calls).
    - Hardware kinematics, safety interlocks, and cooperative `command_id` ledgers remain on the
@@ -38,6 +39,7 @@ from .edge_adapter import (
     ReconciliationResult,
     SceneObservationResult,
 )
+from .evidencescene_client import EvidenceSceneClient
 from .journal import Journal
 
 
@@ -62,6 +64,7 @@ class RemoteMcpHostDriver:
         self._evidencescene_url = (evidencescene_url or self._base_url).strip().rstrip("/")
         self._timeout_s = float(timeout_s if timeout_s is not None else max(3.0, config.host.timeout_s))
         self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self._es_client: Any = None
         self._cached_evidence_source = "fixture"
         self._cached_cameras: tuple[str, ...] = ()
         self._refresh_capabilities_cache()
@@ -255,10 +258,13 @@ class RemoteMcpHostDriver:
             return None
 
     def get_spatial_snapshot_dict(self) -> dict[str, Any] | None:
+        """Committed snapshot from the EvidenceScene v2 service (`es.service.v2`), or `None`."""
         if not self._evidencescene_url:
             return None
         try:
-            return self._get_json(f"{self._evidencescene_url}/v1/snapshot", timeout=self._timeout_s)
+            if self._es_client is None:
+                self._es_client = EvidenceSceneClient(self._evidencescene_url, timeout_s=self._timeout_s)
+            return self._es_client.get_snapshot()
         except Exception:  # noqa: BLE001
             return None
 

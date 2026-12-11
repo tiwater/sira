@@ -279,6 +279,15 @@ def build_so101_workstation_mjcf(so101_dir: Path | None = None) -> str:
     return ET.tostring(dst_root, encoding="unicode")
 
 
+# es.service.v2 exposes no spatial-requirement assessment or viewpoint plane. With a remote v2 service
+# configured, these driver tools fail closed instead of substituting a second perception authority.
+_ES_V2_NO_ASSESSMENT_PLANE = {
+    "status": "unavailable_evidence",
+    "reason": "evidencescene_v2_service_has_no_assessment_plane",
+    "detail": "EvidenceScene es.service.v2 exposes no assess/revalidate/release/viewpoint plane",
+}
+
+
 class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     """Native MuJoCo SceneHostDriver driven by the official LeRobot SO-101 6-DOF arm."""
 
@@ -2417,7 +2426,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         client = self._get_es_client()
         if client is not None:
             try:
-                return client.get_snapshot(refresh=False)
+                return client.get_snapshot()
             except Exception:  # noqa: BLE001
                 return None
         if self._local_es_runtime is not None:
@@ -2425,10 +2434,18 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         return None
 
     def get_spatial_snapshot_dict(self, *, refresh: bool = False) -> dict[str, Any]:
-        """Return canonical EvidenceScene v3 SpatialSnapshot v1 from the EvidenceScene service."""
+        """Return the committed EvidenceScene snapshot (remote v2 service or in-process runtime)."""
         client = self._get_es_client()
         if client is not None:
-            return client.get_snapshot(refresh=refresh)
+            if refresh:
+                from .evidencescene_client import EvidenceSceneServiceError
+
+                raise EvidenceSceneServiceError(
+                    "EvidenceScene es.service.v2 cannot be force-refreshed by SIRA: ingestion belongs to the "
+                    "host write plane, so answering a refresh request over HTTP would misrepresent freshness",
+                    code="refresh_unsupported",
+                )
+            return client.get_snapshot()
         return self._sync_local_es_runtime(force=refresh)
 
     def reconstruct_scene_evidencescene(
@@ -2442,7 +2459,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         """Delegate RGB-D reconstruction & SpatialSnapshot query to EvidenceScene v3 Runtime."""
         client = self._get_es_client()
         if client is not None:
-            snap = client.get_snapshot(refresh=False)
+            snap = client.get_snapshot()
             surfels = client.get_surfels()
         else:
             snap = self._sync_local_es_runtime(force=False)
@@ -2465,10 +2482,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         clock_id, ref_ns = self._sim_clock()
         client = self._get_es_client()
         if client is not None:
-            return client.assess_spatial_requirements(
-                expected_cursor=expected_cursor, entity_id=entity_id, task_mode=task_mode, reference_clock_id=clock_id,
-                reference_ns=ref_ns, max_age_ms=max_age_ms, max_stddev_m=max_stddev_m, entity_point_m=entity_point_m, refresh=expected_cursor is None,
-            )
+            return dict(_ES_V2_NO_ASSESSMENT_PLANE)
         if expected_cursor is None:
             self._sync_local_es_runtime(force=False)
         rt = self._get_local_es_runtime()
@@ -2483,7 +2497,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         clock_id, ref_ns = self._sim_clock()
         client = self._get_es_client()
         if client is not None:
-            return client.revalidate_spatial_requirements(assessment_id, reference_clock_id=clock_id, reference_ns=ref_ns)
+            return {"decision": "hold", **_ES_V2_NO_ASSESSMENT_PLANE}
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"decision": "hold", "status": "unavailable_evidence", "reason": "evidencescene_unavailable"}
@@ -2492,7 +2506,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
     def low_level_release_assessment(self, assessment_id: str) -> dict[str, Any]:
         client = self._get_es_client()
         if client is not None:
-            return client.release_assessment(assessment_id)
+            return {"released": False, **_ES_V2_NO_ASSESSMENT_PLANE}
         runtime = self._get_local_es_runtime()
         return {"released": runtime is not None and runtime.release_assessment(assessment_id)}
 
@@ -2501,7 +2515,7 @@ class MuJoCoSO101HostDriver(MuJoCoCafeHostDriver):
         clamped_cands = [list(self.clamp_world_target(float(c[0]), float(c[1]), float(c[2]))) for c in candidates_xyz_m] if candidates_xyz_m else None
         client = self._get_es_client()
         if client is not None:
-            return client.evaluate_viewpoints(assessment_id, candidates_xyz_m=clamped_cands, reference_xyz_m=ee_now)
+            return dict(_ES_V2_NO_ASSESSMENT_PLANE)
         rt = self._get_local_es_runtime()
         if rt is None:
             return {"status": "unavailable_evidence", "detail": "EvidenceScene v3 runtime unavailable"}
