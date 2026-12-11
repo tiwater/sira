@@ -1,7 +1,7 @@
-"""Optional standalone web observer and MCP operations console (`sira-ui`).
+"""Optional SIRA web operations, governance, and spatial perception console (`sira_console`).
 
-Strictly one-way dependency on `trax` public APIs (enforced by `make check-arch`).
-Core `trax` modules never import `trax.ui`.
+Strictly one-way dependency on `sira` public APIs (enforced by `make check-arch`).
+Core `sira` modules never import `sira.ui` or `sira_console`.
 """
 from __future__ import annotations
 

@@ -83,6 +83,68 @@ _override_config = override_scene_config
 _parse_policy_specs = parse_policy_specs
 
 
+def _command_config(args: argparse.Namespace, **overrides) -> SceneConfig:
+    fields = ("edge_base", "sim_base", "provider", "model", "effort", "allow_actuation", "allow_sim_reset")
+    options = {key: getattr(args, key) for key in fields if hasattr(args, key)}
+    return _override_config(SceneConfig.from_file(args.config), **(options | overrides))
+
+
+def _command_llm(args: argparse.Namespace):
+    from .llm import make_live_llm_fn
+    return make_live_llm_fn(provider=args.provider, model=args.model, reasoning_effort=args.effort)
+
+
+def _print_comparison(report: dict) -> None:
+    fields = ("benchmark_version", "summary_by_method", "paired_mcnemar_craft_vs")
+    print(json.dumps({key: report[key] for key in fields}, indent=2))
+
+
+def _log_trial(row: dict, *, include_tier: bool = False) -> None:
+    print(
+        json.dumps(
+            {
+                "repeat": row["repeat"],
+                "policy": row["policy_id"],
+                "scenario": row["scenario_id"],
+                **({"tier": row["category"]} if include_tier else {}),
+                "passed": row["task_passed"],
+                "status": row["host_runtime_status"],
+                "wall_s": row["wall_s"],
+                "err_mm": (row.get("oracle_post_run") or {}).get("delivery_error_mm"),
+            }
+        ),
+        flush=True,
+    )
+
+
+def _finish_paired_report(report):
+    print(json.dumps({"status": report["status"], "summary_by_policy": report["summary_by_policy"]}, indent=2))
+    if report.get("status") != "completed":
+        raise SystemExit(1)
+
+
+def _paired_inputs(args):
+    cfg = _command_config(args, scope="fixture" if args.driver == "fixture" else None)
+    driver = create_host_driver(args.driver, cfg)
+    policies = _parse_policy_specs(args.policy, include_builtin_ref=not args.no_builtin_ref)
+    if not policies:
+        raise SystemExit(f"At least one policy is required for {args.command}")
+    return driver, policies
+
+
+def _add_benchmark_model(parser, *, model_help=None):
+    parser.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
+    parser.add_argument("--model", default="gpt-6-astra", help=model_help)
+    parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+
+
+def _add_driver_options(parser, *, host_help):
+    parser.add_argument("--host-base", "--edge-base", dest="edge_base", help=host_help)
+    parser.add_argument("--evaluator-base", "--sim-base", dest="sim_base", help="Override evaluator/sim base URL")
+    parser.add_argument("--allow-actuation", action="store_true")
+    parser.add_argument("--allow-sim-reset", action="store_true")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="SIRA unified CLI")
     parser.add_argument("--version", action="version", version=__version__)
@@ -122,10 +184,7 @@ def main() -> None:
     bench.add_argument("--repeats", type=int, default=1, help="Repeats per scenario")
     bench.add_argument("--policy", action="append", default=[], help="Policy spec as label=/path/to/policy.py")
     bench.add_argument("--no-builtin-ref", action="store_true", help="Exclude built-in reference policy")
-    bench.add_argument("--host-base", "--edge-base", dest="edge_base", help="Override host base URL (for http/plugin drivers)")
-    bench.add_argument("--evaluator-base", "--sim-base", dest="sim_base", help="Override evaluator/sim base URL")
-    bench.add_argument("--allow-actuation", action="store_true")
-    bench.add_argument("--allow-sim-reset", action="store_true")
+    _add_driver_options(bench, host_help="Override host base URL (for http/plugin drivers)")
 
     cb = sub.add_parser("cafebench", help="Run standardized 20-scenario CafeBench v1 suite")
     cb.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
@@ -135,10 +194,7 @@ def main() -> None:
     cb.add_argument("--no-resume", action="store_true", help="Ignore prior partial results")
     cb.add_argument("--policy", action="append", default=[], help="Policy spec as label=/path/to/policy.py")
     cb.add_argument("--no-builtin-ref", action="store_true", help="Exclude built-in reference policy")
-    cb.add_argument("--host-base", "--edge-base", dest="edge_base", help="Override host base URL")
-    cb.add_argument("--evaluator-base", "--sim-base", dest="sim_base", help="Override evaluator/sim base URL")
-    cb.add_argument("--allow-actuation", action="store_true")
-    cb.add_argument("--allow-sim-reset", action="store_true")
+    _add_driver_options(cb, host_help="Override host base URL")
 
     pw = sub.add_parser(
         "prior-work-bench",
@@ -147,15 +203,10 @@ def main() -> None:
     pw.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     pw.add_argument("--driver", default="fixture", help="Host driver name (fixture, http, or plugin)")
     pw.add_argument("--output", required=True, help="Output directory for artifacts, JSON & HTML report")
-    pw.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
-    pw.add_argument("--model", default="gpt-6-astra", help="Shared LLM model name")
-    pw.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    _add_benchmark_model(pw, model_help="Shared LLM model name")
     pw.add_argument("--max-dev-calls", type=int, default=3, help="Matched max dev LLM calls per offline method")
     pw.add_argument("--max-online-regen", type=int, default=1, help="Max online regen turns for CaP-X / RoboRepair")
-    pw.add_argument("--host-base", "--edge-base", dest="edge_base", help="Override host base URL")
-    pw.add_argument("--evaluator-base", "--sim-base", dest="sim_base", help="Override evaluator/sim base URL")
-    pw.add_argument("--allow-actuation", action="store_true")
-    pw.add_argument("--allow-sim-reset", action="store_true")
+    _add_driver_options(pw, host_help="Override host base URL")
 
     rb = sub.add_parser(
         "robosuite-bench",
@@ -165,9 +216,7 @@ def main() -> None:
     rb.add_argument("--tasks", default="Lift,PickPlaceCan,NutAssemblySquare,Door", help="Comma-separated Robosuite tasks")
     rb.add_argument("--dev-seeds", default="101,102,103,104,105", help="Comma-separated dev seeds")
     rb.add_argument("--eval-seeds", default="1-20", help="Seed range (e.g. 1-20) or comma list")
-    rb.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
-    rb.add_argument("--model", default="gpt-6-astra")
-    rb.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    _add_benchmark_model(rb)
     rb.add_argument("--max-dev-calls", type=int, default=4)
     rb.add_argument("--no-online-regen", action="store_true", help="Disable CaP-X online Turn-2 regen during eval")
 
@@ -178,9 +227,7 @@ def main() -> None:
     cb2.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     cb2.add_argument("--driver", default="mujoco_cafe", help="Host driver name (mujoco_cafe, fixture, http)")
     cb2.add_argument("--output", required=True, help="Output directory for CafeBench v2 artifacts, JSON & HTML report")
-    cb2.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
-    cb2.add_argument("--model", default="gpt-6-astra")
-    cb2.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    _add_benchmark_model(cb2)
     cb2.add_argument("--max-dev-calls", type=int, default=6)
 
     s2s = sub.add_parser(
@@ -190,9 +237,7 @@ def main() -> None:
     s2s.add_argument("--config", required=True, help="Path to SceneConfig JSON file")
     s2s.add_argument("--output", required=True, help="Output directory for Sim2Sim report & policies")
     s2s.add_argument("--driver", default="mujoco_cafe", help="Base simulator driver (mujoco_cafe or fixture)")
-    s2s.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
-    s2s.add_argument("--model", default="gpt-6-astra")
-    s2s.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    _add_benchmark_model(s2s)
     s2s.add_argument("--max-candidates", type=int, default=2)
 
     cmb = sub.add_parser(
@@ -210,9 +255,7 @@ def main() -> None:
     lb.add_argument("--tasks", default="0,1,2", help="Comma-separated task IDs (0..9)")
     lb.add_argument("--dev-count", type=int, default=5)
     lb.add_argument("--eval-count", type=int, default=10)
-    lb.add_argument("--provider", default="codex_cli", choices=["codex_cli", "openai_api"])
-    lb.add_argument("--model", default="gpt-6-astra")
-    lb.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    _add_benchmark_model(lb)
     lb.add_argument("--max-dev-calls", type=int, default=5)
     lb.add_argument("--no-isolate", action="store_true", help="Disable per-task subprocess isolation (not recommended on robosuite 1.4)")
 
@@ -222,10 +265,7 @@ def main() -> None:
     engine.add_argument("--workspace", required=True, help="Workspace dir for releases, regression & autonomy ledgers")
     engine.add_argument("--host", default="127.0.0.1", help="Bind host (default 127.0.0.1)")
     engine.add_argument("--port", type=int, default=8870, help="Bind port (default 8870)")
-    engine.add_argument("--host-base", "--edge-base", dest="edge_base", help="Override host base URL")
-    engine.add_argument("--evaluator-base", "--sim-base", dest="sim_base", help="Override evaluator/sim base URL")
-    engine.add_argument("--allow-actuation", action="store_true")
-    engine.add_argument("--allow-sim-reset", action="store_true")
+    _add_driver_options(engine, host_help="Override host base URL")
 
     simhost = sub.add_parser(
         "serve-sim-host",
@@ -259,26 +299,18 @@ def main() -> None:
         bundle = example_policy(args.task)
         with tempfile.TemporaryDirectory(prefix="craft-demo-") as tmp:
             path = Path(tmp) / "journal.sqlite"
-            with Journal(path) as journal:
-                first = execute(
-                    bundle,
-                    adapter,
-                    journal,
-                    run_id="fixture-order-1",
-                    parameters={"order_id": "example-1"},
-                    deployment=DEPLOYMENT,
-                    goal={"task": args.task},
-                )
-            with Journal(path) as journal:
-                resumed = execute(
-                    bundle,
-                    adapter,
-                    journal,
-                    run_id="fixture-order-1",
-                    parameters={"order_id": "example-1"},
-                    deployment=DEPLOYMENT,
-                    goal={"task": args.task},
-                )
+            def execute_fixture():
+                with Journal(path) as journal:
+                    return execute(
+                        bundle,
+                        adapter,
+                        journal,
+                        run_id="fixture-order-1",
+                        parameters={"order_id": "example-1"},
+                        deployment=DEPLOYMENT,
+                        goal={"task": args.task},
+                    )
+            first, resumed = execute_fixture(), execute_fixture()
         print(
             json.dumps(
                 {
@@ -296,11 +328,7 @@ def main() -> None:
         return
 
     if args.command == "discover":
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            scope="fixture" if args.driver == "fixture" else None,
-        )
+        cfg = _command_config(args, scope="fixture" if args.driver == "fixture" else None)
         drv = create_host_driver(args.driver, cfg)
         out = {
             "driver": drv.driver_name,
@@ -314,16 +342,7 @@ def main() -> None:
         return
 
     if args.command == "run-coffee-loop":
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            sim_base=args.sim_base,
-            provider=args.provider,
-            model=args.model,
-            effort=args.effort,
-            allow_actuation=args.allow_actuation,
-            allow_sim_reset=args.allow_sim_reset,
-        )
+        cfg = _command_config(args)
         summary = run_coffee_closed_loop(
             cfg,
             args.workspace,
@@ -335,34 +354,7 @@ def main() -> None:
         return
 
     if args.command == "benchmark":
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            sim_base=args.sim_base,
-            allow_actuation=args.allow_actuation,
-            allow_sim_reset=args.allow_sim_reset,
-            scope="fixture" if args.driver == "fixture" else None,
-        )
-        driver = create_host_driver(args.driver, cfg)
-        policies = _parse_policy_specs(args.policy, include_builtin_ref=not args.no_builtin_ref)
-        if not policies:
-            raise SystemExit("At least one policy is required for benchmark")
-
-        def _log_trial(row: dict) -> None:
-            print(
-                json.dumps(
-                    {
-                        "repeat": row["repeat"],
-                        "policy": row["policy_id"],
-                        "scenario": row["scenario_id"],
-                        "passed": row["task_passed"],
-                        "status": row["host_runtime_status"],
-                        "wall_s": row["wall_s"],
-                        "err_mm": (row.get("oracle_post_run") or {}).get("delivery_error_mm"),
-                    }
-                ),
-                flush=True,
-            )
+        driver, policies = _paired_inputs(args)
 
         report = run_paired_benchmark(
             driver,
@@ -372,42 +364,11 @@ def main() -> None:
             repeats=args.repeats,
             on_trial_complete=_log_trial,
         )
-        print(json.dumps({"status": report["status"], "summary_by_policy": report["summary_by_policy"]}, indent=2))
-        if report.get("status") != "completed":
-            raise SystemExit(1)
-        return
+        return _finish_paired_report(report)
 
     if args.command == "cafebench":
         from benchmarks.cafebench import run_cafebench_v1
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            sim_base=args.sim_base,
-            allow_actuation=args.allow_actuation,
-            allow_sim_reset=args.allow_sim_reset,
-            scope="fixture" if args.driver == "fixture" else None,
-        )
-        driver = create_host_driver(args.driver, cfg)
-        policies = _parse_policy_specs(args.policy, include_builtin_ref=not args.no_builtin_ref)
-        if not policies:
-            raise SystemExit("At least one policy is required for cafebench")
-
-        def _log_cb(row: dict) -> None:
-            print(
-                json.dumps(
-                    {
-                        "repeat": row["repeat"],
-                        "policy": row["policy_id"],
-                        "scenario": row["scenario_id"],
-                        "tier": row["category"],
-                        "passed": row["task_passed"],
-                        "status": row["host_runtime_status"],
-                        "wall_s": row["wall_s"],
-                        "err_mm": (row.get("oracle_post_run") or {}).get("delivery_error_mm"),
-                    }
-                ),
-                flush=True,
-            )
+        driver, policies = _paired_inputs(args)
 
         report = run_cafebench_v1(
             driver,
@@ -415,33 +376,16 @@ def main() -> None:
             args.output,
             repeats=args.repeats,
             resume=not args.no_resume,
-            on_trial_complete=_log_cb,
+            on_trial_complete=lambda row: _log_trial(row, include_tier=True),
         )
-        print(json.dumps({"status": report["status"], "summary_by_policy": report["summary_by_policy"]}, indent=2))
-        if report.get("status") != "completed":
-            raise SystemExit(1)
-        return
+        return _finish_paired_report(report)
 
     if args.command == "prior-work-bench":
-        from .llm import make_live_llm_fn, run_prior_work_comparison
+        from .llm import run_prior_work_comparison
 
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            sim_base=args.sim_base,
-            provider=args.provider,
-            model=args.model,
-            effort=args.effort,
-            allow_actuation=args.allow_actuation,
-            allow_sim_reset=args.allow_sim_reset,
-            scope="fixture" if args.driver == "fixture" else None,
-        )
+        cfg = _command_config(args, scope="fixture" if args.driver == "fixture" else None)
         driver = create_host_driver(args.driver, cfg)
-        llm_fn = make_live_llm_fn(
-            provider=args.provider,
-            model=args.model,
-            reasoning_effort=args.effort,
-        )
+        llm_fn = _command_llm(args)
         report = run_prior_work_comparison(
             driver,
             llm_fn=llm_fn,
@@ -452,37 +396,15 @@ def main() -> None:
             max_online_regen=args.max_online_regen,
             progress_cb=lambda msg: print(msg, flush=True),
         )
-        print(
-            json.dumps(
-                {
-                    "benchmark_version": report["benchmark_version"],
-                    "summary_by_method": report["summary_by_method"],
-                    "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                },
-                indent=2,
-            )
-        )
+        _print_comparison(report)
         return
 
     if args.command == "cafebench-v2":
         from benchmarks.cafebench_v2 import run_cafebench_v2_comparison
-        from .llm import make_live_llm_fn
 
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            provider=args.provider,
-            model=args.model,
-            effort=args.effort,
-            allow_actuation=True,
-            allow_sim_reset=True,
-            scope="fixture" if args.driver == "fixture" else "simulator",
-        )
+        cfg = _command_config(args, allow_actuation=True, allow_sim_reset=True, scope="fixture" if args.driver == "fixture" else "simulator")
         driver = create_host_driver(args.driver, cfg)
-        llm_fn = make_live_llm_fn(
-            provider=args.provider,
-            model=args.model,
-            reasoning_effort=args.effort,
-        )
+        llm_fn = _command_llm(args)
         try:
             report = run_cafebench_v2_comparison(
                 driver,
@@ -494,23 +416,13 @@ def main() -> None:
                 max_dev_llm_calls=args.max_dev_calls,
                 progress_cb=lambda msg: print(msg, flush=True),
             )
-            print(
-                json.dumps(
-                    {
-                        "benchmark_version": report["benchmark_version"],
-                        "summary_by_method": report["summary_by_method"],
-                        "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                    },
-                    indent=2,
-                )
-            )
+            _print_comparison(report)
         finally:
             if hasattr(driver, "close"):
                 driver.close()
         return
 
     if args.command == "robosuite-bench":
-        from .llm import make_live_llm_fn
         from benchmarks.robosuite_bench import run_robosuite_parity_benchmark
 
         tasks = tuple(x.strip() for x in args.tasks.split(",") if x.strip())
@@ -521,11 +433,7 @@ def main() -> None:
         else:
             eval_seeds = tuple(int(x.strip()) for x in args.eval_seeds.split(",") if x.strip())
 
-        llm_fn = make_live_llm_fn(
-            provider=args.provider,
-            model=args.model,
-            reasoning_effort=args.effort,
-        )
+        llm_fn = _command_llm(args)
         report = run_robosuite_parity_benchmark(
             llm_fn=llm_fn,
             output_dir=args.output,
@@ -538,27 +446,11 @@ def main() -> None:
             enable_capx_online_regen=not args.no_online_regen,
             progress_cb=lambda msg: print(msg, flush=True),
         )
-        print(
-            json.dumps(
-                {
-                    "benchmark_version": report["benchmark_version"],
-                    "summary_by_method": report["summary_by_method"],
-                    "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                },
-                indent=2,
-            )
-        )
+        _print_comparison(report)
         return
 
     if args.command == "serve-engine":
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            edge_base=args.edge_base,
-            sim_base=args.sim_base,
-            allow_actuation=args.allow_actuation,
-            allow_sim_reset=args.allow_sim_reset,
-            scope="fixture" if args.driver == "fixture" else ("recorded_data" if args.driver == "recorded" else None),
-        )
+        cfg = _command_config(args, scope="fixture" if args.driver == "fixture" else "recorded_data" if args.driver == "recorded" else None)
         driver = create_host_driver(args.driver, cfg)
         service = SiraEngineService(cfg, driver, args.workspace)
         server = create_engine_server(service, host=args.host, port=args.port)
@@ -576,12 +468,7 @@ def main() -> None:
     if args.command == "serve-sim-host":
         from .sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            allow_actuation=True,
-            allow_sim_reset=True,
-            scope="fixture" if args.driver == "fixture" else "simulator",
-        )
+        cfg = _command_config(args, allow_actuation=True, allow_sim_reset=True, scope="fixture" if args.driver == "fixture" else "simulator")
         driver = create_host_driver(args.driver, cfg)
         if args.realtime_pacing and hasattr(driver, "_realtime_pacing"):
             driver._realtime_pacing = True
@@ -607,18 +494,9 @@ def main() -> None:
         return
 
     if args.command == "sim2sim-bench":
-        from .llm import make_live_llm_fn
         from benchmarks.sim2sim_bench import run_sim2sim_adaptation_benchmark
 
-        cfg = _override_config(
-            SceneConfig.from_file(args.config),
-            provider=args.provider,
-            model=args.model,
-            effort=args.effort,
-            allow_actuation=True,
-            allow_sim_reset=True,
-            scope="fixture" if args.driver == "fixture" else "simulator",
-        )
+        cfg = _command_config(args, allow_actuation=True, allow_sim_reset=True, scope="fixture" if args.driver == "fixture" else "simulator")
         sandbox_driver = create_host_driver(args.driver, cfg)
         target_driver = create_host_driver(args.driver, cfg)
         if hasattr(target_driver, "_default_sensor_noise"):
@@ -627,7 +505,7 @@ def main() -> None:
         if hasattr(target_driver, "_default_domain_randomization"):
             target_driver._default_domain_randomization = True
             target_driver._domain_randomization_active = True
-        llm_fn = make_live_llm_fn(provider=args.provider, model=args.model, reasoning_effort=args.effort)
+        llm_fn = _command_llm(args)
         try:
             report = run_sim2sim_adaptation_benchmark(
                 sandbox_driver,
@@ -640,16 +518,7 @@ def main() -> None:
                 max_candidates_per_failure=args.max_candidates,
                 progress_cb=lambda msg: print(msg, flush=True),
             )
-            print(
-                json.dumps(
-                    {
-                        "benchmark_version": report["benchmark_version"],
-                        "summary_by_method": report["summary_by_method"],
-                        "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                    },
-                    indent=2,
-                )
-            )
+            _print_comparison(report)
         finally:
             if hasattr(sandbox_driver, "close"):
                 sandbox_driver.close()
@@ -661,24 +530,14 @@ def main() -> None:
         from benchmarks.combo_bench import run_combo_operations_benchmark
 
         report = run_combo_operations_benchmark(args.output)
-        print(
-            json.dumps(
-                {
-                    "benchmark_version": report["benchmark_version"],
-                    "summary_by_method": report["summary_by_method"],
-                    "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                },
-                indent=2,
-            )
-        )
+        _print_comparison(report)
         return
 
     if args.command == "libero-bench":
         from benchmarks.libero_bench import run_libero_benchmark
-        from .llm import make_live_llm_fn
 
         task_ids = tuple(int(x.strip()) for x in args.tasks.split(",") if x.strip())
-        llm_fn = make_live_llm_fn(provider=args.provider, model=args.model, reasoning_effort=args.effort)
+        llm_fn = _command_llm(args)
         report = run_libero_benchmark(
             llm_fn=llm_fn,
             output_dir=args.output,
@@ -693,16 +552,7 @@ def main() -> None:
             isolate_tasks=not args.no_isolate,
             progress_cb=lambda msg: print(msg, flush=True),
         )
-        print(
-            json.dumps(
-                {
-                    "benchmark_version": report["benchmark_version"],
-                    "summary_by_method": report["summary_by_method"],
-                    "paired_mcnemar_craft_vs": report["paired_mcnemar_craft_vs"],
-                },
-                indent=2,
-            )
-        )
+        _print_comparison(report)
         return
 
 

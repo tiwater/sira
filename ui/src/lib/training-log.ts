@@ -9,7 +9,7 @@ interface SavedLog {
   events: Events
 }
 
-const key = "trax.training-logs.v1"
+const key = "sira.training-logs.v1"
 const maxSessions = 8
 const maxEvents = 500
 

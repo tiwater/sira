@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 
 import numpy as np
 
-from benchmarks.robodojo_trax import relative_landmark as relation
+from benchmarks.robodojo import relative_landmark as relation
 
 
 def test_compare_retains_unknown_when_object_or_edge_is_ambiguous(monkeypatch):

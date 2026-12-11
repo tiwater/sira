@@ -1,0 +1,55 @@
+{
+  "schema": "sira.two_phase_cap.receipt.v1",
+  "timestamp_utc": "2026-12-08T04:33:31Z",
+  "workspace_id": "fixture-clock",
+  "evidence_source": "fixture",
+  "split_kind": "full_official_frozen",
+  "policy_origin": "ekb_main:knowledge/skills/sira-canonical-fixture_clock/clock/skill.py",
+  "policy_sha256": "51986146951744bd07fcc6b620e0f82c5208c1cb4262c886731309f04d4d650b",
+  "provenance": {
+    "verified": true,
+    "skill_name": "clock",
+    "policy_version": "policy/v0.1.0",
+    "llm_calls_verified": 3
+  },
+  "exposure_quarantine": {
+    "status": "verified_manifest",
+    "exposed_count": 3,
+    "unseeded_exposed_tasks": []
+  },
+  "mcp_tools_sha256": "3d5c1548a45a4ca0b246f3b60258715cd90b6ab2d2f8f1e48b350698a41c3729",
+  "urdf_sha256": "bf41f1df51f010f44cd09bffcc43e40be729d9624473c4d90e3d354033c08c8d",
+  "online_llm_calls": 0,
+  "passed": 1,
+  "total": 1,
+  "pass_rate_pct": 100.0,
+  "wall_s": 0.0,
+  "episodes": [
+    {
+      "task_id": "held_out_pbw",
+      "seed": 11,
+      "instruction": "Hold for ticks 2",
+      "passed": true,
+      "ast_compliant": true,
+      "pending_unknown": false,
+      "runtime_error": null,
+      "mcp_calls": 2,
+      "return_value": {
+        "status": "completed"
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "fixture",
+        "metrics": {
+          "pbw": 0.625,
+          "e2e": 1.0,
+          "ticks": 2
+        }
+      },
+      "wall_s": 0.0,
+      "online_llm_calls": 0
+    }
+  ],
+  "mean_pbw": 0.625,
+  "e2e_rate": 1.0
+}

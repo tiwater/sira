@@ -117,7 +117,7 @@ def test_closed_loop_explore_synthesize_execute_iterate_with_diff_and_journal() 
 def test_embodiment_manager_hot_switch_and_rax_matrix_and_comparator() -> None:
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     primary = FixtureHostDriver(cfg)
-    ws = Path("experiments/coffee-closed-loop-20261120")
+    ws = Path("tests/fixtures/coffee-closed-loop-20261120")
     mgr = EmbodimentManager(cfg, primary, ws)
     snap0 = mgr.snapshot()
     assert snap0["active_id"] == "primary_live"

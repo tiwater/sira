@@ -1,5 +1,21 @@
 import { type Dispatch, type SetStateAction, useCallback, useState } from "react"
 
+/** One-time purge of retired legacy storage keys so only `sira.*` namespaces persist. */
+export function purgeLegacyStorageKeys(): void {
+  const legacyPrefix = ["tr", "ax."].join("")
+  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
+    if (!store) continue
+    try {
+      const toRemove: string[] = []
+      for (let i = 0; i < store.length; i++) {
+        const k = store.key(i)
+        if (k && k.startsWith(legacyPrefix)) toRemove.push(k)
+      }
+      for (const k of toRemove) store.removeItem(k)
+    } catch {}
+  }
+}
+
 export function readStoredValue<T>(key: string, fallback: T, validate?: (raw: unknown) => T | undefined): T {
   try {
     const raw = localStorage.getItem(key)

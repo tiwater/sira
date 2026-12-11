@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from benchmarks.robodojo_trax.stroke_heading import aim_at_opening, rotate_working_pose
+from benchmarks.robodojo.stroke_heading import aim_at_opening, rotate_working_pose
 
 
 def test_heading_aligns_observed_travel_with_opening_and_preserves_height():
@@ -28,7 +28,7 @@ def test_heading_aligns_observed_travel_with_opening_and_preserves_height():
 
 
 def test_visible_footprints_exclude_occupied_rim_and_undersized_gaps():
-    from benchmarks.robodojo_trax.stroke_heading import clear_opening
+    from benchmarks.robodojo.stroke_heading import clear_opening
 
     ends = [[0., 0.], [0., 30.]]
     target = [[7., 12.], [7., 16.]]

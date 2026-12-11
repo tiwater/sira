@@ -1,0 +1,310 @@
+{
+  "schema": "sira.two_phase_cap.receipt.v1",
+  "timestamp_utc": "2026-12-07T19:23:22Z",
+  "workspace_id": "ladder-simpler-v01",
+  "evidence_source": "simulator",
+  "split_kind": "unseen_blind",
+  "policy_origin": "ekb_main:knowledge/skills/sira-canonical-widowx_250s/split2/skill.py",
+  "policy_sha256": "d0d0dac473ee7adba9a5909018ad5ffdce0d9134406d60783e1d84e4cdb336a5",
+  "mcp_tools_sha256": "654613c56fc01e9c65a41da1843bed229a0bb5de150c693aba09ab2a855886df",
+  "online_llm_calls": 0,
+  "passed": 3,
+  "total": 9,
+  "pass_rate_pct": 33.33,
+  "wall_s": 77.36,
+  "episodes": [
+    {
+      "task_id": "split2",
+      "seed": 2,
+      "instruction": "put the carrot on the plate and put the spoon on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 78,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "spoon"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split2",
+          "num_subgoals_complete": 1,
+          "num_subgoals_total": 2,
+          "subgoal_completion_rate": 0.5,
+          "episode_steps_used": 136,
+          "max_episode_steps": 200,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split2: passed=False, subgoals=1/2 (50.0%), steps=136/200"
+      },
+      "wall_s": 7.66,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split2",
+      "seed": 3,
+      "instruction": "put the carrot on the plate and put the spoon on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 74,
+      "return_value": {
+        "status": "completed",
+        "placed_entity_ids": [
+          "carrot",
+          "spoon"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split2",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 2,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 137,
+          "max_episode_steps": 200,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split2: passed=True, subgoals=2/2 (100.0%), steps=137/200"
+      },
+      "wall_s": 6.88,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split2",
+      "seed": 4,
+      "instruction": "put the carrot on the plate and put the spoon on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 74,
+      "return_value": {
+        "status": "completed",
+        "placed_entity_ids": [
+          "carrot",
+          "spoon"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split2",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 2,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 133,
+          "max_episode_steps": 200,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split2: passed=True, subgoals=2/2 (100.0%), steps=133/200"
+      },
+      "wall_s": 6.87,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 0,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 96,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "carrot"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 162,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=False, subgoals=2/3 (66.7%), steps=162/300"
+      },
+      "wall_s": 10.4,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 1,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 85,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "carrot"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 137,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=False, subgoals=2/3 (66.7%), steps=137/300"
+      },
+      "wall_s": 9.31,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 2,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 115,
+      "return_value": {
+        "status": "completed",
+        "placed_entity_ids": [
+          "carrot",
+          "eggplant",
+          "spoon"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 3,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 212,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=True, subgoals=3/3 (100.0%), steps=212/300"
+      },
+      "wall_s": 12.36,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 3,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 82,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "carrot",
+          "eggplant"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 146,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=False, subgoals=2/3 (66.7%), steps=146/300"
+      },
+      "wall_s": 8.85,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all2_plate",
+      "seed": 2,
+      "instruction": "put the carrot and the spoon on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 42,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "carrot"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all2_plate",
+          "num_subgoals_complete": 1,
+          "num_subgoals_total": 2,
+          "subgoal_completion_rate": 0.5,
+          "episode_steps_used": 69,
+          "max_episode_steps": 200,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all2_plate: passed=False, subgoals=1/2 (50.0%), steps=69/200"
+      },
+      "wall_s": 4.29,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all3_plate",
+      "seed": 0,
+      "instruction": "put the carrot, the spoon and the eggplant on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 105,
+      "return_value": {
+        "status": "incomplete",
+        "placed_entity_ids": [
+          "carrot"
+        ],
+        "settled_at_home": true
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all3_plate",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 195,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all3_plate: passed=False, subgoals=2/3 (66.7%), steps=195/300"
+      },
+      "wall_s": 10.74,
+      "online_llm_calls": 0
+    }
+  ]
+}

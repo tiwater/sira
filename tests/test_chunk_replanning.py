@@ -10,7 +10,7 @@ import pytest
 @pytest.mark.parametrize("enabled", [True, False])
 def test_act_replanning_preserves_observer_executor_and_reset(monkeypatch, tmp_path, enabled):
     pytest.importorskip("numpy")
-    from benchmarks import robodojo_trax
+    from benchmarks import robodojo
 
     class ActionModel:
         def __init__(self, cfg):
@@ -29,7 +29,7 @@ def test_act_replanning_preserves_observer_executor_and_reset(monkeypatch, tmp_p
     fake = ModuleType("XPolicyLab.policy.ACT.model")
     fake.Model = ActionModel
     monkeypatch.setitem(sys.modules, fake.__name__, fake)
-    path = Path(robodojo_trax.__file__).with_name("model.py")
+    path = Path(robodojo.__file__).with_name("model.py")
     spec = importlib.util.spec_from_file_location("native_adapter", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -55,7 +55,7 @@ def test_act_replanning_preserves_observer_executor_and_reset(monkeypatch, tmp_p
 
 
 def test_comparison_requires_both_complete_native_splits():
-    from benchmarks.robodojo_trax.evaluate_replanning import score_comparison
+    from benchmarks.robodojo.evaluate_replanning import score_comparison
 
     rows = {str(i): {"layout_id": i, "success": i == 3, "score": float(i == 3)} for i in range(10)}
     native = {"eval_time": 10, "details": rows}

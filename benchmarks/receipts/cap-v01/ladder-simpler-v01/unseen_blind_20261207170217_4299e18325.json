@@ -1,0 +1,317 @@
+{
+  "schema": "sira.two_phase_cap.receipt.v1",
+  "timestamp_utc": "2026-12-07T17:02:17Z",
+  "workspace_id": "ladder-simpler-v01",
+  "evidence_source": "simulator",
+  "split_kind": "unseen_blind",
+  "policy_origin": "unpromoted_iter_2",
+  "policy_sha256": "188c5fe0d28e647b527dd2a16a3461595268fb506c2e50307d9617fb4d7db0d9",
+  "mcp_tools_sha256": "654613c56fc01e9c65a41da1843bed229a0bb5de150c693aba09ab2a855886df",
+  "online_llm_calls": 0,
+  "passed": 0,
+  "total": 8,
+  "pass_rate_pct": 0.0,
+  "wall_s": 8.55,
+  "episodes": [
+    {
+      "task_id": "all1_plate",
+      "seed": 3,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 30,
+      "return_value": {
+        "status": "completed",
+        "outcome": "grasp_unconfirmed",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 76,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": {
+          "scene_id": "sira_scene",
+          "epoch": 7,
+          "revision": 2
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 24,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=24/100"
+      },
+      "wall_s": 1.32,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all1_plate",
+      "seed": 4,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 10,
+      "return_value": {
+        "status": "completed",
+        "outcome": "geometry_unavailable",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 93,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": null
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 7,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=7/100"
+      },
+      "wall_s": 0.59,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all1_plate",
+      "seed": 5,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 25,
+      "return_value": {
+        "status": "completed",
+        "outcome": "lift_unconfirmed",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 75,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": {
+          "scene_id": "sira_scene",
+          "epoch": 9,
+          "revision": 2
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 25,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=25/100"
+      },
+      "wall_s": 1.17,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all1_plate",
+      "seed": 6,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 10,
+      "return_value": {
+        "status": "completed",
+        "outcome": "geometry_unavailable",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 93,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": null
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 7,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=7/100"
+      },
+      "wall_s": 0.59,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all1_plate",
+      "seed": 7,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 25,
+      "return_value": {
+        "status": "completed",
+        "outcome": "lift_unconfirmed",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 77,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": {
+          "scene_id": "sira_scene",
+          "epoch": 11,
+          "revision": 2
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 23,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=23/100"
+      },
+      "wall_s": 1.16,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all1_plate",
+      "seed": 8,
+      "instruction": "put the carrot on the plate.",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 24,
+      "return_value": {
+        "status": "completed",
+        "outcome": "approach_unconfirmed",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 93,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": {
+          "scene_id": "sira_scene",
+          "epoch": 12,
+          "revision": 2
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all1_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 1,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 7,
+          "max_episode_steps": 100,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all1_plate: passed=False, subgoals=0/1 (0.0%), steps=7/100"
+      },
+      "wall_s": 0.87,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all2_plate",
+      "seed": 0,
+      "instruction": "put the carrot and the spoon on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 25,
+      "return_value": {
+        "status": "completed",
+        "outcome": "lift_unconfirmed",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 177,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": {
+          "scene_id": "sira_scene",
+          "epoch": 13,
+          "revision": 2
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all2_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 2,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 23,
+          "max_episode_steps": 200,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all2_plate: passed=False, subgoals=0/2 (0.0%), steps=23/200"
+      },
+      "wall_s": 1.76,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "all3_plate",
+      "seed": 0,
+      "instruction": "put the carrot, the spoon and the eggplant on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 6,
+      "return_value": {
+        "status": "completed",
+        "outcome": "geometry_unavailable",
+        "placement_verified": false,
+        "home_confirmed": true,
+        "remaining_steps": 293,
+        "home_reserve_measured": true,
+        "command_id": null,
+        "before_cursor": null
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "all3_plate",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 7,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=all3_plate: passed=False, subgoals=0/3 (0.0%), steps=7/300"
+      },
+      "wall_s": 1.09,
+      "online_llm_calls": 0
+    }
+  ]
+}

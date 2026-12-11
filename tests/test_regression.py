@@ -81,7 +81,8 @@ def test_capture_deduplicates_failures_and_gates_candidate(tmp_path):
 def test_capture_from_real_archived_benchmark(tmp_path):
     bench_path = (
         Path(__file__).resolve().parents[1]
-        / "experiments"
+        / "tests"
+        / "fixtures"
         / "coffee-closed-loop-20261120"
         / "benchmark"
         / "benchmark_results.json"

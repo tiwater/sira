@@ -18,7 +18,7 @@ from benchmarks.deformable_towel_bench import (
     build_deformable_towel_mcp_server,
     run_trax_towel_discovery_and_evolution,
 )
-from sira.mcp_protocol import MCPClient
+from sira.mcp_protocol import McpClient
 from sira.spatial_contract import SceneCursor
 
 
@@ -173,7 +173,7 @@ def test_closed_loop_workcell_contract_rgbd_zones_and_occlusion() -> None:
     host = DeformableTowelSimHost()
     try:
         prod_srv = build_deformable_towel_mcp_server(host, include_harness_tools=False)
-        client = MCPClient(transport="local", local_server=prod_srv)
+        client = McpClient(transport="local", local_server=prod_srv)
         _, tools_resp, _ = client.rpc("tools/list", {})
         prod_tools = [str(t["name"]) for t in (tools_resp.get("result") or {}).get("tools") or []]
         assert tuple(prod_tools) == PRODUCTION_TOOL_NAMES
@@ -182,8 +182,8 @@ def test_closed_loop_workcell_contract_rgbd_zones_and_occlusion() -> None:
 
         _, res_resp, _ = client.rpc("resources/list", {})
         uris = {str(r["uri"]) for r in (res_resp.get("result") or {}).get("resources") or []}
-        assert "trax://cameras/cam_top" in uris
-        assert "trax://capabilities/contract" in uris
+        assert "sira://cameras/cam_top" in uris
+        assert "sira://capabilities/contract" in uris
 
         host.reset_task(seed=0)
         obs0 = host.observe_workcell_rgbd()
@@ -301,13 +301,13 @@ def test_trax_discovery_and_failure_driven_evolution_pipeline_offline(tmp_path: 
 
 
 def test_archived_live_discovered_towel_skills_contract_and_occlusion_safety(tmp_path: Path) -> None:
-    exp_dir = Path(__file__).resolve().parents[1] / "experiments" / "deformable-towel-closed-loop"
+    exp_dir = Path(__file__).resolve().parents[1] / "benchmarks" / "receipts" / "deformable-towel-closed-loop"
     v1_path = exp_dir / "v1_initial_discovered.py"
     vf_path = exp_dir / "v_final_evolved.py"
     if not (v1_path.is_file() and vf_path.is_file()):
         pytest.skip("Archived live towel discovery skills not present")
 
-    from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+    from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
     for p in (v1_path, vf_path):
         chk = check_mcp_policy_ast(p.read_text(encoding="utf-8"), allowed_tools=PRODUCTION_TOOL_NAMES, entry_fn="run_policy")
@@ -319,10 +319,10 @@ def test_archived_live_discovered_towel_skills_contract_and_occlusion_safety(tmp
     try:
         host.camera_occluded = True
         prod_srv = build_deformable_towel_mcp_server(host, include_harness_tools=False)
-        client = MCPClient(transport="local", local_server=prod_srv)
+        client = McpClient(transport="local", local_server=prod_srv)
         _, tools_resp, _ = client.rpc("tools/list", {})
         tools = list((tools_resp.get("result") or {}).get("tools") or [])
-        proxy = GovernedMCPProxy(client, tools, journal_path=tmp_path / "occ.sqlite", run_tag="occ-live")
+        proxy = GovernedMcpProxy(client, tools, journal_path=tmp_path / "occ.sqlite", run_tag="occ-live")
         ret, err = execute_sandboxed_python(
             vf_path.read_text(encoding="utf-8"),
             proxy,

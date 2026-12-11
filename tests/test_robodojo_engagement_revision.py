@@ -5,7 +5,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.engagement_revision import demonstrated_strokes, engagement_profile
+from benchmarks.robodojo.engagement_revision import demonstrated_strokes, engagement_profile
 
 
 def test_engagement_adjustment_ends_at_first_complete_withdrawal():

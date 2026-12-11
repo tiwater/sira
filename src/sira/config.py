@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping
 
-from .contracts import digest
+from .contracts import digest, record_fields
 
 VALID_PROVIDERS = frozenset({"codex_cli", "openai_api"})
 VALID_EFFORTS = frozenset({"low", "medium", "high", "xhigh"})
@@ -222,21 +222,9 @@ class SceneConfig:
             "scene_id": self.scene_id,
             "task_name": self.task_name,
             "host": asdict(self.host),
-            "objects": [
-                {
-                    "name": o.name,
-                    "semantic_classes": list(o.semantic_classes),
-                    "required_count": o.required_count,
-                    "allow_ambiguous": o.allow_ambiguous,
-                    "min_confidence": o.min_confidence,
-                }
-                for o in self.objects
-            ],
-            "capabilities": {
-                "required_methods": list(self.capabilities.required_methods),
-                "non_idempotent_methods": list(self.capabilities.non_idempotent_methods),
-                "expected_sdk_contract_sha256": self.capabilities.expected_sdk_contract_sha256,
-            },
+            "objects": [record_fields(o, ObjectBindingConfig, semantic_classes=list(o.semantic_classes)) for o in self.objects],
+            "capabilities": record_fields(self.capabilities, CapabilityRequirementConfig,
+                required_methods=list(self.capabilities.required_methods), non_idempotent_methods=list(self.capabilities.non_idempotent_methods)),
             "acceptance": asdict(self.acceptance),
             "budget": asdict(self.budget),
             "generation": asdict(self.generation),

@@ -13,17 +13,12 @@ from __future__ import annotations
 
 import ast
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .config import VALID_EVIDENCE_SOURCES
-from .contracts import digest
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+from .contracts import digest, utc_now as _utc_now
 
 
 _SKILL_FORBIDDEN_NODES = (
@@ -306,20 +301,3 @@ class SkillExperienceStore:
                 continue
             matched.append(skill)
         return matched
-
-    def render_toolbox_markdown(self, skills: Sequence[SkillExperience] | None = None) -> str:
-        """Render a concise SimEX-style paired skill+toolbox summary (guidance + limits + helper signatures)."""
-        items = list(skills) if skills is not None else self.list_verified()
-        if not items:
-            return ""
-        lines = ["Verified Skill Toolbox (applicable to current host SDK contract):"]
-        for sk in items:
-            lim = f" | measured_limits={json.dumps(sk.measured_limits, sort_keys=True)}" if sk.measured_limits else ""
-            fm = f" | known_failure_modes={list(sk.known_failure_modes)}" if sk.known_failure_modes else ""
-            fns = f" | helper_functions={list(sk.entry_functions)}" if sk.entry_functions else ""
-            lines.append(f"- `{sk.skill_id}` ({sk.task_name}, {sk.evidence_source}): {sk.guidance}{lim}{fm}{fns}")
-            if sk.code_snippet.strip():
-                lines.append("```python")
-                lines.append(sk.code_snippet.strip())
-                lines.append("```")
-        return "\n".join(lines)

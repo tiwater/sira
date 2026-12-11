@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.finishing_stroke import edge_rotation
+from benchmarks.robodojo.finishing_stroke import edge_rotation
 
 
 def test_finishing_stroke_aligns_ordered_edges_without_reflecting_the_work_surface():

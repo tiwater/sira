@@ -13,10 +13,10 @@ import json
 import sys
 from typing import Any
 
-from sira.mcp_protocol import MCPResourceSpec, MCPServer, MCPToolSpec
+from sira.mcp_protocol import McpResourceSpec, McpServer, McpToolSpec
 
 
-def build_unknown_gantry_server() -> MCPServer:
+def build_unknown_gantry_server() -> McpServer:
     """Create a stateful custom 2-axis gantry robot never mentioned in SIRA core."""
     state: dict[str, Any] = {
         "x_mm": 0.0,
@@ -25,7 +25,7 @@ def build_unknown_gantry_server() -> MCPServer:
         "ledger": {},
     }
 
-    srv = MCPServer(
+    srv = McpServer(
         name="custom-xy-gantry-v1",
         version="1.0.0",
         embodiment_meta={
@@ -75,7 +75,7 @@ def build_unknown_gantry_server() -> MCPServer:
         }
 
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="read_gantry_pose",
             description="Read current custom XY gantry encoder coordinates (mm) and dispense count.",
             input_schema={"type": "object", "properties": {}, "additionalProperties": False},
@@ -85,7 +85,7 @@ def build_unknown_gantry_server() -> MCPServer:
         _read_pose,
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="move_gantry_xy",
             description="Move XY gantry to target [x_mm, y_mm] within [-200, 200] mm.",
             input_schema={
@@ -99,7 +99,7 @@ def build_unknown_gantry_server() -> MCPServer:
         _move_gantry,
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="fire_dispense_valve",
             description="NON-IDEMPOTENT: Fire fluid dispense valve once with a stable command_id.",
             input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
@@ -111,7 +111,7 @@ def build_unknown_gantry_server() -> MCPServer:
         _fire_dispense_valve,
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="query_command_status",
             description="Query gantry valve ledger for command_id reconciliation.",
             input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
@@ -121,7 +121,7 @@ def build_unknown_gantry_server() -> MCPServer:
         _query_valve,
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="verify_task",
             description="Verify gantry reached (120, 80) mm and fired dispense valve exactly once.",
             input_schema={"type": "object", "properties": {}},
@@ -131,7 +131,7 @@ def build_unknown_gantry_server() -> MCPServer:
         _verify,
     )
     srv.register_resource(
-        MCPResourceSpec(
+        McpResourceSpec(
             uri="trax://robot/urdf",
             name="Custom XY Gantry URDF",
             description="Minimal URDF for the unknown custom XY gantry.",
@@ -143,7 +143,7 @@ def build_unknown_gantry_server() -> MCPServer:
         ),
     )
     srv.register_resource(
-        MCPResourceSpec(
+        McpResourceSpec(
             uri="trax://scene/state",
             name="Gantry State",
             description="Current XY gantry state JSON.",

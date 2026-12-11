@@ -11,6 +11,7 @@ asks a model to paper over perception, calibration, or hardware defects.
 """
 from __future__ import annotations
 
+from .contracts import record_fields
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping, Sequence
 
@@ -39,13 +40,7 @@ class StepTiming:
     slow: bool = False
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "index": self.index,
-            "method": self.method,
-            "duration_s": round(self.duration_s, 3) if self.duration_s is not None else None,
-            "receipt": self.receipt,
-            "slow": self.slow,
-        }
+        return record_fields(self, __class__, duration_s=round(self.duration_s, 3) if self.duration_s is not None else None)
 
 
 def attribute_trial(trial: Mapping[str, Any]) -> FailureAttribution:

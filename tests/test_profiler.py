@@ -62,7 +62,8 @@ def test_step_profiler_handles_timestamps_out_of_order_and_bottlenecks():
 def test_aggregate_profiles_on_archived_real_simulator_benchmark():
     bench_path = (
         Path(__file__).resolve().parents[1]
-        / "experiments"
+        / "tests"
+        / "fixtures"
         / "coffee-closed-loop-20261120"
         / "benchmark"
         / "benchmark_results.json"

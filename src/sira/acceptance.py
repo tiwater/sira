@@ -7,16 +7,11 @@ smoothness remains dependent on the host robot controller.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from dataclasses import asdict, dataclass, field, fields
 from typing import Any, Mapping, Sequence
 
 from .config import AcceptanceCriteriaConfig, VALID_EVIDENCE_SOURCES
-from .contracts import digest
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+from .contracts import digest, utc_now as _utc_now
 
 
 def certification_disclaimer_for(scope: str) -> str:
@@ -73,14 +68,7 @@ class FrozenArtifact:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> FrozenArtifact:
-        return cls(
-            policy_source=str(data["policy_source"]),
-            policy_sha256=str(data["policy_sha256"]),
-            config_sha256=str(data["config_sha256"]),
-            sdk_contract_sha256=str(data["sdk_contract_sha256"]),
-            criteria_sha256=str(data["criteria_sha256"]),
-            deployment_scope=str(data["deployment_scope"]),
-        )
+        return cls(**{f.name: str(data[f.name]) for f in fields(cls)})
 
 
 @dataclass(frozen=True)
@@ -105,20 +93,8 @@ class HeldoutTrialOutcome:
             raise ValueError(f"evidence_source must be one of {sorted(VALID_EVIDENCE_SOURCES)}")
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "trial_id": self.trial_id,
-            "condition": self.condition,
-            "evidence_source": self.evidence_source,
-            "completed": self.completed,
-            "wall_s": round(self.wall_s, 3),
-            "used_in_debugging": self.used_in_debugging,
-            "unknown_outcome": self.unknown_outcome,
-            "duplicate_non_idempotent": self.duplicate_non_idempotent,
-            "human_interventions": self.human_interventions,
-            "delivery_error_mm": self.delivery_error_mm,
-            "step_durations_s": dict(self.step_durations_s),
-            "detail": self.detail,
-        }
+        return {**{f.name: getattr(self, f.name) for f in fields(self)},
+                "wall_s": round(self.wall_s, 3), "step_durations_s": dict(self.step_durations_s)}
 
 
 @dataclass(frozen=True)
@@ -148,29 +124,9 @@ class AcceptanceReport:
     workcell_binding: Mapping[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "report_id": self.report_id,
-            "artifact": self.artifact.to_dict(),
-            "criteria_sha256": self.criteria_sha256,
-            "evidence_source": self.evidence_source,
-            "passed": self.passed,
-            "total_trials": self.total_trials,
-            "completed_trials": self.completed_trials,
-            "completion_rate": round(self.completion_rate, 4),
-            "unknown_outcomes": self.unknown_outcomes,
-            "duplicate_non_idempotent_count": self.duplicate_non_idempotent_count,
-            "human_interventions": self.human_interventions,
-            "max_delivery_error_mm": self.max_delivery_error_mm,
-            "mean_wall_s": round(self.mean_wall_s, 3),
-            "slow_steps": list(self.slow_steps),
-            "failure_reasons": list(self.failure_reasons),
-            "queue_for_optimization": self.queue_for_optimization,
-            "optimization_reason": self.optimization_reason,
-            "certification_disclaimer": self.certification_disclaimer,
-            "evaluated_at_utc": self.evaluated_at_utc,
-            "qualification_suite": self.qualification_suite,
-            "workcell_binding": self.workcell_binding,
-        }
+        return {**{f.name: getattr(self, f.name) for f in fields(self)}, "artifact": self.artifact.to_dict(),
+                "completion_rate": round(self.completion_rate, 4), "mean_wall_s": round(self.mean_wall_s, 3),
+                "slow_steps": list(self.slow_steps), "failure_reasons": list(self.failure_reasons)}
 
 
 def evaluate_acceptance(

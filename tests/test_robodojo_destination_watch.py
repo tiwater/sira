@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 
 import numpy as np
 
-from benchmarks.robodojo_trax.destination_watch import DestinationWatch
+from benchmarks.robodojo.destination_watch import DestinationWatch
 
 
 def test_destination_watch_requires_persistent_multi_region_change():
@@ -28,7 +28,7 @@ def test_destination_watch_requires_persistent_multi_region_change():
 
 
 def test_motion_requires_corroboration_and_resolves_occlusion_before_release():
-    from benchmarks.robodojo_trax.destination_motion import DestinationMotion
+    from benchmarks.robodojo.destination_motion import DestinationMotion
     import cv2
     image = np.random.default_rng(3).integers(0, 256, (96, 144, 3), dtype=np.uint8)
     centers = [[22, 22], [100, 22], [22, 74], [100, 74]]
@@ -52,7 +52,7 @@ def test_motion_requires_corroboration_and_resolves_occlusion_before_release():
 
 def test_retreat_rejects_changed_opening_or_unverified_joint_target():
     import pytest
-    from benchmarks.robodojo_trax.conditional_retreat import validate_branch
+    from benchmarks.robodojo.conditional_retreat import validate_branch
     prefix = np.zeros((6, 14))
     prefix[:, 0] = np.arange(6)
     actions = np.concatenate([prefix[:5], prefix[1:4][::-1], prefix[1:2]])

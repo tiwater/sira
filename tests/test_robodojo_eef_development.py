@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 
 import pytest
 
-from benchmarks.robodojo_trax.eef_development import collect
+from benchmarks.robodojo.eef_development import collect
 
 
 class Host:
@@ -50,7 +50,7 @@ def test_replay_native_receipt_and_unknown_outcome(tmp_path):
 
 
 def test_frozen_replay_only_consults_recovery_on_abstention():
-    from benchmarks.robodojo_trax.eef_replay import FrozenSkill
+    from benchmarks.robodojo.eef_replay import FrozenSkill
 
     source = 'def run_policy(sdk, params):\n    return {"abstain": True, "reason": "Need object identity"}'
     packet = dict(request_id="current", current_eef={}, instruction="Lift the object", step_id=2)
@@ -63,7 +63,7 @@ def test_frozen_replay_only_consults_recovery_on_abstention():
 
 
 def test_frozen_skill_resumes_after_a_known_correction():
-    from benchmarks.robodojo_trax.eef_replay import FrozenSkill
+    from benchmarks.robodojo.eef_replay import FrozenSkill
 
     source = '''
 def run_policy(sdk, params):
@@ -85,7 +85,7 @@ def run_policy(sdk, params):
 
 def test_waypoint_replay_yields_after_unverified_recovery(tmp_path):
     import json
-    from benchmarks.robodojo_trax.eef_replay import WaypointSkill
+    from benchmarks.robodojo.eef_replay import WaypointSkill
 
     plan = tmp_path / "skill.json"
     plan.write_text(json.dumps(dict(schema=1, waypoints=[{}], task="fixture", instruction="lift")))
@@ -110,7 +110,7 @@ def test_paced_replay_checks_host_rate_before_actuation(tmp_path):
 
 def test_demo_cadence_respects_host_budget_and_measured_elapsed_time(tmp_path):
     import json
-    from benchmarks.robodojo_trax.eef_replay import WaypointSkill
+    from benchmarks.robodojo.eef_replay import WaypointSkill
 
     pose = dict(position=[0., 0., 0.], quaternion_wxyz=[1., 0., 0., 0.], gripper_closed=False)
     plan = dict(schema=1, task="fixture", instruction="reach", frequency_hz=25,
@@ -138,7 +138,7 @@ def test_demo_cadence_respects_host_budget_and_measured_elapsed_time(tmp_path):
 
 def test_preclose_replays_recorded_aperture_only_during_open_approach(tmp_path):
     import json
-    from benchmarks.robodojo_trax.eef_replay import WaypointSkill
+    from benchmarks.robodojo.eef_replay import WaypointSkill
 
     pose = dict(position=[0.,0.,0.],quaternion_wxyz=[1.,0.,0.,0.],gripper_closed=False)
     path = tmp_path/"skill.json"

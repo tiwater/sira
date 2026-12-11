@@ -23,6 +23,12 @@ from typing import Any, Callable, Mapping, Sequence
 
 from .attribution import classify_mcp_execution
 from .contracts import digest
+from .embodied_world import EmbodiedWorld
+from .episode_state import EpisodeBlackboard
+from .evolution_engine import EvolutionEngine, EvolutionOutcome
+from .execution_evidence import ExecutionEvidence, TriPathRouter
+from .governed_runtime import GovernedRuntime
+from .objective import Objective, OperationalSLOs, VariationEnvelope
 from .hitl import (
     CorrectionStore,
     DISPOSITION_CLARIFICATION_NEEDED,
@@ -32,8 +38,25 @@ from .hitl import (
 from .knowledge_base import AuditTraceStore, ExecutableKnowledgeBase
 from .model_profiles import ModelAvailability, ModelProfile, discover_profiles, load_profile, model_groups
 from .llm import cancellable_call, make_live_llm_fn
-from .mcp_protocol import MCPClient, MCP_PROTOCOL_VERSION, build_driver_mcp_server, format_mcp_tools_for_prompt
+from .mcp_protocol import (
+    HARNESS_ONLY_TOOLS,
+    McpClient,
+    McpServer,
+    MCP_PROTOCOL_VERSION,
+    build_driver_mcp_server,
+    compute_mcp_tools_sha256,
+    filter_policy_visible_tools,
+    format_mcp_tools_for_prompt,
+)
+from .online_controller import (
+    OnlineEpisodeConfig,
+    OnlineEpisodeController,
+    TurnObservation,
+    TurnPromptContext,
+    discover_mcp_tools,
+)
 from .probing import analyze_policy_subroutines
+from .robo_std import ROBO_STD_API_SUMMARY
 from .self_audit import (
     build_causal_episode_digest,
     evaluate_behavioral_acceptance,
@@ -41,13 +64,16 @@ from .self_audit import (
     extract_empirical_tool_ledger,
     percentile,
     profile_mcp_trace,
+    rank_offline_repair_candidate,
+    summarize_failed_iteration_regression,
     summarize_physical_execution_events,
 )
 from .sandbox import (
     CancellationToken,
     ExecutionAbortedError,
     FORBIDDEN_CALLS as _FORBIDDEN_CALLS,
-    GovernedMCPProxy,
+    GovernedMcpProxy,
+    GovernedSkillInvoker,
     SAFE_BUILTINS as _SAFE_BUILTINS,
     check_mcp_policy_ast,
     execute_sandboxed_python as _execute_sandboxed_python,
@@ -70,18 +96,41 @@ _PLAN_EFFECTS = (
     "does not push it away. "
     "When a task involves multiple independent objects or strokes, attempt and complete all reachable "
     "targets within the episode step budget rather than aborting over a single uncertain item or "
-    "wasting steps returning home between every step, and always reserve budget to return to home "
-    "and finalize cleanly at the end."
+    "wasting steps returning home between every step; when the task permits returning to home at "
+    "completion (rather than holding a terminal posture aloft), reserve budget to return home cleanly."
 )
 
 
-def _verify_outcome(client, tool_names, task_id):
-    unavailable = {"passed": False, "status": "unverified", "metrics": {}}
+def _filter_tool_arguments(
+    tools: Sequence[Mapping[str, Any]] | None,
+    tool_name: str,
+    candidate_args: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Filter optional harness arguments against a tool's declared MCP inputSchema."""
+    if not tools:
+        return dict(candidate_args)
+    spec = next((t for t in tools if isinstance(t, Mapping) and str(t.get("name") or "") == tool_name), None)
+    if not isinstance(spec, Mapping):
+        return dict(candidate_args)
+    schema = spec.get("inputSchema")
+    if not isinstance(schema, Mapping):
+        return dict(candidate_args)
+    if schema.get("additionalProperties") is True:
+        return dict(candidate_args)
+    props = schema.get("properties")
+    if isinstance(props, Mapping):
+        return {k: v for k, v in candidate_args.items() if k in props}
+    return dict(candidate_args)
+
+
+def _verify_outcome(client, tool_names, task_id, tools=None):
+    unavailable = {"passed": False, "status": "unverified", "verifier_unavailable": True, "metrics": {}}
     if "verify_task" not in tool_names:
         return {**unavailable, "detail": "No verifier exposed"}
     try:
-        _, response, _ = client.rpc("tools/call", {"name": "verify_task", "arguments": {"task_id": task_id}})
-        if (response.get("result") or {}).get("isError"):
+        verify_args = _filter_tool_arguments(tools, "verify_task", {"task_id": task_id})
+        _, response, _ = client.rpc("tools/call", {"name": "verify_task", "arguments": verify_args})
+        if response.get("error") or (response.get("result") or {}).get("isError"):
             raise ValueError("Host reported a verifier error")
         result = _extract_mcp_payload(response)
         if not isinstance(result, Mapping) or not isinstance(result.get("passed"), bool):
@@ -89,6 +138,44 @@ def _verify_outcome(client, tool_names, task_id):
         return dict(result)
     except Exception as exc:
         return {**unavailable, "detail": str(exc)}
+
+
+class BackendResetError(RuntimeError):
+    """Raised when the harness reset_task / reset_scenario endpoint fails or mismatches episode identity."""
+
+
+def _iteration_is_promotable(iteration: Mapping[str, Any]) -> bool:
+    """Only autonomous LLM-synthesized or provenance-verified resume iterations may promote to EKB main."""
+    origin = str(iteration.get("origin") or "").strip().lower()
+    if not origin or origin == "manual_edit" or "manual" in origin:
+        return False
+    return bool(iteration.get("llm_meta")) or origin.startswith("resume:")
+
+
+def _diagnostic_only_promotion(reason: str) -> dict[str, Any]:
+    """Interactive single-step paths stage candidates on the session branch but NEVER publish EKB `main`.
+
+    `docs/self-improvement.md` §2 fixes ONE promotion entry: `EvolutionEngine` (Six-Primitive trunk) plus the
+    HITL correction distillation that replays unaided through the same governed kernel. Legacy console steps
+    keep their diagnostics and Git session-branch history, so no weaker gate can mint a Stage-2 skill.
+    """
+    return {"promoted": False, "stage": "diagnostic_only", "reason": reason}
+
+
+def _governed_pass(proxy: GovernedMcpProxy, verify_res: Mapping[str, Any], attr: Mapping[str, Any]) -> bool:
+    """Stage-2-equivalent pass conjunction (`GovernedRuntime.execute_episode`).
+
+    No verification path may mint an EKB `main` skill under a weaker gate than the frozen Stage-2 kernel.
+    """
+    return (
+        bool(verify_res.get("passed"))
+        and attr.get("layer") == "none"
+        and len(proxy.schema_key_misses) == 0
+        and int(proxy.duplicate_non_idempotent_count) == 0
+        and not (proxy.pending_unknown or (proxy.unknown_events_observed > 0 and not proxy.queried_after_unknown))
+        and not proxy.acted_after_perception_block
+        and not bool(verify_res.get("infra_failure"))
+    )
 
 
 def _utc_hms() -> str:
@@ -109,6 +196,30 @@ def _revision_baseline(iteration: Mapping[str, Any]) -> dict[str, Any]:
         "call_count": len(execution.get("methods") or []),
         "bottleneck_tool": (execution.get("profile") or {}).get("bottleneck_tool"),
     }
+
+
+def _compact_prompt_json(obj: Any, *, max_chars: int = 5000) -> str:
+    """Serialize JSON compactly for prompts, stripping redundant per-camera pixel arrays when oversized."""
+    txt = json.dumps(obj, ensure_ascii=False, default=str)
+    if len(txt) <= max_chars:
+        return json.dumps(obj, indent=2, ensure_ascii=False, default=str)[:max_chars]
+
+    def _strip(val: Any) -> Any:
+        if isinstance(val, Mapping):
+            out: dict[str, Any] = {}
+            for k, v in val.items():
+                if k in ("projected_bboxes_by_cam", "provenance_sources", "mean_lab", "supporting_observations"):
+                    continue
+                out[k] = _strip(v)
+            return out
+        if isinstance(val, list):
+            return [_strip(x) for x in val[:16]]
+        return val
+
+    trimmed = json.dumps(_strip(obj), ensure_ascii=False, default=str)
+    if len(trimmed) > max_chars:
+        return trimmed[: max_chars - 32] + f"... [truncated {len(trimmed) - max_chars} chars]"
+    return trimmed
 
 
 def _compute_unified_diff(prev_source: str, new_source: str, prev_label: str, new_label: str) -> str:
@@ -169,7 +280,7 @@ class SiraAgentEngine:
     def __init__(
         self,
         workspace_dir: Path,
-        resolve_mcp_client: Callable[[], tuple[MCPClient, str]],
+        resolve_mcp_client: Callable[[], tuple[McpClient, str]],
         *,
         llm_fn: LLMCallable | None = None,
         on_wire: Callable[[dict[str, Any]], None] | None = None,
@@ -210,7 +321,7 @@ class SiraAgentEngine:
         self._mcp_tools_sha256: str = ""
         self._discovered_tools: list[dict[str, Any]] = []
         self._discovered_resources: list[dict[str, Any]] = []
-        self._active_probe: tuple[int, GovernedMCPProxy] | None = None
+        self._active_probe: tuple[int, GovernedMcpProxy] | None = None
         self._active_mcp_run: dict[str, Any] | None = None
         self._exploration_findings: list[dict[str, Any]] = []
         self._seed_observation_survey: list[dict[str, Any]] = []
@@ -527,12 +638,20 @@ class SiraAgentEngine:
 
         return _on_step
 
+    def _interactive_proxy(self, client: McpClient, tools: Sequence[Mapping[str, Any]], run_tag: str, stage_label: str,
+                           *, max_calls: int = 800, capture_probe_results: bool = False) -> GovernedMcpProxy:
+        return GovernedMcpProxy(
+            client, tools, journal_path=self._journal_path, run_tag=run_tag, max_calls=max_calls,
+            capture_probe_results=capture_probe_results, cancel_token=self._cancel_token,
+            on_wire=self._emit_wire, on_step_event=self._make_step_listener(stage_label),
+        )
+
     def _begin_mcp_run(
         self,
         *,
         kind: str,
         label: str,
-        proxy: GovernedMCPProxy,
+        proxy: GovernedMcpProxy,
         iter_index: int | None = None,
         round_idx: int | None = None,
         seed: int | None = None,
@@ -555,19 +674,19 @@ class SiraAgentEngine:
 
     def _capture_mcp_camera_views(
         self,
-        client: MCPClient,
+        client: McpClient,
         resources: Sequence[Mapping[str, Any]],
         tag: str,
         *,
         max_views: int = 1,
     ) -> list[Path]:
-        """Read standard `trax://cameras/*` MCP image resources during offline exploration/synthesis."""
+        """Read standard `sira://cameras/*` MCP image resources during offline exploration/synthesis."""
         if self._llm_fn is not None or self._model_profile.provider != "codex_cli":
             return []
         cam_res = [
             r
             for r in resources
-            if str(r.get("uri") or "").startswith("trax://cameras/")
+            if str(r.get("uri") or "").startswith(("sira://cameras/", "trax://cameras/"))
             and str(r.get("mimeType") or "").startswith("image/")
         ]
         if not cam_res:
@@ -592,12 +711,7 @@ class SiraAgentEngine:
                 continue
         return out
 
-    def answer_question(self, prompt: str) -> str:
-        """Generate a text reply; chat has no MCP tools or host actuation path."""
-        result = self._get_llm()(prompt)
-        return str(result.get("raw_output") or result.get("source") or "")
-
-    def _discover_mcp_sync(self, target: tuple[MCPClient, str] | None = None) -> tuple[MCPClient, str, dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    def _discover_mcp_sync(self, target: tuple[McpClient, str] | None = None) -> tuple[McpClient, str, dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
         t0 = time.monotonic()
         client, endpoint_label = target or self._resolve_mcp_client()
         track_step = self._busy
@@ -638,9 +752,7 @@ class SiraAgentEngine:
             info = (init_resp.get("result") or {}).get("serverInfo") or {}
             tools = list((tools_resp.get("result") or {}).get("tools") or [])
             resources = list((res_resp.get("result") or {}).get("resources") or [])
-            tools_sha = digest(
-                [{"name": t.get("name"), "schema": t.get("inputSchema"), "ann": t.get("annotations")} for t in tools]
-            )
+            tools_sha = compute_mcp_tools_sha256(tools, exclude_harness_tools=True)
 
             with self._state_lock:
                 self._mcp_endpoint = endpoint_label
@@ -662,7 +774,7 @@ class SiraAgentEngine:
             raise
 
     @staticmethod
-    def _read_initial_observation(client: MCPClient, tools: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    def _read_initial_observation(client: McpClient, tools: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         legacy = ("get_robot_state", "get_scene_objects", "observe_scene")
         by_name = {t["name"]: t for t in tools}
         obs: dict[str, Any] = {}
@@ -686,20 +798,70 @@ class SiraAgentEngine:
                 obs[fn] = {"status": "unavailable", "detail": str(exc)}
         return obs
 
-    def _reset_backend_if_supported(self, client: MCPClient, tools: Sequence[Mapping[str, Any]], task_id: str, seed: int) -> dict[str, Any]:
+    def _reset_backend_if_supported(
+        self,
+        client: McpClient,
+        tools: Sequence[Mapping[str, Any]],
+        task_id: str,
+        seed: int,
+        *,
+        strict: bool = True,
+        require_episode_identity: bool = False,
+    ) -> dict[str, Any]:
         if self._cancel_token:
             self._cancel_token.raise_if_cancelled()
         names = {str(t.get("name")) for t in tools}
         if "reset_task" in names:
-            _, resp, _ = client.rpc("tools/call", {"name": "reset_task", "arguments": {"task_id": task_id, "seed": seed}})
-            try:
-                payload = _extract_mcp_payload(resp)
-                if isinstance(payload, Mapping) and isinstance(payload.get("policy_params"), Mapping):
+            reset_args = _filter_tool_arguments(tools, "reset_task", {"task_id": task_id, "seed": seed})
+            if require_episode_identity and ("task_id" not in reset_args or "seed" not in reset_args):
+                raise BackendResetError(
+                    f"reset_task schema lacks explicit task_id/seed arguments required for independent replay ({sorted(reset_args)})"
+                )
+            _, resp, _ = client.rpc("tools/call", {"name": "reset_task", "arguments": reset_args})
+            if resp.get("error") or (resp.get("result") or {}).get("isError"):
+                err_msg = resp.get("error") or (resp.get("result") or {}).get("content")
+                self._log("RESET", f"reset_task({task_id}, seed={seed}) failed: {err_msg}")
+                if strict or require_episode_identity:
+                    raise BackendResetError(f"reset_task({task_id}, seed={seed}) failed: {err_msg}")
+                return {}
+            payload = _extract_mcp_payload(resp)
+            if require_episode_identity and not isinstance(payload, Mapping):
+                raise BackendResetError(f"reset_task({task_id}, seed={seed}) did not return an episode identity mapping")
+            if isinstance(payload, Mapping):
+                p_stat = str(payload.get("status") or "").strip().lower()
+                if payload.get("ok") is False or p_stat in ("error", "failed", "unavailable"):
+                    err_msg = payload.get("error") or payload.get("detail") or p_stat or "reset_failed"
+                    self._log("RESET", f"reset_task({task_id}, seed={seed}) rejected: {err_msg}")
+                    if strict or require_episode_identity:
+                        raise BackendResetError(f"reset_task({task_id}, seed={seed}) rejected: {err_msg}")
+                    return {}
+                if require_episode_identity and (payload.get("task_id") is None or payload.get("seed") is None):
+                    raise BackendResetError(
+                        f"reset_task({task_id}, seed={seed}) omitted positive episode identity acknowledgement (task_id/seed)"
+                    )
+                if require_episode_identity and payload.get("task_id") is not None and str(payload["task_id"]) != str(task_id):
+                    msg = f"reset_task episode mismatch: expected task_id={task_id!r}, got {payload.get('task_id')!r}"
+                    self._log("RESET", msg)
+                    raise BackendResetError(msg)
+                if require_episode_identity and payload.get("seed") is not None and int(payload["seed"]) != int(seed):
+                    msg = f"reset_task seed mismatch: expected seed={int(seed)}, got {payload.get('seed')!r}"
+                    self._log("RESET", msg)
+                    raise BackendResetError(msg)
+                if isinstance(payload.get("policy_params"), Mapping):
                     return dict(payload["policy_params"])
-            except Exception:  # noqa: BLE001
-                pass
         elif "reset_scenario" in names:
-            client.rpc("tools/call", {"name": "reset_scenario", "arguments": {"preset": "default"}})
+            if require_episode_identity:
+                raise BackendResetError(
+                    f"Host exposes reset_scenario without episode-scoped reset_task({task_id}, seed={seed})"
+                )
+            scen_args = _filter_tool_arguments(tools, "reset_scenario", {"preset": "default"})
+            _, resp, _ = client.rpc("tools/call", {"name": "reset_scenario", "arguments": scen_args})
+            if strict and (resp.get("error") or (resp.get("result") or {}).get("isError")):
+                raise BackendResetError(f"reset_scenario failed: {resp.get('error') or resp.get('result')}")
+        elif require_episode_identity:
+            raise BackendResetError(
+                f"Host exposes no reset_task capability for independent multi-seed/regression replay ({task_id}, seed={seed})"
+            )
         return {}
 
     def _invoke_llm_tracked(
@@ -809,52 +971,40 @@ class SiraAgentEngine:
                 "completed_utc": _utc_hms(),
                 "wall_s": res.get("wall_s", 0.0),
                 "prompt": prompt,
-                "prompt_chars": len(prompt),
-                "raw_response": raw_resp,
-                "response_chars": len(raw_resp),
-                "extracted_source": source,
-                "extracted_sha256": digest(source),
+                "prompt_chars": len(prompt), "raw_response": raw_resp, "response_chars": len(raw_resp),
+                "extracted_source": source, "extracted_sha256": digest(source),
+                **({"knowledge_retrieval": self.kb.last_retrieval_receipt} if getattr(self.kb, "last_retrieval_receipt", None) else {}),
             }
             self._llm_calls.append(rec)
             self.traces.append_llm_call(rec)
             self._log("LLM", f"Call #{rec['call_id']} ({origin}) returned {rec['response_chars']} chars in {rec['wall_s']}s.")
         return rec, source
 
-    def _build_explore_prompt(
-        self,
-        *,
-        round_idx: int,
-        total_rounds: int,
-        tools: Sequence[Mapping[str, Any]],
-        obs: Mapping[str, Any],
-        prior_findings: Sequence[Mapping[str, Any]],
-    ) -> str:
+    def _build_explore_prompt(self, *, round_idx: int, total_rounds: int, tools: Sequence[Mapping[str, Any]], obs: Mapping[str, Any], prior_findings: Sequence[Mapping[str, Any]]) -> str:
         tool_doc = format_mcp_tools_for_prompt(tools)
         kb_block = self.kb.render_prompt_knowledge_block(
-            embodiment_id=self._active_embodiment_id(),
-            mcp_tools_sha256=self._mcp_tools_sha256,
-            evidence_source=self._active_evidence_source(),
+            embodiment_id=self._active_embodiment_id(), mcp_tools_sha256=self._mcp_tools_sha256,
+            evidence_source=self._active_evidence_source(), current_task_id=self._task_id,
+            current_task_instruction=self._task_instruction, current_tools=tools,
         )
-        prior_txt = json.dumps(list(prior_findings), indent=2, ensure_ascii=False) if prior_findings else "(none yet)"
+        prior_txt = _compact_prompt_json(list(prior_findings), max_chars=4500) if prior_findings else "(none yet)"
         survey_block = ""
         if len(self._seed_observation_survey) > 1:
             survey_block = (
                 "CROSS-SEED INITIAL OBSERVATION SURVEY (note layout/instance diversity across seeds — never hardcode a single seed):\n"
-                + json.dumps(self._seed_observation_survey, indent=2, ensure_ascii=False)
+                + _compact_prompt_json(self._seed_observation_survey, max_chars=3500)
             )
         focus = (
-            "CALIBRATION FOCUS (Round 1 — Multi-View Perception, 3D Affordances & Active Re-Observation): "
-            "Identify the earliest uncertain prerequisite of the requested task across available cameras/sensors. "
-            "Survey workspace targets, tools, and receptacles/zones, verify candidate detection queries do not falsely "
-            "overlap receptacles/fixtures (`prior_consistency != 'conflict'`), and when 3D stereo, region, or structural "
-            "affordance tools abstain (`valid == False` or `decision == 'unknown'`) with a `reobservation_hint`, actively "
-            "move the recommended wrist/mobile camera to `recommended_viewpoint_xyz_m` and re-query to measure true 3D "
-            "surface/rim elevation and grasp affordances rather than assuming tall structures lie at support height."
+            "CALIBRATION FOCUS (Round 1 — Read-Only Sensor & Spatial Schema Inspection): "
+            "Identify the earliest uncertain prerequisite of the requested task across available sensors, "
+            "and query the discovered read-only robot-state and spatial perception tools to inspect exact return schemas, "
+            "coordinate frames, cursor revisions, and perceptual abstention statuses (`status` / `decision` == `'unknown'`). "
+            "Never assume unmeasured geometry or invent dictionary keys absent from each tool's declared `returns={...}`."
             if round_idx == 1 else
-            "CALIBRATION FOCUS (Round 2 — Closed-Loop Actuation & Empirical Step-Budget Calibration): "
-            "Execute one minimal, reversible closed-loop physical interaction + safe retract/`go_home` using prior findings "
-            "so SIRA empirically measures real `physical_steps` (`step_id` / `remaining_steps` delta) per tool, exact return "
-            "dictionary keys, and post-action physical state changes (`finger_width_m` / pose delta vs command acknowledgement)."
+            "CALIBRATION FOCUS (Round 2 — Reversible Actuation & Step-Budget Calibration): "
+            "Execute one minimal, reversible physical primitive followed by `go_home` (when available) so SIRA empirically "
+            "measures real `physical_steps` (`step_id` / `remaining_steps` delta) per tool, exact return dictionary keys, "
+            "and measured post-action state deltas versus command acknowledgements."
         )
         return "\n".join(
             [
@@ -865,11 +1015,12 @@ class SiraAgentEngine:
                 "",
                 tool_doc,
                 "",
+                ROBO_STD_API_SUMMARY,
                 *([f"GOVERNED KNOWLEDGE BASE (Runtime FACTS + FORBIDDEN + Contract-Valid Skills):\n{kb_block}", ""] if kb_block else []),
                 f"TARGET TASK ({self._task_id}):\n{self._task_instruction}",
                 "",
                 *([survey_block, ""] if survey_block else []),
-                f"LIVE OBSERVATION BEFORE ROUND {round_idx}:\n{json.dumps(obs, indent=2, ensure_ascii=False)}",
+                f"LIVE OBSERVATION BEFORE ROUND {round_idx}:\n{_compact_prompt_json(obs, max_chars=4500)}",
                 "",
                 f"PRIOR EXPLORATION FINDINGS:\n{prior_txt}",
                 "",
@@ -899,10 +1050,12 @@ class SiraAgentEngine:
         with self._exec_lock, ExitStack() as cleanup:
             cleanup.callback(clear_live_probe)
             client, ep_label, info, tools, resources = self._discover_mcp_sync()
-            tool_names = [str(t["name"]) for t in tools]
+            harness_tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
             self._log(
                 "MCP",
-                f"Discovered {len(tools)} MCP tools & {len(resources)} resources on {info.get('name', ep_label)} ({ep_label}).",
+                f"Discovered {len(policy_tools)} policy MCP tools (+{len(tools) - len(policy_tools)} harness) & {len(resources)} resources on {info.get('name', ep_label)} ({ep_label}).",
             )
             emb_id = self._active_embodiment_id()
             if self.kb.current_branch() == "main":
@@ -914,7 +1067,7 @@ class SiraAgentEngine:
             total_r = max(1, min(3, rounds))
 
             survey_rows: list[dict[str, Any]] = []
-            if len(seed_seq) > 1 and "reset_task" in tool_names:
+            if len(seed_seq) > 1 and "reset_task" in harness_tool_names:
                 for sv_seed in seed_seq[:3]:
                     self._reset_backend_if_supported(client, tools, task_id, sv_seed)
                     sv_obs = self._read_initial_observation(client, tools)
@@ -947,7 +1100,7 @@ class SiraAgentEngine:
                 prompt = self._build_explore_prompt(
                     round_idx=r,
                     total_rounds=rounds,
-                    tools=tools,
+                    tools=policy_tools,
                     obs=obs,
                     prior_findings=findings,
                 )
@@ -963,14 +1116,14 @@ class SiraAgentEngine:
                     badge="AST",
                     title=f"Explore R{r}/{total_r} · AST sandbox preflight check",
                 )
-                ast_res = check_mcp_policy_ast(probe_src, allowed_tools=tool_names, entry_fn="run_probe", tools=tools)
+                ast_res = check_mcp_policy_ast(probe_src, allowed_tools=policy_tool_names, entry_fn="run_probe", tools=policy_tools)
                 if not ast_res["compliant"]:
                     probe_fix_prompt = "\n".join(
                         [
                             "Your diagnostic probe failed SIRA's AST / MCP schema preflight check.",
                             f"VIOLATIONS:\n{json.dumps(ast_res['violations'], indent=2)}",
                             "",
-                            format_mcp_tools_for_prompt(tools),
+                            f"{format_mcp_tools_for_prompt(policy_tools)}\n\n{ROBO_STD_API_SUMMARY}",
                             "",
                             "Fix ONLY the violations above while preserving diagnostic intent. Return ONLY Python code defining `def run_probe(mcp):`.",
                             "```python",
@@ -983,7 +1136,7 @@ class SiraAgentEngine:
                         prompt=probe_fix_prompt,
                         iter_index=None,
                     )
-                    ast_res = check_mcp_policy_ast(probe_src, allowed_tools=tool_names, entry_fn="run_probe", tools=tools)
+                    ast_res = check_mcp_policy_ast(probe_src, allowed_tools=policy_tool_names, entry_fn="run_probe", tools=policy_tools)
                 self._finish_live_step(
                     ast_seq,
                     status="done" if ast_res["compliant"] else "failed",
@@ -998,17 +1151,7 @@ class SiraAgentEngine:
 
                 t0 = time.monotonic()
                 stage_lbl = f"Explore R{r}/{total_r}"
-                proxy = GovernedMCPProxy(
-                    client,
-                    tools,
-                    journal_path=self._journal_path,
-                    run_tag=f"probe-r{r}",
-                    max_calls=35,
-                    capture_probe_results=True,
-                    cancel_token=self._cancel_token,
-                    on_wire=self._emit_wire,
-                    on_step_event=self._make_step_listener(stage_lbl),
-                )
+                proxy = self._interactive_proxy(client, policy_tools, f"probe-r{r}", stage_lbl, max_calls=35, capture_probe_results=True)
                 ret_val: Any = None
                 err: str | None = None
                 if ast_res["compliant"]:
@@ -1055,7 +1198,7 @@ class SiraAgentEngine:
                     embodiment_id=emb_id,
                     evidence_source=self._active_evidence_source(),
                     mcp_tools_sha256=self._mcp_tools_sha256,
-                    tools=tools,
+                    tools=policy_tools,
                     task_id=task_id,
                     round_idx=r,
                     probe_source=probe_src,
@@ -1116,29 +1259,19 @@ class SiraAgentEngine:
                 self._phase = "explored"
             return findings
 
-    def _build_compile_prompt(
-        self,
-        *,
-        tools: Sequence[Mapping[str, Any]],
-        obs: Mapping[str, Any],
-        prev_iter: Mapping[str, Any] | None,
-        negative_history: Sequence[str],
-    ) -> tuple[str, str]:
+    def _build_compile_prompt(self, *, tools: Sequence[Mapping[str, Any]], obs: Mapping[str, Any], prev_iter: Mapping[str, Any] | None, negative_history: Sequence[str], reverted_regressions: Sequence[str] = ()) -> tuple[str, str]:
         tool_doc = format_mcp_tools_for_prompt(tools)
         kb_block = self.kb.render_prompt_knowledge_block(
-            embodiment_id=self._active_embodiment_id(),
-            mcp_tools_sha256=self._mcp_tools_sha256,
-            evidence_source=self._active_evidence_source(),
+            embodiment_id=self._active_embodiment_id(), mcp_tools_sha256=self._mcp_tools_sha256,
+            evidence_source=self._active_evidence_source(), current_task_id=self._task_id,
+            current_task_instruction=self._task_instruction, current_tools=tools,
         )
-        hitl_block = self.corrections.render_prompt_corrections_block(
-            embodiment_id=self._active_embodiment_id(),
-            task_id=self._task_id,
-        )
-        findings_txt = (
-            json.dumps(self._exploration_findings, indent=2, ensure_ascii=False)
-            if self._exploration_findings
-            else "(no exploration rounds run yet)"
-        )
+        hitl_block = self.corrections.render_prompt_corrections_block(embodiment_id=self._active_embodiment_id(), task_id=self._task_id)
+        if self._exploration_findings:
+            per_r = max(1200, 5500 // len(self._exploration_findings))
+            findings_txt = "\n".join(_compact_prompt_json(f, max_chars=per_r) for f in self._exploration_findings)
+        else:
+            findings_txt = "(no exploration rounds run yet)"
         prior_traces: list[Sequence[Mapping[str, Any]]] = list(self._empirical_probe_traces)
         for it_hist in self._iterations:
             ex_hist = it_hist.get("execution") or {}
@@ -1148,13 +1281,13 @@ class SiraAgentEngine:
         empirical_ledger = extract_empirical_tool_ledger(prior_traces) if prior_traces else {}
         ledger_block = (
             "EMPIRICAL TOOL STEP-BUDGET & OUTPUT-KEY LEDGER (measured directly on host — DO NOT guess step costs or output keys):\n"
-            + json.dumps(empirical_ledger, indent=2, ensure_ascii=False)
+            + _compact_prompt_json(empirical_ledger, max_chars=4000)
             if empirical_ledger.get("tools")
             else ""
         )
         survey_block = (
             "CROSS-SEED INITIAL OBSERVATION SURVEY (handle layout/object diversity dynamically across seeds):\n"
-            + json.dumps(self._seed_observation_survey, indent=2, ensure_ascii=False)
+            + _compact_prompt_json(self._seed_observation_survey, max_chars=3500)
             if len(self._seed_observation_survey) > 1
             else ""
         )
@@ -1168,12 +1301,13 @@ class SiraAgentEngine:
                     "",
                     tool_doc,
                     "",
+                    ROBO_STD_API_SUMMARY,
                     *([f"GOVERNED KNOWLEDGE BASE (Runtime FACTS + FORBIDDEN + Contract-Valid Skills):\n{kb_block}", ""] if kb_block else []),
                     *([hitl_block, ""] if hitl_block else []),
                     f"TASK ({self._task_id}):\n{self._task_instruction}",
                     "",
                     *([survey_block, ""] if survey_block else []),
-                    f"CURRENT OBSERVATION:\n{json.dumps(obs, indent=2, ensure_ascii=False)}",
+                    f"CURRENT OBSERVATION:\n{_compact_prompt_json(obs, max_chars=4500)}",
                     "",
                     *([ledger_block, ""] if ledger_block else []),
                     f"STAGE-1 EMPIRICAL EXPLORATION FINDINGS:\n{findings_txt}",
@@ -1181,13 +1315,18 @@ class SiraAgentEngine:
                     "REQUIREMENTS:",
                     "- Define `def run_policy(mcp, params):` returning a dict `{'status': 'completed', ...}`.",
                     "- Call MCP tools directly as `mcp.<tool_name>(...)` (never store or wrap `mcp.<tool_name>` method references inside dicts/variables) and read ONLY keys declared in each tool's `returns={...}` (`outputSchema`) or recorded in the Empirical Ledger above.",
-                    "- Ground loop continuation and terminal `go_home` / `finish_episode` step reserves in the measured `phys_steps_avg` / `phys_steps_max` from the Empirical Ledger: attempt all reachable targets while `remaining_steps` covers the next action plus `go_home`, and always settle cleanly at home before horizon.",
-                    "- Respect perceptual abstention (`decision == 'unknown'` or `valid == False`) and `reobservation_hint`s: use active `move_eef` re-observation once to calibrate tall/concave container 3D geometry or to clear arm occlusion (`go_home`), while avoiding redundant extra `move_eef` camera trips before every individual tabletop grasp when `detect_objects` already supplies affordance-ranked grasp candidates and `grasp_object(..., use_wrist_cam_servo=True)` performs close-range wrist-camera servoing at hover.",
-                    "- Ground grasp and placement geometry in measured 3D affordances & oriented footprints when exposed: filter out `'conflict'` detections (`prior_consistency`), respect `avoid_parts` / `preferred_affordance` (compensating placement XY for off-center handle/rim grasps via `pick_point_xy_m` vs `pick_center_xy_m` / `grasp_offset_from_center_xy_m`), and pass measured receptacle orientation/extents (`receptacle_yaw_rad`, `receptacle_extent_major_m`, `receptacle_extent_minor_m`, `recommended_yaw_rad`) when planning multi-object slots inside rotated containers.",
-                    "- Keep the policy concise, direct, and readable (target <= 350 lines): avoid redundant pre-staging moves or overly strict visual self-rejection gates that abort valid grasps, releases, or strokes.",
+                    "- Ground loop continuation and step budgets in measured `budget_steps_avg` / `budget_steps_max` (live `remaining_steps` delta; do NOT confuse `phys_steps_*` substeps with `remaining_steps`) from the Empirical Ledger.",
+                    "- Respect perceptual abstention (check `decision == 'unknown'` or `status == 'unknown'` ONLY when `decision` or `status` is declared in that tool's `returns={...}`) and cursor revisions: never read undeclared keys on actuation/preview receipts (`ok`, `status`), never fabricate unmeasured coordinates, and verify physical outcomes via measured sensor/spatial state deltas rather than command acknowledgements alone.",
+                    "- Keep the policy concise, modular, and deterministic (target <= 160 lines): use pre-injected `math` and `robo.*` helpers directly instead of reimplementing vector/SE(3) math.",
                     _PLAN_EFFECTS,
                     "- Respect host-reported operating limits and read live state through discovered tools.",
-                    "- Structure stages to be state-guarded and re-entrant: check live robot/scene state before each stage (skipping acquisition if already holding the target, or skipping placement if already placed) and honor `(params.get('hitl_resume') or {}).get('committed_non_idempotent_tools')` so resuming after operator intervention completes remaining stages cleanly.",
+                    *(
+                        [
+                            "- Structure stages to be state-guarded and re-entrant, honoring `(params.get('hitl_resume') or {}).get('committed_non_idempotent_tools')`."
+                        ]
+                        if hitl_block
+                        else []
+                    ),
                     "- For ANY non-idempotent tool (`idempotentHint: false` / `destructiveHint: true`), pass a stable `command_id` and call it AT MOST ONCE; if its declared outcome key in `returns={...}` (such as `status == 'unknown'` or `receipt == 'unknown'` ONLY when declared in `returns={...}`) reports an unknown outcome, call `query_command_status(command_id)` to reconcile instead of re-calling.",
                     "- Strict AST sandbox: NO imports, NO class definitions, NO leading-underscore identifiers, NO lambda, NO exec/eval.",
                     "- Return ONLY the complete Python code inside a ```python block.",
@@ -1210,21 +1349,35 @@ class SiraAgentEngine:
         mseed_diag = ex.get("multiseed_diagnostics")
         mseed_block = ""
         if isinstance(mseed_diag, list) and len(mseed_diag) > 1:
-            passing_s = [s.get("seed") for s in mseed_diag if s.get("passed")]
-            failing_s = [s.get("seed") for s in mseed_diag if not s.get("passed")]
+            passing_s = [f"{s.get('task_id')}:s{s.get('seed')}" for s in mseed_diag if s.get("passed")]
+            failing_entries = [s for s in mseed_diag if not s.get("passed")]
+            failing_s = [f"{s.get('task_id')}:s{s.get('seed')}" for s in failing_entries]
+            per_budget = max(1800, 12000 // max(1, len(failing_entries)))
+            entry_lines = [
+                f"  - {e.get('task_id')}:s{e.get('seed')} ({e.get('kind')}): "
+                f"{json.dumps(e, ensure_ascii=False, default=str)[:per_budget]}"
+                for e in failing_entries
+            ]
             mseed_block = (
-                f"- Cross-Seed Non-Regression Matrix (PASSING seeds={passing_s} MUST NOT REGRESS; fix FAILING seeds={failing_s}):\n"
-                f"  {json.dumps(mseed_diag, ensure_ascii=False, default=str)[:9000]}"
+                f"- Cross-Seed / Regression Gate-2 Matrix (PASSING={passing_s} MUST NOT REGRESS; diagnose and fix ALL FAILING={failing_s}):\n"
+                + "\n".join(entry_lines)
             )
+        git_diff_main = self.kb.git_diff_against_main(pathspec="policies/", max_chars=2500)
+        diff_block = (
+            f"- Git Diff vs Last Promoted `main` (`git diff main..HEAD -- policies/`):\n```diff\n{git_diff_main}\n```"
+            if git_diff_main
+            else ""
+        )
         prompt = "\n".join(
             [
                 "You are SIRA's Offline Policy Repair Engine. Formulate a precise root-cause repair grounded in the",
-                "Behavioral Acceptance Verdict, Empirical Step-Budget Ledger, and Full-Episode Causal Digest below.",
-                "Preserve working stages and passing-seed behaviors while fixing the diagnosed stage defect; if the policy",
-                "has grown > 400 lines, wastes step budget on redundant moves, or aborts prematurely on overly strict gates, streamline it.",
+                "Behavioral Acceptance Verdict, Empirical Step-Budget Ledger, Git Diff, and Full-Episode Causal Digest below.",
+                "Preserve working stages and passing-seed behaviors while patching ONLY the diagnosed failing subroutine(s); if the policy",
+                "has grown > 250 lines, wastes step budget on redundant moves, or reimplements `robo.*` math by hand, streamline it using `robo.*`.",
                 "",
                 tool_doc,
                 "",
+                ROBO_STD_API_SUMMARY,
                 *([f"GOVERNED KNOWLEDGE BASE (Runtime FACTS + FORBIDDEN + Contract-Valid Skills):\n{kb_block}", ""] if kb_block else []),
                 *([hitl_block, ""] if hitl_block else []),
                 f"TASK ({self._task_id}):\n{self._task_instruction}",
@@ -1234,7 +1387,7 @@ class SiraAgentEngine:
                 f"STAGE-1 EXPLORATION FINDINGS:\n{findings_txt}",
                 "",
                 _PLAN_EFFECTS,
-                f"CURRENT OBSERVATION:\n{json.dumps(obs, ensure_ascii=False)}",
+                f"CURRENT OBSERVATION:\n{_compact_prompt_json(obs, max_chars=3500)}",
                 "PREVIOUS ITERATION FAILURE & ACCEPTANCE DIAGNOSTICS:",
                 f"- 4-Layer Attribution: layer={attr.get('layer')} code={attr.get('code')} ({attr.get('summary')})",
                 f"- Behavioral Acceptance Gate Verdict: {json.dumps(beh_acc, ensure_ascii=False)}",
@@ -1243,8 +1396,17 @@ class SiraAgentEngine:
                 f"- Backend Limit Refusals: {json.dumps(ex.get('limit_refusals') or [], ensure_ascii=False)}",
                 f"- Non-idempotent calls: {json.dumps(ex.get('non_idempotent_counts') or {})} | unknown={ex.get('unknown_events_observed')} | reconciled={ex.get('queried_after_unknown')}",
                 *([mseed_block] if mseed_block else []),
-                f"- Full-Episode Causal Diagnostic Digest (all anomalies, actuation timeline & step budget):\n{json.dumps(causal_digest, ensure_ascii=False, default=str)[:7500]}",
+                *([diff_block] if diff_block else []),
+                f"- Full-Episode Causal Diagnostic Digest (all anomalies, tail calls, actuation timeline & step budget):\n{json.dumps(causal_digest, ensure_ascii=False, default=str)[:12000]}",
                 f"- AST Subroutine Scope & Freeze Guidance: {json.dumps(sub, ensure_ascii=False)}",
+                *(
+                    [
+                        f"- Reverted Newer Attempt(s) (regressed below baseline iter_{prev_iter.get('iter_index')} — diagnose and DO NOT repeat):\n"
+                        + "\n".join(f"  * {r}" for r in reverted_regressions)
+                    ]
+                    if reverted_regressions
+                    else []
+                ),
                 f"- Prior Failed Iterations:\n{neg_txt}",
                 "",
                 "PREVIOUS PYTHON POLICY SOURCE:",
@@ -1253,18 +1415,19 @@ class SiraAgentEngine:
                 "```",
                 "",
                 "STRICT CONTRACT & SANDBOX RULES:",
-                "- Call MCP tools directly as `mcp.<tool_name>(...)` (never store bound `mcp.<tool_name>` references in dicts/variables) and read ONLY keys declared in each tool's `returns={...}` (`outputSchema`).",
-                "- Honor `reobservation_hint` on `'unknown'` / `valid == False` perception verdicts, `avoid_parts` / `grasp_offset_from_center_xy_m` on off-center handle/rim grasps, and `receptacle_yaw_rad` / `recommended_yaw_rad` on rotated receptacles.",
+                "- Follow AST sandbox rules strictly (no `import`, no `lambda` — use named `def`, no `type()` — use `isinstance()`, no leading underscores on locals). Call MCP tools directly as `mcp.<tool_name>(...)` (never store bound `mcp.<tool_name>` references in dicts/variables) and read ONLY keys declared in each tool's `returns={...}` (`outputSchema`).",
+                "- Honor perceptual abstention (`decision == 'unknown'` or `status == 'unknown'` ONLY on tools whose `returns={...}` declares `decision` or `status`), cursor consistency, and host limit refusals (`ok == False`, `status == 'limit_refusal'`) strictly through declared tool `returns={...}` schemas.",
                 "- Return ONLY the complete repaired Python policy defining `def run_policy(mcp, params):` (keeping stages state-guarded and re-entrant on live state + `hitl_resume`) inside a ```python block.",
             ]
         )
         return origin, prompt
 
-    def _synthesize_sync(self, *, force_fresh: bool = False, target: tuple[MCPClient, str] | None = None) -> dict[str, Any]:
+    def _synthesize_sync(self, *, force_fresh: bool = False, target: tuple[McpClient, str] | None = None) -> dict[str, Any]:
         with self._exec_lock:
             client, _, _, tools, resources = self._discover_mcp_sync(target)
-            tool_names = [str(t["name"]) for t in tools]
-            obs = self._read_initial_observation(client, tools)
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
+            obs = self._read_initial_observation(client, policy_tools)
             cur_views = self._capture_mcp_camera_views(client, resources, f"syn_{len(self._iterations)}")
 
         with self._state_lock:
@@ -1279,33 +1442,27 @@ class SiraAgentEngine:
                     and it["execution"].get("host_runtime_status") != "ast_preflight_rejected"
                 ]
                 if executed_cands:
-                    def _cand_rank(it: Mapping[str, Any]) -> tuple[Any, ...]:
-                        acc = evaluate_behavioral_acceptance(it)
-                        return (*tuple(acc["rank_tuple"]), int(it["iter_index"]))
-
-                    prev_iter = max(executed_cands, key=_cand_rank)
+                    prev_iter = max(executed_cands, key=rank_offline_repair_candidate)
             neg_hist: list[str] = []
+            reverted_hist: list[str] = []
+            base_idx = int(prev_iter["iter_index"]) if prev_iter is not None else -1
             for it in self._iterations:
                 ex_it = it.get("execution")
                 if not ex_it or ex_it.get("task_passed"):
                     continue
-                ver_it = ex_it.get("verify_result") or {}
-                sc_it = float(((ver_it.get("metrics") or {}).get("native_score_100")) or 0.0)
-                refs_it = len(ex_it.get("limit_refusals") or [])
-                attr_it = it.get("attribution") or {}
-                ev_preview = "; ".join(summarize_physical_execution_events(ex_it.get("mcp_trace") or [], max_events=3))
-                neg_line = (
-                    f"iter_{it['iter_index']}: score={sc_it:.2f}/100, refusals={refs_it}, "
-                    f"attr={attr_it.get('layer')}/{attr_it.get('code')}"
-                )
+                summary_line = summarize_failed_iteration_regression(it)
+                ev_preview = "; ".join(summarize_physical_execution_events(ex_it.get("mcp_trace") or [], max_events=2))
                 if ev_preview:
-                    neg_line += f" | events: {ev_preview}"
-                neg_hist.append(neg_line)
+                    summary_line += f" | events: {ev_preview}"
+                neg_hist.append(summary_line)
+                if prev_iter is not None and int(it.get("iter_index", -1)) > base_idx:
+                    reverted_hist.append(summary_line)
             origin, prompt = self._build_compile_prompt(
-                tools=tools,
+                tools=policy_tools,
                 obs=obs,
                 prev_iter=prev_iter,
                 negative_history=neg_hist,
+                reverted_regressions=reverted_hist,
             )
             attach_views: list[Path] = []
             if prev_iter is not None:
@@ -1332,7 +1489,7 @@ class SiraAgentEngine:
                 self._initial_camera_views = list(cur_views)
                 attach_views.extend(cur_views[:1])
                 if attach_views:
-                    prompt = prompt + "\n\nATTACHED CAMERA IMAGE: Live workspace camera view from `trax://cameras/*`."
+                    prompt = prompt + "\n\nATTACHED CAMERA IMAGE: Live workspace camera view from `sira://cameras/*`."
             next_idx = len(self._iterations)
             baseline = _revision_baseline(prev_iter) if prev_iter else None
             comparison_idx = int(prev_iter["iter_index"]) if prev_iter is not None else self._active_iter_idx
@@ -1345,7 +1502,7 @@ class SiraAgentEngine:
             badge="AST",
             title=f"Rev {next_idx} · AST sandbox preflight check",
         )
-        ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+        ast_res = check_mcp_policy_ast(source, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
         self._finish_live_step(
             ast_seq,
             status="done" if ast_res["compliant"] else "warning",
@@ -1364,7 +1521,7 @@ class SiraAgentEngine:
                     f"AST / SCHEMA VIOLATIONS:\n{json.dumps(ast_res['violations'], indent=2)}",
                     "",
                     "Fix ONLY the syntax, sandbox, or MCP input/output schema key violations above (replace any undeclared return dictionary keys with exact keys from `returns={...}`, fix missing/unknown arguments, replace `lambda` with `def`, remove `import`/`class`/leading underscores) while preserving all task logic.",
-                    format_mcp_tools_for_prompt(tools),
+                    f"{format_mcp_tools_for_prompt(policy_tools)}\n\n{ROBO_STD_API_SUMMARY}",
                     "",
                     "DRAFT TO FIX:",
                     "```python",
@@ -1379,7 +1536,7 @@ class SiraAgentEngine:
                 prompt=fix_prompt,
                 iter_index=next_idx,
             )
-            ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+            ast_res = check_mcp_policy_ast(source, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
         sub = analyze_policy_subroutines(source, failure_codes=())
 
         with self._state_lock:
@@ -1411,10 +1568,63 @@ class SiraAgentEngine:
             self._log("AST", f"iter_{idx} ({origin}) -> AST {ast_tag} | tools={ast_res['called_tools']}.")
             return rec
 
-    def _execute_sync(self, *, edited_source: str | None = None, task_id: str | None = None) -> dict[str, Any]:
+    def _build_skill_invoker(
+        self,
+        proxy: GovernedMcpProxy,
+        tools: Sequence[Mapping[str, Any]],
+    ) -> GovernedSkillInvoker:
+        mounted = self.kb.load_active_skills(
+            current_embodiment=self._active_embodiment_id(),
+            current_tools_sha=self._mcp_tools_sha256,
+            current_evidence=self._active_evidence_source(),
+            current_urdf_sha=self._active_urdf_sha() or None,
+        )
+        return GovernedSkillInvoker(
+            skills_by_name=mounted,
+            proxy=proxy,
+            allowed_tools=[str(t["name"]) for t in tools if t.get("name")],
+            tools=tools,
+        )
+
+    def _calibrate_facts_from_trace(self, trace: Sequence[Mapping[str, Any]]) -> None:
+        if not trace:
+            return
+        ledger = extract_empirical_tool_ledger([trace])
+        widths: list[float] = []
+        for step in trace:
+            prev_txt = step.get("result_preview")
+            if isinstance(prev_txt, str) and "gripper_widths_by_arm" in prev_txt:
+                try:
+                    parsed = json.loads(prev_txt)
+                except ValueError:
+                    continue
+                gw = parsed.get("gripper_widths_by_arm") if isinstance(parsed, Mapping) else None
+                if isinstance(gw, Mapping):
+                    for v in gw.values():
+                        if isinstance(v, (int, float)):
+                            widths.append(float(v))
+        tool_stats = ledger.get("tools") if isinstance(ledger, Mapping) else {}
+        if tool_stats or widths:
+            self.kb.record_empirical_calibration(
+                embodiment_id=self._active_embodiment_id(),
+                evidence_source=self._active_evidence_source(),
+                mcp_tools_sha256=self._mcp_tools_sha256,
+                step_stats_by_tool=tool_stats,
+                gripper_widths_m=widths,
+            )
+
+    def _execute_sync(
+        self,
+        *,
+        edited_source: str | None = None,
+        task_id: str | None = None,
+        defer_promotion: bool = False,
+    ) -> dict[str, Any]:
         with self._exec_lock:
             client, _, info, tools, resources = self._discover_mcp_sync()
             tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
 
             with self._state_lock:
                 if task_id and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", str(task_id).strip()):
@@ -1425,7 +1635,7 @@ class SiraAgentEngine:
                     existing_src = self._iterations[cur_idx]["source"].strip() if 0 <= cur_idx < len(self._iterations) else ""
                     if cleaned != existing_src:
                         idx = len(self._iterations)
-                        ast_res = check_mcp_policy_ast(cleaned, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+                        ast_res = check_mcp_policy_ast(cleaned, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
                         sub = analyze_policy_subroutines(cleaned, failure_codes=())
                         diff_txt = _compute_unified_diff(existing_src, cleaned, f"iter_{cur_idx}", f"iter_{idx} (manual_edit)")
                         self._iterations.append(
@@ -1456,7 +1666,7 @@ class SiraAgentEngine:
                 target_iter = self._iterations[cur_idx]
                 source = str(target_iter["source"])
 
-            ast_res = check_mcp_policy_ast(source, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+            ast_res = check_mcp_policy_ast(source, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
             cmd_id = f"trax-exec-it{cur_idx}-{time.time_ns()}"
             t0 = time.monotonic()
 
@@ -1481,26 +1691,19 @@ class SiraAgentEngine:
                 seed_sfx = f"_s{self._seed}" if self._seed is not None else ""
                 host_params = self._reset_backend_if_supported(client, tools, self._task_id, self._seed)
                 stage_lbl = f"Execute Rev {cur_idx}"
-                proxy = GovernedMCPProxy(
-                    client,
-                    tools,
-                    journal_path=self._journal_path,
-                    run_tag=f"it{cur_idx}{seed_sfx}",
-                    max_calls=800,
-                    cancel_token=self._cancel_token,
-                    on_wire=self._emit_wire,
-                    on_step_event=self._make_step_listener(stage_lbl),
-                )
+                proxy = self._interactive_proxy(client, policy_tools, f"it{cur_idx}{seed_sfx}", stage_lbl)
                 with self._state_lock:
                     self._log("EXEC", f"Running iter_{cur_idx} inside AST sandbox + SQLite MCP governance (task={self._task_id})...")
                 aborted = False
                 self._begin_mcp_run(kind="policy_exec", label=stage_lbl, proxy=proxy, iter_index=cur_idx, seed=self._seed)
+                skill_invoker = self._build_skill_invoker(proxy, policy_tools)
                 try:
                     ret_val, runtime_err = _execute_sandboxed_python(
                         source,
                         proxy,
                         entry_fn="run_policy",
                         params={**host_params, "task_id": self._task_id, "command_prefix": f"it{cur_idx}{seed_sfx}"},
+                        skill_invoker=skill_invoker,
                     )
                 except ExecutionAbortedError as abort_exc:
                     aborted = True
@@ -1515,7 +1718,7 @@ class SiraAgentEngine:
                     badge="VERIFY",
                     title=f"Execute Rev {cur_idx} · Independent outcome verification",
                 )
-                verify_res = _verify_outcome(client, tool_names, self._task_id) if not aborted else {
+                verify_res = _verify_outcome(client, tool_names, self._task_id, tools=tools) if not aborted else {
                     "passed": False, "detail": "Execution aborted", "metrics": {},
                 }
 
@@ -1605,18 +1808,14 @@ class SiraAgentEngine:
                     "execution": exec_res,
                 },
             )
+            is_promotable = _iteration_is_promotable(target_iter)
+            if is_promotable:
+                self._calibrate_facts_from_trace(exec_res.get("mcp_trace") or ())
             promotion_info: dict[str, Any] | None = None
-            if exec_res["task_passed"]:
-                promotion_info = self.kb.promote_verified_skill_to_main(
-                    embodiment_id=emb_id,
-                    evidence_source=ev_src,
-                    mcp_tools_sha256=self._mcp_tools_sha256,
-                    urdf_sha256=self._active_urdf_sha(),
-                    task_id=self._task_id,
-                    task_instruction=self._task_instruction,
-                    policy_source=source,
-                    verify_result=exec_res.get("verify_result") or {"passed": True},
-                    verified_seeds=(self._seed,),
+            if exec_res["task_passed"] and not defer_promotion:
+                promotion_info = _diagnostic_only_promotion(
+                    "Interactive single-step execution never publishes EKB `main`; run the Stage-1 closed loop "
+                    "(EvolutionEngine trunk) or HITL correction distillation to promote a verified skill."
                 )
 
             with self._state_lock:
@@ -1657,10 +1856,7 @@ class SiraAgentEngine:
                     f"git={git_commit or '-'} | {(exec_res.get('verify_result') or {}).get('detail', '')}",
                 )
                 if promotion_info:
-                    self._log(
-                        "GIT",
-                        f"Promoted verified skill -> `main` ({promotion_info['commit']}) & tagged `{promotion_info['tag']}`.",
-                    )
+                    self._log("GIT", f"Skill decision: stage={promotion_info.get('stage')} — {promotion_info.get('reason')}")
                 return target_iter
 
     # --- Public Async & State APIs ---
@@ -1688,6 +1884,18 @@ class SiraAgentEngine:
                 self._active_iter_idx = index
         return self.get_state()
 
+    def _clear_run_history(self) -> None:
+        self._exploration_findings = []
+        self._seed_observation_survey = []
+        self._empirical_probe_traces = []
+        self._iterations = []
+        self._active_iter_idx = -1
+        self._llm_calls = []
+        self._pending_llm_call = None
+        self._executed_runs = []
+        self._last_verify = None
+        self._live_steps = []
+
     def reset_session(
         self,
         *,
@@ -1711,18 +1919,9 @@ class SiraAgentEngine:
             if explore_rounds is not None:
                 self._explore_rounds = max(1, min(3, int(explore_rounds)))
             self._phase = "idle"
-            self._exploration_findings = []
-            self._seed_observation_survey = []
-            self._empirical_probe_traces = []
-            self._iterations = []
-            self._active_iter_idx = -1
-            self._llm_calls = []
-            self._pending_llm_call = None
-            self._executed_runs = []
-            self._last_verify = None
+            self._clear_run_history()
             self._last_multiseed = None
             self._event_log = []
-            self._live_steps = []
             self._log("RESET", f"Fresh MCP Agent session ready (task={self._task_id}, explore_rounds={self._explore_rounds}).")
         return self.get_state()
 
@@ -1753,6 +1952,50 @@ class SiraAgentEngine:
                 return self.start_execute_async({})
             return self.start_synthesize_async({"force_fresh": step == "synthesize"})
 
+    def _begin_stage(self, phase: str, detail: str) -> None:
+        """Reserve the engine's single worker slot while its state lock is held."""
+        self._cancel_token = CancellationToken()
+        self._busy = True
+        self._phase = phase
+        self._busy_detail = detail
+
+    def _set_requested_task(self, body: Mapping[str, Any], *, accept_seed: bool = False) -> None:
+        tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id).strip()
+        if tid in DEFAULT_TASK_PROFILES or re.fullmatch(r"[A-Za-z0-9_-]{1,64}", tid):
+            self._task_id = tid
+        if accept_seed and body.get("seed") is not None:
+            self._seed = int(body["seed"])
+        if body.get("task_instruction"):
+            self._task_instruction = str(body["task_instruction"]).strip()
+
+    def _start_stage_worker(
+        self, operation: Callable[[], Any], label: str, *, abort_on_token: bool = False,
+        report_abort: bool = False, on_error: Callable[[Exception], None] | None = None,
+    ) -> None:
+        """Run an admitted UI stage; publish its terminal state before releasing the busy slot."""
+        def worker() -> None:
+            try:
+                operation()
+            except Exception as exc:
+                with self._state_lock:
+                    if report_abort and isinstance(exc, ExecutionAbortedError):
+                        self._log("ABORT", f"{label} stopped: {exc}")
+                        self._phase = "aborted"
+                    else:
+                        if on_error is not None:
+                            on_error(exc)
+                        self._log("ERROR", f"{label} failed: {exc}")
+                        self._phase = "idle"
+            finally:
+                with self._state_lock:
+                    if abort_on_token and self._cancel_token and self._cancel_token.is_cancelled:
+                        self._phase = "aborted"
+                    self._cancel_token = None
+                    self._busy = False
+                    self._busy_detail = ""
+
+        threading.Thread(target=worker, daemon=True).start()
+
     def start_explore_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
         with self._state_lock:
             if self._busy:
@@ -1761,67 +2004,28 @@ class SiraAgentEngine:
                 self._model_profile = self._resolve_run_model(body.get("model_profile"))
             except ValueError as exc:
                 return {"status": "unavailable", "detail": str(exc)}
-            tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
-            if tid in DEFAULT_TASK_PROFILES:
-                self._task_id = tid
-            if body.get("task_instruction"):
-                self._task_instruction = str(body["task_instruction"]).strip()
+            self._set_requested_task(body, accept_seed=True)
             rounds = max(1, min(3, int(body.get("explore_rounds") or self._explore_rounds)))
             self._explore_rounds = rounds
-            self._cancel_token = CancellationToken()
-            self._busy = True
-            self._phase = "exploring"
-            self._busy_detail = f"Stage 1: Discovering MCP tools & running {rounds} LLM exploration round(s)..."
+            self._begin_stage("exploring", f"Stage 1: Discovering MCP tools & running {rounds} LLM exploration round(s)...")
 
-        def _worker() -> None:
-            try:
-                self._run_explore_sync(rounds=rounds, task_id=self._task_id, seed=self._seed)
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Exploration failed: {exc}")
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    if self._cancel_token and self._cancel_token.is_cancelled:
-                        self._phase = "aborted"
-                    self._cancel_token = None
-                    self._busy = False
-                    self._busy_detail = ""
-
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(
+            lambda: self._run_explore_sync(rounds=rounds, task_id=self._task_id, seed=self._seed),
+            "Exploration", abort_on_token=True,
+        )
         return {"status": "started", "phase": "exploring", "explore_rounds": rounds}
 
     def start_synthesize_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
-            tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
-            if tid in DEFAULT_TASK_PROFILES:
-                self._task_id = tid
-            if body.get("task_instruction"):
-                self._task_instruction = str(body["task_instruction"]).strip()
+            self._set_requested_task(body)
             force_fresh = bool(body.get("force_fresh", False))
-            self._cancel_token = CancellationToken()
-            self._busy = True
-            self._phase = "synthesizing"
-            self._busy_detail = "Stage 2: Compiling exploration findings into modular Python policy..."
+            self._begin_stage("synthesizing", "Stage 2: Compiling exploration findings into modular Python policy...")
 
-        def _worker() -> None:
-            try:
-                self._synthesize_sync(force_fresh=force_fresh)
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Policy compilation failed: {exc}")
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    if self._cancel_token and self._cancel_token.is_cancelled:
-                        self._phase = "aborted"
-                    self._cancel_token = None
-                    self._busy = False
-                    self._busy_detail = ""
-
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(
+            lambda: self._synthesize_sync(force_fresh=force_fresh), "Policy compilation", abort_on_token=True,
+        )
         return {"status": "started", "phase": "synthesizing"}
 
     def start_execute_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
@@ -1830,30 +2034,20 @@ class SiraAgentEngine:
                 return {"status": "busy", "detail": self._busy_detail}
             tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
             edited = body.get("source")
-            self._cancel_token = CancellationToken()
-            self._busy = True
-            self._phase = "executing"
-            self._busy_detail = "Stage 3: Executing Python policy via governed MCP proxy + SQLite Journal..."
+            self._begin_stage("executing", "Stage 3: Executing Python policy via governed MCP proxy + SQLite Journal...")
 
-        def _worker() -> None:
-            try:
-                self._execute_sync(edited_source=str(edited) if edited is not None else None, task_id=tid)
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Governed execution failed: {exc}")
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    if self._cancel_token and self._cancel_token.is_cancelled:
-                        self._phase = "aborted"
-                    self._cancel_token = None
-                    self._busy = False
-                    self._busy_detail = ""
-
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(
+            lambda: self._execute_sync(edited_source=str(edited) if edited is not None else None, task_id=tid),
+            "Governed execution", abort_on_token=True,
+        )
         return {"status": "started", "phase": "executing"}
 
     def start_closed_loop_async(self, body: Mapping[str, Any]) -> dict[str, Any]:
+        split_kind = str(body.get("split_kind") or "seen_dev").strip()
+        if not VariationEnvelope(split_kind=split_kind).allows_inner_loop_evolution:
+            raise PermissionError(f"Stage-1 closed-loop evolution forbidden on quarantined split `{split_kind}`.")
+        if "resume_policy_source" in body:
+            return {"status": "declined", "detail": "Stage 1 resume requires a workspace Git checkpoint (resume_git_rev)."}
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
@@ -1865,40 +2059,152 @@ class SiraAgentEngine:
                     self._model_profile = self._resolve_run_model(body.get("model_profile"))
                 except ValueError as exc:
                     return {"status": "unavailable", "detail": str(exc)}
-            tid = str(body.get("task_id") or body.get("scenario_key") or self._task_id)
-            if tid in DEFAULT_TASK_PROFILES:
-                self._task_id = tid
-            if body.get("task_instruction"):
-                self._task_instruction = str(body["task_instruction"]).strip()
-            rounds = max(1, min(3, int(body.get("explore_rounds") or self._explore_rounds)))
-            max_iters = max(1, min(4, int(body.get("max_iters", 3))))
+            self._set_requested_task(body, accept_seed=True)
+            rounds = max(0, min(3, int(body.get("explore_rounds") if body.get("explore_rounds") is not None else self._explore_rounds)))
+            max_iters = max(1, min(10, int(body.get("max_iters", 3))))
+            resume_git_rev = body.get("resume_git_rev")
+            raw_vseeds = body.get("verify_seeds")
+            verify_seeds: list[int] = (
+                sorted({int(s) for s in raw_vseeds})
+                if isinstance(raw_vseeds, Sequence) and not isinstance(raw_vseeds, (str, bytes)) and raw_vseeds
+                else [int(self._seed)]
+            )
+            if int(self._seed) not in verify_seeds:
+                verify_seeds.insert(0, int(self._seed))
+            raw_reg = body.get("regression_tasks") or ()
+            regression_tasks: list[tuple[str, int]] = []
+            for item in raw_reg:
+                if isinstance(item, Mapping) and item.get("task_id"):
+                    regression_tasks.append((str(item["task_id"]), int(item.get("seed", 0))))
+                elif isinstance(item, Sequence) and not isinstance(item, (str, bytes)) and len(item) >= 2:
+                    regression_tasks.append((str(item[0]), int(item[1])))
+                elif isinstance(item, str) and item.strip():
+                    regression_tasks.append((item.strip(), 0))
+            require_gate2 = (len(verify_seeds) > 1) or bool(regression_tasks)
             self._explore_rounds = rounds
+            # `docs/self-improvement.md` §2: the Stage-1 trunk is `EvolutionEngine`. The legacy interactive
+            # loop stays reachable ONLY by explicit `entry="legacy"` opt-in and can never publish EKB `main`.
+            use_primitives = bool(resume_git_rev) or str(body.get("entry") or "primitives").strip().lower() != "legacy"
+
             if bool(body.get("fresh", True)):
-                self._exploration_findings = []
-                self._seed_observation_survey = []
-                self._empirical_probe_traces = []
-                self._iterations = []
-                self._active_iter_idx = -1
-                self._llm_calls = []
-                self._pending_llm_call = None
-                self._executed_runs = []
-                self._last_verify = None
-                self._live_steps = []
-            self._busy = True
-            self._cancel_token = CancellationToken()
-            self._phase = "exploring"
-            self._busy_detail = f"Closed Loop: Stage 1 Exploring ({rounds} rounds)..."
-            self._log("LOOP", f"=== Starting MCP Closed Loop (task={self._task_id}, explore_rounds={rounds}, max_iters={max_iters}) ===")
+                self._clear_run_history()
+            stage_detail = (
+                f"Stage 1 evolve_with_primitives ({rounds} explore rounds, {max_iters} iterations)..."
+                if use_primitives
+                else f"Closed Loop: Stage 1 Exploring ({rounds} rounds)..."
+            )
+            self._begin_stage("exploring", stage_detail)
+            self._log("LOOP", f"=== Starting MCP Closed Loop (task={self._task_id}, explore_rounds={rounds}, max_iters={max_iters}, entry={'primitives' if use_primitives else 'legacy'}) ===")
+
+        def _run_gate2_check(source_code: str, iter_idx: int) -> tuple[list[int], list[dict[str, Any]], dict[str, Any]]:
+            client, _, _, tools, _ = self._discover_mcp_sync()
+            tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            passed_seeds: list[int] = [int(self._seed)]
+            seed_diags: list[dict[str, Any]] = [
+                {"task_id": self._task_id, "seed": int(self._seed), "passed": True, "kind": "dev_seed"}
+            ]
+            reg_failed: list[str] = []
+            reg_passed = 0
+            cases = [
+                ("dev_seed", self._task_id, int(seed), f"gate2-it{iter_idx}-s{seed}", f"g2-s{seed}")
+                for seed in verify_seeds if int(seed) != int(self._seed)
+            ]
+            cases.extend(
+                ("regression", task, int(seed), f"reg-it{iter_idx}-{task}-s{seed}", f"reg-{task}-s{seed}")
+                for task, seed in regression_tasks
+            )
+            for kind, task, seed, tag, prefix in cases:
+                try:
+                    host_p = self._reset_backend_if_supported(
+                        client, tools, task, seed, strict=True, require_episode_identity=True
+                    )
+                except BackendResetError as reset_exc:
+                    if kind == "regression":
+                        reg_failed.append(f"{task}:s{seed}")
+                    seed_diags.append(
+                        {
+                            "task_id": task,
+                            "seed": seed,
+                            "passed": False,
+                            "kind": kind,
+                            "mcp_calls": 0,
+                            "runtime_error": str(reset_exc),
+                            "infra_failure": True,
+                            "verify_result": {"passed": False, "status": "reset_failed", "detail": str(reset_exc)},
+                        }
+                    )
+                    break
+                p_gate = GovernedMcpProxy(
+                    client, policy_tools, journal_path=self._journal_path,
+                    run_tag=tag, max_calls=800,
+                    cancel_token=self._cancel_token, on_wire=self._emit_wire,
+                )
+                sk_inv = self._build_skill_invoker(p_gate, policy_tools)
+                rv, rerr = _execute_sandboxed_python(
+                    source_code, p_gate, entry_fn="run_policy",
+                    params={**host_p, "task_id": task, "seed": seed, "command_prefix": prefix},
+                    skill_invoker=sk_inv,
+                )
+                vr = _verify_outcome(client, tool_names, task, tools=tools)
+                v_unavail = bool(vr.get("verifier_unavailable")) or str(vr.get("status") or "").lower() in ("unverified", "unavailable", "error")
+                ok = bool(vr.get("passed")) and not v_unavail and rerr is None and len(p_gate.schema_key_misses) == 0 and not p_gate.pending_unknown
+                diag_entry: dict[str, Any] = {
+                    "task_id": task, "seed": seed, "passed": ok, "kind": kind,
+                    "mcp_calls": len(p_gate.trace),
+                    "runtime_error": rerr, "verify_result": vr, "return_value": rv,
+                    "infra_failure": v_unavail,
+                }
+                if kind == "regression":
+                    if ok:
+                        reg_passed += 1
+                    else:
+                        reg_failed.append(f"{task}:s{seed}")
+                elif ok:
+                    passed_seeds.append(seed)
+                if not ok:
+                    diag_entry["schema_key_misses"] = list(p_gate.schema_key_misses)
+                    diag_entry["limit_refusals"] = list(p_gate.limit_refusals)
+                    diag_entry["causal_digest"] = build_causal_episode_digest(
+                        p_gate.trace,
+                        return_value=rv,
+                        verify_result=vr,
+                        schema_key_misses=p_gate.schema_key_misses,
+                    )
+                seed_diags.append(diag_entry)
+                if v_unavail:
+                    break
+            reg_summary = {
+                "all_passed": (len(passed_seeds) == len(verify_seeds)) and (len(reg_failed) == 0),
+                "passed": reg_passed,
+                "total": len(regression_tasks),
+                "failed_tasks": reg_failed,
+                "verified_seeds": sorted(passed_seeds),
+                "required_seeds": list(verify_seeds),
+            }
+            return sorted(passed_seeds), seed_diags, reg_summary
 
         def _worker() -> None:
             try:
                 tok = self._cancel_token
-                self._run_explore_sync(rounds=rounds, task_id=self._task_id, seed=self._seed)
+                if use_primitives:
+                    objective = Objective(
+                        slos=OperationalSLOs(max_evolution_iters=max_iters, max_explore_rounds=rounds),
+                        envelope=VariationEnvelope(dev_task_id=self._task_id, dev_seed=self._seed,
+                                                   verify_seeds=tuple(verify_seeds), regression_cases=tuple(regression_tasks)),
+                    )
+                    self.evolve_with_primitives(
+                        objective=objective,
+                        task_instruction=self._task_instruction or None,
+                        resume_git_rev=str(resume_git_rev) if resume_git_rev else None,
+                    )
+                    return
+                self._run_explore_sync(rounds=max(1, rounds), task_id=self._task_id, seed=self._seed)
                 for step in range(1, max_iters + 1):
                     if tok is not None:
                         tok.raise_if_cancelled()
                     with self._state_lock:
-                        self._phase = "synthesizing" if step == 1 else "iterating"
+                        self._phase = "synthesizing" if (step == 1) else "iterating"
                         self._busy_detail = f"Iteration {step}/{max_iters}: LLM compiling/repairing Python policy..."
                     self._synthesize_sync(force_fresh=(step == 1))
                     if tok is not None:
@@ -1907,12 +2213,57 @@ class SiraAgentEngine:
                     with self._state_lock:
                         self._phase = "executing"
                         self._busy_detail = f"Iteration {step}/{max_iters}: Executing Python via MCP + SQLite Journal..."
-                    it_rec = self._execute_sync(task_id=self._task_id)
+                    it_rec = self._execute_sync(task_id=self._task_id, defer_promotion=require_gate2)
                     if (it_rec.get("execution") or {}).get("task_passed"):
+                        if not require_gate2:
+                            with self._state_lock:
+                                self._phase = "verified"
+                                self._log("LOOP", f"=== Converged at iter_{it_rec['iter_index']} (PASS) ===")
+                            return
+                        p_seeds, g2_diags, reg_sum = _run_gate2_check(str(it_rec["source"]), int(it_rec["iter_index"]))
+                        promo = _diagnostic_only_promotion(
+                            "Legacy closed-loop Gate-2 is diagnostic only; EKB `main` is published exclusively by the "
+                            "EvolutionEngine trunk (and HITL correction distillation)."
+                        )
                         with self._state_lock:
-                            self._phase = "verified"
-                            self._log("LOOP", f"=== Converged at iter_{it_rec['iter_index']} (PASS) ===")
-                        return
+                            it_rec["execution"]["multiseed_diagnostics"] = g2_diags
+                            it_rec["execution"]["regression_summary"] = reg_sum
+                            it_rec["promotion"] = promo
+                        if all(bool(d.get("passed")) for d in g2_diags):
+                            with self._state_lock:
+                                self._phase = "verified"
+                                self._log(
+                                    "LOOP",
+                                    f"=== Gate-2 passed at iter_{it_rec['iter_index']} (seeds={p_seeds}); candidate staged on the "
+                                    "session branch, EKB `main` untouched (trunk-only promotion) ===",
+                                )
+                            return
+                        fail_lbls = [f"{d['task_id']}:s{d['seed']}" for d in g2_diags if not d.get("passed")]
+                        has_infra_err = any(bool(d.get("infra_failure")) for d in g2_diags if not d.get("passed"))
+                        if has_infra_err:
+                            g2_attr = {
+                                "layer": "infrastructure",
+                                "code": "gate2_reset_or_verifier_unavailable",
+                                "recommended_owner": "host_driver_or_verifier",
+                                "auto_repair_eligible": False,
+                                "summary": f"Gate 2 halted on harness reset/verifier failure across {fail_lbls}; preserving infrastructure attribution.",
+                            }
+                        else:
+                            g2_attr = {
+                                "layer": "policy",
+                                "code": "gate2_multiseed_or_regression_failed",
+                                "recommended_owner": "trax_policy",
+                                "auto_repair_eligible": True,
+                                "summary": f"Gate 2 blocked promotion to main: failed {fail_lbls} (passing seeds={p_seeds}).",
+                            }
+                        with self._state_lock:
+                            self._phase = "attributed"
+                            it_rec["execution"]["task_passed"] = False
+                            it_rec["attribution"] = g2_attr
+                            self._log("GATE2", g2_attr["summary"])
+                        if has_infra_err:
+                            return
+                        continue
                     attr = it_rec.get("attribution") or {}
                     if attr.get("code") == "aborted_by_operator":
                         with self._state_lock:
@@ -1962,6 +2313,8 @@ class SiraAgentEngine:
                 raise FileNotFoundError(f"Skill file not found in knowledge base: {skill_py_path}")
             client, _, info, tools, _ = self._discover_mcp_sync()
             tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
             if skill_source_override is None:
                 skills = self.kb.list_skills(
                     current_embodiment=self._active_embodiment_id(),
@@ -1973,7 +2326,7 @@ class SiraAgentEngine:
                 if skill and skill["status"] in {"other_embodiment", "stale_contract", "stale_kinematics"}:
                     raise RuntimeError(f"Skill is incompatible with the current host ({skill['status']})")
             tid = str(task_id or Path(skill_py_path).parent.name or self._task_id)
-            ast_res = check_mcp_policy_ast(src, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+            ast_res = check_mcp_policy_ast(src, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
             if not ast_res["compliant"]:
                 raise RuntimeError(f"Skill failed AST preflight: {ast_res['violations']}")
 
@@ -1981,16 +2334,7 @@ class SiraAgentEngine:
             cmd_id = f"trax-skill-{tid}-{time.time_ns()}"
             t0 = time.monotonic()
             stage_lbl = f"Skill {tid}"
-            proxy = GovernedMCPProxy(
-                client,
-                tools,
-                journal_path=self._journal_path,
-                run_tag=f"skill-{tid}-s{int(seed)}",
-                max_calls=800,
-                cancel_token=self._cancel_token,
-                on_wire=self._emit_wire,
-                on_step_event=self._make_step_listener(stage_lbl),
-            )
+            proxy = self._interactive_proxy(client, policy_tools, f"skill-{tid}-s{int(seed)}", stage_lbl)
             with self._state_lock:
                 self._clear_live_steps()
                 self._log("SKILL", f"Executing verified skill `{skill_py_path}` (0 LLM calls, governed MCP + SQLite Journal)...")
@@ -2010,7 +2354,7 @@ class SiraAgentEngine:
             finally:
                 self._end_mcp_run()
 
-            verify_res = _verify_outcome(client, tool_names, tid) if not aborted else {
+            verify_res = _verify_outcome(client, tool_names, tid, tools=tools) if not aborted else {
                 "passed": False, "detail": "Execution aborted", "metrics": {},
             }
 
@@ -2090,34 +2434,21 @@ class SiraAgentEngine:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
-            self._busy = True
-            self._cancel_token = CancellationToken()
-            self._phase = "executing"
-            self._busy_detail = f"Running Verified Skill (0-LLM): {skill_path}..."
+            self._begin_stage("executing", f"Running Verified Skill (0-LLM): {skill_path}...")
             self._last_skill_replay_error = None
             if (self._last_skill_replay or {}).get("skill_py_path") == skill_path:
                 self._last_skill_replay = None
 
-        def _worker() -> None:
-            try:
-                self.run_skill_sync(
-                    skill_py_path=skill_path,
-                    task_id=str(tid) if tid else None,
-                    seed=seed,
-                    skill_source_override=skill_source_override,
-                )
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Skill replay failed: {exc}")
-                    self._last_skill_replay_error = {"skill_py_path": skill_path, "detail": str(exc)}
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    self._busy = False
-                    self._busy_detail = ""
-                    self._cancel_token = None
+        def record_failure(exc: Exception) -> None:
+            self._last_skill_replay_error = {"skill_py_path": skill_path, "detail": str(exc)}
 
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(
+            lambda: self.run_skill_sync(
+                skill_py_path=skill_path, task_id=str(tid) if tid else None,
+                seed=seed, skill_source_override=skill_source_override,
+            ),
+            "Skill replay", on_error=record_failure,
+        )
         return {"status": "started", "skill_py_path": skill_path, "llm_calls": 0}
 
     def verify_multiseed_sync(
@@ -2128,6 +2459,8 @@ class SiraAgentEngine:
         with self._exec_lock:
             client, _, info, tools, _ = self._discover_mcp_sync()
             tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
             with self._state_lock:
                 cur_idx = self._active_iter_idx
                 if not (0 <= cur_idx < len(self._iterations)):
@@ -2139,7 +2472,7 @@ class SiraAgentEngine:
                 src = str(revision["source"])
                 tid = str(task_id or self._task_id)
 
-            ast_res = check_mcp_policy_ast(src, allowed_tools=tool_names, entry_fn="run_policy", tools=tools)
+            ast_res = check_mcp_policy_ast(src, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
             if not ast_res["compliant"]:
                 raise RuntimeError(f"Policy failed AST gate: {ast_res['violations']}")
 
@@ -2152,19 +2485,16 @@ class SiraAgentEngine:
                     self._cancel_token.raise_if_cancelled()
                 with self._state_lock:
                     self._busy_detail = f"Multi-Seed Verification: seed={s} ({len(results)+1}/{len(seed_list)})..."
-                host_params = self._reset_backend_if_supported(client, tools, tid, s)
+                try:
+                    host_params = self._reset_backend_if_supported(
+                        client, tools, tid, s, strict=True, require_episode_identity=True
+                    )
+                except BackendResetError as reset_exc:
+                    results.append({"seed": s, "passed": False, "wall_s": 0.0, "calls": 0, "detail": str(reset_exc), "infra_failure": True})
+                    continue
                 t0 = time.monotonic()
                 stage_lbl = f"Verify seed {s} ({len(results)+1}/{len(seed_list)})"
-                proxy = GovernedMCPProxy(
-                    client,
-                    tools,
-                    journal_path=self._journal_path,
-                    run_tag=f"mseed-s{s}",
-                    max_calls=800,
-                    cancel_token=self._cancel_token,
-                    on_wire=self._emit_wire,
-                    on_step_event=self._make_step_listener(stage_lbl),
-                )
+                proxy = self._interactive_proxy(client, policy_tools, f"mseed-s{s}", stage_lbl)
                 self._begin_mcp_run(kind="multiseed_verify", label=stage_lbl, proxy=proxy, iter_index=cur_idx, seed=s)
                 try:
                     ret_val, runtime_err = _execute_sandboxed_python(
@@ -2175,11 +2505,11 @@ class SiraAgentEngine:
                     )
                 finally:
                     self._end_mcp_run()
-                verify_res = _verify_outcome(client, tool_names, tid)
+                verify_res = _verify_outcome(client, tool_names, tid, tools=tools)
                 wall_s = round(time.monotonic() - t0, 3)
                 latencies_ms.append(wall_s * 1000.0)
                 attr = classify_mcp_execution(ast_check=ast_res, proxy=proxy, verify_result=verify_res, runtime_error=runtime_err)
-                ok = bool(verify_res.get("passed")) and (attr["layer"] == "none")
+                ok = bool(verify_res.get("passed")) and not bool(verify_res.get("verifier_unavailable")) and (attr["layer"] == "none")
                 if ok:
                     passed_seeds.append(s)
                 results.append({"seed": s, "passed": ok, "wall_s": wall_s, "calls": len(proxy.methods), "detail": verify_res.get("detail", "")})
@@ -2187,21 +2517,9 @@ class SiraAgentEngine:
             all_passed = len(passed_seeds) == len(seed_list)
             promo: dict[str, Any] | None = None
             if passed_seeds:
-                promo = self.kb.promote_verified_skill_to_main(
-                    embodiment_id=self._active_embodiment_id(),
-                    evidence_source=self._active_evidence_source(),
-                    mcp_tools_sha256=self._mcp_tools_sha256,
-                    urdf_sha256=self._active_urdf_sha(),
-                    task_id=tid,
-                    task_instruction=self._task_instruction,
-                    policy_source=src,
-                    verify_result={
-                        "passed": True,
-                        "detail": f"Multi-seed {len(passed_seeds)}/{len(seed_list)} PASS | p95={round(percentile(latencies_ms, 95.0)/1000.0, 2)}s",
-                        "metrics": {"passed_seeds": len(passed_seeds), "total_seeds": len(seed_list), "p95_s": round(percentile(latencies_ms, 95.0)/1000.0, 3)},
-                    },
-                    verified_seeds=passed_seeds,
-                    min_verified_seeds=len(seed_list),
+                promo = _diagnostic_only_promotion(
+                    "Multi-seed console verification is diagnostic only; publish EKB `main` through the "
+                    "EvolutionEngine trunk (or HITL correction distillation)."
                 )
             summary = {
                 "task_id": tid,
@@ -2235,39 +2553,23 @@ class SiraAgentEngine:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
-            self._busy = True
-            self._cancel_token = CancellationToken()
-            self._phase = "executing"
-            self._busy_detail = f"Running {len(seeds)}-seed verification gate..."
+            self._begin_stage("executing", f"Running {len(seeds)}-seed verification gate...")
 
-        def _worker() -> None:
-            try:
-                self.verify_multiseed_sync(
-                    seeds=seeds, task_id=str(tid) if tid else None,
-                    expected_source_sha256=body.get("source_sha256"), expected_iter_index=body.get("iter_index"),
-                )
-            except ExecutionAbortedError as exc:
-                with self._state_lock:
-                    self._log("ABORT", f"Multi-seed verification stopped: {exc}")
-                    self._phase = "aborted"
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Multi-seed verification failed: {exc}")
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    self._busy = False
-                    self._busy_detail = ""
-                    self._cancel_token = None
-
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(
+            lambda: self.verify_multiseed_sync(
+                seeds=seeds, task_id=str(tid) if tid else None,
+                expected_source_sha256=body.get("source_sha256"), expected_iter_index=body.get("iter_index"),
+            ),
+            "Multi-seed verification", report_abort=True,
+        )
         return {"status": "started", "seeds": seeds}
 
     def optimize_speed_sync(self) -> dict[str, Any]:
         """Pareto Speed Refinement: streamline a passing policy using Profiler diagnostics and re-verify."""
         with self._exec_lock:
             client, _, info, tools, _ = self._discover_mcp_sync()
-            tool_names = [str(t["name"]) for t in tools]
+            policy_tools = filter_policy_visible_tools(tools)
+            policy_tool_names = [str(t["name"]) for t in policy_tools]
             with self._state_lock:
                 cur_idx = self._active_iter_idx
                 if not (0 <= cur_idx < len(self._iterations)):
@@ -2288,7 +2590,7 @@ class SiraAgentEngine:
                     "Produce a cleaner, faster, smoother `def run_policy(mcp, params):` that maintains 100% accuracy and safety",
                     "(zero limit_refusal, zero duplicate non-idempotent calls) while minimizing total wall-clock time and redundant MCP calls.",
                     "",
-                    format_mcp_tools_for_prompt(tools),
+                    f"{format_mcp_tools_for_prompt(policy_tools)}\n\n{ROBO_STD_API_SUMMARY}",
                     "",
                     f"CURRENT PASSING POLICY (wall={base_wall_s}s, calls={len(base_ex.get('methods') or [])}):",
                     "```python",
@@ -2300,13 +2602,13 @@ class SiraAgentEngine:
                     "OPTIMIZATION GUIDELINES:",
                     _PLAN_EFFECTS,
                     "- Preserve reads that establish prerequisites or confirm action effects; remove only redundant reads.",
-                    "- Where a motion tool accepts `steps`, use smooth minimal steps (e.g. 16-24 for transit, 18-24 for precision grasp/place) without losing accuracy.",
+                    "- Coalesce consecutive compatible waypoint segments where safe without sacrificing terminal accuracy.",
                     "- Keep all safety margins, workspace bounds, and non-idempotent reconciliation intact.",
                     "- Follow all AST sandbox rules (no imports, no leading underscores, no lambda). Return ONLY Python code.",
                 ]
             )
             llm_rec, opt_src = self._invoke_llm_tracked(origin="speed_optimize", prompt=prompt, iter_index=len(self._iterations))
-            ast_res = check_mcp_policy_ast(opt_src, allowed_tools=tool_names, entry_fn="run_policy")
+            ast_res = check_mcp_policy_ast(opt_src, allowed_tools=policy_tool_names, entry_fn="run_policy", tools=policy_tools)
             sub = analyze_policy_subroutines(opt_src, failure_codes=())
             with self._state_lock:
                 idx = len(self._iterations)
@@ -2361,29 +2663,9 @@ class SiraAgentEngine:
         with self._state_lock:
             if self._busy:
                 return {"status": "busy", "detail": self._busy_detail}
-            self._busy = True
-            self._cancel_token = CancellationToken()
-            self._phase = "iterating"
-            self._busy_detail = "Pareto Speed Refinement: optimizing latency & redundant MCP calls..."
+            self._begin_stage("iterating", "Pareto Speed Refinement: optimizing latency & redundant MCP calls...")
 
-        def _worker() -> None:
-            try:
-                self.optimize_speed_sync()
-            except ExecutionAbortedError as exc:
-                with self._state_lock:
-                    self._log("ABORT", f"Speed refinement stopped: {exc}")
-                    self._phase = "aborted"
-            except Exception as exc:  # noqa: BLE001
-                with self._state_lock:
-                    self._log("ERROR", f"Speed refinement failed: {exc}")
-                    self._phase = "idle"
-            finally:
-                with self._state_lock:
-                    self._busy = False
-                    self._busy_detail = ""
-                    self._cancel_token = None
-
-        threading.Thread(target=_worker, daemon=True).start()
+        self._start_stage_worker(self.optimize_speed_sync, "Speed refinement", report_abort=True)
         return {"status": "started", "phase": "speed_optimize"}
 
     def get_kb_snapshot(self) -> dict[str, Any]:
@@ -2561,7 +2843,7 @@ class SiraAgentEngine:
                     pending_llm["elapsed_s"] = round(max(0.0, time.monotonic() - self._pending_llm_started_mono), 1)
             active_mcp_snap: dict[str, Any] | None = None
             if self._active_mcp_run is not None:
-                run_proxy: GovernedMCPProxy = self._active_mcp_run["proxy"]
+                run_proxy: GovernedMcpProxy = self._active_mcp_run["proxy"]
                 active_mcp_snap = {
                     "kind": self._active_mcp_run["kind"],
                     "label": self._active_mcp_run["label"],
@@ -2647,11 +2929,13 @@ class SiraAgentEngine:
             if callable(close):
                 cleanup.callback(close)
             target = (
-                MCPClient(transport="local", local_server=build_driver_mcp_server(verification_driver)),
+                McpClient(transport="local", local_server=build_driver_mcp_server(verification_driver)),
                 "Correction verification workcell",
             )
             client, _, info, tools, _ = self._discover_mcp_sync(target)
             tool_names = [str(t["name"]) for t in tools]
+            # Parent-ref CAS guard: publish only onto the `main` head this distillation started from.
+            hitl_base_main_sha = self.kb.get_main_head_sha() if hasattr(self.kb, "get_main_head_sha") else ""
             emb_id = self._active_embodiment_id()
             ev_src = info.get("evidence_source")
             identities = {emb_id, info.get("embodiment_id"), info.get("driver")}
@@ -2892,18 +3176,18 @@ class SiraAgentEngine:
                 if self.kb.current_branch() == "main":
                     self.kb.begin_session_branch(emb_id, rec.task_id)
                 if rec.disposition in (DISPOSITION_SKILL_DEFECT, DISPOSITION_ROBOT_RECOVERY_DEFECT):
+                    hv = Objective().evaluate(
+                        [{"task_id": t["task_id"], "seed": t["seed"], "ast_compliant": True, "task_passed": bool(t["passed_unaided"])} for t in [*trials, holdout]],
+                        author_origin="hitl_offline_revision", iter_index=int(cand_iter["iter_index"]),
+                    )
                     promo_info = self.kb.promote_verified_skill_to_main(
-                        embodiment_id=emb_id,
-                        evidence_source=ev_src,
-                        mcp_tools_sha256=self._mcp_tools_sha256,
-                        urdf_sha256=self._active_urdf_sha(),
-                        task_id=rec.task_id,
-                        task_instruction=self._task_instruction,
-                        policy_source=source,
-                        verify_result=holdout["verify_result"],
-                        verified_seeds=[*map(int, verify_seeds), holdout["seed"]],
-                        min_verified_seeds=2,
-                        human_interventions=0,
+                        embodiment_id=emb_id, evidence_source=ev_src, mcp_tools_sha256=self._mcp_tools_sha256,
+                        urdf_sha256=self._active_urdf_sha(), task_id=rec.task_id, task_instruction=self._task_instruction,
+                        policy_source=source, verify_result=holdout["verify_result"],
+                        verified_seeds=[*map(int, verify_seeds), holdout["seed"]], min_verified_seeds=2,
+                        human_interventions=0, author_origin="hitl_offline_revision",
+                        charter_satisfied=bool(all_passed_unaided and hv.satisfied), verify_llm_lineage=True,
+                        tools=filter_policy_visible_tools(tools), expected_main_sha=hitl_base_main_sha or None,
                     )
                 summary_payload = {
                     "candidate_iter_index": cand_iter["iter_index"],
@@ -2949,7 +3233,7 @@ class SiraAgentEngine:
 
     def _run_unaided_verification_trial(
         self,
-        client: MCPClient,
+        client: McpClient,
         tools: Sequence[Mapping[str, Any]],
         tool_names: Sequence[str],
         *,
@@ -2966,10 +3250,30 @@ class SiraAgentEngine:
         if ((reply.get("result") or {}).get("isError") or not isinstance(reset, Mapping) or reset.get("status") != "reset"
                 or reset.get("ok") is False or reset.get("task_id") != task_id or reset.get("seed") != seed):
             raise ValueError(f"Verification host did not confirm reset for {task_id}, seed {seed}")
+        # An unaided trial must be indistinguishable from Stage 2: same AST preflight, same privilege-free
+        # params (`instruction` only), and the same governed pass criteria as `GovernedRuntime.execute_episode`.
+        policy_tools = filter_policy_visible_tools(tools)
+        ast_gate = check_mcp_policy_ast(
+            source, allowed_tools=[str(t["name"]) for t in policy_tools], entry_fn="run_policy", tools=policy_tools,
+        )
+        # The instruction must come from THIS episode's host state, never from the session's own task.
+        instruction = str(reset.get("instruction") or "").strip()
+        if not instruction and "get_robot_state" in tool_names:
+            _, rs_reply, _ = client.rpc("tools/call", {"name": "get_robot_state", "arguments": {}})
+            rs_payload = _extract_mcp_payload(rs_reply)
+            if isinstance(rs_payload, Mapping):
+                instruction = str(rs_payload.get("instruction") or "").strip()
+        if not instruction:
+            drv = getattr(getattr(client, "local_server", None), "bound_driver", None)
+            cat_fn = getattr(drv, "low_level_task_catalog", None)
+            if callable(cat_fn):
+                instruction = str(((cat_fn() or {}).get(task_id) or {}).get("instruction") or "").strip()
+        if not instruction:
+            instruction = str(self._task_instruction or "").strip()
         t0 = time.monotonic()
-        proxy = GovernedMCPProxy(
+        proxy = GovernedMcpProxy(
             client,
-            tools,
+            policy_tools,
             journal_path=self._journal_path,
             run_tag=f"hitl-verify-{task_id}-s{seed}-{time.time_ns()}",
             max_calls=800,
@@ -2980,8 +3284,10 @@ class SiraAgentEngine:
             source,
             proxy,
             entry_fn="run_policy",
-            params={"task_id": task_id, "seed": seed},
+            params={"instruction": instruction},
         )
+        if not ast_gate.get("compliant"):
+            runtime_err = f"ast_rejected: {ast_gate.get('violations') or ast_gate.get('issues') or []}"
         wall_s = round(time.monotonic() - t0, 3)
         if expect_clarification:
             asked = isinstance(ret_val, Mapping) and str(ret_val.get("status") or "") in (
@@ -3025,12 +3331,12 @@ class SiraAgentEngine:
                 )
                 ret_val = {"phase1_clarification": ret_val, "phase2_resumed": ret_val2}
                 runtime_err = runtime_err2
-                v2 = _verify_outcome(client, tool_names, task_id)
+                v2 = _verify_outcome(client, tool_names, task_id, tools=tools)
                 placed_id = (v2.get("metrics") or {}).get("placed_id") if isinstance(v2.get("metrics"), Mapping) else None
                 ast_ok = {"compliant": True, "violations": []}
                 attr2 = classify_mcp_execution(ast_check=ast_ok, proxy=proxy, verify_result=v2, runtime_error=runtime_err2)
                 target_matched = str(placed_id) == chosen_cand
-                passed_unaided = bool(v2.get("passed")) and target_matched and (attr2["layer"] == "none")
+                passed_unaided = target_matched and _governed_pass(proxy, v2, attr2)
                 verify_res = {
                     **v2,
                     "passed": passed_unaided,
@@ -3043,10 +3349,10 @@ class SiraAgentEngine:
                 }
                 wall_s = round(time.monotonic() - t0, 3)
         else:
-            verify_res = _verify_outcome(client, tool_names, task_id)
-            ast_ok = {"compliant": True, "violations": []}
+            verify_res = _verify_outcome(client, tool_names, task_id, tools=tools)
+            ast_ok = {"compliant": bool(ast_gate.get("compliant")), "violations": list(ast_gate.get("violations") or ())}
             attr = classify_mcp_execution(ast_check=ast_ok, proxy=proxy, verify_result=verify_res, runtime_error=runtime_err)
-            passed_unaided = bool(verify_res.get("passed")) and (attr["layer"] == "none")
+            passed_unaided = _governed_pass(proxy, verify_res, attr)
 
         return {
             "role": role,
@@ -3078,11 +3384,8 @@ class SiraAgentEngine:
             seeds = [int(s) for s in raw_seeds] if isinstance(raw_seeds, Sequence) and not isinstance(raw_seeds, (str, bytes)) else [0, 1]
             raw_ctrl = body.get("control_tasks")
             ctrls = [str(c) for c in raw_ctrl] if isinstance(raw_ctrl, Sequence) and not isinstance(raw_ctrl, (str, bytes)) else ["pick_and_place_zone"]
-            self._cancel_token = CancellationToken()
-            self._busy = True
             self._compiling_offline = True
-            self._phase = "synthesizing"
-            self._busy_detail = "Compiling HITL correction into 0-LLM skill & verifying unaided across moved layouts..."
+            self._begin_stage("synthesizing", "Compiling HITL correction into 0-LLM skill & verifying unaided across moved layouts...")
 
         def _worker() -> None:
             try:
@@ -3109,4 +3412,232 @@ class SiraAgentEngine:
         threading.Thread(target=_worker, daemon=True).start()
         return {"status": "started", "phase": "synthesizing"}
 
-TraxAgentEngine = SiraAgentEngine
+    @staticmethod
+    def run_online_episode(
+        *,
+        instruction: str,
+        out_dir: Path,
+        observe_turn: Callable[[int, EpisodeBlackboard, Path], TurnObservation],
+        client: McpClient | None = None,
+        server: McpServer | None = None,
+        config: OnlineEpisodeConfig | None = None,
+        blackboard: EpisodeBlackboard | None = None,
+        system_prompt: str = "",
+        prompt_builder: Callable[[TurnPromptContext], str] | None = None,
+        delta_prompt_builder: Callable[[TurnPromptContext], str] | None = None,
+        on_after_turn: Callable[
+            [int, Any, str | None, list[dict[str, Any]], GovernedMcpProxy | None, EpisodeBlackboard],
+            Mapping[str, Any] | None,
+        ]
+        | None = None,
+        done_gate: Callable[[Any, int, int, EpisodeBlackboard, GovernedMcpProxy | None], tuple[bool, str | None]]
+        | None = None,
+        on_finalize: Callable[[McpClient, list[dict[str, Any]], Path, EpisodeBlackboard], Mapping[str, Any] | None]
+        | None = None,
+        extra_params_fn: Callable[[int, EpisodeBlackboard], Mapping[str, Any]] | None = None,
+        llm_fn: Callable[[str, tuple[Path, ...], dict[str, Any]], Mapping[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        """Run a governed closed-loop multi-turn online episode through SIRA's unified MCP runtime."""
+        controller = OnlineEpisodeController(
+            client=client,
+            server=server,
+            config=config,
+            blackboard=blackboard,
+            system_prompt=system_prompt,
+            llm_fn=llm_fn,
+        )
+        return controller.run_episode(
+            instruction=instruction,
+            out_dir=out_dir,
+            observe_turn=observe_turn,
+            prompt_builder=prompt_builder,
+            delta_prompt_builder=delta_prompt_builder,
+            on_after_turn=on_after_turn,
+            done_gate=done_gate,
+            on_finalize=on_finalize,
+            extra_params_fn=extra_params_fn,
+        )
+
+    def evolve_with_primitives(
+        self,
+        *,
+        objective: Objective,
+        world: EmbodiedWorld | None = None,
+        task_instruction: str | None = None,
+        resume_git_rev: str | None = None,
+    ) -> EvolutionOutcome:
+        """Execute Stage-1 CaP evolution via the Six First-Class Domain Primitives and mirror state."""
+        if world is None:
+            mcp_client, _ = self._resolve_mcp_client()
+            world = EmbodiedWorld(mcp_client=mcp_client)
+        runtime = GovernedRuntime(
+            world,
+            journal_path=self._journal_path,
+            recordings_dir=self.traces.recordings_dir,
+            knowledge=self.kb,
+        )
+        router = TriPathRouter()
+        evo = EvolutionEngine(
+            objective=objective,
+            world=world,
+            knowledge=self.kb,
+            runtime=runtime,
+            router=router,
+            traces=self.traces,
+            workspace_dir=self.workspace_dir,
+            model_profile=self._model_profile,
+            llm_fn=self._llm_fn,
+            on_log=self._log,
+            cancel_token=self._cancel_token,
+            on_wire=self._emit_wire,
+        )
+        outcome = evo.evolve(
+            task_instruction=task_instruction,
+            resume_git_rev=resume_git_rev,
+        )
+        with self._state_lock:
+            self._iterations = [
+                {
+                    "iter_index": row["iter_index"],
+                    "label": f"iter_{row['iter_index']} ({row['origin']})",
+                    "origin": row["origin"],
+                    "source": row["source"],
+                    "source_sha256": row["source_sha256"],
+                    "attribution": row["attribution"],
+                    "promotion": row["promotion"],
+                    "git_commit": row["git_commit"],
+                    "execution": {
+                        "task_passed": bool(row["satisfied"]),
+                        "passed_episodes": row["passed_episodes"],
+                        "total_episodes": row["total_episodes"],
+                        "mean_score_100": row["mean_score_100"],
+                        "physical_steps": row["physical_steps"],
+                        "route_path": row["route_path"],
+                    },
+                }
+                for row in outcome.iteration_summaries
+            ]
+            self._active_iter_idx = len(self._iterations) - 1
+            self._phase = outcome.phase
+        return outcome
+
+    @staticmethod
+    def execute_compiled_policy(
+        *,
+        source: str,
+        journal_path: Path | None = None,
+        client: McpClient | None = None,
+        server: McpServer | None = None,
+        params: Mapping[str, Any] | None = None,
+        entry_fn: str = "run_policy",
+        exclude_tools: Sequence[str] = tuple(sorted(HARNESS_ONLY_TOOLS)),
+        run_tag: str = "compiled",
+        max_calls: int = 800,
+        mcp_timeout_s: float = 60.0,
+        workspace_dir: Path | None = None,
+        expected_contract: Any | None = None,
+        expected_tools_sha256: str | None = None,
+        on_wire: Callable[[dict[str, Any]], None] | None = None,
+        episode_runtime: GovernedRuntime | None = None,
+        scored_case: tuple[str, int] | None = None,
+        split_kind: str | None = None,
+    ) -> dict[str, Any] | ExecutionEvidence:
+        """Run a frozen policy with zero generation.
+
+        Scored cases return a complete GovernedRuntime episode receipt. Direct
+        MCP clients receive standalone execution diagnostics without scoring.
+        """
+        from .mcp_protocol import check_mcp_contract_compatibility
+
+        if episode_runtime is not None or scored_case is not None or split_kind is not None:
+            if episode_runtime is None or scored_case is None or not split_kind or expected_contract is None:
+                raise ValueError("Scored execution requires the episode runtime, case, split and frozen world contract")
+            if (client is not None or server is not None or params is not None or journal_path is not None
+                    or workspace_dir is not None or expected_tools_sha256 or set(exclude_tools) != HARNESS_ONLY_TOOLS):
+                raise ValueError("The scored runtime owns its transport, policy parameters, journal and tool contract")
+            task_id, seed = scored_case
+            return episode_runtime.execute_episode(
+                source, task_id=task_id, seed=seed, split_kind=split_kind, author_origin="frozen_ekb_main",
+                entry_fn=entry_fn, expected_contract=expected_contract, require_episode_identity=True,
+                max_calls=max_calls, run_tag=run_tag, on_wire=on_wire,
+            )
+        if journal_path is None:
+            raise ValueError("MCP execution requires a journal_path")
+        if client is None and server is None:
+            raise ValueError("Provide either an McpClient or an McpServer")
+        mcp_client = client if client is not None else McpClient(transport="local", local_server=server, timeout_s=float(mcp_timeout_s))
+        server_info, tool_specs, allowed_tools = discover_mcp_tools(mcp_client, exclude_tools=exclude_tools)
+        t0 = time.monotonic()
+        if expected_contract is not None or expected_tools_sha256:
+            exp_d = expected_contract.to_dict() if hasattr(expected_contract, "to_dict") else (dict(expected_contract) if isinstance(expected_contract, Mapping) else None)
+            c_issues: list[str] = []
+            if isinstance(exp_d, Mapping):
+                live_auth = str(server_info.get("execution_authority") or server_info.get("name") or "")
+                live_urdf = str(server_info.get("urdf_sha256") or "")
+                live_ev = str(server_info.get("evidence_source") or "")
+                for fk, lv in (("execution_authority", live_auth), ("urdf_sha256", live_urdf), ("evidence_source", live_ev)):
+                    ev_exp = str(exp_d.get(fk) or "")
+                    if ev_exp and lv and lv != ev_exp:
+                        c_issues.append(f"{fk}: expected {ev_exp[:16]!r}, live {lv[:16]!r}")
+            compat = check_mcp_contract_compatibility(
+                exp_d if exp_d is not None else expected_contract, tool_specs,
+                expected_sha=str(expected_tools_sha256 or (exp_d.get("mcp_tools_sha256") if isinstance(exp_d, Mapping) else "") or ""),
+                expected_version=(exp_d.get("mcp_contract_version") if isinstance(exp_d, Mapping) else None),
+            )
+            if not compat.get("compatible"):
+                c_issues.extend(str(r) for r in (compat.get("reasons") or ("mcp_contract_incompatible",)))
+            if c_issues:
+                return {
+                    "engine": "SiraAgentEngine.execute_compiled_policy", "server_info": server_info,
+                    "contract_compatible": False, "contract_issues": c_issues,
+                    "ast_compliant": True, "ast_issues": [], "return_value": None,
+                    "runtime_error": f"contract_incompatible: {'; '.join(c_issues)}",
+                    "trace": [], "pending_unknown": False, "limit_refusals": [], "dry_run_refusals": [],
+                    "wall_s": round(time.monotonic() - t0, 4),
+                }
+        ast_gate = check_mcp_policy_ast(source, allowed_tools=allowed_tools, entry_fn=entry_fn, tools=tool_specs)
+        if not ast_gate.get("compliant"):
+            return {
+                "engine": "SiraAgentEngine.execute_compiled_policy", "server_info": server_info,
+                "contract_compatible": True, "contract_issues": [],
+                "ast_compliant": False, "ast_issues": ast_gate.get("issues") or ast_gate.get("violations") or [],
+                "return_value": None, "runtime_error": f"ast_rejected: {ast_gate.get('issues') or ast_gate.get('violations')}",
+                "trace": [], "pending_unknown": False, "limit_refusals": [], "dry_run_refusals": [],
+                "wall_s": round(time.monotonic() - t0, 4),
+            }
+        wire_sink = on_wire
+        if wire_sink is None and workspace_dir is not None:
+            try:
+                wire_sink = AuditTraceStore(Path(workspace_dir)).append_mcp_wire
+            except Exception:
+                wire_sink = None
+        proxy = GovernedMcpProxy(
+            mcp_client, tool_specs, journal_path=Path(journal_path), run_tag=str(run_tag),
+            max_calls=int(max_calls), block_actuation_on_pending_unknown=True,
+            on_wire=wire_sink,
+        )
+        skill_invoker: GovernedSkillInvoker | None = None
+        if workspace_dir is not None and (Path(workspace_dir) / "knowledge").is_dir():
+            kb = ExecutableKnowledgeBase(Path(workspace_dir))
+            emb_id = str(server_info.get("execution_authority") or server_info.get("name") or "")
+            tools_sha = compute_mcp_tools_sha256(tool_specs, exclude_harness_tools=True)
+            mounted = kb.load_active_skills(
+                current_embodiment=emb_id or None, current_tools_sha=tools_sha,
+                current_evidence=str(server_info.get("evidence_source") or "simulator"),
+                current_urdf_sha=str(server_info.get("urdf_sha256") or "") or None,
+                current_tools=tool_specs,
+            )
+            skill_invoker = GovernedSkillInvoker(skills_by_name=mounted, proxy=proxy, allowed_tools=allowed_tools, tools=tool_specs)
+        ret_val, runtime_err = _execute_sandboxed_python(source, proxy, entry_fn=entry_fn, params=dict(params or {}), skill_invoker=skill_invoker)
+        return {
+            "engine": "SiraAgentEngine.execute_compiled_policy", "server_info": server_info,
+            "contract_compatible": True, "contract_issues": [],
+            "ast_compliant": True, "ast_issues": [], "return_value": ret_val, "runtime_error": runtime_err,
+            "trace": list(proxy.trace), "skill_invocations": list(skill_invoker.invocations) if skill_invoker is not None else [],
+            "pending_unknown": bool(getattr(proxy, "pending_unknown", False)),
+            "limit_refusals": list(getattr(proxy, "limit_refusals", ()) or ()),
+            "dry_run_refusals": list(getattr(proxy, "dry_run_refusals", ()) or ()),
+            "output_contract_violations": list(getattr(proxy, "output_contract_violations", ()) or ()),
+            "wall_s": round(time.monotonic() - t0, 4),
+        }
+

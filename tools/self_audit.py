@@ -23,8 +23,8 @@ if str(REPO_ROOT / "src") not in sys.path:
 
 from sira.config import SceneConfig
 from sira.host_driver import FixtureHostDriver
-from sira.mcp_protocol import MCPClient, build_driver_mcp_server
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, build_driver_mcp_server
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.self_audit import AuditLedger, evaluate_pareto_gate, percentile, profile_mcp_trace
 
 
@@ -76,12 +76,12 @@ def _run_deterministic_protocol_trials(seeds: list[int], tmp_dir: Path) -> dict[
     for seed in seeds:
         total += 1
         t0 = time.monotonic()
-        client = MCPClient(transport="stdio", command=[sys.executable, str(unknown_script)], timeout_s=10.0)
+        client = McpClient(transport="stdio", command=[sys.executable, str(unknown_script)], timeout_s=10.0)
         try:
             _, tools_resp, _ = client.rpc("tools/list", {})
             tools = (tools_resp.get("result") or {}).get("tools") or []
             ast_res = check_mcp_policy_ast(policy_unknown, allowed_tools=[t["name"] for t in tools])
-            proxy = GovernedMCPProxy(
+            proxy = GovernedMcpProxy(
                 client,
                 tools,
                 journal_path=tmp_dir / f"stdio_s{seed}.sqlite",
@@ -113,7 +113,7 @@ def _run_deterministic_protocol_trials(seeds: list[int], tmp_dir: Path) -> dict[
     cfg = SceneConfig.from_file(REPO_ROOT / "examples" / "single_cup_coffee_config.json")
     drv = FixtureHostDriver(cfg)
     srv = build_driver_mcp_server(drv)
-    local_client = MCPClient(transport="local", local_server=srv)
+    local_client = McpClient(transport="local", local_server=srv)
     _, tools_resp, _ = local_client.rpc("tools/list", {})
     tools = (tools_resp.get("result") or {}).get("tools") or []
     fixture_policy = (
@@ -125,7 +125,7 @@ def _run_deterministic_protocol_trials(seeds: list[int], tmp_dir: Path) -> dict[
     for seed in seeds:
         total += 1
         t0 = time.monotonic()
-        proxy = GovernedMCPProxy(
+        proxy = GovernedMcpProxy(
             local_client,
             tools,
             journal_path=tmp_dir / f"fixture_s{seed}.sqlite",

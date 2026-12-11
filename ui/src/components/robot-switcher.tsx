@@ -75,7 +75,7 @@ export function RobotSwitcher({ host, revision, busy, pending, command }: {
               })}
             </div>
             {(busy || host?.run_state?.running) && <p className="p-2 text-xs text-muted-foreground">Switching is available when the run finishes.</p>}
-            {catalog.data.custom_hosts_enabled && <Link className="block px-2.5 py-2 text-xs underline" to="/benchmarks?view=hosts#custom-host"
+            {catalog.data.custom_hosts_enabled && <Link className="block px-2.5 py-2 text-xs underline" to="/settings/hosts#custom-host"
               onClick={() => { setOpen(false); setOpenMobile(false) }}>Connect another robot</Link>}
           </>}
       </Popover.Content>

@@ -1,0 +1,65 @@
+{
+  "historical_simulator_call": {
+    "one_based_decision": 8,
+    "sampled_thought_event_seconds": [
+      37.1,
+      69.1,
+      119.3,
+      157.7,
+      214.8,
+      251.0,
+      286.8,
+      345.0,
+      378.9,
+      413.3,
+      446.5,
+      481.6,
+      514.9,
+      547.1,
+      622.7,
+      762.4,
+      818.4,
+      868.2
+    ],
+    "log_sampling": "Original worker printed thought events at most once every 30s. Events contain no token counts.",
+    "total_deadline_seconds": 900,
+    "outcome": "fixed deadline terminated worker; no action returned"
+  },
+  "independent_recorded_observation_replay": {
+    "source": "recorded_data",
+    "turn": 7,
+    "model": "gemini-4-carbon-high",
+    "idle_seconds": 300,
+    "history_length": 7,
+    "camera_grid_sha256": "d77f6d8c0e1cbc7026c3493c644f65910b5dc1132e67337f808a07ae525243bf",
+    "prompt_sha256": "95e068ee5f26eb279bd3200af5b61f3d91a13345c0bdc195e58aa21f4035c659",
+    "simulator_dispatches": 0,
+    "action": {
+      "delta_rad": [
+        0.1,
+        -0.3,
+        0.08,
+        -0.3,
+        0.0,
+        -0.3
+      ],
+      "opening": 0,
+      "intent": "Lift grasped cup off table while keeping handle upright and rotating wrist toward upper-right rack peg"
+    },
+    "usage": {
+      "inputTokens": 4547,
+      "outputTokens": 45674,
+      "cachedReadTokens": 9147,
+      "cachedWriteTokens": 0,
+      "thoughtTokens": 45605,
+      "totalTokens": 59368
+    },
+    "elapsed_seconds": 609.802,
+    "final_progress": {
+      "kind": "agent_message_chunk",
+      "chunks": 55,
+      "characters": 20830,
+      "elapsed_seconds": 609.478
+    }
+  }
+}

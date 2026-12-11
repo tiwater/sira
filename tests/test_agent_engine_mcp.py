@@ -10,7 +10,7 @@ import pytest
 
 from sira.agent_engine import SiraAgentEngine
 from sira.config import SceneConfig
-from sira.mcp_protocol import MCPClient
+from sira.mcp_protocol import McpClient
 from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
@@ -122,11 +122,18 @@ def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -
         with tempfile.TemporaryDirectory(prefix="trax-agent-mcp-") as tmp:
             eng = SiraAgentEngine(
                 Path(tmp),
-                lambda: (MCPClient(transport="http", url=mcp_url, timeout_s=15.0), mcp_url),
+                lambda: (McpClient(transport="http", url=mcp_url, timeout_s=15.0), mcp_url),
                 llm_fn=mock_llm,
             )
             res = eng.start_closed_loop_async(
-                {"task_id": "place_and_activate_station", "explore_rounds": 2, "max_iters": 3, "fresh": True}
+                {
+                    "task_id": "place_and_activate_station",
+                    "explore_rounds": 2,
+                    "max_iters": 3,
+                    "fresh": True,
+                    # Legacy interactive loop is opt-in; the default entry is the EvolutionEngine trunk.
+                    "entry": "legacy",
+                }
             )
             assert res["status"] == "started"
             st = _wait_idle(eng)
@@ -162,12 +169,41 @@ def test_unified_mcp_agent_explore_compile_governed_exec_and_repair_on_so101() -
             assert (Path(tmp) / "traces" / "llm_calls.jsonl").is_file()
             assert (Path(tmp) / "traces" / "mcp_wire.jsonl").is_file()
             kb_snap = eng.get_kb_snapshot()
-            assert kb_snap["branch"] == "main"
-            assert len(kb_snap["skills"]) == 1
-            assert kb_snap["skills"][0]["status"] == "active"
-            assert len(kb_snap["tags"]) >= 1
+            # Legacy loop stages on the EKB session branch; publishing `main` is reserved for the trunk.
+            assert kb_snap["branch"].startswith("session/")
+            assert it1["promotion"]["promoted"] is False
+            assert it1["promotion"]["stage"] == "diagnostic_only"
             assert st["phase"] == "verified"
     finally:
         server.shutdown()
         server.server_close()
         driver.close()
+
+
+def test_async_stage_rejects_overlap_and_reopens_after_abort_or_replay_error(tmp_path, monkeypatch):
+    eng = SiraAgentEngine(tmp_path, lambda: pytest.fail("unexpected MCP discovery"))
+    entered, release = threading.Event(), threading.Event()
+
+    def wait_for_abort(**_):
+        entered.set()
+        assert release.wait(5)
+
+    monkeypatch.setattr(eng, "_execute_sync", wait_for_abort)
+    try:
+        assert eng.start_execute_async({})["status"] == "started"
+        assert entered.wait(5)
+        assert eng.start_synthesize_async({})["status"] == "busy"
+        assert eng.abort("test cancellation")["was_busy"]
+    finally:
+        release.set()
+    assert _wait_idle(eng)["phase"] == "aborted"
+    assert eng._cancel_token is None
+
+    def fail_replay(**_):
+        raise ValueError("test replay failure")
+
+    monkeypatch.setattr(eng, "run_skill_sync", fail_replay)
+    assert eng.start_run_skill_async({"skill_py_path": "fixture"})["status"] == "started"
+    assert _wait_idle(eng)["phase"] == "idle"
+    assert eng._last_skill_replay_error == {"skill_py_path": "fixture", "detail": "test replay failure"}
+    assert eng._cancel_token is None

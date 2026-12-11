@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.freeze_recovered_replay import freeze
+from benchmarks.robodojo.freeze_recovered_replay import freeze
 
 
 def test_compile_requires_a_contiguous_native_recovery(tmp_path):
@@ -49,8 +49,8 @@ def test_compile_requires_a_contiguous_native_recovery(tmp_path):
 @pytest.mark.parametrize("stationary_ticks", [0, 3])
 def test_registered_prefix_rejects_changed_executed_commands(tmp_path, monkeypatch, stationary_ticks):
     import hashlib
-    from benchmarks.robodojo_trax import full_skill_report
-    from benchmarks.robodojo_trax.freeze_recovered_replay import freeze_registered_prefix
+    from benchmarks.robodojo import full_skill_report
+    from benchmarks.robodojo.freeze_recovered_replay import freeze_registered_prefix
 
     episode = "registered"
     replay = tmp_path / "replay"
@@ -85,7 +85,7 @@ def test_registered_prefix_rejects_changed_executed_commands(tmp_path, monkeypat
 
 def test_dense_probe_requires_receipts_and_exact_execution(tmp_path):
     import hashlib
-    from benchmarks.robodojo_trax.freeze_recovered_replay import freeze_dense_probe
+    from benchmarks.robodojo.freeze_recovered_replay import freeze_dense_probe
 
     native = tmp_path / "simulator"
     replay = tmp_path / "replay"
@@ -123,8 +123,8 @@ def test_dense_probe_requires_receipts_and_exact_execution(tmp_path):
 
 def test_freeze_selected_replay_binds_acknowledged_targets_to_original_indices(tmp_path, monkeypatch):
     import hashlib
-    from benchmarks.robodojo_trax import full_skill_report
-    from benchmarks.robodojo_trax.freeze_recovered_replay import freeze_selected_replay
+    from benchmarks.robodojo import full_skill_report
+    from benchmarks.robodojo.freeze_recovered_replay import freeze_selected_replay
 
     controller, native = tmp_path / "replay", tmp_path / "simulator"
     controller.mkdir()
@@ -151,7 +151,7 @@ def test_freeze_selected_replay_binds_acknowledged_targets_to_original_indices(t
     with np.load(out) as data:
         np.testing.assert_array_equal(data["actions"], actions[[0, 2]])
         np.testing.assert_array_equal(data["selected_source_frames"], [0, 2])
-    from benchmarks.robodojo_trax.freeze_recovered_replay import validated_selected_replay
+    from benchmarks.robodojo.freeze_recovered_replay import validated_selected_replay
     partial = validated_selected_replay(tmp_path, parent, through_tick=1)
     np.testing.assert_array_equal(partial["actions"], actions[[0]])
     assert partial["trace_sha256"] != validated_selected_replay(tmp_path, parent)["trace_sha256"]

@@ -8,9 +8,9 @@ from typing import Any
 
 from sira.agent_engine import SiraAgentEngine
 from sira.attribution import classify_mcp_execution
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec, format_mcp_tools_for_prompt
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec, format_mcp_tools_for_prompt
 from sira.probing import analyze_policy_subroutines
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.self_audit import (
     build_causal_episode_digest,
     evaluate_behavioral_acceptance,
@@ -18,13 +18,13 @@ from sira.self_audit import (
 )
 
 
-def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
-    srv = MCPServer(
+def _build_fixture_mcp_server(state: dict[str, Any]) -> McpServer:
+    srv = McpServer(
         name="fixture-bimanual",
         embodiment_meta={"execution_authority": "fixture_dual_arm", "evidence_source": "fixture"},
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="reset_task",
             description="Reset episode to seed.",
             input_schema={
@@ -44,7 +44,7 @@ def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
         or {"status": "reset", "task_id": str(args.get("task_id", "pack")), "seed": state["seed"]},
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="get_robot_state",
             description="Read robot state and remaining horizon.",
             input_schema={"type": "object", "properties": {}, "additionalProperties": False},
@@ -72,7 +72,7 @@ def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
         },
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="plan_slots",
             description="Return candidate receptacle slots.",
             input_schema={
@@ -105,7 +105,7 @@ def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
         lambda args: {"status": "ok", "slots": [{"xy_m": [0.1, -0.2], "collision_free": True}]},
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="actuate_cycle",
             description="Execute one pick-and-place cycle.",
             input_schema={
@@ -140,7 +140,7 @@ def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="go_home",
             description="Return robot to safe home rest pose.",
             input_schema={"type": "object", "properties": {}, "additionalProperties": False},
@@ -173,7 +173,7 @@ def _build_fixture_mcp_server(state: dict[str, Any]) -> MCPServer:
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="verify_task",
             description="Independent task verifier.",
             input_schema={"type": "object", "properties": {"task_id": {"type": "string"}}},
@@ -254,7 +254,7 @@ def test_runtime_schema_key_miss_and_granular_behavioral_attributions(tmp_path: 
         "verdict": {"passed": False, "detail": "0/3 packed", "metrics": {"native_score_100": 0.0, "stationary_ticks": 50}},
     }
     srv = _build_fixture_mcp_server(state)
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = srv.list_tools_dicts()
     names = [t["name"] for t in tools]
 
@@ -270,7 +270,7 @@ def run_policy(mcp, params):
 """
     ast_ok = check_mcp_policy_ast(dyn_bad_src, allowed_tools=names, tools=tools)
     assert ast_ok["compliant"] is True
-    proxy1 = GovernedMCPProxy(client, tools, journal_path=tmp_path / "j1.sqlite", run_tag="t1")
+    proxy1 = GovernedMcpProxy(client, tools, journal_path=tmp_path / "j1.sqlite", run_tag="t1")
     ret1, err1 = execute_sandboxed_python(dyn_bad_src, proxy1, entry_fn="run_policy", params={})
     assert err1 is None
     assert len(proxy1.schema_key_misses) == 1
@@ -294,7 +294,7 @@ def run_policy(mcp, params):
         mcp.actuate_cycle(xy_m=[0.1, -0.2], steps=200)
     return {"status": "completed"}
 """
-    proxy2 = GovernedMCPProxy(client, tools, journal_path=tmp_path / "j2.sqlite", run_tag="t2")
+    proxy2 = GovernedMcpProxy(client, tools, journal_path=tmp_path / "j2.sqlite", run_tag="t2")
     ret2, err2 = execute_sandboxed_python(overrun_src, proxy2, entry_fn="run_policy", params={})
     ver_unsettled = {
         "passed": False,
@@ -323,7 +323,7 @@ def run_policy(mcp, params):
     mcp.go_home()
     return {"status": "budget_stop"}
 """
-    proxy3 = GovernedMCPProxy(client, tools, journal_path=tmp_path / "j3.sqlite", run_tag="t3")
+    proxy3 = GovernedMcpProxy(client, tools, journal_path=tmp_path / "j3.sqlite", run_tag="t3")
     ret3, err3 = execute_sandboxed_python(early_src, proxy3, entry_fn="run_policy", params={})
     ver_partial = {
         "passed": False,
@@ -349,7 +349,7 @@ def run_policy(mcp, params):
     mcp.go_home()
     return {"status": "completed", "packed": 2}
 """
-    proxy4 = GovernedMCPProxy(client, tools, journal_path=tmp_path / "j4.sqlite", run_tag="t4")
+    proxy4 = GovernedMcpProxy(client, tools, journal_path=tmp_path / "j4.sqlite", run_tag="t4")
     ret4, err4 = execute_sandboxed_python(open_loop_src, proxy4, entry_fn="run_policy", params={})
     attr4 = classify_mcp_execution(
         ast_check={"compliant": True, "violations": []},
@@ -426,7 +426,7 @@ def run_policy(mcp, params):
 
     engine = SiraAgentEngine(
         tmp_path / "ws",
-        lambda: (MCPClient(transport="local", local_server=srv), "local-fixture"),
+        lambda: (McpClient(transport="local", local_server=srv), "local-fixture"),
         llm_fn=fake_llm,
     )
     findings = engine._run_explore_sync(rounds=2, task_id="pack", seed=11, seeds=[11, 12, 13])

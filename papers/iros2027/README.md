@@ -42,4 +42,4 @@ Because `src/sira/` and `lerobot_so101_driver.py` use 100% pure Python stdlib, n
    PYTHONPATH=src python -m benchmarks.so101_physical_bench \
      --mode hitl-distill-suite --rescue-mode leader-teleop --trials 20 --record-video
    ```
-3. Copy the generated `experiments/so101-physical-hil/*.json` (`"evidence_source": "physical_robot"`) and `.mp4` videos back to this repo and run `make paper-iros`.
+3. Copy the generated `benchmarks/receipts/so101-physical-hil/*.json` (`"evidence_source": "physical_robot"`) and `.mp4` videos back to this repo and run `make paper-iros`.

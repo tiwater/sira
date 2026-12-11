@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 578" width="1180" height="578" role="img" aria-label="SIRA Four-Leaderboard Objective Progress Radar">
+<defs>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1180" height="578" rx="12" fill="#FFFFFF"/>
+<text x="24" y="30" class="sans" font-size="14" font-weight="700" fill="#0F172A">Objective Multi-Leaderboard Progress</text>
+<text x="24" y="47" class="sans" font-size="11" fill="#64748B">Local Simulator Evidence (0 Task Skills · 0 Privileged State) · as of 2026-12-07</text>
+<circle cx="290.0" cy="282.0" r="29.2" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+<circle cx="290.0" cy="282.0" r="58.4" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+<circle cx="290.0" cy="282.0" r="87.6" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+<circle cx="290.0" cy="282.0" r="116.8" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+<circle cx="290.0" cy="282.0" r="146.0" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="290.0" y1="282.0" x2="290.0" y2="136.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="375.8" y2="163.9" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="428.9" y2="236.9" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="428.9" y2="327.1" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="375.8" y2="400.1" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="290.0" y2="428.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="204.2" y2="400.1" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="151.1" y2="327.1" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="151.1" y2="236.9" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="290.0" y1="282.0" x2="204.2" y2="163.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="284.0" y="312.8" class="sans" font-size="9.5" fill="#94A3B8">20</text>
+<text x="275.0" y="340.5" class="sans" font-size="9.5" fill="#94A3B8">40</text>
+<text x="265.9" y="368.3" class="sans" font-size="9.5" fill="#94A3B8">60</text>
+<text x="256.9" y="396.1" class="sans" font-size="9.5" fill="#94A3B8">80</text>
+<polygon points="290.0,227.8 354.4,193.4 376.8,253.8 372.5,308.8 313.5,314.4 290.0,322.0 233.7,359.5 219.7,304.8 208.4,255.5 266.3,249.4" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="290.0,194.0 361.5,183.6 382.8,251.9 377.2,310.3 342.1,353.7 290.0,343.8 211.8,389.6 172.0,320.3 205.3,254.5 250.6,227.8" fill="#334155" fill-opacity="0.045" stroke="#334155" stroke-width="2.0" stroke-dasharray="6 3"/>
+<polygon points="290.0,282.0 315.1,247.5 290.0,282.0 290.0,282.0 290.0,282.0 290.0,282.0 290.0,282.0 290.0,282.0 290.0,282.0 290.0,282.0" fill="#00758B" fill-opacity="0.14" stroke="#00758B" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="290.0,223.8 294.0,227.8 290.0,231.8 286.0,227.8" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="286.4" y="190.4" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="290.0" y="91.0" text-anchor="middle" class="sans"><tspan x="290.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">LADDER</tspan><tspan x="290.0" dy="13.5" font-size="10.2" fill="#475569">SimplerEnv Full</tspan><tspan x="290.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 60.3</tspan></text>
+<polygon points="354.4,189.4 358.4,193.4 354.4,197.4 350.4,193.4" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="357.9" y="180.0" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="315.1" cy="247.5" r="5.6" fill="#00758B" stroke="#FFFFFF" stroke-width="2.0"/>
+<text x="386.4" y="132.3" text-anchor="start" class="sans"><tspan x="386.4" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">LADDER</tspan><tspan x="386.4" dy="13.5" font-size="10.2" fill="#475569">SimplerEnv Lite</tspan><tspan x="386.4" dy="14.5" font-size="11.2" font-weight="700" fill="#00758B">29.2</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 83.3</tspan></text>
+<polygon points="376.8,249.8 380.8,253.8 376.8,257.8 372.8,253.8" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="379.2" y="248.3" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="446.0" y="222.3" text-anchor="start" class="sans"><tspan x="446.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">LADDER</tspan><tspan x="446.0" dy="13.5" font-size="10.2" fill="#475569">RobotArena Full</tspan><tspan x="446.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 66.8</tspan></text>
+<polygon points="372.5,304.8 376.5,308.8 372.5,312.8 368.5,308.8" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="373.6" y="306.7" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="446.0" y="323.7" text-anchor="start" class="sans"><tspan x="446.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">LADDER</tspan><tspan x="446.0" dy="13.5" font-size="10.2" fill="#475569">RoboLab Lite (32 eps)</tspan><tspan x="446.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 62.8</tspan></text>
+<polygon points="313.5,310.4 317.5,314.4 313.5,318.4 309.5,314.4" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="338.5" y="350.1" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="386.4" y="421.7" text-anchor="start" class="sans"><tspan x="386.4" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboColiseum</tspan><tspan x="386.4" dy="13.5" font-size="10.2" fill="#475569">FineManip (PBW×100)</tspan><tspan x="386.4" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 60.7</tspan></text>
+<polygon points="290.0,318.0 294.0,322.0 290.0,326.0 286.0,322.0" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="286.4" y="340.2" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="290.0" y="459.0" text-anchor="middle" class="sans"><tspan x="290.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboColiseum</tspan><tspan x="290.0" dy="13.5" font-size="10.2" fill="#475569">CrSemb/WBC/Dex</tspan><tspan x="290.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 42.3</tspan></text>
+<polygon points="233.7,355.5 237.7,359.5 233.7,363.5 229.7,359.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="208.2" y="386.0" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="193.6" y="421.7" text-anchor="end" class="sans"><tspan x="193.6" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboCasa365</tspan><tspan x="193.6" dy="13.5" font-size="10.2" fill="#475569">Atomic-Seen</tspan><tspan x="193.6" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 91.1</tspan></text>
+<polygon points="219.7,300.8 223.7,304.8 219.7,308.8 215.7,304.8" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="168.4" y="316.7" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="134.0" y="323.7" text-anchor="end" class="sans"><tspan x="134.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboCasa365</tspan><tspan x="134.0" dy="13.5" font-size="10.2" fill="#475569">Composite-Seen</tspan><tspan x="134.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 85.0</tspan></text>
+<polygon points="208.4,251.5 212.4,255.5 208.4,259.5 204.4,255.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="201.7" y="250.9" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="134.0" y="222.3" text-anchor="end" class="sans"><tspan x="134.0" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboCasa365</tspan><tspan x="134.0" dy="13.5" font-size="10.2" fill="#475569">Composite-Unseen</tspan><tspan x="134.0" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 61.0</tspan></text>
+<polygon points="266.3,245.4 270.3,249.4 266.3,253.4 262.3,249.4" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="247.0" y="224.2" width="7.2" height="7.2" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="290.0" cy="282.0" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+<text x="193.6" y="132.3" text-anchor="end" class="sans"><tspan x="193.6" dy="0" font-size="11.2" font-weight="700" fill="#0F172A">RoboDojo</tspan><tspan x="193.6" dy="13.5" font-size="10.2" fill="#475569">Separate (w/o Open)</tspan><tspan x="193.6" dy="14.5" font-size="11.2" font-weight="700" fill="#94A3B8">0.0</tspan><tspan dx="3" font-size="10.6" fill="#64748B">/ 45.9</tspan></text>
+<line x1="22" y1="544.0" x2="42" y2="544.0" stroke="#00758B" stroke-width="2.6"/><circle cx="32" cy="544.0" r="4.5" fill="#00758B" stroke="#FFFFFF" stroke-width="1.5"/><text x="48" y="547.5" class="sans" font-size="10.5" font-weight="600" fill="#0F172A">SIRA (full frozen)</text><circle cx="158" cy="544.0" r="4.4" fill="#FFFFFF" stroke="#00758B" stroke-width="2.2"/><text x="168" y="547.5" class="sans" font-size="10.5" fill="#475569">SIRA (* partial/diag)</text><line x1="286" y1="544.0" x2="306" y2="544.0" stroke="#334155" stroke-width="2.0" stroke-dasharray="5 3"/><rect x="292.8" y="540.8" width="6.4" height="6.4" rx="1" fill="#334155" stroke="#FFFFFF" stroke-width="1"/><text x="312" y="547.5" class="sans" font-size="10.5" fill="#475569">Official #1</text><line x1="382" y1="544.0" x2="402" y2="544.0" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="392,540.5 395.5,544.0 392,547.5 388.5,544.0" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1"/><text x="408" y="547.5" class="sans" font-size="10.5" fill="#64748B">Secondary ref</text><circle cx="496" cy="544.0" r="4.2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="2 2"/><text x="506" y="547.5" class="sans" font-size="10.5" fill="#64748B">Bring-up</text>
+<rect x="594.0" y="18.0" width="564.0" height="192.0" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.3"/>
+<text x="610.0" y="43.0" class="sans" font-size="14" font-weight="700" fill="#0F172A">SIRA 3-Plane Shared Core</text>
+<text x="1142.0" y="43.0" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#00758B">sira v0.4.0 · EvidenceScene v4.12.0</text>
+<rect x="610.0" y="56.0" width="8" height="16" rx="2.5" fill="#334155"/><text x="623.0" y="68.5" class="sans" font-size="11.2" font-weight="700" fill="#0F172A">Plane 1 · Thin Robot Driver</text>
+<rect x="610.0" y="80.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="616.0" y="92.2" class="mono" font-size="9.4" fill="#0F172A">5-Method RobotDriver (&lt;=800 LOC)</text>
+<rect x="610.0" y="100.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="616.0" y="112.2" class="mono" font-size="9.4" fill="#0F172A">URDF FK/IK + limit_refusal</text>
+<rect x="610.0" y="120.0" width="140.0" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="616.0" y="132.2" class="mono" font-size="9.4" fill="#0F172A">Calibrated Raw RGB-D</text>
+<rect x="610.0" y="140.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="616.0" y="152.2" class="mono" font-size="9.4" fill="#0F172A">0 Macros · 0 MCP · 0 Prompts</text>
+<rect x="610.0" y="160.0" width="127.4" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="616.0" y="172.2" class="mono" font-size="9.4" fill="#0F172A">0 Privileged State</text>
+<line x1="785.7" y1="56.0" x2="785.7" y2="198.0" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="790.7" y="56.0" width="8" height="16" rx="2.5" fill="#00758B"/><text x="803.7" y="68.5" class="sans" font-size="11.2" font-weight="700" fill="#0F172A">Plane 2 · EvidenceScene 4.12.0</text>
+<rect x="790.7" y="80.0" width="146.3" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="796.7" y="92.2" class="mono" font-size="9.4" fill="#0F172A">VolumetricEntityGraph</text>
+<rect x="790.7" y="100.0" width="152.6" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="796.7" y="112.2" class="mono" font-size="9.4" fill="#0F172A">SAM3 Concept Segmenter</text>
+<rect x="790.7" y="120.0" width="158.9" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="796.7" y="132.2" class="mono" font-size="9.4" fill="#0F172A">6-DoF Grasp Affordances</text>
+<rect x="790.7" y="140.0" width="158.9" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="796.7" y="152.2" class="mono" font-size="9.4" fill="#0F172A">2D Minkowski Drop Slots</text>
+<rect x="790.7" y="160.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="796.7" y="172.2" class="mono" font-size="9.4" fill="#0F172A">Swept Clearance + Articulation</text>
+<line x1="966.3" y1="56.0" x2="966.3" y2="198.0" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="971.3" y="56.0" width="8" height="16" rx="2.5" fill="#0F766E"/><text x="984.3" y="68.5" class="sans" font-size="11.2" font-weight="700" fill="#0F172A">Planes 3-4 · SIRA CaP Core</text>
+<rect x="971.3" y="80.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="977.3" y="92.2" class="mono" font-size="9.4" fill="#0F172A">SiraCanonicalMCPHost (17 tools)</text>
+<rect x="971.3" y="100.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="977.3" y="112.2" class="mono" font-size="9.4" fill="#0F172A">AST Sandbox + Pure robo Stdlib</text>
+<rect x="971.3" y="120.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="977.3" y="132.2" class="mono" font-size="9.4" fill="#0F172A">SQLite WAL + 4-Layer Attribution</text>
+<rect x="971.3" y="140.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="977.3" y="152.2" class="mono" font-size="9.4" fill="#0F172A">Git EKB (policy/v0.1.x + Gate 2)</text>
+<rect x="971.3" y="160.0" width="166.7" height="17.5" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/><text x="977.3" y="172.2" class="mono" font-size="9.4" fill="#0F172A">Frozen skills.invoke + 0-LLM Eval</text>
+<rect x="594.0" y="222.0" width="564.0" height="166.0" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.3"/>
+<text x="610.0" y="246.0" class="sans" font-size="14" font-weight="700" fill="#0F172A">Four-Leaderboard Live Tracker</text>
+<text x="1142.0" y="246.0" text-anchor="end" class="sans" font-size="10.8" fill="#64748B">official_submission=false · 0 per-task skills</text>
+<rect x="610.0" y="258.0" width="260.0" height="56.0" rx="8" fill="#ECFEFF" stroke="#E2E8F0" stroke-width="1"/><text x="621.0" y="275.5" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">LADDER (P0)</text><rect x="778.0" y="264.5" width="82" height="15.5" rx="7.5" fill="#FFFFFF" stroke="#00758B" stroke-width="0.9"/><text x="819.0" y="275.2" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#00758B">Full SE +24.0pp</text><text x="621.0" y="293.5" class="sans" font-size="12.2" font-weight="700" fill="#00758B">SE 84.3% · Lite 91.7%</text><text x="621.0" y="307.5" class="sans" font-size="9.8" fill="#64748B">RA 293/376 · RL 6/6 smoke -&gt; Lite 32</text>
+<rect x="882.0" y="258.0" width="260.0" height="56.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="893.0" y="275.5" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">RoboColiseum</text><rect x="1050.0" y="264.5" width="82" height="15.5" rx="7.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/><text x="1091.0" y="275.2" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#334155">v3.4.1 Queued</text><text x="893.0" y="293.5" class="sans" font-size="12.2" font-weight="700" fill="#334155">FineManip 37.0*</text><text x="893.0" y="307.5" class="sans" font-size="9.8" fill="#64748B">3 E2E=1.0 · v3.4.1 + ES 4.0 ready</text>
+<rect x="610.0" y="324.0" width="260.0" height="56.0" rx="8" fill="#ECFEFF" stroke="#E2E8F0" stroke-width="1"/><text x="621.0" y="341.5" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">RoboCasa365</text><rect x="778.0" y="330.5" width="82" height="15.5" rx="7.5" fill="#FFFFFF" stroke="#00758B" stroke-width="0.9"/><text x="819.0" y="341.2" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#00758B">v3.1 4/6 Jump</text><text x="621.0" y="359.5" class="sans" font-size="12.2" font-weight="700" fill="#00758B">Paired 4/6 · Atomic 44.4*</text><text x="621.0" y="373.5" class="sans" font-size="9.8" fill="#64748B">v3.1 +50pp jump · v3.2 -&gt; ES 4.0</text>
+<rect x="882.0" y="324.0" width="260.0" height="56.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="893.0" y="341.5" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">RoboDojo</text><rect x="1050.0" y="330.5" width="82" height="15.5" rx="7.5" fill="#FFFFFF" stroke="#475569" stroke-width="0.9"/><text x="1091.0" y="341.2" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#475569">v1.4 Testing</text><text x="893.0" y="359.5" class="sans" font-size="12.2" font-weight="700" fill="#475569">Sep 11.7* (ep 19.3)</text><text x="893.0" y="373.5" class="sans" font-size="9.8" fill="#64748B">v1.4 6-case Colab · v1.5 -&gt; ES 4.0</text>
+<rect x="594.0" y="400.0" width="564.0" height="160.0" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.3"/>
+<text x="610.0" y="424.0" class="sans" font-size="14" font-weight="700" fill="#0F172A">Verified Full-Suite Milestone · LADDER SE-Long</text>
+<text x="1142.0" y="424.0" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#00758B">1,296 eps · 0 Online LLM</text>
+<text x="860.0" y="455.5" text-anchor="end" class="sans" font-size="10.8" fill="#0F172A">LADDER SE-Full · Official #1 Target (GPT-6 Astra)</text><rect x="870.0" y="443.0" width="132.7" height="17" rx="4" fill="#CBD5E1"/><text x="1010.7" y="455.5" class="sans" font-size="11.2" font-weight="600" fill="#475569">60.3%</text>
+<text x="860.0" y="483.5" text-anchor="end" class="sans" font-size="10.8" fill="#0F172A">LADDER SE-Lite · Official #1 Target (Gemini 4 Carbon)</text><rect x="870.0" y="471.0" width="183.3" height="17" rx="4" fill="#CBD5E1"/><text x="1061.3" y="483.5" class="sans" font-size="11.2" font-weight="600" fill="#475569">83.3%</text>
+<text x="860.0" y="511.5" text-anchor="end" class="sans" font-size="10.8" fill="#0F172A">SIRA v0.1 · Clean Two-Phase CaP (0 Online LLM — Pending)</text><rect x="870.0" y="499.0" width="6.0" height="17" rx="4" fill="#00758B"/><text x="884.0" y="511.5" class="sans" font-size="11.2" font-weight="700" fill="#00758B">0.0%</text>
+</svg>

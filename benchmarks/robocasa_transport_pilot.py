@@ -12,9 +12,9 @@ from PIL import Image
 
 from benchmarks.libero_joint_grounding import POLICY
 from benchmarks.robocasa_rgbd_pilot import KitchenHost
-from sira.mcp_protocol import MCPClient, MCPToolSpec
+from sira.mcp_protocol import McpClient, McpToolSpec
 from sira.sandbox import (
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -62,7 +62,7 @@ class KitchenTransport(KitchenHost):
             "required": ["completed"],
         }
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 "targets",
                 "Ground the visible targets",
                 schema,
@@ -147,8 +147,8 @@ def main():
                         POLICY, allowed_tools=[s["name"] for s in specs]
                     )["compliant"]:
                         raise ValueError("Policy rejected")
-                    proxy = GovernedMCPProxy(
-                        MCPClient(transport="local", local_server=server),
+                    proxy = GovernedMcpProxy(
+                        McpClient(transport="local", local_server=server),
                         specs,
                         journal_path=args.out / "intents.sqlite3",
                         run_tag=uuid.uuid4().hex,

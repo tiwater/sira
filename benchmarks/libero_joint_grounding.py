@@ -12,9 +12,9 @@ from PIL import Image
 
 from benchmarks.libero_rgbd_pilot import LiberoHost
 from sira.backends import invoke_backend
-from sira.mcp_protocol import MCPClient, MCPToolSpec
+from sira.mcp_protocol import McpClient, McpToolSpec
 from sira.sandbox import (
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -347,7 +347,7 @@ class JointHost(LiberoHost):
             "required": ["completed"],
         }
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 "targets",
                 "Jointly ground the requested visible objects and common destination",
                 schema,
@@ -357,7 +357,7 @@ class JointHost(LiberoHost):
             lambda args: self.targets(args["completed"]),
         )
         if self.postcheck:
-            spec = MCPToolSpec(
+            spec = McpToolSpec(
                 "verify",
                 "Compare the observed object before and after release",
                 {
@@ -483,7 +483,7 @@ class IdentityGroundedHost(JointHost):
     def server(self):
         server = super().server()
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 "release_and_observe",
                 "Open once, measure the jaws and observe motion in the fixed camera during a bounded hold",
                 {
@@ -791,8 +791,8 @@ def main(argv=None, *, bound_owner=IdentityGroundedHost, observe_end=None):
                     policy, allowed_tools=[s["name"] for s in specs]
                 )["compliant"]:
                     raise ValueError("Policy preflight failed")
-                proxy = GovernedMCPProxy(
-                    MCPClient(transport="local", local_server=server),
+                proxy = GovernedMcpProxy(
+                    McpClient(transport="local", local_server=server),
                     specs,
                     journal_path=a.out / "intents.sqlite3",
                     run_tag=uid,

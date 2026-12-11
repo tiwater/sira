@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 
 import numpy as np
 import pytest
-from benchmarks.robodojo_trax.landmark_acquisition import map_grasp
+from benchmarks.robodojo.landmark_acquisition import map_grasp
 
 
 def test_visible_direction_transfers_grasp_when_the_far_endpoint_is_occluded():
@@ -21,7 +21,7 @@ def test_visible_direction_transfers_grasp_when_the_far_endpoint_is_occluded():
 
 
 def test_projected_obstacle_detects_tool_extent_even_when_centerline_is_clear():
-    from benchmarks.robodojo_trax.landmark_acquisition import projected_obstacle_overlaps
+    from benchmarks.robodojo.landmark_acquisition import projected_obstacle_overlaps
 
     def pose_at(offset):
         world = np.eye(4)
@@ -37,7 +37,7 @@ def test_projected_obstacle_detects_tool_extent_even_when_centerline_is_clear():
 
 def test_staging_preview_cannot_export_predicted_scene_as_replay(tmp_path):
     import pytest
-    from benchmarks.robodojo_trax.landmark_acquisition import compile_acquisition
+    from benchmarks.robodojo.landmark_acquisition import compile_acquisition
 
     paths = [tmp_path / "unused"] * 5
     destination = tmp_path / "unobserved.npz"
@@ -53,8 +53,8 @@ def test_staging_preview_cannot_export_predicted_scene_as_replay(tmp_path):
 def test_native_donor_pairs_post_ack_poses_with_their_executed_gripper_command(tmp_path, monkeypatch):
     import hashlib
     import pytest
-    from benchmarks.robodojo_trax import freeze_recovered_replay
-    from benchmarks.robodojo_trax.landmark_acquisition import native_grasp_interval
+    from benchmarks.robodojo import freeze_recovered_replay
+    from benchmarks.robodojo.landmark_acquisition import native_grasp_interval
 
     obs = tmp_path / "simulator" / "episode" / "observations"
     obs.mkdir(parents=True)

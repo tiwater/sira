@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 
 from benchmarks.libero_rgbd_pilot import Grounder
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
 from sira.sandbox import (
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -142,7 +142,7 @@ class BehaviorHost:
         return self.state()
 
     def server(self):
-        server = MCPServer("behavior-r1pro-simulator")
+        server = McpServer("behavior-r1pro-simulator")
         for name, props in [
             ("locate", {"label": "string", "nearest": "boolean"}),
             ("state", {}),
@@ -160,7 +160,7 @@ class BehaviorHost:
             }
             method = getattr(self, name)
             server.register_tool(
-                MCPToolSpec(
+                McpToolSpec(
                     name, name, schema, read_only=readonly, idempotent=readonly
                 ),
                 lambda args, method=method: method(**args),
@@ -228,8 +228,8 @@ def main():
                     source, allowed_tools=[s["name"] for s in specs]
                 )["compliant"]:
                     raise ValueError("Sandbox rejected generated policy")
-                proxy = GovernedMCPProxy(
-                    MCPClient(transport="local", local_server=server),
+                proxy = GovernedMcpProxy(
+                    McpClient(transport="local", local_server=server),
                     specs,
                     journal_path=args.out / "intents.sqlite3",
                     run_tag=episode,

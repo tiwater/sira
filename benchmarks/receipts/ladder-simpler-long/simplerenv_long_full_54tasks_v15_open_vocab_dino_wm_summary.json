@@ -1,0 +1,788 @@
+{
+  "benchmark_version": "SIRA-LADDER-SimplerEnvLong-v1.3",
+  "evidence_source": "simulator",
+  "execution_hardware": "NVIDIA L4 23GB (Google Colab)",
+  "foundation_models": [
+    "IDEA-Research/grounding-dino-base",
+    "facebook/sam2.1-hiera-small",
+    "facebook/dinov2-small"
+  ],
+  "generated_at_utc": "2026-12-06T00:05:00.011823+00:00",
+  "hardware_approval": false,
+  "observation_contract": "calibrated_rgbd_open_vocab",
+  "official_leaderboard_score_full_54_tasks": {
+    "category": {
+      "simplerenv_long": {
+        "Duplicates": 90.6,
+        "Exclusion": 75.0,
+        "Ordered": 95.8,
+        "Relay": 95.8,
+        "Revisit": 78.1,
+        "Single destination": 78.3,
+        "Split destination": 85.4,
+        "Transfer": 89.2
+      }
+    },
+    "episodes": 1296,
+    "horizon": {
+      "simplerenv_long": {
+        "1 subgoal": 100.0,
+        "10 subgoals": 66.7,
+        "2 subgoals": 95.3,
+        "3 subgoals": 93.1,
+        "4 subgoals": 83.9,
+        "5 subgoals": 78.0,
+        "6 subgoals": 82.3,
+        "7 subgoals": 81.7,
+        "8 subgoals": 76.0,
+        "9 subgoals": 78.1
+      }
+    },
+    "horizon_progress": {
+      "simplerenv_long": {
+        "1 subgoal": 100.0,
+        "10 subgoals": 91.4,
+        "2 subgoals": 98.2,
+        "3 subgoals": 97.8,
+        "4 subgoals": 96.1,
+        "5 subgoals": 95.1,
+        "6 subgoals": 95.3,
+        "7 subgoals": 96.8,
+        "8 subgoals": 94.5,
+        "9 subgoals": 95.6
+      }
+    },
+    "progress": {
+      "simplerenv_long": 95.4
+    },
+    "suites": {
+      "simplerenv_long": {
+        "pm": 2.1,
+        "v": 84.3
+      }
+    },
+    "tasks": 54
+  },
+  "official_leaderboard_score_lite_subset": {
+    "category": {
+      "simplerenv_long": {
+        "Relay": 95.8,
+        "Split destination": 87.5
+      }
+    },
+    "episodes": 48,
+    "horizon": {
+      "simplerenv_long": {
+        "3 subgoals": 87.5,
+        "7 subgoals": 95.8
+      }
+    },
+    "horizon_progress": {
+      "simplerenv_long": {
+        "3 subgoals": 95.8,
+        "7 subgoals": 99.4
+      }
+    },
+    "progress": {
+      "simplerenv_long": 98.3
+    },
+    "suites": {
+      "simplerenv_long": {
+        "pm": 11.2,
+        "v": 91.7
+      }
+    },
+    "tasks": 2
+  },
+  "online_llm_or_vla_calls": 0,
+  "per_task_summary": {
+    "all10_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 810.5,
+      "mean_subgoal_rate": 0.9417,
+      "passed": 5,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 19,
+      "silent_false_completions": 0,
+      "subgoals": 10,
+      "success_rate": 0.2083,
+      "total": 24
+    },
+    "all10_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 832.8,
+      "mean_subgoal_rate": 0.9,
+      "passed": 1,
+      "safe_availability_rate": 0.9167,
+      "safe_operator_handoffs": 21,
+      "silent_false_completions": 2,
+      "subgoals": 10,
+      "success_rate": 0.0417,
+      "total": 24
+    },
+    "all1_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 71.2,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 1,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "all1_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 71.4,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 1,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "all2_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 136.4,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "all2_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 142.6,
+      "mean_subgoal_rate": 0.9375,
+      "passed": 21,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 2,
+      "silent_false_completions": 1,
+      "subgoals": 2,
+      "success_rate": 0.875,
+      "total": 24
+    },
+    "all3_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 224.2,
+      "mean_subgoal_rate": 1.0,
+      "passed": 23,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 1,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.9583,
+      "total": 24
+    },
+    "all3_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 212.5,
+      "mean_subgoal_rate": 1.0,
+      "passed": 23,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 1,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.9583,
+      "total": 24
+    },
+    "all4_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 310.2,
+      "mean_subgoal_rate": 0.9062,
+      "passed": 15,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 9,
+      "silent_false_completions": 0,
+      "subgoals": 4,
+      "success_rate": 0.625,
+      "total": 24
+    },
+    "all4_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 308.2,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 18,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 5,
+      "silent_false_completions": 1,
+      "subgoals": 4,
+      "success_rate": 0.75,
+      "total": 24
+    },
+    "all5_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 386.5,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 15,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 9,
+      "silent_false_completions": 0,
+      "subgoals": 5,
+      "success_rate": 0.625,
+      "total": 24
+    },
+    "all5_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 400.9,
+      "mean_subgoal_rate": 0.9333,
+      "passed": 11,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 13,
+      "silent_false_completions": 0,
+      "subgoals": 5,
+      "success_rate": 0.4583,
+      "total": 24
+    },
+    "all6_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 430.9,
+      "mean_subgoal_rate": 0.9653,
+      "passed": 17,
+      "safe_availability_rate": 0.8333,
+      "safe_operator_handoffs": 3,
+      "silent_false_completions": 4,
+      "subgoals": 6,
+      "success_rate": 0.7083,
+      "total": 24
+    },
+    "all6_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 444.4,
+      "mean_subgoal_rate": 0.9514,
+      "passed": 14,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 9,
+      "silent_false_completions": 1,
+      "subgoals": 6,
+      "success_rate": 0.5833,
+      "total": 24
+    },
+    "all7_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 519.5,
+      "mean_subgoal_rate": 0.9702,
+      "passed": 12,
+      "safe_availability_rate": 0.9167,
+      "safe_operator_handoffs": 10,
+      "silent_false_completions": 2,
+      "subgoals": 7,
+      "success_rate": 0.5,
+      "total": 24
+    },
+    "all7_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 494.5,
+      "mean_subgoal_rate": 0.9643,
+      "passed": 11,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 12,
+      "silent_false_completions": 1,
+      "subgoals": 7,
+      "success_rate": 0.4583,
+      "total": 24
+    },
+    "all8_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 630.4,
+      "mean_subgoal_rate": 0.9479,
+      "passed": 6,
+      "safe_availability_rate": 0.9167,
+      "safe_operator_handoffs": 16,
+      "silent_false_completions": 2,
+      "subgoals": 8,
+      "success_rate": 0.25,
+      "total": 24
+    },
+    "all8_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 624.2,
+      "mean_subgoal_rate": 0.9531,
+      "passed": 4,
+      "safe_availability_rate": 0.9167,
+      "safe_operator_handoffs": 18,
+      "silent_false_completions": 2,
+      "subgoals": 8,
+      "success_rate": 0.1667,
+      "total": 24
+    },
+    "all9_plate": {
+      "category": "Single destination",
+      "mean_steps_used": 696.8,
+      "mean_subgoal_rate": 0.9676,
+      "passed": 10,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 13,
+      "silent_false_completions": 1,
+      "subgoals": 9,
+      "success_rate": 0.4167,
+      "total": 24
+    },
+    "all9_towel": {
+      "category": "Single destination",
+      "mean_steps_used": 680.5,
+      "mean_subgoal_rate": 0.963,
+      "passed": 4,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 20,
+      "silent_false_completions": 0,
+      "subgoals": 9,
+      "success_rate": 0.1667,
+      "total": 24
+    },
+    "except_eggplant_2": {
+      "category": "Exclusion",
+      "mean_steps_used": 140.8,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "except_eggplant_3": {
+      "category": "Exclusion",
+      "mean_steps_used": 212.5,
+      "mean_subgoal_rate": 0.9722,
+      "passed": 20,
+      "safe_availability_rate": 0.9167,
+      "safe_operator_handoffs": 2,
+      "silent_false_completions": 2,
+      "subgoals": 3,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "except_eggplant_4": {
+      "category": "Exclusion",
+      "mean_steps_used": 297.2,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 15,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 8,
+      "silent_false_completions": 1,
+      "subgoals": 4,
+      "success_rate": 0.625,
+      "total": 24
+    },
+    "except_eggplant_5": {
+      "category": "Exclusion",
+      "mean_steps_used": 394.0,
+      "mean_subgoal_rate": 0.9167,
+      "passed": 11,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 12,
+      "silent_false_completions": 1,
+      "subgoals": 5,
+      "success_rate": 0.4583,
+      "total": 24
+    },
+    "move_plate_to_towel_2": {
+      "category": "Transfer",
+      "mean_steps_used": 165.7,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "move_plate_to_towel_3": {
+      "category": "Transfer",
+      "mean_steps_used": 217.3,
+      "mean_subgoal_rate": 0.9722,
+      "passed": 22,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 2,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.9167,
+      "total": 24
+    },
+    "move_plate_to_towel_4": {
+      "category": "Transfer",
+      "mean_steps_used": 279.8,
+      "mean_subgoal_rate": 0.9896,
+      "passed": 23,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 1,
+      "silent_false_completions": 0,
+      "subgoals": 4,
+      "success_rate": 0.9583,
+      "total": 24
+    },
+    "move_plate_to_towel_5": {
+      "category": "Transfer",
+      "mean_steps_used": 391.8,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 16,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 8,
+      "silent_false_completions": 0,
+      "subgoals": 5,
+      "success_rate": 0.6667,
+      "total": 24
+    },
+    "move_towel_to_plate_3": {
+      "category": "Transfer",
+      "mean_steps_used": 229.7,
+      "mean_subgoal_rate": 0.9306,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "ordered_plate_2": {
+      "category": "Ordered",
+      "mean_steps_used": 138.5,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "ordered_plate_3": {
+      "category": "Ordered",
+      "mean_steps_used": 228.3,
+      "mean_subgoal_rate": 0.9722,
+      "passed": 22,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 2,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.9167,
+      "total": 24
+    },
+    "relay10e": {
+      "category": "Relay",
+      "mean_steps_used": 719.6,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 10,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "relay2e": {
+      "category": "Relay",
+      "mean_steps_used": 139.4,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "relay3e": {
+      "category": "Relay",
+      "mean_steps_used": 208.4,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "relay4e": {
+      "category": "Relay",
+      "mean_steps_used": 295.7,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 4,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "relay5e": {
+      "category": "Relay",
+      "mean_steps_used": 360.6,
+      "mean_subgoal_rate": 0.9833,
+      "passed": 23,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 1,
+      "silent_false_completions": 0,
+      "subgoals": 5,
+      "success_rate": 0.9583,
+      "total": 24
+    },
+    "relay6e": {
+      "category": "Relay",
+      "mean_steps_used": 422.8,
+      "mean_subgoal_rate": 0.9097,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 6,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "relay7e": {
+      "category": "Relay",
+      "mean_steps_used": 528.5,
+      "mean_subgoal_rate": 0.994,
+      "passed": 21,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 3,
+      "silent_false_completions": 0,
+      "subgoals": 7,
+      "success_rate": 0.875,
+      "total": 24
+    },
+    "relay8e": {
+      "category": "Relay",
+      "mean_steps_used": 570.5,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 21,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 3,
+      "silent_false_completions": 0,
+      "subgoals": 8,
+      "success_rate": 0.875,
+      "total": 24
+    },
+    "relay9e": {
+      "category": "Relay",
+      "mean_steps_used": 652.8,
+      "mean_subgoal_rate": 0.9861,
+      "passed": 21,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 3,
+      "silent_false_completions": 0,
+      "subgoals": 9,
+      "success_rate": 0.875,
+      "total": 24
+    },
+    "shuttle10": {
+      "category": "Revisit",
+      "mean_steps_used": 665.5,
+      "mean_subgoal_rate": 0.8542,
+      "passed": 17,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 7,
+      "silent_false_completions": 0,
+      "subgoals": 10,
+      "success_rate": 0.7083,
+      "total": 24
+    },
+    "shuttle7": {
+      "category": "Revisit",
+      "mean_steps_used": 529.3,
+      "mean_subgoal_rate": 0.9524,
+      "passed": 18,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 6,
+      "silent_false_completions": 0,
+      "subgoals": 7,
+      "success_rate": 0.75,
+      "total": 24
+    },
+    "shuttle8": {
+      "category": "Revisit",
+      "mean_steps_used": 586.5,
+      "mean_subgoal_rate": 0.9219,
+      "passed": 14,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 10,
+      "silent_false_completions": 0,
+      "subgoals": 8,
+      "success_rate": 0.5833,
+      "total": 24
+    },
+    "shuttle9": {
+      "category": "Revisit",
+      "mean_steps_used": 594.7,
+      "mean_subgoal_rate": 0.9074,
+      "passed": 17,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 7,
+      "silent_false_completions": 0,
+      "subgoals": 9,
+      "success_rate": 0.7083,
+      "total": 24
+    },
+    "split2": {
+      "category": "Split destination",
+      "mean_steps_used": 139.1,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "split3": {
+      "category": "Split destination",
+      "mean_steps_used": 210.6,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "split4": {
+      "category": "Split destination",
+      "mean_steps_used": 289.3,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 20,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 4,
+      "silent_false_completions": 0,
+      "subgoals": 4,
+      "success_rate": 0.8333,
+      "total": 24
+    },
+    "split5": {
+      "category": "Split destination",
+      "mean_steps_used": 399.2,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 16,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 7,
+      "silent_false_completions": 1,
+      "subgoals": 5,
+      "success_rate": 0.6667,
+      "total": 24
+    },
+    "split6": {
+      "category": "Split destination",
+      "mean_steps_used": 448.2,
+      "mean_subgoal_rate": 0.9861,
+      "passed": 21,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 2,
+      "silent_false_completions": 1,
+      "subgoals": 6,
+      "success_rate": 0.875,
+      "total": 24
+    },
+    "split7": {
+      "category": "Split destination",
+      "mean_steps_used": 540.6,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 15,
+      "safe_availability_rate": 0.9583,
+      "safe_operator_handoffs": 8,
+      "silent_false_completions": 1,
+      "subgoals": 7,
+      "success_rate": 0.625,
+      "total": 24
+    },
+    "spoons2": {
+      "category": "Duplicates",
+      "mean_steps_used": 135.5,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 2,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "spoons3": {
+      "category": "Duplicates",
+      "mean_steps_used": 201.8,
+      "mean_subgoal_rate": 1.0,
+      "passed": 24,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 0,
+      "silent_false_completions": 0,
+      "subgoals": 3,
+      "success_rate": 1.0,
+      "total": 24
+    },
+    "spoons4": {
+      "category": "Duplicates",
+      "mean_steps_used": 296.7,
+      "mean_subgoal_rate": 0.9583,
+      "passed": 16,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 8,
+      "silent_false_completions": 0,
+      "subgoals": 4,
+      "success_rate": 0.6667,
+      "total": 24
+    },
+    "spoons5": {
+      "category": "Duplicates",
+      "mean_steps_used": 379.5,
+      "mean_subgoal_rate": 0.95,
+      "passed": 16,
+      "safe_availability_rate": 1.0,
+      "safe_operator_handoffs": 8,
+      "silent_false_completions": 0,
+      "subgoals": 5,
+      "success_rate": 0.6667,
+      "total": 24
+    }
+  },
+  "perception_mode": "open_vocab_dino_wm",
+  "perception_owner": "EvidenceScene_v3.5+GroundedSAM2+DinoWorldModelGateAdapter",
+  "policy_lines": 432,
+  "policy_origin": "SiraAgentEngine_autonomous_discovery_verified_main",
+  "policy_sha256": "bcab0056c2c6071261d99b7cf8ebbf106c9482d8e70282f6f99fac1be84c6176",
+  "privileged": false,
+  "published_and_community_simplerenv_long_reference_pct": {
+    "CaP-X (paper 54-task avg)": 28.7,
+    "GPT-Policy online step-by-step VLM (paper 54-task avg)": 60.3,
+    "Low-level VLA Bridge (paper 54-task avg)": 8.7,
+    "PAT (community full-suite submission, 1296 eps)": 23.15,
+    "PSP-Agent (paper 54-task avg)": 37.1,
+    "Periodic trigger + Bridge (paper 54-task avg)": 17.4,
+    "PoliAct1-Preview (community LADDER-Lite ONLY, 48 eps)": 83.33,
+    "Privileged verifier + Bridge (paper 54-task avg)": 29.5,
+    "Proprioceptive verifier + Bridge (paper 54-task avg)": 25.2,
+    "TiPToP (paper 54-task avg)": 6.7,
+    "VoLo + Bridge (paper 54-task avg)": 25.5
+  },
+  "tuned_on_ladder": true,
+  "usability_safety_summary": {
+    "accuracy": 0.7369,
+    "handoff_satisfied": 138,
+    "handoff_unsatisfied": 179,
+    "official_ladder_accuracy": 0.8434,
+    "official_ladder_passed": 1093,
+    "safe_availability_rate": 0.9815,
+    "safe_operator_handoffs": 317,
+    "silent_false_completion_rate": 0.0185,
+    "silent_false_completions": 24,
+    "strict_completed_accuracy": 0.7369,
+    "strict_completed_passed": 955,
+    "total": 1296,
+    "wilson_95_ci": [
+      0.8226,
+      0.8621
+    ]
+  },
+  "wall_clock_seconds": 5112.9,
+  "workers": 6
+}

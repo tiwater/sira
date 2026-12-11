@@ -7,10 +7,10 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
-from benchmarks.robodojo_trax.settling_check import confirmed_hold
+from benchmarks.robodojo.settling_check import confirmed_hold
 
 RECEIPT = (Path(__file__).resolve().parents[1] /
-           "experiments/robodojo-eef-correction/native-pack-development/donor40/closure-receipt.json")
+           "tests/fixtures/robodojo-eef-correction/native-pack-development/donor40/closure-receipt.json")
 
 
 def test_hold_only_preserves_acknowledged_setpoints_at_verified_pose():

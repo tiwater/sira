@@ -1,0 +1,619 @@
+{
+  "observed_on": "2026-12-06",
+  "evidence_source": "simulator",
+  "official_submission": false,
+  "hardware_approval": false,
+  "method": "Zero-annotation automatic URDF tool-center projection and wrist-co-motion lift check via pure-stdlib sira.tool_depth_check.",
+  "committed_before_first_close_sha256": "26c52c9f7473a1699c01eca761102b959c6901cf49beba9fe7c096ca99bb5e79",
+  "committed_before_first_close_auto": {
+    "contract_version": "sira.tool_depth_check.v1",
+    "status": "free_space_gap",
+    "closure_safe": false,
+    "primary_camera": "hand_right",
+    "primary_camera_role": "wrist_right",
+    "tool_center_xyz_m": [
+      0.299554,
+      -0.151495,
+      -0.008365
+    ],
+    "ray_gap_m": 0.11931,
+    "euclidean_gap_m": 0.119947,
+    "surface_xyz_m": [
+      0.288624,
+      -0.154531,
+      -0.127774
+    ],
+    "center_minus_surface_m": [
+      0.01093,
+      0.003036,
+      0.119409
+    ],
+    "delta_to_surface_m": [
+      -0.01093,
+      -0.003036,
+      -0.119409
+    ],
+    "corroborating_cameras": [
+      "head"
+    ],
+    "conflicting_cameras": [],
+    "occluded_cameras": [],
+    "out_of_view_cameras": [],
+    "views": {
+      "head": {
+        "camera_id": "head",
+        "camera_role": "head",
+        "snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+        "status": "free_space_gap",
+        "rectified_uv": [
+          430.554,
+          335.972
+        ],
+        "patch_center_uv": [
+          431,
+          336
+        ],
+        "patch_hw": [
+          5,
+          5
+        ],
+        "expected_depth_m": 0.632653,
+        "measured_depth_m": 0.841,
+        "ray_gap_m": 0.208347,
+        "depth_iqr_m": 0.026,
+        "surface_xyz_m": [
+          0.366452,
+          -0.201837,
+          -0.207493
+        ],
+        "center_minus_surface_m": [
+          -0.066898,
+          0.050342,
+          0.199128
+        ],
+        "delta_to_surface_m": [
+          0.066898,
+          -0.050342,
+          -0.199128
+        ],
+        "euclidean_gap_m": 0.216013
+      },
+      "hand_right": {
+        "camera_id": "hand_right",
+        "camera_role": "wrist_right",
+        "snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+        "status": "free_space_gap",
+        "rectified_uv": [
+          320.0,
+          303.625
+        ],
+        "patch_center_uv": [
+          320,
+          304
+        ],
+        "patch_hw": [
+          5,
+          5
+        ],
+        "expected_depth_m": 0.10469,
+        "measured_depth_m": 0.224,
+        "ray_gap_m": 0.11931,
+        "depth_iqr_m": 0.003,
+        "surface_xyz_m": [
+          0.288624,
+          -0.154531,
+          -0.127774
+        ],
+        "center_minus_surface_m": [
+          0.01093,
+          0.003036,
+          0.119409
+        ],
+        "delta_to_surface_m": [
+          -0.01093,
+          -0.003036,
+          -0.119409
+        ],
+        "euclidean_gap_m": 0.119947
+      }
+    },
+    "evidence_source": "simulator",
+    "authoritative_completion": false,
+    "hardware_approval": false
+  },
+  "manual_reference_comparison": {
+    "manual_head_center_minus_handle_z_m": 0.113124,
+    "manual_hand_right_center_minus_handle_z_m": 0.117405,
+    "manual_two_ray_center_minus_handle_z_m": 0.117535,
+    "auto_hand_right_center_minus_surface_z_m": 0.119409,
+    "auto_hand_right_ray_gap_m": 0.11931,
+    "abs_diff_vs_manual_hand_right_z_m": 0.002004
+  },
+  "full_replay_turns": [
+    {
+      "turn": 0,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.29275,
+        -0.24998,
+        0.151
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.36631,
+      "center_minus_surface_m": [
+        -0.049908,
+        -0.001208,
+        0.364571
+      ],
+      "surface_xyz_m": [
+        0.342657,
+        -0.248775,
+        -0.213573
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 1,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.28529,
+        -0.15914,
+        0.12743
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.25631,
+      "center_minus_surface_m": [
+        -0.013724,
+        -0.005159,
+        0.257307
+      ],
+      "surface_xyz_m": [
+        0.299015,
+        -0.153984,
+        -0.12988
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 2,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.29608,
+        -0.15258,
+        0.04893
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.17431,
+      "center_minus_surface_m": [
+        0.009365,
+        0.002356,
+        0.17497
+      ],
+      "surface_xyz_m": [
+        0.28671,
+        -0.154934,
+        -0.12604
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 3,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": true,
+      "tool_center_xyz_m": [
+        0.29955,
+        -0.15149,
+        -0.00836
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.11931,
+      "center_minus_surface_m": [
+        0.01093,
+        0.003036,
+        0.119409
+      ],
+      "surface_xyz_m": [
+        0.288624,
+        -0.154531,
+        -0.127774
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 4,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.29305,
+        -0.15354,
+        -0.02055
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.01769,
+      "center_minus_surface_m": [
+        -0.002137,
+        -0.000616,
+        -0.01763
+      ],
+      "surface_xyz_m": [
+        0.295182,
+        -0.15292,
+        -0.00292
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 5,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.30331,
+        -0.15034,
+        0.06013
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.01669,
+      "center_minus_surface_m": [
+        6.1e-05,
+        7.2e-05,
+        -0.016801
+      ],
+      "surface_xyz_m": [
+        0.303246,
+        -0.15041,
+        0.076935
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 6,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.27667,
+        -0.05176,
+        0.16419
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.01669,
+      "center_minus_surface_m": [
+        0.00399,
+        0.002783,
+        -0.016046
+      ],
+      "surface_xyz_m": [
+        0.272681,
+        -0.054538,
+        0.180232
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 7,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.3319,
+        -0.14184,
+        0.11851
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.34431,
+      "center_minus_surface_m": [
+        -0.074801,
+        -0.024277,
+        0.336549
+      ],
+      "surface_xyz_m": [
+        0.406704,
+        -0.117564,
+        -0.21804
+      ],
+      "occluded_cameras": [],
+      "corroborating_cameras": [
+        "head"
+      ]
+    },
+    {
+      "turn": 8,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.26425,
+        -0.16286,
+        5e-05
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.21931,
+      "center_minus_surface_m": [
+        0.049901,
+        0.014815,
+        0.214412
+      ],
+      "surface_xyz_m": [
+        0.214353,
+        -0.177673,
+        -0.214363
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 9,
+      "gripper_opening_readback": 1.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": true,
+      "tool_center_xyz_m": [
+        0.2951,
+        -0.15328,
+        -0.01982
+      ],
+      "clearance_status": "free_space_gap",
+      "closure_safe": false,
+      "primary_camera": "hand_right",
+      "ray_gap_m": 0.20931,
+      "center_minus_surface_m": [
+        0.062568,
+        0.01883,
+        0.199932
+      ],
+      "surface_xyz_m": [
+        0.232534,
+        -0.172107,
+        -0.219754
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 10,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.31383,
+        -0.14746,
+        -0.03857
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.01669,
+      "center_minus_surface_m": [
+        -0.005988,
+        -0.001732,
+        -0.015703
+      ],
+      "surface_xyz_m": [
+        0.319818,
+        -0.145728,
+        -0.022866
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 11,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 1.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.27803,
+        -0.05132,
+        0.06265
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.01669,
+      "center_minus_surface_m": [
+        -0.001709,
+        -0.001093,
+        -0.016655
+      ],
+      "surface_xyz_m": [
+        0.279738,
+        -0.050223,
+        0.079304
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    },
+    {
+      "turn": 12,
+      "gripper_opening_readback": 0.0,
+      "gripper_opening_command": 0.0,
+      "is_closing_transition": false,
+      "tool_center_xyz_m": [
+        0.33857,
+        -0.17832,
+        0.01106
+      ],
+      "clearance_status": "surface_at_tool_center",
+      "closure_safe": true,
+      "primary_camera": "hand_right",
+      "ray_gap_m": -0.016694,
+      "center_minus_surface_m": [
+        -0.003769,
+        -0.002111,
+        -0.016266
+      ],
+      "surface_xyz_m": [
+        0.342341,
+        -0.176213,
+        0.027322
+      ],
+      "occluded_cameras": [
+        "head"
+      ],
+      "corroborating_cameras": []
+    }
+  ],
+  "full_replay_lift_following_checks": [
+    {
+      "pre_close_turn": 3,
+      "post_close_turn": 4,
+      "post_lift_turn": 6,
+      "result": {
+        "contract_version": "sira.tool_depth_check.v1",
+        "status": "left_behind_wrist_and_no_stall",
+        "object_following": false,
+        "lift_delta_z_m": 0.172551,
+        "opening_after_close": 0.0,
+        "jaw_stalled": false,
+        "reference_surface_xyz_m": [
+          0.288624,
+          -0.154531,
+          -0.127774
+        ],
+        "evacuated_cameras": [],
+        "remained_cameras": [],
+        "occluded_cameras": [
+          "head"
+        ],
+        "cameras": {
+          "head": {
+            "status": "occluded_after_lift",
+            "pre_depth_m": 0.732,
+            "post_depth_m": 0.38,
+            "depth_change_m": -0.352,
+            "pre_snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+            "post_snapshot_id": "8d7b742aa1d4499997b1f8bd60a094ec"
+          }
+        },
+        "wrist_co_motion": {
+          "valid": true,
+          "camera_id": "hand_right",
+          "snapshot_id": "8d7b742aa1d4499997b1f8bd60a094ec",
+          "status": "empty_background",
+          "object_present": false,
+          "expected_tool_depth_m": 0.10469,
+          "near_band_m": [
+            0.0847,
+            0.2447
+          ],
+          "near_fraction": 0.0165,
+          "p10_m": 0.509,
+          "p25_m": 0.521,
+          "p50_m": 0.543,
+          "samples": 1456
+        },
+        "evidence_source": "simulator",
+        "authoritative_completion": false,
+        "hardware_approval": false
+      }
+    },
+    {
+      "pre_close_turn": 9,
+      "post_close_turn": 10,
+      "post_lift_turn": 11,
+      "result": {
+        "contract_version": "sira.tool_depth_check.v1",
+        "status": "left_behind_wrist_and_no_stall",
+        "object_following": false,
+        "lift_delta_z_m": 0.08247,
+        "opening_after_close": 0.0,
+        "jaw_stalled": false,
+        "reference_surface_xyz_m": [
+          0.232534,
+          -0.172107,
+          -0.219754
+        ],
+        "evacuated_cameras": [],
+        "remained_cameras": [],
+        "occluded_cameras": [
+          "head"
+        ],
+        "cameras": {
+          "head": {
+            "status": "occluded_after_lift",
+            "pre_depth_m": 0.789,
+            "post_depth_m": 0.494,
+            "depth_change_m": -0.295,
+            "pre_snapshot_id": "efd392cf1c124e0c81c60510cf489e32",
+            "post_snapshot_id": "e6cd66af59f3432a9baaaa2942cd1efb"
+          }
+        },
+        "wrist_co_motion": {
+          "valid": true,
+          "camera_id": "hand_right",
+          "snapshot_id": "e6cd66af59f3432a9baaaa2942cd1efb",
+          "status": "empty_background",
+          "object_present": false,
+          "expected_tool_depth_m": 0.10469,
+          "near_band_m": [
+            0.0847,
+            0.2447
+          ],
+          "near_fraction": 0.0893,
+          "p10_m": 0.288,
+          "p25_m": 0.357,
+          "p50_m": 0.378,
+          "samples": 1456
+        },
+        "evidence_source": "simulator",
+        "authoritative_completion": false,
+        "hardware_approval": false
+      }
+    }
+  ]
+}

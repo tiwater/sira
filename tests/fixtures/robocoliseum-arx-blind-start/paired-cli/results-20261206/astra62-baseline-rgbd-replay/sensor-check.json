@@ -1,0 +1,531 @@
+{
+  "source": "simulator replay of the original Astra 6.2 action proposals, fresh layout 3 reset",
+  "evidencescene_version": "3.5.0",
+  "camera": "fixed head",
+  "initialization": "First-frame manual pixel selection: cup outer rim centered at (429,365), tabletop at (395,390), metric positions from median of valid depth samples in 5x5 pixels. No target pose from simulator. No in-gripper marking. Subsequent frames use the unmodified tracker and measured right center for robot exclusion.",
+  "frames": [
+    {
+      "turn": 0,
+      "right_center_m": [
+        0.2927492781230003,
+        -0.24998300883958283,
+        0.15099800142102748
+      ],
+      "snapshot_id": "2ffdca27280240f39284d8a37630968a",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3446840828275642,
+        -0.19114105311029062,
+        -0.11642517259613727
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 3020
+    },
+    {
+      "turn": 1,
+      "right_center_m": [
+        0.28529112634671455,
+        -0.15914269887374619,
+        0.12742721333941753
+      ],
+      "snapshot_id": "d484d169fecc48369c01e7b86baa5fdb",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3609495585712235,
+        -0.159686365382035,
+        -0.11659993118202547
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 1190
+    },
+    {
+      "turn": 2,
+      "right_center_m": [
+        0.2960754257393592,
+        -0.15257785239134827,
+        0.04893047098290637
+      ],
+      "snapshot_id": "f0ace6970ec94818a93313ec7e519b02",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.29790898763770146,
+        -0.18788013640633186,
+        -0.11397380749871813
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 382
+    },
+    {
+      "turn": 3,
+      "right_center_m": [
+        0.29955445831803224,
+        -0.1514948476166479,
+        -0.008364689284143925
+      ],
+      "snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.370986873216773,
+        -0.19655172725608192,
+        -0.1177128701730382
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 1371
+    },
+    {
+      "turn": 4,
+      "right_center_m": [
+        0.2930453907278162,
+        -0.15353624317965256,
+        -0.020549862947179268
+      ],
+      "snapshot_id": "26c9210af16346f99a631a34ee9cb683",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.36556841849890476,
+        -0.1789551232687284,
+        -0.11988659751141167
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 1837
+    },
+    {
+      "turn": 5,
+      "right_center_m": [
+        0.30330739624545333,
+        -0.15033765895829854,
+        0.06013359634841882
+      ],
+      "snapshot_id": "864a8d461aee4ec68e34f3170a01d381",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3228540698180456,
+        -0.16188702388168436,
+        -0.11613777192215835
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 1567
+    },
+    {
+      "turn": 6,
+      "right_center_m": [
+        0.2766714458543128,
+        -0.05175543262683792,
+        0.1641859294428702
+      ],
+      "snapshot_id": "8d7b742aa1d4499997b1f8bd60a094ec",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "missing",
+      "estimated_cup_position_m": null,
+      "reason": "entity_missing_from_workspace",
+      "needs_reobservation": true,
+      "matched_points": null
+    },
+    {
+      "turn": 7,
+      "right_center_m": [
+        0.33190298973540716,
+        -0.14184130979718454,
+        0.11850859470605979
+      ],
+      "snapshot_id": "9ae0a8b5bf974a5f8e2da5d8bbc34771",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3613083755724644,
+        -0.21375195279320336,
+        -0.12296372106537629
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 1169
+    },
+    {
+      "turn": 8,
+      "right_center_m": [
+        0.26425368595731136,
+        -0.16285844974548366,
+        4.8649442992931835e-05
+      ],
+      "snapshot_id": "fad5f9bf39d74dff829ac0c418743991",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.35970082701936473,
+        -0.19780151067566623,
+        -0.11752231849267192
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 2294
+    },
+    {
+      "turn": 9,
+      "right_center_m": [
+        0.29510150584493244,
+        -0.15327748495324173,
+        -0.019821675887528964
+      ],
+      "snapshot_id": "efd392cf1c124e0c81c60510cf489e32",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3748571266891672,
+        -0.18561774683656437,
+        -0.11686302612269947
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 777
+    },
+    {
+      "turn": 10,
+      "right_center_m": [
+        0.3138297390214919,
+        -0.14746021229654083,
+        -0.03856924614735892
+      ],
+      "snapshot_id": "b0d12c521d6942238500d702ab45ee03",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3137307464891995,
+        -0.14939352169076178,
+        -0.1299875526424277
+      ],
+      "reason": "entity_moved_in_local_roi",
+      "needs_reobservation": false,
+      "matched_points": 405
+    },
+    {
+      "turn": 11,
+      "right_center_m": [
+        0.27802863396148236,
+        -0.05131637675101248,
+        0.06264868385962796
+      ],
+      "snapshot_id": "e6cd66af59f3432a9baaaa2942cd1efb",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.22131576951623877,
+        0.029067753017021615,
+        -0.05454470239265677
+      ],
+      "reason": "entity_reacquired_across_workspace",
+      "needs_reobservation": false,
+      "matched_points": 6452
+    },
+    {
+      "turn": 12,
+      "right_center_m": [
+        0.3385715168955089,
+        -0.17832370721834778,
+        0.011056178846333614
+      ],
+      "snapshot_id": "211da455cf5a462a976110a4d41a9867",
+      "camera_calibrations": {
+        "head": {
+          "available": true,
+          "reason": null
+        },
+        "hand_left": {
+          "available": true,
+          "reason": null
+        },
+        "hand_right": {
+          "available": true,
+          "reason": null
+        }
+      },
+      "tracker_state": "moved",
+      "estimated_cup_position_m": [
+        0.3177009882542636,
+        -0.16545659593623369,
+        -0.115881281709596
+      ],
+      "reason": "entity_reacquired_across_workspace",
+      "needs_reobservation": false,
+      "matched_points": 1704
+    }
+  ],
+  "template": {
+    "observed_anchor_m": [
+      0.30187588693176703,
+      -0.17541804125108335,
+      -0.13241989670874577
+    ],
+    "table_sample_z_m": -0.21390574301589527,
+    "matched_points": 4351
+  },
+  "before_first_close": {
+    "turn": 3,
+    "manual_visible_handle_patch_center_uv": [
+      419,
+      374
+    ],
+    "handle_surface_sample_m": [
+      0.2901798858645693,
+      -0.15681857812461794,
+      -0.12148897555199345
+    ],
+    "center_minus_handle_surface_m": [
+      0.00937457245346296,
+      0.005323730507970054,
+      0.11312428626784952
+    ],
+    "distance_m": 0.11363682879602496,
+    "views": {
+      "head": {
+        "snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+        "rectified_pixel_uv": [
+          419,
+          374
+        ],
+        "patch_hw": [
+          5,
+          5
+        ],
+        "handle_surface_m": [
+          0.29017988586456944,
+          -0.15681857812461786,
+          -0.12148897555199345
+        ],
+        "center_minus_sample_m": [
+          0.009374572453462793,
+          0.00532373050796997,
+          0.11312428626784952
+        ],
+        "distance_m": 0.11363682879602494
+      },
+      "hand_right": {
+        "snapshot_id": "5ef88f27ae9d452cab9fd960821fe2f1",
+        "rectified_pixel_uv": [
+          327,
+          300
+        ],
+        "patch_hw": [
+          5,
+          5
+        ],
+        "handle_surface_m": [
+          0.2911932031265932,
+          -0.1572476808982771,
+          -0.1257696443793078
+        ],
+        "center_minus_sample_m": [
+          0.008361255191439043,
+          0.005752833281629205,
+          0.11740495509516387
+        ],
+        "distance_m": 0.11784281547909499
+      }
+    },
+    "sira_two_ray_check": {
+      "valid": true,
+      "xyz_m": [
+        0.29111,
+        -0.15727,
+        -0.1259
+      ],
+      "skew_distance_m": 5e-05,
+      "parallax_rad": 0.37526,
+      "depth_a_m": 0.7669,
+      "depth_b_m": 0.2232,
+      "center_minus_estimate_m": [
+        0.008444458318032255,
+        0.005775152383352106,
+        0.11753531071585609
+      ]
+    }
+  },
+  "method": "Undistort aligned RGB and depth with the supplied OpenCV coefficients and original K; nearest neighbor for depth. Take the componentwise median of 25 valid backprojected points per manually selected visible patch. The two views sample nearby surfaces, not an identical material point. Compare to the measured-flange-derived right center in base_link. Manual annotations are offline only.",
+  "layout": 3,
+  "official_submission": false,
+  "actions": "Replay of all 12 baseline proposals on fresh joint readbacks; no model called",
+  "action_source_sha256": "893af15887304ba038797aed188d412986025953b63064240bbfa02866916571",
+  "native_steps": [
+    {
+      "step": 0,
+      "name": "PickUpOnGripper",
+      "score": 0.0
+    },
+    {
+      "step": 1,
+      "name": "Hang",
+      "score": 0.0
+    }
+  ],
+  "native_e2e": 0,
+  "dispatches": 13,
+  "native_terminal_observation_recorded": true,
+  "limitations": "Manual visible surface samples on one failed replay. Local ROI matching sometimes drifts or loses the cup. Per-frame estimated cup positions have no independent 3D object track for validation."
+}

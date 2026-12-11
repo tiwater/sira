@@ -48,7 +48,7 @@ from sira.contracts import digest
 from sira.hitl import HITLSessionController
 from sira.host_driver import create_host_driver
 from sira.journal import Journal
-from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.mcp_protocol import McpClient, build_driver_mcp_server
 from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 from sira.operations import run_recorded_shadow_check
 from sira.profiler import attribute_trial
@@ -65,7 +65,7 @@ from .prior_work_bench import mcnemar_exact_p
 from .sim2sim_bench import _execute_target_trial, sim2sim_heldout_target_scenarios
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-EXP_ROOT = REPO_ROOT / "experiments"
+EXP_ROOT = REPO_ROOT / "benchmarks" / "receipts"
 DEFAULT_OUT_DIR = EXP_ROOT / "iros-ablation-attribution"
 
 ABLATION_BENCH_VERSION = "SIRA-IROS-Ablation-v1.0"
@@ -412,7 +412,7 @@ def run_hitl_distillation_ablation_panel(cfg: SceneConfig) -> dict[str, Any]:
     driver = MuJoCoSO101HostDriver(cfg)
     lock = threading.RLock()
     mcp_srv = build_driver_mcp_server(driver, lock)
-    mcp_factory = lambda: (MCPClient(transport="local", local_server=mcp_srv), "local:mujoco_so101")  # noqa: E731
+    mcp_factory = lambda: (McpClient(transport="local", local_server=mcp_srv), "local:mujoco_so101")  # noqa: E731
 
     arms = [
         ("sira_zero_intervention_gate", "Full SIRA (Zero-Intervention Gate -> v2)", src_v2),

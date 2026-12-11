@@ -7,7 +7,7 @@ from copy import deepcopy
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.carry_intent import carry_arms
+from benchmarks.robodojo.carry_intent import carry_arms
 
 
 def test_keep_requires_a_verified_closed_command_in_the_current_episode():

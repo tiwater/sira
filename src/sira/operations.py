@@ -22,7 +22,6 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
-from datetime import datetime, timezone
 import inspect
 import json
 from pathlib import Path
@@ -36,7 +35,7 @@ from .acceptance import (
     evaluate_acceptance,
 )
 from .config import SceneConfig
-from .contracts import digest
+from .contracts import digest, utc_now as _utc_now, write_json_atomic as _write_json_atomic
 from .dev_loop import GeneratorFn
 from .host_driver import SceneHostDriver
 from .journal import Journal
@@ -51,17 +50,6 @@ from .workcell import (
     WorkcellConflict, host_binding, initialize_order_queue, pending_order, set_pending_order,
     unknown_result, workcell_lease, workcell_operation,
 )
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 def default_recorded_shadow_scenarios() -> list[dict[str, Any]]:

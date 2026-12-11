@@ -1,0 +1,2 @@
+2026-12-05 16:06:59,396,396 WARNING  [logger.py:79] [PickUpOnGripper] Cancelled without success: obj='benchmark_cup_f3c92132' gripper='left_gripper' ref='/robot/gripper_l_base_link/gripper_l_center' initial_z=0.7817 z=0.7817 z_diff=0.0000 (need > 0.02) distance=0.5314 (need < 0.2)
+2026-12-05 16:06:59,396,396 WARNING  [logger.py:79] [PickUpOnGripper] Cancelled without success: obj='benchmark_cup_f3c92132' gripper='right_gripper' ref='/robot/gripper_r_base_link/gripper_r_center' initial_z=0.7817 z=0.7817 z_diff=0.0000 (need > 0.02) distance=0.2469 (need < 0.2)

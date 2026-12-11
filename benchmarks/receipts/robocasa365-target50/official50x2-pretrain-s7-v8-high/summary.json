@@ -1,0 +1,556 @@
+{
+  "evidence_source": "simulator",
+  "protocol_name": "official_target50_full",
+  "is_official_target50": false,
+  "split": "pretrain",
+  "seed": 7,
+  "trials_per_task": 2,
+  "version_tag": "sira-rc365-v8",
+  "git_head": "ef0f465",
+  "model": {
+    "provider": "codex_cli",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high"
+  },
+  "stack": {
+    "python": "3.11.15",
+    "numpy": "2.2.5",
+    "mujoco": "3.3.1",
+    "robosuite": "1.5.2",
+    "robocasa": "1.0.1",
+    "pythonhashseed": "0",
+    "files_sha256": {
+      "robocasa/wrappers/gym_wrapper.py": "356d61ca9e4b777ca0515323d38167cb7560b837cb37ea460f16ba01b4cf2d49",
+      "robocasa/utils/env_utils.py": "2543d593897008b104c0fa7bb83c987675b4e583ae519b324de98f99c71a5fcd",
+      "robocasa/models/fixtures/counter.py": "cc72124e9d05b39f0f50617c9f94ed5abe73ab6205636eb42ea367dfda521a74"
+    }
+  },
+  "aggregate": {
+    "official_successes": 17,
+    "actor_successes": 17,
+    "hold_padding_successes": 0,
+    "denominator": 100,
+    "raw_official_pct": 17.0,
+    "raw_actor_pct": 17.0,
+    "task_weighted_official_pct": 17.0
+  },
+  "categories": {
+    "atomic": {
+      "num_tasks": 18,
+      "official_mean_pct": 44.44,
+      "actor_mean_pct": 44.44
+    },
+    "composite_seen": {
+      "num_tasks": 16,
+      "official_mean_pct": 0.0,
+      "actor_mean_pct": 0.0
+    },
+    "composite_unseen": {
+      "num_tasks": 16,
+      "official_mean_pct": 3.12,
+      "actor_mean_pct": 3.12
+    }
+  },
+  "per_task": {
+    "ArrangeBreadBasket": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "ArrangeTea": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "BreadSelection": {
+      "category": "composite_unseen",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 50.0,
+      "actor_success_rate": 50.0
+    },
+    "CategorizeCondiments": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "CloseBlenderLid": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "CloseFridge": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 50.0,
+      "actor_success_rate": 50.0
+    },
+    "CloseToasterOvenDoor": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 50.0,
+      "actor_success_rate": 50.0
+    },
+    "CoffeeSetupMug": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "CuttingToolSelection": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "DeliverStraw": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "GarnishPancake": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "GatherTableware": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "GetToastedBread": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "HeatKebabSandwich": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "KettleBoiling": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "LoadDishwasher": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "MakeIceLemonade": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "NavigateKitchen": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 50.0,
+      "actor_success_rate": 50.0
+    },
+    "OpenCabinet": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "OpenDrawer": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "OpenStandMixerHead": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PackIdenticalLunches": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PanTransfer": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PickPlaceCounterToCabinet": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "PickPlaceCounterToStove": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "PickPlaceDrawerToCounter": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "PickPlaceSinkToCounter": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "PickPlaceToasterToCounter": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PortionHotDogs": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PreSoakPan": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PrepareCoffee": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "RecycleBottlesByType": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "RinseSinkBasin": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "ScrubCuttingBoard": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "SearingMeat": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "SeparateFreezerRack": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "SetUpCuttingStation": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "SlideDishwasherRack": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 50.0,
+      "actor_success_rate": 50.0
+    },
+    "StackBowlsCabinet": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "SteamInMicrowave": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "StirVegetables": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "StoreLeftoversInBowl": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "TurnOffStove": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "TurnOnElectricKettle": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "TurnOnMicrowave": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 2,
+      "actor_successes": 2,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "TurnOnSinkFaucet": {
+      "category": "atomic",
+      "completed_trials": 2,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "WaffleReheat": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "WashFruitColander": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "WashLettuce": {
+      "category": "composite_seen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "WeighIngredients": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 2,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    }
+  }
+}

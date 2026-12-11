@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.compose_replay import composition_evidence
+from benchmarks.robodojo.compose_replay import composition_evidence
 
 
 def test_pickup_region_detects_changed_scene_without_charging_background():
@@ -24,7 +24,7 @@ def test_pickup_region_detects_changed_scene_without_charging_background():
 
 
 def test_time_matched_appearance_cannot_mask_target_motion():
-    from benchmarks.robodojo_trax.compose_replay import matched_control_evidence
+    from benchmarks.robodojo.compose_replay import matched_control_evidence
     rng = np.random.default_rng(41)
     image = rng.integers(0, 256, (110, 130, 3), dtype=np.uint8)
     shifted = np.roll(image, 3, axis=1)
@@ -39,7 +39,7 @@ def test_time_matched_appearance_cannot_mask_target_motion():
 
 
 def test_handoff_requires_both_pickup_and_destination_and_measured_robot_state():
-    from benchmarks.robodojo_trax.review_handoff import continuation
+    from benchmarks.robodojo.review_handoff import continuation
     reference = dict(cam_high=np.zeros((20, 30, 3), dtype=np.uint8), states=np.zeros(14),
                      eef_positions=np.zeros((2, 3)))
     regions = dict(pickup=[1, 1, 8, 8], destination=[12, 9, 22, 15])

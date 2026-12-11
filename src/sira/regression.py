@@ -8,27 +8,15 @@ silently return.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
 from typing import Any, Mapping, Sequence
 
 from .benchmark import BenchmarkScenario
-from .contracts import digest
+from .contracts import digest, utc_now as _utc_now, write_json_atomic as _write_json_atomic
 from .host_driver import SceneHostDriver
 from .profiler import attribute_trial
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 def _scenario_from_dict(data: Mapping[str, Any]) -> BenchmarkScenario:

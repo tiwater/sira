@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("mujoco")
 from benchmarks import review_round_limit as experiment
 
-PILOT = Path(__file__).resolve().parents[1] / "experiments/rax-comparison/reviewer-transfer-v2"
+PILOT = Path(__file__).resolve().parents[1] / "tests/fixtures/rax-comparison/reviewer-transfer-v2"
 
 
 def archived_dialogue():

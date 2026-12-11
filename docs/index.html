@@ -31,6 +31,7 @@
         <li><a href="#positioning">Why SIRA</a></li>
         <li><a href="#architecture">Method</a></li>
         <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="benchmarks.html">Live Progress</a></li>
         <li><a href="#limitations">Evidence Scope</a></li>
         <li><a href="#paper">Paper</a></li>
         <li><a href="https://github.com/tiwater/sira" target="_blank" rel="noopener">Code</a></li>
@@ -61,6 +62,7 @@
           Code
         </a>
         <a href="#benchmarks" class="btn-pill btn-outline">Leaderboards &amp; Benchmarks</a>
+        <a href="benchmarks.html" class="btn-pill btn-outline">Live Progress Radar</a>
         <a href="#citation" class="btn-pill btn-outline">BibTeX</a>
       </div>
 
@@ -94,7 +96,7 @@
         <div class="value-grid-3">
           <div class="value-card"><div class="value-metric">72 / 80</div><h3>Robosuite successes</h3><p>Highest total among six evaluated methods on four Panda manipulation tasks. The online CaP-X protocol baseline completed 67 of the same 80 simulator episodes.</p></div>
           <div class="value-card"><div class="value-metric">2.05 s</div><h3>Episode time at p95</h3><p>The online CaP-X protocol baseline took 47.29 s at p95 on the same evaluation, about 23 times as long.</p></div>
-          <div class="value-card"><div class="value-metric">88 / 100</div><h3>Blind transfer to LIBERO-Object</h3><p>The policy was frozen before this simulator evaluation. It ran through the host state API across ten tasks with no target-suite tuning.</p></div>
+          <div class="value-card"><div class="value-metric">88 / 100</div><h3>Held-out LIBERO-Object 10/10</h3><p>Framework frozen at commit <code>108648a</code> before this suite; Stage-1 per-task development used 33 LLM calls / 171 resets across 10 tasks, and Stage-2 held-out evaluation ran frozen policies with 0 online LLM calls.</p></div>
         </div>
         <a href="#benchmarks">Compare methods, test conditions and paired statistics</a>
       </section>
@@ -175,10 +177,10 @@
         </div>
 
         <div class="value-card">
-          <div class="value-metric">97.0% &middot; 88.0% Blind</div>
-          <h3>LIBERO-Spatial &amp; Blind LIBERO-Object (0 Collapses)</h3>
+          <div class="value-metric">97.0% &middot; 88.0% Held-Out</div>
+          <h3>LIBERO-Spatial &amp; Held-Out LIBERO-Object (0 Collapses)</h3>
           <p>
-            Under matched <code>host_state_api</code> (<code>&le;5</code> dev calls), SIRA achieves <code>97/100</code> on Spatial (<code>p = 0.0386</code> vs. ASPIRE) and <code>88/100</code> zero-tuning blind on Object&mdash;totaling <code>257/280 (91.8%)</code> across 24 external tasks with <code>0</code> collapsed tasks. <span class="ev-badge ev-sim">simulator</span>
+            Under matched <code>host_state_api</code> (<code>&le;5</code> dev calls/task), SIRA achieves <code>97/100</code> on Spatial (<code>p = 0.0386</code> vs. ASPIRE) and <code>88/100</code> on held-out LIBERO-Object (framework frozen <code>108648a</code>; Stage-1 dev: <code>33</code> LLM calls / <code>171</code> resets; Stage-2 eval: <code>0</code> LLM calls)&mdash;totaling <code>257/280 (91.8%)</code> across 24 external tasks with <code>0</code> collapsed tasks. <span class="ev-badge ev-sim">simulator</span>
           </p>
         </div>
 
@@ -383,9 +385,9 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
       </div>
 
       <div class="teaser-box" style="margin-bottom:1.5rem;">
-        <img src="assets/figures/libero_m1_comparison.svg" alt="Official LIBERO-Spatial 10/10 and Zero-Tuning Blind LIBERO-Object 10/10 Benchmarks" class="zoomable-fig" style="border:none;" />
+        <img src="assets/figures/libero_m1_comparison.svg" alt="Official LIBERO-Spatial 10/10 and Held-Out LIBERO-Object 10/10 Benchmarks (Frozen Stage-2 Eval, 0 Eval LLM Calls)" class="zoomable-fig" style="border:none;" />
         <p class="caption">
-          <strong>Figure 4:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls). (a) <strong>LIBERO-Spatial 10/10</strong>: SIRA achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Pre-registered, zero-tuning blind <strong>LIBERO-Object 10/10</strong> (frozen commit <code>108648a</code>): SIRA reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
+          <strong>Figure 4:</strong> Official <strong>LIBERO</strong> under matched <code>host_state_api</code> (<code>gpt-6-astra</code>, <code>&le;5</code> dev calls/task). (a) <strong>LIBERO-Spatial 10/10</strong>: SIRA achieves <code>97/100 (97.0%)</code> (<code>p = 0.0386</code> vs. ASPIRE <code>89/100</code>, <code>9/10</code> on top-drawer <code>t4</code> where all baselines score <code>0/10</code>). (b) Held-out <strong>LIBERO-Object 10/10</strong> (framework frozen commit <code>108648a</code>; Stage-1 dev: <code>33</code> LLM calls / <code>171</code> resets across 10 tasks; Stage-2 eval: <code>0</code> LLM calls): SIRA reaches <code>88/100 (88.0%)</code> with <strong>0 zero-score task collapses</strong>, outperforming matched-contract <code>RAX-Protocol (Adapted)</code> (<code>80/100</code>) and <code>SimEX-Protocol</code> (<code>82/100</code>) while statistically tying ASPIRE (<code>90/100</code>, <code>p = 0.824</code>).
         </p>
       </div>
 
@@ -652,7 +654,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
         </div>
         <details>
           <summary>See the run records and the remaining failure</summary>
-          <p>Find <code>s2s_08_crash_nom</code> under <code>craft_full</code>, the archived name for SIRA, in <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2-run1/sim2sim_report.json">Run 1</a> and <a href="https://github.com/tiwater/sira/blob/20955ad/experiments/goal-v3-simex-parity/sim2sim-stage2/sim2sim_report.json">Run 2</a>. Across the 16 simulator cases, passes rose from 4 to 15. The busy-machine case still escalated in both runs. Separately, all four recorded-data checks passed in each run.</p>
+          <p>Find <code>s2s_08_crash_nom</code> under <code>craft_full</code>, the archived name for SIRA, in <a href="https://github.com/tiwater/sira/blob/20955ad/benchmarks/receipts/goal-v3-simex-parity/sim2sim-stage2-run1/sim2sim_report.json">Run 1</a> and <a href="https://github.com/tiwater/sira/blob/20955ad/benchmarks/receipts/goal-v3-simex-parity/sim2sim-stage2/sim2sim_report.json">Run 2</a>. Across the 16 simulator cases, passes rose from 4 to 15. The busy-machine case still escalated in both runs. Separately, all four recorded-data checks passed in each run.</p>
         </details>
       </section>
 
@@ -797,9 +799,9 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
         </p>
       </div>
 
-      <!-- Table 5: Official LIBERO-Spatial + Zero-Tuning Blind LIBERO-Object -->
+      <!-- Table 5: Official LIBERO-Spatial + Held-Out LIBERO-Object -->
       <div class="table-block">
-        <h3>5. Official LIBERO-Spatial (10/10) &amp; Zero-Tuning Blind LIBERO-Object (10/10) <span class="ev-badge ev-sim">simulator (host_state_api)</span></h3>
+        <h3>5. Official LIBERO-Spatial (10/10) &amp; Held-Out LIBERO-Object (10/10; Framework Frozen <code>108648a</code>, Stage-1 Dev 33 LLM / 171 Resets, Stage-2 Eval 0 LLM) <span class="ev-badge ev-sim">simulator (host_state_api)</span></h3>
         <div class="table-wrapper">
           <table class="benchmark-table">
             <thead>
@@ -808,7 +810,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
                 <th>Spatial (n=100)</th>
                 <th>Spatial Dev LLM / Resets</th>
                 <th>Spatial McNemar</th>
-                <th>Blind Object (n=100)</th>
+                <th>Held-Out Object (n=100)</th>
                 <th>Object 0/10 Tasks</th>
                 <th>Object McNemar</th>
               </tr>
@@ -874,7 +876,7 @@ make paper          # Regenerate LaTeX tables from JSON receipts &amp; compile s
         <p class="caption">
           <sup>&dagger;</sup> Local matched-contract adaptation (<code>protocol_adapted_from_rax_2610_22496</code>) combining <code>PROGRESS/TIPS</code> memory, AST subroutine preservation, and a cross-task skill library under identical <code>host_state_api</code> + <code>gpt-6-astra</code> + <code>&le;5</code> dev calls.
           <sup>&ddagger;</sup> Unmatched literature reference (raw <code>256&times;256</code> RGB-D + 3 goal images, Claude Opus 5.5, <code>&le;20</code> interactive episodes/task).
-          <strong>Anti-overfitting audit:</strong> <code>LIBERO-Object</code> was run once on frozen commit <code>108648a</code> with zero tuning; across all 3 external suites (<code>24</code> tasks, <code>280</code> held-out rollouts/method), SIRA totals <strong>257/280 (91.8%)</strong> with <strong>0 collapsed tasks</strong> vs. ASPIRE <code>228/280 (81.4%)</code>.
+          <strong>Freeze &amp; budget audit:</strong> On <code>LIBERO-Object</code> (10 tasks), the SIRA framework was frozen at commit <code>108648a</code> before the suite, Stage-1 per-task development used <code>33</code> LLM calls and <code>171</code> simulator resets, and Stage-2 held-out evaluation ran frozen policies with <code>0</code> online LLM calls; across all 3 external suites (<code>24</code> tasks, <code>280</code> held-out rollouts/method), SIRA totals <strong>257/280 (91.8%)</strong> with <strong>0 collapsed tasks</strong> vs. ASPIRE <code>228/280 (81.4%)</code>.
         </p>
       </div>
     </div>

@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.eef_replay import WaypointSkill
+from benchmarks.robodojo.eef_replay import WaypointSkill
 
 
 def test_observation_motion_requires_open_grips_and_reconciled_arrival():
     bank = (Path(__file__).resolve().parents[1] /
-            "experiments/robodojo-eef-correction/native-pack-development/selected-object")
+            "tests/fixtures/robodojo-eef-correction/native-pack-development/selected-object")
     policy = WaypointSkill(bank/"waypoints.json", grasp_reference=bank/"reference.npz", observe_before_approach=True)
     pose = dict(position=[.30, -.35, .92], quaternion_wxyz=[1,0,0,0],
                 gripper_opening_command=1., frame="environment_origin", link="link6")
@@ -39,10 +39,10 @@ def test_observation_motion_requires_open_grips_and_reconciled_arrival():
 
 def test_head_registration_uses_verified_apex_image(monkeypatch, tmp_path):
     import cv2
-    from benchmarks.robodojo_trax import grasp_registration
+    from benchmarks.robodojo import grasp_registration
 
     bank = (Path(__file__).resolve().parents[1] /
-            "experiments/robodojo-eef-correction/native-pack-development/selected-object")
+            "tests/fixtures/robodojo-eef-correction/native-pack-development/selected-object")
     policy = WaypointSkill(bank / "waypoints.json", grasp_reference=bank / "reference.npz",
                            observe_before_approach=True)
     observed = []

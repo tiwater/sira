@@ -254,3 +254,279 @@ def test_closed_order_retains_explicit_policy_verification_failure(tmp_path):
             assert result["methods"].count("complete_order_delivery") == (1 if attempt == 1 else 0)
     finally:
         driver.close()
+
+
+def test_sira_aer_and_jg1_retained_vs_lost_receipts_and_incomplete_cup_switch_stop(tmp_path, monkeypatch):
+    """`sira-aer` & `sira-jg1`:
+    - Incomplete order stops cleanly if operator re-binds cup A -> cup B mid-order (0 delivery/closure to cup B),
+      while a completed order returns original cup A identity even after cup B is confirmed.
+    - Crash after host effect on `retrieve_and_deliver_cup` or `complete_order_delivery` queries original command_id:
+      advances and completes with total host call count == 1 when host retains receipt, and stops with 0 duplicate
+      host calls when host lost receipt.
+    """
+    from sira.mujoco_cafe_driver import _MuJoCoCafePolicySDK
+    from sira.workcell import unknown_result
+
+    driver = create_host_driver("mujoco_cafe", _mujoco_config())
+    src = builtin_reference_policy_source()
+    sc = {"order_id": "A042", "target_slot": "$SLOT_PICKUP_1", "preset": "sim_dual_cup", "operator_confirmed_cup_id": "obj-cup-a"}
+    orig_wait = _MuJoCoCafePolicySDK.wait_for_coffee_ready
+    orig_deliver = _MuJoCoCafePolicySDK.retrieve_and_deliver_cup
+    orig_close = _MuJoCoCafePolicySDK.complete_order_delivery
+    try:
+        # 1 (`sira-aer`): Incomplete order crashes after brew/wait, operator switches confirmed cup to obj-cup-b -> MUST hold/stop!
+        crash_once = [True]
+
+        def _crash_on_wait(sdk, *a, **kw):
+            r = orig_wait(sdk, *a, **kw)
+            if crash_once[0]:
+                crash_once[0] = False
+                raise TimeoutError("worker died before delivery")
+            return r
+
+        monkeypatch.setattr(_MuJoCoCafePolicySDK, "wait_for_coffee_ready", _crash_on_wait)
+        driver.reset_scenario(sc)
+        with Journal(tmp_path / "aer_incomp.sqlite") as j:
+            r1 = driver.run_policy_scenario(src, command_id="aer-1", scenario=sc, journal=j, enable_journal_proxy=True, journal_run_id="aer-order")
+        assert unknown_result(r1)
+        assert driver.confirm_object("obj-cup-b")["cupId"] == "obj-cup-b"
+        with Journal(tmp_path / "aer_incomp.sqlite") as j:
+            r2 = driver.run_policy_scenario(
+                src, command_id="aer-2", scenario={**sc, "operator_confirmed_cup_id": "obj-cup-b", "resume_after_crash": True},
+                journal=j, enable_journal_proxy=True, journal_run_id="aer-order",
+            )
+        assert unknown_result(r2)
+        assert "retrieve_and_deliver_cup" not in r2["methods"]
+        assert "complete_order_delivery" not in r2["methods"]
+        monkeypatch.setattr(_MuJoCoCafePolicySDK, "wait_for_coffee_ready", orig_wait)
+
+        # 2 (`sira-jg1`): Crash AFTER host completes `retrieve_and_deliver_cup` / `complete_order_delivery` (before SQLite writeback)
+        #    with RETAINED host `_MuJoCoCafePolicySDK` ledger -> reconciles via `query_command_status`, completes with 1 host call total!
+        from sira.contracts import digest
+        from sira.mujoco_cafe_driver import _JournaledMuJoCoSDKProxy, _SAFE_BUILTINS
+
+        ns = {"__builtins__": dict(_SAFE_BUILTINS)}
+        exec(compile(src, "<cafe-ref>", "exec"), ns)
+        run_fn = ns["run_policy"]
+
+        for step_name, orig_fn in (("retrieve_and_deliver_cup", orig_deliver), ("complete_order_delivery", orig_close)):
+            host_calls = [0]
+            cut_armed = [True]
+
+            def _make_cut(fn_ref):
+                def _wrapped(sdk, *a, **kw):
+                    host_calls[0] += 1
+                    return fn_ref(sdk, *a, **kw)
+
+                return _wrapped
+
+            monkeypatch.setattr(_MuJoCoCafePolicySDK, step_name, _make_cut(orig_fn))
+            driver.reset_scenario(sc)
+            retained_host = _MuJoCoCafePolicySDK(driver, sc)
+            db_ret = tmp_path / f"jg1_retained_{step_name}.sqlite"
+            params1 = {"command_prefix": "jg1-a1", "order_id": "A042", "target_slot": "$SLOT_PICKUP_1"}
+            with pytest.raises(TimeoutError):
+                with Journal(db_ret) as j:
+                    proxy1 = _JournaledMuJoCoSDKProxy(retained_host, j, run_id=f"run-{step_name}")
+                    orig_rec = j.record
+
+                    def _cut_before_record(cid, receipt):
+                        if cut_armed[0] and cid.endswith(f":{step_name}") and receipt.get("phase") == "recorded":
+                            cut_armed[0] = False
+                            raise TimeoutError("worker died after host effect before SQLite record")
+                        return orig_rec(cid, receipt)
+
+                    j.record = _cut_before_record  # type: ignore[method-assign]
+                    proxy1._run_policy(run_fn, params1, policy_hash=digest(src), deployment="simulator")
+            assert host_calls[0] == 1
+
+            # Second worker reopens SQLite against the retained host SDK -> reconciles original command_id & completes with 0 duplicate calls!
+            params2 = {"command_prefix": "jg1-a2", "order_id": "A042", "target_slot": "$SLOT_PICKUP_1"}
+            with Journal(db_ret) as j2:
+                proxy2 = _JournaledMuJoCoSDKProxy(retained_host, j2, run_id=f"run-{step_name}")
+                out2 = proxy2._run_policy(run_fn, params2, policy_hash=digest(src), deployment="simulator")
+            assert out2["status"] == "completed" and out2["cup_id"] == "obj-cup-a"
+            assert host_calls[0] == 1  # ZERO duplicate host delivery or business closure!
+            monkeypatch.setattr(_MuJoCoCafePolicySDK, step_name, orig_fn)
+    finally:
+        driver.close()
+
+
+def test_sira_zzc_realman_affordance_ik_ranking_and_cartesian_move_arms() -> None:
+    """`sira-zzc`:
+    1. Plane-3 `es_query_affordances` oversamples geometric proposals, IK-checks BOTH pregrasp and grasp via Plane-1 `preview_motion`,
+       ranks `ik_feasible=True` FIRST even when `max_candidates` is small, and returns honest `status='blocked'`,
+       `reason='no_candidate_waypoint_path_verified'` (policy-recoverable in `attribution.py`) when zero proposals pass IK.
+    2. Plane-1 `MuJoCoRealManCafeHostDriver.move_arms` subdivides Cartesian corridors via chained IK (preventing curved joint-space
+       collisions on the v4 iter_3 waypoint, reaching <15mm tracking error) and reports honest `final_pos_error_m` telemetry.
+    """
+    from types import SimpleNamespace
+    from sira.attribution import classify_mcp_execution
+    from sira.canonical_mcp_host import SiraCanonicalMcpHost
+    from sira.mujoco_realman_cafe_driver import MuJoCoRealManCafeHostDriver
+    from sira.robot_driver import ActuatorCommand
+
+    # Part 1: Plane-3 oversampling, [pregrasp, grasp] IK filtering, IK-first ranking, and honest all-unreachable blocking
+    class _MockEs:
+        def __init__(self, proposals: list[dict[str, Any]]) -> None:
+            self._proposals = proposals
+            self.last_max_candidates = 0
+
+        def query_entity_affordances(self, entity_id: str, **kw: Any) -> dict[str, Any]:
+            self.last_max_candidates = int(kw.get("max_candidates", 0))
+            out_p = list(self._proposals)[: self.last_max_candidates]
+            return {"status": "ready", "decision": "ready", "reason": "ok", "entity_id": entity_id, "proposals": out_p, "candidates": out_p, "best_proposal": out_p[0] if out_p else None}
+
+    def _se3(x: float, y: float, z: float, app_x: float = 1.0, app_y: float = 0.0) -> list[list[float]]:
+        return [[0.0, -app_y, app_x, x], [0.0, app_x, app_y, y], [1.0, 0.0, 0.0, z], [0.0, 0.0, 0.0, 1.0]]
+
+    drv = MuJoCoRealManCafeHostDriver()
+    try:
+        drv.reset("pour_coffee_midair", seed=0)
+        # Put 4 unreachable +Y proposals BEFORE 1 reachable +X proposal; request max_candidates=2!
+        bad_p = {"grasp_pose_4x4": _se3(0.53, 0.24, 0.95, 0.0, 1.0), "pregrasp_pose_4x4": _se3(0.53, 0.12, 0.95, 0.0, 1.0), "score": 0.9}
+        good_p = {"grasp_pose_4x4": _se3(0.484, 0.258, 0.970, 1.0, 0.0), "pregrasp_pose_4x4": _se3(0.384, 0.258, 0.970, 1.0, 0.0), "score": 0.5}
+        es_mix = _MockEs([dict(bad_p), dict(bad_p), dict(bad_p), dict(bad_p), dict(good_p)])
+        host_mix = SiraCanonicalMcpHost(drv, es_bridge=es_mix)
+        host_mix._ensure_es_ingested = lambda **_kw: es_mix  # type: ignore[method-assign]
+        res_mix = host_mix._handle_es_query_affordances({"entity_id": "carafe", "arm": "left_arm", "max_candidates": 2})
+        assert es_mix.last_max_candidates >= 24
+        assert res_mix["status"] == "ready" and len(res_mix["proposals"]) == 2
+        assert res_mix["best_proposal"]["ik_feasible"] is True and res_mix["proposals"][0]["ik_feasible"] is True
+
+        # All proposals IK-unreachable -> honest blocked verdict + policy-recoverable attribution
+        es_none = _MockEs([dict(bad_p), dict(bad_p)])
+        host_none = SiraCanonicalMcpHost(drv, es_bridge=es_none)
+        host_none._ensure_es_ingested = lambda **_kw: es_none  # type: ignore[method-assign]
+        res_none = host_none._handle_es_query_affordances({"entity_id": "carafe", "arm": "left_arm", "max_candidates": 2})
+        # Both verdicts are preserved: perception's own answer stays on the top level and the Plane-1 IK/path
+        # answer is reported next to it, instead of the host overwriting what the producer said.
+        assert res_none["ik_path_verdict"]["decision"] == "blocked"
+        assert res_none["ik_path_verdict"]["reason"] == "no_candidate_waypoint_path_verified"
+        assert "sample[" in res_none["best_candidate"]["ik_refusal"]
+        assert res_none["best_candidate"]["ik_feasible"] is False
+        # Independent kinematic control: the endpoint meets the driver's IK
+        # tolerances, but an intermediate pose on the sampled path fails.
+        from sira.mujoco_realman_cafe_driver import _parse_waypoint
+        waypoint = {"xyz_m": [0.261, 0.296, 1.158], "yaw_rad": 0.1464}
+        xyz, approach, jaw = _parse_waypoint(waypoint, arm="left_arm")
+        _, position_error, angle_error = drv._solve_ik("left_arm", xyz, approach, jaw)
+        assert position_error <= 0.015 and angle_error <= 0.28
+        es_none._proposals = [{"pregrasp_xyz_m": xyz, "grasp_center_xyz_m": xyz, "yaw_rad": 0.1464}]
+        path_result = host_none._handle_es_query_affordances({"entity_id": "fixture", "arm": "left_arm"})
+        # The IK/path refusal is reported next to perception's verdict, never in place of it.
+        assert path_result["ik_path_verdict"]["decision"] == "blocked"
+        assert path_result["ik_path_verdict"]["reason"] == "no_candidate_waypoint_path_verified"
+        assert "sample[5/7]" in path_result["best_candidate"]["ik_refusal"]
+
+        attr_ik = classify_mcp_execution(
+            ast_check={"compliant": True},
+            proxy=SimpleNamespace(
+                perception_blocks=[{"step": 3, "tool": "es_query_affordances", "code": "decision_blocked", "detail": "no_candidate_waypoint_path_verified"}],
+                unknown_events_observed=0, queried_after_unknown=False, acted_after_perception_block=False,
+                non_idempotent_counts={}, non_idempotent_intent_counts={}, limit_refusals=[], dry_run_refusals=[],
+                schema_key_misses=[], contact_aborts=[], sensor_mismatches=[], output_contract_violations=[],
+                methods=["es_query_affordances"], call_count=1, total_physical_steps=0,
+                initial_remaining_steps=80, final_remaining_steps=80, terminal_stationary_ticks=None,
+            ),
+            verify_result={"passed": False},
+            runtime_error=None,
+        )
+        assert attr_ik["layer"] == "policy" and attr_ik["auto_repair_eligible"] is True
+
+        # Part 2: Plane-1 Cartesian move_arms tracks the exact v4 iter_3 waypoint cleanly (<15mm error, 0 carafe collision!)
+        wp_v4 = [[[0.00027, 0.00487, 0.99999, 0.5465], [1.0, 0.00011, -0.00027, 0.1199], [-0.00012, 0.99999, -0.00487, 0.9333], [0.0, 0.0, 0.0, 1.0]]]
+        rec_prev = drv.step_actuators(ActuatorCommand(kind="preview_motion", payload={"arm": "left_arm", "waypoints_xyz_m": wp_v4}))
+        assert rec_prev.ok is True and int(rec_prev.telemetry.get("cartesian_substeps", 0)) >= 2
+        rec_mv = drv.step_actuators(ActuatorCommand(kind="move_arms", payload={"waypoints_by_arm": {"left_arm": wp_v4}, "max_speed_scale": 0.5}, command_id="zzc-cart-1"))
+        assert rec_mv.ok is True and rec_mv.status == "done"
+        assert float(rec_mv.telemetry["final_pos_error_m"]) < 0.015
+        ver_after = drv.verify_episode()
+        assert float(ver_after["metrics"]["carafe_displacement_m"]) < 0.010
+    finally:
+        drv.close()
+
+
+def test_realman_so3_180deg_jaw_flip_and_jaw_symmetry_spec() -> None:
+    """RealMan Plane-1 driver declares 180-deg parallel-jaw symmetry (`jaw_symmetry_period_rad=pi`)
+    and uses exact SO(3) log-map IK + geodesic SE(3) interpolation so 180-deg opposite `jaw_open_axis_xyz`
+    targets converge cleanly without hitting a `cross(v, -v) == 0` deadzone."""
+    import math
+    from sira.mujoco_realman_cafe_driver import MuJoCoRealManCafeHostDriver
+    from sira.robot_driver import ActuatorCommand
+
+    drv = MuJoCoRealManCafeHostDriver()
+    try:
+        spec = drv.get_embodiment_spec()
+        assert spec.jaw_symmetry_period_rad is not None and abs(spec.jaw_symmetry_period_rad - math.pi) < 1e-9
+        assert spec.steady_state_pos_tol_m == 0.012 and spec.steady_state_ang_tol_rad == 0.10
+
+        # 180-deg opposite jaw_open_axis_xyz ([0,-1,0] from reset [0,+1,0]) must converge cleanly (<10mm, <0.06 rad)
+        drv.reset("pour_coffee_midair", seed=0)
+        rec_flip = drv.step_actuators(
+            ActuatorCommand(
+                kind="move_arms",
+                command_id="realman-so3-flip",
+                payload={
+                    "waypoints_by_arm": {
+                        "left_arm": [
+                            {
+                                "xyz_m": [0.384, 0.257, 0.970],
+                                "orientation": {"approach_axis_xyz": [1.0, 0.0, 0.0], "jaw_open_axis_xyz": [0.0, -1.0, 0.0]},
+                            }
+                        ]
+                    }
+                },
+            )
+        )
+        assert rec_flip.ok is True and rec_flip.status == "done"
+        assert float(rec_flip.telemetry["final_pos_error_m"]) < 0.010
+        assert float(rec_flip.telemetry["final_rot_error_rad"]) < 0.06
+        jaw_after = drv.read_raw_sensors(include_frames=False).eef_poses_by_arm["left_arm"]["jaw_open_axis_xyz"]
+        assert jaw_after[1] < -0.98, jaw_after
+
+        # Nearest symmetry-aligned jaw ([0,+1,0]) converges cleanly in 1 segment (<10mm, <0.04 rad)
+        drv.reset("pour_coffee_midair", seed=0)
+        rec_aligned = drv.step_actuators(
+            ActuatorCommand(
+                kind="move_arms",
+                command_id="realman-so3-aligned",
+                payload={
+                    "waypoints_by_arm": {
+                        "left_arm": [
+                            {
+                                "xyz_m": [0.384, 0.257, 0.970],
+                                "orientation": {"approach_axis_xyz": [1.0, 0.0, 0.0], "jaw_open_axis_xyz": [0.0, 1.0, 0.0]},
+                            }
+                        ]
+                    }
+                },
+            )
+        )
+        assert rec_aligned.ok is True and rec_aligned.status == "done"
+        assert float(rec_aligned.telemetry["final_pos_error_m"]) < 0.010
+        assert float(rec_aligned.telemetry["final_rot_error_rad"]) < 0.04
+
+        # Swept-volume collision decision_blocked must route to Path-1 policy repair, never abort Stage 1 as Plane-2 infra!
+        from types import SimpleNamespace
+        from sira.attribution import classify_mcp_execution
+
+        attr_sw = classify_mcp_execution(
+            ast_check={"compliant": True},
+            proxy=SimpleNamespace(
+                perception_blocks=[{"step": 14, "tool": "es_check_swept_clearance", "code": "decision_blocked", "detail": "swept_volume_collision_with_measured_surface"}],
+                unknown_events_observed=0, queried_after_unknown=False, acted_after_perception_block=False,
+                non_idempotent_counts={}, non_idempotent_intent_counts={}, limit_refusals=[], dry_run_refusals=[],
+                schema_key_misses=[], contact_aborts=[], sensor_mismatches=[], output_contract_violations=[],
+                methods=["es_check_swept_clearance"], call_count=1, total_physical_steps=0,
+                initial_remaining_steps=80, final_remaining_steps=80, terminal_stationary_ticks=None,
+            ),
+            verify_result={"passed": False},
+            runtime_error=None,
+        )
+        assert attr_sw["layer"] == "policy" and attr_sw["auto_repair_eligible"] is True
+    finally:
+        drv.close()
+
+
+

@@ -31,7 +31,7 @@ from sira.hitl import (
 )
 from sira.host_driver import FixtureHostDriver, HttpHostDriver
 from sira.knowledge_base import ExecutableKnowledgeBase
-from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.mcp_protocol import McpClient, build_driver_mcp_server
 from sira.regression import RegressionSuite
 from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
@@ -67,8 +67,8 @@ def run_policy(mcp, params):
 """
 
 
-REVISED_V2_OBJECT_CENTRIC_POLICY = """def select_target_object(objs, task_id):
-    wanted = "green_cylinder" if "green" in task_id else "red_cylinder"
+REVISED_V2_OBJECT_CENTRIC_POLICY = """def select_target_object(objs, instruction):
+    wanted = "green_cylinder" if "green" in instruction else "red_cylinder"
     for item in objs:
         if item.get("id") == wanted:
             return item
@@ -94,8 +94,8 @@ def run_policy(mcp, params):
     objs = scene.get("objects") or []
     if not objs:
         return {"status": "no_objects"}
-    task_id = str(params.get("task_id") or "pick_and_place_zone")
-    target = select_target_object(objs, task_id)
+    instruction = str(params.get("instruction") or "")
+    target = select_target_object(objs, instruction)
     zone = (scene.get("zones") or {}).get("target_zone_a") or [0.38, -0.17, 1.0]
     table_z = scene.get("table_top_z_m") or 1.0
     pick_and_place(mcp, target, zone, table_z)
@@ -138,7 +138,7 @@ def shared_so101_driver():
 def _mcp_factory_for(driver):
     lock = threading.RLock()
     srv = build_driver_mcp_server(driver, lock)
-    return lambda: (MCPClient(transport="local", local_server=srv), f"local:{driver.driver_name}")
+    return lambda: (McpClient(transport="local", local_server=srv), f"local:{driver.driver_name}")
 
 
 def test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco(tmp_path: Path, shared_so101_driver, monkeypatch):
@@ -266,7 +266,8 @@ def test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco(tmp_p
 
     with monkeypatch.context() as patch:
         patch.setattr(driver, "low_level_reset_task", reject_live_reset)
-        # A policy memorizing rehearsal seeds must leave the correction open.
+        # A policy depending on privileged `params['seed']` can never pass a Stage-2-equivalent unaided trial,
+        # so the correction must stay open (privilege-free params are enforced before any promotion).
         overfit = REVISED_V2_OBJECT_CENTRIC_POLICY.replace(
             "def run_policy(mcp, params):", "def run_policy(mcp, params):\n    if params.get('seed') not in (0, 1):\n        return {}"
         )
@@ -274,8 +275,8 @@ def test_wrong_object_pick_hitl_takeover_and_unaided_generalization_mujoco(tmp_p
             compiler.setattr(engine, "_llm_fn", lambda _: {"provider": "test", "model": "test", "source": overfit,
                                                            "raw_output": overfit})
             rejected = engine.compile_and_verify_from_correction_sync(correction_id=res["correction_id"])
-            assert all(t["passed_unaided"] for t in rejected["trials"])
-            assert not rejected["holdout"]["passed_unaided"] and not rejected["resolved"]
+            assert not any(t["passed_unaided"] for t in rejected["trials"])
+            assert not rejected["resolved"]
             assert rejected["promotion"] is None and not engine.corrections.get(res["correction_id"]).resolved
         compile_report = engine.compile_and_verify_from_correction_sync(
             correction_id=res["correction_id"],
@@ -526,24 +527,24 @@ def test_http_host_and_console_execution_endpoints(tmp_path: Path):
         try:
             page_res = ui_get(ui_app, "/sira/execution", {})
             assert page_res.status == 200
-            st_res = ui_get(ui_app, "/trax/api/execution/state", {})
+            st_res = ui_get(ui_app, "/sira/api/execution/state", {})
             assert st_res.status == 200
             st_json = json.loads(st_res.body.decode("utf-8"))
             assert st_json["state"] == "idle"
 
-            tk_res = ui_post(ui_app, "/trax/api/execution/takeover", json.dumps({"reason": "UI button"}).encode("utf-8"))
+            tk_res = ui_post(ui_app, "/sira/api/execution/takeover", json.dumps({"reason": "UI button"}).encode("utf-8"))
             assert json.loads(tk_res.body.decode("utf-8"))["ok"] is True
-            sel_res = ui_post(ui_app, "/trax/api/execution/select_target", json.dumps({"object_id": "obj-cup-a"}).encode("utf-8"))
+            sel_res = ui_post(ui_app, "/sira/api/execution/select_target", json.dumps({"object_id": "obj-cup-a"}).encode("utf-8"))
             assert json.loads(sel_res.body.decode("utf-8"))["ok"] is True
-            pk_res = ui_post(ui_app, "/trax/api/execution/pick_selected", b"{}")
+            pk_res = ui_post(ui_app, "/sira/api/execution/pick_selected", b"{}")
             assert json.loads(pk_res.body.decode("utf-8"))["verified_hold"] is True
-            zs_res = ui_post(ui_app, "/trax/api/execution/select_zone", json.dumps({"zone_id": "target_zone_a"}).encode("utf-8"))
+            zs_res = ui_post(ui_app, "/sira/api/execution/select_zone", json.dumps({"zone_id": "target_zone_a"}).encode("utf-8"))
             assert json.loads(zs_res.body.decode("utf-8"))["ok"] is True
-            pl_res = ui_post(ui_app, "/trax/api/execution/place_selected", b"{}")
+            pl_res = ui_post(ui_app, "/sira/api/execution/place_selected", b"{}")
             assert json.loads(pl_res.body.decode("utf-8"))["verified_placement"] is True
             hb_res = ui_post(
                 ui_app,
-                "/trax/api/execution/return_control",
+                "/sira/api/execution/return_control",
                 json.dumps({"disposition": "order_override"}).encode("utf-8"),
             )
             assert json.loads(hb_res.body.decode("utf-8"))["ok"] is True
@@ -1030,7 +1031,7 @@ def test_stateful_reentry_and_interactive_mcp_confirmation_tool_pause(tmp_path: 
         fixture_drv._state["pending_unknown_commands"] = ["brew-unk-99"]
         blocked = ui_post(
             ui_app,
-            "/trax/api/execution/resolve_clarification",
+            "/sira/api/execution/resolve_clarification",
             json.dumps({"selected_option": "obj-cup-b"}).encode("utf-8"),
         )
         blocked_json = json.loads(blocked.body.decode("utf-8"))
@@ -1041,7 +1042,7 @@ def test_stateful_reentry_and_interactive_mcp_confirmation_tool_pause(tmp_path: 
         fixture_drv._state["pending_unknown_commands"] = []
         ok_res = ui_post(
             ui_app,
-            "/trax/api/execution/resolve_clarification",
+            "/sira/api/execution/resolve_clarification",
             json.dumps({"selected_option": "obj-cup-b"}).encode("utf-8"),
         )
         assert json.loads(ok_res.body.decode("utf-8"))["ok"] is True
@@ -1064,8 +1065,8 @@ CLOSED_LOOP_RESILIENT_POLICY = """def observe_clear_scene(mcp):
         scene = mcp.get_scene_objects()
     return scene
 
-def pick_intended_object(objs, task_id):
-    want_green = "green" in (task_id or "")
+def pick_intended_object(objs, instruction):
+    want_green = "green" in (instruction or "")
     for o in objs:
         oid = str(o.get("id") or "")
         app = str(o.get("appearance") or "")
@@ -1076,8 +1077,8 @@ def pick_intended_object(objs, task_id):
     return objs[0] if objs else None
 
 def run_policy(mcp, params):
-    tid = str((params or {}).get("task_id") or "pick_and_place_zone")
-    zone_name = "station_pad" if tid == "place_and_activate_station" else "target_zone_a"
+    instruction = str((params or {}).get("instruction") or "")
+    zone_name = "station_pad" if "station_pad" in instruction else "target_zone_a"
 
     for cycle in range(4):
         scene = observe_clear_scene(mcp)
@@ -1109,7 +1110,7 @@ def run_policy(mcp, params):
 
         if not held:
             objs = scene.get("objects") or []
-            target = pick_intended_object(objs, tid)
+            target = pick_intended_object(objs, instruction)
             if target is None:
                 return {"status": "failed", "reason": "no_target_observed"}
             if target.get("reachable_in_workspace") is False:
@@ -1130,8 +1131,8 @@ def run_policy(mcp, params):
             # Closed-loop re-observation at hover catches mid-approach bumps & averages sensor noise
             s_re1 = observe_clear_scene(mcp)
             s_re2 = observe_clear_scene(mcp)
-            t1 = pick_intended_object(s_re1.get("objects") or [], tid)
-            t2 = pick_intended_object(s_re2.get("objects") or [], tid)
+            t1 = pick_intended_object(s_re1.get("objects") or [], instruction)
+            t2 = pick_intended_object(s_re2.get("objects") or [], instruction)
             if t1 is not None and t2 is not None:
                 if t1.get("reachable_in_workspace") is False or t2.get("reachable_in_workspace") is False:
                     mcp.go_home()
@@ -1167,7 +1168,7 @@ def run_policy(mcp, params):
         mcp.set_gripper(open_ratio=1.0)
         mcp.move_ee(x=zx, y=zy, z=table_z + 0.16, steps=80)
 
-        if tid == "place_and_activate_station":
+        if "station_pad" in instruction:
             act = mcp.activate_workstation(command_id="resilient-station-1")
             if act.get("receipt") == "unknown":
                 mcp.query_command_status(command_id="resilient-station-1")
@@ -1282,13 +1283,13 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             driver.low_level_reset_task("place_and_activate_station", seed=0)
             obs_post = ui_post(
                 ui_app,
-                "/trax/api/execution/interference",
+                "/sira/api/execution/interference",
                 json.dumps({"kind": "obstruct_zone", "params": {"zone_id": "station_pad"}}).encode("utf-8"),
             )
             assert json.loads(obs_post.body.decode("utf-8"))["ok"] is True
 
             # Verify live execution state exposes `scene_occupied_zones` without fabricating hidden state
-            st_before = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+            st_before = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
             assert "brown_block" in (st_before["scene_occupied_zones"].get("station_pad") or [])
 
             ui_app.hitl.start_job(
@@ -1308,7 +1309,7 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             premature_1 = json.loads(
                 ui_post(
                     ui_app,
-                    "/trax/api/execution/resolve_clarification",
+                    "/sira/api/execution/resolve_clarification",
                     json.dumps({"selected_option": "environment_cleared_resume"}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1319,7 +1320,7 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             clear_res = json.loads(
                 ui_post(
                     ui_app,
-                    "/trax/api/execution/interference",
+                    "/sira/api/execution/interference",
                     json.dumps({"kind": "human_clear_zone", "params": {"zone_id": "station_pad"}}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1329,7 +1330,7 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             premature_2 = json.loads(
                 ui_post(
                     ui_app,
-                    "/trax/api/execution/resolve_clarification",
+                    "/sira/api/execution/resolve_clarification",
                     json.dumps({"selected_option": "environment_cleared_resume"}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1339,14 +1340,14 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             # Persistent camera occlusion also blocks `rescan_scene` without leaking hidden poses
             ui_post(
                 ui_app,
-                "/trax/api/execution/interference",
+                "/sira/api/execution/interference",
                 json.dumps({"kind": "occlude_camera", "params": {"mode": "persistent", "clear_on_home": False}}).encode("utf-8"),
             )
             occl_scene = driver.low_level_get_scene_objects(_consume_occlusion_poll=False)
             assert occl_scene["status"] == "insufficient_observability"
             assert occl_scene["objects"] == []
             blocked_rescan = json.loads(
-                ui_post(ui_app, "/trax/api/execution/rescan_scene", b"{}").body.decode("utf-8")
+                ui_post(ui_app, "/sira/api/execution/rescan_scene", b"{}").body.decode("utf-8")
             )
             assert blocked_rescan["ok"] is False
             assert blocked_rescan["status"] == "insufficient_observability"
@@ -1354,11 +1355,11 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             # Human clears camera occlusion -> fresh perception `rescan_scene` unlocks resumption
             ui_post(
                 ui_app,
-                "/trax/api/execution/interference",
+                "/sira/api/execution/interference",
                 json.dumps({"kind": "human_clear_occlusion", "params": {}}).encode("utf-8"),
             )
             ok_rescan = json.loads(
-                ui_post(ui_app, "/trax/api/execution/rescan_scene", b"{}").body.decode("utf-8")
+                ui_post(ui_app, "/sira/api/execution/rescan_scene", b"{}").body.decode("utf-8")
             )
             assert ok_rescan["ok"] is True
             assert ok_rescan["rescan_required"] is False
@@ -1370,7 +1371,7 @@ def test_non_ideal_physical_interference_human_clearance_rescan_and_robot_self_c
             resume_ok = json.loads(
                 ui_post(
                     ui_app,
-                    "/trax/api/execution/resolve_clarification",
+                    "/sira/api/execution/resolve_clarification",
                     json.dumps({"selected_option": "environment_cleared_resume", "candidate_revision": cur_rev}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1500,10 +1501,10 @@ def test_release_held_wrong_object_then_pick_intended_target_mujoco(tmp_path: Pa
             threading.Event().wait(0.05)
         assert driver.low_level_get_robot_state().get("grasped_object_id") == "brown_block"
 
-        assert json.loads(ui_post(ui_app, "/trax/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
+        assert json.loads(ui_post(ui_app, "/sira/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
         assert (
             json.loads(
-                ui_post(ui_app, "/trax/api/execution/select_target", json.dumps({"object_id": "red_cylinder"}).encode("utf-8")).body.decode("utf-8")
+                ui_post(ui_app, "/sira/api/execution/select_target", json.dumps({"object_id": "red_cylinder"}).encode("utf-8")).body.decode("utf-8")
             )["ok"]
             is True
         )
@@ -1512,7 +1513,7 @@ def test_release_held_wrong_object_then_pick_intended_target_mujoco(tmp_path: Pa
         swap_res = json.loads(
             ui_post(
                 ui_app,
-                "/trax/api/execution/pick_selected",
+                "/sira/api/execution/pick_selected",
                 json.dumps({"max_drift_m": 0.025, "replace_held": True}).encode("utf-8"),
             ).body.decode("utf-8")
         )
@@ -1525,7 +1526,7 @@ def test_release_held_wrong_object_then_pick_intended_target_mujoco(tmp_path: Pa
         hb_swap = json.loads(
             ui_post(
                 ui_app,
-                "/trax/api/execution/return_control",
+                "/sira/api/execution/return_control",
                 json.dumps({"disposition": "skill_defect"}).encode("utf-8"),
             ).body.decode("utf-8")
         )
@@ -1601,14 +1602,14 @@ def test_declarative_operation_deduction_and_multistep_chains_mujoco(tmp_path: P
 
         # 2. Live MuJoCo execution of deduced 2-step `[pick_object(red_cylinder), place_object(station_pad)]` from empty jaw!
         driver.low_level_reset_task("place_and_activate_station", seed=0)
-        assert json.loads(ui_post(ui_app, "/trax/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
+        assert json.loads(ui_post(ui_app, "/sira/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
         assert (
             json.loads(
-                ui_post(ui_app, "/trax/api/execution/select_zone", json.dumps({"zone_id": "station_pad"}).encode("utf-8")).body.decode("utf-8")
+                ui_post(ui_app, "/sira/api/execution/select_zone", json.dumps({"zone_id": "station_pad"}).encode("utf-8")).body.decode("utf-8")
             )["ok"]
             is True
         )
-        st_zone = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_zone = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         z_plan = st_zone["deduced_operations"]["focused_plan"]
         assert [s["op"] for s in z_plan["steps"]] == ["pick_object", "place_object"]
         assert z_plan["button_label"] == "Pick `red_cylinder` → Place in `station_pad`"
@@ -1616,61 +1617,61 @@ def test_declarative_operation_deduction_and_multistep_chains_mujoco(tmp_path: P
         exec_2step = json.loads(
             ui_post(
                 ui_app,
-                "/trax/api/execution/execute_operation",
+                "/sira/api/execution/execute_operation",
                 json.dumps({"steps": z_plan["steps"], "max_drift_m": 0.025}).encode("utf-8"),
             ).body.decode("utf-8")
         )
         assert exec_2step["ok"] is True
         assert exec_2step["completed_steps"] == 2
         assert exec_2step["verified_placement"] is True
-        ui_post(ui_app, "/trax/api/execution/return_control", json.dumps({"disposition": "order_override"}).encode("utf-8"))
+        ui_post(ui_app, "/sira/api/execution/return_control", json.dumps({"disposition": "order_override"}).encode("utf-8"))
 
         # 3. Live MuJoCo step-gated 3-step chain `[human_clear_zone, rescan_scene, place_object]` when zone is obstructed!
         driver.low_level_reset_task("place_and_activate_station", seed=0)
         driver.apply_physical_interference(kind="obstruct_zone", params={"zone_id": "station_pad"})
-        assert json.loads(ui_post(ui_app, "/trax/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
-        ui_post(ui_app, "/trax/api/execution/select_target", json.dumps({"object_id": "red_cylinder"}).encode("utf-8"))
-        st_pick = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        assert json.loads(ui_post(ui_app, "/sira/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
+        ui_post(ui_app, "/sira/api/execution/select_target", json.dumps({"object_id": "red_cylinder"}).encode("utf-8"))
+        st_pick = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         ui_post(
             ui_app,
-            "/trax/api/execution/execute_operation",
+            "/sira/api/execution/execute_operation",
             json.dumps({"steps": st_pick["deduced_operations"]["focused_plan"]["steps"]}).encode("utf-8"),
         )
-        ui_post(ui_app, "/trax/api/execution/select_zone", json.dumps({"zone_id": "station_pad"}).encode("utf-8"))
+        ui_post(ui_app, "/sira/api/execution/select_zone", json.dumps({"zone_id": "station_pad"}).encode("utf-8"))
 
         # Step 1 of 3 deduced: `human_clear_zone`
-        st_s1 = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_s1 = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         p_s1 = st_s1["deduced_operations"]["focused_plan"]
         assert [s["op"] for s in p_s1["steps"]] == ["human_clear_zone", "rescan_scene", "place_object"]
         assert p_s1["execution_mode"] == "step_gated"
         r_s1 = json.loads(
-            ui_post(ui_app, "/trax/api/execution/execute_operation", json.dumps({"steps": p_s1["steps"]}).encode("utf-8")).body.decode("utf-8")
+            ui_post(ui_app, "/sira/api/execution/execute_operation", json.dumps({"steps": p_s1["steps"]}).encode("utf-8")).body.decode("utf-8")
         )
         assert r_s1["ok"] is True and r_s1["step_gated"] is True and r_s1["rescan_required"] is True
 
         # Step 2 of 2 automatically deduced next: `rescan_scene`
-        st_s2 = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_s2 = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         p_s2 = st_s2["deduced_operations"]["focused_plan"]
         assert [s["op"] for s in p_s2["steps"]] == ["rescan_scene", "place_object"]
         r_s2 = json.loads(
-            ui_post(ui_app, "/trax/api/execution/execute_operation", json.dumps({"steps": p_s2["steps"]}).encode("utf-8")).body.decode("utf-8")
+            ui_post(ui_app, "/sira/api/execution/execute_operation", json.dumps({"steps": p_s2["steps"]}).encode("utf-8")).body.decode("utf-8")
         )
         assert r_s2["ok"] is True and r_s2["rescan_required"] is False
 
         # Step 3 automatically deduced next: 1-step `place_object` ("Place held object")
-        st_s3 = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_s3 = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         p_s3 = st_s3["deduced_operations"]["focused_plan"]
         assert [s["op"] for s in p_s3["steps"]] == ["place_object"]
         assert p_s3["button_label"] == "Place held object"
         r_s3 = json.loads(
-            ui_post(ui_app, "/trax/api/execution/execute_operation", json.dumps({"steps": p_s3["steps"]}).encode("utf-8")).body.decode("utf-8")
+            ui_post(ui_app, "/sira/api/execution/execute_operation", json.dumps({"steps": p_s3["steps"]}).encode("utf-8")).body.decode("utf-8")
         )
         assert r_s3["ok"] is True and r_s3["verified_placement"] is True
 
         # 4. Verify host-evaluated `available_actions` contract (`get_operator_actions`) has zero multi-step guessing:
         # When gripper is empty after placement, `place:*` actions report `enabled=False, blocked_reason="Nothing held in gripper"`,
         # while `pick:red_cylinder` reports `enabled=True, label="Pick up"`.
-        st_post = json.loads(ui_get(ui_app, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_post = json.loads(ui_get(ui_app, "/sira/api/execution/state", {}).body.decode("utf-8"))
         avail_by_id = {a["action_id"]: a for a in st_post["available_actions"]}
         assert avail_by_id["pick:red_cylinder"]["enabled"] is True
         assert avail_by_id["pick:red_cylinder"]["label"] == "Pick up"
@@ -1717,9 +1718,9 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
 
         driver._simulate_takeover_failure = True
         try:
-            tk_fail = json.loads(ui_post(ui_unconf, "/trax/api/execution/takeover", b"{}").body.decode("utf-8"))
+            tk_fail = json.loads(ui_post(ui_unconf, "/sira/api/execution/takeover", b"{}").body.decode("utf-8"))
             assert tk_fail["ok"] is False
-            st_unconf = json.loads(ui_get(ui_unconf, "/trax/api/execution/state", {}).body.decode("utf-8"))
+            st_unconf = json.loads(ui_get(ui_unconf, "/sira/api/execution/state", {}).body.decode("utf-8"))
             assert st_unconf["state"] == "takeover_unconfirmed"
             assert "did not confirm stop" in (st_unconf["host_authority"].get("detail") or "")
 
@@ -1727,7 +1728,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
             start_blk = json.loads(
                 ui_post(
                     ui_unconf,
-                    "/trax/api/execution/start",
+                    "/sira/api/execution/start",
                     json.dumps({"policy_ref": "builtin:starter_pick_first", "task_id": "pick_and_place_zone"}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1737,7 +1738,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
             reset_blk = json.loads(
                 ui_post(
                     ui_unconf,
-                    "/trax/api/execution/reset_task",
+                    "/sira/api/execution/reset_task",
                     json.dumps({"task_id": "pick_and_place_zone", "seed": 1}).encode("utf-8"),
                 ).body.decode("utf-8")
             )
@@ -1745,14 +1746,14 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
             assert reset_blk["status"] == "recovery_required"
 
             # `confirm_recovery` MUST refuse while host stop is still unconfirmed
-            rec_blk = json.loads(ui_post(ui_unconf, "/trax/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
+            rec_blk = json.loads(ui_post(ui_unconf, "/sira/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
             assert rec_blk["ok"] is False
             assert rec_blk["status"] == "host_not_stopped"
         finally:
             driver._simulate_takeover_failure = False
 
         ee_before_rec = list(driver.low_level_get_robot_state()["ee_pos_m"])
-        rec_ok = json.loads(ui_post(ui_unconf, "/trax/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
+        rec_ok = json.loads(ui_post(ui_unconf, "/sira/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
         assert rec_ok["ok"] is True
         assert rec_ok["status"] == "recovery_confirmed"
         assert rec_ok["state"] == "idle"
@@ -1785,7 +1786,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
     )
     ui_restart = SiraUIApp(base_cfg, driver, restart_ws)
     try:
-        st_int = json.loads(ui_get(ui_restart, "/trax/api/execution/state", {}).body.decode("utf-8"))
+        st_int = json.loads(ui_get(ui_restart, "/sira/api/execution/state", {}).body.decode("utf-8"))
         assert st_int["state"] == "interrupted_restart"
         assert "interrupted by a process restart" in (st_int.get("last_error") or "")
 
@@ -1795,19 +1796,19 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
             ("takeover", {"reason": "Attempt takeover before recovery"}),
         ):
             resp = json.loads(
-                ui_post(ui_restart, f"/trax/api/execution/{endpoint}", json.dumps(payload).encode("utf-8")).body.decode("utf-8")
+                ui_post(ui_restart, f"/sira/api/execution/{endpoint}", json.dumps(payload).encode("utf-8")).body.decode("utf-8")
             )
             assert resp["ok"] is False
             assert resp["status"] == "recovery_required"
 
-        unlock_int = json.loads(ui_post(ui_restart, "/trax/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
+        unlock_int = json.loads(ui_post(ui_restart, "/sira/api/execution/confirm_recovery", b"{}").body.decode("utf-8"))
         assert unlock_int["ok"] is True
         assert unlock_int["state"] == "idle"
         assert not (restart_ws / "runtime" / "pending_clarification.json").exists()
         reset_after = json.loads(
             ui_post(
                 ui_restart,
-                "/trax/api/execution/reset_task",
+                "/sira/api/execution/reset_task",
                 json.dumps({"task_id": "place_and_activate_station", "seed": 0}).encode("utf-8"),
             ).body.decode("utf-8")
         )
@@ -1820,7 +1821,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
     try:
         driver.low_level_reset_task("place_and_activate_station", seed=0)
         driver.apply_physical_interference(kind="obstruct_zone", params={"zone_id": "station_pad"})
-        assert json.loads(ui_post(ui_rescan, "/trax/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
+        assert json.loads(ui_post(ui_rescan, "/sira/api/execution/takeover", b"{}").body.decode("utf-8"))["ok"] is True
 
         driver._simulate_station_timeout = True
         try:
@@ -1878,7 +1879,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
         stale_res = json.loads(
             ui_post(
                 ui_clar,
-                "/trax/api/execution/resolve_clarification",
+                "/sira/api/execution/resolve_clarification",
                 json.dumps({"request_id": "clar-stale-000", "selected_option": "cylinder_a"}).encode("utf-8"),
             ).body.decode("utf-8")
         )
@@ -1890,7 +1891,7 @@ def test_review_fixes_recovery_gate_manual_rescan_and_request_bound_clarificatio
         valid_res = json.loads(
             ui_post(
                 ui_clar,
-                "/trax/api/execution/resolve_clarification",
+                "/sira/api/execution/resolve_clarification",
                 json.dumps({"request_id": active_req_id, "selected_option": "cylinder_a"}).encode("utf-8"),
             ).body.decode("utf-8")
         )
@@ -1911,7 +1912,7 @@ def test_round2_review_fixes_concurrency_evidence_abort_rescan_revision_and_over
     mcp_factory = _mcp_factory_for(driver)
 
     # --- 1. `trax-553`: Recovery and rescan reject missing host authority or empty/missing MCP observations ---
-    class _EmptyMCPClient:
+    class _EmptyMcpClient:
         def __init__(self, tools=(), structured_scene=None):
             self._tools = list(tools)
             self._structured_scene = structured_scene
@@ -1931,7 +1932,7 @@ def test_round2_review_fixes_concurrency_evidence_abort_rescan_revision_and_over
     bare_hitl = HITLSessionController(
         bare_ws,
         driver_getter=lambda: _BareHost(),
-        mcp_client_factory=lambda: (_EmptyMCPClient(), "mock://empty"),  # type: ignore[return-value]
+        mcp_client_factory=lambda: (_EmptyMcpClient(), "mock://empty"),  # type: ignore[return-value]
     )
     with bare_hitl._cond:
         bare_hitl._state = "takeover_unconfirmed"
@@ -1953,7 +1954,7 @@ def test_round2_review_fixes_concurrency_evidence_abort_rescan_revision_and_over
     no_obs_hitl = HITLSessionController(
         tmp_path / "no_obs_ws",
         driver_getter=lambda: _StoppedHostNoObs(),
-        mcp_client_factory=lambda: (_EmptyMCPClient(tools=[], structured_scene={}), "mock://no-obs"),  # type: ignore[return-value]
+        mcp_client_factory=lambda: (_EmptyMcpClient(tools=[], structured_scene={}), "mock://no-obs"),  # type: ignore[return-value]
     )
     with no_obs_hitl._cond:
         no_obs_hitl._state = "takeover_unconfirmed"
@@ -1973,7 +1974,7 @@ def test_round2_review_fixes_concurrency_evidence_abort_rescan_revision_and_over
     empty_dict_hitl = HITLSessionController(
         tmp_path / "empty_dict_obs_ws",
         driver_getter=lambda: _StoppedHostNoObs(),
-        mcp_client_factory=lambda: (_EmptyMCPClient(tools=[{"name": "get_scene_objects"}], structured_scene={}), "mock://empty-dict"),  # type: ignore[return-value]
+        mcp_client_factory=lambda: (_EmptyMcpClient(tools=[{"name": "get_scene_objects"}], structured_scene={}), "mock://empty-dict"),  # type: ignore[return-value]
     )
     with empty_dict_hitl._cond:
         empty_dict_hitl._state = "interrupted_restart"
@@ -2098,3 +2099,78 @@ def test_round2_review_fixes_concurrency_evidence_abort_rescan_revision_and_over
     assert st_ov["last_result"]["status"] == "completed_with_order_override"
     assert st_ov["last_result"]["disposition"] == "order_override"
     assert st_ov["unresolved_skill_defects"] == 0
+
+
+def test_sira_7mn_takeover_host_restart_and_identity_mismatch_recovery_without_resend(tmp_path: Path) -> None:
+    """`sira-7mn`: Reproduce isolated MuJoCo simulator host restart / authority & gripper identity drift
+    during `operator_control` (`session.state=operator_control`, `session.grasped_object_id='green_cylinder'`,
+    while restarted host reports `control_owner='policy'`, `takeover_id=None`, empty gripper). Verify session
+    locks into `takeover_unconfirmed` with explicit `authority_mismatch`, blocks manual actions & handback with
+    ZERO automatic command resend, blocks recovery while an unknown command is pending, and unlocks cleanly
+    only after `confirm_recovery` re-verifies control owner, takeover token, and live scene/gripper state.
+    """
+    from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
+
+    host_1 = MuJoCoSO101HostDriver(_so101_config())
+    host_2: MuJoCoSO101HostDriver | None = None
+    active = [host_1]
+    dispatched_on_restarted_host: list[str] = []
+    try:
+        def _mcp_factory():
+            srv_cur = build_driver_mcp_server(active[0])
+            return (McpClient(transport="local", local_server=srv_cur), srv_cur)
+
+        hitl = HITLSessionController(tmp_path / "hitl_7mn_ws", driver_getter=lambda: active[0], mcp_client_factory=_mcp_factory)
+        host_1.low_level_reset_task("pick_green_and_place_zone", seed=0)
+
+        assert hitl.request_takeover(reason="Inspect and grasp manually")["ok"] is True
+        assert hitl.select_target("green_cylinder")["ok"] is True
+        assert hitl.execute_selected_pick()["ok"] is True
+        st_before = hitl.get_state()
+        assert st_before["state"] == "operator_control"
+        assert st_before["grasped_object_id"] == "green_cylinder"
+
+        # Simulate isolated simulator host restart behind the active session (`control_owner='policy'`, `takeover_id=None`, gripper empty)
+        host_2 = MuJoCoSO101HostDriver(_so101_config())
+        host_2.low_level_reset_task("pick_green_and_place_zone", seed=0)
+        orig_man = host_2.operator_manual_action
+        orig_pick = host_2.operator_pick_object
+        host_2.operator_manual_action = lambda **kw: dispatched_on_restarted_host.append(f"manual:{kw.get('action')}") or orig_man(**kw)  # type: ignore[method-assign]
+        host_2.operator_pick_object = lambda **kw: dispatched_on_restarted_host.append(f"pick:{kw.get('object_id')}") or orig_pick(**kw)  # type: ignore[method-assign]
+        host_2._pending_unknown_workstation_cmd = "cmd-unreconciled-pick-1"
+        active[0] = host_2
+
+        # Manual motion immediately detects mismatch, latches `takeover_unconfirmed`, and sends ZERO commands to host_2
+        man_refused = hitl.execute_manual_action(action="move_delta", params={"dz_m": 0.02})
+        assert man_refused["ok"] is False and man_refused["status"] == "takeover_identity_mismatch"
+        assert dispatched_on_restarted_host == []
+
+        st_drifted = hitl.get_state()
+        assert st_drifted["state"] == "takeover_unconfirmed"
+        assert st_drifted["can_start_or_reset"] is False
+        assert st_drifted["authority_mismatch"] is not None
+        reasons_joined = ",".join(st_drifted["authority_mismatch"]["reasons"])
+        assert "authority_drift" in reasons_joined and "gripper_hold_drift" in reasons_joined
+
+        # While an unknown command is pending on the host, confirm_recovery blocks WITHOUT resending any action
+        rec_blocked = hitl.confirm_recovery()
+        assert rec_blocked["ok"] is False and rec_blocked["status"] == "recovery_blocked_unreconciled"
+        assert rec_blocked["pending_command_id"] == "cmd-unreconciled-pick-1"
+        assert dispatched_on_restarted_host == []
+
+        # Once unknown command is reconciled (without resend) and live stop + scene are verified, confirm_recovery unlocks cleanly
+        host_2._pending_unknown_workstation_cmd = None
+        rec_ok = hitl.confirm_recovery()
+        assert rec_ok["ok"] is True and rec_ok["status"] == "recovery_confirmed"
+        assert rec_ok["state"] == "idle"
+        assert rec_ok["grasped_object_id"] is None
+        st_after = hitl.get_state()
+        assert st_after["state"] == "idle" and st_after["takeover_id"] is None
+        assert st_after["grasped_object_id"] is None and st_after["verified_hold"] is False
+        assert st_after["authority_mismatch"] is None and st_after["can_start_or_reset"] is True
+        assert dispatched_on_restarted_host == []
+    finally:
+        host_1.close()
+        if host_2 is not None:
+            host_2.close()
+

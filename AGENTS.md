@@ -1,14 +1,91 @@
 # SIRA contribution rules
 
-- Preserve the separation between perception owner, SIRA policy execution and host actuation.
+## 1. Core Methodology: Two-Phase CaP & Two-Level LLM Separation
+
+SIRA is a **verifier-guided offline CaP (Code as Policies) evolution and online `0`-code-generation execution** product (`SiraAgentEngine` + AST sandbox + SQLite WAL + Git-versioned `ExecutableKnowledgeBase`). SIRA is NOT a wrapper around hand-coded manipulation macros, handwritten task scripts, or mid-evaluation ReAct chatbots.
+
+### 1.1 Two-Level LLM Distinction (Product Brain vs. Outside Coding Agent)
+For Stage 1 capability discovery, sandbox entry points and tracing what the model received, read the [policy authoring guide](POLICY_AUTHORING.md).
+
+Never conflate the **LLM inside the SIRA product** with an **outside Coding Agent session** (Antigravity / Claude Code / Codex running in a terminal):
+
+| Dimension | **Inner Product LLM (`SiraAgentEngine` Sandbox)** | **Outer Coding Agent Sessions (Terminal / Crew Panes)** |
+| :--- | :--- | :--- |
+| **Identity** | **The robot intelligence under test** (what customers deploy). | **External engineers (`dev`) and independent proctors (`leaderboards`)**. |
+| **Visibility** | **Legal robot sensors only**: MCP `get_robot_state`, `es_*` calibrated 3D spatial receipts, proprioception, and 4-layer attribution. **Zero** access to simulator source code or ground-truth object poses. | **God-view filesystem access**: can read simulator source code, reward functions (`_check_success`), stack traces, and repo files. |
+| **Allowed to write/iterate CaP `run_policy` code?** | **YES — in Stage 1 (`evolve`) ONLY.** Iteratively synthesizes, executes, attributes failures, and repairs `run_policy(mcp, params)` autonomously, then freezes SHA-256 on EKB `main` for **Stage 2 (`eval`, `0` online codegen)**. | **NEVER.** An outside Coding Agent writing, seeding, or editing `run_policy` / `skill.py` (or coaching Stage 1 with step-by-step hints) is **ghostwriting / cheating on the exam**. |
+
+### 1.2 Why Stage 1 (`evolve`) + Stage 2 (`eval`) Both Exist Inside `SiraAgentEngine`
+- **Stage 1 — Autonomous Offline Evolution (`workspaces/<id>/`):** On bounded dev/training seeds (strictly separate from held-out evaluation seeds), `SiraAgentEngine` runs `ActiveProbe -> CaP Policy Synthesis -> AST Sandbox Execution -> 4-Layer Attribution -> Subroutine Diff Repair -> Independent Verification -> EKB main SHA-256 Freeze`. Every promoted policy MUST preserve untruncated LLM synthesis lineage in `workspaces/<id>/traces/llm_calls.jsonl` and live under `workspaces/<id>/knowledge/` (never committed into `src/sira/` or `benchmarks/`).
+- **Stage 2 — Frozen Generalization & Online Execution (`0` Online Code Generation):** Held-out and leaderboard evaluations execute ONE frozen SHA-256 SIRA-generated policy deterministically via `SiraAgentEngine.execute_compiled_policy` with **`0` online LLM calls**, **`0` post-freeze edits**, and **zero privileged `task_id`/`seed` parameters** (receiving only the natural-language `instruction`). Passing Stage 2 provides empirical evidence of spatial generalization over the evaluated variation envelope rather than memorized dev coordinates, with sub-millisecond SIRA governance/sandbox dispatch overhead (excluding physical actuator motion and sensor I/O). Held-out/blind Stage-2 traces are strictly quarantined from Stage-1 training.
+
+### 1.3 Canonical Six-Primitive Domain Ontology & Tri-Path Feedback Routing
+All documentation, UI surfaces, and engineering discussions share ONE canonical vocabulary (detailed in `ARCHITECTURE.md` §1):
+1. **`Objective`** (*Operational Charter*): Lexicographic **`Hard Invariants` ($P_0$ safety/honesty vetoes) $\succ$ `Operational SLOs` ($P_1$ success/latency/budget) over a `Variation Envelope` + `Non-Regression` mandate**—unifying benchmark targets and real-world production SLOs (distinct from a single episode's `Task Instruction`).
+2. **`Embodied World`**: Revision-pinned **4D Spatial State** (`evidencescene`) + versioned **Embodiment Primitives** (`RobotDriver` / `mcp_tools_sha256`).
+3. **`Evolution Engine`**: Offline/sandboxed CaP program synthesizer & subroutine repair compiler (`SiraAgentEngine` Stage 1).
+4. **`Executable Knowledge`**: Git-versioned `EKB` storing composable SHA-256 **`Executable Skills`** + distilled **`Empirical Invariants`** (`FACTS.md` / `FORBIDDEN.md`), auto-gated by `mcp_tools_sha256`, `urdf_sha256`, and `evidence_tier`.
+5. **`Governed Runtime`**: Online `0`-LLM transactional safety hypervisor (AST sandbox, contract-drift gate, SQLite WAL `Intent-Before-Dispatch`, `query_command_status` reconciliation, and HITL authority arbitration).
+6. **`Execution Evidence`**: Immutable receipts, WAL ledgers, traces, and **4-Layer Attribution** routing deterministically into **Path 0 (`Runtime Resolution`, `0` code change)**, **Path 1 (`Inner-Loop Policy Evolution` inside `SiraAgentEngine`)**, or **Path 2 (`Outer-Loop System Diagnosis` via `beads` issues for Plane 1–4 engineering)**.
+
+## 2. Four-Plane Ownership & Hard Boundaries (Zero Gray Areas)
+
+- **Plane 1 — Edge Robot / Thin Simulator Driver (`robot-ros2` or `benchmarks/drivers/`, `<= 800 LOC`):** Owns hardware/simulator bus I/O, **pure URDF FK/IK (including batch IK feasibility filtering over geometric candidates)**, local joint/speed/load safety interlocks (`limit_refusal`), and the `command_id` ledger. Exposes ONLY task-neutral robot primitives (`get_robot_state`, `preview_motion`, C1/contact-guarded waypoint arm motion, gripper open/close/preset, optional base/body motion, `go_home`, `hold`, `query_command_status`, plus harness-isolated `reset`/`verify_episode`). ZERO MCP servers, ZERO manipulation macros, ZERO vision/LLM models, ZERO strategy prompts.
+- **Plane 2 — Independent Spatial Perception (`evidencescene` `v0.13+`, Stateful 4D Spatial Engine):** Owns calibrated raw sensor ingestion, first-class geometric robot registration (`RobotSpec` + cursor-bound `RobotState` with already-FK'd world link capsules, effector poses, and held entities), and orthogonal cursor-pinned 3D spatial queries (entities, pixel backprojection, ROI observation, tri-state swept clearance, diverse Top-K 6-DoF geometric contact proposals, Minkowski drop slots, articulation, precision alignment, and post-action verification). ZERO URDF/IK, ZERO MCP/LLM coupling, ZERO task/NLP verbs (`"pour"`, `"transport_liquid"`), ZERO actuation, ZERO fabricated scene state (`unknown` on occlusion/eviction).
+- **Plane 3 — Canonical SIRA MCP Encapsulation (`src/sira/canonical_mcp_host.py` + `evidencescene_bridge.py`, ONE place system-wide):** Encapsulates Plane-1 `RobotDriver` primitives and Plane-2 `evidencescene` spatial queries into ONE versioned MCP JSON-RPC 2.0 contract (`mcp_tools_sha256`) so EKB CaP skills transfer without `stale_contract` churn. NEVER adds task/benchmark macros or vision inference.
+- **Plane 4 — Pure-Stdlib SIRA CaP Governance & Evolution Core (`src/sira/`):** Owns dynamic MCP discovery, AST sandbox (`src/sira/sandbox.py` + pure side-effect-free math `src/sira/robo_std.py`), SQLite WAL intent journaling, 4-layer attribution, `RepairScreener`, Git `ExecutableKnowledgeBase`, and ONE universal CaP protocol prompt (`src/sira/universal_prompt.py`, `<= 60` lines / `<= 4,000` chars, zero object/task coaching).
+
+## 3. Forbidden Shortcuts & Anti-Cheat Gates (`src/`, `benchmarks/`, `tools/`, `workspaces/`)
+
+- **No composite manipulation macros anywhere:** Forbidden tool patterns include `pick_*`, `place_*`, `grasp_*`, `push_*`, `pull_*`, `insert_*`, `stack_*`, `pour_*`, `spiral_seat`, `retract_clear_view`, `push_hinged_*`, `measure_planar_alignment`, `estimate_heading_axis`, `plan_push_strokes`, `plan_receptacle_slots`, and `wm_verify_*`. Actuation handlers (`move_*`, `set_gripper`, `move_base`) must NEVER read RGB pixels or run visual servoing.
+- **No per-benchmark strategy prompts or instruction stuffing:** `benchmarks/` must NOT define `*_SYSTEM_PROMPT`s. Runners must pass ONLY the unmodified `driver.reset()` task instruction to `SiraAgentEngine`—never append coordinate/recipe hints or override instructions via Python/CLI hooks. MCP tool descriptions must stay `<= 200` chars with zero exam-prep recipes.
+- **No ghostwritten policies or provenance bypasses:** Coding agents MUST NEVER hand-write or manually edit files inside `workspaces/<id>/knowledge/` (`skill.py`, `policies/*.py`, `FACTS.md`), MUST NEVER pass handwritten scripts via `--policy-file` or `resume_policy_source`, and MUST NEVER run legacy monolithic benchmark runners/scripts (`benchmarks/*_policies/*.py`, `benchmarks/*_bench.py`) and report them as SIRA Agent results. Every evaluated/published Stage-2 policy must pass automated `traces/llm_calls.jsonl` AST lineage + clean EKB `main` Git tag verification in `tools/run_cap_workspace.py`.
+- **Strict LOC & file-list ratchets:** Non-driver `benchmarks/` files are frozen (zero new `.py` files; LOC may only decrease). New modules, driver files, or allowlist changes in `src/sira/` or `benchmarks/drivers/` require explicit operator architectural sign-off.
+
+## 4. Hard Role Separation: Verification Sessions vs. Product Engineering Sessions
+
+- **Verification / Leaderboard Sessions (`leaderboards`, per-benchmark panes) — PERMANENTLY CODE-READ-ONLY:**
+  - Benchmarks are a **verification instrument**, never the product goal. Currently active testbeds: **`LADDER`** and **`RoboColiseum`** (`RoboDojo` and `RoboCasa365` are **paused by operator**—do not run them).
+  - Verification sessions have **PERMANENTLY ZERO write permission** to `src/`, `benchmarks/` (except canonical receipt output via `tools/run_cap_workspace.py`), `tools/`, `tests/`, and `evidencescene/`. Never rationalize *"my run finished, so now I am in engineering mode"*.
+  - Run ONLY `tools/run_cap_workspace.py` (`Stage 1 evolve -> Stage 2 eval`). Let the engine finish its bounded development loop. At a terminal outcome, record the split and result, follow §4.1, and stop the scored run.
+  - When `SiraAgentEngine` fails to learn or generalize due to a suspected driver, perception, or core SIRA defect, file an objective, evidence-backed issue in `beads` (`bd create`) with exact reproduction command, workspace trace path, and measurements. Send **ZERO** mid-run hot-patch requests to `dev` / `evidencescene` / `codex`.
+- **Product Engineering Sessions (`dev`) — General Infrastructure Only:**
+  - Work strictly outside benchmark loops by triaging `beads` issues across the product as a whole.
+  - Justify every change in `src/sira/`, `benchmarks/drivers/`, or `evidencescene` by general robotics design and simplicity (prefer deleting/simplifying over adding special cases), never by making one benchmark episode pass.
+  - If a policy fails to solve a task and there is no general infrastructure bug, **do NOT add a macro, prompt tip, or heuristic**—keep the honest score.
+
+### 4.1 Benchmark failure and engine iteration
+
+**Only the product engine authors or repairs executable skills, during Stage 1 on development data.** The proctor's deliverable is a measured outcome and, when warranted, a reproducible issue. The engineering deliverable is a general capability or a verified improvement to the generation process. No outside session may hand-edit or seed a policy, supply a corrective action sequence through a prompt, fixture, resume file or EKB fact, or commission another session to do so.
+
+Check the split first. Held-out evidence stays quarantined even if a component defect is obvious. On development data, use the first observable break in the chain to select the next action.
+
+| Evidence at the point of failure | Owner and next action |
+| --- | --- |
+| A command outcome is unknown, or a spatial query requests another observation | **Path 0, governed runtime and current skill.** Reconcile the original command or reobserve within the run budget. If uncertainty persists, hold or terminate and record it. A proctor never retries a physical action to improve a score. |
+| On `seen_dev`, sensors and primitives meet their contracts, but the generated policy fails | **Path 1, offline engine.** Allow its bounded probe, synthesis, attribution, repair and independent verification loop. After exhaustion, keep the failed score. If the trace shows a recurring synthesis or repair limitation, file a generation-process issue with the failing iteration and the feedback the engine actually received. |
+| A component contradicts its contract, or a required general capability is absent | **Path 2, engineering after the run.** Route sensor transport, calibration delivery, FK/IK and command receipts to Plane 1; calibrated 3D geometry and spatial truth to Plane 2; a mismatch between a producer receipt and the MCP-visible receipt to Plane 3; synthesis, attribution, repair, verification, sandbox or journal defects to Plane 4. For a missing capability, describe the input, expected output and observable acceptance criterion. |
+| Evidence does not distinguish a policy error from a component defect | **Proctor records attribution as unresolved.** State which observation is missing. Engineering reproduces on development data or improves general instrumentation before assigning a fix. |
+| A frozen policy fails on `unseen_blind` or `full_official_frozen` | **Proctor records the original result and stops.** Keep traces, task/seed details and scorer feedback in the evaluation record. Escalate a general failure signature for independent development reproduction. Never feed held-out traces, corrections or examples into Stage 1. Any case used for diagnosis is marked exposed for future generalization claims. |
+
+For example, when an ambiguous observation precedes motion, compare the spatial producer's verdict, the MCP receipt, the feedback supplied to repair, and the generated policy's decision. If MCP dropped the ambiguity, the bridge owner has a concrete regression. If the model saw the ambiguity and generated an unsuitable action on a dev seed, the engine owns the repair. If attribution then labels the episode successful, engineering has a verifier or attribution defect to reproduce.
+
+**Handoff in beads.** Reuse the issue for a recurring failure and append the new evidence. Record the split and evidence tier, run/episode and relevant revisions (including frozen policy SHA if applicable), reproduction command and trace/receipt reference, expected and actual observations, the first divergence, suspected owner or unresolved attribution, and a falsifiable acceptance criterion. Keep privileged evaluation details in the proctor record; the engineering handoff references that record and describes the general invariant. An issue without a diagnosed cause can remain open.
+
+**Engineering and re-entry.** Reproduce on an independent development case before changing the owning layer. For a generation defect, identify which engine step lost usable information or accepted a bad candidate. Compare old and new engine behavior under the same development objective, model/profile, seeds and budget. Retain a regression that checks the failed invariant or independently verified behavior and a control that should still pass. A particular generated program's source text is never the expected answer. Add confirmed benchmark-derived defects to the [incident regression index](tests/fixtures/benchmark-regressions/README.md) with the issue, evidence tier and runnable test.
+
+**What improved?** SIRA is the system under evaluation. A workspace is its output: generated skills, facts, synthesis lineage and execution evidence. A higher score for one frozen SHA supports a claim about that artifact. To claim an improvement in SIRA's ability to generate skills, run the previous and candidate engine revisions in separate, fresh workspaces on the original development reproduction and an independent development variation of the same capability. Use the same starting EKB snapshot (or empty EKB), LLM profile, tool contract, verifier, case list and budget on both sides. Keep the learned files and feedback from one arm out of the other. For a knowledge-transfer claim, declare the starting EKB SHA separately. Compare independently verified outcomes, attempts or calls to reach them, safety vetoes and historical regressions. Report the denominators, including failed runs; repeat stochastic trials before claiming a reliable gain. A score gain confined to the original case remains a case-level result. Infrastructure regressions can close on their own contract tests; a claim about generation quality requires the generation comparison.
+
+After the regression passes, rerun Stage 1 through the canonical runner on development seeds, including relevant non-regression cases. The engine retains synthesis/repair lineage and promotes a newly verified freeze through Gate 2. The proctor then evaluates that frozen SHA on an untouched set under the original scoring protocol. Link the issue, regression result, development run, policy SHA and new evaluation receipt; retain the previous receipt and score. If any step is pending, report the last verified result.
+
+## 5. Safety, Evidence & Integrity Invariants
+
+- Keep `fixture`, `simulator`, `recorded_data`, and `physical_robot` evidence explicitly separate across all receipts, skills, and docs.
+- Preserve strict separation between perception owner (`evidencescene`), SIRA policy execution (`src/sira`), and host actuation (`RobotDriver` / `robot-ros2`).
 - Never add inferred or fabricated scene state to improve a demonstration.
-- Document existing producer/state ownership before changing an integration.
-- Unknown physical outcomes require reconciliation; do not automatically retry non-idempotent actions.
-- Do not claim exactly-once physical execution from a local journal alone.
-- Model output is a draft. Syntax validation is not hardware approval or safety verification.
-- Keep fixture, simulator, recorded-data and physical-robot evidence explicitly separate.
-- No hard-coded private machine paths, credentials, live endpoints or customer data.
-- Literature records belong in references/catalog.json and references/references.bib.
-  Record reading depth honestly; do not invent authors, results or publication venues.
-- Test failure, restart, identity drift and partial execution, not just happy paths.
-- New robot actions require documented host capability contracts and verification.
+- Intended contact is not a collision only when Plane 2 certifies it: the swept segment must be bound to one certified affordance candidate and its scene cursor, and only the commanded target's contact region within that candidate's jaw/contact envelope may be excluded. Any other entity, target penetration outside that envelope, unbound waypoints or a stale cursor remains `blocked`/`unknown` and keeps the `P0` no-actuation-after-perception-block veto; never relax thresholds to reach `clear`.
+- Unknown physical outcomes require query-first reconciliation (`query_command_status`); never blindly retry non-idempotent actions, and never claim distributed physical exactly-once execution from a local journal alone.
+- Model output is a draft; syntax/AST validation is not hardware safety certification.
+- No hard-coded private machine paths, credentials, live endpoints, or customer data.
+- Literature records belong in `references/catalog.json` and `references/references.bib` with honest reading depth; never invent citations or venues.
+- Test failure, restart, identity drift, and partial execution, not just happy paths.

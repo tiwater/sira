@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="realman_rm75_dual_drip_cafe">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" noslip_iterations="3"/>
+
+  <visual>
+    <headlight diffuse="0.56 0.56 0.58" ambient="0.34 0.34 0.36" specular="0.20 0.20 0.20"/>
+    <rgba haze="0.93 0.94 0.96 1"/>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture name="tex_sky" type="skybox" builtin="gradient" rgb1="0.94 0.95 0.96" rgb2="0.80 0.82 0.86" width="256" height="256"/>
+    <texture name="tex_floor" type="2d" builtin="checker" rgb1="0.72 0.73 0.74" rgb2="0.68 0.69 0.70" width="256" height="256"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="16 16" reflectance="0.06" specular="0.1"/>
+    <material name="mat_tablecloth" rgba="0.94 0.94 0.93 1" specular="0.10" shininess="0.15"/>
+    <material name="mat_tablecloth_shade" rgba="0.87 0.87 0.86 1" specular="0.08" shininess="0.12"/>
+    <material name="mat_partition_frame" rgba="0.14 0.15 0.17 1" specular="0.25" shininess="0.35"/>
+    <material name="mat_frosted_glass" rgba="0.84 0.86 0.89 0.52" specular="0.45" shininess="0.60"/>
+
+    <!-- RealMan RM75 Two-Tone Humanoid Livery -->
+    <material name="mat_robot_white" rgba="0.95 0.95 0.96 1" specular="0.35" shininess="0.45"/>
+    <material name="mat_robot_gray" rgba="0.54 0.56 0.59 1" specular="0.22" shininess="0.30"/>
+    <material name="mat_robot_silver" rgba="0.75 0.78 0.81 1" specular="0.65" shininess="0.75"/>
+    <material name="mat_robot_torso" rgba="0.94 0.94 0.95 1" specular="0.30" shininess="0.40"/>
+    <material name="mat_joint_black" rgba="0.11 0.12 0.14 1" specular="0.35" shininess="0.50"/>
+    <material name="mat_led_blue" rgba="0.06 0.58 0.98 1" emission="0.48" specular="0.5"/>
+    <material name="mat_gripper_black" rgba="0.13 0.14 0.16 1" specular="0.30" shininess="0.45"/>
+    <material name="mat_pad_rubber" rgba="0.09 0.09 0.10 1" specular="0.08" shininess="0.1"/>
+    <material name="mat_lens_dark" rgba="0.05 0.07 0.12 1" specular="0.8" shininess="0.9"/>
+
+    <!-- Drip Coffee Maker & Glass Carafe -->
+    <material name="mat_machine_cream" rgba="0.93 0.91 0.86 1" specular="0.28" shininess="0.45"/>
+    <material name="mat_machine_cream_dark" rgba="0.85 0.83 0.78 1" specular="0.18" shininess="0.30"/>
+    <material name="mat_stainless" rgba="0.76 0.78 0.80 1" specular="0.75" shininess="0.82" reflectance="0.18"/>
+    <material name="mat_stainless_dark" rgba="0.36 0.38 0.40 1" specular="0.50" shininess="0.65"/>
+    <material name="mat_screen_black" rgba="0.06 0.07 0.08 1" specular="0.65" shininess="0.85"/>
+    <material name="mat_screen_led" rgba="0.85 0.93 1.00 1" emission="0.65"/>
+    <material name="mat_accent_red" rgba="0.78 0.14 0.18 1" specular="0.25" shininess="0.35"/>
+    <material name="mat_smoked_tank" rgba="0.13 0.14 0.16 0.64" specular="0.55" shininess="0.75"/>
+    <material name="mat_water_fill" rgba="0.62 0.78 0.88 0.45" specular="0.40" shininess="0.60"/>
+    <material name="mat_glass_carafe" rgba="0.86 0.91 0.90 0.36" specular="0.80" shininess="0.90"/>
+    <material name="mat_coffee_liquid" rgba="0.16 0.08 0.04 0.94" specular="0.45" shininess="0.70"/>
+    <material name="mat_carafe_lid" rgba="0.20 0.21 0.23 1" specular="0.30" shininess="0.45"/>
+    <material name="mat_hotplate" rgba="0.16 0.16 0.18 1" specular="0.20" shininess="0.30"/>
+
+    <!-- Blue Drip Pad & Vertical Cup Dispenser -->
+    <material name="mat_blue_pad" rgba="0.42 0.72 0.88 1" specular="0.20" shininess="0.30"/>
+    <material name="mat_drip_slot" rgba="0.21 0.44 0.60 1" specular="0.10" shininess="0.15"/>
+    <material name="mat_dispenser_cream" rgba="0.92 0.89 0.80 1" specular="0.24" shininess="0.35"/>
+    <material name="mat_acrylic_tube" rgba="0.88 0.93 0.97 0.30" specular="0.80" shininess="0.90"/>
+    <material name="mat_kraft_cup" rgba="0.70 0.53 0.36 1" specular="0.10" shininess="0.15"/>
+    <material name="mat_cup_rim" rgba="0.92 0.88 0.80 1" specular="0.12" shininess="0.18"/>
+    <material name="mat_pour_zone" rgba="0.80 0.83 0.87 1" specular="0.15" shininess="0.25"/>
+
+    <!-- Deduplicated RealMan LSRX / RM75 STL Meshes -->
+    <mesh name="base_link" file="base_link.stl"/>
+    <mesh name="base_link_2" file="base_link_2.stl"/>
+    <mesh name="wheel" file="wheel.stl"/>
+    <mesh name="xt_link_1" file="xt_link_1.stl"/>
+    <mesh name="xt_link_2" file="xt_link_2.stl"/>
+    <mesh name="dt_link" file="dt_link.stl"/>
+    <mesh name="yb_link" file="yb_link.stl"/>
+    <mesh name="xb_link" file="xb_link.stl"/>
+    <mesh name="jb_link" file="jb_link.stl"/>
+    <mesh name="tb_link" file="tb_link.stl"/>
+    <mesh name="left_arm_base_link" file="left_arm_base_link.stl"/>
+    <mesh name="right_arm_base_link" file="right_arm_base_link.stl"/>
+    <mesh name="rm75_link_1" file="rm75_link_1.stl"/>
+    <mesh name="rm75_link_2" file="rm75_link_2.stl"/>
+    <mesh name="rm75_link_3" file="rm75_link_3.stl"/>
+    <mesh name="rm75_link_4" file="rm75_link_4.stl"/>
+    <mesh name="rm75_link_5" file="rm75_link_5.stl"/>
+    <mesh name="rm75_link_6" file="rm75_link_6.stl"/>
+    <mesh name="rm75_link_7" file="rm75_link_7.stl"/>
+    <mesh name="rm75_link_8" file="rm75_link_8.stl"/>
+    <mesh name="gripper_base" file="gripper_base.stl"/>
+    <mesh name="gripper_link_1" file="gripper_link_1.stl"/>
+    <mesh name="gripper_link_2" file="gripper_link_2.stl"/>
+    <mesh name="gripper_rlink_1" file="gripper_rlink_1.stl"/>
+    <mesh name="gripper_rlink_2" file="gripper_rlink_2.stl"/>
+    <mesh name="gripper_left_support" file="gripper_left_support.stl"/>
+    <mesh name="gripper_right_support" file="gripper_right_support.stl"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.35 0.90 2.40" dir="-0.12 -0.32 -0.94" diffuse="0.82 0.82 0.80" specular="0.28 0.28 0.28" castshadow="true"/>
+    <light name="fill_light" pos="-0.40 -0.80 2.10" dir="0.30 0.35 -0.88" diffuse="0.46 0.47 0.50" specular="0.12 0.12 0.12" castshadow="false"/>
+    <light name="rim_light" pos="1.35 0.10 1.90" dir="-0.75 -0.05 -0.66" diffuse="0.32 0.32 0.35" specular="0.14 0.14 0.14" castshadow="false"/>
+
+    <!-- Calibrated Studio Cameras -->
+    <camera name="overview" pos="-0.24 1.36 1.36" quat="-0.1500053 -0.1172133 0.6044549 0.7735591" fovy="46"/>
+    <camera name="front_view" pos="1.35 -0.35 1.40" quat="0.6828405 0.4603550 0.3171093 0.4703655" fovy="48"/>
+
+    <!-- Studio Floor -->
+    <geom name="floor" type="plane" size="4 4 0.1" material="mat_floor" contype="1" conaffinity="1"/>
+
+    <!-- Dark-Framed Frosted Studio Partition Backdrop behind Table (matches full-site photo) -->
+    <body name="studio_partition" pos="0.98 -0.06 0.98">
+      <geom name="part_glass" type="box" size="0.008 0.56 0.72" material="mat_frosted_glass" contype="0" conaffinity="0" group="0"/>
+      <geom name="part_frame_top" type="box" size="0.018 0.59 0.022" pos="0 0 0.73" material="mat_partition_frame" contype="0" conaffinity="0" group="0"/>
+      <geom name="part_frame_bot" type="box" size="0.018 0.59 0.022" pos="0 0 -0.73" material="mat_partition_frame" contype="0" conaffinity="0" group="0"/>
+      <geom name="part_frame_l" type="box" size="0.018 0.022 0.75" pos="0 0.57 0" material="mat_partition_frame" contype="0" conaffinity="0" group="0"/>
+      <geom name="part_frame_r" type="box" size="0.018 0.022 0.75" pos="0 -0.57 0" material="mat_partition_frame" contype="0" conaffinity="0" group="0"/>
+    </body>
+
+    <!-- White Cloth-Draped Workstation Table (z_top = 0.860 m) -->
+    <body name="counter" pos="0 0 0">
+      <geom name="table_top" type="box" size="0.32 0.58 0.020" pos="0.60 0.0 0.8400" material="mat_tablecloth" friction="0.9 0.02 0.005" contype="1" conaffinity="1"/>
+      <geom name="table_skirt" type="box" size="0.312 0.572 0.4075" pos="0.60 0.0 0.4225" material="mat_tablecloth_shade" contype="1" conaffinity="1"/>
+      <!-- Subtle target coaster / pour pad on front counter -->
+      <geom name="pour_zone_pad" type="cylinder" size="0.046 0.0012" pos="0.41 -0.020 0.8612" material="mat_pour_zone" contype="0" conaffinity="0" group="0"/>
+      <site name="pour_target_site" pos="0.41 -0.020 0.8620" size="0.005" rgba="0.1 0.6 0.9 0.0"/>
+    </body>
+
+    <!-- LEFT (+Y): Grind-and-Brew Drip Coffee Maker -->
+    <body name="drip_coffee_maker" pos="0 0 0">
+      <geom name="cm_base_vis" type="box" size="0.135 0.150 0.014" pos="0.635 0.200 0.8740" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_base_col" type="box" size="0.135 0.150 0.014" pos="0.635 0.200 0.8740" contype="1" conaffinity="1" group="3"/>
+      <geom name="cm_rear_vis" type="box" size="0.068 0.150 0.176" pos="0.702 0.200 1.0640" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_rear_col" type="box" size="0.066 0.148 0.176" pos="0.702 0.200 1.0640" contype="1" conaffinity="1" group="3"/>
+      <geom name="cm_left_wall_vis" type="box" size="0.060 0.014 0.174" pos="0.584 0.336 1.0630" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_left_wall_col" type="box" size="0.058 0.014 0.174" pos="0.584 0.336 1.0630" contype="1" conaffinity="1" group="3"/>
+      <geom name="cm_water_tank" type="box" size="0.092 0.020 0.145" pos="0.642 0.371 1.0350" material="mat_smoked_tank" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_water_level" type="box" size="0.086 0.015 0.088" pos="0.642 0.371 0.9820" material="mat_water_fill" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_water_lid" type="box" size="0.094 0.022 0.008" pos="0.642 0.371 1.1880" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_side_dial" type="cylinder" size="0.012 0.006" pos="0.585 0.353 1.1850" quat="0.707107 0.707107 0 0" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_head_vis" type="box" size="0.068 0.148 0.070" pos="0.578 0.200 1.1680" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_head_col" type="box" size="0.066 0.146 0.068" pos="0.578 0.200 1.1680" contype="1" conaffinity="1" group="3"/>
+      <geom name="cm_stainless_band_l" type="box" size="0.068 0.084 0.022" pos="0.574 0.244 1.1140" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_stainless_band_r" type="box" size="0.068 0.047 0.022" pos="0.574 0.102 1.1140" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_bay_divider" type="box" size="0.030 0.010 0.098" pos="0.616 0.154 0.9900" material="mat_machine_cream_dark" contype="1" conaffinity="1" group="0"/>
+      <geom name="cm_brew_funnel_top" type="cylinder" size="0.046 0.016" pos="0.568 0.240 1.0820" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_brew_funnel_tip" type="cylinder" size="0.028 0.014" pos="0.568 0.240 1.0580" material="mat_machine_cream_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_single_spout" type="cylinder" size="0.022 0.018" pos="0.565 0.105 1.0780" material="mat_machine_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_hotplate" type="cylinder" size="0.062 0.002" pos="0.568 0.240 0.8880" material="mat_hotplate" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_drip_base" type="box" size="0.056 0.046 0.002" pos="0.565 0.105 0.8880" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_0" type="box" size="0.0035 0.042 0.002" pos="0.5230 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_1" type="box" size="0.0035 0.042 0.002" pos="0.5398 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_2" type="box" size="0.0035 0.042 0.002" pos="0.5566 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_3" type="box" size="0.0035 0.042 0.002" pos="0.5734 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_4" type="box" size="0.0035 0.042 0.002" pos="0.5902 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="drip_slat_5" type="box" size="0.0035 0.042 0.002" pos="0.6070 0.105 0.8900" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_badge" type="box" size="0.002 0.028 0.009" pos="0.508 0.155 1.1650" material="mat_accent_red" contype="0" conaffinity="0" group="0"/>
+      <body name="cm_control_panel" pos="0.570 0.170 1.2440" quat="0.9780309 0.0000000 -0.2084599 0.0000000">
+        <geom name="cm_screen_glass" type="box" size="0.052 0.095 0.006" material="mat_screen_black" contype="0" conaffinity="0" group="0"/>
+        <geom name="cm_screen_clock" type="box" size="0.008 0.024 0.001" pos="-0.008 0.030 0.0065" material="mat_screen_led" contype="0" conaffinity="0" group="0"/>
+        <geom name="cm_screen_btn1" type="cylinder" size="0.005 0.001" pos="0.016 0.045 0.0065" material="mat_screen_led" contype="0" conaffinity="0" group="0"/>
+        <geom name="cm_screen_btn2" type="cylinder" size="0.005 0.001" pos="0.016 0.015 0.0065" material="mat_screen_led" contype="0" conaffinity="0" group="0"/>
+        <geom name="cm_screen_btn3" type="cylinder" size="0.005 0.001" pos="0.016 -0.015 0.0065" material="mat_screen_led" contype="0" conaffinity="0" group="0"/>
+        <geom name="cm_screen_btn4" type="cylinder" size="0.005 0.001" pos="0.016 -0.045 0.0065" material="mat_screen_led" contype="0" conaffinity="0" group="0"/>
+      </body>
+      <geom name="cm_bean_hopper" type="box" size="0.068 0.068 0.028" pos="0.688 0.270 1.2660" material="mat_smoked_tank" contype="0" conaffinity="0" group="0"/>
+      <geom name="cm_hopper_lid" type="box" size="0.070 0.070 0.007" pos="0.688 0.270 1.3000" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+    </body>
+
+    <!-- FREE-BODY Clear Glass Coffee Carafe with Metallic/Black D-Handle -->
+    <body name="coffee_carafe" pos="0.568 0.240 0.8900">
+      <freejoint name="coffee_carafe_free"/>
+      <inertial pos="0 0 0.046" mass="0.38" diaginertia="0.0009 0.0009 0.0007"/>
+      <!-- A flat-bottomed vessel needs a flat support: MuJoCo generates a SINGLE contact point for a cylinder
+           resting on a plane, so a cylinder-only base rocks on its rim and walks ~7 um/step with no robot command
+           (measured: 22 mm drift over 3000 steps, 37-42 mm over a 5000-step episode). The inscribed square foot
+           (0.038*sqrt(2) = 0.054, inside the cylinder footprint) protrudes 2 mm below the body so it alone
+           carries the load and yields four contact points; the body cylinder keeps its full round side profile
+           for grasping and no longer touches the plate. -->
+      <geom name="carafe_foot_col" type="box" size="0.038 0.038 0.004" pos="0 0 0.002" friction="0.9 0.02 0.005" solref="0.015 1.0" contype="1" conaffinity="1" group="3"/>
+      <geom name="carafe_base_col" type="cylinder" size="0.054 0.062" pos="0 0 0.062" friction="0.9 0.02 0.005" solref="0.015 1.0" contype="1" conaffinity="1" group="3"/>
+      <geom name="carafe_base_ring" type="cylinder" size="0.054 0.004" pos="0 0 0.004" material="mat_stainless_dark" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_coffee_fill" type="cylinder" size="0.049 0.032" pos="0 0 0.040" material="mat_coffee_liquid" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_glass_body" type="cylinder" size="0.054 0.056" pos="0 0 0.064" material="mat_glass_carafe" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_glass_neck" type="cylinder" size="0.046 0.010" pos="0 0 0.126" material="mat_glass_carafe" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_collar" type="cylinder" size="0.048 0.007" pos="0 0 0.135" material="mat_carafe_lid" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_lid" type="cylinder" size="0.043 0.006" pos="0 0 0.145" material="mat_carafe_lid" contype="0" conaffinity="0" group="0"/>
+      <geom name="carafe_spout_lip" type="box" size="0.012 0.016 0.009" pos="0 -0.052 0.138" material="mat_carafe_lid" contype="0" conaffinity="0" group="0"/>
+      <site name="carafe_spout" pos="0 -0.064 0.142" size="0.005" rgba="0.8 0.4 0.1 0.0"/>
+      <body name="carafe_handle_frame" pos="0 0 0" quat="0.9945219 0.0000000 0.0000000 -0.1045285">
+        <geom name="carafe_handle_top" type="box" size="0.024 0.009 0.008" pos="-0.064 0 0.128" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+        <geom name="carafe_handle_bot" type="box" size="0.022 0.009 0.008" pos="-0.064 0 0.024" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+        <geom name="carafe_handle_bar_silver" type="box" size="0.006 0.010 0.054" pos="-0.088 0 0.076" material="mat_stainless" contype="0" conaffinity="0" group="0"/>
+        <geom name="carafe_handle_bar_grip" type="box" size="0.007 0.009 0.048" pos="-0.079 0 0.076" material="mat_carafe_lid" contype="0" conaffinity="0" group="0"/>
+        <geom name="carafe_handle_col" type="box" size="0.010 0.011 0.050" pos="-0.083 0 0.076" friction="1.8 0.04 0.01" solref="0.012 1.0" contype="1" conaffinity="1" group="3"/>
+        <site name="carafe_handle_grasp" pos="-0.083 0 0.076" size="0.005" rgba="0.2 0.9 0.2 0.0"/>
+      </body>
+    </body>
+
+    <!-- RIGHT (-Y, directly adjacent to coffee maker): Light-Blue Slotted Drip Pad -->
+    <body name="blue_drip_mat" pos="0.545 -0.095 0.8680">
+      <geom name="blue_pad_body" type="box" size="0.105 0.125 0.008" material="mat_blue_pad" friction="1.0 0.02 0.005" contype="1" conaffinity="1"/>
+      <geom name="mat_slot_0_0" type="cylinder" size="0.0085 0.001" pos="-0.0680 -0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_0_1" type="cylinder" size="0.0085 0.001" pos="-0.0680 -0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_0_2" type="cylinder" size="0.0085 0.001" pos="-0.0680 0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_0_3" type="cylinder" size="0.0085 0.001" pos="-0.0680 0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_1_0" type="cylinder" size="0.0085 0.001" pos="-0.0230 -0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_1_1" type="cylinder" size="0.0085 0.001" pos="-0.0230 -0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_1_2" type="cylinder" size="0.0085 0.001" pos="-0.0230 0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_1_3" type="cylinder" size="0.0085 0.001" pos="-0.0230 0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_2_0" type="cylinder" size="0.0085 0.001" pos="0.0230 -0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_2_1" type="cylinder" size="0.0085 0.001" pos="0.0230 -0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_2_2" type="cylinder" size="0.0085 0.001" pos="0.0230 0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_2_3" type="cylinder" size="0.0085 0.001" pos="0.0230 0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_3_0" type="cylinder" size="0.0085 0.001" pos="0.0680 -0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_3_1" type="cylinder" size="0.0085 0.001" pos="0.0680 -0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_3_2" type="cylinder" size="0.0085 0.001" pos="0.0680 0.0280 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+      <geom name="mat_slot_3_3" type="cylinder" size="0.0085 0.001" pos="0.0680 0.0820 0.0082" material="mat_drip_slot" contype="0" conaffinity="0" group="0"/>
+    </body>
+
+    <!-- Cream-White L-Shaped Vertical Cup Dispenser (slim pillar tucked behind-left of cup, open front & right!) -->
+    <body name="cup_dispenser" pos="0 0 0">
+      <!-- Rounded-profile cream base foot on blue drip pad -->
+      <geom name="disp_base_vis" type="box" size="0.050 0.068 0.005" pos="0.542 -0.125 0.8810" material="mat_dispenser_cream" contype="1" conaffinity="1"/>
+      <!-- Slim vertical L-column tucked behind-left (+X/+Y) so hanging kraft cup is unobstructed in front-left view -->
+      <geom name="disp_spine_vis" type="box" size="0.016 0.014 0.122" pos="0.576 -0.072 1.0040" material="mat_dispenser_cream" contype="1" conaffinity="1"/>
+      <!-- Cantilevered upper arm reaching from spine to cup collar -->
+      <geom name="disp_collar_arm" type="box" size="0.036 0.044 0.014" pos="0.550 -0.108 1.1100" material="mat_dispenser_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="disp_collar_ring" type="cylinder" size="0.050 0.016" pos="0.525 -0.145 1.1100" material="mat_dispenser_cream" contype="0" conaffinity="0" group="0"/>
+      <geom name="disp_collar_col" type="cylinder" size="0.048 0.014" pos="0.525 -0.145 1.1120" contype="1" conaffinity="1" group="3"/>
+      <!-- Tall clear acrylic cylindrical tube + white top cap -->
+      <geom name="disp_clear_tube" type="cylinder" size="0.046 0.118" pos="0.525 -0.145 1.2440" material="mat_acrylic_tube" contype="0" conaffinity="0" group="0"/>
+      <geom name="disp_top_cap" type="cylinder" size="0.048 0.006" pos="0.525 -0.145 1.3660" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_body_0" type="cylinder" size="0.0355 0.036" pos="0.525 -0.145 1.0650" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_rim_0" type="cylinder" size="0.0395 0.0032" pos="0.525 -0.145 1.1020" material="mat_cup_rim" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_body_1" type="cylinder" size="0.0355 0.036" pos="0.525 -0.145 1.0980" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_rim_1" type="cylinder" size="0.0395 0.0032" pos="0.525 -0.145 1.1350" material="mat_cup_rim" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_body_2" type="cylinder" size="0.0355 0.036" pos="0.525 -0.145 1.1310" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_rim_2" type="cylinder" size="0.0395 0.0032" pos="0.525 -0.145 1.1680" material="mat_cup_rim" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_body_3" type="cylinder" size="0.0355 0.036" pos="0.525 -0.145 1.1640" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="reserve_cup_rim_3" type="cylinder" size="0.0395 0.0032" pos="0.525 -0.145 1.2010" material="mat_cup_rim" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_ret_tab_0" type="sphere" size="0.0045" pos="0.56189 -0.12370 1.0335" material="mat_pad_rubber" friction="0.45 0.01 0.001" solref="0.045 1.0" solimp="0.55 0.80 0.005" contype="1" conaffinity="1" group="3"/>
+      <geom name="cup_ret_tab_1" type="sphere" size="0.0045" pos="0.48811 -0.12370 1.0335" material="mat_pad_rubber" friction="0.45 0.01 0.001" solref="0.045 1.0" solimp="0.55 0.80 0.005" contype="1" conaffinity="1" group="3"/>
+      <geom name="cup_ret_tab_2" type="sphere" size="0.0045" pos="0.52500 -0.18760 1.0335" material="mat_pad_rubber" friction="0.45 0.01 0.001" solref="0.045 1.0" solimp="0.55 0.80 0.005" contype="1" conaffinity="1" group="3"/>
+    </body>
+
+    <!-- FREE-BODY Protruding Bottom Kraft Paper Cup -->
+    <body name="paper_cup" pos="0.525 -0.145 0.9460">
+      <freejoint name="paper_cup_free"/>
+      <inertial pos="0 0 0.048" mass="0.028" diaginertia="3.5e-5 3.5e-5 2.6e-5"/>
+      <geom name="cup_vis_1" type="cylinder" size="0.0285 0.009" pos="0 0 0.009" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_2" type="cylinder" size="0.0300 0.009" pos="0 0 0.025" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_3" type="cylinder" size="0.0315 0.009" pos="0 0 0.041" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_4" type="cylinder" size="0.0330 0.009" pos="0 0 0.057" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_5" type="cylinder" size="0.0345 0.009" pos="0 0 0.073" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_6" type="cylinder" size="0.0360 0.009" pos="0 0 0.088" material="mat_kraft_cup" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_vis_rim" type="cylinder" size="0.0415 0.0035" pos="0 0 0.0955" material="mat_cup_rim" contype="0" conaffinity="0" group="0"/>
+      <geom name="cup_col_body" type="cylinder" size="0.033 0.045" pos="0 0 0.045" friction="1.6 0.03 0.008" solref="0.012 1.0" contype="1" conaffinity="1" group="3"/>
+      <geom name="cup_col_rim" type="cylinder" size="0.0415 0.0035" pos="0 0 0.0955" friction="0.45 0.01 0.002" solref="0.045 1.0" solimp="0.55 0.80 0.005" contype="1" conaffinity="1" group="3"/>
+      <site name="paper_cup_grasp" pos="0 0 0.046" size="0.005" rgba="0.9 0.5 0.1 0.0"/>
+    </body>
+
+    <!-- RealMan Dual-Arm RM75 Humanoid in Crouched Z-Leg Workstation Stance -->
+    <body name="base_link" pos="0 0 0">
+      <geom name="base_vis_1" type="mesh" mesh="base_link" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+      <geom name="base_vis_2" type="mesh" mesh="base_link_2" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+      <geom name="base_col" type="box" size="0.28 0.22 0.11" pos="-0.01 0 0.14" contype="2" conaffinity="1" group="3"/>
+      <body name="wl_link" pos="0.000000 0.183000 0.085000" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+        <geom name="wl_vis" type="mesh" mesh="wheel" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+      </body>
+      <body name="wr_link" pos="0.000000 -0.183000 0.085000" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+        <geom name="wr_vis" type="mesh" mesh="wheel" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+      </body>
+
+      <body name="xt_link_1" pos="-0.097000 0.000000 0.342800" quat="0.9358968 0.0000000 0.3522742 0.0000000">
+        <geom name="xt1_vis" type="mesh" mesh="xt_link_1" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+        <body name="xt_link_2" pos="0.000000 0.000000 0.255000" quat="0.7518057 0.0000000 -0.6593847 0.0000000">
+          <geom name="xt2_vis" type="mesh" mesh="xt_link_2" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+          <body name="dt_link" pos="0.000000 0.000000 0.255000" quat="0.9358968 0.0000000 0.3522742 0.0000000">
+            <geom name="dt_vis" type="mesh" mesh="dt_link" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+            <body name="yb_link" pos="0.000000 0.000000 0.121001" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+              <geom name="yb_vis" type="mesh" mesh="yb_link" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+              <body name="xb_link" pos="0.000000 0.000000 0.128999" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+                <geom name="xb_vis" type="mesh" mesh="xb_link" material="mat_robot_torso" contype="0" conaffinity="0" group="0"/>
+                <geom name="xb_col" type="box" size="0.13 0.13 0.19" pos="-0.01 0 0.20" contype="2" conaffinity="1" group="3"/>
+                <geom name="chest_d435_body" type="box" size="0.012 0.044 0.012" pos="0.128 0.0 0.200" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                <geom name="chest_d435_face" type="box" size="0.002 0.040 0.010" pos="0.141 0.0 0.200" material="mat_screen_black" contype="0" conaffinity="0" group="0"/>
+
+                <!-- Black Neck + White/Black Visor Head + Head Camera -->
+                <body name="jb_link" pos="0.000592 0.000000 0.360501" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+                  <geom name="jb_vis" type="mesh" mesh="jb_link" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                  <body name="tb_link" pos="-0.000481 0.000000 0.108700" quat="0.9872273 0.0000000 0.1593182 0.0000000">
+                    <geom name="tb_vis" type="mesh" mesh="tb_link" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                    <geom name="head_visor_front" type="box" size="0.018 0.068 0.044" pos="0.072 0.0 0.068" material="mat_screen_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="head_ear_l" type="cylinder" size="0.032 0.006" pos="0.0 0.080 0.042" quat="0.707107 0.707107 0 0" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="head_ear_r" type="cylinder" size="0.032 0.006" pos="0.0 -0.080 0.042" quat="0.707107 0.707107 0 0" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <camera name="head_cam" pos="0.095 0.0 0.075" quat="0.5975128 0.3781249 -0.3781249 -0.5975128" fovy="58"/>
+                  </body>
+                </body>
+
+      <body name="left_arm_base_link" pos="0.000000 -0.000300 0.303401" quat="-0.5000000 0.5000000 0.5000000 0.5000000">
+        <geom name="left_arm_base_vis" type="mesh" mesh="left_arm_base_link" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+        <body name="l_link_1" pos="0.000000 0.000000 0.191500" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+          <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+          <joint name="l_joint_1" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="4.0" armature="0.06"/>
+          <geom name="l_link_1_vis" type="mesh" mesh="rm75_link_1" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+          <body name="l_link_2" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+            <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+            <joint name="l_joint_2" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.268928 2.268928" damping="4.0" armature="0.06"/>
+            <geom name="l_link_2_vis" type="mesh" mesh="rm75_link_2" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+            <geom name="l_ring_2_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="l_ring_2_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="l_ring_2_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="l_col_upper" type="capsule" fromto="0 0 0 0 -0.24 0" size="0.036" group="3" contype="2" conaffinity="1"/>
+            <body name="l_link_3" pos="0.000000 -0.256000 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+              <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+              <joint name="l_joint_3" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="4.0" armature="0.06"/>
+              <geom name="l_link_3_vis" type="mesh" mesh="rm75_link_3" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+              <body name="l_link_4" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+                <inertial pos="0 0 0" mass="1.1" diaginertia="0.004 0.004 0.004"/>
+                <joint name="l_joint_4" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.356194 2.356194" damping="4.0" armature="0.06"/>
+                <geom name="l_link_4_vis" type="mesh" mesh="rm75_link_4" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                <geom name="l_ring_4_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="l_ring_4_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="l_ring_4_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="l_col_forearm" type="capsule" fromto="0 0 0 0 -0.20 0" size="0.032" group="3" contype="2" conaffinity="1"/>
+                <body name="l_link_5" pos="0.000000 -0.210000 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+                  <inertial pos="0 0 0" mass="1.1" diaginertia="0.004 0.004 0.004"/>
+                  <joint name="l_joint_5" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="2.2" armature="0.06"/>
+                  <geom name="l_link_5_vis" type="mesh" mesh="rm75_link_5" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                  <body name="l_link_6" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+                    <inertial pos="0 0 0" mass="0.7" diaginertia="0.004 0.004 0.004"/>
+                    <joint name="l_joint_6" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.234021 2.234021" damping="2.2" armature="0.06"/>
+                    <geom name="l_link_6_vis" type="mesh" mesh="rm75_link_6" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                    <geom name="l_ring_6_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="l_ring_6_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="l_ring_6_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="l_col_wrist" type="capsule" fromto="0 0 0 0 -0.17 0" size="0.028" group="3" contype="2" conaffinity="1"/>
+                    <body name="l_link_7" pos="0.000000 -0.184480 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+                      <inertial pos="0 0 0" mass="0.7" diaginertia="0.004 0.004 0.004"/>
+                      <joint name="l_joint_7" type="hinge" axis="0.000000 0.000000 -1.000000" range="-6.283185 6.283185" damping="2.2" armature="0.06"/>
+                      <geom name="l_link_7_vis" type="mesh" mesh="rm75_link_7" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                      <geom name="l_wrist_led" type="cylinder" size="0.0365 0.003" pos="0 0 -0.004" material="mat_led_blue" contype="0" conaffinity="0" group="0"/>
+                      <body name="l_link_8" pos="0.000000 0.000000 0.008500" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+                        <geom name="l_link_8_vis" type="mesh" mesh="rm75_link_8" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                        <body name="ltool_base_link" pos="0.000000 0.000000 0.000000" quat="0.7071055 0.0000000 0.0000000 0.7071081" gravcomp="1">
+                          <inertial pos="0 0 0.06" mass="0.55" diaginertia="0.0012 0.0012 0.0010"/>
+                          <geom name="ltool_base_vis" type="mesh" mesh="gripper_base" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          <geom name="ltool_base_col" type="cylinder" size="0.034 0.052" pos="0 0 0.054" group="3" contype="2" conaffinity="1"/>
+                          <body name="left_d435_housing" pos="0 0.0560 0.012">
+                            <geom name="left_d435_stem" type="box" size="0.012 0.014 0.011" pos="0 -0.0160 -0.006" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                            <geom name="left_d435_body" type="box" size="0.044 0.012 0.012" pos="0 0 0" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                            <geom name="left_d435_face" type="box" size="0.041 0.010 0.002" pos="0 0 0.0125" material="mat_screen_black" contype="0" conaffinity="0" group="0"/>
+                            <geom name="left_d435_lens_l" type="cylinder" size="0.0045 0.002" pos="-0.020 0 0.014" material="mat_lens_dark" contype="0" conaffinity="0" group="0"/>
+                            <geom name="left_d435_lens_r" type="cylinder" size="0.0045 0.002" pos="0.020 0 0.014" material="mat_lens_dark" contype="0" conaffinity="0" group="0"/>
+                            <camera name="left_wrist" pos="0 0 0.018" quat="-0.0000000 0.0000000 0.9960380 0.0889288" fovy="60"/>
+                          </body>
+                          <site name="left_tcp" pos="0 0 0.188" size="0.006" rgba="0.1 0.8 0.2 0.0"/>
+                          <body name="ltool_Left_1_Link" pos="0.030141 0.000000 0.104150" quat="0.7071055 0.7071081 0.0000000 0.0000000" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.06" diaginertia="2e-5 2e-5 2e-5"/>
+                            <joint name="ltool_Left_1_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="-0.91 0.0" damping="0.3" armature="0.005"/>
+                            <geom name="ltool_L1_vis" type="mesh" mesh="gripper_link_1" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                            <body name="ltool_Left_Support_Link" pos="0.040359 0.037365 0.000000" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+                              <inertial pos="-0.01 0.03 0" mass="0.08" diaginertia="3e-5 3e-5 3e-5"/>
+                              <joint name="ltool_Left_Support_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="0.0 0.91" damping="0.2" armature="0.003"/>
+                              <geom name="ltool_LS_vis" type="mesh" mesh="gripper_left_support" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                              <geom name="ltool_L_pad_col" type="box" size="0.006 0.024 0.011" pos="-0.023 0.040 0" material="mat_pad_rubber" friction="1.8 0.04 0.01" solref="0.012 1.0" solimp="0.92 0.98 0.001" contype="1" conaffinity="1" group="3"/>
+                              <site name="left_left_pad" pos="-0.0255 0.042 0" size="0.004" rgba="1 0 0 0"/>
+                            </body>
+                          </body>
+                          <body name="ltool_Left_2_Link" pos="0.016000 0.000000 0.121000" quat="0.7071055 0.7071081 0.0000000 0.0000000" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.04" diaginertia="1e-5 1e-5 1e-5"/>
+                            <joint name="ltool_Left_2_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="-0.91 0.0" damping="0.15" armature="0.002"/>
+                            <geom name="ltool_L2_vis" type="mesh" mesh="gripper_link_2" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          </body>
+                          <body name="ltool_Right_1_Link" pos="-0.030141 0.000000 0.104150" quat="-0.0000026 -0.0000026 0.7071081 0.7071055" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.06" diaginertia="2e-5 2e-5 2e-5"/>
+                            <joint name="ltool_Right_1_Joint" type="hinge" axis="0.000000 0.000000 1.000000" range="0.0 0.91" damping="0.3" armature="0.005"/>
+                            <geom name="ltool_R1_vis" type="mesh" mesh="gripper_rlink_1" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                            <body name="ltool_Right_Support_Link" pos="0.040359 0.037365 0.000000" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+                              <inertial pos="-0.01 0.03 0" mass="0.08" diaginertia="3e-5 3e-5 3e-5"/>
+                              <joint name="ltool_Right_Support_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="0.0 0.91" damping="0.2" armature="0.003"/>
+                              <geom name="ltool_RS_vis" type="mesh" mesh="gripper_right_support" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                              <geom name="ltool_R_pad_col" type="box" size="0.006 0.024 0.011" pos="-0.023 0.040 0" material="mat_pad_rubber" friction="1.8 0.04 0.01" solref="0.012 1.0" solimp="0.92 0.98 0.001" contype="1" conaffinity="1" group="3"/>
+                              <site name="left_right_pad" pos="-0.0255 0.042 0" size="0.004" rgba="0 0 1 0"/>
+                            </body>
+                          </body>
+                          <body name="ltool_Right_2_Link" pos="-0.016000 0.000000 0.121000" quat="-0.0000026 -0.0000026 0.7071081 0.7071055" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.04" diaginertia="1e-5 1e-5 1e-5"/>
+                            <joint name="ltool_Right_2_Joint" type="hinge" axis="0.000000 0.000000 1.000000" range="0.0 0.91" damping="0.15" armature="0.002"/>
+                            <geom name="ltool_R2_vis" type="mesh" mesh="gripper_rlink_2" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="right_arm_base_link" pos="0.000000 0.000300 0.303401" quat="0.5000000 0.5000000 -0.5000000 0.5000000">
+        <geom name="right_arm_base_vis" type="mesh" mesh="right_arm_base_link" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+        <body name="r_link_1" pos="0.000000 0.000000 0.191500" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+          <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+          <joint name="r_joint_1" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="4.0" armature="0.06"/>
+          <geom name="r_link_1_vis" type="mesh" mesh="rm75_link_1" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+          <body name="r_link_2" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+            <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+            <joint name="r_joint_2" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.268928 2.268928" damping="4.0" armature="0.06"/>
+            <geom name="r_link_2_vis" type="mesh" mesh="rm75_link_2" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+            <geom name="r_ring_2_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="r_ring_2_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="r_ring_2_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+            <geom name="r_col_upper" type="capsule" fromto="0 0 0 0 -0.24 0" size="0.036" group="3" contype="2" conaffinity="1"/>
+            <body name="r_link_3" pos="0.000000 -0.256000 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+              <inertial pos="0 0 0" mass="1.6" diaginertia="0.004 0.004 0.004"/>
+              <joint name="r_joint_3" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="4.0" armature="0.06"/>
+              <geom name="r_link_3_vis" type="mesh" mesh="rm75_link_3" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+              <body name="r_link_4" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+                <inertial pos="0 0 0" mass="1.1" diaginertia="0.004 0.004 0.004"/>
+                <joint name="r_joint_4" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.356194 2.356194" damping="4.0" armature="0.06"/>
+                <geom name="r_link_4_vis" type="mesh" mesh="rm75_link_4" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                <geom name="r_ring_4_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="r_ring_4_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="r_ring_4_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                <geom name="r_col_forearm" type="capsule" fromto="0 0 0 0 -0.20 0" size="0.032" group="3" contype="2" conaffinity="1"/>
+                <body name="r_link_5" pos="0.000000 -0.210000 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+                  <inertial pos="0 0 0" mass="1.1" diaginertia="0.004 0.004 0.004"/>
+                  <joint name="r_joint_5" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.106686 3.106686" damping="2.2" armature="0.06"/>
+                  <geom name="r_link_5_vis" type="mesh" mesh="rm75_link_5" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                  <body name="r_link_6" pos="0.000000 0.000000 0.000000" quat="0.7071068 -0.7071068 0.0000000 0.0000000" gravcomp="1">
+                    <inertial pos="0 0 0" mass="0.7" diaginertia="0.004 0.004 0.004"/>
+                    <joint name="r_joint_6" type="hinge" axis="0.000000 0.000000 1.000000" range="-2.234021 2.234021" damping="2.2" armature="0.06"/>
+                    <geom name="r_link_6_vis" type="mesh" mesh="rm75_link_6" material="mat_robot_white" contype="0" conaffinity="0" group="0"/>
+                    <geom name="r_ring_6_0" type="cylinder" size="0.0365 0.0026" pos="0 0 -0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="r_ring_6_1" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0000" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="r_ring_6_2" type="cylinder" size="0.0365 0.0026" pos="0 0 0.0130" material="mat_joint_black" contype="0" conaffinity="0" group="0"/>
+                    <geom name="r_col_wrist" type="capsule" fromto="0 0 0 0 -0.17 0" size="0.028" group="3" contype="2" conaffinity="1"/>
+                    <body name="r_link_7" pos="0.000000 -0.184480 0.000000" quat="0.7071068 0.7071068 0.0000000 0.0000000" gravcomp="1">
+                      <inertial pos="0 0 0" mass="0.7" diaginertia="0.004 0.004 0.004"/>
+                      <joint name="r_joint_7" type="hinge" axis="0.000000 0.000000 -1.000000" range="-6.283185 6.283185" damping="2.2" armature="0.06"/>
+                      <geom name="r_link_7_vis" type="mesh" mesh="rm75_link_7" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                      <geom name="r_wrist_led" type="cylinder" size="0.0365 0.003" pos="0 0 -0.004" material="mat_led_blue" contype="0" conaffinity="0" group="0"/>
+                      <body name="r_link_8" pos="0.000000 0.000000 0.008500" quat="1.0000000 0.0000000 0.0000000 0.0000000">
+                        <geom name="r_link_8_vis" type="mesh" mesh="rm75_link_8" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                        <body name="rtool_base_link" pos="0.000000 0.000000 0.000000" quat="0.7071055 0.0000000 0.0000000 -0.7071081" gravcomp="1">
+                          <inertial pos="0 0 0.06" mass="0.55" diaginertia="0.0012 0.0012 0.0010"/>
+                          <geom name="rtool_base_vis" type="mesh" mesh="gripper_base" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          <geom name="rtool_base_col" type="cylinder" size="0.034 0.052" pos="0 0 0.054" group="3" contype="2" conaffinity="1"/>
+                          <body name="right_d435_housing" pos="0 -0.0560 0.012">
+                            <geom name="right_d435_stem" type="box" size="0.012 0.014 0.011" pos="0 0.0160 -0.006" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                            <geom name="right_d435_body" type="box" size="0.044 0.012 0.012" pos="0 0 0" material="mat_robot_silver" contype="0" conaffinity="0" group="0"/>
+                            <geom name="right_d435_face" type="box" size="0.041 0.010 0.002" pos="0 0 0.0125" material="mat_screen_black" contype="0" conaffinity="0" group="0"/>
+                            <geom name="right_d435_lens_l" type="cylinder" size="0.0045 0.002" pos="-0.020 0 0.014" material="mat_lens_dark" contype="0" conaffinity="0" group="0"/>
+                            <geom name="right_d435_lens_r" type="cylinder" size="0.0045 0.002" pos="0.020 0 0.014" material="mat_lens_dark" contype="0" conaffinity="0" group="0"/>
+                            <camera name="right_wrist" pos="0 0 0.018" quat="0.0889288 0.9960380 0.0000000 -0.0000000" fovy="60"/>
+                          </body>
+                          <site name="right_tcp" pos="0 0 0.188" size="0.006" rgba="0.1 0.8 0.2 0.0"/>
+                          <body name="rtool_Left_1_Link" pos="0.030141 0.000000 0.104150" quat="0.7071055 0.7071081 0.0000000 0.0000000" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.06" diaginertia="2e-5 2e-5 2e-5"/>
+                            <joint name="rtool_Left_1_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="-0.91 0.0" damping="0.3" armature="0.005"/>
+                            <geom name="rtool_L1_vis" type="mesh" mesh="gripper_link_1" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                            <body name="rtool_Left_Support_Link" pos="0.040359 0.037365 0.000000" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+                              <inertial pos="-0.01 0.03 0" mass="0.08" diaginertia="3e-5 3e-5 3e-5"/>
+                              <joint name="rtool_Left_Support_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="0.0 0.91" damping="0.2" armature="0.003"/>
+                              <geom name="rtool_LS_vis" type="mesh" mesh="gripper_left_support" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                              <geom name="rtool_L_pad_col" type="box" size="0.006 0.024 0.011" pos="-0.023 0.040 0" material="mat_pad_rubber" friction="1.8 0.04 0.01" solref="0.012 1.0" solimp="0.92 0.98 0.001" contype="1" conaffinity="1" group="3"/>
+                              <site name="right_left_pad" pos="-0.0255 0.042 0" size="0.004" rgba="1 0 0 0"/>
+                            </body>
+                          </body>
+                          <body name="rtool_Left_2_Link" pos="0.016000 0.000000 0.121000" quat="0.7071055 0.7071081 0.0000000 0.0000000" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.04" diaginertia="1e-5 1e-5 1e-5"/>
+                            <joint name="rtool_Left_2_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="-0.91 0.0" damping="0.15" armature="0.002"/>
+                            <geom name="rtool_L2_vis" type="mesh" mesh="gripper_link_2" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          </body>
+                          <body name="rtool_Right_1_Link" pos="-0.030141 0.000000 0.104150" quat="-0.0000026 -0.0000026 0.7071081 0.7071055" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.06" diaginertia="2e-5 2e-5 2e-5"/>
+                            <joint name="rtool_Right_1_Joint" type="hinge" axis="0.000000 0.000000 1.000000" range="0.0 0.91" damping="0.3" armature="0.005"/>
+                            <geom name="rtool_R1_vis" type="mesh" mesh="gripper_rlink_1" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                            <body name="rtool_Right_Support_Link" pos="0.040359 0.037365 0.000000" quat="1.0000000 0.0000000 0.0000000 0.0000000" gravcomp="1">
+                              <inertial pos="-0.01 0.03 0" mass="0.08" diaginertia="3e-5 3e-5 3e-5"/>
+                              <joint name="rtool_Right_Support_Joint" type="hinge" axis="0.000000 0.000000 -1.000000" range="0.0 0.91" damping="0.2" armature="0.003"/>
+                              <geom name="rtool_RS_vis" type="mesh" mesh="gripper_right_support" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                              <geom name="rtool_R_pad_col" type="box" size="0.006 0.024 0.011" pos="-0.023 0.040 0" material="mat_pad_rubber" friction="1.8 0.04 0.01" solref="0.012 1.0" solimp="0.92 0.98 0.001" contype="1" conaffinity="1" group="3"/>
+                              <site name="right_right_pad" pos="-0.0255 0.042 0" size="0.004" rgba="0 0 1 0"/>
+                            </body>
+                          </body>
+                          <body name="rtool_Right_2_Link" pos="-0.016000 0.000000 0.121000" quat="-0.0000026 -0.0000026 0.7071081 0.7071055" gravcomp="1">
+                            <inertial pos="0.02 0.02 0" mass="0.04" diaginertia="1e-5 1e-5 1e-5"/>
+                            <joint name="rtool_Right_2_Joint" type="hinge" axis="0.000000 0.000000 1.000000" range="0.0 0.91" damping="0.15" armature="0.002"/>
+                            <geom name="rtool_R2_vis" type="mesh" mesh="gripper_rlink_2" material="mat_gripper_black" contype="0" conaffinity="0" group="0"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="eq_l_lsup" joint1="ltool_Left_Support_Joint" joint2="ltool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_l_l2" joint1="ltool_Left_2_Joint" joint2="ltool_Left_1_Joint" polycoef="0 1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_l_r1" joint1="ltool_Right_1_Joint" joint2="ltool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_l_rsup" joint1="ltool_Right_Support_Joint" joint2="ltool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_l_r2" joint1="ltool_Right_2_Joint" joint2="ltool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+
+    <joint name="eq_r_lsup" joint1="rtool_Left_Support_Joint" joint2="rtool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_r_l2" joint1="rtool_Left_2_Joint" joint2="rtool_Left_1_Joint" polycoef="0 1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_r_r1" joint1="rtool_Right_1_Joint" joint2="rtool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_r_rsup" joint1="rtool_Right_Support_Joint" joint2="rtool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+    <joint name="eq_r_r2" joint1="rtool_Right_2_Joint" joint2="rtool_Left_1_Joint" polycoef="0 -1 0 0 0" solref="0.005 1.0"/>
+  </equality>
+
+  <actuator>
+    <position name="act_l_joint_1" joint="l_joint_1" kp="320" kv="32" forcerange="-90 90"/>
+    <position name="act_l_joint_2" joint="l_joint_2" kp="320" kv="32" forcerange="-90 90"/>
+    <position name="act_l_joint_3" joint="l_joint_3" kp="260" kv="26" forcerange="-65 65"/>
+    <position name="act_l_joint_4" joint="l_joint_4" kp="240" kv="24" forcerange="-65 65"/>
+    <position name="act_l_joint_5" joint="l_joint_5" kp="180" kv="18" forcerange="-45 45"/>
+    <position name="act_l_joint_6" joint="l_joint_6" kp="160" kv="16" forcerange="-45 45"/>
+    <position name="act_l_joint_7" joint="l_joint_7" kp="120" kv="12" forcerange="-35 35"/>
+    <position name="act_left_gripper" joint="ltool_Left_1_Joint" kp="70" kv="3.5" forcerange="-18 18" ctrlrange="-0.91 0.0"/>
+
+    <position name="act_r_joint_1" joint="r_joint_1" kp="320" kv="32" forcerange="-90 90"/>
+    <position name="act_r_joint_2" joint="r_joint_2" kp="320" kv="32" forcerange="-90 90"/>
+    <position name="act_r_joint_3" joint="r_joint_3" kp="260" kv="26" forcerange="-65 65"/>
+    <position name="act_r_joint_4" joint="r_joint_4" kp="240" kv="24" forcerange="-65 65"/>
+    <position name="act_r_joint_5" joint="r_joint_5" kp="180" kv="18" forcerange="-45 45"/>
+    <position name="act_r_joint_6" joint="r_joint_6" kp="160" kv="16" forcerange="-45 45"/>
+    <position name="act_r_joint_7" joint="r_joint_7" kp="120" kv="12" forcerange="-35 35"/>
+    <position name="act_right_gripper" joint="rtool_Left_1_Joint" kp="70" kv="3.5" forcerange="-18 18" ctrlrange="-0.91 0.0"/>
+  </actuator>
+</mujoco>

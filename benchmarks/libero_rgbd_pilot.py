@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
 from sira.sandbox import (
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -135,14 +135,14 @@ class LiberoHost:
         return self.state()
 
     def server(self):
-        server = MCPServer("sira-libero-rgbd-simulator")
+        server = McpServer("sira-libero-rgbd-simulator")
         for name, properties, readonly in [
             ("locate", {"label": {"type": "string"}}, True),
             ("state", {}, True),
             ("move", {"xyz": {"type": "array"}, "grip": {"type": "number"}}, False),
             ("grip", {"value": {"type": "number"}}, False),
         ]:
-            spec = MCPToolSpec(
+            spec = McpToolSpec(
                 name,
                 name,
                 {
@@ -182,8 +182,8 @@ def run_case(args, task, layout, source, grounder):
         )
         if not check["compliant"]:
             raise ValueError(check)
-        proxy = GovernedMCPProxy(
-            MCPClient(transport="local", local_server=server),
+        proxy = GovernedMcpProxy(
+            McpClient(transport="local", local_server=server),
             tools,
             journal_path=args.out / "intents.sqlite3",
             run_tag=episode,

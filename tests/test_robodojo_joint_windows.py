@@ -4,7 +4,7 @@ pytest.importorskip("numpy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.joint_windows import stitch
+from benchmarks.robodojo.joint_windows import stitch
 
 
 def test_stitched_windows_preserve_transferred_samples_and_grips():

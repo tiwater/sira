@@ -6,7 +6,7 @@ from math import comb
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TASKS = ROOT / "experiments/trax-2.0-m1/libero-object-blind/tasks"
+TASKS = ROOT / "benchmarks/receipts/trax-2.0-m1/libero-object-blind/tasks"
 
 
 def audit():

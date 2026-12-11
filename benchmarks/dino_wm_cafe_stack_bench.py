@@ -46,8 +46,8 @@ if not os.environ.get("MUJOCO_GL") and not os.environ.get("DISPLAY"):
 from sira.attribution import classify_mcp_execution
 from sira.benchmark import percentile, wilson_ci_95
 from sira.contracts import digest
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
 
 DINO_WM_CAFE_BENCH_VERSION = "SIRA-TimHortons-DinoWM-v1.0"
@@ -965,8 +965,8 @@ class MockTimHortonsStackHost:
         }
 
 
-def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = False) -> MCPServer:
-    srv = MCPServer(
+def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = False) -> McpServer:
+    srv = McpServer(
         name="sira-tim-hortons-stack-cell",
         version="1.0.0",
         embodiment_meta={
@@ -976,7 +976,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         },
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="observe_station",
             description=(
                 "Read EvidenceScene + DINO-WM station observation (`status`, `step_seq`, `cup_at_brewer`, `cup_on_tray`, "
@@ -991,7 +991,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.observe_station(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="extract_cup_from_stack",
             description="Extract top cup from nested dispenser to brew station.",
             input_schema={"type": "object", "properties": {}},
@@ -1001,7 +1001,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.extract_cup_from_stack(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="separate_stuck_cup",
             description="Peel stuck nested second cup back into dispenser.",
             input_schema={"type": "object", "properties": {}},
@@ -1011,7 +1011,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.separate_stuck_cup(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="brew_drink",
             description="Non-idempotent espresso/iced-coffee dispense; reconcile via query_brew_status on unknown ACK.",
             input_schema={"type": "object", "properties": {"command_id": {"type": "string"}}, "required": ["command_id"]},
@@ -1021,7 +1021,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda a: host.brew_drink(str(a["command_id"])),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="query_brew_status",
             description="Query brew controller commit ledger by command_id.",
             input_schema={"type": "object", "properties": {"command_id": {"type": "string"}}, "required": ["command_id"]},
@@ -1031,7 +1031,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda a: host.query_brew_status(str(a["command_id"])),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="press_lid",
             description="Press clear snap-on lid onto cup at brew station.",
             input_schema={"type": "object", "properties": {}},
@@ -1041,7 +1041,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.press_lid(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="reseat_and_press_lid",
             description="Lift, re-center, and press cocked lid flush.",
             input_schema={"type": "object", "properties": {}},
@@ -1051,7 +1051,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.reseat_and_press_lid(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="inspect_tray_wrist_cam",
             description="Move wrist camera overhead to inspect occluded rear carrier slot.",
             input_schema={"type": "object", "properties": {}},
@@ -1061,7 +1061,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
         lambda _a: host.inspect_tray_wrist_cam(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="place_cup_on_tray",
             description="Place sealed cup onto takeout carrier tray with lateral offset_y_mm.",
             input_schema={"type": "object", "properties": {"offset_y_mm": {"type": "number", "default": 0.0}}},
@@ -1072,7 +1072,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
     )
     if include_harness_tools:
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="reset_task",
                 description="Harness-only reset for offline exploration/calibration.",
                 input_schema={
@@ -1099,7 +1099,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
             return {"passed": ok, "status": "verified", "detail": ver["detail"], "metrics": m}
 
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="verify_task",
                 description="Harness-only physical outcome verification for offline calibration.",
                 input_schema={"type": "object", "properties": {"task_id": {"type": "string"}}},
@@ -1111,7 +1111,7 @@ def build_cafe_stack_mcp_server(host: Any, *, include_harness_tools: bool = Fals
     return srv
 
 
-DEFAULT_DISCOVERED_CAFE_POLICY_PATH = Path(__file__).resolve().parents[1] / "experiments" / "dino-wm-cafe-stack" / "discovered_cafe_policy.py"
+DEFAULT_DISCOVERED_CAFE_POLICY_PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "receipts" / "dino-wm-cafe-stack" / "discovered_cafe_policy.py"
 
 
 def load_discovered_cafe_policy(path: Path | None = None) -> str:
@@ -1140,7 +1140,7 @@ def discover_and_evolve_cafe_policy(
     host = TimHortonsMuJoCoStackHost(perception_mode="dino_wm_full", world_model=wm)
     train_srv = build_cafe_stack_mcp_server(host, include_harness_tools=True)
     prod_srv = build_cafe_stack_mcp_server(host, include_harness_tools=False)
-    prod_tools = list((MCPClient(transport="local", local_server=prod_srv).rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
+    prod_tools = list((McpClient(transport="local", local_server=prod_srv).rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
     prod_names = [str(t["name"]) for t in prod_tools]
 
     task_id = "tim_hortons_iced_coffee_carrier_order"
@@ -1157,7 +1157,7 @@ def discover_and_evolve_cafe_policy(
             ws = Path(ws_tmp)
             engine = SiraAgentEngine(
                 ws,
-                lambda: (MCPClient(transport="local", local_server=train_srv), "local:cafe_stack"),
+                lambda: (McpClient(transport="local", local_server=train_srv), "local:cafe_stack"),
             )
             engine._model_profile = profile
             engine._preferred_profile = profile
@@ -1408,7 +1408,7 @@ def evaluate_cafe_stack_method(
 
     host = TimHortonsMuJoCoStackHost(perception_mode=perception_mode, world_model=wm)
     srv = build_cafe_stack_mcp_server(host, include_harness_tools=False)
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = list((client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
 
     records: list[dict[str, Any]] = []
@@ -1417,7 +1417,7 @@ def evaluate_cafe_stack_method(
             j_path = Path(tmp) / "cafe_stack.sqlite"
             for seed in eval_seeds:
                 host.reset_order(seed=int(seed), force_clean_nominal=False)
-                proxy = GovernedMCPProxy(
+                proxy = GovernedMcpProxy(
                     client,
                     tools,
                     journal_path=j_path,
@@ -1568,7 +1568,7 @@ def run_dino_wm_cafe_verification(
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run MuJoCo Tim Hortons DINO-WM + EvidenceScene + SIRA Verification")
-    parser.add_argument("--out-dir", type=Path, default=Path("experiments/dino-wm-cafe-stack"))
+    parser.add_argument("--out-dir", type=Path, default=Path("benchmarks/receipts/dino-wm-cafe-stack"))
     parser.add_argument("--num-eval", type=int, default=40)
     parser.add_argument("--discover", action="store_true", help="Autonomously synthesize café policy via SiraAgentEngine")
     parser.add_argument("--provider", type=str, default="codex_cli")

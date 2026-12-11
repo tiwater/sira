@@ -15,10 +15,10 @@ import json
 from pathlib import Path
 import pytest
 
-from benchmarks.robodojo_trax.eef_correction import bind
-from benchmarks.robodojo_trax.eef_development import collect
-from benchmarks.robodojo_trax.eef_replay import FrozenSkill
-from benchmarks.robodojo_trax.eef_revise import (
+from benchmarks.robodojo.eef_correction import bind
+from benchmarks.robodojo.eef_development import collect
+from benchmarks.robodojo.eef_replay import FrozenSkill
+from benchmarks.robodojo.eef_revise import (
     _cli,
     compare_paired,
     detect_handback_undos,
@@ -744,7 +744,7 @@ def test_compare_paired_rejects_identity_drift_evidence_mixing_and_smuggled_assi
 
 
 def test_cli_inspect_revise_and_gate_subcommands(tmp_path, capsys, monkeypatch):
-    import benchmarks.robodojo_trax.eef_revise as mod
+    import benchmarks.robodojo.eef_revise as mod
 
     base_dir = tmp_path / "base"
     rev_dir = tmp_path / "rev"

@@ -5,7 +5,7 @@ pytest.importorskip("scipy")
 
 import pytest
 
-from benchmarks.robodojo_trax.regrasp_phase import handover_acquisitions
+from benchmarks.robodojo.regrasp_phase import handover_acquisitions
 
 
 def points(states):
@@ -36,7 +36,7 @@ def test_acquisition_reconciles_and_translates_only_free_hand(tmp_path):
     import copy
     import cv2
     import numpy as np
-    from benchmarks.robodojo_trax.regrasp_registration import AcquisitionReference
+    from benchmarks.robodojo.regrasp_registration import AcquisitionReference
 
     plan = points([(True, True, 0), (False, True, 1), (False, True, 3),
                    (True, True, 2), (True, True, 2), (True, False, 2)])
@@ -84,8 +84,8 @@ def test_donated_posture_preserves_finger_anchor_and_restores_peer_and_release()
     import copy
     import numpy as np
     from scipy.spatial.transform import Rotation
-    from benchmarks.robodojo_trax.acquisition_posture import apply_posture
-    from benchmarks.robodojo_trax.demonstration import rotation, wxyz
+    from benchmarks.robodojo.acquisition_posture import apply_posture
+    from benchmarks.robodojo.demonstration import rotation, wxyz
 
     plan = points([(False, True, 0), (False, True, 1), (True, True, 1),
                    (True, True, 2), (True, False, 2)])["waypoints"]

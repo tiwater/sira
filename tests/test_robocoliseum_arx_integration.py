@@ -18,8 +18,8 @@ from benchmarks.robocoliseum_arx_bench import (
     solve_cup_grasp_and_rack_hang_plan,
 )
 from sira.attribution import classify_mcp_execution
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
 
 def _encode_jpeg_bytes(arr: np.ndarray) -> bytes:
@@ -203,24 +203,24 @@ def test_arx_sira_policy_abstains_on_empty_grasp_and_reconciles_hard_abort(tmp_p
 
     # Fault case 1: Hard contact guard abort on descent -> policy calls query_command_status before halting
     queried: list[str] = []
-    srv = MCPServer("arx-fault-test")
-    srv.register_tool(MCPToolSpec("observe_scene", "", {"type": "object"}, read_only=True, idempotent=True), lambda _: scene_obs)
-    srv.register_tool(MCPToolSpec("check_arm_ik", "", {"type": "object"}, read_only=True, idempotent=True), _mock_check_ik)
+    srv = McpServer("arx-fault-test")
+    srv.register_tool(McpToolSpec("observe_scene", "", {"type": "object"}, read_only=True, idempotent=True), lambda _: scene_obs)
+    srv.register_tool(McpToolSpec("check_arm_ik", "", {"type": "object"}, read_only=True, idempotent=True), _mock_check_ik)
     srv.register_tool(
-        MCPToolSpec("move_arm_guarded", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False),
+        McpToolSpec("move_arm_guarded", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False),
         lambda a: {"status": "hard_guard_aborted", "requires_reconciliation": True, "contact_receipt": {"post_stop_state": "hard_guard_aborted", "halt_reason": "jam"}}
         if a.get("command_id") == "arx-grasp-descend"
         else {"status": "ok", "contact_receipt": {"post_stop_state": "free_space"}},
     )
-    srv.register_tool(MCPToolSpec("move_arm_via_bridge", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False), lambda _: {"status": "ok"})
-    srv.register_tool(MCPToolSpec("set_gripper", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False), lambda _: {"status": "ok", "opening_readback": 0.0})
-    srv.register_tool(MCPToolSpec("verify_contact", "", {"type": "object"}, read_only=True, idempotent=True), lambda _: {"verdict": "expected_surface_contact", "consistent": True})
-    srv.register_tool(MCPToolSpec("query_command_status", "", {"type": "object"}, read_only=True, idempotent=True), lambda a: (queried.append(str(a["command_id"])) or {"ledger_state": "partial_halt"}))
-    srv.register_tool(MCPToolSpec("hold_pose", "", {"type": "object"}, read_only=False, idempotent=True), lambda _: {"status": "ok", "episode_done": True})
+    srv.register_tool(McpToolSpec("move_arm_via_bridge", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False), lambda _: {"status": "ok"})
+    srv.register_tool(McpToolSpec("set_gripper", "", {"type": "object"}, read_only=False, idempotent=True, destructive=False), lambda _: {"status": "ok", "opening_readback": 0.0})
+    srv.register_tool(McpToolSpec("verify_contact", "", {"type": "object"}, read_only=True, idempotent=True), lambda _: {"verdict": "expected_surface_contact", "consistent": True})
+    srv.register_tool(McpToolSpec("query_command_status", "", {"type": "object"}, read_only=True, idempotent=True), lambda a: (queried.append(str(a["command_id"])) or {"command_id": str(a["command_id"]), "found": True, "ledger_state": "partial_halt"}))
+    srv.register_tool(McpToolSpec("hold_pose", "", {"type": "object"}, read_only=False, idempotent=True), lambda _: {"status": "ok", "episode_done": True})
 
-    cli = MCPClient(transport="local", local_server=srv)
+    cli = McpClient(transport="local", local_server=srv)
     tools = (cli.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
-    proxy = GovernedMCPProxy(cli, tools, journal_path=tmp_path / "f1.db", run_tag="f1")
+    proxy = GovernedMcpProxy(cli, tools, journal_path=tmp_path / "f1.db", run_tag="f1")
     ret, err = execute_sandboxed_python(ARX_SIRA_MCP_POLICY_SOURCE, proxy, entry_fn="run_policy", params={})
     assert err is None, f"Runtime error: {err}"
     assert ret["status"] == "reconciled_halt"

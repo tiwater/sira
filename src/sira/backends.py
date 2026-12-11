@@ -43,6 +43,10 @@ def _consume_codex_jsonl(line: str, state: dict[str, Any]) -> dict[str, Any] | N
         return None
 
     etype = str(event.get("type") or "")
+    if isinstance(event.get("usage"), dict):
+        state["usage"] = dict(event["usage"])
+    elif isinstance((event.get("response") or {}).get("usage"), dict):
+        state["usage"] = dict(event["response"]["usage"])
     items: dict[str, tuple[str, str]] = state.setdefault("items", {})
     item_order: list[str] = state.setdefault("item_order", [])
 
@@ -82,6 +86,10 @@ def _consume_codex_jsonl(line: str, state: dict[str, Any]) -> dict[str, Any] | N
             txt = msg.get("message") if isinstance(msg.get("message"), str) else msg.get("text")
             if isinstance(txt, str):
                 state["draft_msg"] = txt
+        elif mtype == "token_count" and isinstance(msg.get("info"), dict):
+            tu = msg["info"].get("total_token_usage") or msg["info"].get("last_token_usage")
+            if isinstance(tu, dict):
+                state["usage"] = dict(tu)
 
     item_reasoning = "\n\n".join(
         items[iid][1] for iid in item_order if items[iid][0] == "reasoning" and items[iid][1]
@@ -194,7 +202,7 @@ def _local_completion(
     timeout_s: float,
     token: CancellationToken | None,
     on_progress: ProgressCallback | None = None,
-) -> str:
+) -> tuple[str, dict[str, Any] | None]:
     binary = cli_binary(provider)
     if provider == "agy_cli":
         deny = [action + "(*)" for action in ("command", "mcp", "read_file", "write_file", "read_url", "execute_url")]
@@ -276,9 +284,37 @@ def _local_completion(
         for line in output.splitlines():
             event = json.loads(line)
             if event.get("event") == "result" and event["result"].get("status") == "SUCCESS":
-                return event["result"]["response"]
+                res_obj = event["result"]
+                u = res_obj.get("usage") if isinstance(res_obj.get("usage"), dict) else (event.get("usage") if isinstance(event.get("usage"), dict) else None)
+                return res_obj["response"], u
         raise RuntimeError("AGY did not return a completed response")
-    return output
+    return output, None
+
+
+def _extract_codex_jsonl_meta(stdout_text: str) -> tuple[str | None, dict[str, Any] | None]:
+    tid_out: str | None = None
+    usage_out: dict[str, Any] | None = None
+    for line in (stdout_text or "").splitlines():
+        s = line.strip()
+        if not s.startswith("{"):
+            continue
+        try:
+            ev = json.loads(s)
+        except ValueError:
+            continue
+        if isinstance(ev, dict):
+            tid = ev.get("thread_id") or ev.get("session_id")
+            if tid_out is None and isinstance(tid, str) and tid.strip():
+                tid_out = tid.strip()
+            if isinstance(ev.get("usage"), dict):
+                usage_out = dict(ev["usage"])
+            elif isinstance((ev.get("response") or {}).get("usage"), dict):
+                usage_out = dict(ev["response"]["usage"])
+            elif isinstance((ev.get("msg") or {}).get("info"), dict):
+                tu = ev["msg"]["info"].get("total_token_usage") or ev["msg"]["info"].get("last_token_usage")
+                if isinstance(tu, dict):
+                    usage_out = dict(tu)
+    return tid_out, usage_out
 
 
 def invoke_backend(
@@ -291,6 +327,8 @@ def invoke_backend(
     cancel_token: CancellationToken | None = None,
     images: tuple[Path, ...] = (),
     on_progress: ProgressCallback | None = None,
+    session_id: str | None = None,
+    persistent_session: bool = False,
 ) -> dict[str, Any]:
     effort = (reasoning_effort if reasoning_effort is not None else os.environ.get("TRAX_REASONING_EFFORT", "medium")).strip()
     allowed_efforts = {"low", "medium", "high", "xhigh"}
@@ -308,38 +346,65 @@ def invoke_backend(
     model = resolved_model
     if images and provider != "codex_cli":
         raise ValueError("Image attachments require codex_cli")
+    captured_session_id: str | None = None
+    raw_usage: dict[str, Any] | None = None
     if provider == "codex_cli":
         binary = os.environ.get("TRAX_CODEX_BIN", "codex")
+        use_persistent = bool(persistent_session)
+        resume_sid = str(session_id).strip() if (use_persistent and session_id) else None
+        need_json = True
         # Keep project instructions, plugins and MCP out of the compiler context.
         # Authentication remains owned by Codex; never extract or forward OAuth tokens.
         with tempfile.TemporaryDirectory(prefix="craft-generation-") as directory:
             output = Path(directory) / "policy.txt"
-            command = [
-                binary, "exec", "--ignore-user-config", "--ignore-rules",
-                "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
-                "-c", "features.shell_tool=false", "-c", 'web_search="disabled"',
-                "-c", 'forced_login_method="chatgpt"',
-                *(["-c", f'model_reasoning_effort="{effort}"'] if effort != "default" else []),
-                *(["--json"] if on_progress is not None else []),
-                "--cd", directory, "--model", model,
-                "--output-last-message", str(output),
-                *(arg for path in images for arg in ("--image", str(path.resolve(strict=True)))), "-",
-            ]
+            if resume_sid:
+                command = [
+                    binary, "exec", "resume", "--ignore-user-config", "--ignore-rules",
+                    "--skip-git-repo-check",
+                    "-c", "features.shell_tool=false", "-c", 'web_search="disabled"',
+                    "-c", 'forced_login_method="chatgpt"',
+                    *(["-c", f'model_reasoning_effort="{effort}"'] if effort != "default" else []),
+                    *(["--json"] if need_json else []),
+                    "--model", model,
+                    "--output-last-message", str(output),
+                    *(arg for path in images for arg in ("--image", str(path.resolve(strict=True)))),
+                    resume_sid, "-",
+                ]
+            else:
+                command = [
+                    binary, "exec", "--ignore-user-config", "--ignore-rules",
+                    *([] if use_persistent else ["--ephemeral"]),
+                    "--skip-git-repo-check", "--sandbox", "read-only",
+                    "-c", "features.shell_tool=false", "-c", 'web_search="disabled"',
+                    "-c", 'forced_login_method="chatgpt"',
+                    *(["-c", f'model_reasoning_effort="{effort}"'] if effort != "default" else []),
+                    *(["--json"] if need_json else []),
+                    "--cd", directory, "--model", model,
+                    "--output-last-message", str(output),
+                    *(arg for path in images for arg in ("--image", str(path.resolve(strict=True)))), "-",
+                ]
             env = agent_environment()
             for key in ("OPENAI_API_KEY", "CODEX_API_KEY"):
                 env.pop(key, None)
             codex_state: dict[str, Any] = {}
             if cancel_token is None and on_progress is None:
                 try:
-                    result = subprocess.run(command, input=prompt, text=True,
+                    result = subprocess.run(command, cwd=directory, input=prompt, text=True,
                                             capture_output=True, timeout=timeout_s, env=env)
                 except subprocess.TimeoutExpired:
                     raise TimeoutError(f"codex exec timed out after {timeout_s}s") from None
                 rc = result.returncode
+                tid_parsed, raw_usage = _extract_codex_jsonl_meta(getattr(result, "stdout", "") or "")
+                if use_persistent:
+                    captured_session_id = tid_parsed or resume_sid
             else:
                 _emit_progress(on_progress, {"stream_status": "connecting", "reasoning_preview": "", "draft_preview": "", "response_chars": 0})
 
                 def _on_codex_line(line: str) -> None:
+                    if use_persistent and "thread_id" not in codex_state:
+                        tid, _ = _extract_codex_jsonl_meta(line)
+                        if tid:
+                            codex_state["thread_id"] = tid
                     snap = _consume_codex_jsonl(line, codex_state)
                     if snap is not None:
                         _emit_progress(on_progress, snap)
@@ -350,9 +415,14 @@ def invoke_backend(
                     timeout_s=timeout_s,
                     cancel_token=cancel_token,
                     on_line=_on_codex_line,
+                    cwd=directory,
                     env=env,
                     timeout_label=f"codex exec timed out after {timeout_s}s",
                 )
+                if use_persistent:
+                    captured_session_id = str(codex_state.get("thread_id") or "") or resume_sid
+                if isinstance(codex_state.get("usage"), dict):
+                    raw_usage = dict(codex_state["usage"])
             if rc:
                 # CLI logs can contain prompt data; don't echo them to consumers.
                 raise RuntimeError(f"codex exec failed (code={rc}); check CLI login and quota")
@@ -360,7 +430,7 @@ def invoke_backend(
         generator = "codex-cli-live"
     elif provider in {"agy_cli", "dsh_cli"}:
         binary = cli_binary(provider)
-        raw = _local_completion(provider, model, prompt, timeout_s, cancel_token, on_progress=on_progress)
+        raw, raw_usage = _local_completion(provider, model, prompt, timeout_s, cancel_token, on_progress=on_progress)
         generator = provider + "-live"
     elif provider == "openai_api":
         key = os.environ.get("OPENAI_API_KEY", "").strip()
@@ -387,6 +457,8 @@ def invoke_backend(
                     payload = json.load(response)
                     if payload.get("status") != "completed":
                         raise RuntimeError("OpenAI Responses API did not complete the policy")
+                    if isinstance(payload.get("usage"), dict):
+                        raw_usage = dict(payload["usage"])
                     raw = "\n".join(
                         part["text"] for item in payload.get("output", [])
                         if item.get("type") == "message"
@@ -433,6 +505,8 @@ def invoke_backend(
                     if completed_payload is not None:
                         if completed_payload.get("status") != "completed":
                             raise RuntimeError("OpenAI Responses API did not complete the policy")
+                        if isinstance(completed_payload.get("usage"), dict):
+                            raw_usage = dict(completed_payload["usage"])
                         raw_completed = "\n".join(
                             part["text"] for item in completed_payload.get("output", [])
                             if item.get("type") == "message"
@@ -450,5 +524,15 @@ def invoke_backend(
         raise ValueError(f"Unknown TRAX_LLM_PROVIDER: {provider}")
     if not raw.strip():
         raise RuntimeError(f"{provider} returned an empty policy")
-    return {"raw_output": raw, "generator": generator, "binary": binary,
-            "model": model, "reasoning_effort": effort}
+    out_dict: dict[str, Any] = {
+        "raw_output": raw,
+        "generator": generator,
+        "binary": binary,
+        "model": model,
+        "reasoning_effort": effort,
+    }
+    if raw_usage is not None:
+        out_dict["usage"] = raw_usage
+    if persistent_session and captured_session_id:
+        out_dict["session_id"] = captured_session_id
+    return out_dict

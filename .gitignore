@@ -16,5 +16,6 @@ dist/
 .beads-credential-key
 .beads/proxieddb/
 
-# Live local SIRA runtime workspace (Git-versioned knowledge/, SQLite runtime/, JSONL traces/)
+# Live local SIRA runtime workspaces (Git-versioned knowledge/, SQLite runtime/, JSONL traces/)
 /workspace/
+/workspaces/

@@ -7,7 +7,7 @@ const panes = {
 
 export function PaneResizer({ pane }: { pane: keyof typeof panes }) {
   const config = panes[pane]
-  const key = `trax.layout.${pane}`
+  const key = `sira.layout.${pane}`
   const handle = useRef<HTMLDivElement>(null)
   const drag = useRef<{ id: number; x: number; value: number; scale: number } | null>(null)
   const [value, setValue] = useState<number>(() => {

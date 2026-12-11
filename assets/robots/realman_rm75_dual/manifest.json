@@ -1,0 +1,13 @@
+{
+  "embodiment_id": "realman_rm75_dual_drip_cafe",
+  "display_name": "RealMan RM75 Dual-Arm · Drip Coffee & Cup Dispenser Workstation",
+  "robot_model": "RealMan RM75 Dual-Arm (LSRX 7-DoF x 2 + 4-bar parallel grippers)",
+  "arms": ["left_arm", "right_arm"],
+  "arm_dof": 7,
+  "effector_dof_per_arm": 1,
+  "max_jaw_width_m": 0.090,
+  "cameras": ["overview", "head_cam", "left_wrist", "right_wrist", "front_view"],
+  "mjcf": "scene.xml",
+  "urdf": "robot.urdf",
+  "evidence_source": "simulator"
+}

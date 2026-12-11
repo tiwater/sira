@@ -1,0 +1,289 @@
+{
+  "track": "RoboDojo-Agent (Separate, frozen task-agnostic)",
+  "agent_version": "sira-robodojo-separate-v1.3",
+  "provider": "codex_cli",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "environment": {
+    "label": "Colab T4(1-4)/L4(5-10) IsaacSim 5.1 + local SAM3 + codex_cli gpt-6.2-astra",
+    "sam3_enabled": true
+  },
+  "aggregate": {
+    "scope": "local_evaluation_not_official_leaderboard",
+    "total_episodes": 7,
+    "evaluated_official_task_variants": 7,
+    "official_non_open_total_variants": 46,
+    "episode_mean_score_100": 19.29,
+    "episode_std_score_100": 33.43,
+    "episode_mean_sr_pct": 14.29,
+    "episode_std_sr_pct": 34.99,
+    "populated_dimensions": {
+      "Generalization": {
+        "mean_score_100": 25.0,
+        "mean_sr_pct": 20.0
+      },
+      "Precision": {
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      },
+      "Long-Horizon": {
+        "mean_score_100": 10.0,
+        "mean_sr_pct": 0.0
+      }
+    },
+    "sub_dimensions": {
+      "GeneralizationStd": {
+        "evaluated_tasks": 5,
+        "mean_score_100": 25.0,
+        "mean_sr_pct": 20.0
+      },
+      "Long-Horizon": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 10.0,
+        "mean_sr_pct": 0.0
+      },
+      "Precision": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      }
+    },
+    "populated_avg_wo_open_score_100": 11.67,
+    "populated_avg_wo_open_sr_pct": 6.67,
+    "per_task": {
+      "build_tower": {
+        "dimension": "Precision",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "pack_objects_into_box": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 10.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          10.0
+        ]
+      },
+      "push_T": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "put_bottles_into_dustbin": {
+        "dimension": "Long-Horizon",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 10.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          10.0
+        ]
+      },
+      "stack_blocks": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 100.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 100.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          100.0
+        ]
+      },
+      "stack_bowls": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 15.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          15.0
+        ]
+      },
+      "sweep_blocks": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      }
+    }
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "task_id": "stack_bowls",
+      "seed": 0,
+      "episode_id": "8043c0d2507c413dbd8d6f095e268518",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 15.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 800,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=False, score=15.00/100, active_ticks=800, stationary_ticks=0, status=native_completed",
+      "turns_executed": 8,
+      "total_tool_calls": 36,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 715.725,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/01_stack_bowls_s0"
+    },
+    {
+      "index": 2,
+      "task_id": "stack_blocks",
+      "seed": 0,
+      "episode_id": "663cb42183744d339c807c34f367e5cc",
+      "native_passed": true,
+      "native_success": true,
+      "native_score_100": 100.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 381,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=True, score=100.00/100, active_ticks=381, stationary_ticks=0, status=native_completed",
+      "turns_executed": 2,
+      "total_tool_calls": 13,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 284.299,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/02_stack_blocks_s0"
+    },
+    {
+      "index": 3,
+      "task_id": "push_T",
+      "seed": 0,
+      "episode_id": "77b9666286bb423c8e2058e891ac0820",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 46,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=False, score=0.00/100, active_ticks=46, stationary_ticks=0, status=native_completed",
+      "turns_executed": 1,
+      "total_tool_calls": 6,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 46.9,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/03_push_T_s0"
+    },
+    {
+      "index": 4,
+      "task_id": "pack_objects_into_box",
+      "seed": 0,
+      "episode_id": "f57bab9a1dad449b9dcc7ea4ea9e7134",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 10.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 1247,
+      "stationary_ticks": 53,
+      "detail": "Native RoboDojo verdict: passed=False, score=10.00/100, active_ticks=1247, stationary_ticks=53, status=native_completed",
+      "turns_executed": 7,
+      "total_tool_calls": 50,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 937.629,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/04_pack_objects_into_box_s0"
+    },
+    {
+      "index": 5,
+      "task_id": "sweep_blocks",
+      "seed": 0,
+      "episode_id": "",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "episode_error",
+      "active_skill_ticks": null,
+      "stationary_ticks": null,
+      "detail": "RuntimeError: MCP error: [Errno 17] File exists: '<archive>/robodojo-eval-20261206/heldout-4dim-v13/sim_episodes/ep_001_sweep_blocks_s0/controller/run.json'",
+      "turns_executed": 0,
+      "total_tool_calls": 0,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 73.279,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/05_sweep_blocks_s0"
+    },
+    {
+      "index": 6,
+      "task_id": "build_tower",
+      "seed": 0,
+      "episode_id": "ed1b1c9d70d3477ea8534068f7b2e786",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 965,
+      "stationary_ticks": 85,
+      "detail": "Native RoboDojo verdict: passed=False, score=0.00/100, active_ticks=965, stationary_ticks=85, status=native_completed",
+      "turns_executed": 7,
+      "total_tool_calls": 33,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 545.413,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/06_build_tower_s0"
+    },
+    {
+      "index": 7,
+      "task_id": "put_bottles_into_dustbin",
+      "seed": 0,
+      "episode_id": "db6425bece1e4e7e8f31381c7ae0c60f",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 10.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 700,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=False, score=10.00/100, active_ticks=700, stationary_ticks=0, status=native_completed",
+      "turns_executed": 4,
+      "total_tool_calls": 19,
+      "contact_aborts": 2,
+      "slip_aborts": 0,
+      "wall_seconds": 350.211,
+      "case_dir": "<archive>/robodojo-eval-20261206/heldout-4dim-v13/07_put_bottles_into_dustbin_s0"
+    }
+  ]
+}

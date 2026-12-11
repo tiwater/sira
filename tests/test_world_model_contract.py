@@ -7,8 +7,8 @@ from typing import Any, Mapping, Sequence
 
 import pytest
 
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.spatial_contract import ClockTimestamp, SceneCursor
 from sira.world_model_contract import (
     CounterfactualScreeningResult,
@@ -216,20 +216,20 @@ class _FixtureWorldModelGate:
 
 def test_mcp_world_model_tools_governed_execution() -> None:
     gate = _FixtureWorldModelGate(inject_surprise=True)
-    srv = MCPServer(name="wm-fixture-cell", version="1.0.0")
+    srv = McpServer(name="wm-fixture-cell", version="1.0.0")
     wm_tools = register_world_model_mcp_tools(srv, gate)
 
     placed_offsets: list[float] = []
     srv.register_tool(
-        MCPToolSpec("extract_unit", "Extract top unit", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
+        McpToolSpec("extract_unit", "Extract top unit", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
         lambda _a: {"ok": True},
     )
     srv.register_tool(
-        MCPToolSpec("separate_unit", "Separate stuck unit", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
+        McpToolSpec("separate_unit", "Separate stuck unit", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
         lambda _a: setattr(gate, "separated", True) or {"ok": True},
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             "place_unit",
             "Place unit with offset",
             {"type": "object", "properties": {"offset_mm": {"type": "number"}}},
@@ -266,10 +266,10 @@ def test_mcp_world_model_tools_governed_execution() -> None:
     ast_chk = check_mcp_policy_ast(policy_src, allowed_tools=allowed, entry_fn="run_policy")
     assert ast_chk["compliant"] is True
 
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = list((client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
     with tempfile.TemporaryDirectory() as tmp:
-        proxy = GovernedMCPProxy(client, tools, journal_path=Path(tmp) / "wm.sqlite", run_tag="t1", max_calls=20)
+        proxy = GovernedMcpProxy(client, tools, journal_path=Path(tmp) / "wm.sqlite", run_tag="t1", max_calls=20)
         ret, err = execute_sandboxed_python(policy_src, proxy, entry_fn="run_policy", params={})
 
     assert err is None

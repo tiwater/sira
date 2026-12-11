@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.support_relocation import support_shift
+from benchmarks.robodojo.support_relocation import support_shift
 
 
 def test_support_motion_uses_world_distance_and_direction():

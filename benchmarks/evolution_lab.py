@@ -194,8 +194,8 @@ def _read_json_safe(path: Path) -> dict[str, Any] | None:
 
 
 def load_m1_archive(workspace_dir: Path) -> dict[str, Any]:
-    """Load real archived benchmark receipts from experiments/ for the M1 Archive tab."""
-    cand_exp = workspace_dir.parent / "experiments"
+    """Load real archived benchmark receipts from benchmarks/receipts/ for the M1 Archive tab."""
+    cand_exp = workspace_dir.parent / "benchmarks" / "receipts"
     exp_root = cand_exp if cand_exp.is_dir() else workspace_dir.parent
     out: dict[str, Any] = {}
 

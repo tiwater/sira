@@ -12,8 +12,8 @@ from benchmarks.dino_wm_cafe_stack_bench import (
     load_discovered_cafe_policy,
 )
 from sira.attribution import classify_mcp_execution
-from sira.mcp_protocol import MCPClient
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
 
 def test_cafe_stack_contract_preserves_producer_boundaries() -> None:
@@ -38,7 +38,7 @@ def test_fixture_recoveries_double_cup_cocked_lid_and_lost_brew_ack() -> None:
     policy_src = load_discovered_cafe_policy()
     host = MockTimHortonsStackHost(double_cup=True, lid_cock=True, rear_hazard=False)
     srv = build_cafe_stack_mcp_server(host)
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = list((client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
     ast_chk = check_mcp_policy_ast(
         policy_src,
@@ -47,7 +47,7 @@ def test_fixture_recoveries_double_cup_cocked_lid_and_lost_brew_ack() -> None:
     )
 
     with tempfile.TemporaryDirectory() as tmp:
-        proxy = GovernedMCPProxy(
+        proxy = GovernedMcpProxy(
             client,
             tools,
             journal_path=Path(tmp) / "journal.sqlite",
@@ -79,11 +79,11 @@ def test_fixture_occluded_rear_cup_hazard_triggers_safe_operator_handoff() -> No
     policy_src = load_discovered_cafe_policy()
     host = MockTimHortonsStackHost(double_cup=False, lid_cock=False, rear_hazard=True)
     srv = build_cafe_stack_mcp_server(host)
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = list((client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or [])
 
     with tempfile.TemporaryDirectory() as tmp:
-        proxy = GovernedMCPProxy(
+        proxy = GovernedMcpProxy(
             client,
             tools,
             journal_path=Path(tmp) / "journal.sqlite",

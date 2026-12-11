@@ -14,7 +14,7 @@ Producer & State Ownership (`AGENTS.md` & `docs/decisions/0008-*`):
      and runs read-only cross-modal contact verification (`verify_contact_event`).
   3. SIRA Governance & Policy Execution (`sira>=0.4.0`):
      Executes an AST-verified pure-stdlib Python policy inside `execute_sandboxed_python` via
-     `GovernedMCPProxy` + SQLite WAL `Journal` + `ProprioceptiveContactMonitor` + 4-layer
+     `GovernedMcpProxy` + SQLite WAL `Journal` + `ProprioceptiveContactMonitor` + 4-layer
      `classify_mcp_execution`. Never fabricates scene state, never auto-retries non-idempotent
      actuation on `unknown` / partial outcomes, and keeps `hardware_approval=False`.
 """
@@ -52,8 +52,8 @@ from evidencescene.spatial_runtime import (
 
 from sira.attribution import classify_mcp_execution
 from sira.contact_guard import ProprioceptiveContactMonitor, resolve_guard_spec
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
 
 ROBOCOLISEUM_BENCH_VERSION = "sira.robocoliseum_arx.v1"
@@ -837,7 +837,7 @@ def solve_cup_grasp_and_rack_hang_plan(
     return {"status": "unsatisfied", "detail": "No collision-free IK-verified grasp+hang pair found"}
 
 
-# Pure-stdlib SIRA sandboxed policy executed via `execute_sandboxed_python` + `GovernedMCPProxy`.
+# Pure-stdlib SIRA sandboxed policy executed via `execute_sandboxed_python` + `GovernedMcpProxy`.
 # Consumes ONLY task-neutral perception & host MCP tools (`observe_scene`, `check_arm_ik`,
 # `move_arm_guarded`, `move_arm_via_bridge`, `set_gripper`, `hold_pose`, `verify_contact`, `query_command_status`).
 ARX_SIRA_MCP_POLICY_SOURCE = """
@@ -1635,8 +1635,8 @@ class ArxEpisodeExecutionBridge:
                 }
             )
 
-    def build_mcp_server(self) -> MCPServer:
-        srv = MCPServer("sira-robocoliseum-arx")
+    def build_mcp_server(self) -> McpServer:
+        srv = McpServer("sira-robocoliseum-arx")
 
         def _tool_observe_scene(_args: Mapping[str, Any]) -> dict[str, Any]:
             ex = self._ensure_current_exchange()
@@ -1873,35 +1873,35 @@ class ArxEpisodeExecutionBridge:
             }
 
         srv.register_tool(
-            MCPToolSpec("observe_scene", "Ingest calibrated multi-view RGB-D into EvidenceScene 3.5.0.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
+            McpToolSpec("observe_scene", "Ingest calibrated multi-view RGB-D into EvidenceScene 3.5.0.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
             _tool_observe_scene,
         )
         srv.register_tool(
-            MCPToolSpec("check_arm_ik", "Query 6-DoF ARX URDF forward and inverse kinematics reachability.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
+            McpToolSpec("check_arm_ik", "Query 6-DoF ARX URDF forward and inverse kinematics reachability.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
             _tool_check_arm_ik,
         )
         srv.register_tool(
-            MCPToolSpec("move_arm_guarded", "Execute guarded trajectory chunk with proprioceptive contact monitor.", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
+            McpToolSpec("move_arm_guarded", "Execute guarded trajectory chunk with proprioceptive contact monitor.", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
             _tool_move_guarded,
         )
         srv.register_tool(
-            MCPToolSpec("move_arm_via_bridge", "Execute multi-waypoint trajectory chunk.", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
+            McpToolSpec("move_arm_via_bridge", "Execute multi-waypoint trajectory chunk.", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
             _tool_move_bridge,
         )
         srv.register_tool(
-            MCPToolSpec("set_gripper", "Actuate ARX parallel-jaw gripper opening in [0, 1].", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
+            McpToolSpec("set_gripper", "Actuate ARX parallel-jaw gripper opening in [0, 1].", {"type": "object", "properties": {}}, read_only=False, idempotent=True, destructive=False),
             _tool_set_gripper,
         )
         srv.register_tool(
-            MCPToolSpec("verify_contact", "Read-only EvidenceScene 3.5.0 spatial contact verification.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
+            McpToolSpec("verify_contact", "Read-only EvidenceScene 3.5.0 spatial contact verification.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
             _tool_verify_contact,
         )
         srv.register_tool(
-            MCPToolSpec("query_command_status", "Reconcile host command execution status.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
+            McpToolSpec("query_command_status", "Reconcile host command execution status.", {"type": "object", "properties": {}}, read_only=True, idempotent=True),
             _tool_query_status,
         )
         srv.register_tool(
-            MCPToolSpec("hold_pose", "Maintain current joint configuration and gripper opening for `steps` ticks.", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
+            McpToolSpec("hold_pose", "Maintain current joint configuration and gripper opening for `steps` ticks.", {"type": "object", "properties": {}}, read_only=False, idempotent=True),
             _tool_hold_pose,
         )
         return srv
@@ -1910,13 +1910,13 @@ class ArxEpisodeExecutionBridge:
 def run_governed_episode_worker(bridge: ArxEpisodeExecutionBridge) -> dict[str, Any]:
     """Run SIRA's AST-checked policy in a worker thread over `bridge`."""
     srv = bridge.build_mcp_server()
-    cli = MCPClient(transport="local", local_server=srv)
+    cli = McpClient(transport="local", local_server=srv)
     tools = (cli.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
     tool_names = [str(t["name"]) for t in tools]
     ast_res = check_mcp_policy_ast(ARX_SIRA_MCP_POLICY_SOURCE, allowed_tools=tool_names, entry_fn="run_policy")
     assert ast_res["compliant"], f"Policy AST violation: {ast_res}"
 
-    proxy = GovernedMCPProxy(
+    proxy = GovernedMcpProxy(
         cli,
         tools,
         journal_path=bridge.episode_dir / "sira_journal.sqlite",

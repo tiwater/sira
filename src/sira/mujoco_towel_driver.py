@@ -224,8 +224,8 @@ class MuJoCoTowelHostDriver:
         ]
 
     def archived_leaderboard_skills(self, workspace_dir: Path) -> list[dict[str, Any]]:
-        repo_root = workspace_dir.parent if (workspace_dir.parent / "experiments").is_dir() else workspace_dir
-        exp_dir = repo_root / "experiments" / "deformable-towel-closed-loop"
+        repo_root = workspace_dir.parent if (workspace_dir.parent / "benchmarks" / "receipts").is_dir() else workspace_dir
+        exp_dir = repo_root / "benchmarks" / "receipts" / "deformable-towel-closed-loop"
         if not exp_dir.is_dir():
             return []
         entries = [
@@ -420,10 +420,10 @@ class MuJoCoTowelHostDriver:
     # ------------------------------------------------------------------
 
     def register_mcp(self, server: Any, lock: threading.RLock) -> None:
-        from .mcp_protocol import MCPResourceSpec, MCPToolSpec
+        from .mcp_protocol import McpResourceSpec, McpToolSpec
 
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="observe_workcell_rgbd",
                 description=(
                     "Read calibrated overhead RGB-D metrics across `input_bin`, `work_zone`, and `output_tray`, "
@@ -439,7 +439,7 @@ class MuJoCoTowelHostDriver:
             lambda _args: self._run_egl(lambda: self._host.observe_workcell_rgbd()),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="extract_from_bin_to_work_zone",
                 description="Dual-pinch grasp towel in `input_bin` at `grasp_a_xyz`/`grasp_b_xyz` and sweep-drape onto `work_zone`.",
                 input_schema={
@@ -465,197 +465,83 @@ class MuJoCoTowelHostDriver:
             ),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="peel_flatten_flap",
                 description="Pinch topmost cloth layer near `from_xyz` on `work_zone` and pull outward toward `to_xy`.",
-                input_schema={
-                    "type": "object",
-                    "required": ["from_xyz", "to_xy"],
-                    "properties": {
-                        "from_xyz": {"type": "array", "items": {"type": "number"}},
-                        "to_xy": {"type": "array", "items": {"type": "number"}},
-                        "expected_step_seq": {"type": "integer"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
+                input_schema={"type": "object", "required": ["from_xyz", "to_xy"], "properties": {"from_xyz": {"type": "array", "items": {"type": "number"}}, "to_xy": {"type": "array", "items": {"type": "number"}}, "expected_step_seq": {"type": "integer"}}},
+                read_only=False, idempotent=True,
             ),
-            lambda args: self._run_egl(
-                lambda: self._host.peel_flatten_flap(
-                    list(args["from_xyz"]),
-                    list(args["to_xy"]),
-                    expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None,
-                )
-            ),
+            lambda args: self._run_egl(lambda: self._host.peel_flatten_flap(list(args["from_xyz"]), list(args["to_xy"]), expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None)),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="scoop_fold_arc",
                 description="Full-stack scoop at `src_a`/`src_b` on `work_zone` and cylindrical hinge arc fold onto `dst_a`/`dst_b`.",
-                input_schema={
-                    "type": "object",
-                    "required": ["src_a", "src_b", "dst_a", "dst_b"],
-                    "properties": {
-                        "src_a": {"type": "array", "items": {"type": "number"}},
-                        "src_b": {"type": "array", "items": {"type": "number"}},
-                        "dst_a": {"type": "array", "items": {"type": "number"}},
-                        "dst_b": {"type": "array", "items": {"type": "number"}},
-                        "expected_step_seq": {"type": "integer"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
+                input_schema={"type": "object", "required": ["src_a", "src_b", "dst_a", "dst_b"], "properties": {"src_a": {"type": "array", "items": {"type": "number"}}, "src_b": {"type": "array", "items": {"type": "number"}}, "dst_a": {"type": "array", "items": {"type": "number"}}, "dst_b": {"type": "array", "items": {"type": "number"}}, "expected_step_seq": {"type": "integer"}}},
+                read_only=False, idempotent=True,
             ),
-            lambda args: self._run_egl(
-                lambda: self._host.scoop_fold_arc(
-                    list(args["src_a"]),
-                    list(args["src_b"]),
-                    list(args["dst_a"]),
-                    list(args["dst_b"]),
-                    expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None,
-                )
-            ),
+            lambda args: self._run_egl(lambda: self._host.scoop_fold_arc(list(args["src_a"]), list(args["src_b"]), list(args["dst_a"]), list(args["dst_b"]), expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None)),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="transfer_packet_to_output_tray",
                 description="Dual-jaw scoop folded packet at `grip_a_xyz`/`grip_b_xyz` and carry onto `output_tray` (`[0.37, 0.0]`).",
-                input_schema={
-                    "type": "object",
-                    "required": ["grip_a_xyz", "grip_b_xyz"],
-                    "properties": {
-                        "grip_a_xyz": {"type": "array", "items": {"type": "number"}},
-                        "grip_b_xyz": {"type": "array", "items": {"type": "number"}},
-                        "tray_target_xy": {"type": "array", "items": {"type": "number"}, "default": [0.37, 0.0]},
-                        "expected_step_seq": {"type": "integer"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
+                input_schema={"type": "object", "required": ["grip_a_xyz", "grip_b_xyz"], "properties": {"grip_a_xyz": {"type": "array", "items": {"type": "number"}}, "grip_b_xyz": {"type": "array", "items": {"type": "number"}}, "tray_target_xy": {"type": "array", "items": {"type": "number"}, "default": [0.37, 0.0]}, "expected_step_seq": {"type": "integer"}}},
+                read_only=False, idempotent=True,
             ),
-            lambda args: self._run_egl(
-                lambda: self._host.transfer_packet_to_output_tray(
-                    list(args["grip_a_xyz"]),
-                    list(args["grip_b_xyz"]),
-                    list(args.get("tray_target_xy") or [0.37, 0.0]),
-                    expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None,
-                )
-            ),
+            lambda args: self._run_egl(lambda: self._host.transfer_packet_to_output_tray(list(args["grip_a_xyz"]), list(args["grip_b_xyz"]), list(args.get("tray_target_xy") or [0.37, 0.0]), expected_step_seq=int(args["expected_step_seq"]) if args.get("expected_step_seq") is not None else None)),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="recirculate_to_input_bin",
-                description=(
-                    "NON-IDEMPOTENT return chute: lift and tumble towel from `output_tray` back into `input_bin`. "
-                    "If `receipt == 'unknown'`, reconcile via `query_command_status(command_id)` instead of retrying."
-                ),
-                input_schema={
-                    "type": "object",
-                    "required": ["command_id"],
-                    "properties": {"command_id": {"type": "string"}},
-                },
-                read_only=False,
-                idempotent=False,
-                requires_reconciliation=True,
+                description="NON-IDEMPOTENT return chute: lift and tumble towel from `output_tray` back into `input_bin`. If `receipt == 'unknown'`, reconcile via `query_command_status(command_id)` instead of retrying.",
+                input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
+                read_only=False, idempotent=False, requires_reconciliation=True,
             ),
             lambda args: self._run_egl(lambda: self._host.recirculate_to_input_bin(str(args["command_id"]))),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="query_command_status",
                 description="Reconcile a return-chute `command_id` against the host recirculation ledger.",
-                input_schema={
-                    "type": "object",
-                    "required": ["command_id"],
-                    "properties": {"command_id": {"type": "string"}},
-                },
-                read_only=True,
-                idempotent=True,
+                input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
+                read_only=True, idempotent=True,
             ),
             lambda args: self._run_egl(lambda: self._host.query_command_status(str(args["command_id"]))),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="reset_task",
                 description="Reset deformable towel workcell scenario and deterministic seed.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "task_id": {"type": "string", "default": "towel_fold_nominal"},
-                        "seed": {"type": "integer", "default": 0},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
+                input_schema={"type": "object", "properties": {"task_id": {"type": "string", "default": "towel_fold_nominal"}, "seed": {"type": "integer", "default": 0}}},
+                read_only=False, idempotent=True,
             ),
             lambda args: self.reset_task(task_id=args.get("task_id"), seed=int(args.get("seed", 0))),
         )
         server.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="verify_task",
                 description="Evaluate 4-layer quarter-fold geometry & output-tray placement oracle.",
-                input_schema={
-                    "type": "object",
-                    "properties": {"task_id": {"type": "string", "default": "towel_fold_nominal"}},
-                },
-                read_only=True,
-                idempotent=True,
+                input_schema={"type": "object", "properties": {"task_id": {"type": "string", "default": "towel_fold_nominal"}}},
+                read_only=True, idempotent=True,
             ),
             lambda args: self.verify_task(task_id=args.get("task_id")),
         )
 
         def _build_towel_mcp_resource() -> str:
             obs = dict(self._run_egl(lambda: self._host.observe_workcell_rgbd()))
-            objs: list[dict[str, Any]] = []
-            for zname in ("input_bin", "work_zone", "output_tray"):
-                z = obs.get(zname)
-                if isinstance(z, Mapping) and z.get("present") and isinstance(z.get("centroid_xyz"), list):
-                    cxyz = list(z["centroid_xyz"])
-                    objs.append(
-                        {
-                            "id": f"towel@{zname}",
-                            "object_id": f"towel@{zname}",
-                            "label": f"towel ({zname})",
-                            "world_m": cxyz,
-                            "center_world_m": cxyz,
-                            "reachable_in_workspace": True,
-                        }
-                    )
-            return json.dumps(
-                {
-                    "scene": {
-                        "status": str(obs.get("status") or "ok"),
-                        "step_seq": int(obs.get("step_seq") or 0),
-                        "objects": objs,
-                        "zones": {
-                            "input_bin": [-0.37, 0.0, 0.01],
-                            "work_zone": [0.0, 0.0, 0.01],
-                            "output_tray": [0.37, 0.0, 0.01],
-                        },
-                    },
-                    "towel_rgbd": obs,
-                },
-                indent=2,
-            )
+            objs = [
+                {"id": f"towel@{zn}", "object_id": f"towel@{zn}", "label": f"towel ({zn})", "world_m": list(obs[zn]["centroid_xyz"]), "center_world_m": list(obs[zn]["centroid_xyz"]), "reachable_in_workspace": True}
+                for zn in ("input_bin", "work_zone", "output_tray")
+                if isinstance(obs.get(zn), Mapping) and obs[zn].get("present") and isinstance(obs[zn].get("centroid_xyz"), list)
+            ]
+            return json.dumps({"scene": {"status": str(obs.get("status") or "ok"), "step_seq": int(obs.get("step_seq") or 0), "objects": objs, "zones": {"input_bin": [-0.37, 0.0, 0.01], "work_zone": [0.0, 0.0, 0.01], "output_tray": [0.37, 0.0, 0.01]}}, "towel_rgbd": obs}, indent=2)
 
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/state",
-                name="Live Deformable Towel RGB-D State",
-                description="Calibrated overhead RGB-D observation JSON (`evidence_source=simulator`).",
-                mime_type="application/json",
-            ),
+            McpResourceSpec(uri="sira://scene/state", name="Live Deformable Towel RGB-D State", description="Calibrated overhead RGB-D observation JSON (`evidence_source=simulator`).", mime_type="application/json"),
             lambda: ("application/json", _build_towel_mcp_resource()),
         )
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://cameras/cam_top",
-                name="Deformable Towel Camera (cam_top)",
-                description="Wide-FOV overhead RGB view covering input_bin, work_zone, and output_tray.",
-                mime_type="image/jpeg",
-            ),
-            lambda: (
-                "image/jpeg",
-                base64.b64encode((self.fetch_camera_image("cam_top") or (b"", ""))[0]).decode("ascii"),
-            ),
+            McpResourceSpec(uri="sira://cameras/cam_top", name="Deformable Towel Camera (cam_top)", description="Wide-FOV overhead RGB view covering input_bin, work_zone, and output_tray.", mime_type="image/jpeg"),
+            lambda: ((lambda f: ("text/plain", "Camera cam_top unavailable") if (f is None or not f[0]) else (str(f[1]), bytes(f[0])))(self.fetch_camera_image("cam_top"))),
         )

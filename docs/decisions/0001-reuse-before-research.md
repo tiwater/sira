@@ -55,7 +55,7 @@ A single Codex/Astra-medium generation through the existing engineered prompt
 has now been tested without policy edits: two normal runs passed, then a fault
 run failed with SDK `empty_grasp` during recentering; the fourth paired run was
 not executed. This is not an ASPIRE learning campaign. See
-`experiments/reuse-audit/generated-coffee-baseline/`. Resolve failure attribution
+`benchmarks/receipts/reuse-audit/generated-coffee-baseline/`. Resolve failure attribution
 before inferring that a different coding framework would fix the physical step.
 
 Four predeclared follow-up fault trials (existing/generated/generated/existing)

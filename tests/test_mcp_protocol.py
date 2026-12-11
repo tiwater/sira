@@ -7,7 +7,7 @@ import threading
 
 from sira.config import SceneConfig
 from sira.host_driver import FixtureHostDriver
-from sira.mcp_protocol import MCPClient, MCPInspectorController, build_driver_mcp_server
+from sira.mcp_protocol import McpClient, McpInspectorController, build_driver_mcp_server
 from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
@@ -20,7 +20,7 @@ def test_mcp_server_over_http_discovery_call_and_resources() -> None:
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
     try:
-        client = MCPClient(transport="http", url=f"http://127.0.0.1:{port}/mcp")
+        client = McpClient(transport="http", url=f"http://127.0.0.1:{port}/mcp")
         _, init_res, _ = client.rpc("initialize", {"protocolVersion": "2025-03-26"})
         assert "error" not in init_res
         assert init_res["result"]["serverInfo"]["name"].startswith("trax-mcp-")
@@ -40,10 +40,12 @@ def test_mcp_server_over_http_discovery_call_and_resources() -> None:
 
         _, res_list, _ = client.rpc("resources/list", {})
         uris = {r["uri"] for r in res_list["result"]["resources"]}
-        assert "trax://scene/state" in uris
+        assert "sira://scene/state" in uris
 
-        _, res_read, _ = client.rpc("resources/read", {"uri": "trax://scene/state"})
+        _, res_read, _ = client.rpc("resources/read", {"uri": "sira://scene/state"})
         assert res_read["result"]["contents"][0]["mimeType"] == "application/json"
+        _, legacy_read, _ = client.rpc("resources/read", {"uri": "trax://scene/state"})
+        assert legacy_read["result"]["contents"][0]["mimeType"] == "application/json"
     finally:
         server.shutdown()
         server.server_close()
@@ -53,7 +55,7 @@ def test_mcp_inspector_controller_journals_non_idempotent_tool_calls() -> None:
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     driver = FixtureHostDriver(cfg)
     with tempfile.TemporaryDirectory(prefix="trax-mcp-") as tmp:
-        insp = MCPInspectorController(Path(tmp), lambda: driver, threading.Lock())
+        insp = McpInspectorController(Path(tmp), lambda: driver, threading.Lock())
         st = insp.inspect({"transport": "local"})
         assert len(st["tools"]) >= 8
         assert "DYNAMICALLY DISCOVERED MCP TOOLS" in st["prompt_contract_preview"]
@@ -73,14 +75,14 @@ def test_mcp_inspector_controller_journals_non_idempotent_tool_calls() -> None:
 def test_console_inspector_reuses_configured_client(tmp_path):
     cfg = SceneConfig.from_file(Path("examples/single_cup_coffee_config.json"))
     driver = FixtureHostDriver(cfg)
-    client = MCPClient(transport="local", local_server=build_driver_mcp_server(driver))
+    client = McpClient(transport="local", local_server=build_driver_mcp_server(driver))
     resolved = []
 
     def configured():
         resolved.append(client)
         return client, "configured fixture"
 
-    inspector = MCPInspectorController(
+    inspector = McpInspectorController(
         tmp_path, lambda: driver, threading.Lock(), configured_client=configured,
     )
     state = inspector.inspect({"transport": "auto"})
@@ -94,15 +96,15 @@ def test_inspector_records_unknown_tool_receipt(tmp_path):
     import json
     import sqlite3
 
-    from sira.mcp_protocol import MCPServer, MCPToolSpec
+    from sira.mcp_protocol import McpServer, McpToolSpec
 
-    fixture = MCPServer("unknown-receipt-fixture")
+    fixture = McpServer("unknown-receipt-fixture")
     fixture.register_tool(
-        MCPToolSpec("fixture_action", "Simulate an unknown receipt.", {"type": "object"}, idempotent=False),
+        McpToolSpec("fixture_action", "Simulate an unknown receipt.", {"type": "object"}, idempotent=False),
         lambda _: {"receipt": "unknown"},
     )
-    client = MCPClient(transport="local", local_server=fixture)
-    inspector = MCPInspectorController(
+    client = McpClient(transport="local", local_server=fixture)
+    inspector = McpInspectorController(
         tmp_path, lambda: None, threading.RLock(), configured_client=lambda: (client, "fixture"),
     )
     inspector.inspect()

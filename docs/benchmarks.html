@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIRA Benchmarks &amp; Live Leaderboard Progress</title>
+  <meta name="description" content="Objective, receipt-backed multi-leaderboard progress tracker for SIRA across LADDER, RoboColiseum, RoboCasa365, and RoboDojo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .bench-container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    .bench-hero { padding: 2.6rem 0 1.8rem; border-bottom: 1px solid var(--border-color); background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
+    .bench-hero h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0.45rem 0 0.65rem; color: var(--text-primary); }
+    .bench-lead { color: var(--text-secondary); max-width: 920px; font-size: 0.98rem; }
+    .evidence-banner { margin-top: 1.15rem; padding: 0.9rem 1.1rem; border-radius: 10px; background: #ecfeff; border: 1px solid #a5f3fc; color: #164e63; font-size: 0.9rem; }
+    .radar-wrap { margin: 2rem 0 1.2rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; padding: 0.9rem; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+    .radar-wrap img { width: 100%; height: auto; display: block; }
+    .radar-caption { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.7rem; line-height: 1.55; }
+    .section-block { padding: 2.2rem 0; border-bottom: 1px solid var(--border-color); }
+    .section-block h2 { font-size: 1.38rem; margin-bottom: 0.4rem; color: var(--text-primary); }
+    .section-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .lb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .lb-card { background: #ffffff; border: 1px solid var(--border-color); border-radius: 10px; padding: 1.05rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .lb-card h3 { font-size: 1.02rem; color: var(--text-primary); }
+    .lb-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .lb-badge { font-size: 0.74rem; font-weight: 600; padding: 0.16rem 0.55rem; border-radius: 999px; }
+    .lb-badge-lead { background: #ecfeff; color: #00758B; border: 1px solid #67e8f9; }
+    .lb-badge-prog { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .lb-ext { font-size: 0.8rem; color: #00758B; font-weight: 500; }
+    .lb-meta { font-size: 0.83rem; color: var(--text-secondary); }
+    .lb-stage { font-size: 0.85rem; color: var(--text-primary); background: var(--bg-secondary); border-radius: 6px; padding: 0.55rem 0.65rem; flex: 1; }
+    .lb-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; background: #ffffff; }
+    table.progress-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.progress-table th { text-align: left; background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; padding: 0.72rem 0.75rem; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+    table.progress-table td { padding: 0.72rem 0.75rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    table.progress-table tr:last-child td { border-bottom: none; }
+    .sub-cell { color: var(--text-muted); font-size: 0.78rem; }
+    .num-sira { color: #00758B; font-size: 0.96rem; }
+    .num-muted { color: var(--text-muted); }
+    .ci-note { color: var(--text-muted); font-size: 0.77rem; font-weight: 400; }
+    .gap-pos { color: #15803d; font-weight: 700; }
+    .gap-neg { color: #64748b; font-weight: 600; }
+    .scope-badge { display: inline-block; font-size: 0.73rem; font-weight: 600; padding: 0.16rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+    .badge-full { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-partial { background: #ecfeff; color: #0e7490; border: 1px solid #67e8f9; }
+    .badge-diag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-unrun { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .plane-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .plane-card { background: #ffffff; border: 1px solid var(--border-color); border-radius: 10px; padding: 1rem; }
+    .plane-card h3 { font-size: 0.96rem; margin-bottom: 0.65rem; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .arch-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid #cbd5e1; padding: 0.18rem 0.48rem; border-radius: 5px; }
+    .bench-footer { padding: 2rem 0 3rem; font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" fill="#00758B"/>
+          <g transform="rotate(180 16 16)">
+            <path d="M16 2.4L27.78 9.2L23.45 11.7L16 7.4L8.81 11.55V16.4L4.31 13.8V9.2L16 2.4Z" fill="#00758B" fill-opacity="0.74"/>
+          </g>
+          <polygon points="16,12.1 19.38,14.05 19.38,17.95 16,19.9 12.62,17.95 12.62,14.05" fill="#00758B"/>
+        </svg>
+        <span>SIRA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#radar">Radar</a></li>
+        <li><a href="#overview">Leaderboards</a></li>
+        <li><a href="#table">Full Table</a></li>
+        <li><a href="#architecture">Shared Core</a></li>
+        <li><a href="https://github.com/tiwater/sira" target="_blank" rel="noopener">Code</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="bench-hero">
+    <div class="bench-container">
+      <div class="hero-kicker">Objective Progress Tracker · Updated 2026-12-08T06:35+0800</div>
+      <h1>SIRA Live Leaderboard &amp; Benchmark Progress</h1>
+      <p class="bench-lead">
+        A transparent, receipt-backed snapshot of SIRA's current standing across four public robotic manipulation leaderboards
+        (<strong>LADDER</strong>, <strong>RoboColiseum Season II</strong>, <strong>RoboCasa365 Target50</strong>, and <strong>RoboDojo Separate</strong>).
+        Every metric on this page is generated directly from <code>benchmarks/receipts/leaderboard-progress.json</code> and linked to archived local evaluation receipts.
+      </p>
+      <div class="evidence-banner">
+        <strong>Evidence Boundary (2026-12-07):</strong> CLEAN SLATE RESET TO v0.1 (2026-12-07): All legacy pre-reset unreliable scores (hand-authored scripts, custom per-benchmark MCP macros, and coached prompts) have been cleared from active metrics and archived losslessly in local branch archive/pre-reset-20261207 (be63fa7). Only verified Four-Plane Two-Phase CaP runs (AGENTS.md: &lt;=800-LOC Plane-1 driver, ONE canonical Plane-3 MCP host, Plane-2 EvidenceScene, SiraAgentEngine offline evolution -&gt; 0 online code-gen eval) will populate active scores going forward.
+      </div>
+    </div>
+  </header>
+
+  <main class="bench-container">
+    <section id="radar" class="section-block">
+      <h2>Multi-Leaderboard Progress Radar</h2>
+      <p class="section-desc">
+        Solid teal dots mark full official-scope frozen runs; white-centered teal rings (<code>*</code>) mark partial unseen/diagnostic panels; dashed rings mark suites currently in simulator bring-up.
+      </p>
+      <div class="radar-wrap">
+        <img src="assets/figures/leaderboard_progress_radar.svg" alt="SIRA multi-leaderboard objective progress radar and shared architecture summary" />
+        <p class="radar-caption">
+          <strong>Reading this chart:</strong> Each axis displays <strong>SIRA (teal)</strong> against the verified <strong>Official #1 leader (charcoal dashed)</strong> and a secondary reference (light gray dashed), normalized to 0–100 (SR % for LADDER &amp; RoboCasa365; PBW&times;100 for RoboColiseum; Score/100 for RoboDojo). Partial or in-flight axes carry an explicit asterisk (<code>*</code>) so development progress is never conflated with completed full-suite official rankings.
+        </p>
+      </div>
+    </section>
+
+    <section id="overview" class="section-block">
+      <h2>Four-Leaderboard Status Overview</h2>
+      <p class="section-desc">Active priorities, official #1 reference targets checked on 2026-12-07, frozen versions, and hardware allocation.</p>
+      <div class="lb-grid">
+        <div class="lb-card"><div class="lb-card-top"><span class="lb-badge lb-badge-prog">P0 · Active North Star (v0.1 Two-Phase CaP)</span><a href="https://ladderrobotics.ai/" target="_blank" rel="noopener" class="lb-ext">Official Board ↗</a></div><h3>LADDER (3-Suite Long-Horizon)</h3><p class="lb-meta"><strong>Metric:</strong> 3-suite equal-weight mean (SE / RA / RL)</p><p class="lb-meta"><strong>Official Ref (2026-12-07):</strong> Full #1 GPT-6 Astra 63.3% · Lite #1 Gemini 4 Carbon 71.5% (Community 75.7%)</p><p class="lb-stage">ACTIVE v0.1: Clean 433-LOC Plane-1 SimplerEnv-Long driver live on SiraCanonicalMcpHost + EvidenceScene@5352ba90 + SAM3; first Gate-2 Two-Phase CaP evolution running; RA/RL thin drivers in parallel build.</p><div class="lb-foot"><span>Version: <code>v0.1 (clean slate — running)</code></span><span>RTX 4090 D (pvg1)</span></div></div><div class="lb-card"><div class="lb-card-top"><span class="lb-badge lb-badge-prog">P1 · Active Thin Driver Bring-Up (v0.1)</span><a href="https://robocoliseum.ai/api/challenge/leaderboard/v2?model_type=agent&amp;page=1&amp;per-page=20" target="_blank" rel="noopener" class="lb-ext">Official Board ↗</a></div><h3>RoboColiseum Season II (Agent)</h3><p class="lb-meta"><strong>Metric:</strong> POLICY_BUDGET_WEIGHTED across 4 sub-boards (50 tasks)</p><p class="lb-meta"><strong>Official Ref (2026-12-07):</strong> #1 Auriga 0.4231 (finemanip 0.6067 / wbc 0.5146 / crsemb 0.3706 / dex 0.2007)</p><p class="lb-stage">ACTIVE v0.1: Clean &lt;=800-LOC Plane-1 Genie Sim driver in parallel build; will plug into the exact same SiraCanonicalMcpHost + EvidenceScene@5352ba90 + isolated per-sub-board workspaces.</p><div class="lb-foot"><span>Version: <code>v0.1 (clean slate — building driver)</code></span><span>RTX 4090 D (pvg1 — queued after P0)</span></div></div><div class="lb-card"><div class="lb-card-top"><span class="lb-badge lb-badge-prog">P3 · PAUSED (Clean Slate v0.1)</span><a href="https://robocasa.ai/leaderboard" target="_blank" rel="noopener" class="lb-ext">Official Board ↗</a></div><h3>RoboCasa365 (Target50)</h3><p class="lb-meta"><strong>Metric:</strong> 18/16/16 weighted success (Atomic / Comp-Seen / Comp-Unseen)</p><p class="lb-meta"><strong>Official Ref (2026-12-07):</strong> #1 HexaShell 79.5 (91.1 / 85.0 / 61.0; 0-skill 59.3) · Auriga dev 62.0%</p><p class="lb-stage">PAUSED &amp; CLEARED: Unreliable legacy scores wiped and archived in archive/pre-reset-20261207 (be63fa7). Will re-enter only via clean &lt;=800-LOC Plane-1 driver + Two-Phase CaP.</p><div class="lb-foot"><span>Version: <code>v0.1 (paused / cleared)</code></span><span>Paused (0 GPU / 0 Colab)</span></div></div><div class="lb-card"><div class="lb-card-top"><span class="lb-badge lb-badge-prog">P2 · PAUSED (Clean Slate v0.1)</span><a href="https://robodojo-benchmark.com/" target="_blank" rel="noopener" class="lb-ext">Official Board ↗</a></div><h3>RoboDojo (Separate Agent Track)</h3><p class="lb-meta"><strong>Metric:</strong> Avg.(w/o Open) across 4 dims (34 tasks / 46 variants)</p><p class="lb-meta"><strong>Official Ref (2026-12-07):</strong> Separate #1 WorldScape-R²SI 45.93 (pure agent 27.62) · Auriga ref 63.68 · Mixed HexaShell* 89.80</p><p class="lb-stage">PAUSED &amp; CLEARED: Unreliable legacy 13k-LOC/262-line-prompt scores wiped and archived in archive/pre-reset-20261207 (be63fa7). Will re-enter only via clean &lt;=800-LOC Plane-1 driver + Two-Phase CaP.</p><div class="lb-foot"><span>Version: <code>v0.1 (paused / cleared)</code></span><span>Paused (0 GPU / 0 Colab)</span></div></div>
+      </div>
+    </section>
+
+    <section id="table" class="section-block">
+      <h2>Detailed Receipt-Backed Comparison Table</h2>
+      <p class="section-desc">All 10 tracked axes with explicit scope badges, sample counts, native scores, gaps to #1, and archived receipt filenames in <code>benchmarks/receipts/</code>.</p>
+      <div class="table-scroll">
+        <table class="progress-table">
+          <thead>
+            <tr>
+              <th>Leaderboard &amp; Axis</th>
+              <th>Scope</th>
+              <th>SIRA Version &amp; HW</th>
+              <th>Sample (n)</th>
+              <th>SIRA Native</th>
+              <th>Official #1 (2026-12-07)</th>
+              <th>Gap</th>
+              <th>Archived Receipt &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>LADDER</strong><br/><span class="sub-cell">SimplerEnv Full · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">v0.1 Pending</span></td><td><code>v0.1 (clean slate)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>0 / 1,296 (pending v0.1 CaP)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>60.3</strong><br/><span class="sub-cell">GPT-6 Astra (Full #1)</span></td><td><span class="gap-neg">-60.3</span></td><td><code></code><br/><span class="sub-cell">Cleared legacy pre-reset score. Awaiting verified v0.1+ frozen Two-Phase CaP evaluation.</span></td></tr><tr><td><strong>LADDER</strong><br/><span class="sub-cell">SimplerEnv Lite · Official SR (%)</span></td><td><span class="scope-badge badge-full">Full Frozen</span></td><td><code>file:workspaces/ladder-simpler-v01/knowledge/skills/sira-canonical-widowx_250s/relay4e/skill.py (0 online LLM)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>14 / 48 (full_official_frozen)</td><td><strong class="num-sira">29.2</strong> <span class="ci-note">(—)</span></td><td><strong>83.3</strong><br/><span class="sub-cell">Gemini 4 Carbon (Lite #1)</span></td><td><span class="gap-neg">-54.1</span></td><td><code>full_official_frozen_20261207223509_8aa2492a75.json</code><br/><span class="sub-cell">Clean Two-Phase CaP (file:workspaces/ladder-simpler-v01/knowledge/skills/sira-canonical-widowx_250s/relay4e/skill.py, sha=b9a0fcb900ca): 14/48 (29.2%) on full_official_frozen, 0 online LLM calls.</span></td></tr><tr><td><strong>LADDER</strong><br/><span class="sub-cell">RobotArena Full · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">v0.1 Pending</span></td><td><code>v0.1 (building driver)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>0 / 376 (pending v0.1 CaP)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>66.8</strong><br/><span class="sub-cell">GPT-6 Astra (Full #1)</span></td><td><span class="gap-neg">-66.8</span></td><td><code></code><br/><span class="sub-cell">Cleared legacy pre-reset score. Plane-1 thin driver (&lt;=800 LOC) under construction.</span></td></tr><tr><td><strong>LADDER</strong><br/><span class="sub-cell">RoboLab Lite (32 eps) · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">v0.1 Pending</span></td><td><code>v0.1 (building driver)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>0 / 32 (pending v0.1 CaP)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>62.8</strong><br/><span class="sub-cell">GPT-6 Astra (Full #1)</span></td><td><span class="gap-neg">-62.8</span></td><td><code></code><br/><span class="sub-cell">Cleared legacy pre-reset score. Plane-1 thin driver (&lt;=800 LOC) under construction.</span></td></tr><tr><td><strong>RoboColiseum</strong><br/><span class="sub-cell">FineManip (PBW×100) · PBW × 100</span></td><td><span class="scope-badge badge-unrun">v0.1 Pending</span></td><td><code>v0.1 (building driver)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>0 / 8 (pending v0.1 CaP)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>60.7</strong><br/><span class="sub-cell">Auriga (FineManip #1)</span></td><td><span class="gap-neg">-60.7</span></td><td><code></code><br/><span class="sub-cell">Cleared legacy pre-reset score. Clean &lt;=800-LOC Plane-1 Genie Sim driver under construction.</span></td></tr><tr><td><strong>RoboColiseum</strong><br/><span class="sub-cell">CrSemb/WBC/Dex · PBW × 100</span></td><td><span class="scope-badge badge-unrun">v0.1 Pending</span></td><td><code>v0.1 (building driver)</code><br/><span class="sub-cell">RTX 4090 D</span></td><td>0 / 42 (pending v0.1 CaP)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>42.3</strong><br/><span class="sub-cell">Auriga (Overall #1)</span></td><td><span class="gap-neg">-42.3</span></td><td><code></code><br/><span class="sub-cell">Cleared legacy pre-reset score. Clean &lt;=800-LOC Plane-1 Genie Sim driver under construction.</span></td></tr><tr><td><strong>RoboCasa365</strong><br/><span class="sub-cell">Atomic-Seen · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">Paused</span></td><td><code>v0.1 (paused)</code><br/><span class="sub-cell">Paused</span></td><td>PAUSED (cleared)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>91.1</strong><br/><span class="sub-cell">HexaShell (w/ skills #1)</span></td><td><span class="gap-neg">-91.1</span></td><td><code></code><br/><span class="sub-cell">PAUSED &amp; CLEARED: Legacy scores removed until re-run on clean Two-Phase CaP.</span></td></tr><tr><td><strong>RoboCasa365</strong><br/><span class="sub-cell">Composite-Seen · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">Paused</span></td><td><code>v0.1 (paused)</code><br/><span class="sub-cell">Paused</span></td><td>PAUSED (cleared)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>85.0</strong><br/><span class="sub-cell">HexaShell (w/ skills #1)</span></td><td><span class="gap-neg">-85.0</span></td><td><code></code><br/><span class="sub-cell">PAUSED &amp; CLEARED: Legacy scores removed until re-run on clean Two-Phase CaP.</span></td></tr><tr><td><strong>RoboCasa365</strong><br/><span class="sub-cell">Composite-Unseen · Official SR (%)</span></td><td><span class="scope-badge badge-unrun">Paused</span></td><td><code>v0.1 (paused)</code><br/><span class="sub-cell">Paused</span></td><td>PAUSED (cleared)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>61.0</strong><br/><span class="sub-cell">HexaShell (0-skill #1)</span></td><td><span class="gap-neg">-61.0</span></td><td><code></code><br/><span class="sub-cell">PAUSED &amp; CLEARED: Legacy scores removed until re-run on clean Two-Phase CaP.</span></td></tr><tr><td><strong>RoboDojo</strong><br/><span class="sub-cell">Separate (w/o Open) · Avg Score / 100</span></td><td><span class="scope-badge badge-unrun">Paused</span></td><td><code>v0.1 (paused)</code><br/><span class="sub-cell">Paused</span></td><td>PAUSED (cleared)</td><td><span class="num-muted">0.0 (bring-up)</span></td><td><strong>45.9</strong><br/><span class="sub-cell">WorldScape-R²SI (Sep #1)</span></td><td><span class="gap-neg">-45.9</span></td><td><code></code><br/><span class="sub-cell">PAUSED &amp; CLEARED: Legacy 13k-LOC/262-line-prompt scores removed until re-run on clean Two-Phase CaP.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture" class="section-block">
+      <h2>Reusable 3-Plane Core Driving All Four Leaderboards</h2>
+      <p class="section-desc">
+        SIRA core <code>v0.4.0</code> + EvidenceScene <code>v4.12.0</code> (<code>e457feb7</code>).
+        All core modules remain strictly task-neutral with zero benchmark-specific actions or per-task skill scripts.
+      </p>
+      <div class="plane-grid">
+        <div class="plane-card"><h3 style="color:#334155">Plane 1 · Thin Robot Driver</h3><div class="pill-wrap"><span class="arch-pill">5-Method RobotDriver (&lt;=800 LOC)</span><span class="arch-pill">URDF FK/IK + limit_refusal</span><span class="arch-pill">Calibrated Raw RGB-D</span><span class="arch-pill">0 Macros · 0 MCP · 0 Prompts</span><span class="arch-pill">0 Privileged State</span></div></div><div class="plane-card"><h3 style="color:#00758B">Plane 2 · EvidenceScene 4.12.0</h3><div class="pill-wrap"><span class="arch-pill">VolumetricEntityGraph</span><span class="arch-pill">SAM3 Concept Segmenter</span><span class="arch-pill">6-DoF Grasp Affordances</span><span class="arch-pill">2D Minkowski Drop Slots</span><span class="arch-pill">Swept Clearance + Articulation</span></div></div><div class="plane-card"><h3 style="color:#0F766E">Planes 3-4 · SIRA CaP Core</h3><div class="pill-wrap"><span class="arch-pill">SiraCanonicalMcpHost (17 tools)</span><span class="arch-pill">AST Sandbox + Pure robo Stdlib</span><span class="arch-pill">SQLite WAL + 4-Layer Attribution</span><span class="arch-pill">Git EKB (policy/v0.1.x + Gate 2)</span><span class="arch-pill">Frozen skills.invoke + 0-LLM Eval</span></div></div>
+      </div>
+    </section>
+
+    <footer class="bench-footer">
+      Regenerate deterministically from archived receipts:
+      <code>python3 tools/render_leaderboard_benchmark_page.py</code> ·
+      <a href="index.html">Back to SIRA Project Page</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 """Generate reproducible LaTeX tables and vector SVG figures from archived SIRA JSON reports.
 
 All numbers in papers/sira/tables/*.tex and docs/assets/figures/*.svg are computed
-deterministically from immutable archived benchmark JSON receipts under experiments/
+deterministically from immutable archived benchmark JSON receipts under benchmarks/receipts/
 (which retain legacy internal codename keys such as 'craft_full' from earlier milestones).
 Zero numbers are fabricated or hand-edited.
 """
@@ -20,12 +20,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-EXP_V2 = ROOT / "experiments" / "goal-v2-20261122"
-EXP_V3 = ROOT / "experiments" / "goal-v3-simex-parity"
-EXP_M1 = ROOT / "experiments" / "trax-2.0-m1"
-EXP_LADDER = ROOT / "experiments" / "ladder-simpler-long"
-EXP_TOWEL = ROOT / "experiments" / "deformable-towel-closed-loop"
-EXP_ABL = ROOT / "experiments" / "iros-ablation-attribution"
+EXP_V2 = ROOT / "benchmarks" / "receipts" / "goal-v2-20261122"
+EXP_V3 = ROOT / "benchmarks" / "receipts" / "goal-v3-simex-parity"
+EXP_M1 = ROOT / "benchmarks" / "receipts" / "trax-2.0-m1"
+EXP_LADDER = ROOT / "benchmarks" / "receipts" / "ladder-simpler-long"
+EXP_TOWEL = ROOT / "benchmarks" / "receipts" / "deformable-towel-closed-loop"
+EXP_ABL = ROOT / "benchmarks" / "receipts" / "iros-ablation-attribution"
 PAPER_DIR = ROOT / "papers" / "sira"
 PAPER_TABLES = PAPER_DIR / "tables"
 PAPER_FIGURES = PAPER_DIR / "figures"
@@ -1116,7 +1116,7 @@ def main() -> int:
     src_robo_v4 = EXP_M1 / "robosuite-v4" / "robosuite_prior_work_report.json"
     src_lib_spatial = EXP_M1 / "libero-spatial-full" / "libero_report.json"
     src_lib_object = EXP_M1 / "libero-object-blind" / "libero_report.json"
-    src_identity = ROOT / "experiments" / "identity-recovery" / "paired-comparison.json"
+    src_identity = ROOT / "benchmarks" / "receipts" / "identity-recovery" / "paired-comparison.json"
     src_ladder = EXP_LADDER / "simplerenv_long_full_54tasks_summary.json"
     open_vocab_reports = {
         "Grounded-SAM (stateless)": EXP_LADDER / "open_vocab_v1_stateless_dual_panel_report.json",
@@ -1177,7 +1177,7 @@ def main() -> int:
                 ("Track E: Blind LIBERO-Obj", "LIBERO (MuJoCo 3.1.6)", src_lib_object, "sira libero-bench"),
                 ("Track F: LADDER-Long", "ManiSkill3 (SAPIEN 3)", src_ladder, "python -m benchmarks.ladder_simpler_bench"),
                 ("Open-vocabulary panels", "ManiSkill3 (SAPIEN 3)", EXP_LADDER / "open_vocab_dino_wm_dual_panel_report.json", "see LADDER panel protocol"),
-                ("Visual order verification", "MuJoCo", ROOT / "experiments" / "dino-wm-cafe-stack" / "dino_wm_cafe_report.json", "python -m benchmarks.dino_wm_cafe_stack_bench"),
+                ("Visual order verification", "MuJoCo", ROOT / "benchmarks" / "receipts" / "dino-wm-cafe-stack" / "dino_wm_cafe_report.json", "python -m benchmarks.dino_wm_cafe_stack_bench"),
                 ("Track G: Towel Closed-Loop", "MuJoCo 3.3.0 flexcomp", src_towel, "python -m benchmarks.deformable_towel_bench"),
                 ("Track H: Ablation \\& Attr.", "MuJoCo 3.3.0 + rec.", src_abl, "python -m benchmarks.iros_ablation_bench"),
                 ("Sec. 4.7: Identity Pilot", "Robosuite Lift (MuJoCo)", src_identity, "make reproduce"),

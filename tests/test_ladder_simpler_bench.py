@@ -14,7 +14,7 @@ from benchmarks.ladder_simpler_bench import (
     parse_ladder_instruction,
     run_trax_ladder_stress_test,
 )
-from sira.mcp_protocol import MCPClient
+from sira.mcp_protocol import McpClient
 from sira.sandbox import check_mcp_policy_ast
 
 
@@ -68,7 +68,7 @@ def test_anti_overfitting_dual_panel_task_and_layout_disjointness() -> None:
 def test_ladder_mcp_contract_occlusion_and_step_seq_drift() -> None:
     host = MockLadderSimplerHost()
     prod_srv = build_ladder_simpler_mcp_server(host, include_harness_tools=False)
-    client = MCPClient(transport="local", local_server=prod_srv)
+    client = McpClient(transport="local", local_server=prod_srv)
 
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = (tools_resp.get("result") or {}).get("tools") or []
@@ -77,7 +77,7 @@ def test_ladder_mcp_contract_occlusion_and_step_seq_drift() -> None:
     assert "reset_task" not in tool_names
     assert "verify_task" not in tool_names
 
-    _, res_contract, _ = client.rpc("resources/read", {"uri": "trax://capabilities/contract"})
+    _, res_contract, _ = client.rpc("resources/read", {"uri": "sira://capabilities/contract"})
     contract_json = json.loads(res_contract["result"]["contents"][0]["text"])
     assert contract_json["privileged_simulator_state_exposed"] is False
     assert contract_json["hardware_approval"] is False
@@ -205,7 +205,7 @@ def test_ladder_partial_execution_pile_rolloff_and_offline_evolution(tmp_path: P
 
 
 def test_archived_live_ladder_stress_report_contract_and_provenance() -> None:
-    exp_dir = Path(__file__).resolve().parent.parent / "experiments" / "ladder-simpler-long"
+    exp_dir = Path(__file__).resolve().parent.parent / "benchmarks" / "receipts" / "ladder-simpler-long"
     rep_path = exp_dir / "ladder_stress_report.json"
     if not rep_path.exists():
         return
@@ -226,8 +226,9 @@ def test_archived_live_ladder_stress_report_contract_and_provenance() -> None:
     assert rep["occlusion_safety_gate"]["passed"] is True
     assert LADDER_CAPABILITY_CONTRACT["privileged_simulator_state_exposed"] is False
 
+    pol_dir = Path(__file__).resolve().parent.parent / "benchmarks" / "ladder_policies"
     for fname in ("v1_initial_discovered.py", "v_final_evolved.py"):
-        src = (exp_dir / fname).read_text(encoding="utf-8")
+        src = (pol_dir / fname).read_text(encoding="utf-8")
         chk = check_mcp_policy_ast(src, allowed_tools=list(PRODUCTION_TOOL_NAMES), entry_fn="run_policy")
         assert chk["compliant"] is True, f"{fname} violated production AST contract: {chk}"
 
@@ -389,3 +390,231 @@ def test_ladder_evidencescene_331_ridge_grasp_offset_and_failure_reset_isolation
     owner.reset("new_episode")
     assert owner._tracks == []
     assert owner._es_baseline_registered is False
+
+
+def test_open_vocab_surface_relief_gate_and_exclusion_anchor_lock() -> None:
+    """Verify 3D surface-relief rejection of flat shadows, excluded-anchor identity lock, and reset isolation."""
+    import numpy as np
+    from benchmarks.ladder_simpler_bench import LadderRGBDPerceptionOwner
+
+    owner = LadderRGBDPerceptionOwner()
+    owner._excluded_anchors = []  # exercise anchor-lock path shared with OpenVocab owner
+
+    h, w = 240, 320
+    K = np.array([[280.0, 0.0, 160.0], [0.0, 280.0, 120.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+    T_bc = np.array(
+        [
+            [0.0, 1.0, 0.0, 0.32],
+            [1.0, 0.0, 0.0, 0.00],
+            [0.0, 0.0, -1.0, 0.60],
+            [0.0, 0.0, 0.0, 1.00],
+        ],
+        dtype=np.float64,
+    )
+    uu, vv = np.meshgrid(np.arange(w), np.arange(h))
+    dep = np.full((h, w), 0.60, dtype=np.float32)
+    pts_c = np.stack([(uu - K[0, 2]) * dep / K[0, 0], (vv - K[1, 2]) * dep / K[1, 1], dep, np.ones_like(dep)], axis=-1)
+    pts_b = pts_c @ T_bc.T
+    ws_clean = np.ones((h, w), dtype=bool)
+    tip_xyz = np.array([0.14, 0.16, 0.24], dtype=np.float64)
+
+    # Plate mask centered around (0.34, -0.06)
+    plate_m = (np.hypot(pts_b[..., 0] - 0.34, pts_b[..., 1] + 0.06) <= 0.085)
+    pts_b_copy = pts_b.copy()
+    pts_b_copy[plate_m, 2] = 0.005
+
+    # Build clusters: 1 flat shadow on plate (z=0.006, relief=1 mm -> MUST be rejected!),
+    # 1 real excluded object on table at (0.24, 0.10, z=0.028), 1 real eligible item on table at (0.24, -0.02, z=0.026).
+    rng = np.random.default_rng(7)
+    shadow_pts = np.column_stack([0.34 + rng.uniform(-0.02, 0.02, 40), -0.06 + rng.uniform(-0.02, 0.02, 40), np.full(40, 0.006)])
+    excl_pts = np.column_stack([0.24 + rng.uniform(-0.02, 0.02, 50), 0.10 + rng.uniform(-0.02, 0.02, 50), rng.uniform(0.014, 0.032, 50)])
+    mover_pts = np.column_stack([0.24 + rng.uniform(-0.02, 0.02, 50), -0.02 + rng.uniform(-0.02, 0.02, 50), rng.uniform(0.012, 0.028, 50)])
+
+    out1 = owner._finalize_3d_observation(
+        pts_b=pts_b_copy,
+        ws_clean=ws_clean,
+        tip_xyz=tip_xyz,
+        gripper_openness=1.0,
+        arm_occluding_table=False,
+        gripper_holding=False,
+        instruction="Put everything except the eggplant on the plate.",
+        cursor="f1",
+        step_seq=1,
+        steps_remaining=100,
+        rec_masks={"plate": plate_m},
+        obj_clusters=[
+            ("eggplant", shadow_pts, 0.40),
+            ("eggplant", excl_pts, 0.50),
+            ("tabletop_item", mover_pts, 0.55),
+        ],
+        open_vocab=True,
+    )
+    # Flat shadow on plate rejected; only real eggplant + tabletop_item survive; anchor locked at (0.24, 0.10)
+    assert len(out1["objects"]) == 2
+    assert out1["zone_category_counts"]["plate"] == {}
+    assert out1["zone_category_counts"]["table"] == {"eggplant": 1, "tabletop_item": 1}
+    assert len(owner._excluded_anchors) == 1
+
+    # Frame 2 (identity drift test): real eggplant mislabeled as tabletop_item AND moved item on plate mislabeled as eggplant
+    moved_on_plate = np.column_stack([0.34 + rng.uniform(-0.02, 0.02, 50), -0.06 + rng.uniform(-0.02, 0.02, 50), rng.uniform(0.018, 0.034, 50)])
+    out2 = owner._finalize_3d_observation(
+        pts_b=pts_b_copy,
+        ws_clean=ws_clean,
+        tip_xyz=tip_xyz,
+        gripper_openness=1.0,
+        arm_occluding_table=False,
+        gripper_holding=False,
+        instruction="Put everything except the eggplant on the plate.",
+        cursor="f2",
+        step_seq=2,
+        steps_remaining=90,
+        rec_masks={"plate": plate_m},
+        obj_clusters=[
+            ("tabletop_item", excl_pts, 0.35),
+            ("eggplant", moved_on_plate, 0.32),
+        ],
+        open_vocab=True,
+    )
+    # Stationary anchor protects the real eggplant on table; moved item on plate is restored to tabletop_item!
+    assert out2["zone_category_counts"]["table"] == {"eggplant": 1}
+    assert out2["zone_category_counts"]["plate"] == {"tabletop_item": 1}
+
+
+def test_v14_general_policy_task_neutrality_spill_recovery_and_zero_fabrication() -> None:
+    """Verify v1.4 general policy has zero benchmark nouns, recovers spills, adapts yaw on retry, and never fabricates."""
+    from sira.sandbox import execute_sandboxed_python
+
+    pol_path = Path(__file__).resolve().parent.parent / "benchmarks" / "ladder_policies" / "v1_4_general_policy.py"
+    src = pol_path.read_text(encoding="utf-8")
+    chk = check_mcp_policy_ast(src, allowed_tools=list(PRODUCTION_TOOL_NAMES), entry_fn="run_policy")
+    assert chk["compliant"] is True, chk
+    for noun in ("spoon", "carrot", "eggplant", "plate", "towel"):
+        assert noun not in src.lower()
+
+    # Stub MCP verifying: (1) spill-to-table recovery in transfer, (2) yaw retry after failed pick, (3) zero fabrication!
+    class _StubMcp:
+        def __init__(self, scenario: str) -> None:
+            self.scenario = scenario
+            self.seq = 1
+            self.pick_calls: list[dict[str, object]] = []
+            self.place_calls: list[dict[str, object]] = []
+            self.delivered = False
+
+        def observe_workcell_rgbd(self) -> dict[str, object]:
+            if self.scenario == "unknown_pick":
+                return {
+                    "status": "ok",
+                    "cursor": {"scene_id": "s1", "epoch": 1},
+                    "step_seq": self.seq,
+                    "steps_remaining": 150,
+                    "instruction": "Put the block on the tray.",
+                    "parsed_plan": {
+                        "mode": "unordered_counts",
+                        "ordered": False,
+                        "revisits": False,
+                        "source_zone": "table",
+                        "excluded_categories": [],
+                        "legs": [{"category": "block", "source_zone": "table", "target_receptacle": "tray"}],
+                        "target_counts": [{"category": "block", "source_zone": "table", "target_receptacle": "tray", "count": 1}],
+                    },
+                    "arm_occluding_workspace": False,
+                    "gripper_holding": False,
+                    "receptacles": {"tray": {"free_drop_slots_xy": [[0.35, 0.10]], "free_drop_yaws_rad": [0.0], "pile_max_height_m": 0.0}},
+                    "objects": [{"track_id": "b1", "category": "block", "current_zone": "table", "grasp_xyz": [0.25, 0.0, 0.02], "grasp_yaw_rad": 0.1, "jaw_clearance_m": 0.05, "top_z_m": 0.03, "support_z_m": 0.0}],
+                    "zone_category_counts": {"table": {"block": 1}, "tray": {}},
+                    "unaccounted_table_3d_clusters": 0,
+                }
+            if self.scenario == "zero_fabrication":
+                # Table is empty, pile is tall (0.06m), yet tray only visibly shows 1 of 2 requested blocks -> MUST NOT fabricate!
+                return {
+                    "status": "ok",
+                    "cursor": {"scene_id": "s2", "epoch": 1},
+                    "step_seq": self.seq,
+                    "steps_remaining": 120,
+                    "instruction": "Put both blocks on the tray.",
+                    "parsed_plan": {
+                        "mode": "unordered_counts",
+                        "ordered": False,
+                        "revisits": False,
+                        "source_zone": "table",
+                        "excluded_categories": [],
+                        "legs": [
+                            {"category": "block", "source_zone": "table", "target_receptacle": "tray"},
+                            {"category": "block", "source_zone": "table", "target_receptacle": "tray"},
+                        ],
+                        "target_counts": [{"category": "block", "source_zone": "table", "target_receptacle": "tray", "count": 2}],
+                    },
+                    "arm_occluding_workspace": False,
+                    "gripper_holding": False,
+                    "receptacles": {"tray": {"free_drop_slots_xy": [[0.35, 0.10]], "free_drop_yaws_rad": [0.0], "pile_max_height_m": 0.062}},
+                    "objects": [{"track_id": "b1", "category": "block", "current_zone": "tray", "grasp_xyz": [0.35, 0.10, 0.03], "grasp_yaw_rad": 0.0, "jaw_clearance_m": 0.05, "top_z_m": 0.04, "support_z_m": 0.005}],
+                    "zone_category_counts": {"table": {}, "tray": {"block": 1}},
+                    "unaccounted_table_3d_clusters": 0,
+                }
+            # Scenario: transfer spill-to-table recovery + yaw retry on first failed grasp
+            zone = "bin_b" if self.delivered else "table"
+            return {
+                "status": "ok",
+                "cursor": {"scene_id": "s3", "epoch": 1},
+                "step_seq": self.seq,
+                "steps_remaining": 200,
+                "instruction": "Move the cylinder from bin a to bin b.",
+                "parsed_plan": {
+                    "mode": "transfer",
+                    "ordered": False,
+                    "revisits": False,
+                    "source_zone": "bin_a",
+                    "excluded_categories": [],
+                    "legs": [{"category": "cylinder", "source_zone": "bin_a", "target_receptacle": "bin_b"}],
+                    "target_counts": [{"category": "cylinder", "source_zone": "bin_a", "target_receptacle": "bin_b", "count": 1}],
+                },
+                "arm_occluding_workspace": False,
+                "gripper_holding": False,
+                "receptacles": {
+                    "bin_a": {"free_drop_slots_xy": [[0.30, -0.10]], "free_drop_yaws_rad": [0.0], "pile_max_height_m": 0.0},
+                    "bin_b": {"free_drop_slots_xy": [[0.35, 0.12]], "free_drop_yaws_rad": [0.0], "pile_max_height_m": 0.0},
+                },
+                "objects": [{"track_id": "c1", "category": "cylinder", "current_zone": zone, "grasp_xyz": [0.28, -0.01, 0.02], "grasp_yaw_rad": 0.1, "jaw_clearance_m": 0.05, "top_z_m": 0.03, "support_z_m": 0.0}],
+                "zone_category_counts": {"table": {} if self.delivered else {"cylinder": 1}, "bin_a": {}, "bin_b": {"cylinder": 1} if self.delivered else {}},
+                "unaccounted_table_3d_clusters": 0,
+            }
+
+        def retract_clear_view(self, expected_step_seq=None):
+            self.seq += 1
+            return {"ok": True, "step_seq": self.seq}
+
+        def pick_object_3d(self, target_xyz, yaw_rad=0.0, z_offset_m=-0.008, expected_step_seq=None):
+            self.pick_calls.append({"yaw_rad": yaw_rad, "z_offset_m": z_offset_m})
+            self.seq += 1
+            if self.scenario == "unknown_pick":
+                return {"ok": False, "status": "unknown", "grasped": False, "step_seq": self.seq}
+            # First two grasps slip; third grasp succeeds with adapted depth + yaw!
+            grasped = len(self.pick_calls) >= 3
+            return {"ok": grasped, "status": "grasped" if grasped else "empty_or_slipped_grasp", "grasped": grasped, "step_seq": self.seq}
+
+        def place_on_receptacle_3d(self, drop_xy, yaw_rad=None, expected_step_seq=None):
+            self.place_calls.append({"drop_xy": drop_xy, "yaw_rad": yaw_rad})
+            self.seq += 1
+            self.delivered = True
+            return {"ok": True, "status": "released_over_receptacle", "step_seq": self.seq}
+
+    # 1) Unknown physical receipt pauses immediately without auto-retrying
+    mcp_u = _StubMcp("unknown_pick")
+    ret_u, err_u = execute_sandboxed_python(src, mcp_u, entry_fn="run_policy", params={})
+    assert err_u is None and ret_u["status"] == "paused_for_operator"
+    assert len(mcp_u.pick_calls) == 1
+
+    # 2) Zero fabrication: tall pile + missing item MUST pause instead of falsely completing
+    mcp_z = _StubMcp("zero_fabrication")
+    ret_z, err_z = execute_sandboxed_python(src, mcp_z, entry_fn="run_policy", params={})
+    assert err_z is None and ret_z["status"] == "paused_for_operator"
+
+    # 3) Spill-to-table recovery + depth-first then yaw retry adaptation completes cleanly
+    mcp_s = _StubMcp("spill_and_retry")
+    ret_s, err_s = execute_sandboxed_python(src, mcp_s, entry_fn="run_policy", params={})
+    assert err_s is None and ret_s["status"] == "completed"
+    assert len(mcp_s.pick_calls) == 3
+    assert mcp_s.pick_calls[0]["z_offset_m"] != mcp_s.pick_calls[1]["z_offset_m"]
+    assert mcp_s.pick_calls[0]["yaw_rad"] == mcp_s.pick_calls[1]["yaw_rad"]
+    assert mcp_s.pick_calls[2]["yaw_rad"] != mcp_s.pick_calls[0]["yaw_rad"]
+    assert len(mcp_s.place_calls) == 1

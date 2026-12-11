@@ -1,0 +1,352 @@
+{
+  "schema_version": "sira.robocoliseum_panel_receipt.v1",
+  "date_local": "2026-12-07",
+  "agent_version": "sira.robocoliseum_agent.v3.10",
+  "evidencescene_version": "4.5.0 (modular 5-layer DAG on b35f46be)",
+  "evidencescene_commit": "70fb78af156f77a417955b2f752dbbbceea5de05",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "high",
+  "max_dispatches": 32,
+  "max_turns": 56,
+  "evidence_source": "simulator",
+  "official_submission": false,
+  "hardware_approval": false,
+  "local_run_dir": "~/.cache/sira-runs/robocoliseum/frozen-v3_10-es45-5case-verify",
+  "baseline_comparison_dir": "~/.cache/sira-runs/robocoliseum/frozen-v3_9-es421-5case-verify",
+  "n_cases": 5,
+  "exit_code": 0,
+  "wall_seconds_total": 5905.1,
+  "invalid_total": 0,
+  "unknown_dispatch_outcomes_total": 0,
+  "es_ingest_errors_total": 0,
+  "es_ingest_calls_total": 129,
+  "four_board_equal_weighted_pbw": 0.16,
+  "raw_5case_mean_pbw": 0.16,
+  "e2e_rate": 0.0,
+  "per_board_pbw": {
+    "finemanip": 0.32,
+    "dexmanip": 0.16,
+    "wbc": 0.16,
+    "crsemb": 0.0
+  },
+  "deltas_vs_v3_9": {
+    "four_board_equal_weighted_pbw": "0.3500 -> 0.1600 (-0.1900; insert_coin 1.00->0.32, hang_cups 0.16->0.00, open_the_door 0.16->0.32)",
+    "wbc_board_pbw": "0.0800 -> 0.1600 (+0.0800; open_the_door recovered 3/4 stages ChassisAtTarget->PushPull->ChassisAtTarget)",
+    "arm_swept_clearance_blocks_total": "5 -> 0 (es-aau 37 articulated Wuji capsules + 14-16 arm capsules eliminated arm self-blocking across all 5 cases)",
+    "whole_body_guard_blocks_total": "0 -> 9 (1 true-positive posture_swept_clearance_blocked preventing cart tip in transport_cartons T20; 8 false/coarse base_swept_clearance_blocked across open_the_door=6 and transport_cartons=2)",
+    "depth_guard_blocks_total": "3 -> 2 (both true-positive catches via SiraEvidenceSceneBridge.verify_tool_tip_clearance: hang_cups T04 ray_gap=0.117m, insert_coin T25 ray_gap=0.053m)",
+    "transport_cartons_ingest_p50_ms": "523.834 -> 225.004 (-57.0%; volumetric_graph_ms 223.8 -> 38.7 ms, -82.7% via es-aau)",
+    "open_the_door_ingest_p50_ms": "242.986 -> 201.812 (-16.9%)",
+    "hang_cups_ingest_p50_ms": "315.182 -> 187.575 (-40.5%)",
+    "stack_bowls_wuji_capsules_and_p50_ms": "16 -> 37 articulated URDF multi-finger capsules at 82.487 ms p50 (0 arm swept blocks)",
+    "es_ingest_errors_total": "0/129 (0 errors across all 5 cases)",
+    "es_tool_calls": {
+      "query_entity_affordances": 32,
+      "query_receptacle_slots": 5,
+      "verify_relocation": 0,
+      "query_revolute_fixture": 17,
+      "query_precision_feature": 79
+    }
+  },
+  "forensic_beads": {
+    "newly_filed_evidencescene": [
+      "es-e1p",
+      "es-wk8"
+    ],
+    "corroborated_open_evidencescene": [
+      "es-ojb",
+      "es-7vr"
+    ],
+    "newly_filed_sira_core": [
+      "sira-cac",
+      "sira-3bo",
+      "sira-xi1"
+    ]
+  },
+  "frozen_sha256": {
+    "corobot_agent_runner.py": "c23348a95639f677850c2136c817715a7cd4f0b50915cc33925a6dedeb74190d",
+    "mcp_host.py": "69beb26bd79aec7e16377d3710708fc216c7d3ed03b43c7c6b63ab1e2191f6e0",
+    "proprio_receipts.py": "50b4a07687215832abe27707e75c83ba78ed3fed26a261dd90ffcaa5dc9aab84",
+    "urdf_kinematics.py": "981ca57371860129600ec990054c41decf5bb640751550b2d082cd1f5dedb780",
+    "tool_depth_check.py": "a9b8e2b3534ef41303715f0577b18db5f49601d5a93fb5a383f508f249f3e41f",
+    "embodiments.py": "dd6d2fdd522392320708fc31b0992a2481cbd0fd693d592ca05ae077130d236f",
+    "run_v34_panel.py": "f2ab77be604c5b125ec272ffe93b166dc7c9dacc9c260609e9fc4532e9a7d8ea",
+    "visual_grid.py": "c5ad08b720dcaea80f4adf06c8f04ac560cc3c2b86f0c0a85d20a6983b9e7c26"
+  },
+  "cases": [
+    {
+      "board": "finemanip",
+      "task": "g2crsb90d_finemanip_insert_coin_into_money_box",
+      "instance": 1,
+      "pbw": 0.32,
+      "average": 0.5,
+      "e2e": 0.0,
+      "dispatches": 30,
+      "turns_executed": 31,
+      "max_turns": 56,
+      "wall_seconds": 1505.0,
+      "total_sim_rows_dispatched": 685,
+      "retimed_count": 0,
+      "steps": [["PickUpOnGripper", 1.0], ["Inside", 0.0]],
+      "policy_budget_steps": [
+        {"name": "PickUpOnGripper", "score": 1.0, "dispatches": 7, "baseline": 12, "over_budget": false, "step_out": 450},
+        {"name": "Inside", "score": 0.0, "dispatches": 23, "baseline": 12, "over_budget": true, "step_out": 450}
+      ],
+      "es_ingest_errors": 0,
+      "ingest_timing_ms": {
+        "count": 30,
+        "mean": 243.423,
+        "p50": 217.791,
+        "p95": 362.743,
+        "max": 605.917,
+        "volumetric_graph_mean_ms": 40.662,
+        "max_surfel_voxel_budget": 182820,
+        "robot_capsules": 14
+      },
+      "arm_swept_clearance_blocks": 0,
+      "posture_swept_clearance_blocks": 0,
+      "base_swept_clearance_blocks": 0,
+      "depth_guard_blocks": 1,
+      "ik_rejections": 16,
+      "ik_joint_space_fallbacks": 5,
+      "turn_errors": [
+        {"turn": 13, "error": "KeyError: 'queries'"},
+        {"turn": 19, "error": "RuntimeError: MCP error: Requested before_cursor revision 8 is unavailable or evicted"}
+      ],
+      "es_tools": {"aff": 5, "rec": 1, "rel": 0, "rev": 0, "prec": 33},
+      "owner_classified_root_causes": {
+        "evidencescene": [
+          "es-7vr (corroborated open): preview_motion check_swept_clearance returned decision='blocked' (measured_collision_detected=true) across T07/T10/T21/T28/T30 while descending with held coin obj_4 over slot/lid, preventing low insertion descent and forcing high release at 7.3 cm above the slot (pinch_z=0.989m vs slot_z=0.916m) where the coin bounced onto the lid.",
+          "es-wk8 (filed): verify_relocation(..., before_cursor=rev 8) at T19 (rev 28, well under max_retained_rgbd_revisions=36) threw unhandled RevisionConflict due to 96 MiB default byte eviction, crashing T19 immediately after coin19_release.",
+          "es-e1p (filed): T21 recovery query_entity_affordances(intent='pinch the flat coin across its exposed edges') silently bypassed thin_edge_pinch (grasp_pipeline.py:672 exact intent_norm match) and returned decision='insufficient_grasp_geometry'."
+        ],
+        "sira_core": [
+          "sira-3bo (filed): SiraEvidenceSceneBridge did not pin pick/receptacle baseline cursors or catch RevisionConflict fail-closed in verify_relocation."
+        ],
+        "thin_host": [
+          "T13 KeyError: 'queries' when query_pixels rejected >12 items with {'status':'error'} omitting 'queries' list; T09/T12/T14/T15 tilted wrist targets hit 5.4-6.5 cm flange tracking residual before T16 corrected."
+        ]
+      }
+    },
+    {
+      "board": "dexmanip",
+      "task": "g2crsbwuji_dexmanip_stack_bowls",
+      "instance": 1,
+      "pbw": 0.16,
+      "average": 0.5,
+      "e2e": 0.0,
+      "dispatches": 9,
+      "turns_executed": 9,
+      "max_turns": 56,
+      "wall_seconds": 401.9,
+      "total_sim_rows_dispatched": 196,
+      "retimed_count": 0,
+      "steps": [["PickUpOnGripper", 1.0], ["Stack", 0.0]],
+      "policy_budget_steps": [
+        {"name": "PickUpOnGripper", "score": 1.0, "dispatches": 9, "baseline": 16, "over_budget": false, "step_out": 600},
+        {"name": "Stack", "score": 0.0, "dispatches": null, "baseline": 48, "over_budget": null, "step_out": 1800}
+      ],
+      "es_ingest_errors": 0,
+      "ingest_timing_ms": {
+        "count": 9,
+        "mean": 83.061,
+        "p50": 82.487,
+        "p95": 126.765,
+        "max": 138.809,
+        "volumetric_graph_mean_ms": 24.342,
+        "max_surfel_voxel_budget": 65536,
+        "robot_capsules": 37
+      },
+      "arm_swept_clearance_blocks": 0,
+      "posture_swept_clearance_blocks": 0,
+      "base_swept_clearance_blocks": 0,
+      "depth_guard_blocks": 0,
+      "ik_rejections": 1,
+      "ik_joint_space_fallbacks": 2,
+      "turn_errors": [
+        {"turn": 5, "error": "ast_rejected: ['SyntaxError line 34: invalid decimal literal']"}
+      ],
+      "es_tools": {"aff": 4, "rec": 1, "rel": 0, "rev": 0, "prec": 8},
+      "scoring_transparency_note": "Genie Sim credited PickUpOnGripper=1.0 on left_gripper (benchmark_bowl_723d62c1) even though the policy only actuated right_gripper; episode terminated early at d08 (196 rows) via Onfloor checker after right hand pushed green bowl (benchmark_bowl_42b32f32) off the table to z=0.0697m (z_diff=-0.70m).",
+      "owner_classified_root_causes": {
+        "evidencescene": [
+          "es-e1p (filed): ALL 4 query_entity_affordances calls (T01 'grasp the green bowl by its rim for nesting', T02 'pick', T03 & T06 'rim_pinch' with prior_label_or_spec_id='bowl') silently bypassed es-s9w _synthesize_rim_pinch_proposals because grasp_pipeline.py:598 checks exact intent_norm in ('grasp', 'grasp_rim', 'transport')! Returned decision='insufficient_grasp_geometry'/'unknown', forcing manual uncertified rim approaches that pushed the green bowl off the table."
+        ],
+        "sira_core": [],
+        "thin_host": [
+          "es-aau 37 articulated Wuji URDF capsules ran cleanly at 82.5 ms p50 with 0 arm swept blocks and 0 depth blocks; T05 had 1 LLM AST syntax error."
+        ]
+      }
+    },
+    {
+      "board": "wbc",
+      "task": "g2crsb90d_wbc_transport_cartons_to_table",
+      "instance": 0,
+      "pbw": 0.0,
+      "average": 0.0,
+      "e2e": 0.0,
+      "dispatches": 33,
+      "turns_executed": 26,
+      "max_turns": 56,
+      "wall_seconds": 1527.7,
+      "total_sim_rows_dispatched": 940,
+      "retimed_count": 0,
+      "steps": [
+        ["OnTopCount", 0.0],
+        ["OnTopCount", 0.0],
+        ["InBBox", 0.0],
+        ["InBBox", 0.0],
+        ["InBBox", 0.0],
+        ["InBBox", 0.0],
+        ["InBBox", 0.0]
+      ],
+      "policy_budget_steps": [
+        {"name": "OnTopCount", "score": 0.0, "dispatches": 33, "baseline": 80, "over_budget": false, "step_out": 3000},
+        {"name": "OnTopCount", "score": 0.0, "dispatches": null, "baseline": 80, "over_budget": null, "step_out": 3000},
+        {"name": "InBBox", "score": 0.0, "dispatches": null, "baseline": 96, "over_budget": null, "step_out": 3600}
+      ],
+      "es_ingest_errors": 0,
+      "ingest_timing_ms": {
+        "count": 33,
+        "mean": 240.975,
+        "p50": 225.004,
+        "p95": 291.168,
+        "max": 395.283,
+        "volumetric_graph_mean_ms": 38.729,
+        "max_surfel_voxel_budget": 186679,
+        "robot_capsules": 16
+      },
+      "arm_swept_clearance_blocks": 0,
+      "posture_swept_clearance_blocks": 1,
+      "base_swept_clearance_blocks": 2,
+      "depth_guard_blocks": 0,
+      "ik_rejections": 29,
+      "ik_joint_space_fallbacks": 10,
+      "turn_errors": [
+        {"turn": 19, "error": "KeyError: 'queries'"}
+      ],
+      "es_tools": {"aff": 13, "rec": 3, "rel": 0, "rev": 0, "prec": 0},
+      "owner_classified_root_causes": {
+        "evidencescene": [
+          "es-aau huge win: ingest p50 slashed -57% (523.8 -> 225.0 ms) and volumetric_graph_ms -83% (223.8 -> 38.7 ms), 0 ES errors."
+        ],
+        "sira_core": [
+          "sira-ax6 true positive: T20 posture_swept_clearance_blocked caught robot_capsule_13_vs_obj_1 (0.0059m < 0.015m) before crouching, preventing the v3.9 cart-tipping collision.",
+          "sira-cac (filed): T16 & T22 base_swept_clearance_blocked (obj_0=0.0095m, -0.1360m) from 2D centroid-sphere chassis guard ignoring Z-band forced 4 extra detour base moves (cart17_segment_0/1/2 + cart23_back_clear).",
+          "sira-xi1 (filed): Unconditional VO chunking split pair15_turn into 3 dispatches (c0/c1/c2) and cart24_pass_right_of_handle into 2 dispatches (c0/c1), burning 12 base dispatches so the episode hit max_dispatches=32 at d31 right before placing the two held cartons."
+        ],
+        "thin_host": [
+          "mcp_host.py:3133 collapsed entity OBBs to centroid spheres up to z<=1.15m; panel hardcoded max_dispatches=32 despite native policy_dispatch_budget=80; T19 query_pixels >12 items caused KeyError: 'queries'."
+        ]
+      }
+    },
+    {
+      "board": "wbc",
+      "task": "g2crsb90d_wbc_open_the_door",
+      "instance": 0,
+      "pbw": 0.32,
+      "average": 0.75,
+      "e2e": 0.0,
+      "dispatches": 33,
+      "turns_executed": 30,
+      "max_turns": 56,
+      "wall_seconds": 1199.0,
+      "total_sim_rows_dispatched": 918,
+      "retimed_count": 0,
+      "steps": [
+        ["ChassisAtTarget", 1.0],
+        ["PushPull", 1.0],
+        ["ChassisAtTarget", 1.0],
+        ["PushPull", 0.0]
+      ],
+      "policy_budget_steps": [
+        {"name": "ChassisAtTarget", "score": 1.0, "dispatches": 3, "baseline": 40, "over_budget": false, "step_out": 1500},
+        {"name": "PushPull", "score": 1.0, "dispatches": 11, "baseline": 40, "over_budget": false, "step_out": 1500},
+        {"name": "ChassisAtTarget", "score": 1.0, "dispatches": 16, "baseline": 40, "over_budget": false, "step_out": 1500},
+        {"name": "PushPull", "score": 0.0, "dispatches": 3, "baseline": 96, "over_budget": false, "step_out": 3600}
+      ],
+      "es_ingest_errors": 0,
+      "ingest_timing_ms": {
+        "count": 33,
+        "mean": 207.697,
+        "p50": 201.812,
+        "p95": 270.604,
+        "max": 382.95,
+        "volumetric_graph_mean_ms": 44.347,
+        "max_surfel_voxel_budget": 185586,
+        "robot_capsules": 16
+      },
+      "arm_swept_clearance_blocks": 0,
+      "posture_swept_clearance_blocks": 0,
+      "base_swept_clearance_blocks": 6,
+      "depth_guard_blocks": 0,
+      "ik_rejections": 3,
+      "ik_joint_space_fallbacks": 3,
+      "turn_errors": [],
+      "es_tools": {"aff": 0, "rec": 0, "rel": 0, "rev": 17, "prec": 12},
+      "owner_classified_root_causes": {
+        "evidencescene": [
+          "es-pnh win: door_at_latch survived VO epochs and tracked closed (0.011 rad) -> open (-0.476 rad) through T16 and kept transformed hinge_xyz_m through T30 (epoch 14), enabling 3/4 stages (0.16 -> 0.32 PBW, 0.75 avg).",
+          "es-ojb (corroborated open): After crossing/turning at doorway (T22-T30, epochs 6-14), query_revolute_fixture returned decision='unknown' with opening_angle_rad=null, panel_point_xyz_m=null on 10 consecutive calls despite valid hinge_xyz_m."
+        ],
+        "sira_core": [
+          "sira-cac (filed): 6 false base_swept_clearance_blocked rejections (T18/T22/T23/T25/T26x2: obj_13=-0.0415m, obj_1=-0.0752m/-0.0025m, obj_0=-0.1234m/0.0130m, obj_2=-0.1750m) blocked passage through the open doorway due to 2D centroid-sphere obstacle approximation ignoring Z-band & doorway geometry.",
+          "sira-xi1 (filed): VO chunking (doorway_travel_24_0_c0/c1, turn_toward_room_door_29_c0/c1) plus detour moves for the 6 base blocks caused the episode to hit max_dispatches=32 right at Stage 4 (d31 swing_door_to_strike_from_inside_30)."
+        ],
+        "thin_host": [
+          "mcp_host.py:3133 centroid-sphere obstacle projection up to z<=1.15m amplified doorway false blocks; panel hardcoded max_dispatches=32 vs native Stage 4 baseline=96."
+        ]
+      }
+    },
+    {
+      "board": "crsemb",
+      "task": "arxone_crsemb_hang_cups_on_cup_tree",
+      "instance": 3,
+      "pbw": 0.0,
+      "average": 0.0,
+      "e2e": 0.0,
+      "dispatches": 24,
+      "turns_executed": 27,
+      "max_turns": 56,
+      "wall_seconds": 1271.5,
+      "total_sim_rows_dispatched": 481,
+      "retimed_count": 0,
+      "steps": [["PickUpOnGripper", 0.0], ["Hang", 0.0]],
+      "policy_budget_steps": [
+        {"name": "PickUpOnGripper", "score": 0.0, "dispatches": 24, "baseline": 12, "over_budget": true, "step_out": 450},
+        {"name": "Hang", "score": 0.0, "dispatches": null, "baseline": 20, "over_budget": null, "step_out": 750}
+      ],
+      "es_ingest_errors": 0,
+      "ingest_timing_ms": {
+        "count": 24,
+        "mean": 199.225,
+        "p50": 187.575,
+        "p95": 238.48,
+        "max": 396.842,
+        "volumetric_graph_mean_ms": 68.264,
+        "max_surfel_voxel_budget": 97826,
+        "robot_capsules": 16
+      },
+      "arm_swept_clearance_blocks": 0,
+      "posture_swept_clearance_blocks": 0,
+      "base_swept_clearance_blocks": 0,
+      "depth_guard_blocks": 1,
+      "ik_rejections": 3,
+      "ik_joint_space_fallbacks": 2,
+      "turn_errors": [],
+      "es_tools": {"aff": 10, "rec": 0, "rel": 0, "rev": 0, "prec": 26},
+      "owner_classified_root_causes": {
+        "evidencescene": [
+          "es-e1p (filed): ALL 4 handle affordance calls (T01 'pinch the exposed pink cup handle', T02 'pinch handle', T05 'grasp exposed handle', T26 'pinch the upper handle bridge') silently bypassed handle_radial synthesis (grasp_pipeline.py:513 exact intent_norm match), returning body-only or decision='blocked' after the cup tipped.",
+          "es-7vr (corroborated open): T03 & T20 preview_motion swept_clearance returned decision='blocked' (safe_travel_fraction=0.0667 on obj_5 at T03) near the handle; T04 contact-band-4 nudged the cup 15 cm away ([0.284,-0.151] -> [0.428,-0.096]) triggering a true-positive depth_guard_blocked (ray_gap=0.117m to table), followed by 5 empty pinches on the tipped/rolling cup."
+        ],
+        "sira_core": [
+          "sira-xi1 (filed): 24 dispatches emitted 481 simulation rows (avg 20.0 rows/dispatch, SpeedDynamicsPolicy retimed=0), exceeding Genie Sim's PickUpOnGripper stage_step_out=450 and terminating the episode at d23 before recovery succeeded."
+        ],
+        "thin_host": [
+          "Zero arm swept blocks and 0 ES ingest errors; ingest p50 improved -40.5% (315.2 -> 187.6 ms)."
+        ]
+      }
+    }
+  ]
+}

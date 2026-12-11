@@ -1,6 +1,6 @@
 import json
 import pytest
-from benchmarks.robodojo_trax.native_outcome import archive, validated_outcome
+from benchmarks.robodojo.native_outcome import archive, validated_outcome
 
 
 def test_incomplete_native_episode_and_authoritative_fractional_score(tmp_path):
@@ -36,7 +36,7 @@ def test_incomplete_native_episode_and_authoritative_fractional_score(tmp_path):
 
 def test_panel_record_binds_scene_bytes_and_fingerprint_to_reset(tmp_path):
     import hashlib
-    from benchmarks.robodojo_trax.full_skill_report import panel_reset_record
+    from benchmarks.robodojo.full_skill_report import panel_reset_record
 
     scene = b'{"test":"layout"}'
     identity = dict(runtime_task="task_random",layout_id=4,eval_seed=0,

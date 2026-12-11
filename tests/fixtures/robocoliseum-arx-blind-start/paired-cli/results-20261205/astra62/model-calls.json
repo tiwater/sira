@@ -1,0 +1,1190 @@
+[
+  {
+    "turn": 0,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 21.1765389428474,
+      "usage": {
+        "input_tokens": 18627,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 350,
+        "reasoning_output_tokens": 294
+      },
+      "camera_sheet_sha256": "93fdc2468edb135261e04955ab5b0c1e06e47cc7356177c0dbfa1c65b651a08f"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.3,
+        0.08,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Move the open right gripper inward toward the pink cup handle."
+    },
+    "answer": "{\"delta_rad\":[0.30,0.08,0.00,0.00,0.00,0.00],\"opening\":1.0,\"intent\":\"Move the open right gripper inward toward the pink cup handle.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        -0.00023920211242511868,
+        0.9591254591941833,
+        0.8529970049858093,
+        -0.5803751945495605,
+        -0.0005077834357507527,
+        0.004264206625521183
+      ],
+      "opening": 1,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.1767291190778784,
+              0.24996507212728206,
+              0.24607392809938686
+            ],
+            "orientation": [
+              0.0020415731703584904,
+              0.3365485448116223,
+              -0.0008616275383940943,
+              0.9416635102637007
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.1767294822779648,
+              -0.2500314057538584,
+              0.2460743028331135
+            ],
+            "orientation": [
+              0.0021334251181510705,
+              0.33655047732529914,
+              -0.0005911043395385311,
+              0.9416628246379053
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.1767291190778784,
+              0.24996507212728206,
+              0.24607392809938686
+            ],
+            "orientation": [
+              0.0020415731703584904,
+              0.3365485448116223,
+              -0.0008616275383940943,
+              0.9416635102637007
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.1767294822779648,
+              -0.2500314057538584,
+              0.2460743028331135
+            ],
+            "orientation": [
+              0.0021334251181510705,
+              0.33655047732529914,
+              -0.0005911043395385311,
+              0.9416628246379053
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 1,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 18.86983304983005,
+      "usage": {
+        "input_tokens": 21908,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 288,
+        "reasoning_output_tokens": 230
+      },
+      "camera_sheet_sha256": "ff5fd4bfdc705ef74511e6afc612e80875365134aa27461964ed928062d84833"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.01,
+        0.18,
+        -0.15,
+        0.22,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Lower the open jaws toward the pink handle, keeping it centered between them."
+    },
+    "answer": "{\"delta_rad\":[0.01,0.18,-0.15,0.22,0.0,0.0],\"opening\":1.0,\"intent\":\"Lower the open jaws toward the pink handle, keeping it centered between them.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.29195690155029297,
+        1.0377825498580933,
+        0.8517026305198669,
+        -0.5803729891777039,
+        -0.000507284072227776,
+        0.004262994974851608
+      ],
+      "opening": 1,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17681923079358955,
+              0.24996375716873853,
+              0.24551034939291674
+            ],
+            "orientation": [
+              0.0020410045187699483,
+              0.3375272997207281,
+              -0.000868922109894948,
+              0.9413131260203244
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.18187572359800525,
+              -0.19050805565989223,
+              0.23151453916991382
+            ],
+            "orientation": [
+              -0.05234011241286676,
+              0.3702388873473313,
+              0.1343531582589631,
+              0.9176779978806622
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17681923079358955,
+              0.24996375716873853,
+              0.24551034939291674
+            ],
+            "orientation": [
+              0.0020410045187699483,
+              0.3375272997207281,
+              -0.000868922109894948,
+              0.9413131260203244
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.18187572359800525,
+              -0.19050805565989223,
+              0.23151453916991382
+            ],
+            "orientation": [
+              -0.05234011241286676,
+              0.3702388873473313,
+              0.1343531582589631,
+              0.9176779978806622
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 2,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 14.866833166917786,
+      "usage": {
+        "input_tokens": 22052,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 195,
+        "reasoning_output_tokens": 139
+      },
+      "camera_sheet_sha256": "9ad683af34d83216b344af47d462697f2de1ce96388f2ab5ba665863ab37ac74"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        0.16,
+        -0.12,
+        0.24,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Advance the open jaws around the pink handle while keeping it centered."
+    },
+    "answer": "{\"delta_rad\":[0.0,0.16,-0.12,0.24,0.0,0.0],\"opening\":1.0,\"intent\":\"Advance the open jaws around the pink handle while keeping it centered.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.3015955090522766,
+        1.2119114398956299,
+        0.7058192491531372,
+        -0.368378609418869,
+        -0.0005027346778661013,
+        0.004262947011739016
+      ],
+      "opening": 0.9999998252500187,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17690797794250895,
+              0.24996244439909054,
+              0.2449493618019942
+            ],
+            "orientation": [
+              0.002040360455003791,
+              0.3385007541399503,
+              -0.000876281248576297,
+              0.9409635000928952
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2042949586405603,
+              -0.18144801376121758,
+              0.16470488357701357
+            ],
+            "orientation": [
+              -0.06159720908053643,
+              0.4189368016802195,
+              0.13542688839399203,
+              0.895743991289564
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17690797794250895,
+              0.24996244439909054,
+              0.2449493618019942
+            ],
+            "orientation": [
+              0.002040360455003791,
+              0.3385007541399503,
+              -0.0008762812485762972,
+              0.9409635000928952
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2042949586405603,
+              -0.18144801376121758,
+              0.16470488357701357
+            ],
+            "orientation": [
+              -0.06159720908053643,
+              0.4189368016802195,
+              0.13542688839399203,
+              0.8957439912895638
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 3,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 12.29656297992915,
+      "usage": {
+        "input_tokens": 22197,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 115,
+        "reasoning_output_tokens": 62
+      },
+      "camera_sheet_sha256": "0b8c0df4ae5a2a7ffb9dad26f06e26b2034b1e47ebcd7771b31865378141e828"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        0.03,
+        -0.02,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "opening": 0.0,
+      "intent": "Close the right gripper around the pink handle."
+    },
+    "answer": "{\"delta_rad\":[0.0,0.03,-0.02,0.0,0.0,0.0],\"opening\":0.0,\"intent\":\"Close the right gripper around the pink handle.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.30159464478492737,
+        1.3666162490844727,
+        0.5887808203697205,
+        -0.13710828125476837,
+        -0.0004983147955499589,
+        0.004262939095497131
+      ],
+      "opening": 0.9999999099157073,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17699537020492467,
+              0.24996113213606355,
+              0.24438937617628503
+            ],
+            "orientation": [
+              0.002039709997013549,
+              0.3394722205347702,
+              -0.0008836303420671059,
+              0.9406134542232208
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.21246038391444358,
+              -0.17890822060955597,
+              0.11134886453596991
+            ],
+            "orientation": [
+              -0.06435274949107272,
+              0.43697224404464324,
+              0.1340688763623637,
+              0.8870961154003895
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17699537020492467,
+              0.24996113213606355,
+              0.24438937617628503
+            ],
+            "orientation": [
+              0.0020397099970135488,
+              0.33947222053477016,
+              -0.0008836303420671058,
+              0.9406134542232206
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.21246038391444358,
+              -0.17890822060955597,
+              0.11134886453596991
+            ],
+            "orientation": [
+              -0.06435274949107272,
+              0.43697224404464324,
+              0.1340688763623637,
+              0.8870961154003895
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 4,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 13.25121491891332,
+      "usage": {
+        "input_tokens": 22331,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 81
+      },
+      "camera_sheet_sha256": "b47cde3a1f28d25f7a93a6f3348ffaa61500870a44aad72166330f8259c1a165"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        -0.2,
+        0.14,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      "opening": 0.0,
+      "intent": "Lift the cup clear of the table while maintaining the grasp on its handle."
+    },
+    "answer": "{\"delta_rad\":[0.0,-0.20,0.14,-0.20,0.0,0.0],\"opening\":0.0,\"intent\":\"Lift the cup clear of the table while maintaining the grasp on its handle.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.3015994131565094,
+        1.3883525133132935,
+        0.5733343958854675,
+        -0.1370747983455658,
+        -0.00042817965731956065,
+        0.004304446280002594
+      ],
+      "opening": 0,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.1770779382330973,
+              0.24995988005850295,
+              0.24385423865058778
+            ],
+            "orientation": [
+              0.0020391014037497586,
+              0.3404005915982769,
+              -0.0008906274088253232,
+              0.9402778770596631
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.210253412019197,
+              -0.1795957180203296,
+              0.10245569887281555
+            ],
+            "orientation": [
+              -0.06685686666534443,
+              0.4533694887081802,
+              0.13273809731441566,
+              0.8788440496524536
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.1770779382330973,
+              0.24995988005850295,
+              0.24385423865058778
+            ],
+            "orientation": [
+              0.0020391014037497586,
+              0.3404005915982769,
+              -0.0008906274088253232,
+              0.9402778770596631
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.210253412019197,
+              -0.1795957180203296,
+              0.10245569887281555
+            ],
+            "orientation": [
+              -0.06685686666534445,
+              0.4533694887081802,
+              0.13273809731441566,
+              0.8788440496524537
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 5,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 15.942335630999878,
+      "usage": {
+        "input_tokens": 22484,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 193,
+        "reasoning_output_tokens": 134
+      },
+      "camera_sheet_sha256": "e0d4f7c4a0143bc58ba9be8c1d14f6e9292a32880733a89026bbf1fd9179ab1e"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.3,
+        -0.15,
+        0.12,
+        0.03,
+        0.0,
+        0.0
+      ],
+      "opening": 0.0,
+      "intent": "Keep the jaws closed and lift toward the rack to check whether the cup follows."
+    },
+    "answer": "{\"delta_rad\":[0.3,-0.15,0.12,0.03,0.0,0.0],\"opening\":0.0,\"intent\":\"Keep the jaws closed and lift toward the rack to check whether the cup follows.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.3015986979007721,
+        1.1962145566940308,
+        0.7069422602653503,
+        -0.3297985792160034,
+        -0.0004200488037895411,
+        0.004304396454244852
+      ],
+      "opening": 3.014178805539235e-07,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17716285498556236,
+              0.24995857110473507,
+              0.24329625508145103
+            ],
+            "orientation": [
+              0.00203845329220402,
+              0.341368435804236,
+              -0.0008979419190523597,
+              0.9399269277156894
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2055215043930682,
+              -0.18106818547812736,
+              0.17083775797687273
+            ],
+            "orientation": [
+              -0.05778387762655314,
+              0.39397300413760555,
+              0.13714832852885725,
+              0.9069931816055566
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17716285498556236,
+              0.24995857110473507,
+              0.24329625508145103
+            ],
+            "orientation": [
+              0.00203845329220402,
+              0.341368435804236,
+              -0.0008979419190523597,
+              0.9399269277156894
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2055215043930682,
+              -0.18106818547812736,
+              0.17083775797687273
+            ],
+            "orientation": [
+              -0.05778387762655314,
+              0.39397300413760555,
+              0.13714832852885728,
+              0.9069931816055568
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 6,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 12.63369753304869,
+      "usage": {
+        "input_tokens": 22630,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_output_tokens": 68
+      },
+      "camera_sheet_sha256": "ce569ccab89564926cf44c25fa9689f4aec26b13c2009cacfbca7e9bba55c643"
+    },
+    "proposal": {
+      "delta_rad": [
+        -0.3,
+        0.1,
+        -0.08,
+        0.12,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Reopen the jaws and move right toward the cup to bring its handle into view."
+    },
+    "answer": "{\"delta_rad\":[-0.30,0.10,-0.08,0.12,0.0,0.0],\"opening\":1.0,\"intent\":\"Reopen the jaws and move right toward the cup to bring its handle into view.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.5938060879707336,
+        1.0507640838623047,
+        0.8222114443778992,
+        -0.30058321356773376,
+        -0.0004190550826024264,
+        0.004302584566175938
+      ],
+      "opening": 1.85696839723319e-06,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17724684208820557,
+              0.2499572615958229,
+              0.24273808197393437
+            ],
+            "orientation": [
+              0.002037805900955397,
+              0.3423366182423755,
+              -0.0009052496902294403,
+              0.9395747270337163
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.16930383221360518,
+              -0.12487655507721244,
+              0.24082164690925711
+            ],
+            "orientation": [
+              -0.0744641836546554,
+              0.25067455765618263,
+              0.2820354578629411,
+              0.9230781938733923
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17724684208820557,
+              0.2499572615958229,
+              0.24273808197393437
+            ],
+            "orientation": [
+              0.002037805900955397,
+              0.3423366182423755,
+              -0.0009052496902294403,
+              0.9395747270337164
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.16930383221360518,
+              -0.12487655507721244,
+              0.24082164690925711
+            ],
+            "orientation": [
+              -0.07446418365465539,
+              0.25067455765618263,
+              0.28203545786294104,
+              0.9230781938733923
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 7,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 20.565443503903225,
+      "usage": {
+        "input_tokens": 22776,
+        "cached_input_tokens": 18944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 202
+      },
+      "camera_sheet_sha256": "83c0b5daab9a40d1684545e958182917eb115b008c4f3d4bd60b8dc912e6838d"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        0.12,
+        -0.1,
+        -0.26,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Angle the open jaws down toward the pink handle at the bottom center of the wrist view."
+    },
+    "answer": "{\"delta_rad\":[0.0,0.12,-0.10,-0.26,0.0,0.0],\"opening\":1.0,\"intent\":\"Angle the open jaws down toward the pink handle at the bottom center of the wrist view.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.30160224437713623,
+        1.1487884521484375,
+        0.7425436973571777,
+        -0.18371984362602234,
+        -0.0004161087272223085,
+        0.004301965702325106
+      ],
+      "opening": 0.999998724596067,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17732959920007707,
+              0.24995595280570151,
+              0.24218084647808302
+            ],
+            "orientation": [
+              0.002037151175458054,
+              0.343303093750053,
+              -0.0009125493627059234,
+              0.9392220201264402
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.21258004090192623,
+              -0.17887158413140106,
+              0.20316899616082112
+            ],
+            "orientation": [
+              -0.041580809997100225,
+              0.2877415358962617,
+              0.14331957125021938,
+              0.9460102247104408
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17732959920007707,
+              0.24995595280570151,
+              0.24218084647808302
+            ],
+            "orientation": [
+              0.002037151175458054,
+              0.343303093750053,
+              -0.0009125493627059234,
+              0.9392220201264402
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.21258004090192623,
+              -0.17887158413140106,
+              0.20316899616082112
+            ],
+            "orientation": [
+              -0.04158080999710023,
+              0.2877415358962617,
+              0.14331957125021935,
+              0.9460102247104408
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 8,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 23.55010723695159,
+      "usage": {
+        "input_tokens": 22929,
+        "cached_input_tokens": 18944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 405,
+        "reasoning_output_tokens": 345
+      },
+      "camera_sheet_sha256": "ceb89e67b397f797662203c40ae40d3000d4b15b360ac582d14dc870b43d62c8"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        0.24,
+        0.14,
+        0.02,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Advance the open jaws toward the pink handle, which is centered just beyond the fingertips."
+    },
+    "answer": "{\"delta_rad\":[0.0,0.24,0.14,0.02,0.0,0.0],\"opening\":1.0,\"intent\":\"Advance the open jaws toward the pink handle, which is centered just beyond the fingertips.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.3015972673892975,
+        1.2657318115234375,
+        0.6444656252861023,
+        -0.43571025133132935,
+        -0.00041196332313120365,
+        0.004301960580050945
+      ],
+      "opening": 1,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17741089228733536,
+              0.24995464638812234,
+              0.24162477382601785
+            ],
+            "orientation": [
+              0.0020364941594069506,
+              0.3442672752460511,
+              -0.0009198310157651626,
+              0.9388690269665416
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.19409468682497039,
+              -0.18462351517201397,
+              0.13202700576361814
+            ],
+            "orientation": [
+              -0.07380985329336857,
+              0.49879997902402223,
+              0.1288354778649642,
+              0.8539040380076397
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17741089228733536,
+              0.24995464638812234,
+              0.24162477382601785
+            ],
+            "orientation": [
+              0.0020364941594069506,
+              0.3442672752460511,
+              -0.0009198310157651626,
+              0.9388690269665416
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.19409468682497039,
+              -0.18462351517201397,
+              0.13202700576361814
+            ],
+            "orientation": [
+              -0.07380985329336857,
+              0.4987999790240223,
+              0.12883547786496422,
+              0.8539040380076398
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 9,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 16.454298637108877,
+      "usage": {
+        "input_tokens": 23077,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 161
+      },
+      "camera_sheet_sha256": "33bf7ae42b4b272d9cc4d273d3853b41cee7129a9c80470e429e57f827a09ad8"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.0,
+        0.16,
+        0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "opening": 0.0,
+      "intent": "Advance the fingertips over the lower end of the pink handle and close around it."
+    },
+    "answer": "{\"delta_rad\":[0.0,0.16,0.10,0.0,0.0,0.0],\"opening\":0.0,\"intent\":\"Advance the fingertips over the lower end of the pink handle and close around it.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.30159395933151245,
+        1.4976239204406738,
+        0.7784546613693237,
+        -0.41644302010536194,
+        -0.00040918579907156527,
+        0.004301949869841337
+      ],
+      "opening": 0.9999999945813959,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17749080950200496,
+              0.24995334235520572,
+              0.24107011898232494
+            ],
+            "orientation": [
+              0.0020358306420248566,
+              0.3452288282431458,
+              -0.0009270982519443897,
+              0.9385158773469379
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2348034118823383,
+              -0.17196054514302017,
+              0.11784233736366892
+            ],
+            "orientation": [
+              -0.07888738224961593,
+              0.5319688701298572,
+              0.12567962638626617,
+              0.8336609224654677
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17749080950200496,
+              0.24995334235520572,
+              0.24107011898232494
+            ],
+            "orientation": [
+              0.0020358306420248566,
+              0.3452288282431458,
+              -0.0009270982519443897,
+              0.9385158773469379
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.2348034118823383,
+              -0.17196054514302017,
+              0.11784233736366892
+            ],
+            "orientation": [
+              -0.07888738224961593,
+              0.531968870129857,
+              0.12567962638626617,
+              0.8336609224654677
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 10,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 10.500683185877278,
+      "usage": {
+        "input_tokens": 23220,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 73,
+        "reasoning_output_tokens": 10
+      },
+      "camera_sheet_sha256": "5b14b4c28aeb9ebe04d1378e2d2565b48d1996192ec38f1e2eb688f2d53799bc"
+    },
+    "proposal": {
+      "delta_rad": [
+        0.3,
+        -0.3,
+        0.04,
+        -0.08,
+        0.0,
+        0.0
+      ],
+      "opening": 0.0,
+      "intent": "Keep the jaws closed and lift the cup by its handle while moving left toward the nearest rack peg."
+    },
+    "answer": "{\"delta_rad\":[0.30,-0.30,0.04,-0.08,0.0,0.0],\"opening\":0.0,\"intent\":\"Keep the jaws closed and lift the cup by its handle while moving left toward the nearest rack peg.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.30160003900527954,
+        1.650150179862976,
+        0.872509241104126,
+        -0.416440486907959,
+        -0.00039439715328626335,
+        0.004308836068958044
+      ],
+      "opening": 8.528016676672741e-08,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17756937187672053,
+              0.2499520430450919,
+              0.24051806329556827
+            ],
+            "orientation": [
+              0.002035173866064989,
+              0.34618588105740195,
+              -0.0009343235722106807,
+              0.9381632698327662
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.26123970089318366,
+              -0.16373524885553806,
+              0.10276187464394361
+            ],
+            "orientation": [
+              -0.08258721164622389,
+              0.5561007021213752,
+              0.12320336822564878,
+              0.8177727628323596
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17756937187672053,
+              0.2499520430450919,
+              0.24051806329556827
+            ],
+            "orientation": [
+              0.002035173866064989,
+              0.34618588105740195,
+              -0.0009343235722106806,
+              0.9381632698327662
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.26123970089318366,
+              -0.16373524885553806,
+              0.10276187464394361
+            ],
+            "orientation": [
+              -0.08258721164622389,
+              0.5561007021213752,
+              0.1232033682256488,
+              0.8177727628323596
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "turn": 11,
+    "call": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "seconds": 10.025269384961575,
+      "usage": {
+        "input_tokens": 23376,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 29
+      },
+      "camera_sheet_sha256": "e9ad51a36f61e69338d8296d754ea964c100e706175c8f749364aa0a15ffa7a2"
+    },
+    "proposal": {
+      "delta_rad": [
+        -0.3,
+        0.2,
+        -0.05,
+        0.04,
+        0.0,
+        0.0
+      ],
+      "opening": 1.0,
+      "intent": "Reopen the empty jaws and lower them toward the pink handle on the right."
+    },
+    "answer": "{\"delta_rad\":[-0.30,0.20,-0.05,0.04,0.0,0.0],\"opening\":1.0,\"intent\":\"Reopen the empty jaws and lower them toward the pink handle on the right.\"}",
+    "observation": {
+      "instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+      "right_arm": [
+        0.5944254398345947,
+        1.3580676317214966,
+        0.9104186296463013,
+        -0.4945201575756073,
+        -0.00039712327998131514,
+        0.0043065305799245834
+      ],
+      "opening": 3.4002373442118286e-06,
+      "end_pose": {
+        "base_link": {
+          "left_arm": {
+            "position": [
+              0.17764745223588563,
+              0.24995074049956223,
+              0.23996389039842625
+            ],
+            "orientation": [
+              0.0020345272154026974,
+              0.3471468499317965,
+              -0.0009415469740567684,
+              0.9378081033829555
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.20453238664947052,
+              -0.1008962116793943,
+              0.18576918882795762
+            ],
+            "orientation": [
+              -0.13099273144178947,
+              0.434542131672387,
+              0.2601914534531631,
+              0.8522408390009056
+            ]
+          }
+        },
+        "arm_base_link": {
+          "left_arm": {
+            "position": [
+              0.17764745223588563,
+              0.24995074049956223,
+              0.23996389039842625
+            ],
+            "orientation": [
+              0.0020345272154026974,
+              0.34714684993179656,
+              -0.0009415469740567685,
+              0.9378081033829556
+            ]
+          },
+          "right_arm": {
+            "position": [
+              0.20453238664947052,
+              -0.1008962116793943,
+              0.18576918882795762
+            ],
+            "orientation": [
+              -0.13099273144178947,
+              0.434542131672387,
+              0.26019145345316314,
+              0.8522408390009057
+            ]
+          }
+        }
+      }
+    }
+  }
+]

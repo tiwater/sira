@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from benchmarks.robodojo_trax.held_placement import heading_carry
+from benchmarks.robodojo.held_placement import heading_carry
 
 
 def test_carry_can_preserve_a_tilted_grasp():

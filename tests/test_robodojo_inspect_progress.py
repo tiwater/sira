@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 
 import numpy as np
 
-from benchmarks.robodojo_trax.inspect_progress import ProgressInspection
+from benchmarks.robodojo.inspect_progress import ProgressInspection
 
 
 def test_detects_partial_progress_only_after_visibility_returns():

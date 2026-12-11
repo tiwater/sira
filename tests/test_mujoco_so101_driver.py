@@ -136,7 +136,7 @@ def test_mujoco_so101_capabilities_ik_and_cameras() -> None:
 @pytest.mark.skipif(not HAS_MUJOCO, reason="mujoco optional dependency not installed")
 def test_mujoco_so101_policy_execution_and_lost_receipt_reconciliation() -> None:
     policy_path = Path(
-        "experiments/coffee-closed-loop-20261120/cafebench-v1-prior-work/policies/craft_full.py"
+        "tests/fixtures/coffee-closed-loop-20261120/cafebench-v1-prior-work/policies/craft_full.py"
     )
     policy_src = policy_path.read_text(encoding="utf-8")
     driver = create_host_driver("mujoco_so101", _load_cfg())

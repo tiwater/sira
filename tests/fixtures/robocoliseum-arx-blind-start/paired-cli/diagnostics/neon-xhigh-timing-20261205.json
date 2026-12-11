@@ -1,0 +1,101 @@
+{
+  "source": "recorded_data",
+  "simulator_dispatches": 0,
+  "results": {
+    "astra-1": {
+      "model": "gpt-6-astra",
+      "decision": 1,
+      "evidence": "recorded_data",
+      "simulator_dispatches": 0,
+      "camera_sha256": "e41b2a44465dd9ae975f78ab8883527817c31f1fa735b04e4ef0944416c0b01f",
+      "prompt_sha256": "d8c0fb6c1be941a72febf33462b9a3ba01e4fdf0a180510d493f0b4fa87392dc",
+      "action": {
+        "delta_rad": [
+          0.14,
+          0.16,
+          -0.12,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "opening": 1.0,
+        "intent": "Move the open right gripper toward the cup handle."
+      },
+      "usage": {
+        "input_tokens": 20337,
+        "cached_input_tokens": 17280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 200
+      },
+      "elapsed_seconds": 19.687
+    },
+    "astra-8": {
+      "model": "gpt-6-astra",
+      "decision": 8,
+      "evidence": "recorded_data",
+      "simulator_dispatches": 0,
+      "camera_sha256": "d77f6d8c0e1cbc7026c3493c644f65910b5dc1132e67337f808a07ae525243bf",
+      "prompt_sha256": "95e068ee5f26eb279bd3200af5b61f3d91a13345c0bdc195e58aa21f4035c659",
+      "action": {
+        "delta_rad": [
+          0.08,
+          -0.3,
+          0.0,
+          0.2,
+          0.0,
+          0.0
+        ],
+        "opening": 0.0,
+        "intent": "Maintain handle grasp and lift cup clear of the table, beginning movement toward the rack"
+      },
+      "usage": {
+        "input_tokens": 21316,
+        "cached_input_tokens": 17280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 258,
+        "reasoning_output_tokens": 199
+      },
+      "elapsed_seconds": 22.243
+    },
+    "neon-8": {
+      "model": "gemini-4-neon-xhigh",
+      "decision": 8,
+      "evidence": "recorded_data",
+      "simulator_dispatches": 0,
+      "camera_sha256": "d77f6d8c0e1cbc7026c3493c644f65910b5dc1132e67337f808a07ae525243bf",
+      "prompt_sha256": "95e068ee5f26eb279bd3200af5b61f3d91a13345c0bdc195e58aa21f4035c659",
+      "action": {
+        "delta_rad": [
+          0.0,
+          -0.3,
+          0.08,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "opening": 0,
+        "intent": "Lift the grasped pink cup vertically clear of the table while keeping it upright and firmly held"
+      },
+      "usage": {
+        "inputTokens": 13697,
+        "outputTokens": 42088,
+        "cachedReadTokens": 0,
+        "cachedWriteTokens": 0,
+        "thoughtTokens": 42023,
+        "totalTokens": 55785
+      },
+      "elapsed_seconds": 378.132,
+      "progress": {
+        "kind": "agent_message_chunk",
+        "chunks": 76,
+        "characters": 29272,
+        "elapsed_seconds": 376.691
+      }
+    }
+  },
+  "carbon_high_decision_8_seconds": 609.802,
+  "neon_decision_1_status": "stopped at user request",
+  "selected_model_for_future_experiments": "gpt-6-astra",
+  "reasoning_effort": "high"
+}

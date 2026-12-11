@@ -41,7 +41,7 @@ Goal: Eliminate all "home-court advantage" objections, establish scientific scal
 - Formalize and prove two safety propositions in Section III of `papers/sira/main.tex`:
   1. *At-Most-Once Physical Actuation under Cooperative Host Idempotency Keys* (and explicit impossibility without host persistence).
   2. *Fail-Closed Reconciliation and Perception-Drift Isolation.*
-- Consolidate the lightweight web observer under **`SIRA UI`** (`sira ui`, `src/sira/ui.py`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper`.
+- Consolidate the web console in the standalone `sira-console` distribution (`ui/`, CLI `sira-ui`, strictly one-way isolated from `src/sira/`) and ensure every new JSON receipt flows deterministically through `make artifacts && make paper` with verified Two-Phase CaP `traces/llm_calls.jsonl` provenance (`AGENTS.md` §1 & §3).
 
 ---
 

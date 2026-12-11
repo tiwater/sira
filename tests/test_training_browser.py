@@ -13,6 +13,10 @@ DIST = Path(__file__).resolve().parents[1] / "ui/python/sira_console/static/dist
 ROOT = "http://localhost/sira/"
 
 
+def _chromium_exec() -> str | None:
+    return os.getenv("SIRA_TEST_CHROMIUM") or os.getenv("TRAX_TEST_CHROMIUM")
+
+
 @pytest.fixture
 def console():
     if not (DIST / "index.html").is_file():
@@ -32,7 +36,7 @@ def console():
             for name in ("Astra", "Sol")]}]}
     errors = []
     with pw.sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=os.getenv("TRAX_TEST_CHROMIUM"), args=["--enable-unsafe-swiftshader"])
+        browser = playwright.chromium.launch(executable_path=_chromium_exec(), args=["--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.on("pageerror", lambda err: errors.append(str(err)))
 
@@ -66,10 +70,10 @@ def console():
             if path == "api/sim-scene/manifest":
                 controls["manifests"] += 1
                 data = dict(default_camera={"lookat": [0, 0, 0]}, textures={}, meshes={}, geoms=[])
-                return route.fulfill(json=data, headers={"X-Trax-Observation-Id": "fixture"})
+                return route.fulfill(json=data, headers={"X-Sira-Observation-Id": "fixture"})
             if path == "api/sim-scene/poses":
                 controls["poses"] += 1
-                return route.fulfill(json=dict(geom_ids=[], pos=[], quat=[]), headers={"X-Trax-Observation-Id": "fixture"})
+                return route.fulfill(json=dict(geom_ids=[], pos=[], quat=[]), headers={"X-Sira-Observation-Id": "fixture"})
             return route.fulfill(json={})
 
         page.route("**/*", serve)
@@ -168,7 +172,8 @@ def test_model_availability_and_run_choice(console):
     page.get_by_role("menuitem", name="high", exact=True).click()
     page.get_by_role("link", name="Scenario configuration").click()
     pw.expect(page.get_by_role("button", name="Add scenario")).to_be_visible()
-    page.get_by_role("link", name="Train", exact=True).click()
+    page.get_by_role("link", name="Skills", exact=True).click()
+    page.get_by_role("link", name="Evolve", exact=True).click()
     pw.expect(page.get_by_role("button", name="Reasoning effort: high")).to_be_visible()
     page.get_by_role("button", name="Run", exact=True).click()
     pw.expect(page.get_by_role("button", name="Run model: GPT-6.2 Sol Extended Preview")).to_be_disabled()
@@ -504,9 +509,9 @@ def test_execution_hitl_takeover_select_pick_and_webgl_continuity(console):
     pw.expect(canvas).to_be_visible()
     canvas.evaluate("el => window.sharedExecCanvas = el")
 
-    # Navigate to dedicated Execution page via sidebar and verify WebGL canvas is preserved
-    page.get_by_role("link", name="Execution", exact=True).click()
-    assert page.url.endswith("/execution")
+    # Navigate to frozen execution and verify WebGL canvas is preserved
+    page.get_by_role("link", name="Run", exact=True).click()
+    assert page.url.endswith("/run")
     assert canvas.evaluate("el => el === window.sharedExecCanvas")
 
     # Verify policy intent banner shows wrong-object target (`red_cylinder`) before takeover
@@ -922,7 +927,7 @@ def test_live_console_operator_completes_job_in_mujoco(tmp_path):
     thread.start()
     try:
         with pw.sync_playwright() as playwright:
-            browser = playwright.chromium.launch(executable_path=os.getenv("TRAX_TEST_CHROMIUM"),
+            browser = playwright.chromium.launch(executable_path=_chromium_exec(),
                                                  args=["--enable-unsafe-swiftshader"])
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             errors = []
@@ -1002,7 +1007,7 @@ def test_browser_recovers_lost_order_receipt_without_redispatch(tmp_path, monkey
     thread.start()
     try:
         with pw.sync_playwright() as playwright:
-            browser = playwright.chromium.launch(executable_path=os.getenv("TRAX_TEST_CHROMIUM"))
+            browser = playwright.chromium.launch(executable_path=_chromium_exec())
             page = browser.new_page()
             page.goto(f"http://127.0.0.1:{server.server_port}/sira/execution")
             region = page.get_by_role("region", name="Order recovery")
@@ -1078,7 +1083,7 @@ def test_scene_labels_require_matching_poses_and_follow_the_observer(console):
     state = dict(step=4, fail=False, identity="fixture", scene_hash="table", embedded=False)
     observed = dict(evidence_source="simulator", frame_id="sim_world", step_seq=4, status="ok",
                     objects=[{"id": "fixture_part", "world_m": [0.13, 0.05, 0.05]}])
-    headers = {"X-Trax-Observation-Id": "fixture"}
+    headers = {"X-Sira-Observation-Id": "fixture"}
     page.route("**/api/live", lambda r: r.fulfill(json={"observation_id": "fixture",
                "mcp_telemetry": {"scene": observed}}))
     delayed_textures = []
@@ -1092,7 +1097,7 @@ def test_scene_labels_require_matching_poses_and_follow_the_observer(console):
         if state["embedded"]:
             payload["object_observation"] = {**observed, "status": "insufficient_observability", "objects": []}
         route.fulfill(status=503 if state["fail"] else 200, json=payload,
-                      headers={"X-Trax-Observation-Id": state["identity"]})
+                      headers={"X-Sira-Observation-Id": state["identity"]})
 
     page.route("**/sim-scene/poses", poses)
     page.goto(ROOT + "train")
@@ -1258,3 +1263,326 @@ def test_user_choices_persist_across_reload_and_about_project_page(console):
 
     page.goto(ROOT + "settings")
     pw.expect(about.get_by_role("heading", name="SIRA", exact=True)).to_be_visible()
+
+
+def test_v2_operations_blackboard_es4_pillars_audit_and_benchmarks(console):
+    page, _, _ = console
+    page.route(
+        "**/api/ops/episode",
+        lambda r: r.fulfill(
+            json={
+                "running": False,
+                "status": "completed",
+                "episode_id": "ep_20261207_v2",
+                "instruction": "Acquire green cylinder and verify tabletop placement.",
+                "turn_idx": 2,
+                "max_turns": 12,
+                "elapsed_s": 5.4,
+                "evidence_source": "simulator",
+                "completion_readiness": {"declared_count": 1, "verified_count": 1, "ready_to_finish": True},
+                "blackboard": {
+                    "current_turn": 2,
+                    "vars": {"target_id": "green_cylinder"},
+                    "subgoals": [
+                        {
+                            "subgoal_id": "sg_pick_green",
+                            "description": "Grasp green_cylinder cleanly",
+                            "status": "verified",
+                            "proof_cursor": {"epoch": 1, "revision": 8},
+                            "proof_summary": "gripper hold confirmed",
+                            "created_turn": 1,
+                            "updated_turn": 2,
+                        }
+                    ],
+                    "stations": [
+                        {
+                            "station_id": "st_home",
+                            "base_world_xy_m": [0.0, 0.0],
+                            "base_yaw_rad": 0.0,
+                            "first_turn": 1,
+                            "last_turn": 2,
+                            "visit_count": 2,
+                            "observed_entity_ids": ["green_cylinder"],
+                            "blocked_directions": [],
+                        }
+                    ],
+                    "failed_hotspots": [
+                        {
+                            "hotspot_id": "hs_1",
+                            "action": "grasp_object",
+                            "center_xyz_m": [0.32, -0.08, 0.98],
+                            "fail_count": 1,
+                            "last_reason": "swept_clearance_blocked",
+                        }
+                    ],
+                    "turn_digest": [],
+                },
+                "turns": [
+                    {
+                        "turn": 1,
+                        "code": "obs = mcp.get_scene_state()",
+                        "is_draft": True,
+                        "hardware_approval": False,
+                        "trace": [{"action": "get_scene_state", "status": "ok"}],
+                    },
+                    {
+                        "turn": 2,
+                        "code": "mcp.grasp_object(target='green_cylinder')",
+                        "is_draft": True,
+                        "hardware_approval": False,
+                        "result": {"done": True},
+                        "trace": [{"action": "grasp_object", "status": "ok"}],
+                    },
+                ],
+                "journal_entries": [],
+                "recent_episodes": [],
+            }
+        ),
+    )
+    page.route(
+        "**/api/spatial/state",
+        lambda r: r.fulfill(
+            json={
+                "schema": "sira.spatial_state.v2",
+                "observation_id": "fixture",
+                "driver": "fixture",
+                "evidence_source": "simulator",
+                "cursor": {"epoch": 1, "revision": 8},
+                "cameras": [],
+                "sim_observer_available": True,
+                "sim_view_available": False,
+                "es4": {
+                    "available": True,
+                    "schema_version": 4,
+                    "entities_3d": {
+                        "green_cylinder": {
+                            "entity_id": "green_cylinder",
+                            "obb": {"center_xyz_m": [0.31, 0.04, 1.02], "extents_xyz_m": [0.03, 0.03, 0.07]},
+                            "visibility": "verified",
+                        },
+                        "rear_mug": {
+                            "entity_id": "rear_mug",
+                            "obb": {"center_xyz_m": [0.42, 0.11, 1.04], "extents_xyz_m": [0.04, 0.04, 0.09]},
+                            "visibility": "occluded",
+                        },
+                    },
+                    "fallback_entities": [],
+                    "relation_edges": [
+                        {
+                            "subject_id": "green_cylinder",
+                            "object_id": "tabletop",
+                            "relation": "supported_by",
+                            "confidence": 0.96,
+                        }
+                    ],
+                    "tracks_4d": {
+                        "green_cylinder": {
+                            "entity_id": "green_cylinder",
+                            "samples": [{"centroid_xyz_m": [0.31, 0.04, 1.02]}],
+                            "is_settling": False,
+                        }
+                    },
+                    "surfaces": {},
+                    "latest_clearance": {"decision": "clear", "min_clearance_m": 0.042, "observed_free_ratio": 0.97},
+                },
+            }
+        ),
+    )
+    page.route(
+        "**/api/audit/ledger",
+        lambda r: r.fulfill(
+            json={
+                "ledger_path": "workspace/traces/self_audit_ledger.jsonl",
+                "evidence_source": "simulator",
+                "records": [],
+                "journal_entries": [
+                    {
+                        "source_db": "episodes/ep_20261207_v2/intents.sqlite3",
+                        "id": "wal-1",
+                        "tool": "grasp_object",
+                        "command_id": "cmd-grasp-1",
+                        "status": "committed",
+                        "spatial_cursor": {"epoch": 1, "revision": 8},
+                        "latency_ms": 18.4,
+                    }
+                ],
+                "mcp_safety": {
+                    "tools_sha256": "deadbeef12345678",
+                    "total_tools": 6,
+                    "journaled_tools": ["grasp_object"],
+                    "destructive_tools": [],
+                    "read_only_tools": ["get_scene_state"],
+                    "actuation_tools": ["grasp_object"],
+                    "tools": [
+                        {
+                            "name": "grasp_object",
+                            "read_only": False,
+                            "idempotent": False,
+                            "destructive": False,
+                            "journaled": True,
+                        }
+                    ],
+                },
+            }
+        ),
+    )
+    page.route(
+        "**/api/benchmarks/overview",
+        lambda r: r.fulfill(
+            json={
+                "schema": "sira.benchmarks_overview.v2",
+                "leaderboard_progress": {
+                    "as_of": "2026-12-07",
+                    "leaderboards_summary": [
+                        {
+                            "id": "robocoliseum",
+                            "name": "RoboColiseum",
+                            "priority": "P1 · Promoted",
+                            "official_url": "https://robocoliseum.example",
+                            "official_metric": "Pass Rate",
+                            "official_leader": "Baseline",
+                            "sira_stage": "ES4 Swept Clearance + Blackboard",
+                            "hardware": "Simulator",
+                            "frozen_version": "sira-v2",
+                            "status_kind": "active",
+                        }
+                    ],
+                    "axes": [
+                        {
+                            "axis_id": "rc_main",
+                            "group": "RoboColiseum",
+                            "label_top": "High-Difficulty Manipulation",
+                            "label_sub": "Unseen Perturbations",
+                            "metric_label": "Success %",
+                            "scale": 100,
+                            "sira_value": 72.5,
+                            "sira_version": "sira-v2 + es4",
+                            "sample_text": "29/40",
+                            "scope": "full_frozen",
+                            "scope_label": "Full Frozen",
+                            "leader_name": "Prior Leader",
+                            "leader_value": 68.0,
+                            "receipt_path": "robocoliseum/summary.json",
+                        }
+                    ],
+                },
+                "radar_views": {
+                    "overall_radar": {
+                        "title": "4-Leaderboard Total Score Radar",
+                        "axes": [
+                            {"axis_id": "ov_ladder", "group": "LADDER", "label_top": "P0 · LADDER", "label_sub": "3-Suite Mean", "metric_label": "SR %", "scale": 100, "sira_value": 57.2, "sira_version": "v2.4", "sample_text": "3 suites", "scope": "partial_unseen", "scope_label": "2 Full + 1 Lite", "leader_name": "Astra", "leader_value": 63.3},
+                            {"axis_id": "ov_rc", "group": "RoboColiseum", "label_top": "P1 · RoboColiseum", "label_sub": "4-Board PBW", "metric_label": "PBW×100", "scale": 100, "sira_value": 35.0, "sira_version": "v3.9", "sample_text": "4 boards", "scope": "diagnostic", "scope_label": "5-Case", "leader_name": "Auriga", "leader_value": 42.3, "receipt_path": "robocoliseum/summary.json"},
+                            {"axis_id": "ov_rd", "group": "RoboDojo", "label_top": "P2 · RoboDojo", "label_sub": "4-Dim Avg", "metric_label": "Score", "scale": 100, "sira_value": 27.1, "sira_version": "v2.1", "sample_text": "4 dims", "scope": "diagnostic", "scope_label": "Gate6", "leader_name": "WorldScape", "leader_value": 45.9},
+                            {"axis_id": "ov_rc365", "group": "RoboCasa365", "label_top": "P3 · RoboCasa365", "label_sub": "Target50", "metric_label": "SR %", "scale": 100, "sira_value": 48.0, "sira_version": "v3.5", "sample_text": "3 splits", "scope": "diagnostic", "scope_label": "Composite", "leader_name": "HexaShell", "leader_value": 79.5},
+                        ],
+                    },
+                    "board_radars": [
+                        {
+                            "board_id": "RoboColiseum",
+                            "priority": "P1",
+                            "title": "RoboColiseum · 4 Sub-Boards",
+                            "subtitle": "v3.9 4-board equal PBW 35.0* vs #1 Auriga 42.3",
+                            "axes": [
+                                {"axis_id": "rc_f", "group": "RoboColiseum", "label_top": "FineManip", "label_sub": "Unseen", "metric_label": "PBW", "scale": 100, "sira_value": 37.0, "sira_version": "v5.4", "sample_text": "n=8", "scope": "partial_unseen", "scope_label": "Unseen", "leader_name": "Auriga", "leader_value": 60.7},
+                                {"axis_id": "rc_w", "group": "RoboColiseum", "label_top": "WBC", "label_sub": "Mobile", "metric_label": "PBW", "scale": 100, "sira_value": 8.0, "sira_version": "v3.9", "sample_text": "n=1", "scope": "diagnostic", "scope_label": "5-Case", "leader_name": "Auriga", "leader_value": 51.5},
+                                {"axis_id": "rc_c", "group": "RoboColiseum", "label_top": "CrSemb", "label_sub": "Cross", "metric_label": "PBW", "scale": 100, "sira_value": 16.0, "sira_version": "v3.9", "sample_text": "n=2", "scope": "diagnostic", "scope_label": "5-Case", "leader_name": "Auriga", "leader_value": 37.1},
+                                {"axis_id": "rc_d", "group": "RoboColiseum", "label_top": "DexManip", "label_sub": "Dex", "metric_label": "PBW", "scale": 100, "sira_value": 16.0, "sira_version": "v3.9", "sample_text": "n=1", "scope": "diagnostic", "scope_label": "5-Case", "leader_name": "Auriga", "leader_value": 20.1},
+                            ],
+                        }
+                    ],
+                },
+                "test_runs": [
+                    {
+                        "run_id": "robocoliseum:v3_9",
+                        "recorded_utc": "2026-12-07T08:00:00Z",
+                        "suite": "RoboColiseum",
+                        "track": "High-Difficulty Manipulation",
+                        "scope": "full_frozen",
+                        "sira_version": "sira-v2 + es4",
+                        "evidencescene_version": "4.10.1",
+                        "evidence_source": "simulator",
+                        "official_submission": False,
+                        "metric_name": "Success %",
+                        "score": 72.5,
+                        "passed": 29,
+                        "total": 40,
+                        "receipt_path": "benchmarks/receipts/robocoliseum/summary.json",
+                        "notes": "0 ES errors, swept clearance enabled",
+                    }
+                ],
+                "m1_archive": {},
+                "replay_bundles": [
+                    {
+                        "id": "robocoliseum/summary.json",
+                        "kind": "leaderboard_receipt",
+                        "group": "RoboColiseum",
+                        "label": "RoboColiseum · High-Difficulty Manipulation",
+                        "evidence_source": "simulator",
+                        "official_submission": False,
+                        "path": "robocoliseum/summary.json",
+                    }
+                ],
+            }
+        ),
+    )
+    page.route(
+        "**/api/benchmarks/replay**",
+        lambda r: r.fulfill(
+            json={
+                "kind": "leaderboard_receipt",
+                "path": "robocoliseum/summary.json",
+                "evidence_source": "simulator",
+                "official_submission": False,
+                "hardware_approval": False,
+                "summary": {"passed": 29, "total": 40},
+                "episodes": [{"task_id": "coliseum_drawer_01", "passed": True}],
+                "notes_markdown": "ES4 Pillar 2 prevented occluded collision.",
+            }
+        ),
+    )
+
+    # 1. Default `/sira/` opens Stage 1. Online episode stays at /ops.
+    page.goto(ROOT)
+    pw.expect(page.get_by_role("region", name="Stage 1 charter")).to_be_visible()
+    page.goto(ROOT + "ops")
+    vp = page.get_by_label("Simulator observer viewport")
+    vb = vp.bounding_box()
+    cb = vp.locator("canvas").bounding_box()
+    assert vb and cb and abs(cb["width"] - vb["width"]) < 2 and abs(cb["height"] - vb["height"]) < 2
+    bb = page.get_by_role("region", name="Episode blackboard inspector")
+    pw.expect(bb).to_be_visible()
+    pw.expect(bb).to_contain_text("sg_pick_green")
+    pw.expect(bb).to_contain_text("proof ep 1·rev 8")
+    pw.expect(bb).to_contain_text("Draft — Not Hardware Approval")
+    bb.get_by_role("option", name="T1").click()
+    pw.expect(bb).to_contain_text("obs = mcp.get_scene_state()")
+
+    # 2. SpatialStage ES4 Pillars tab surfaces epistemic visibility (`occluded`) & swept clearance
+    page.get_by_role("tab", name="ES4 Pillars").click()
+    stage = page.get_by_role("complementary", name="Live robot observation")
+    pw.expect(stage).to_contain_text("rear_mug")
+    pw.expect(stage).to_contain_text("occluded")
+
+    # 3. Unified `/audit` view surfaces WAL Intent Journal + Spatial Cursor + Query-first policy
+    page.get_by_role("link", name="Evidence", exact=True).click()
+    pw.expect(page.get_by_text("cmd-grasp-1")).to_be_visible()
+    pw.expect(page.get_by_text("ep 1 · rev 8")).to_be_visible()
+    pw.expect(page.get_by_text("Query-first (no blind retry)")).to_be_visible()
+
+    # 4. `/benchmarks` renders Overall Total Radar + Per-Leaderboard Sub-Radars + Gap + Unified Test Ledger + Replay
+    page.get_by_role("link", name="Verify", exact=True).click()
+    pw.expect(page.get_by_role("img", name="Overall four-leaderboard total score radar")).to_be_visible()
+    pw.expect(page.get_by_role("img", name="RoboColiseum sub-dimension radar")).to_be_visible()
+    pw.expect(page.get_by_role("region", name="Four-plane ownership")).to_be_visible()
+    pw.expect(page.get_by_text("High-Difficulty Manipulation", exact=False)).to_be_visible()
+    pw.expect(page.get_by_text("+4.5")).to_be_visible()
+    page.get_by_role("tab", name="Unified Test Ledger (1)").click()
+    ledger = page.get_by_role("region", name="Unified benchmark test ledger")
+    pw.expect(ledger).to_contain_text("benchmarks/receipts/test-runs.jsonl")
+    pw.expect(ledger).to_contain_text("0 ES errors, swept clearance enabled")
+    ledger.get_by_role("button", name="Inspect").click()
+    replay = page.get_by_role("region", name="Offline receipt and episode replay")
+    pw.expect(replay).to_contain_text("0-Simulator Offline Replay")
+    pw.expect(replay).to_contain_text("coliseum_drawer_01")
+    pw.expect(replay).to_contain_text("ES4 Pillar 2 prevented occluded collision.")
+

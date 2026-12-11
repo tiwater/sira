@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from benchmarks.robodojo_trax.transport_effect import evaluate
+from benchmarks.robodojo.transport_effect import evaluate
 
 
 def test_pack_transport_regression():
-    archive = (Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction"
+    archive = (Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction"
                / "nominal/pack-flap-transport-controls.json")
     rows = json.loads(archive.read_text())["rows"]
     controls, incident = rows[:-1], rows[-1]
@@ -36,7 +36,7 @@ def test_invalid_detector_geometry():
 
 def test_archive_review_retains_missing_detection(tmp_path):
     import numpy as np
-    from benchmarks.robodojo_trax.transport_effect import review_episode
+    from benchmarks.robodojo.transport_effect import review_episode
 
     ticks = [0, 10, 20, 30]
     hits = iter([[], [{"box": [1, 2, 3, 4], "score": 0.8}]] * 2)
@@ -50,7 +50,7 @@ def test_archive_review_retains_missing_detection(tmp_path):
 
 
 def test_repaired_transport_survives_phase_timestamp_convention():
-    folder = Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction/nominal"
+    folder = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction/nominal"
     controls = json.loads((folder / "pack-flap-transport-controls.json").read_bytes())["rows"][:-1]
     destinations = [row["boxes"][-1] for row in controls]
     pair = json.loads((folder / "pack-layout11-donor8-transport.json").read_bytes())["rows"]

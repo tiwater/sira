@@ -1,0 +1,1108 @@
+{
+  "schema": "sira.two_phase_cap.receipt.v1",
+  "timestamp_utc": "2026-12-07T21:39:29Z",
+  "workspace_id": "ladder-simpler-v01",
+  "evidence_source": "simulator",
+  "split_kind": "unseen_blind",
+  "policy_origin": "ekb_main:knowledge/skills/sira-canonical-widowx_250s/relay4e/skill.py",
+  "policy_sha256": "b9a0fcb900caf4c49f27eb7c2be95da7cad31aab14dc3fadfa09a5e15e2056d1",
+  "mcp_tools_sha256": "654613c56fc01e9c65a41da1843bed229a0bb5de150c693aba09ab2a855886df",
+  "online_llm_calls": 0,
+  "passed": 3,
+  "total": 10,
+  "pass_rate_pct": 30.0,
+  "wall_s": 152.96,
+  "episodes": [
+    {
+      "task_id": "relay4e",
+      "seed": 2,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 163,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "carrot",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              11
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel",
+            "phase": 3,
+            "sequence": 35,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.38738,
+                  0.18452,
+                  0.02236
+                ],
+                "placement_tolerance_m": 0.02971
+              },
+              {
+                "phase": 1,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.39933,
+                  -0.10073,
+                  0.03429
+                ],
+                "placement_tolerance_m": 0.02219
+              },
+              {
+                "phase": 2,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.45055,
+                  0.10239,
+                  0.01981
+                ],
+                "placement_tolerance_m": 0.03111
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay4e",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 4,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 286,
+          "max_episode_steps": 400,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay4e: passed=False, subgoals=0/4 (0.0%), steps=286/400"
+      },
+      "wall_s": 18.0,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "relay4e",
+      "seed": 3,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 178,
+      "return_value": {
+        "status": "completed",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "carrot",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              12
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel",
+            "phase": 4,
+            "sequence": 37,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.39175,
+                  0.14234,
+                  0.02866
+                ],
+                "placement_tolerance_m": 0.02471
+              },
+              {
+                "phase": 1,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.35548,
+                  -0.05266,
+                  0.03338
+                ],
+                "placement_tolerance_m": 0.02592
+              },
+              {
+                "phase": 2,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.41609,
+                  0.21241,
+                  0.02006
+                ],
+                "placement_tolerance_m": 0.03264
+              },
+              {
+                "phase": 3,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.37182,
+                  0.00508,
+                  0.02393
+                ],
+                "placement_tolerance_m": 0.03304
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay4e",
+          "num_subgoals_complete": 4,
+          "num_subgoals_total": 4,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 272,
+          "max_episode_steps": 400,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay4e: passed=True, subgoals=4/4 (100.0%), steps=272/400"
+      },
+      "wall_s": 19.04,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "relay7e",
+      "seed": 0,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 217,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "carrot",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "eggplant",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "eggplant",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          }
+        ],
+        "home": false,
+        "settled": false,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              13
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+            "phase": 6,
+            "sequence": 42,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ],
+              "eggplant": [
+                "eggplant"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.38949,
+                  0.18471,
+                  0.02811
+                ],
+                "placement_tolerance_m": 0.0253
+              },
+              {
+                "phase": 1,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.42267,
+                  -0.00725,
+                  0.03249
+                ],
+                "placement_tolerance_m": 0.02383
+              },
+              {
+                "phase": 2,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.39777,
+                  0.17795,
+                  0.01985
+                ],
+                "placement_tolerance_m": 0.03083
+              },
+              {
+                "phase": 3,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.45607,
+                  -0.09054,
+                  0.02277
+                ],
+                "placement_tolerance_m": 0.03184
+              },
+              {
+                "phase": 4,
+                "name": "eggplant",
+                "source": "eggplant",
+                "entity_id": "eggplant",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.34474,
+                  0.09759,
+                  0.02502
+                ],
+                "placement_tolerance_m": 0.03219
+              },
+              {
+                "phase": 5,
+                "name": "eggplant",
+                "source": "eggplant",
+                "entity_id": "eggplant",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.34474,
+                  0.09759,
+                  0.02502
+                ],
+                "placement_tolerance_m": 0.018
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay7e",
+          "num_subgoals_complete": 5,
+          "num_subgoals_total": 7,
+          "subgoal_completion_rate": 0.7143,
+          "episode_steps_used": 347,
+          "max_episode_steps": 700,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay7e: passed=False, subgoals=5/7 (71.4%), steps=347/700"
+      },
+      "wall_s": 27.34,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "relay7e",
+      "seed": 1,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 17,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              14
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+            "phase": 0,
+            "sequence": 3,
+            "tracked": {},
+            "records": [],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay7e",
+          "num_subgoals_complete": 0,
+          "num_subgoals_total": 7,
+          "subgoal_completion_rate": 0.0,
+          "episode_steps_used": 20,
+          "max_episode_steps": 700,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay7e: passed=False, subgoals=0/7 (0.0%), steps=20/700"
+      },
+      "wall_s": 2.01,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "relay7e",
+      "seed": 2,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 139,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "carrot",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              15
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+            "phase": 3,
+            "sequence": 30,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.34145,
+                  -0.16718,
+                  0.03214
+                ],
+                "placement_tolerance_m": 0.02768
+              },
+              {
+                "phase": 1,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.3893,
+                  0.16377,
+                  0.03032
+                ],
+                "placement_tolerance_m": 0.03025
+              },
+              {
+                "phase": 2,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.35236,
+                  -0.16417,
+                  0.01978
+                ],
+                "placement_tolerance_m": 0.03262
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay7e",
+          "num_subgoals_complete": 3,
+          "num_subgoals_total": 7,
+          "subgoal_completion_rate": 0.4286,
+          "episode_steps_used": 236,
+          "max_episode_steps": 700,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay7e: passed=False, subgoals=3/7 (42.9%), steps=236/700"
+      },
+      "wall_s": 16.78,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "relay7e",
+      "seed": 3,
+      "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 163,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "carrot",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              16
+            ],
+            "instruction": "first put the carrot on the plate, then put the carrot on the blue towel, then put the spoon on the plate, then put the spoon on the blue towel, then put the eggplant on the plate, then put the eggplant on the blue towel, then put the carrot on the plate",
+            "phase": 3,
+            "sequence": 35,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.43321,
+                  -0.03506,
+                  0.03104
+                ],
+                "placement_tolerance_m": 0.02449
+              },
+              {
+                "phase": 1,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.40923,
+                  0.1753,
+                  0.0301
+                ],
+                "placement_tolerance_m": 0.03006
+              },
+              {
+                "phase": 2,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.44578,
+                  -0.03556,
+                  0.01969
+                ],
+                "placement_tolerance_m": 0.03
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "relay7e",
+          "num_subgoals_complete": 4,
+          "num_subgoals_total": 7,
+          "subgoal_completion_rate": 0.5714,
+          "episode_steps_used": 292,
+          "max_episode_steps": 700,
+          "truncated_step_budget": false
+        },
+        "summary": "task=relay7e: passed=False, subgoals=4/7 (57.1%), steps=292/700"
+      },
+      "wall_s": 19.66,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 0,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 97,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "eggplant",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              17
+            ],
+            "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+            "phase": 0,
+            "sequence": 19,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "eggplant": [
+                "eggplant"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.42274,
+                  -0.00028,
+                  0.03032
+                ],
+                "placement_tolerance_m": 0.02999
+              },
+              {
+                "phase": 0,
+                "name": "eggplant",
+                "source": "eggplant",
+                "entity_id": "eggplant",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.39684,
+                  0.1866,
+                  0.03221
+                ],
+                "placement_tolerance_m": 0.02982
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 145,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=False, subgoals=2/3 (66.7%), steps=145/300"
+      },
+      "wall_s": 11.47,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 1,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": false,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 89,
+      "return_value": {
+        "status": "incomplete",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              18
+            ],
+            "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+            "phase": 0,
+            "sequence": 18,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.40131,
+                  -0.12215,
+                  0.03212
+                ],
+                "placement_tolerance_m": 0.02633
+              },
+              {
+                "phase": 0,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.41035,
+                  -0.18596,
+                  0.01973
+                ],
+                "placement_tolerance_m": 0.03219
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": false,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 2,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 0.6667,
+          "episode_steps_used": 136,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=False, subgoals=2/3 (66.7%), steps=136/300"
+      },
+      "wall_s": 10.27,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 2,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 123,
+      "return_value": {
+        "status": "completed",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "eggplant",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              19
+            ],
+            "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+            "phase": 1,
+            "sequence": 26,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ],
+              "eggplant": [
+                "eggplant"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.40725,
+                  0.11812,
+                  0.02887
+                ],
+                "placement_tolerance_m": 0.02616
+              },
+              {
+                "phase": 0,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.42172,
+                  0.17564,
+                  0.01999
+                ],
+                "placement_tolerance_m": 0.03185
+              },
+              {
+                "phase": 0,
+                "name": "eggplant",
+                "source": "eggplant",
+                "entity_id": "eggplant",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.39574,
+                  -0.12082,
+                  0.034
+                ],
+                "placement_tolerance_m": 0.03606
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 3,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 213,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=True, subgoals=3/3 (100.0%), steps=213/300"
+      },
+      "wall_s": 14.31,
+      "online_llm_calls": 0
+    },
+    {
+      "task_id": "split3",
+      "seed": 3,
+      "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+      "passed": true,
+      "ast_compliant": true,
+      "runtime_error": null,
+      "mcp_calls": 123,
+      "return_value": {
+        "status": "completed",
+        "placements": [
+          {
+            "entity_id": "carrot",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "spoon",
+            "target_id": "plate",
+            "relation": "supported_by"
+          },
+          {
+            "entity_id": "eggplant",
+            "target_id": "blue towel",
+            "relation": "supported_by"
+          }
+        ],
+        "home": true,
+        "settled": true,
+        "hitl_resume": {
+          "progress": {
+            "scene": [
+              "sira_scene",
+              20
+            ],
+            "instruction": "put the carrot and the spoon on the plate and put the eggplant on the blue towel",
+            "phase": 1,
+            "sequence": 26,
+            "tracked": {
+              "carrot": [
+                "carrot"
+              ],
+              "spoon": [
+                "spoon"
+              ],
+              "eggplant": [
+                "eggplant"
+              ]
+            },
+            "records": [
+              {
+                "phase": 0,
+                "name": "carrot",
+                "source": "carrot",
+                "entity_id": "carrot",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.4046,
+                  0.18581,
+                  0.02807
+                ],
+                "placement_tolerance_m": 0.02304
+              },
+              {
+                "phase": 0,
+                "name": "spoon",
+                "source": "spoon",
+                "entity_id": "spoon",
+                "target_id": "plate",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.41707,
+                  0.13437,
+                  0.02008
+                ],
+                "placement_tolerance_m": 0.03275
+              },
+              {
+                "phase": 0,
+                "name": "eggplant",
+                "source": "eggplant",
+                "entity_id": "eggplant",
+                "target_id": "blue towel",
+                "relation": "supported_by",
+                "placement_xyz_m": [
+                  0.35131,
+                  -0.10852,
+                  0.03404
+                ],
+                "placement_tolerance_m": 0.03388
+              }
+            ],
+            "recovery": null
+          }
+        }
+      },
+      "verify": {
+        "passed": true,
+        "evidence_source": "simulator",
+        "metrics": {
+          "task_name": "split3",
+          "num_subgoals_complete": 3,
+          "num_subgoals_total": 3,
+          "subgoal_completion_rate": 1.0,
+          "episode_steps_used": 207,
+          "max_episode_steps": 300,
+          "truncated_step_budget": false
+        },
+        "summary": "task=split3: passed=True, subgoals=3/3 (100.0%), steps=207/300"
+      },
+      "wall_s": 14.07,
+      "online_llm_calls": 0
+    }
+  ]
+}

@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_iros_ablation_archived_receipt_and_helpers() -> None:
-    receipt_path = REPO_ROOT / "experiments" / "iros-ablation-attribution" / "ablation_attribution_report.json"
+    receipt_path = REPO_ROOT / "benchmarks" / "receipts" / "iros-ablation-attribution" / "ablation_attribution_report.json"
     assert receipt_path.is_file(), "Expected archived ablation_attribution_report.json receipt"
     data = json.loads(receipt_path.read_text(encoding="utf-8"))
 
@@ -40,7 +40,7 @@ def test_iros_ablation_archived_receipt_and_helpers() -> None:
     replicates = build_5seed_workstation_scenarios()
     assert len(replicates) == 5 and all(len(r) == 16 for r in replicates)
 
-    src_full = (REPO_ROOT / "experiments" / "goal-v3-simex-parity" / "sim2sim-stage2" / "policies" / "craft_full.py").read_text(encoding="utf-8")
+    src_full = (REPO_ROOT / "benchmarks" / "receipts" / "goal-v3-simex-parity" / "sim2sim-stage2" / "policies" / "craft_full.py").read_text(encoding="utf-8")
     patched = _build_blind_retry_policy(src_full)
     assert ":retry" in patched
 

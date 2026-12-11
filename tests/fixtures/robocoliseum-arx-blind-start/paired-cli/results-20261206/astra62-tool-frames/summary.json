@@ -1,0 +1,44 @@
+{
+  "evidence_source": "simulator",
+  "official_submission": false,
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "layout": 3,
+  "case": {
+    "instance_id": 3,
+    "file_idx": 0,
+    "episode_id": 0
+  },
+  "controls": "Independent reset. Same public layout, three RGB views, prompt template, right-arm joint and gripper action space, 12-decision budget, 18 waypoints and final hold. Current observation adds URDF-derived centers for both hands. Physics paused during inference.",
+  "task": "arxone_crsemb_hang_cups_on_cup_tree",
+  "counts": {
+    "attempted": 1,
+    "completed": 0,
+    "failed": 1,
+    "invalid": 0
+  },
+  "steps": [
+    {
+      "step": 0,
+      "name": "PickUpOnGripper",
+      "score": 0.0
+    },
+    {
+      "step": 1,
+      "name": "Hang",
+      "score": 0.0
+    }
+  ],
+  "e2e": 0,
+  "returned": 12,
+  "mean_seconds": 20.291744437029894,
+  "dispatches": 13,
+  "first_image_grid_identical": false,
+  "max_initial_joint_difference_rad": 2.4199485778808594e-05,
+  "urdf_sha256": "d957e5705e116c147a184ffef0dd2753fe323d4a91535988cc63f1a2d4f75983",
+  "motion_policy_sha256": "0c706a2a689f7e563be2edc98a4aad3ab405ac321a3478906b6e247d93276255",
+  "adapter_sha256": "c339c0ec22d8073bd11dc591ae4e4601854aba88dd2b32d4f092805a78482938",
+  "geometry_module_sha256": "be8e58dd1004cccdadaa57c0209b5aedbae1334aa4bb78d1a9fe8b771155bec6",
+  "worker_sha256": "b0eda03c6b4bed9ac1645e7b03397a76c29ff49de210b054b6e98bd01e522c96",
+  "native_sha256": "d3aab5d71d1ca33b8b4446159df015db72fef5b142d2790796ef33ebc812f156"
+}

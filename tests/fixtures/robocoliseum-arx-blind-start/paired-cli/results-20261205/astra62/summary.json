@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "source": "simulator",
+  "official_submission": false,
+  "task": "arxone_crsemb_hang_cups_on_cup_tree",
+  "layout": 3,
+  "controls": "Independent reset; same public layout, prompt, observation fields, action bounds, 12-decision budget, 18-waypoint chunks and final hold. Physics paused during inference.",
+  "case": {
+    "instance_id": 3,
+    "file_idx": 0,
+    "episode_id": 0
+  },
+  "counts": {
+    "attempted": 1,
+    "completed": 0,
+    "failed": 1,
+    "invalid": 0
+  },
+  "policy_dispatch_count": 13,
+  "steps": [
+    {
+      "step": 0,
+      "name": "PickUpOnGripper",
+      "score": 0.0
+    },
+    {
+      "step": 1,
+      "name": "Hang",
+      "score": 0.0
+    }
+  ],
+  "e2e": 0,
+  "astra62": {
+    "returned": 12,
+    "mean_seconds": 15.844401514274068,
+    "median_seconds": 15.404584398958832,
+    "min_seconds": 10.025269384961575,
+    "max_seconds": 23.55010723695159,
+    "min_commanded_opening": 0.0,
+    "commanded_openings": [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "astra6_historical": {
+    "returned": 12,
+    "mean_seconds": 24.549381887811858,
+    "median_seconds": 22.733847031602636,
+    "min_seconds": 19.319360774941742,
+    "max_seconds": 39.22024551103823,
+    "min_commanded_opening": 1.0,
+    "commanded_openings": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "max_abs_initial_joint_difference_rad": 8.970499038696289e-05,
+  "initial_camera_grid_matches": false,
+  "motion_policy_sha256": "0c706a2a689f7e563be2edc98a4aad3ab405ac321a3478906b6e247d93276255",
+  "tested_worker_sha256": "b9a34c7adad91d5f140c9ea54ad3e53d5f37b40d9abb9185b752cd02b78deb38",
+  "tested_adapter_sha256": "1f3361f78fe1137a4dc0c9831ee9447c7108ecd3aa19dd615f08c264b31022b6",
+  "native_receipt_sha256": "599216517d678b6d9320b8b0bcd3b6953766fef9c2eae01d4d64eec1569a8f0a"
+}

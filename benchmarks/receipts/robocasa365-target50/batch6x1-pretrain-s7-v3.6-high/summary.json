@@ -1,0 +1,117 @@
+{
+  "evidence_source": "simulator",
+  "protocol_name": "custom",
+  "is_official_target50": false,
+  "split": "pretrain",
+  "seed": 7,
+  "trials_per_task": 1,
+  "version_tag": "sira-rc365-v3.6",
+  "git_head": "",
+  "model": {
+    "provider": "codex_cli",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high"
+  },
+  "stack": {
+    "python": "3.11.17",
+    "numpy": "2.2.5",
+    "mujoco": "3.3.1",
+    "robosuite": "1.5.2",
+    "robocasa": "1.0.1",
+    "pythonhashseed": "0",
+    "files_sha256": {
+      "robocasa/wrappers/gym_wrapper.py": "356d61ca9e4b777ca0515323d38167cb7560b837cb37ea460f16ba01b4cf2d49",
+      "robocasa/utils/env_utils.py": "2543d593897008b104c0fa7bb83c987675b4e583ae519b324de98f99c71a5fcd",
+      "robocasa/models/fixtures/counter.py": "cc72124e9d05b39f0f50617c9f94ed5abe73ab6205636eb42ea367dfda521a74"
+    },
+    "sam3_enabled": false
+  },
+  "aggregate": {
+    "official_successes": 1,
+    "actor_successes": 1,
+    "hold_padding_successes": 0,
+    "denominator": 6,
+    "raw_official_pct": 16.67,
+    "raw_actor_pct": 16.67,
+    "task_weighted_official_pct": 16.0
+  },
+  "categories": {
+    "atomic": {
+      "num_tasks": 2,
+      "official_mean_pct": 0.0,
+      "actor_mean_pct": 0.0
+    },
+    "composite_seen": {
+      "num_tasks": 2,
+      "official_mean_pct": 50.0,
+      "actor_mean_pct": 50.0
+    },
+    "composite_unseen": {
+      "num_tasks": 2,
+      "official_mean_pct": 0.0,
+      "actor_mean_pct": 0.0
+    }
+  },
+  "per_task": {
+    "OpenCabinet": {
+      "category": "atomic",
+      "completed_trials": 1,
+      "denominator": 1,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PrepareCoffee": {
+      "category": "composite_seen",
+      "completed_trials": 1,
+      "denominator": 1,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "CategorizeCondiments": {
+      "category": "composite_unseen",
+      "completed_trials": 1,
+      "denominator": 1,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "PickPlaceSinkToCounter": {
+      "category": "atomic",
+      "completed_trials": 1,
+      "denominator": 1,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    },
+    "StoreLeftoversInBowl": {
+      "category": "composite_seen",
+      "completed_trials": 1,
+      "denominator": 1,
+      "official_successes": 1,
+      "actor_successes": 1,
+      "hold_padding_successes": 0,
+      "official_success_rate": 100.0,
+      "actor_success_rate": 100.0
+    },
+    "ArrangeBreadBasket": {
+      "category": "composite_unseen",
+      "completed_trials": 0,
+      "denominator": 1,
+      "official_successes": 0,
+      "actor_successes": 0,
+      "hold_padding_successes": 0,
+      "official_success_rate": 0.0,
+      "actor_success_rate": 0.0
+    }
+  }
+}

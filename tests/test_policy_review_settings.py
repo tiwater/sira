@@ -10,7 +10,7 @@ from ui.python.sira_console.server import ui_get, ui_post
 def test_review_setting_shared_across_workspaces_and_process_reads(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     apps = [SimpleNamespace(workspace_dir=tmp_path / name) for name in ("first", "second")]
-    route = "/trax/api/settings/review"
+    route = "/sira/api/settings/review"
     assert json.loads(ui_get(apps[0], route, {}).body)["max_review_rounds"] == 5
     assert ui_post(apps[0], route, b'{"max_review_rounds":7}').status == 200
     assert json.loads(ui_get(apps[1], route, {}).body)["max_review_rounds"] == 7

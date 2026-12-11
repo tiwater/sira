@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.silhouette_grasp import locate_instance
+from benchmarks.robodojo.silhouette_grasp import locate_instance
 
 
 def test_material_instance_ignores_an_adjacent_different_object_and_refuses_duplicate():
@@ -31,7 +31,7 @@ def test_material_instance_ignores_an_adjacent_different_object_and_refuses_dupl
 
 
 def test_metric_yaw_respects_camera_handedness_and_projection_scale():
-    from benchmarks.robodojo_trax.joint_registration import metric_yaw
+    from benchmarks.robodojo.joint_registration import metric_yaw
 
     mask = np.zeros((50, 80), dtype=bool)
     mask[20:25, 12:65] = True
@@ -45,7 +45,7 @@ def test_metric_yaw_respects_camera_handedness_and_projection_scale():
 
 
 def test_edge_transform_uses_shared_corner_with_partial_far_endpoint():
-    from benchmarks.robodojo_trax.held_edge_pose import edge_transform
+    from benchmarks.robodojo.held_edge_pose import edge_transform
     anchor, shift, yaw = edge_transform(np.eye(3), [[2, 4], [7, 4]], [[3, 8], [3, 27]])
     np.testing.assert_allclose(anchor, [2, 4])
     np.testing.assert_allclose(shift, [1, 4])
@@ -56,7 +56,7 @@ def test_edge_transform_uses_shared_corner_with_partial_far_endpoint():
 
 def test_registered_phase_binds_its_source_and_reconciles_missing_peer_gap():
     import hashlib
-    from benchmarks.robodojo_trax.registered_stage import phase_start, plan_phase
+    from benchmarks.robodojo.registered_stage import phase_start, plan_phase
     actions = np.zeros((45, 14), np.float32)
     ref = dict(stage_start=15, apex=2, close=4, release=7, arm="left",
                stage_commands_sha256=hashlib.sha256(actions[15:23].tobytes()).hexdigest(),

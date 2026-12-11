@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.joint_prefix import check_ack
+from benchmarks.robodojo.joint_prefix import check_ack
 
 
 def ack(tick=7):
@@ -40,7 +40,7 @@ def test_cross_episode_ack_rejected():
 
 
 def test_benchmark_park_requires_open_verified_rest():
-    from benchmarks.robodojo_trax.joint_prefix import parked_at_rest
+    from benchmarks.robodojo.joint_prefix import parked_at_rest
     home = np.zeros(14)
     home[[6,13]] = 1
     assert parked_at_rest(home,home,home)
@@ -52,7 +52,7 @@ def test_benchmark_park_requires_open_verified_rest():
 
 
 def test_reset_retrieval_selects_exact_reference_despite_shared_background():
-    from benchmarks.robodojo_trax.demo_bank import rank
+    from benchmarks.robodojo.demo_bank import rank
     images = np.full((3,48,64,3),120.,np.float32)
     for i in range(len(images)):
         images[i,10:15,10+8*i:15+8*i,0] = 220.
@@ -60,7 +60,7 @@ def test_reset_retrieval_selects_exact_reference_despite_shared_background():
 
 
 def test_free_motion_selection_preserves_closed_timing_across_chunk_boundaries():
-    from benchmarks.robodojo_trax.joint_prefix import retain_gripper_timing
+    from benchmarks.robodojo.joint_prefix import retain_gripper_timing
 
     actions = np.ones((9, 14))
     actions[3:6, 13] = .2
@@ -70,7 +70,7 @@ def test_free_motion_selection_preserves_closed_timing_across_chunk_boundaries()
 
 
 def test_protected_segments_can_span_selection_chunks():
-    from benchmarks.robodojo_trax.joint_prefix import protected_source_mask
+    from benchmarks.robodojo.joint_prefix import protected_source_mask
 
     mask = protected_source_mask([[0, 2], [14, 17]], 19)
     assert np.flatnonzero(mask[:15]).tolist() == [0, 1, 14]

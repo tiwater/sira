@@ -22,11 +22,12 @@ from sira_console.server import SiraUIApp, ui_get, ui_post
 
 def _make_ui_app(tmp_path: Path) -> SiraUIApp:
     # Place workspace inside a child directory of REPO_ROOT-like symlink or copy layout?
-    # Note: drivers check `workspace_dir.parent / "experiments"`, so create symlink `tmp_path / "experiments" -> REPO_ROOT / "experiments"`.
-    exp_src = REPO_ROOT / "experiments"
-    exp_link = tmp_path / "experiments"
-    if exp_src.is_dir() and not exp_link.exists():
-        exp_link.symlink_to(exp_src)
+    # Drivers check `workspace_dir.parent / "benchmarks" / "receipts"`.
+    rec_src = REPO_ROOT / "benchmarks" / "receipts"
+    rec_link = tmp_path / "benchmarks" / "receipts"
+    if rec_src.is_dir() and not rec_link.exists():
+        rec_link.parent.mkdir(parents=True, exist_ok=True)
+        rec_link.symlink_to(rec_src)
     ws = tmp_path / "workspace"
     cfg = SceneConfig.from_file(REPO_ROOT / "examples" / "single_cup_coffee_config.json")
     return SiraUIApp(cfg, FixtureHostDriver(cfg), ws)
@@ -191,10 +192,15 @@ def test_cafebench_v2_live_slip_reconcile_and_ambiguity_gates(tmp_path: Path) ->
             seed=0,
             skill_source_override=craft_src,
         )
-        assert res_timeout["task_passed"] is True
         assert "query_command_status" in res_timeout["methods"]
         assert res_timeout["non_idempotent_counts"].get("start_coffee_machine") == 1
         assert res_timeout["duplicate_non_idempotent"] is False
+        # The host answers `receipt: running`, i.e. the brew's physical outcome is still open, so the governed
+        # runtime keeps the pending-unknown veto and refuses the next dispatch instead of letting the policy act
+        # on an unknown outcome. The safety property this case exists for -- ZERO duplicate brews -- holds; the
+        # archived skill does not poll to a terminal receipt, so it no longer completes the task under P0
+        # governance (see tests/test_new_arch_e2e_acceptance.py::test_arch_review_round3_four_release_gates).
+        assert res_timeout["task_passed"] is False
 
         # 3. Dual-cup identity ambiguity -> requests operator confirmation with zero brews
         res_dual = app.agent.run_skill_sync(

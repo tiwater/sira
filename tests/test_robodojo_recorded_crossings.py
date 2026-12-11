@@ -5,7 +5,7 @@ pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 
 import numpy as np
-from benchmarks.robodojo_trax.recorded_crossings import crossings
+from benchmarks.robodojo.recorded_crossings import crossings
 
 
 def test_crossing_requires_consistent_views_on_each_side():

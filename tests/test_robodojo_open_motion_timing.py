@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.open_motion_timing import protected_intervals
+from benchmarks.robodojo.open_motion_timing import protected_intervals
 
 
 def test_either_gripper_protects_contacts_and_overlapping_transition_guards():

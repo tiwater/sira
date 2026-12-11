@@ -48,7 +48,8 @@ def test_published_sensor_inputs_and_native_blind_scores_are_reproducible(panel)
 
     root = (
         Path(__file__).resolve().parents[1]
-        / "experiments"
+        / "tests"
+        / "fixtures"
         / "transport-acceptance"
         / panel
     )

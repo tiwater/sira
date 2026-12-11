@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from benchmarks.robodojo_trax.demo_bank import descriptor, rank
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
+from benchmarks.robodojo.demo_bank import descriptor, rank
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
 from sira.sandbox import (
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -86,10 +86,10 @@ def run(sim, bank, mode, journal, episode):
             "tracking_rms_rad": error,
         }
 
-    server = MCPServer("humanoidarena-simulator")
+    server = McpServer("humanoidarena-simulator")
     schema = {"type": "object", "properties": {}, "additionalProperties": False}
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             "reference",
             "Selected training trajectory duration",
             schema,
@@ -99,7 +99,7 @@ def run(sim, bank, mode, journal, episode):
         lambda _: {"chunks": (len(frames) + 24) // 25},
     )
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             "advance",
             "Execute the next bounded reference interval and measure tracking",
             schema,
@@ -112,8 +112,8 @@ def run(sim, bank, mode, journal, episode):
     gate = check_mcp_policy_ast(POLICY, allowed_tools=["reference", "advance"])
     if not gate["compliant"]:
         raise ValueError(gate)
-    proxy = GovernedMCPProxy(
-        MCPClient(transport="local", local_server=server),
+    proxy = GovernedMcpProxy(
+        McpClient(transport="local", local_server=server),
         specs,
         journal_path=journal,
         run_tag=episode,

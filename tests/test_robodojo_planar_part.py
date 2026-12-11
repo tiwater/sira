@@ -5,7 +5,7 @@ pytest.importorskip("numpy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.planar_part import locate
+from benchmarks.robodojo.planar_part import locate
 
 
 def test_point_follows_unique_surface_and_ambiguous_instances_abstain():

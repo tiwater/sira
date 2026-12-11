@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from benchmarks.robodojo_trax.eef_correction import bind, review_request
+from benchmarks.robodojo.eef_correction import bind, review_request
 
 
 def test_eef_only_observation_bound_review(tmp_path):

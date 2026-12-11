@@ -6,12 +6,12 @@ cv2 = pytest.importorskip("cv2")
 np = pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 
-from benchmarks.robodojo_trax.object_registration import locate, plane_projection, project
+from benchmarks.robodojo.object_registration import locate, plane_projection, project
 
 
 def test_segment_registration_recovers_training_identity_and_declines_blank():
     bank = (Path(__file__).resolve().parents[1] /
-            "experiments/robodojo-eef-correction/native-pack-development/layout11-selection")
+            "tests/fixtures/robodojo-eef-correction/native-pack-development/layout11-selection")
     with np.load(bank/"object-reference.npz") as data:
         source = data["image"]
     with np.load(bank/"reference.npz") as data:
@@ -26,7 +26,7 @@ def test_segment_registration_recovers_training_identity_and_declines_blank():
 
 
 def test_grabcut_cannot_use_foreground_outside_complete_detector_box():
-    from benchmarks.robodojo_trax.object_registration import boxed_component
+    from benchmarks.robodojo.object_registration import boxed_component
 
     im = np.full((120, 180, 3), 180, np.uint8)
     cv2.rectangle(im, (45, 35), (95, 65), (13, 33, 58), -1)
@@ -38,7 +38,7 @@ def test_grabcut_cannot_use_foreground_outside_complete_detector_box():
 
 
 def test_wrist_framing_moves_only_to_recover_a_clipped_footprint():
-    from benchmarks.robodojo_trax.pickup_trial import frame_shift
+    from benchmarks.robodojo.pickup_trial import frame_shift
 
     camera = np.eye(4)
     camera[2, 3] = 1
@@ -62,7 +62,7 @@ def test_wrist_framing_moves_only_to_recover_a_clipped_footprint():
     ([.3, .1], np.pi, False),
 ])
 def test_wrist_direction_requires_colocated_overhead_support(monkeypatch, xy, yaw, admitted):
-    from benchmarks.robodojo_trax import pickup_trial
+    from benchmarks.robodojo import pickup_trial
 
     monkeypatch.setattr(pickup_trial, "wrist_reading",
                         lambda *args: ({"world_yaw_rad": yaw}, np.array(xy), np.eye(3)))
@@ -80,7 +80,7 @@ def test_wrist_direction_requires_colocated_overhead_support(monkeypatch, xy, ya
 
 def test_raised_bridge_checks_every_segment_and_lifts_before_transfer():
     from scipy.spatial.transform import Rotation
-    from benchmarks.robodojo_trax.pickup_trial import raised_bridge
+    from benchmarks.robodojo.pickup_trial import raised_bridge
 
     def pose(q):
         matrix = np.eye(4)
@@ -105,7 +105,7 @@ def test_raised_bridge_checks_every_segment_and_lifts_before_transfer():
 
 
 def test_end_features_detect_half_turn_displacement_and_occlusion():
-    from benchmarks.robodojo_trax.stationary_appearance import compare
+    from benchmarks.robodojo.stationary_appearance import compare
 
     image = np.full((140, 180, 3), 200, np.uint8)
     rng = np.random.default_rng(41)
@@ -122,7 +122,7 @@ def test_end_features_detect_half_turn_displacement_and_occlusion():
 
 
 def test_carry_rejects_transit_below_held_object():
-    from benchmarks.robodojo_trax.held_placement import heading_carry
+    from benchmarks.robodojo.held_placement import heading_carry
 
     with pytest.raises(ValueError, match="carry envelope"):
         heading_carry(np.zeros(6), lambda _: np.eye(4), None, None, np.zeros(3),
@@ -130,7 +130,7 @@ def test_carry_rejects_transit_below_held_object():
 
 
 def test_bridge_subdivision_preserves_joint_step_limit():
-    from benchmarks.robodojo_trax.pickup_trial import raised_bridge
+    from benchmarks.robodojo.pickup_trial import raised_bridge
 
     def pose(q):
         result = np.eye(4)

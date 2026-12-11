@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.pickup_evidence import PickupEvidence
+from benchmarks.robodojo.pickup_evidence import PickupEvidence
 
 
 def test_occupied_cleared_and_unseen_appearance():
@@ -28,7 +28,7 @@ def test_occupied_cleared_and_unseen_appearance():
 
 def test_probe_with_unclear_site_writes_handoff_without_dispatch(tmp_path):
     import json
-    from benchmarks.robodojo_trax.pickup_trial import run_trial
+    from benchmarks.robodojo.pickup_trial import run_trial
 
     cleared = np.full((80, 80, 3), 180, dtype=np.uint8)
     occupied = cleared.copy()
@@ -46,7 +46,7 @@ def test_probe_with_unclear_site_writes_handoff_without_dispatch(tmp_path):
 
 
 def test_partial_silhouette_abstains_on_every_image_edge():
-    from benchmarks.robodojo_trax.pickup_trial import complete_box
+    from benchmarks.robodojo.pickup_trial import complete_box
 
     assert complete_box([1, 1, 78, 58], (60, 80))
     for box in ([0.4, 1, 20, 20], [1, 0.8, 20, 20], [1, 1, 79.2, 20], [1, 1, 20, 59]):
@@ -54,7 +54,7 @@ def test_partial_silhouette_abstains_on_every_image_edge():
 
 
 def test_slow_approach_preserves_the_single_close_and_peer_state():
-    from benchmarks.robodojo_trax.pickup_trial import pace_open_approach
+    from benchmarks.robodojo.pickup_trial import pace_open_approach
 
     start = np.zeros(14, np.float32)
     start[[6, 13]] = 1

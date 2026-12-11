@@ -2,7 +2,7 @@ import pytest
 
 from sira.agent_engine import SiraAgentEngine, _verify_outcome
 from sira.attribution import classify_mcp_execution
-from sira.mcp_protocol import MCPToolSpec
+from sira.mcp_protocol import McpToolSpec
 
 
 class Client:
@@ -18,7 +18,7 @@ class Client:
 
 def test_initial_snapshot_uses_host_declared_readers():
     def tool(name, **kwargs):
-        return MCPToolSpec(name, "", {}, **kwargs).to_mcp_dict()
+        return McpToolSpec(name, "", {}, **kwargs).to_mcp_dict()
 
     client = Client({"pressure": {"structuredContent": {"kPa": 12}}, "observe_scene": {"isError": True}})
     tools = [tool("pressure", read_only=True, initial_observation=True), tool("observe_scene"),

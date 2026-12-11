@@ -7,9 +7,10 @@ import { Input } from "./ui/input"
 interface Option { value: string; label: string; disabled?: boolean; icon?: ReactNode; description?: string }
 
 export function ItemSwitcher({ label, value, options, onValueChange, disabled, className, placeholder,
-  fitContent = true, caption: triggerCaption, searchLabel, emptyLabel = "No matches." }: {
+  fitContent = true, caption: triggerCaption, searchLabel, emptyLabel = "No matches.", variant = "outline" }: {
   label: string; value?: string; options: Option[]; onValueChange: (value: string) => void
   fitContent?: boolean; caption?: string; disabled?: boolean; className?: string; placeholder?: string; searchLabel?: string; emptyLabel?: string
+  variant?: "outline" | "ghost"
 }) {
   const [open, setOpen] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -23,11 +24,13 @@ export function ItemSwitcher({ label, value, options, onValueChange, disabled, c
   const caption = triggerCaption ?? selected?.label ?? placeholder ?? label
   const search = searchLabel ?? (options.length > 6 ? `Search ${label.toLowerCase()}` : "")
   const matches = options.filter(item => [item.label, item.description].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+  const ghost = variant === "ghost"
   return <DropdownMenu open={open && !disabled && !!options.length} onOpenChange={next => { setOpen(next); setQuery("") }}>
     <DropdownMenuTrigger asChild>
-      <Button variant="outline" size="xs" disabled={disabled || !options.length} aria-label={`${label}: ${caption}`} aria-description={selected?.description}
-        className={`justify-between overflow-hidden ${className ?? ""}`}>
-        <span className="flex min-w-0 items-center gap-2">{selected?.icon}<span className="truncate">{caption}</span></span><IconChevronDown size={13} aria-hidden />
+      <Button variant={variant} size="xs" disabled={disabled || !options.length} aria-label={`${label}: ${caption}`} aria-description={selected?.description}
+        className={`justify-between overflow-hidden ${ghost ? "gap-1 font-normal" : ""} ${className ?? ""}`}>
+        <span className={`flex min-w-0 items-center ${ghost ? "gap-1.5" : "gap-2"}`}>{selected?.icon}<span className="truncate">{caption}</span></span>
+        <IconChevronDown size={ghost ? 12 : 13} className={ghost ? "shrink-0 opacity-60" : "shrink-0"} aria-hidden />
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="start" collisionPadding={8} aria-label={label} className={fitContent

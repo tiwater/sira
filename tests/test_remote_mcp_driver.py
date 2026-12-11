@@ -1,4 +1,4 @@
-"""Unit, provenance, crash-reconciliation, and `workspace/robots.json` tests for `RemoteMCPHostDriver`."""
+"""Unit, provenance, crash-reconciliation, and `workspace/robots.json` tests for `RemoteMcpHostDriver`."""
 from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,10 +17,10 @@ from sira.config import (
 from sira.embodiments import EmbodimentManager
 from sira.host_driver import FixtureHostDriver, create_host_driver, list_host_drivers
 from sira.journal import Journal
-from sira.remote_mcp_driver import RemoteMCPHostDriver
+from sira.remote_mcp_driver import RemoteMcpHostDriver
 from sira.zenoh_mcp_driver import (
     ZenohBusHub,
-    ZenohMCPHostDriver,
+    ZenohMcpHostDriver,
     decode_compressed_image,
     decode_joint_state,
     decode_std_string,
@@ -30,14 +30,14 @@ from sira.zenoh_mcp_driver import (
 )
 
 
-class _MockRemoteMCPState:
+class _MockRemoteMcpState:
     def __init__(self, *, evidence_source: str = "fixture") -> None:
         self.evidence_source = evidence_source
         self.command_status: dict[str, str] = {}
         self.triggered_commands: list[str] = []
 
 
-def _start_mock_remote_gateway(state: _MockRemoteMCPState) -> tuple[ThreadingHTTPServer, str]:
+def _start_mock_remote_gateway(state: _MockRemoteMcpState) -> tuple[ThreadingHTTPServer, str]:
     tools = [
         {
             "name": "get_scene_objects",
@@ -188,10 +188,10 @@ def test_remote_mcp_registry_offline_fallback_and_provenance() -> None:
     assert offline_drv.evidence_source == "fixture"
     assert offline_drv.discover_capabilities().status == "disconnected"
 
-    st_fix = _MockRemoteMCPState(evidence_source="fixture")
+    st_fix = _MockRemoteMcpState(evidence_source="fixture")
     srv1, url1 = _start_mock_remote_gateway(st_fix)
     try:
-        drv_fix = RemoteMCPHostDriver(cfg, base_url=url1)
+        drv_fix = RemoteMcpHostDriver(cfg, base_url=url1)
         assert drv_fix.evidence_source == "fixture"
         assert drv_fix.list_cameras() == ("overhead", "wrist")
         assert drv_fix.fetch_camera_image("overhead") == (b"\xff\xd8\xff\xd9", "image/jpeg")
@@ -202,10 +202,10 @@ def test_remote_mcp_registry_offline_fallback_and_provenance() -> None:
         srv1.shutdown()
         srv1.server_close()
 
-    st_phys = _MockRemoteMCPState(evidence_source="physical_robot")
+    st_phys = _MockRemoteMcpState(evidence_source="physical_robot")
     srv2, url2 = _start_mock_remote_gateway(st_phys)
     try:
-        drv_phys = RemoteMCPHostDriver(cfg, base_url=url2)
+        drv_phys = RemoteMcpHostDriver(cfg, base_url=url2)
         assert drv_phys.evidence_source == "physical_robot"
         rt = drv_phys.get_live_runtime()
         assert rt["hardware_approval"] is False
@@ -216,11 +216,11 @@ def test_remote_mcp_registry_offline_fallback_and_provenance() -> None:
 
 
 def test_remote_mcp_policy_execution_and_crash_reconciliation(tmp_path: Path) -> None:
-    st = _MockRemoteMCPState(evidence_source="fixture")
+    st = _MockRemoteMcpState(evidence_source="fixture")
     st.command_status["cmd_reconcile_done"] = "done"
     srv, url = _start_mock_remote_gateway(st)
     try:
-        drv = RemoteMCPHostDriver(_cfg(), base_url=url)
+        drv = RemoteMcpHostDriver(_cfg(), base_url=url)
         bad_res = drv.run_policy_scenario("import os\ndef run_policy(mcp, p): return {}\n", command_id="c_bad", scenario={})
         assert bad_res["status"] == "failed"
         assert bad_res["detail"] == "ast_sandbox_violation"
@@ -250,7 +250,7 @@ def test_remote_mcp_policy_execution_and_crash_reconciliation(tmp_path: Path) ->
 
 
 def test_workspace_robots_json_embodiment_discovery_and_hot_switch(tmp_path: Path) -> None:
-    st = _MockRemoteMCPState(evidence_source="physical_robot")
+    st = _MockRemoteMcpState(evidence_source="physical_robot")
     srv, url = _start_mock_remote_gateway(st)
     try:
         (tmp_path / "robots.json").write_text(
@@ -287,7 +287,7 @@ def test_workspace_robots_json_embodiment_discovery_and_hot_switch(tmp_path: Pat
 
 def test_zenoh_mcp_driver_cdr_and_in_process_mcp_encapsulation() -> None:
     import time
-    from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+    from sira.mcp_protocol import McpClient, build_driver_mcp_server
 
     assert decode_std_string(encode_std_string('{"ok":true}')) == '{"ok":true}'
     img = decode_compressed_image(
@@ -325,7 +325,7 @@ def test_zenoh_mcp_driver_cdr_and_in_process_mcp_encapsulation() -> None:
     rb.kinematics = {"available": True, "estop_cleared": True, "ee_pos_m": [0.24, 0.0, 0.85], "meshes": []}
     rb.kinematics_ts = time.time()
 
-    drv = ZenohMCPHostDriver(_cfg(), robot_id="mock_ros2_arm", hub=hub)
+    drv = ZenohMcpHostDriver(_cfg(), robot_id="mock_ros2_arm", hub=hub)
     assert drv.evidence_source == "fixture"
     cap = drv.discover_capabilities()
     assert cap.status == "ready"
@@ -333,7 +333,7 @@ def test_zenoh_mcp_driver_cdr_and_in_process_mcp_encapsulation() -> None:
     assert "activate_station" in cap.discovered.allowed_methods
 
     mcp_srv = build_driver_mcp_server(drv, threading.RLock())
-    client = MCPClient(transport="local", local_server=mcp_srv)
+    client = McpClient(transport="local", local_server=mcp_srv)
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = {t["name"]: t for t in tools_resp["result"]["tools"]}
     assert tools["activate_station"]["annotations"]["idempotentHint"] is False

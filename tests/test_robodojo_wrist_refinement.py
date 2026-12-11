@@ -10,12 +10,12 @@ import cv2
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.eef_replay import WaypointSkill
-from benchmarks.robodojo_trax.wrist_refinement import WristRefinement
+from benchmarks.robodojo.eef_replay import WaypointSkill
+from benchmarks.robodojo.wrist_refinement import WristRefinement
 
 
 BANK = (Path(__file__).resolve().parents[1] /
-        "experiments/robodojo-eef-correction/native-pack-development/selected-object")
+        "tests/fixtures/robodojo-eef-correction/native-pack-development/selected-object")
 
 
 def test_wrist_geometry_and_abstention(tmp_path):

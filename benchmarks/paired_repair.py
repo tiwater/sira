@@ -13,7 +13,7 @@ ARMS = ("tail", "pair")
 DEV = tuple(range(301, 311))
 HELD_OUT = tuple(range(401, 421))
 MODEL = "gpt-6-astra"
-POLICIES = Path(__file__).resolve().parents[1] / "experiments/trax-2.0-m1/robosuite-v4/policies"
+POLICIES = Path(__file__).resolve().parents[1] / "benchmarks/receipts/trax-2.0-m1/robosuite-v4/policies"
 
 
 def paired_counts(before: dict[int, bool], after: dict[int, bool]) -> dict:

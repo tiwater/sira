@@ -12,11 +12,11 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
-from benchmarks.robodojo_trax.carry_review import CarryGate, carry_transitions
-from benchmarks.robodojo_trax.eef_development import collect
-from benchmarks.robodojo_trax.eef_replay import WaypointSkill
+from benchmarks.robodojo.carry_review import CarryGate, carry_transitions
+from benchmarks.robodojo.eef_development import collect
+from benchmarks.robodojo.eef_replay import WaypointSkill
 
-ROOT = Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction"
+ROOT = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction"
 CARRY = ROOT / "native-sweep-development/hold24"
 
 
@@ -104,7 +104,7 @@ def test_trigger_requires_continuous_acknowledged_closure_and_bound_identity():
 def test_carry_deadline_discards_late_observation():
     import io
     import threading
-    from benchmarks.robodojo_trax.carry_review import review_pair
+    from benchmarks.robodojo.carry_review import review_pair
 
     release = threading.Event()
     def late_response(*args, **kwargs):

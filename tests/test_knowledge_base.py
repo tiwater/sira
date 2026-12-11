@@ -77,6 +77,14 @@ def test_executable_knowledge_base_git_branches_promotion_drift_and_rollback() -
             passed=True,
         )
 
+        prompt_txt = "Repair `def run_policy(mcp, params):` for pick_and_place_zone"
+        raw_txt = f"```python\n{good_src}```"
+        traces.append_llm_call({
+            "call_id": 1, "iter_index": 1, "origin": "llm_repair", "provider": "fixture", "model": "fixture-v1",
+            "prompt": prompt_txt, "prompt_chars": len(prompt_txt),
+            "raw_response": raw_txt, "response_chars": len(raw_txt), "extracted_source": good_src,
+        })
+
         # Verified promotion merges --no-ff into main and creates immutable tag + SKILL.md + skill.py
         promo = kb.promote_verified_skill_to_main(
             embodiment_id="trax-mujoco-so101-sim",
@@ -86,6 +94,8 @@ def test_executable_knowledge_base_git_branches_promotion_drift_and_rollback() -
             task_instruction="Pick red cylinder and place on target_zone_a.",
             policy_source=good_src,
             verify_result={"passed": True, "detail": "zone_err=1.3mm", "metrics": {"zone_error_mm": 1.3}},
+            verified_seeds=(0,),
+            charter_satisfied=True,
         )
         assert promo["promoted"] is True
         assert kb.current_branch() == "main"
@@ -122,7 +132,6 @@ def test_executable_knowledge_base_git_branches_promotion_drift_and_rollback() -
         assert rb["source"].strip() == bad_src.strip()
 
         # Audit trace store logs cleanly
-        traces.append_llm_call({"call_id": 1, "model": "mock"})
         traces.append_mcp_wire({"method": "tools/list", "ok": True})
         traces.save_recording("rec-1", {"passed": True})
         st = traces.stats()

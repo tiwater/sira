@@ -5,7 +5,7 @@ pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 
 import numpy as np
-from benchmarks.robodojo_trax.collection_order import confirm_edge, select_collection_step
+from benchmarks.robodojo.collection_order import confirm_edge, select_collection_step
 
 
 def test_visible_order_requires_current_evidence_and_available_skill():
@@ -30,7 +30,7 @@ def test_visible_order_requires_current_evidence_and_available_skill():
     assert confirm_edge(outline, rim) is None
 
 def test_continuation_requires_the_selected_object_at_the_reviewed_location(monkeypatch):
-    from benchmarks.robodojo_trax import review_collection
+    from benchmarks.robodojo import review_collection
 
     decision = dict(step="stage", enclosed=1, center_px=[30, 40])
     monkeypatch.setattr(review_collection, "observe", lambda *args: decision)
@@ -51,9 +51,9 @@ def test_replay_camera_decisions_from_archived_native_runs():
     import json
     from pathlib import Path
     from PIL import Image
-    from benchmarks.robodojo_trax.review_collection import continuation
+    from benchmarks.robodojo.review_collection import continuation
 
-    base = Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction/nominal"
+    base = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction/nominal"
     cases = [("clear", 855, "stage", True), ("clear", 885, "finish", True),
              ("cluster", 870, "inspect", False)]
     for case, tick, step, allowed in cases:

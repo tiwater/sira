@@ -15,14 +15,12 @@ from __future__ import annotations
 import atexit
 import base64
 from concurrent.futures import ThreadPoolExecutor
-import hashlib
 import inspect
 import io
 import json
 import math
 import os
 from pathlib import Path
-import struct
 import threading
 import time
 from typing import Any, Mapping, Sequence
@@ -815,8 +813,8 @@ class MuJoCoRobosuiteHostDriver:
         return [dict(ROBOSUITE_TASK_SPECS[k]) for k in ROBOSUITE_TASKS]
 
     def archived_leaderboard_skills(self, workspace_dir: Path) -> list[dict[str, Any]]:
-        repo_root = workspace_dir.parent if (workspace_dir.parent / "experiments").is_dir() else workspace_dir
-        pol_dir = repo_root / "experiments" / "trax-2.0-m1" / "robosuite-v4" / "policies"
+        repo_root = workspace_dir.parent if (workspace_dir.parent / "benchmarks" / "receipts").is_dir() else workspace_dir
+        pol_dir = repo_root / "benchmarks" / "receipts" / "trax-2.0-m1" / "robosuite-v4" / "policies"
         if not pol_dir.is_dir():
             return []
         method_labels = {
@@ -1043,159 +1041,18 @@ class MuJoCoRobosuiteHostDriver:
     # ------------------------------------------------------------------
 
     def _ensure_sim_scene_cache(self) -> dict[str, Any]:
+        from .mujoco_cafe_driver import build_mujoco_scene_cache
+
         with self._lock:
             cached = self._sim_scene_cache
             if cached is not None and cached.get("model_id") == id(self._model):
                 return cached
-
-            from PIL import Image
-
-            mj = self._mj
-            np = self._np
-            m = self._model
-            geom_type_map = {
-                int(mj.mjtGeom.mjGEOM_PLANE): "plane",
-                int(mj.mjtGeom.mjGEOM_BOX): "box",
-                int(mj.mjtGeom.mjGEOM_SPHERE): "sphere",
-                int(mj.mjtGeom.mjGEOM_CAPSULE): "capsule",
-                int(mj.mjtGeom.mjGEOM_CYLINDER): "cylinder",
-                int(mj.mjtGeom.mjGEOM_ELLIPSOID): "ellipsoid",
-                int(mj.mjtGeom.mjGEOM_MESH): "mesh",
-            }
-            rgb_role = int(mj.mjtTextureRole.mjTEXROLE_RGB) if hasattr(mj, "mjtTextureRole") else 1
-
-            geoms: list[dict[str, Any]] = []
-            geom_ids: list[int] = []
-            used_meshes: set[int] = set()
-            used_mats: set[int] = set()
-            used_textures: set[int] = set()
-
-            for gid in range(int(m.ngeom)):
-                # In Robosuite, geom_group == 1 holds all textured visual geoms (Panda links, table, cube/can/nut/door).
-                # geom_group == 0 holds untextured collision hulls and geom_group >= 2 holds EEF debug spheres.
-                if int(m.geom_group[gid]) != 1:
-                    continue
-                gtype = geom_type_map.get(int(m.geom_type[gid]))
-                if gtype is None:
-                    continue
-                name = mj.mj_id2name(m, mj.mjtObj.mjOBJ_GEOM, gid) or f"geom_{gid}"
-                mat_id = int(m.geom_matid[gid])
-                mesh_id = int(m.geom_dataid[gid]) if gtype == "mesh" else -1
-                if gtype == "mesh" and mesh_id < 0:
-                    continue
-                if mat_id >= 0:
-                    used_mats.add(mat_id)
-                if mesh_id >= 0:
-                    used_meshes.add(mesh_id)
-                rgba = [round(float(x), 4) for x in m.geom_rgba[gid]]
-                size = [round(float(x), 5) for x in m.geom_size[gid]]
-                geoms.append(
-                    {
-                        "id": gid,
-                        "name": name,
-                        "type": gtype,
-                        "size": size,
-                        "mat_id": mat_id if mat_id >= 0 else None,
-                        "rgba": rgba,
-                        "mesh_id": mesh_id if mesh_id >= 0 else None,
-                    }
-                )
-                geom_ids.append(gid)
-
-            materials: dict[str, dict[str, Any]] = {}
-            for mid in sorted(used_mats):
-                tid = int(m.mat_texid[mid, rgb_role]) if m.mat_texid.ndim == 2 else int(m.mat_texid[mid])
-                if tid >= 0 and int(m.tex_type[tid]) == 0:
-                    used_textures.add(tid)
-                else:
-                    tid = -1
-                materials[str(mid)] = {
-                    "id": mid,
-                    "rgba": [round(float(x), 4) for x in m.mat_rgba[mid]],
-                    "specular": round(float(m.mat_specular[mid]), 3),
-                    "shininess": round(float(m.mat_shininess[mid]), 3),
-                    "reflectance": round(float(m.mat_reflectance[mid]), 3),
-                    "tex_id": tid if tid >= 0 else None,
-                    "tex_repeat": [round(float(x), 3) for x in m.mat_texrepeat[mid]],
-                }
-
-            mesh_blobs: dict[int, tuple[bytes, str, str]] = {}
-            meshes_meta: dict[str, dict[str, Any]] = {}
-            hasher = hashlib.sha256()
-            hasher.update(self._task_name.encode("utf-8"))
-            for mesh_id in sorted(used_meshes):
-                v_adr = int(m.mesh_vertadr[mesh_id])
-                v_num = int(m.mesh_vertnum[mesh_id])
-                f_adr = int(m.mesh_faceadr[mesh_id])
-                f_num = int(m.mesh_facenum[mesh_id])
-                verts = np.ascontiguousarray(m.mesh_vert[v_adr : v_adr + v_num], dtype="<f4")
-                faces_raw = m.mesh_face[f_adr : f_adr + f_num]
-                if v_num <= 65535:
-                    idx_bytes = 2
-                    indices = np.ascontiguousarray(faces_raw, dtype="<u2")
-                else:
-                    idx_bytes = 4
-                    indices = np.ascontiguousarray(faces_raw, dtype="<u4")
-                payload = struct.pack("<4sIII", b"TXSM", v_num, f_num, idx_bytes) + verts.tobytes() + indices.tobytes()
-                etag = hashlib.sha256(payload).hexdigest()[:16]
-                hasher.update(etag.encode("ascii"))
-                mesh_blobs[mesh_id] = (payload, "application/octet-stream", etag)
-                mname = mj.mj_id2name(m, mj.mjtObj.mjOBJ_MESH, mesh_id) or f"mesh_{mesh_id}"
-                meshes_meta[str(mesh_id)] = {
-                    "id": mesh_id,
-                    "name": mname,
-                    "vert_count": v_num,
-                    "face_count": f_num,
-                    "etag": etag,
-                }
-
-            tex_blobs: dict[int, tuple[bytes, str, str]] = {}
-            tex_meta: dict[str, dict[str, Any]] = {}
-            for tid in sorted(used_textures):
-                w = int(m.tex_width[tid])
-                h = int(m.tex_height[tid])
-                nch = int(m.tex_nchannel[tid])
-                adr = int(m.tex_adr[tid])
-                raw = np.asarray(m.tex_data[adr : adr + w * h * nch], dtype=np.uint8).reshape((h, w, nch))
-                raw = np.flipud(raw)
-                img = Image.fromarray(raw[:, :, :3] if nch >= 3 else raw[:, :, 0])
-                if img.mode != "RGB":
-                    img = img.convert("RGB")
-                if max(img.width, img.height) > 512:
-                    img.thumbnail((512, 512), Image.Resampling.LANCZOS)
-                buf = io.BytesIO()
-                img.save(buf, format="JPEG", quality=86)
-                data = buf.getvalue()
-                etag = hashlib.sha256(data).hexdigest()[:16]
-                hasher.update(etag.encode("ascii"))
-                tex_blobs[tid] = (data, "image/jpeg", etag)
-                tex_meta[str(tid)] = {"id": tid, "width": img.width, "height": img.height, "etag": etag}
-
             lookat = [0.08, 0.25, 0.88] if self._task_name == "PickPlaceCan" else [0.0, 0.0, 0.88]
-            hasher.update(json.dumps(geoms, sort_keys=True).encode("utf-8"))
-            scene_hash = hasher.hexdigest()[:16]
-            manifest = {
-                "schema": "sira.sim_scene.v1",
-                "scene_hash": scene_hash,
-                "default_camera": {
-                    "lookat": lookat,
-                    "azimuth": 135,
-                    "elevation": -24,
-                    "distance": 1.35,
-                },
-                "geoms": geoms,
-                "materials": materials,
-                "meshes": meshes_meta,
-                "textures": tex_meta,
-            }
-            cache = {
-                "model_id": id(m),
-                "manifest": manifest,
-                "geom_ids": geom_ids,
-                "mesh_blobs": mesh_blobs,
-                "tex_blobs": tex_blobs,
-                "scene_hash": scene_hash,
-            }
+            cache = build_mujoco_scene_cache(
+                self._mj, self._model, visible_group=lambda group: group == 1, hash_namespace=self._task_name,
+                default_camera={"lookat": lookat, "azimuth": 135, "elevation": -24, "distance": 1.35},
+            )
+            cache["model_id"] = id(self._model)
             self._sim_scene_cache = cache
             return cache
 
@@ -1254,241 +1111,28 @@ class MuJoCoRobosuiteHostDriver:
     # ------------------------------------------------------------------
 
     def register_mcp(self, server: Any, lock: threading.RLock) -> None:
-        from .mcp_protocol import MCPResourceSpec, MCPToolSpec
+        from .mcp_protocol import McpResourceSpec, McpToolSpec
 
-        server.register_tool(
-            MCPToolSpec(
-                name="get_state",
-                description=(
-                    "Read live Robosuite Panda EEF pose (`eef_pos`, `eef_quat`, `eef_yaw`, `gripper_width`), "
-                    "object poses (`objects`), `goal_pos`, articulated joint states (`handle_qpos`, `hinge_qpos`), "
-                    "and step budget (`steps_used`, `max_steps`)."
-                ),
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=True,
-                idempotent=True,
-                initial_observation=True,
-            ),
-            lambda _args: self.get_state(),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="move_to",
-                description=(
-                    "Closed-loop operational-space move to world `[x, y, z]` with optional wrist `yaw` (rad), "
-                    "`gripper` ('open'|'close'|null), `max_steps`, and position tolerance `tol` (m)."
-                ),
-                input_schema={
-                    "type": "object",
-                    "required": ["pos"],
-                    "properties": {
-                        "pos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
-                        "yaw": {"type": ["number", "null"], "default": None},
-                        "gripper": {"type": ["string", "null"], "default": None},
-                        "max_steps": {"type": "integer", "default": 60},
-                        "tol": {"type": "number", "default": 0.012},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.move_to(
-                args["pos"],
-                yaw=args.get("yaw"),
-                gripper=args.get("gripper"),
-                max_steps=int(args.get("max_steps", 60)),
-                tol=float(args.get("tol", 0.012)),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="move_delta",
-                description="Relative operational-space motion `[dx, dy, dz]` + optional `dyaw` over `steps` ticks.",
-                input_schema={
-                    "type": "object",
-                    "required": ["dpos"],
-                    "properties": {
-                        "dpos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
-                        "dyaw": {"type": "number", "default": 0.0},
-                        "gripper": {"type": ["string", "null"], "default": None},
-                        "steps": {"type": "integer", "default": 20},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.move_delta(
-                args["dpos"],
-                dyaw=float(args.get("dyaw", 0.0)),
-                gripper=args.get("gripper"),
-                steps=int(args.get("steps", 20)),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="set_gripper",
-                description="Actuate parallel-jaw gripper ('open' or 'close') for `steps` physics ticks.",
-                input_schema={
-                    "type": "object",
-                    "required": ["action"],
-                    "properties": {
-                        "action": {"type": "string", "enum": ["open", "close"]},
-                        "steps": {"type": "integer", "default": 15},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.set_gripper(str(args["action"]), steps=int(args.get("steps", 15))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="step_raw",
-                description="Apply raw 7-DoF OSC action `[dx, dy, dz, drx, dry, drz, grip]` for `steps` ticks.",
-                input_schema={
-                    "type": "object",
-                    "required": ["action_7d"],
-                    "properties": {
-                        "action_7d": {"type": "array", "items": {"type": "number"}, "minItems": 7, "maxItems": 7},
-                        "steps": {"type": "integer", "default": 1},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.step_raw(args["action_7d"], steps=int(args.get("steps", 1))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="reset_task",
-                description="Reset Robosuite task (`Lift`, `PickPlaceCan`, `NutAssemblySquare`, `Door`) with deterministic `seed`.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "task_id": {"type": "string", "default": "Lift"},
-                        "seed": {"type": "integer", "default": 11},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.reset_task(task_id=args.get("task_id"), seed=int(args.get("seed", 11))),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="verify_task",
-                description="Evaluate official Robosuite `env._check_success()` oracle and factual kinematic progress.",
-                input_schema={
-                    "type": "object",
-                    "properties": {"task_id": {"type": "string", "default": "Lift"}},
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.verify_task(task_id=args.get("task_id")),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="tare_contact",
-                description="Capture static baseline joint effort residual before contact-rich motion phases.",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda _args: self.tare_contact(),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="move_guarded_segments",
-                description=(
-                    "Execute 1..16 Cartesian micro-segments under axis-wise soft/hard proprioceptive contact guard "
-                    "(`guard_mode` in {'free_transit','gentle_touchdown','firm_seat','sliding_align'}), returning "
-                    "`contact_receipt` with `post_stop_state` in {'free_space','sustained_preload','unloaded_kissing','contact_lost','hard_guard_aborted'}."
-                ),
-                input_schema={
-                    "type": "object",
-                    "required": ["segments"],
-                    "properties": {
-                        "segments": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "object"}},
-                        "guard_mode": {"type": "string", "default": "gentle_touchdown"},
-                        "preload_hold_policy": {"type": ["string", "null"], "default": None},
-                        "tare_before_motion": {"type": "boolean", "default": False},
-                        "command_id": {"type": ["string", "null"], "default": None},
-                        "non_idempotent": {"type": "boolean", "default": False},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.move_guarded_segments(
-                args["segments"],
-                guard_mode=str(args.get("guard_mode", "gentle_touchdown")),
-                preload_hold_policy=args.get("preload_hold_policy"),
-                tare_before_motion=bool(args.get("tare_before_motion", False)),
-                command_id=args.get("command_id"),
-                non_idempotent=bool(args.get("non_idempotent", False)),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="probe_contact_state",
-                description="Run sub-mm micro-unloading pulse along `axis` ('x'|'y'|'z') to disambiguate sustained preload vs unloaded kissing vs contact lost.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "axis": {"type": "string", "enum": ["x", "y", "z"], "default": "z"},
-                        "direction_sign": {"type": "number", "default": -1.0},
-                        "probe_retract_m": {"type": "number", "default": 0.0010},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: self.probe_contact_state(
-                axis=str(args.get("axis", "z")),
-                direction_sign=float(args.get("direction_sign", -1.0)),
-                probe_retract_m=float(args.get("probe_retract_m", 0.0010)),
-            ),
-        )
-        server.register_tool(
-            MCPToolSpec(
-                name="query_command_status",
-                description="Reconcile execution status (`committed`, `partial_halt`, `not_dispatched`) of a host command.",
-                input_schema={
-                    "type": "object",
-                    "required": ["command_id"],
-                    "properties": {"command_id": {"type": "string"}},
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: self.query_command_status(str(args["command_id"])),
-        )
-
-        server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/state",
-                name="Live Robosuite Panda State",
-                description="Authoritative simulator state JSON (`evidence_source=simulator`).",
-                mime_type="application/json",
-            ),
-            lambda: ("application/json", json.dumps(self._build_mcp_scene_resource(), indent=2)),
-        )
+        t_defs: list[tuple[McpToolSpec, Any]] = [
+            (McpToolSpec("get_state", "Read live Robosuite Panda EEF pose (`eef_pos`, `eef_quat`, `eef_yaw`, `gripper_width`), object poses (`objects`), `goal_pos`, articulated joint states (`handle_qpos`, `hinge_qpos`), and step budget (`steps_used`, `max_steps`).", {"type": "object", "properties": {}, "additionalProperties": False}, read_only=True, idempotent=True, initial_observation=True), lambda _args: self.get_state()),
+            (McpToolSpec("move_to", "Closed-loop operational-space move to world `[x, y, z]` with optional wrist `yaw` (rad), `gripper` ('open'|'close'|null), `max_steps`, and position tolerance `tol` (m).", {"type": "object", "required": ["pos"], "properties": {"pos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "yaw": {"type": ["number", "null"], "default": None}, "gripper": {"type": ["string", "null"], "default": None}, "max_steps": {"type": "integer", "default": 60}, "tol": {"type": "number", "default": 0.012}}}, read_only=False, idempotent=True), lambda args: self.move_to(args["pos"], yaw=args.get("yaw"), gripper=args.get("gripper"), max_steps=int(args.get("max_steps", 60)), tol=float(args.get("tol", 0.012)))),
+            (McpToolSpec("move_delta", "Relative operational-space motion `[dx, dy, dz]` + optional `dyaw` over `steps` ticks.", {"type": "object", "required": ["dpos"], "properties": {"dpos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "dyaw": {"type": "number", "default": 0.0}, "gripper": {"type": ["string", "null"], "default": None}, "steps": {"type": "integer", "default": 20}}}, read_only=False, idempotent=True), lambda args: self.move_delta(args["dpos"], dyaw=float(args.get("dyaw", 0.0)), gripper=args.get("gripper"), steps=int(args.get("steps", 20)))),
+            (McpToolSpec("set_gripper", "Actuate parallel-jaw gripper ('open' or 'close') for `steps` physics ticks.", {"type": "object", "required": ["action"], "properties": {"action": {"type": "string", "enum": ["open", "close"]}, "steps": {"type": "integer", "default": 15}}}, read_only=False, idempotent=True), lambda args: self.set_gripper(str(args["action"]), steps=int(args.get("steps", 15)))),
+            (McpToolSpec("step_raw", "Apply raw 7-DoF OSC action `[dx, dy, dz, drx, dry, drz, grip]` for `steps` ticks.", {"type": "object", "required": ["action_7d"], "properties": {"action_7d": {"type": "array", "items": {"type": "number"}, "minItems": 7, "maxItems": 7}, "steps": {"type": "integer", "default": 1}}}, read_only=False, idempotent=True), lambda args: self.step_raw(args["action_7d"], steps=int(args.get("steps", 1)))),
+            (McpToolSpec("reset_task", "Reset Robosuite task (`Lift`, `PickPlaceCan`, `NutAssemblySquare`, `Door`) with deterministic `seed`.", {"type": "object", "properties": {"task_id": {"type": "string", "default": "Lift"}, "seed": {"type": "integer", "default": 11}}}, read_only=False, idempotent=True), lambda args: self.reset_task(task_id=args.get("task_id"), seed=int(args.get("seed", 11)))),
+            (McpToolSpec("verify_task", "Evaluate official Robosuite `env._check_success()` oracle and factual kinematic progress.", {"type": "object", "properties": {"task_id": {"type": "string", "default": "Lift"}}}, read_only=True, idempotent=True), lambda args: self.verify_task(task_id=args.get("task_id"))),
+            (McpToolSpec("tare_contact", "Capture static baseline joint effort residual before contact-rich motion phases.", {"type": "object", "properties": {}, "additionalProperties": False}, read_only=False, idempotent=True), lambda _args: self.tare_contact()),
+            (McpToolSpec("move_guarded_segments", "Execute 1..16 Cartesian micro-segments under axis-wise soft/hard proprioceptive contact guard (`guard_mode` in {'free_transit','gentle_touchdown','firm_seat','sliding_align'}), returning `contact_receipt` with `post_stop_state` in {'free_space','sustained_preload','unloaded_kissing','contact_lost','hard_guard_aborted'}.", {"type": "object", "required": ["segments"], "properties": {"segments": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "object"}}, "guard_mode": {"type": "string", "default": "gentle_touchdown"}, "preload_hold_policy": {"type": ["string", "null"], "default": None}, "tare_before_motion": {"type": "boolean", "default": False}, "command_id": {"type": ["string", "null"], "default": None}, "non_idempotent": {"type": "boolean", "default": False}}}, read_only=False, idempotent=True), lambda args: self.move_guarded_segments(args["segments"], guard_mode=str(args.get("guard_mode", "gentle_touchdown")), preload_hold_policy=args.get("preload_hold_policy"), tare_before_motion=bool(args.get("tare_before_motion", False)), command_id=args.get("command_id"), non_idempotent=bool(args.get("non_idempotent", False)))),
+            (McpToolSpec("probe_contact_state", "Run sub-mm micro-unloading pulse along `axis` ('x'|'y'|'z') to disambiguate sustained preload vs unloaded kissing vs contact lost.", {"type": "object", "properties": {"axis": {"type": "string", "enum": ["x", "y", "z"], "default": "z"}, "direction_sign": {"type": "number", "default": -1.0}, "probe_retract_m": {"type": "number", "default": 0.0010}}}, read_only=False, idempotent=True), lambda args: self.probe_contact_state(axis=str(args.get("axis", "z")), direction_sign=float(args.get("direction_sign", -1.0)), probe_retract_m=float(args.get("probe_retract_m", 0.0010)))),
+            (McpToolSpec("query_command_status", "Reconcile execution status (`committed`, `partial_halt`, `not_dispatched`) of a host command.", {"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}}, read_only=True, idempotent=True), lambda args: self.query_command_status(str(args["command_id"]))),
+        ]
+        for spec, fn in t_defs:
+            server.register_tool(spec, fn)
+        server.register_resource(McpResourceSpec("sira://scene/state", "Live Robosuite Panda State", "Authoritative simulator state JSON (`evidence_source=simulator`)."), lambda: ("application/json", json.dumps(self._build_mcp_scene_resource(), indent=2)))
         for cam in self.list_cameras():
             def _make_cam_reader(c: str):
-                def _read() -> tuple[str, str]:
+                def _read() -> tuple[str, bytes | str]:
                     fetched = self.fetch_camera_image(c)
-                    if fetched is None:
-                        return ("image/jpeg", "")
-                    return (fetched[1], base64.b64encode(fetched[0]).decode("ascii"))
+                    return ("text/plain", f"Camera {c} unavailable") if (fetched is None or not fetched[0]) else (str(fetched[1]), bytes(fetched[0]))
                 return _read
-
-            server.register_resource(
-                MCPResourceSpec(
-                    uri=f"trax://cameras/{cam}",
-                    name=f"Robosuite Camera ({cam})",
-                    description=f"Offscreen EGL camera `{cam}`.",
-                    mime_type="image/jpeg",
-                ),
-                _make_cam_reader(cam),
-            )
+            server.register_resource(McpResourceSpec(f"sira://cameras/{cam}", f"Robosuite Camera ({cam})", f"Offscreen EGL camera `{cam}`.", "image/jpeg"), _make_cam_reader(cam))

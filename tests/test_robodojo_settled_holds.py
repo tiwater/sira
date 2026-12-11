@@ -4,7 +4,7 @@ pytest.importorskip("numpy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.settled_holds import removable_holds
+from benchmarks.robodojo.settled_holds import removable_holds
 
 
 def test_only_settled_repeated_setpoints_are_removed():

@@ -9,7 +9,7 @@ np = pytest.importorskip("numpy")
 pytest.importorskip("PIL")
 from PIL import Image, PngImagePlugin
 
-from benchmarks.robodojo_trax import online_deploy
+from benchmarks.robodojo import online_deploy
 from sira.visual_planning import CAMERAS, CHANNELS, review_packet, validate_decision
 
 

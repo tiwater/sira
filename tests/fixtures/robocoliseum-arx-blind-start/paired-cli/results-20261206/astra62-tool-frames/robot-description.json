@@ -1,0 +1,46 @@
+{
+  "embodiment_id": "arx_sim/arx_gripper",
+  "display_name": "Genie Sim ARX-One",
+  "evidence_source": "simulator",
+  "execution_authority": "Genie Sim",
+  "perception_owner": "Genie Sim (pilot RGB)",
+  "urdf_uri": null,
+  "urdf_sha256": "d957e5705e116c147a184ffef0dd2753fe323d4a91535988cc63f1a2d4f75983",
+  "mesh_base_url": null,
+  "kinematics_notes": "end_pose.base_link reports flange poses in metres and xyzw. Tool transforms map center-local coordinates into the flange frame.",
+  "physics_approximations": [],
+  "extra": {
+    "tool_frames": {
+      "left_arm": {
+        "parent_link": "arm_l_end_link",
+        "child_link": "gripper_l_center",
+        "translation_m": [
+          0.15,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.49999999999999983,
+          0.4999999866025518,
+          0.49999999999999983,
+          0.5000000133974483
+        ]
+      },
+      "right_arm": {
+        "parent_link": "arm_r_end_link",
+        "child_link": "gripper_r_center",
+        "translation_m": [
+          0.15,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          -0.49999999999999983,
+          0.4999999866025518,
+          -0.49999999999999983,
+          0.5000000133974483
+        ]
+      }
+    }
+  }
+}

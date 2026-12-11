@@ -28,11 +28,11 @@ from sira.agent_engine import SiraAgentEngine
 from sira.config import SceneConfig
 from sira.contracts import digest
 from sira.hitl import DISPOSITION_SKILL_DEFECT, HITLSessionController
-from sira.mcp_protocol import MCPClient, build_driver_mcp_server
+from sira.mcp_protocol import McpClient, build_driver_mcp_server
 from sira.mujoco_so101_driver import MuJoCoSO101HostDriver
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = REPO_ROOT / "experiments" / "hitl-wrong-object-pick"
+OUT_DIR = REPO_ROOT / "benchmarks" / "receipts" / "hitl-wrong-object-pick"
 
 BASELINE_V1_POLICY = """def pick_and_place(mcp, obj, zone, table_z):
     ox, oy = obj["world_m"][0], obj["world_m"][1]
@@ -85,7 +85,7 @@ def main() -> int:
 
     lock = threading.RLock()
     mcp_srv = build_driver_mcp_server(driver, lock)
-    mcp_factory = lambda: (MCPClient(transport="local", local_server=mcp_srv), "local:mujoco_so101")  # noqa: E731
+    mcp_factory = lambda: (McpClient(transport="local", local_server=mcp_srv), "local:mujoco_so101")  # noqa: E731
 
     try:
         with tempfile.TemporaryDirectory(prefix="trax-hitl-exp-") as tmp:

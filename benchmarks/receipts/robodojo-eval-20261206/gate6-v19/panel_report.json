@@ -1,0 +1,265 @@
+{
+  "track": "RoboDojo-Agent (Separate, frozen task-agnostic)",
+  "agent_version": "sira-robodojo-separate-v1.9",
+  "provider": "codex_cli",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "environment": {
+    "label": "Colab NVIDIA L4 IsaacSim 5.1 + local SAM3 + EvidenceScene 4.2.1@f1d3c899 + unified SiraAgentEngine + codex_cli gpt-6.2-astra",
+    "sam3_enabled": true
+  },
+  "aggregate": {
+    "scope": "local_evaluation_not_official_leaderboard",
+    "total_episodes": 6,
+    "evaluated_official_task_variants": 6,
+    "official_non_open_total_variants": 46,
+    "episode_mean_score_100": 43.33,
+    "episode_std_score_100": 40.99,
+    "episode_mean_sr_pct": 33.33,
+    "episode_std_sr_pct": 47.14,
+    "populated_dimensions": {
+      "Generalization": {
+        "mean_score_100": 41.67,
+        "mean_sr_pct": 33.33
+      },
+      "Precision": {
+        "mean_score_100": 10.0,
+        "mean_sr_pct": 0.0
+      },
+      "Long-Horizon": {
+        "mean_score_100": 25.0,
+        "mean_sr_pct": 0.0
+      },
+      "Memory": {
+        "mean_score_100": 100.0,
+        "mean_sr_pct": 100.0
+      }
+    },
+    "sub_dimensions": {
+      "GeneralizationStd": {
+        "evaluated_tasks": 3,
+        "mean_score_100": 41.67,
+        "mean_sr_pct": 33.33
+      },
+      "Long-Horizon": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 25.0,
+        "mean_sr_pct": 0.0
+      },
+      "Memory": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 100.0,
+        "mean_sr_pct": 100.0
+      },
+      "Precision": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 10.0,
+        "mean_sr_pct": 0.0
+      }
+    },
+    "populated_avg_wo_open_score_100": 44.17,
+    "populated_avg_wo_open_sr_pct": 33.33,
+    "per_task": {
+      "build_tower": {
+        "dimension": "Precision",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 10.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          10.0
+        ]
+      },
+      "cover_blocks": {
+        "dimension": "Memory",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 100.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 100.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          100.0
+        ]
+      },
+      "pack_objects_into_box": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 25.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          25.0
+        ]
+      },
+      "push_T": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "put_bottles_into_dustbin": {
+        "dimension": "Long-Horizon",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 25.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          25.0
+        ]
+      },
+      "stack_bowls": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 100.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 100.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          100.0
+        ]
+      }
+    }
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "task_id": "push_T",
+      "seed": 0,
+      "episode_id": "f5b70f061f83436c9aa1006fd5bfabd7",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 584,
+      "stationary_ticks": 16,
+      "detail": "Native RoboDojo verdict: passed=False, score=0.00/100, active_ticks=584, stationary_ticks=16, status=native_completed",
+      "turns_executed": 8,
+      "total_tool_calls": 34,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 410.041,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/01_push_T_s0"
+    },
+    {
+      "index": 2,
+      "task_id": "build_tower",
+      "seed": 0,
+      "episode_id": "5358da85a07e41f3a43740b2e07e2c62",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 10.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 1023,
+      "stationary_ticks": 27,
+      "detail": "Native RoboDojo verdict: passed=False, score=10.00/100, active_ticks=1023, stationary_ticks=27, status=native_completed",
+      "turns_executed": 6,
+      "total_tool_calls": 38,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 539.737,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/02_build_tower_s0"
+    },
+    {
+      "index": 3,
+      "task_id": "stack_bowls",
+      "seed": 0,
+      "episode_id": "1ff76f0c3a914700adfb216c05e94ae6",
+      "native_passed": true,
+      "native_success": true,
+      "native_score_100": 100.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 414,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=True, score=100.00/100, active_ticks=414, stationary_ticks=0, status=native_completed",
+      "turns_executed": 3,
+      "total_tool_calls": 19,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 230.359,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/03_stack_bowls_s0"
+    },
+    {
+      "index": 4,
+      "task_id": "pack_objects_into_box",
+      "seed": 0,
+      "episode_id": "be61b2ee7f294056a2e81d862aba0ce4",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 25.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 1087,
+      "stationary_ticks": 213,
+      "detail": "Native RoboDojo verdict: passed=False, score=25.00/100, active_ticks=1087, stationary_ticks=213, status=native_completed",
+      "turns_executed": 8,
+      "total_tool_calls": 37,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 686.642,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/04_pack_objects_into_box_s0"
+    },
+    {
+      "index": 5,
+      "task_id": "cover_blocks",
+      "seed": 0,
+      "episode_id": "dc653aa96f8040d8a1e1525552966d6f",
+      "native_passed": true,
+      "native_success": true,
+      "native_score_100": 100.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 722,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=True, score=100.00/100, active_ticks=722, stationary_ticks=0, status=native_completed",
+      "turns_executed": 6,
+      "total_tool_calls": 20,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 399.148,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/05_cover_blocks_s0"
+    },
+    {
+      "index": 6,
+      "task_id": "put_bottles_into_dustbin",
+      "seed": 0,
+      "episode_id": "138e0697913f4ad6b2b36567da0772ce",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 25.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 667,
+      "stationary_ticks": 33,
+      "detail": "Native RoboDojo verdict: passed=False, score=25.00/100, active_ticks=667, stationary_ticks=33, status=native_completed",
+      "turns_executed": 8,
+      "total_tool_calls": 32,
+      "contact_aborts": 1,
+      "slip_aborts": 0,
+      "wall_seconds": 494.274,
+      "case_dir": "~/.cache/sira-runs/robodojo-eval-20261206/gate6-v19/06_put_bottles_into_dustbin_s0"
+    }
+  ]
+}

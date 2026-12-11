@@ -1,0 +1,369 @@
+{
+    "details": [
+        {
+            "task_type": "benchmark",
+            "task_uid": "1f0e2fb3-cb9f-4031-83ff-121e8a3323f8",
+            "task_name": "table_task_arxone",
+            "robot_type": "arx",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7f9477fba120",
+                        "score_group": "checker:0x7f9477fba120",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7f9477fbb950",
+                            "0x7f9477fb8f20"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7f9477fb8c80",
+                        "score_group": "checker:0x7f9477fb8c80",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7f9477fba750",
+                            "0x7f9477fcc230",
+                            "0x7f9477fbba70"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7f9477fba750",
+                        "score_group": "any:0x7f9477fb8c80:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7f9477fcc230",
+                        "score_group": "any:0x7f9477fb8c80:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7f9477fbba70",
+                        "score_group": "checker:0x7f9477fbba70",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {
+                            "POLICY_BUDGET": {
+                                "version": "policy-dispatch-budget",
+                                "step": 0,
+                                "step_out": 450,
+                                "baseline": 12,
+                                "count": 13,
+                                "points": 10,
+                                "over_budget": true,
+                                "penalty_fraction": 0.16666666666666663,
+                                "factor": 0.8333333333333334
+                            }
+                        },
+                        "class_name": "PolicyDispatchBudget",
+                        "id": "0x7f9477fbb950",
+                        "score_group": "checker:0x7f9477fbb950",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7f9477fb8c80"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7f9477fba3c0",
+                        "score_group": "checker:0x7f9477fba3c0",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7f9477fb9eb0",
+                            "0x7f9477fb93d0"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "Hang",
+                        "id": "0x7f9477fb9eb0",
+                        "score_group": "any:0x7f9477fba3c0:Hang",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7f9477fb93d0",
+                        "score_group": "checker:0x7f9477fb93d0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {
+                            "POLICY_BUDGET": {
+                                "version": "policy-dispatch-budget",
+                                "step": 1,
+                                "step_out": 750,
+                                "baseline": 20,
+                                "count": null,
+                                "points": 40
+                            }
+                        },
+                        "class_name": "PolicyDispatchBudget",
+                        "id": "0x7f9477fb8f20",
+                        "score_group": "checker:0x7f9477fb8f20",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7f9477fba3c0"
+                        ],
+                        "goal_finished": false
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "PickUpOnGripper",
+                    "Hang"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "PickUpOnGripper",
+                            "score": 0.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "Hang",
+                            "score": 0.0
+                        }
+                    ],
+                    "E2E": 0,
+                    "POLICY_BUDGET_STEPS": [
+                        {
+                            "step": 0,
+                            "name": "PickUpOnGripper",
+                            "score": 0.0,
+                            "step_out": 450,
+                            "points": 20.0,
+                            "earned_points": 0.0,
+                            "version": "policy-dispatch-budget",
+                            "baseline": 12,
+                            "count": 13,
+                            "over_budget": true,
+                            "penalty_fraction": 0.16666666666666663,
+                            "factor": 0.8333333333333334
+                        },
+                        {
+                            "step": 1,
+                            "name": "Hang",
+                            "score": 0.0,
+                            "step_out": 750,
+                            "points": 80.0,
+                            "earned_points": 0.0,
+                            "baseline": 20,
+                            "count": null,
+                            "over_budget": null,
+                            "factor": null,
+                            "penalty_fraction": null
+                        }
+                    ],
+                    "POLICY_BUDGET_WEIGHTED": 0.0,
+                    "POLICY_BUDGET_PROCESS": 0.0,
+                    "POLICY_BUDGET_COMPLETION_BONUS": 0.0,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": 0
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": {
+                    "version": "task-checker-weighted-process-100-completion-25",
+                    "task": "hang_cups_on_cup_tree_arxone",
+                    "instruction_mode": "full",
+                    "steps": [
+                        "PickUpOnGripper",
+                        "Hang"
+                    ],
+                    "weights": [
+                        20,
+                        80
+                    ],
+                    "rationale": "Checkpoint weights allocate 100 process points with a conditional 25-point completion bonus; divide by 125 for the normalized score.",
+                    "process_points": 100,
+                    "completion_bonus_points": 25,
+                    "completion_rule": "all_steps_and_native_e2e"
+                },
+                "policy_budget_scoring": {
+                    "version": "policy-dispatch-budget",
+                    "baseline_rounding": "floor_then_scale_floor_min_one",
+                    "reference_steps_per_dispatch": 30,
+                    "baseline_multiplier": "4/5",
+                    "penalty_rule": "twice_proportional_excess_capped_at_one",
+                    "completion_rule": "all_steps_and_native_e2e_and_every_stage_count_at_most_baseline",
+                    "stage_step_outs": [
+                        450,
+                        750
+                    ],
+                    "stage_points": [
+                        20.0,
+                        80.0
+                    ],
+                    "configured_stage_points": [
+                        10,
+                        40
+                    ],
+                    "weight_profile": {
+                        "version": "task-checker-weighted-process-100-completion-25",
+                        "task": "hang_cups_on_cup_tree_arxone",
+                        "instruction_mode": "full",
+                        "steps": [
+                            "PickUpOnGripper",
+                            "Hang"
+                        ],
+                        "weights": [
+                            20,
+                            80
+                        ],
+                        "rationale": "Checkpoint weights allocate 100 process points with a conditional 25-point completion bonus; divide by 125 for the normalized score.",
+                        "process_points": 100,
+                        "completion_bonus_points": 25,
+                        "completion_rule": "all_steps_and_native_e2e"
+                    }
+                }
+            },
+            "start_time": "2026-12-06 00:02:50.200412+08:00",
+            "end_time": "2026-12-06 00:06:59.386778+08:00",
+            "duration": 249.0295169353485,
+            "model_type": "corobot",
+            "task_instruction": "Pick up the cup by its handle and hook it onto the cup rack",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 0
+            },
+            "sub_task_name": "hang_cups_on_cup_tree_arxone",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 13
+        }
+    ],
+    "statistics": {
+        "scores": {
+            "Pick up the cup by its handle and hook it onto the cup rack": [
+                0.0,
+                0.0
+            ]
+        },
+        "average": 0.0,
+        "weighted_step_scores": [
+            {
+                "step": 0,
+                "name": "PickUpOnGripper",
+                "score": 0.0
+            },
+            {
+                "step": 1,
+                "name": "Hang",
+                "score": 0.0
+            }
+        ],
+        "average_e2e": 0.0,
+        "policy_dispatch_count": 13,
+        "average_policy_dispatch_count": 13.0,
+        "policy_dispatch_episodes": 1,
+        "episode_counts": {
+            "attempted": 1,
+            "completed": 0,
+            "failed": 1,
+            "invalid": 0
+        },
+        "run_complete": true,
+        "timecost": 249.0295169353485,
+        "task_counts": {
+            "Pick up the cup by its handle and hook it onto the cup rack": 1
+        },
+        "policy_budget_episodes": 1,
+        "policy_budget_weighted": 0.0,
+        "policy_budget_process": 0.0,
+        "policy_budget_completion_bonus": 0.0,
+        "policy_budget_completion_rate": 0.0,
+        "policy_budget_by_instruction": {
+            "Pick up the cup by its handle and hook it onto the cup rack": 0.0
+        },
+        "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+        "weighted_scoring": {
+            "version": "task-checker-weighted-process-100-completion-25",
+            "task": "hang_cups_on_cup_tree_arxone",
+            "instruction_mode": "full",
+            "steps": [
+                "PickUpOnGripper",
+                "Hang"
+            ],
+            "weights": [
+                20,
+                80
+            ],
+            "rationale": "Checkpoint weights allocate 100 process points with a conditional 25-point completion bonus; divide by 125 for the normalized score.",
+            "process_points": 100,
+            "completion_bonus_points": 25,
+            "completion_rule": "all_steps_and_native_e2e"
+        },
+        "policy_budget_scoring": {
+            "version": "policy-dispatch-budget",
+            "baseline_rounding": "floor_then_scale_floor_min_one",
+            "reference_steps_per_dispatch": 30,
+            "baseline_multiplier": "4/5",
+            "penalty_rule": "twice_proportional_excess_capped_at_one",
+            "completion_rule": "all_steps_and_native_e2e_and_every_stage_count_at_most_baseline",
+            "stage_step_outs": [
+                450,
+                750
+            ],
+            "stage_points": [
+                20.0,
+                80.0
+            ],
+            "configured_stage_points": [
+                10,
+                40
+            ],
+            "weight_profile": {
+                "version": "task-checker-weighted-process-100-completion-25",
+                "task": "hang_cups_on_cup_tree_arxone",
+                "instruction_mode": "full",
+                "steps": [
+                    "PickUpOnGripper",
+                    "Hang"
+                ],
+                "weights": [
+                    20,
+                    80
+                ],
+                "rationale": "Checkpoint weights allocate 100 process points with a conditional 25-point completion bonus; divide by 125 for the normalized score.",
+                "process_points": 100,
+                "completion_bonus_points": 25,
+                "completion_rule": "all_steps_and_native_e2e"
+            }
+        }
+    },
+    "checkpoint": {
+        "planned": 1,
+        "committed": 1,
+        "skipped": 0,
+        "remaining": 0,
+        "finished": true
+    }
+}

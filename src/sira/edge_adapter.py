@@ -24,12 +24,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import json
 import time
-from typing import Any, Mapping, Protocol
+from typing import Any, Mapping, Protocol, Sequence
 import urllib.error
 import urllib.request
 
 from .config import SceneConfig
-from .contracts import Receipt, digest
+from .contracts import record_fields, Receipt, digest
 from .journal import Journal
 from .spatial_contract import (
     ClockTimestamp,
@@ -107,16 +107,9 @@ class DiscoveredCapabilities:
     runtime_status: str
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "execution_authority": self.execution_authority,
-            "perception_owner": self.perception_owner,
-            "sdk_version": self.sdk_version,
-            "allowed_methods": list(self.allowed_methods),
-            "sdk_contract_sha256": self.sdk_contract_sha256,
-            "device_bundle_id": self.device_bundle_id,
-            "device_bundle_sha256": self.device_bundle_sha256,
-            "runtime_status": self.runtime_status,
-        }
+        return record_fields(self, __class__,
+            allowed_methods=list(self.allowed_methods),
+        )
 
 
 @dataclass(frozen=True)
@@ -125,6 +118,14 @@ class CapabilityCheckResult:
     discovered: DiscoveredCapabilities | None = None
     missing_methods: tuple[str, ...] = ()
     detail: str = ""
+
+    def compare_required(self, required_methods: Sequence[str]) -> dict[str, Any]:
+        if self.discovered is None:
+            return {"status": "disconnected", "missing_methods": list(required_methods), "detail": self.detail}
+        present = set(self.discovered.allowed_methods)
+        missing = [m for m in required_methods if m not in present]
+        return {"status": "missing_capabilities" if missing else "ready", "missing_methods": missing,
+                "allowed_methods": list(self.discovered.allowed_methods)}
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -235,13 +236,7 @@ class ReconciliationResult:
                    "Queried the matching host command")
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "status": self.status,
-            "command_id": self.command_id,
-            "host_runtime_status": self.host_runtime_status,
-            "non_idempotent_counts": dict(self.non_idempotent_counts),
-            "detail": self.detail,
-        }
+        return record_fields(self, __class__, non_idempotent_counts=dict(self.non_idempotent_counts))
 
 
 class EdgeHostAdapter:

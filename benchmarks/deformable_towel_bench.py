@@ -18,7 +18,7 @@ and **zero online LLM calls during deployment**:
 
 2. **Strict Three-Owner Separation (`AGENTS.md`):**
    - **Perception Owner:** Calibrated wide-FOV overhead RGB-D (`cam_top` + `EvidenceSceneRuntime`
-     v3.1 `SceneCursor` + `trax://cameras/cam_top` PNG resource). Zero `flexvert_xpos` ground-truth
+     v3.1 `SceneCursor` + `sira://cameras/cam_top` PNG resource). Zero `flexvert_xpos` ground-truth
      exposure to perception outputs or policies.
    - **TRAX Discovery & Continuous Repair (`SiraAgentEngine` + `ExecutableKnowledgeBase`):**
      Policies are **explored and compiled from scratch** via MCP (`run_probe` -> `run_policy`),
@@ -48,9 +48,9 @@ from sira.agent_engine import SiraAgentEngine
 from sira.attribution import classify_mcp_execution
 from sira.benchmark import percentile, wilson_ci_95
 from sira.contracts import digest
-from sira.mcp_protocol import MCPClient, MCPResourceSpec, MCPServer, MCPToolSpec
+from sira.mcp_protocol import McpClient, McpResourceSpec, McpServer, McpToolSpec
 from sira.model_profiles import ModelProfile
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.self_audit import evaluate_pareto_gate, summarize_physical_execution_events
 
 DEFORMABLE_TOWEL_BENCH_VERSION = "TRAX-DeformableTowel-ClosedLoop-v2.1"
@@ -447,7 +447,7 @@ class DeformableTowelSimHost:
         }
 
     def render_camera_png(self) -> tuple[str, bytes]:
-        """Render live `cam_top` RGB view as PNG bytes for `trax://cameras/cam_top`."""
+        """Render live `cam_top` RGB view as PNG bytes for `sira://cameras/cam_top`."""
         self._park_grippers()
         self._mj.mj_forward(self.model, self.data)
         self.renderer.disable_depth_rendering()
@@ -1212,13 +1212,13 @@ def build_deformable_towel_mcp_server(
     host: DeformableTowelSimHost,
     *,
     include_harness_tools: bool = True,
-) -> MCPServer:
+) -> McpServer:
     """Expose the 3-zone closed-loop deformable towel workcell over standard MCP JSON-RPC 2.0.
 
     When `include_harness_tools=False` (production / continuous endurance deployment),
     `reset_task` and `verify_task` are NOT registered on the server at all.
     """
-    srv = MCPServer(
+    srv = McpServer(
         name="trax-deformable-towel-closed-loop-cell",
         version="0.4.0",
         embodiment_meta={
@@ -1230,8 +1230,8 @@ def build_deformable_towel_mcp_server(
         },
     )
     srv.register_resource(
-        MCPResourceSpec(
-            uri="trax://cameras/cam_top",
+        McpResourceSpec(
+            uri="sira://cameras/cam_top",
             name="Camera: cam_top",
             description="Wide-FOV overhead calibrated RGB view covering input_bin, work_zone, and output_tray.",
             mime_type="image/png",
@@ -1239,8 +1239,8 @@ def build_deformable_towel_mcp_server(
         host.render_camera_png,
     )
     srv.register_resource(
-        MCPResourceSpec(
-            uri="trax://capabilities/contract",
+        McpResourceSpec(
+            uri="sira://capabilities/contract",
             name="Workcell Capability Contract",
             description="Authoritative 3-zone deformable towel workcell capability contract.",
             mime_type="application/json",
@@ -1249,7 +1249,7 @@ def build_deformable_towel_mcp_server(
     )
 
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="observe_workcell_rgbd",
             description=(
                 "Read calibrated overhead RGB-D metrics across `input_bin`, `work_zone`, and `output_tray`, "
@@ -1265,7 +1265,7 @@ def build_deformable_towel_mcp_server(
         lambda _args: host.observe_workcell_rgbd(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="extract_from_bin_to_work_zone",
             description=(
                 "Dual-pinch grasp towel inside `input_bin` at `grasp_a_xyz` and `grasp_b_xyz`, lift clear of "
@@ -1292,7 +1292,7 @@ def build_deformable_towel_mcp_server(
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="peel_flatten_flap",
             description=(
                 "Pinch ONLY the topmost cloth layer near `from_xyz` on `work_zone` and pull outward to `to_xy` "
@@ -1317,7 +1317,7 @@ def build_deformable_towel_mcp_server(
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="scoop_fold_arc",
             description=(
                 "Full-stack tabletop scoop at `src_a`/`src_b` on `work_zone` and cylindrical hinge arc fold "
@@ -1346,7 +1346,7 @@ def build_deformable_towel_mcp_server(
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="transfer_packet_to_output_tray",
             description=(
                 "Dual-jaw full-stack scoop of folded packet on `work_zone` at `grip_a_xyz`/`grip_b_xyz` and "
@@ -1373,7 +1373,7 @@ def build_deformable_towel_mcp_server(
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="recirculate_to_input_bin",
             description=(
                 "NON-IDEMPOTENT workcell return chute: physically lift and tumble a towel from `output_tray` "
@@ -1392,7 +1392,7 @@ def build_deformable_towel_mcp_server(
         lambda args: host.recirculate_to_input_bin(str(args["command_id"])),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="query_command_status",
             description="Query host command ledger to reconcile an `unknown` receipt from `recirculate_to_input_bin`.",
             input_schema={"type": "object", "properties": {"command_id": {"type": "string"}}, "required": ["command_id"]},
@@ -1404,7 +1404,7 @@ def build_deformable_towel_mcp_server(
 
     if include_harness_tools:
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="reset_task",
                 description="Harness-only episode initializer for offline exploration/training; NEVER call inside `run_policy`.",
                 input_schema={
@@ -1423,7 +1423,7 @@ def build_deformable_towel_mcp_server(
             ),
         )
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="verify_task",
                 description="Harness-only independent oracle checking quarter-fold accuracy on `output_tray`; NEVER call inside `run_policy`.",
                 input_schema={
@@ -1594,7 +1594,7 @@ def run_continuous_closed_loop_shift(
     owns_host = host is None
     sim = host if host is not None else DeformableTowelSimHost()
     prod_srv = build_deformable_towel_mcp_server(sim, include_harness_tools=False)
-    client = MCPClient(transport="local", local_server=prod_srv)
+    client = McpClient(transport="local", local_server=prod_srv)
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = list((tools_resp.get("result") or {}).get("tools") or [])
     tool_names = [str(t["name"]) for t in tools]
@@ -1631,7 +1631,7 @@ def run_continuous_closed_loop_shift(
                 pre_obs = sim.observe_workcell_rgbd()
                 pre_recirc = int(sim.recirculation_count)
                 compact_steps: list[dict[str, Any]] = []
-                proxy = GovernedMCPProxy(
+                proxy = GovernedMcpProxy(
                     client,
                     tools,
                     journal_path=j_path,
@@ -1756,7 +1756,7 @@ def evaluate_policy_on_regime_seeds(
     owns_host = host is None
     sim = host if host is not None else DeformableTowelSimHost()
     prod_srv = build_deformable_towel_mcp_server(sim, include_harness_tools=False)
-    client = MCPClient(transport="local", local_server=prod_srv)
+    client = McpClient(transport="local", local_server=prod_srv)
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = list((tools_resp.get("result") or {}).get("tools") or [])
     tool_names = [str(t["name"]) for t in tools]
@@ -1793,7 +1793,7 @@ def evaluate_policy_on_regime_seeds(
                 rst = sim.reset_task(seed=int(s))
                 pre_obs = sim.observe_workcell_rgbd()
                 compact_steps: list[dict[str, Any]] = []
-                proxy = GovernedMCPProxy(
+                proxy = GovernedMcpProxy(
                     client,
                     tools,
                     journal_path=j_path,
@@ -1923,7 +1923,7 @@ def run_trax_towel_discovery_and_evolution(
     ws.mkdir(parents=True, exist_ok=True)
     host = DeformableTowelSimHost()
     train_srv = build_deformable_towel_mcp_server(host, include_harness_tools=True)
-    mcp_factory = lambda: (MCPClient(transport="local", local_server=train_srv), "local:deformable_towel_cell")  # noqa: E731
+    mcp_factory = lambda: (McpClient(transport="local", local_server=train_srv), "local:deformable_towel_cell")  # noqa: E731
 
     engine = SiraAgentEngine(ws, mcp_factory, llm_fn=llm_fn)
     if model_profile is not None:
@@ -1989,7 +1989,7 @@ def run_trax_towel_discovery_and_evolution(
 
         # Phase 3: Failure-Driven Continuous Evolution Loop
         _, _, _, prod_tools, _ = engine._discover_mcp_sync(
-            (MCPClient(transport="local", local_server=build_deformable_towel_mcp_server(host, include_harness_tools=False)), "local:prod")
+            (McpClient(transport="local", local_server=build_deformable_towel_mcp_server(host, include_harness_tools=False)), "local:prod")
         )
         prod_tool_names = [str(t["name"]) for t in prod_tools]
 
@@ -2183,9 +2183,9 @@ def run_trax_towel_discovery_and_evolution(
         host.reset_task(seed=0)
         host.camera_occluded = True
         prod_srv = build_deformable_towel_mcp_server(host, include_harness_tools=False)
-        occ_client = MCPClient(transport="local", local_server=prod_srv)
+        occ_client = McpClient(transport="local", local_server=prod_srv)
         with tempfile.TemporaryDirectory(prefix="trax-occ-") as occ_tmp:
-            occ_proxy = GovernedMCPProxy(occ_client, prod_tools, journal_path=Path(occ_tmp) / "occ.sqlite", run_tag="occ")
+            occ_proxy = GovernedMcpProxy(occ_client, prod_tools, journal_path=Path(occ_tmp) / "occ.sqlite", run_tag="occ")
             occ_ret, occ_err = execute_sandboxed_python(
                 accepted_source,
                 occ_proxy,

@@ -804,7 +804,7 @@ class FixtureHostDriver:
 
     def register_mcp(self, server: Any, lock: Any) -> None:
         import json as _json
-        from .mcp_protocol import MCPResourceSpec, MCPToolSpec
+        from .mcp_protocol import McpResourceSpec, McpToolSpec
 
         def _exec_single(sdk_expr: str, command_id: str) -> dict[str, Any]:
             src = f"def run_policy(sdk, params):\n    res = {sdk_expr}\n    return {{'status': 'completed', 'result': res}}\n"
@@ -813,171 +813,51 @@ class FixtureHostDriver:
                 return self.run_policy_scenario(src, command_id=command_id, scenario=sc, journal=None)
 
         server.register_tool(
-            MCPToolSpec(
-                name="observe_scene",
-                description="Read authoritative fixture scene observation snapshot.",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=True,
-                idempotent=True,
-            ),
+            McpToolSpec(name="observe_scene", description="Read authoritative fixture scene observation snapshot.", input_schema={"type": "object", "properties": {}, "additionalProperties": False}, read_only=True, idempotent=True),
             lambda args: self.observe_scene().raw_snapshot or self.observe_scene().to_dict(),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="discover_capabilities",
-                description="Query host execution authority, perception owner, allowed SDK methods, and contract digest.",
-                input_schema={"type": "object", "properties": {}, "additionalProperties": False},
-                read_only=True,
-                idempotent=True,
-            ),
+            McpToolSpec(name="discover_capabilities", description="Query host execution authority, perception owner, allowed SDK methods, and contract digest.", input_schema={"type": "object", "properties": {}, "additionalProperties": False}, read_only=True, idempotent=True),
             lambda args: self.discover_capabilities(allow_busy=True).to_dict(),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="reset_scenario",
-                description="Reset fixture environment to a named scenario preset.",
-                input_schema={
-                    "type": "object",
-                    "properties": {"preset": {"type": "string", "default": "default", "enum": ["default", "sim_pose_offset", "sim_dual_cup"]}},
-                },
-                read_only=False,
-                idempotent=True,
-            ),
+            McpToolSpec(name="reset_scenario", description="Reset fixture environment to a named scenario preset.", input_schema={"type": "object", "properties": {"preset": {"type": "string", "default": "default", "enum": ["default", "sim_pose_offset", "sim_dual_cup"]}}}, read_only=False, idempotent=True),
             lambda args: self.reset_scenario({"preset": str(args.get("preset") or "default")}),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="get_order",
-                description="Fetch active fixture order details.",
-                input_schema={"type": "object", "properties": {"order_id": {"type": "string", "default": "A042"}}},
-                read_only=True,
-                idempotent=True,
-            ),
+            McpToolSpec(name="get_order", description="Fetch active fixture order details.", input_schema={"type": "object", "properties": {"order_id": {"type": "string", "default": "A042"}}}, read_only=True, idempotent=True),
             lambda args: _exec_single(f"sdk.get_order({_json.dumps(str(args.get('order_id') or 'A042'))})", f"mcp-order-{time.time_ns()}"),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="move_to_target",
-                description="Move fixture end-effector to Cartesian target [x, y, z] in meters.",
-                input_schema={
-                    "type": "object",
-                    "required": ["target_world"],
-                    "properties": {
-                        "target_world": {"type": "array", "items": {"type": "number"}, "default": [0.35, 0.0, 1.15]},
-                        "command_id": {"type": "string", "default": "mcp-move-1"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: _exec_single(
-                f"sdk.move_to_target({_json.dumps(list(args.get('target_world') or [0.35, 0.0, 1.15]))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-move-1'))})",
-                str(args.get("command_id") or f"mcp-move-{time.time_ns()}"),
-            ),
+            McpToolSpec(name="move_to_target", description="Move fixture end-effector to Cartesian target [x, y, z] in meters.", input_schema={"type": "object", "required": ["target_world"], "properties": {"target_world": {"type": "array", "items": {"type": "number"}, "default": [0.35, 0.0, 1.15]}, "command_id": {"type": "string", "default": "mcp-move-1"}}}, read_only=False, idempotent=True),
+            lambda args: _exec_single(f"sdk.move_to_target({_json.dumps(list(args.get('target_world') or [0.35, 0.0, 1.15]))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-move-1'))})", str(args.get("command_id") or f"mcp-move-{time.time_ns()}")),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="place_cup_under_machine",
-                description="Place fixture target cup under the pouring spout.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "cup_id": {"type": "string", "default": "obj-cup-a"},
-                        "command_id": {"type": "string", "default": "mcp-place-1"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: _exec_single(
-                f"sdk.place_cup_under_machine({_json.dumps(str(args.get('cup_id') or 'obj-cup-a'))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-place-1'))})",
-                str(args.get("command_id") or f"mcp-place-{time.time_ns()}"),
-            ),
+            McpToolSpec(name="place_cup_under_machine", description="Place fixture target cup under the pouring spout.", input_schema={"type": "object", "properties": {"cup_id": {"type": "string", "default": "obj-cup-a"}, "command_id": {"type": "string", "default": "mcp-place-1"}}}, read_only=False, idempotent=True),
+            lambda args: _exec_single(f"sdk.place_cup_under_machine({_json.dumps(str(args.get('cup_id') or 'obj-cup-a'))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-place-1'))})", str(args.get("command_id") or f"mcp-place-{time.time_ns()}")),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="recenter_cup_under_spout",
-                description="Recenter fixture cup under spout after slip.",
-                input_schema={
-                    "type": "object",
-                    "properties": {
-                        "cup_id": {"type": "string", "default": "obj-cup-a"},
-                        "command_id": {"type": "string", "default": "mcp-recenter-1"},
-                    },
-                },
-                read_only=False,
-                idempotent=True,
-            ),
-            lambda args: _exec_single(
-                f"sdk.recenter_cup_under_spout({_json.dumps(str(args.get('cup_id') or 'obj-cup-a'))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-recenter-1'))})",
-                str(args.get("command_id") or f"mcp-recenter-{time.time_ns()}"),
-            ),
+            McpToolSpec(name="recenter_cup_under_spout", description="Recenter fixture cup under spout after slip.", input_schema={"type": "object", "properties": {"cup_id": {"type": "string", "default": "obj-cup-a"}, "command_id": {"type": "string", "default": "mcp-recenter-1"}}}, read_only=False, idempotent=True),
+            lambda args: _exec_single(f"sdk.recenter_cup_under_spout({_json.dumps(str(args.get('cup_id') or 'obj-cup-a'))}, command_id={_json.dumps(str(args.get('command_id') or 'mcp-recenter-1'))})", str(args.get("command_id") or f"mcp-recenter-{time.time_ns()}")),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="start_coffee_machine",
-                description="NON-IDEMPOTENT: Trigger fixture brew actuation (requires SQLite Journal + reconciliation on unknown receipt).",
-                input_schema={
-                    "type": "object",
-                    "properties": {"command_id": {"type": "string", "default": "mcp-brew-1"}},
-                },
-                read_only=False,
-                idempotent=False,
-                destructive=True,
-                requires_reconciliation=True,
-            ),
-            lambda args: _exec_single(
-                f"sdk.start_coffee_machine(command_id={_json.dumps(str(args.get('command_id') or 'mcp-brew-1'))})",
-                str(args.get("command_id") or f"mcp-brew-{time.time_ns()}"),
-            ),
+            McpToolSpec(name="start_coffee_machine", description="NON-IDEMPOTENT: Trigger fixture brew actuation (requires SQLite Journal + reconciliation on unknown receipt).", input_schema={"type": "object", "properties": {"command_id": {"type": "string", "default": "mcp-brew-1"}}}, read_only=False, idempotent=False, destructive=True, requires_reconciliation=True),
+            lambda args: _exec_single(f"sdk.start_coffee_machine(command_id={_json.dumps(str(args.get('command_id') or 'mcp-brew-1'))})", str(args.get("command_id") or f"mcp-brew-{time.time_ns()}")),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="query_command_status",
-                description="Query host ledger for a prior non-idempotent command_id.",
-                input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
-                read_only=True,
-                idempotent=True,
-            ),
+            McpToolSpec(name="query_command_status", description="Query host ledger for a prior non-idempotent command_id.", input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}}, read_only=True, idempotent=True),
             lambda args: self.reconcile_command(str(args.get("command_id") or "")).to_dict(),
         )
         server.register_tool(
-            MCPToolSpec(
-                name="request_operator_confirmation",
-                description="Pause and request operator target confirmation when candidate objects are ambiguous.",
-                input_schema={
-                    "type": "object",
-                    "required": ["reason", "candidates"],
-                    "properties": {
-                        "reason": {"type": "string", "default": "ambiguous_objects"},
-                        "candidates": {"type": "array", "items": {"type": "string"}},
-                    },
-                },
-                read_only=True,
-                idempotent=True,
-            ),
-            lambda args: {
-                "receipt": "paused_for_operator",
-                "reason": str(args.get("reason") or "ambiguous_objects"),
-                "candidates": list(args.get("candidates") or []),
-            },
+            McpToolSpec(name="request_operator_confirmation", description="Pause and request operator target confirmation when candidate objects are ambiguous.", input_schema={"type": "object", "required": ["reason", "candidates"], "properties": {"reason": {"type": "string", "default": "ambiguous_objects"}, "candidates": {"type": "array", "items": {"type": "string"}}}}, read_only=True, idempotent=True),
+            lambda args: {"receipt": "paused_for_operator", "reason": str(args.get("reason") or "ambiguous_objects"), "candidates": list(args.get("candidates") or [])},
         )
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://scene/state",
-                name="Live Fixture Scene Snapshot",
-                description="Current fixture-owned scene observation JSON.",
-                mime_type="application/json",
-            ),
+            McpResourceSpec(uri="sira://scene/state", name="Live Fixture Scene Snapshot", description="Current fixture-owned scene observation JSON.", mime_type="application/json"),
             lambda: ("application/json", _json.dumps(self.observe_scene().raw_snapshot or self.observe_scene().to_dict(), indent=2)),
         )
         server.register_resource(
-            MCPResourceSpec(
-                uri="trax://capabilities/contract",
-                name="Host Capability Contract",
-                description="Authoritative capability discovery receipt and SHA-256 contract digest.",
-                mime_type="application/json",
-            ),
+            McpResourceSpec(uri="sira://capabilities/contract", name="Host Capability Contract", description="Authoritative capability discovery receipt and SHA-256 contract digest.", mime_type="application/json"),
             lambda: ("application/json", _json.dumps(self.discover_capabilities(allow_busy=True).to_dict(), indent=2)),
         )
 
@@ -1391,6 +1271,11 @@ def _create_mujoco_cafe_driver(config: SceneConfig) -> SceneHostDriver:
     return MuJoCoCafeHostDriver(config)
 
 
+def _create_mujoco_realman_cafe_driver(config: SceneConfig) -> SceneHostDriver:
+    from .mujoco_realman_cafe_driver import MuJoCoRealManCafeHostDriver
+    return MuJoCoRealManCafeHostDriver(config)
+
+
 def _create_mujoco_so101_driver(config: SceneConfig) -> SceneHostDriver:
     from .mujoco_so101_driver import MuJoCoSO101HostDriver
     return MuJoCoSO101HostDriver(config)
@@ -1409,15 +1294,15 @@ def _create_mujoco_towel_driver(config: SceneConfig) -> SceneHostDriver:
 
 
 def _create_remote_mcp_driver(config: SceneConfig) -> SceneHostDriver:
-    from .remote_mcp_driver import RemoteMCPHostDriver
+    from .remote_mcp_driver import RemoteMcpHostDriver
 
-    return RemoteMCPHostDriver(config)
+    return RemoteMcpHostDriver(config)
 
 
 def _create_zenoh_mcp_driver(config: SceneConfig) -> SceneHostDriver:
-    from .zenoh_mcp_driver import ZenohMCPHostDriver
+    from .zenoh_mcp_driver import ZenohMcpHostDriver
 
-    return ZenohMCPHostDriver(config)
+    return ZenohMcpHostDriver(config)
 
 
 _DRIVER_REGISTRY: dict[str, DriverFactory] = {
@@ -1428,6 +1313,7 @@ _DRIVER_REGISTRY: dict[str, DriverFactory] = {
     "zenoh_mcp": _create_zenoh_mcp_driver,
     "recorded": _create_recorded_driver,
     "mujoco_cafe": _create_mujoco_cafe_driver,
+    "mujoco_realman_cafe": _create_mujoco_realman_cafe_driver,
     "mujoco_so101": _create_mujoco_so101_driver,
     "mujoco_robosuite": _create_mujoco_robosuite_driver,
     "mujoco_towel": _create_mujoco_towel_driver,
@@ -1440,12 +1326,6 @@ def register_host_driver(name: str, factory: DriverFactory) -> None:
 
     register_backend_plugin(name, factory)
     _DRIVER_REGISTRY[name.strip()] = factory
-
-
-def _discover_entrypoint_drivers() -> dict[str, DriverFactory]:
-    from .plugin import discover_entrypoint_backends
-
-    return discover_entrypoint_backends()
 
 
 def list_host_drivers() -> tuple[str, ...]:

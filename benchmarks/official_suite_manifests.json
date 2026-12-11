@@ -1,0 +1,36 @@
+{
+  "schema": "sira.official_suite_manifests.v1",
+  "as_of": "2026-12-08",
+  "axes": {
+    "ladder_se_full": {
+      "suite": "LADDER",
+      "track": "SimplerEnv-Long Full",
+      "required_episodes": 1296
+    },
+    "ladder_se_lite": {
+      "suite": "LADDER",
+      "track": "SimplerEnv-Long Lite",
+      "required_episodes": 48
+    },
+    "ladder_ra_full": {
+      "suite": "LADDER",
+      "track": "RobotArena-Long Full",
+      "required_episodes": 376
+    },
+    "ladder_rl_full": {
+      "suite": "LADDER",
+      "track": "RoboLab-Long Lite",
+      "required_episodes": 32
+    },
+    "robocoliseum_finemanip": {
+      "suite": "RoboColiseum",
+      "track": "FineManip",
+      "required_episodes": 8
+    },
+    "robocoliseum_other": {
+      "suite": "RoboColiseum",
+      "track": "CrSemb/WBC/Dex",
+      "required_episodes": 42
+    }
+  }
+}

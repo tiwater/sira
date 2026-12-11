@@ -8,7 +8,7 @@ Governance & Provenance Invariants:
 1. Strict Three-Owner Separation:
    - Scene geometry and object poses come strictly from the remote gateway's independent
      perception stream (`/scene` and `/v1/snapshot`); this driver never infers or fabricates state.
-   - Policy execution runs locally inside SIRA's restricted AST sandbox + `GovernedMCPProxy` +
+   - Policy execution runs locally inside SIRA's restricted AST sandbox + `GovernedMcpProxy` +
      SQLite WAL `Journal` (`0` online LLM calls).
    - Hardware kinematics, safety interlocks, and cooperative `command_id` ledgers remain on the
      edge robot node behind `/mcp`.
@@ -41,7 +41,7 @@ from .edge_adapter import (
 from .journal import Journal
 
 
-class RemoteMCPHostDriver:
+class RemoteMcpHostDriver:
     """Generic pure-stdlib `SceneHostDriver` backed by a remote MCP + camera/Twin gateway."""
 
     driver_name = "remote_mcp"
@@ -155,20 +155,7 @@ class RemoteMCPHostDriver:
         )
 
     def check_missing_capabilities(self, required_methods: Sequence[str]) -> dict[str, Any]:
-        cap = self.discover_capabilities(allow_busy=True)
-        if cap.discovered is None:
-            return {
-                "status": "disconnected",
-                "missing_methods": list(required_methods),
-                "detail": cap.detail,
-            }
-        present = set(cap.discovered.allowed_methods)
-        missing = [m for m in required_methods if m not in present]
-        return {
-            "status": "ready" if not missing else "missing_capabilities",
-            "missing_methods": missing,
-            "allowed_methods": list(cap.discovered.allowed_methods),
-        }
+        return self.discover_capabilities(allow_busy=True).compare_required(required_methods)
 
     def observe_scene(self) -> SceneObservationResult:
         if not self._base_url:
@@ -295,8 +282,8 @@ class RemoteMCPHostDriver:
         scenario: Mapping[str, Any],
         journal: Journal | None = None,
     ) -> dict[str, Any]:
-        from .mcp_protocol import MCPClient
-        from .sandbox import GovernedMCPProxy, check_sandbox_ast_compliance, execute_sandboxed_python
+        from .mcp_protocol import McpClient
+        from .sandbox import GovernedMcpProxy, check_sandbox_ast_compliance, execute_sandboxed_python
 
         t0 = time.monotonic()
         ast_chk = check_sandbox_ast_compliance(policy_source)
@@ -320,7 +307,7 @@ class RemoteMCPHostDriver:
                 "detail": "remote_mcp_unconfigured",
             }
 
-        client = MCPClient(transport="http", url=self.mcp_url, timeout_s=self._timeout_s)
+        client = McpClient(transport="http", url=self.mcp_url, timeout_s=self._timeout_s)
         _, list_resp, _ = client.rpc("tools/list", {})
         tools = list(((list_resp.get("result") or {}).get("tools")) or [])
 
@@ -332,7 +319,7 @@ class RemoteMCPHostDriver:
             j_path = Path(tmp_dir.name) / "mcp_journal.sqlite"
 
         try:
-            proxy = GovernedMCPProxy(
+            proxy = GovernedMcpProxy(
                 client,
                 tools,
                 journal_path=j_path,
@@ -367,12 +354,12 @@ class RemoteMCPHostDriver:
                 tmp_dir.cleanup()
 
     def reconcile_command(self, command_id: str, *, journal: Journal | None = None) -> ReconciliationResult:
-        from .mcp_protocol import MCPClient
+        from .mcp_protocol import McpClient
         from .sandbox import extract_mcp_payload
 
         if not self.mcp_url:
             return ReconciliationResult("disconnected", command_id, detail="remote_mcp_unconfigured")
-        client = MCPClient(transport="http", url=self.mcp_url, timeout_s=self._timeout_s)
+        client = McpClient(transport="http", url=self.mcp_url, timeout_s=self._timeout_s)
         try:
             _, resp, _ = client.rpc(
                 "tools/call",

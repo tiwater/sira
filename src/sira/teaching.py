@@ -7,6 +7,7 @@ emits explicit ClarificationRequest objects and waits rather than fabricating de
 """
 from __future__ import annotations
 
+from .contracts import record_fields
 from dataclasses import asdict, dataclass, field
 from typing import Any, Mapping, Sequence
 
@@ -74,15 +75,7 @@ class TaskStep:
             raise ValueError("TaskStep requires non-empty step_id, description, and action_binding")
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "step_id": self.step_id,
-            "description": self.description,
-            "action_binding": self.action_binding,
-            "preconditions": list(self.preconditions),
-            "completion_evidence": list(self.completion_evidence),
-            "failure_handling": self.failure_handling,
-            "non_idempotent": self.non_idempotent,
-        }
+        return record_fields(self, __class__, preconditions=list(self.preconditions), completion_evidence=list(self.completion_evidence))
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> TaskStep:

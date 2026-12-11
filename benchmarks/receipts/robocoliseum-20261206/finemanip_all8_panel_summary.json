@@ -1,0 +1,197 @@
+{
+  "agent_version": "sira.robocoliseum_agent.v5.4",
+  "evidence_source": "simulator",
+  "official_submission": false,
+  "n_tasks": 8,
+  "invalid_total": 0,
+  "mean_pbw": 0.37,
+  "std_pbw": 0.3746,
+  "e2e_rate": 0.25,
+  "auriga_official_finemanip_mean": 0.6067,
+  "tasks": [
+    {
+      "task": "g2crsb90d_finemanip_insert_building_block",
+      "instance": 4,
+      "pbw": 1.0,
+      "e2e": 1.0,
+      "invalid": 0,
+      "dispatches": 16,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "InBBox",
+          1.0
+        ]
+      ],
+      "auriga_official_pbw": 0.832
+    },
+    {
+      "task": "g2crsb90d_finemanip_insert_coin_into_money_box",
+      "instance": 1,
+      "pbw": 0.32,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 17,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "Inside",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.6573
+    },
+    {
+      "task": "g2crsb90d_finemanip_insert_straw_into_milk_tea_cup",
+      "instance": 0,
+      "pbw": 1.0,
+      "e2e": 1.0,
+      "invalid": 0,
+      "dispatches": 12,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "MixedRules",
+          1.0
+        ]
+      ],
+      "auriga_official_pbw": 0.728
+    },
+    {
+      "task": "g2crsb90d_finemanip_install_bearing_shaft_seat5mm",
+      "instance": 3,
+      "pbw": 0.16,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 12,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "ShaftInserted",
+          0.0
+        ],
+        [
+          "PlaceOnRivet",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.406
+    },
+    {
+      "task": "g2crsb90d_finemanip_insert_ethernet_cable",
+      "instance": 0,
+      "pbw": 0.16,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 15,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "PlugInserted",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.276
+    },
+    {
+      "task": "g2crsb90d_finemanip_phone_packaging",
+      "instance": 0,
+      "pbw": 0.24,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 17,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "MixedRules",
+          1.0
+        ],
+        [
+          "PickUpOnGripper",
+          0.0
+        ],
+        [
+          "MixedRules",
+          0.0
+        ],
+        [
+          "PickUpOnGripper",
+          0.0
+        ],
+        [
+          "MixedRules",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.452
+    },
+    {
+      "task": "g2crsb90d_finemanip_plug_charging_cable_into_phone",
+      "instance": 0,
+      "pbw": 0.0,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 15,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          0.0
+        ],
+        [
+          "PickUpOnGripper",
+          0.0
+        ],
+        [
+          "PlugInserted",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.528
+    },
+    {
+      "task": "g2crsb90d_finemanip_put_the_cap_on_the_pen_new",
+      "instance": 0,
+      "pbw": 0.08,
+      "e2e": 0.0,
+      "invalid": 0,
+      "dispatches": 17,
+      "steps": [
+        [
+          "PickUpOnGripper",
+          1.0
+        ],
+        [
+          "PickUpOnGripper",
+          0.0
+        ],
+        [
+          "PlugInserted",
+          0.0
+        ],
+        [
+          "Ontop",
+          0.0
+        ]
+      ],
+      "auriga_official_pbw": 0.974
+    }
+  ]
+}

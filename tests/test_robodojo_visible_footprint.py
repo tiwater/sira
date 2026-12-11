@@ -3,7 +3,7 @@ pytest.importorskip("cv2")
 pytest.importorskip("numpy")
 
 import pytest
-from benchmarks.robodojo_trax.visible_footprint import best_placement
+from benchmarks.robodojo.visible_footprint import best_placement
 
 
 def test_visible_opening_requires_feasible_angle_and_full_containment():

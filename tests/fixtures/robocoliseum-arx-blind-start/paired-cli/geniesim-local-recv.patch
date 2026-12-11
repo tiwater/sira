@@ -1,0 +1,22 @@
+diff --git a/source/geniesim_benchmark/src/geniesim_benchmark/utils/comm/retry.py b/source/geniesim_benchmark/src/geniesim_benchmark/utils/comm/retry.py
+index 0b1562a..41d9a78 100644
+--- a/source/geniesim_benchmark/src/geniesim_benchmark/utils/comm/retry.py
++++ b/source/geniesim_benchmark/src/geniesim_benchmark/utils/comm/retry.py
+@@ -116,7 +116,7 @@ def get_backoff_cap(default: float = _MAX_DELAY_SEC) -> float:
+     return _env_float("GENIESIM_INFER_BACKOFF_CAP_SEC", default)
+ 
+ 
+-def get_recv_timeout(default: float = _RECV_TIMEOUT_SEC) -> float:
++def get_recv_timeout(default: float = _RECV_TIMEOUT_SEC) -> Optional[float]:
+     """Deadline for a single inference response, in seconds.
+ 
+     Without a deadline a lost request or a lost reply hangs the simulator
+@@ -130,6 +130,8 @@ def get_recv_timeout(default: float = _RECV_TIMEOUT_SEC) -> float:
+     That also makes it the floor on recovery latency, so it is a backstop,
+     not a fast path.
+     """
++    if os.environ.get("GENIESIM_INFER_RECV_TIMEOUT_SEC") == "none":
++        return None  # Local adapter owns the model-output inactivity deadline.
+     return _env_float("GENIESIM_INFER_RECV_TIMEOUT_SEC", default)
+ 
+ 

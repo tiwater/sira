@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.crop_identity import supported_crops
+from benchmarks.robodojo.crop_identity import supported_crops
 
 
 def test_crop_identity_requires_source_support_and_keeps_ambiguity():
@@ -24,7 +24,7 @@ def test_crop_identity_requires_source_support_and_keeps_ambiguity():
 
 
 def test_repeated_views_must_agree_on_shape_contact_and_direction():
-    from benchmarks.robodojo_trax.tiled_pickup import same_contact
+    from benchmarks.robodojo.tiled_pickup import same_contact
 
     def hit(box, xy, yaw):
         return dict(box=box, fit=dict(pixel=xy, world_yaw_rad=yaw))

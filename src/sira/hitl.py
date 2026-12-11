@@ -23,7 +23,6 @@ import ast
 from collections import deque
 import copy
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
@@ -34,15 +33,15 @@ from typing import Any, Callable, Mapping, Sequence
 from uuid import uuid4
 
 from .attribution import classify_mcp_execution
-from .contracts import digest
+from .contracts import record_fields, digest, utc_now as _utc_now
 from .journal import Journal
-from .mcp_protocol import MCPClient
+from .mcp_protocol import McpClient
 from .probing import analyze_policy_subroutines
 from .regression import RegressionSuite
 from .sandbox import (
     CancellationToken,
     ExecutionAbortedError,
-    GovernedMCPProxy,
+    GovernedMcpProxy,
     check_mcp_policy_ast,
     execute_sandboxed_python,
 )
@@ -82,10 +81,6 @@ _READ_ONLY_TOOL_NAMES = frozenset(
         "assess_spatial_requirements",
     }
 )
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
 
 
 def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
@@ -620,45 +615,25 @@ class CorrectionRecord:
     verification_summary: Mapping[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "correction_id": self.correction_id,
-            "captured_at_utc": self.captured_at_utc,
-            "embodiment_id": self.embodiment_id,
-            "evidence_source": self.evidence_source,
-            "task_id": self.task_id,
-            "task_instruction": self.task_instruction,
-            "expected_target_id": self.expected_target_id,
-            "policy_id": self.policy_id,
-            "policy_sha256": self.policy_sha256,
-            "policy_source": self.policy_source,
-            "pre_intervention": dict(self.pre_intervention),
-            "intervention": dict(self.intervention),
-            "post_intervention": dict(self.post_intervention),
-            "disposition": self.disposition,
-            "clarification_request": dict(self.clarification_request) if self.clarification_request else None,
-            "regression_case_id": self.regression_case_id,
-            "resolved": bool(self.resolved),
-            "resolved_by_sha256": self.resolved_by_sha256,
-            "resolved_at_utc": self.resolved_at_utc,
-            "verification_summary": dict(self.verification_summary) if self.verification_summary else None,
-        }
+        return record_fields(self, __class__,
+            pre_intervention=dict(self.pre_intervention),
+            intervention=dict(self.intervention),
+            post_intervention=dict(self.post_intervention),
+            clarification_request=dict(self.clarification_request) if self.clarification_request else None,
+            resolved=bool(self.resolved),
+            verification_summary=dict(self.verification_summary) if self.verification_summary else None,
+        )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> CorrectionRecord:
         return cls(
-            correction_id=str(data["correction_id"]),
-            captured_at_utc=str(data["captured_at_utc"]),
-            embodiment_id=str(data.get("embodiment_id", "unknown")),
-            evidence_source=str(data.get("evidence_source", "unknown")),
-            task_id=str(data.get("task_id", "default")),
-            task_instruction=str(data.get("task_instruction", "")),
+            correction_id=str(data["correction_id"]), captured_at_utc=str(data["captured_at_utc"]),
+            embodiment_id=str(data.get("embodiment_id", "unknown")), evidence_source=str(data.get("evidence_source", "unknown")),
+            task_id=str(data.get("task_id", "default")), task_instruction=str(data.get("task_instruction", "")),
             expected_target_id=str(data["expected_target_id"]) if data.get("expected_target_id") else None,
-            policy_id=str(data.get("policy_id", "policy")),
-            policy_sha256=str(data.get("policy_sha256", "")),
-            policy_source=str(data.get("policy_source", "")),
-            pre_intervention=dict(data.get("pre_intervention") or {}),
-            intervention=dict(data.get("intervention") or {}),
-            post_intervention=dict(data.get("post_intervention") or {}),
+            policy_id=str(data.get("policy_id", "policy")), policy_sha256=str(data.get("policy_sha256", "")),
+            policy_source=str(data.get("policy_source", "")), pre_intervention=dict(data.get("pre_intervention") or {}),
+            intervention=dict(data.get("intervention") or {}), post_intervention=dict(data.get("post_intervention") or {}),
             disposition=str(data.get("disposition", DISPOSITION_SKILL_DEFECT)),
             clarification_request=dict(data["clarification_request"]) if data.get("clarification_request") else None,
             regression_case_id=str(data["regression_case_id"]) if data.get("regression_case_id") else None,
@@ -766,60 +741,31 @@ class CorrectionStore:
                     reg_id = reg_case.case_id
 
             updated = CorrectionRecord(
-                correction_id=rec.correction_id,
-                captured_at_utc=rec.captured_at_utc,
-                embodiment_id=rec.embodiment_id,
-                evidence_source=rec.evidence_source,
-                task_id=rec.task_id,
-                task_instruction=rec.task_instruction,
-                expected_target_id=rec.expected_target_id,
-                policy_id=rec.policy_id,
-                policy_sha256=rec.policy_sha256,
-                policy_source=rec.policy_source,
-                pre_intervention=rec.pre_intervention,
-                intervention=interv,
-                post_intervention=rec.post_intervention,
-                disposition=disposition,
-                clarification_request=clar_dict,
+                correction_id=rec.correction_id, captured_at_utc=rec.captured_at_utc, embodiment_id=rec.embodiment_id,
+                evidence_source=rec.evidence_source, task_id=rec.task_id, task_instruction=rec.task_instruction,
+                expected_target_id=rec.expected_target_id, policy_id=rec.policy_id, policy_sha256=rec.policy_sha256,
+                policy_source=rec.policy_source, pre_intervention=rec.pre_intervention, intervention=interv,
+                post_intervention=rec.post_intervention, disposition=disposition, clarification_request=clar_dict,
                 regression_case_id=reg_id,
                 resolved=False if disposition in (DISPOSITION_SKILL_DEFECT, DISPOSITION_ROBOT_RECOVERY_DEFECT, DISPOSITION_CLARIFICATION_NEEDED) else True,
-                resolved_by_sha256=None,
-                resolved_at_utc=_utc_now() if disposition == DISPOSITION_ORDER_OVERRIDE else None,
+                resolved_by_sha256=None, resolved_at_utc=_utc_now() if disposition == DISPOSITION_ORDER_OVERRIDE else None,
                 verification_summary=rec.verification_summary,
             )
             return self.save(updated)
 
-    def mark_resolved(
-        self,
-        correction_id: str,
-        *,
-        resolved_by_sha256: str,
-        verification_summary: Mapping[str, Any],
-    ) -> CorrectionRecord | None:
+    def mark_resolved(self, correction_id: str, *, resolved_by_sha256: str, verification_summary: Mapping[str, Any]) -> CorrectionRecord | None:
         with self._lock:
             rec = self.get(correction_id)
             if rec is None:
                 return None
             updated = CorrectionRecord(
-                correction_id=rec.correction_id,
-                captured_at_utc=rec.captured_at_utc,
-                embodiment_id=rec.embodiment_id,
-                evidence_source=rec.evidence_source,
-                task_id=rec.task_id,
-                task_instruction=rec.task_instruction,
-                expected_target_id=rec.expected_target_id,
-                policy_id=rec.policy_id,
-                policy_sha256=rec.policy_sha256,
-                policy_source=rec.policy_source,
-                pre_intervention=rec.pre_intervention,
-                intervention=rec.intervention,
-                post_intervention=rec.post_intervention,
-                disposition=rec.disposition,
-                clarification_request=rec.clarification_request,
-                regression_case_id=rec.regression_case_id,
-                resolved=True,
-                resolved_by_sha256=str(resolved_by_sha256),
-                resolved_at_utc=_utc_now(),
+                correction_id=rec.correction_id, captured_at_utc=rec.captured_at_utc, embodiment_id=rec.embodiment_id,
+                evidence_source=rec.evidence_source, task_id=rec.task_id, task_instruction=rec.task_instruction,
+                expected_target_id=rec.expected_target_id, policy_id=rec.policy_id, policy_sha256=rec.policy_sha256,
+                policy_source=rec.policy_source, pre_intervention=rec.pre_intervention, intervention=rec.intervention,
+                post_intervention=rec.post_intervention, disposition=rec.disposition,
+                clarification_request=rec.clarification_request, regression_case_id=rec.regression_case_id,
+                resolved=True, resolved_by_sha256=str(resolved_by_sha256), resolved_at_utc=_utc_now(),
                 verification_summary=dict(verification_summary),
             )
             return self.save(updated)
@@ -999,15 +945,9 @@ class _GroundOperator:
 
     def to_step_dict(self, step_index: int) -> dict[str, Any]:
         return {
-            "step_index": step_index,
-            "op_id": self.op_id,
-            "op": self.op_kind,
-            "actor": self.actor,
-            "target_id": self.target_id,
-            "label": self.label,
-            "short_label": self.short_label,
-            "effect_summary": self.effect_summary,
-            "params": dict(self.params),
+            "step_index": step_index, "op_id": self.op_id, "op": self.op_kind, "actor": self.actor,
+            "target_id": self.target_id, "label": self.label, "short_label": self.short_label,
+            "effect_summary": self.effect_summary, "params": dict(self.params),
         }
 
 
@@ -1109,208 +1049,94 @@ def deduce_operations(
 
     operators: list[_GroundOperator] = []
 
-    # 1. Governance command reconciliation
     for cid in init_st.pending_unknown:
-        operators.append(
-            _GroundOperator(
-                op_id=f"reconcile:{cid}",
-                op_kind="reconcile_command",
-                actor="governance",
-                target_id=cid,
-                label=f"Reconcile `{cid}`",
-                short_label=f"Reconcile `{cid}`",
-                effect_summary=f"reconciled({cid})",
-                params={"command_id": cid},
-                allow_in_chaining=True,
-                preconditions_fn=lambda s, c=cid: (
-                    ("control_owner == operator", s.control_owner == "operator"),
-                    (f"pending_unknown({c})", c in s.pending_unknown),
-                ),
-                apply_fn=lambda s, c=cid: replace(s, pending_unknown=tuple(x for x in s.pending_unknown if x != c)),
-            )
-        )
+        operators.append(_GroundOperator(
+            op_id=f"reconcile:{cid}", op_kind="reconcile_command", actor="governance", target_id=cid,
+            label=f"Reconcile `{cid}`", short_label=f"Reconcile `{cid}`", effect_summary=f"reconciled({cid})",
+            params={"command_id": cid}, allow_in_chaining=True,
+            preconditions_fn=lambda s, c=cid: (("control_owner == operator", s.control_owner == "operator"), (f"pending_unknown({c})", c in s.pending_unknown)),
+            apply_fn=lambda s, c=cid: replace(s, pending_unknown=tuple(x for x in s.pending_unknown if x != c)),
+        ))
 
-    # 2. Human physical workcell clearance actions (when host exposes simulated clearance contract)
     if has_interf:
-        operators.append(
-            _GroundOperator(
-                op_id="human:clear_occlusion",
-                op_kind="human_clear_occlusion",
-                actor="human",
-                target_id=None,
-                label="Clear camera occlusion",
-                short_label="Clear occlusion",
-                effect_summary="observability = ok (re-scan required)",
-                params={},
-                allow_in_chaining=True,
-                preconditions_fn=lambda s: (("camera_occluded", not s.observability_ok),),
-                apply_fn=lambda s: replace(s, observability_ok=True, rescan_required=True),
-            )
-        )
+        operators.append(_GroundOperator(
+            op_id="human:clear_occlusion", op_kind="human_clear_occlusion", actor="human", target_id=None,
+            label="Clear camera occlusion", short_label="Clear occlusion", effect_summary="observability = ok (re-scan required)",
+            params={}, allow_in_chaining=True,
+            preconditions_fn=lambda s: (("camera_occluded", not s.observability_ok),),
+            apply_fn=lambda s: replace(s, observability_ok=True, rescan_required=True),
+        ))
         for zid in all_zones_ordered:
-            operators.append(
-                _GroundOperator(
-                    op_id=f"human:clear_zone:{zid}",
-                    op_kind="human_clear_zone",
-                    actor="human",
-                    target_id=zid,
-                    label=f"Clear `{zid}` by hand",
-                    short_label=f"Clear `{zid}`",
-                    effect_summary=f"zone_clear({zid}) (re-scan required)",
-                    params={"zone_id": zid},
-                    allow_in_chaining=True,
-                    preconditions_fn=lambda s, z=zid: (
-                        ("observability == ok", s.observability_ok),
-                        (f"obstructed({z})", z in s.obstructed_zones),
-                    ),
-                    apply_fn=lambda s, z=zid: replace(s, obstructed_zones=s.obstructed_zones - {z}, rescan_required=True),
-                )
-            )
+            operators.append(_GroundOperator(
+                op_id=f"human:clear_zone:{zid}", op_kind="human_clear_zone", actor="human", target_id=zid,
+                label=f"Clear `{zid}` by hand", short_label=f"Clear `{zid}`", effect_summary=f"zone_clear({zid}) (re-scan required)",
+                params={"zone_id": zid}, allow_in_chaining=True,
+                preconditions_fn=lambda s, z=zid: (("observability == ok", s.observability_ok), (f"obstructed({z})", z in s.obstructed_zones)),
+                apply_fn=lambda s, z=zid: replace(s, obstructed_zones=s.obstructed_zones - {z}, rescan_required=True),
+            ))
         for oid in all_objs_ordered:
-            operators.append(
-                _GroundOperator(
-                    op_id=f"human:move_in_reach:{oid}",
-                    op_kind="human_move_into_workspace",
-                    actor="human",
-                    target_id=oid,
-                    label=f"Move `{oid}` into reach",
-                    short_label=f"Move `{oid}` in reach",
-                    effect_summary=f"reachable({oid}) (re-scan required)",
-                    params={"object_id": oid},
-                    allow_in_chaining=True,
-                    preconditions_fn=lambda s, o=oid: (
-                        ("observability == ok", s.observability_ok),
-                        (f"out_of_reach({o})", o in s.unreachable_objects),
-                    ),
-                    apply_fn=lambda s, o=oid: replace(
-                        s,
-                        unreachable_objects=s.unreachable_objects - {o},
-                        reachable_objects=s.reachable_objects | {o},
-                        rescan_required=True,
-                    ),
-                )
-            )
+            operators.append(_GroundOperator(
+                op_id=f"human:move_in_reach:{oid}", op_kind="human_move_into_workspace", actor="human", target_id=oid,
+                label=f"Move `{oid}` into reach", short_label=f"Move `{oid}` in reach", effect_summary=f"reachable({oid}) (re-scan required)",
+                params={"object_id": oid}, allow_in_chaining=True,
+                preconditions_fn=lambda s, o=oid: (("observability == ok", s.observability_ok), (f"out_of_reach({o})", o in s.unreachable_objects)),
+                apply_fn=lambda s, o=oid: replace(s, unreachable_objects=s.unreachable_objects - {o}, reachable_objects=s.reachable_objects | {o}, rescan_required=True),
+            ))
 
-    # 3. Perception fresh scene re-scan
-    operators.append(
-        _GroundOperator(
-            op_id="perception:rescan_scene",
-            op_kind="rescan_scene",
-            actor="perception",
-            target_id=None,
-            label="Re-scan live scene",
-            short_label="Re-scan scene",
-            effect_summary="scene_rescanned = true",
-            params={},
-            allow_in_chaining=True,
-            preconditions_fn=lambda s: (
-                ("observability == ok", s.observability_ok),
-                ("rescan_required", s.rescan_required),
-            ),
-            apply_fn=lambda s: replace(s, rescan_required=False),
-        )
-    )
+    operators.append(_GroundOperator(
+        op_id="perception:rescan_scene", op_kind="rescan_scene", actor="perception", target_id=None,
+        label="Re-scan live scene", short_label="Re-scan scene", effect_summary="scene_rescanned = true",
+        params={}, allow_in_chaining=True,
+        preconditions_fn=lambda s: (("observability == ok", s.observability_ok), ("rescan_required", s.rescan_required)),
+        apply_fn=lambda s: replace(s, rescan_required=False),
+    ))
 
-    # 4. Safe release of currently held object (`set_aside` for chaining + `in_place` immediate option)
     if has_manual:
         for oid in all_objs_ordered:
-            operators.append(
-                _GroundOperator(
-                    op_id=f"release:set_aside:{oid}",
-                    op_kind="release_held",
-                    actor="robot",
-                    target_id=oid,
-                    label=f"Set aside `{oid}`",
-                    short_label=f"Set aside `{oid}`",
-                    effect_summary="holding = none (staged clear of zones)",
-                    params={"mode": "set_aside"},
-                    allow_in_chaining=True,
+            for r_mode, r_lbl, r_eff, r_chain in (
+                ("set_aside", f"Set aside `{oid}`", "holding = none (staged clear of zones)", True),
+                ("in_place", "Open jaw here", "holding = none (dropped at EEF)", False),
+            ):
+                operators.append(_GroundOperator(
+                    op_id=f"release:{r_mode}:{oid}", op_kind="release_held", actor="robot", target_id=oid,
+                    label=r_lbl, short_label=r_lbl, effect_summary=r_eff, params={"mode": r_mode}, allow_in_chaining=r_chain,
                     preconditions_fn=lambda s, o=oid: (
-                        ("control_owner == operator", s.control_owner == "operator"),
-                        ("no_unknown_commands", len(s.pending_unknown) == 0),
-                        ("observability == ok", s.observability_ok),
-                        ("scene_rescanned", not s.rescan_required),
-                        (f"holding == {o}", s.holding == o),
+                        ("control_owner == operator", s.control_owner == "operator"), ("no_unknown_commands", len(s.pending_unknown) == 0),
+                        ("observability == ok", s.observability_ok), ("scene_rescanned", not s.rescan_required), (f"holding == {o}", s.holding == o),
                     ),
                     apply_fn=lambda s: replace(s, holding=None),
-                )
-            )
-            operators.append(
-                _GroundOperator(
-                    op_id=f"release:in_place:{oid}",
-                    op_kind="release_held",
-                    actor="robot",
-                    target_id=oid,
-                    label="Open jaw here",
-                    short_label="Open jaw here",
-                    effect_summary="holding = none (dropped at EEF)",
-                    params={"mode": "in_place"},
-                    allow_in_chaining=False,
-                    preconditions_fn=lambda s, o=oid: (
-                        ("control_owner == operator", s.control_owner == "operator"),
-                        ("no_unknown_commands", len(s.pending_unknown) == 0),
-                        ("observability == ok", s.observability_ok),
-                        ("scene_rescanned", not s.rescan_required),
-                        (f"holding == {o}", s.holding == o),
-                    ),
-                    apply_fn=lambda s: replace(s, holding=None),
-                )
-            )
+                ))
 
-    # 5. Bounded object pick
     direct_pick_ops: dict[str, _GroundOperator] = {}
     if has_pick:
         for oid in all_objs_ordered:
             p_op = _GroundOperator(
-                op_id=f"pick:{oid}",
-                op_kind="pick_object",
-                actor="robot",
-                target_id=oid,
-                label=f"Pick `{oid}`",
-                short_label=f"Pick `{oid}`",
-                effect_summary=f"holding = {oid}",
-                params={"object_id": oid},
-                allow_in_chaining=True,
+                op_id=f"pick:{oid}", op_kind="pick_object", actor="robot", target_id=oid,
+                label=f"Pick `{oid}`", short_label=f"Pick `{oid}`", effect_summary=f"holding = {oid}",
+                params={"object_id": oid}, allow_in_chaining=True,
                 preconditions_fn=lambda s, o=oid: (
-                    ("control_owner == operator", s.control_owner == "operator"),
-                    ("no_unknown_commands", len(s.pending_unknown) == 0),
-                    ("observability == ok", s.observability_ok),
-                    ("scene_rescanned", not s.rescan_required),
-                    ("gripper_empty", s.holding is None),
-                    (f"reachable({o})", o in s.reachable_objects),
+                    ("control_owner == operator", s.control_owner == "operator"), ("no_unknown_commands", len(s.pending_unknown) == 0),
+                    ("observability == ok", s.observability_ok), ("scene_rescanned", not s.rescan_required),
+                    ("gripper_empty", s.holding is None), (f"reachable({o})", o in s.reachable_objects),
                 ),
                 apply_fn=lambda s, o=oid: replace(s, holding=o),
             )
             direct_pick_ops[oid] = p_op
             operators.append(p_op)
 
-    # 6. Bounded destination-zone placement
     direct_place_ops: dict[str, _GroundOperator] = {}
     if has_place:
         for zid in all_zones_ordered:
             pl_op = _GroundOperator(
-                op_id=f"place:{zid}",
-                op_kind="place_object",
-                actor="robot",
-                target_id=zid,
-                label=f"Place in `{zid}`",
-                short_label=f"Place in `{zid}`",
-                effect_summary=f"placed_in = {zid}, holding = none",
-                params={"zone_id": zid},
-                allow_in_chaining=True,
+                op_id=f"place:{zid}", op_kind="place_object", actor="robot", target_id=zid,
+                label=f"Place in `{zid}`", short_label=f"Place in `{zid}`", effect_summary=f"placed_in = {zid}, holding = none",
+                params={"zone_id": zid}, allow_in_chaining=True,
                 preconditions_fn=lambda s, z=zid: (
-                    ("control_owner == operator", s.control_owner == "operator"),
-                    ("no_unknown_commands", len(s.pending_unknown) == 0),
-                    ("observability == ok", s.observability_ok),
-                    ("scene_rescanned", not s.rescan_required),
-                    ("holding_object", s.holding is not None),
-                    (f"zone_clear({z})", z not in s.obstructed_zones),
+                    ("control_owner == operator", s.control_owner == "operator"), ("no_unknown_commands", len(s.pending_unknown) == 0),
+                    ("observability == ok", s.observability_ok), ("scene_rescanned", not s.rescan_required),
+                    ("holding_object", s.holding is not None), (f"zone_clear({z})", z not in s.obstructed_zones),
                 ),
-                apply_fn=lambda s, z=zid: replace(
-                    s,
-                    placed_pairs=s.placed_pairs + ((s.holding or "", z),),
-                    holding=None,
-                ),
+                apply_fn=lambda s, z=zid: replace(s, placed_pairs=s.placed_pairs + ((s.holding or "", z),), holding=None),
             )
             direct_place_ops[zid] = pl_op
             operators.append(pl_op)
@@ -1350,122 +1176,66 @@ def deduce_operations(
         direct_op = direct_pick_ops.get(f_id)
         if init_st.holding == f_id:
             focused_plan = {
-                "op_id": f"satisfied:hold:{f_id}",
-                "goal": f"holding == {f_id}",
-                "status": "already_satisfied",
-                "execution_mode": "none",
-                "button_label": None,
+                "op_id": f"satisfied:hold:{f_id}", "goal": f"holding == {f_id}", "status": "already_satisfied",
+                "execution_mode": "none", "button_label": None,
                 "summary": f"`{f_id}` is already held in the gripper — select a destination zone to place it, another object to swap, or release below.",
                 "preconditions": [{"fact": f"holding == {f_id}", "satisfied": True, "resolved_by_step": None}],
-                "steps": [],
-                "effect_summary": f"holding = {f_id}",
+                "steps": [], "effect_summary": f"holding = {f_id}",
             }
         else:
             plan = _bfs_shortest_plan(init_st, operators, lambda s: s.holding == f_id, max_depth=4)
             if plan:
                 step_gated = plan[0].actor in ("human", "perception")
-                if len(plan) == 1 and plan[0].op_kind == "pick_object":
-                    btn_lbl = "Pick up"
-                elif step_gated and len(plan) > 1:
-                    btn_lbl = f"Step 1/{len(plan)}: {plan[0].label}"
-                else:
-                    btn_lbl = " → ".join(p.short_label for p in plan)
+                btn_lbl = "Pick up" if (len(plan) == 1 and plan[0].op_kind == "pick_object") else (f"Step 1/{len(plan)}: {plan[0].label}" if (step_gated and len(plan) > 1) else " → ".join(p.short_label for p in plan))
                 focused_plan = {
-                    "op_id": f"plan:hold:{f_id}",
-                    "goal": f"holding == {f_id}",
-                    "status": "executable",
-                    "execution_mode": "step_gated" if step_gated else "atomic_chain",
-                    "button_label": btn_lbl,
-                    "summary": " → ".join(p.label for p in plan),
-                    "preconditions": _annotate_preconditions(direct_op, plan),
-                    "steps": [p.to_step_dict(i) for i, p in enumerate(plan)],
-                    "effect_summary": plan[-1].effect_summary,
+                    "op_id": f"plan:hold:{f_id}", "goal": f"holding == {f_id}", "status": "executable",
+                    "execution_mode": "step_gated" if step_gated else "atomic_chain", "button_label": btn_lbl,
+                    "summary": " → ".join(p.label for p in plan), "preconditions": _annotate_preconditions(direct_op, plan),
+                    "steps": [p.to_step_dict(i) for i, p in enumerate(plan)], "effect_summary": plan[-1].effect_summary,
                 }
             else:
                 focused_plan = {
-                    "op_id": f"blocked:hold:{f_id}",
-                    "goal": f"holding == {f_id}",
-                    "status": "blocked",
-                    "execution_mode": "none",
-                    "button_label": None,
+                    "op_id": f"blocked:hold:{f_id}", "goal": f"holding == {f_id}", "status": "blocked",
+                    "execution_mode": "none", "button_label": None,
                     "summary": f"No valid operator sequence from current state satisfies preconditions to pick `{f_id}`.",
-                    "preconditions": _annotate_preconditions(direct_op, ()),
-                    "steps": [],
-                    "effect_summary": f"holding = {f_id}",
+                    "preconditions": _annotate_preconditions(direct_op, ()), "steps": [], "effect_summary": f"holding = {f_id}",
                 }
     elif f_kind == "zone" and f_id:
         direct_op = direct_place_ops.get(f_id)
         plan = _bfs_shortest_plan(init_st, operators, lambda s: any(z == f_id for _, z in s.placed_pairs), max_depth=4)
         if plan:
             step_gated = plan[0].actor in ("human", "perception")
-            if len(plan) == 1 and plan[0].op_kind == "place_object":
-                btn_lbl = "Place held object"
-            elif step_gated and len(plan) > 1:
-                btn_lbl = f"Step 1/{len(plan)}: {plan[0].label}"
-            else:
-                btn_lbl = " → ".join(p.short_label for p in plan)
+            btn_lbl = "Place held object" if (len(plan) == 1 and plan[0].op_kind == "place_object") else (f"Step 1/{len(plan)}: {plan[0].label}" if (step_gated and len(plan) > 1) else " → ".join(p.short_label for p in plan))
             focused_plan = {
-                "op_id": f"plan:place:{f_id}",
-                "goal": f"placed_in == {f_id}",
-                "status": "executable",
-                "execution_mode": "step_gated" if step_gated else "atomic_chain",
-                "button_label": btn_lbl,
-                "summary": " → ".join(p.label for p in plan),
-                "preconditions": _annotate_preconditions(direct_op, plan),
-                "steps": [p.to_step_dict(i) for i, p in enumerate(plan)],
-                "effect_summary": plan[-1].effect_summary,
+                "op_id": f"plan:place:{f_id}", "goal": f"placed_in == {f_id}", "status": "executable",
+                "execution_mode": "step_gated" if step_gated else "atomic_chain", "button_label": btn_lbl,
+                "summary": " → ".join(p.label for p in plan), "preconditions": _annotate_preconditions(direct_op, plan),
+                "steps": [p.to_step_dict(i) for i, p in enumerate(plan)], "effect_summary": plan[-1].effect_summary,
             }
         else:
             focused_plan = {
-                "op_id": f"blocked:place:{f_id}",
-                "goal": f"placed_in == {f_id}",
-                "status": "blocked",
-                "execution_mode": "none",
-                "button_label": None,
+                "op_id": f"blocked:place:{f_id}", "goal": f"placed_in == {f_id}", "status": "blocked",
+                "execution_mode": "none", "button_label": None,
                 "summary": f"No valid operator sequence from current state satisfies preconditions to place in `{f_id}`.",
-                "preconditions": _annotate_preconditions(direct_op, ()),
-                "steps": [],
-                "effect_summary": f"placed_in = {f_id}",
+                "preconditions": _annotate_preconditions(direct_op, ()), "steps": [], "effect_summary": f"placed_in = {f_id}",
             }
 
-    # Immediate valid 1-step state affordances (excluding per-object picks, which activate on entity click,
-    # and excluding any exact 1-step operation already displayed as `focused_plan`)
-    focused_single_id = (
-        focused_plan["steps"][0]["op_id"]
-        if (focused_plan and len(focused_plan.get("steps") or []) == 1)
-        else None
-    )
-    immediate_ops: list[dict[str, Any]] = []
-    for op in operators:
-        if op.op_kind == "pick_object":
-            continue
-        if op.op_id == focused_single_id:
-            continue
-        if op.is_applicable(init_st):
-            immediate_ops.append(
-                {
-                    "op_id": op.op_id,
-                    "actor": op.actor,
-                    "button_label": op.label,
-                    "effect_summary": op.effect_summary,
-                    "steps": [op.to_step_dict(0)],
-                }
-            )
+    focused_single_id = focused_plan["steps"][0]["op_id"] if (focused_plan and len(focused_plan.get("steps") or []) == 1) else None
+    immediate_ops = [
+        {"op_id": op.op_id, "actor": op.actor, "button_label": op.label, "effect_summary": op.effect_summary, "steps": [op.to_step_dict(0)]}
+        for op in operators
+        if op.op_kind != "pick_object" and op.op_id != focused_single_id and op.is_applicable(init_st)
+    ]
 
     return {
         "state_facts": {
-            "control_owner": init_st.control_owner,
-            "holding": init_st.holding,
-            "pending_unknown": list(init_st.pending_unknown),
-            "rescan_required": init_st.rescan_required,
-            "observability_ok": init_st.observability_ok,
-            "reachable_objects": sorted(init_st.reachable_objects),
-            "unreachable_objects": sorted(init_st.unreachable_objects),
-            "obstructed_zones": occupied_zones_clean,
+            "control_owner": init_st.control_owner, "holding": init_st.holding,
+            "pending_unknown": list(init_st.pending_unknown), "rescan_required": init_st.rescan_required,
+            "observability_ok": init_st.observability_ok, "reachable_objects": sorted(init_st.reachable_objects),
+            "unreachable_objects": sorted(init_st.unreachable_objects), "obstructed_zones": occupied_zones_clean,
         },
         "focus": {"kind": f_kind, "id": f_id} if (f_kind and f_id) else None,
-        "focused_plan": focused_plan,
-        "immediate_operations": immediate_ops,
+        "focused_plan": focused_plan, "immediate_operations": immediate_ops,
     }
 
 
@@ -1477,7 +1247,7 @@ class HITLSessionController:
         workspace_dir: str | Path,
         *,
         driver_getter: Callable[[], Any],
-        mcp_client_factory: Callable[[], tuple[MCPClient, str]],
+        mcp_client_factory: Callable[[], tuple[McpClient, str]],
         regression_suite_path: str | Path | None = None,
         on_wire: Callable[[Mapping[str, Any]], None] | None = None,
     ) -> None:
@@ -1498,7 +1268,7 @@ class HITLSessionController:
         self._cond = threading.Condition()
         self._worker_thread: threading.Thread | None = None
         self._cancel_token: CancellationToken | None = None
-        self._active_proxy: GovernedMCPProxy | None = None
+        self._active_proxy: GovernedMcpProxy | None = None
 
         self._state: str = "idle"
         self._job_id: str | None = None
@@ -1518,6 +1288,7 @@ class HITLSessionController:
         self._takeover_reason: str = ""
         self._takeover_id: str | None = None
         self._host_authority: dict[str, Any] = {"control_owner": "policy", "stopped": False}
+        self._authority_mismatch: dict[str, Any] | None = None
 
         self._pending_proposal: dict[str, Any] | None = None
         self._initial_defect_proposal: dict[str, Any] | None = None
@@ -1644,15 +1415,10 @@ class HITLSessionController:
             except OSError:
                 pass
             return
-        _write_json_atomic(
-            self._gate_state_path,
-            {
-                "rescan_required": bool(self._rescan_required),
-                "recovery_state": recovery_state,
-                "last_error": self._last_error,
-                "scene_before_pause": self._scene_before_pause,
-            },
-        )
+        _write_json_atomic(self._gate_state_path, {
+            "rescan_required": bool(self._rescan_required), "recovery_state": recovery_state,
+            "last_error": self._last_error, "scene_before_pause": self._scene_before_pause,
+        })
 
     def _persist_clarification_locked(self) -> None:
         self._persist_gate_state_locked()
@@ -1662,27 +1428,14 @@ class HITLSessionController:
             except OSError:
                 pass
             return
-        _write_json_atomic(
-            self._clarification_state_path,
-            {
-                "job_id": self._job_id,
-                "task_id": self._task_id,
-                "task_instruction": self._task_instruction,
-                "seed": self._seed,
-                "policy_id": self._policy_id,
-                "policy_source": self._policy_source,
-                "policy_sha256": self._policy_sha256,
-                "embodiment_id": self._embodiment_id,
-                "evidence_source": self._evidence_source,
-                "params_extra": self._params_extra,
-                "rescan_required": bool(self._rescan_required),
-                "scene_before_pause": self._scene_before_pause,
-                "pending_clarification": {
-                    **dict(self._pending_clarification),
-                    "rescan_required": bool(self._rescan_required),
-                },
-            },
-        )
+        _write_json_atomic(self._clarification_state_path, {
+            "job_id": self._job_id, "task_id": self._task_id, "task_instruction": self._task_instruction,
+            "seed": self._seed, "policy_id": self._policy_id, "policy_source": self._policy_source,
+            "policy_sha256": self._policy_sha256, "embodiment_id": self._embodiment_id,
+            "evidence_source": self._evidence_source, "params_extra": self._params_extra,
+            "rescan_required": bool(self._rescan_required), "scene_before_pause": self._scene_before_pause,
+            "pending_clarification": {**dict(self._pending_clarification), "rescan_required": bool(self._rescan_required)},
+        })
 
     def _probe_verified_live_scene_and_robot(self) -> tuple[bool, dict[str, Any], dict[str, Any], dict[str, Any] | None]:
         """Require a positive, structured scene observation from an advertised MCP perception tool."""
@@ -1690,16 +1443,7 @@ class HITLSessionController:
             client, _ = self._mcp_client_factory()
             _, tools_resp, _ = client.rpc("tools/list", {})
         except Exception as exc:  # noqa: BLE001
-            return (
-                False,
-                {},
-                {},
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": f"Failed to query MCP perception tools: {exc}",
-                },
-            )
+            return False, {}, {}, {"ok": False, "status": "missing_scene_observation", "detail": f"Failed to query MCP perception tools: {exc}"}
         if not isinstance(tools_resp, Mapping) or "error" in tools_resp:
             return (
                 False,
@@ -1743,84 +1487,25 @@ class HITLSessionController:
         try:
             _, s_resp, _ = client.rpc("tools/call", {"name": obs_tool, "arguments": {}})
         except Exception as exc:  # noqa: BLE001
-            return (
-                False,
-                robot,
-                {},
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": f"MCP `{obs_tool}` call failed: {exc}",
-                },
-            )
+            return False, robot, {}, {"ok": False, "status": "missing_scene_observation", "detail": f"MCP `{obs_tool}` call failed: {exc}"}
         if not isinstance(s_resp, Mapping) or "error" in s_resp:
-            return (
-                False,
-                robot,
-                {},
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": f"MCP `{obs_tool}` returned an RPC error.",
-                },
-            )
+            return False, robot, {}, {"ok": False, "status": "missing_scene_observation", "detail": f"MCP `{obs_tool}` returned an RPC error."}
         res_obj = s_resp.get("result")
         if not isinstance(res_obj, Mapping) or bool(res_obj.get("isError")):
-            return (
-                False,
-                robot,
-                {},
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": f"MCP `{obs_tool}` returned an error payload.",
-                },
-            )
+            return False, robot, {}, {"ok": False, "status": "missing_scene_observation", "detail": f"MCP `{obs_tool}` returned an error payload."}
         sc = res_obj.get("structuredContent")
         if not isinstance(sc, Mapping) or len(sc) == 0:
-            return (
-                False,
-                robot,
-                {},
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": f"MCP `{obs_tool}` returned an empty or unstructured observation.",
-                },
-            )
+            return False, robot, {}, {"ok": False, "status": "missing_scene_observation", "detail": f"MCP `{obs_tool}` returned an empty or unstructured observation."}
         scene = dict(sc)
         obs_status = str(scene.get("status") or "").strip().lower()
         if obs_status == "insufficient_observability":
-            return (
-                False,
-                robot,
-                scene,
-                {
-                    "ok": False,
-                    "status": "insufficient_observability",
-                    "detail": str(scene.get("detail") or "Camera line-of-sight is occluded; clear occlusion first."),
-                },
-            )
-        has_positive_fields = (
-            isinstance(scene.get("objects"), Sequence)
-            or isinstance(scene.get("zones"), Mapping)
-            or isinstance(scene.get("bound_objects"), Mapping)
-            or scene.get("step_seq") is not None
-        )
+            return False, robot, scene, {"ok": False, "status": "insufficient_observability", "detail": str(scene.get("detail") or "Camera line-of-sight is occluded; clear occlusion first.")}
+        has_positive_fields = isinstance(scene.get("objects"), Sequence) or isinstance(scene.get("zones"), Mapping) or isinstance(scene.get("bound_objects"), Mapping) or scene.get("step_seq") is not None
         if obs_status in ("error", "unavailable", "missing", "stale", "uninitialized") or not has_positive_fields:
-            return (
-                False,
-                robot,
-                scene,
-                {
-                    "ok": False,
-                    "status": "missing_scene_observation",
-                    "detail": str(scene.get("detail") or f"MCP `{obs_tool}` did not include valid scene observation fields."),
-                },
-            )
+            return False, robot, scene, {"ok": False, "status": "missing_scene_observation", "detail": str(scene.get("detail") or f"MCP `{obs_tool}` did not include valid scene observation fields.")}
         return True, robot, scene, None
 
-    def _read_live_mcp_scene_and_robot(self, client: MCPClient, tool_names: Sequence[str]) -> tuple[dict[str, Any], dict[str, Any]]:
+    def _read_live_mcp_scene_and_robot(self, client: McpClient, tool_names: Sequence[str]) -> tuple[dict[str, Any], dict[str, Any]]:
         robot: dict[str, Any] = {}
         scene: dict[str, Any] = {}
         if "get_robot_state" in tool_names:
@@ -1856,37 +1541,14 @@ class HITLSessionController:
             journal.claim(j_id, {"origin": "operator_hitl", "tool": op_name, "arguments": dict(arguments)})
         return j_id, t0
 
-    def _journal_operator_receipt(
-        self,
-        j_id: str,
-        t0: float,
-        payload: Mapping[str, Any],
-        *,
-        non_idempotent: bool = True,
-    ) -> None:
+    def _journal_operator_receipt(self, j_id: str, t0: float, payload: Mapping[str, Any], *, non_idempotent: bool = True) -> None:
         ms = round((time.monotonic() - t0) * 1000.0, 2)
         status = str(payload.get("status") or payload.get("receipt") or ("ok" if payload.get("ok") else "error"))
         with Journal(self._journal_path) as journal:
             journal.record(j_id, {"status": status, "latency_ms": ms})
-        self._journal_entries.append(
-            {
-                "id": j_id,
-                "tool": str(payload.get("action") or "operator_action"),
-                "command_id": payload.get("command_id"),
-                "status": status,
-                "latency_ms": ms,
-                "non_idempotent": non_idempotent,
-            }
-        )
+        self._journal_entries.append({"id": j_id, "tool": str(payload.get("action") or "operator_action"), "command_id": payload.get("command_id"), "status": status, "latency_ms": ms, "non_idempotent": non_idempotent})
 
-    def _build_clarification_payload(
-        self,
-        raw_req: Mapping[str, Any],
-        *,
-        scene_snap: Mapping[str, Any],
-        pause_origin: str,
-        rotate_revision: bool = False,
-    ) -> dict[str, Any]:
+    def _build_clarification_payload(self, raw_req: Mapping[str, Any], *, scene_snap: Mapping[str, Any], pause_origin: str, rotate_revision: bool = False) -> dict[str, Any]:
         req_id = str(raw_req.get("request_id") or f"clar-{uuid4().hex[:8]}")
         prev_rev = max(1, int(raw_req.get("candidate_revision") or 1))
         cand_rev = prev_rev + 1 if rotate_revision else prev_rev
@@ -1937,13 +1599,7 @@ class HITLSessionController:
                 else f"Policy paused on `{self._task_id}` ({reason}): select which target should be bound to continue."
             )
         )
-        clar_obj = ClarificationRequest(
-            request_id=req_id,
-            reason=reason,
-            question=question,
-            required_kind=req_kind,
-            blocking=True,
-        )
+        clar_obj = ClarificationRequest(request_id=req_id, reason=reason, question=question, required_kind=req_kind, blocking=True)
         candidate_details: list[dict[str, Any]] = []
         for cid in cand_ids:
             if cid in obj_by_id:
@@ -2029,8 +1685,61 @@ class HITLSessionController:
         with self._cond:
             return self._can_start_or_reset_locked()
 
+    def _detect_and_latch_takeover_mismatch(self, live_auth: Mapping[str, Any] | None = None) -> dict[str, Any] | None:
+        """Detect session-vs-host takeover/gripper identity drift (`sira-7mn`) and lock recovery without command resend."""
+        drv = self._driver_getter()
+        if live_auth is None:
+            auth_fn = getattr(drv, "get_control_authority", None)
+            if callable(auth_fn):
+                try:
+                    cand = auth_fn()
+                    live_auth = cand if isinstance(cand, Mapping) else None
+                except Exception:  # noqa: BLE001
+                    live_auth = None
+        if not isinstance(live_auth, Mapping):
+            return None
+        live_grasped: str | None = None
+        has_live_grasp_field = False
+        if "grasped_object_id" in live_auth:
+            has_live_grasp_field = True
+            live_grasped = str(live_auth["grasped_object_id"]) if live_auth.get("grasped_object_id") else None
+        elif isinstance(live_auth.get("robot"), Mapping) and "grasped_object_id" in live_auth["robot"]:
+            has_live_grasp_field = True
+            live_grasped = str(live_auth["robot"]["grasped_object_id"]) if live_auth["robot"].get("grasped_object_id") else None
+
+        with self._cond:
+            if self._state != "operator_control":
+                return self._authority_mismatch
+            h_owner = str(live_auth.get("control_owner") or "").strip()
+            h_tid = str(live_auth.get("takeover_id") or "").strip()
+            s_tid = str(self._takeover_id or "").strip()
+            owner_mismatch = h_owner != "operator" or not h_tid or (bool(s_tid) and h_tid != s_tid)
+            grasp_mismatch = bool(has_live_grasp_field and self._verified_hold and self._grasped_object_id and not self._placed_object_id and live_grasped != self._grasped_object_id)
+            if not owner_mismatch and not grasp_mismatch:
+                return None
+            reasons: list[str] = []
+            if owner_mismatch:
+                reasons.append(f"authority_drift(session_takeover={s_tid or None},host_owner={h_owner or None},host_takeover={h_tid or None})")
+            if grasp_mismatch:
+                reasons.append(f"gripper_hold_drift(session_grasped={self._grasped_object_id},host_grasped={live_grasped})")
+            mismatch = {
+                "reasons": reasons, "session_takeover_id": self._takeover_id, "session_grasped_object_id": self._grasped_object_id,
+                "host_control_owner": h_owner or None, "host_takeover_id": h_tid or None, "host_grasped_object_id": live_grasped if has_live_grasp_field else None,
+                "detected_at_utc": _utc_now(),
+            }
+            self._authority_mismatch = mismatch
+            self._host_authority = dict(live_auth)
+            self._state = "takeover_unconfirmed"
+            self._last_error = f"Session/host takeover identity mismatch ({', '.join(reasons)}); verify live stop & scene via confirm_recovery (0 automatic command resend)."
+            if self._cancel_token is not None:
+                self._cancel_token.cancel("Cancelled due to host takeover identity mismatch")
+            self._persist_gate_state_locked()
+            self._cond.notify_all()
+            return dict(mismatch)
+
     def confirm_recovery(self) -> dict[str, Any]:
         """Require positive live host stop evidence, zero pending unknown commands, and a valid unoccluded observation to unlock recovery."""
+        self._detect_and_latch_takeover_mismatch()
         with self._cond:
             if self._state not in ("takeover_unconfirmed", "interrupted_restart"):
                 return {"ok": False, "status": "recovery_not_required", "state": self._state}
@@ -2038,64 +1747,28 @@ class HITLSessionController:
 
         drv = self._driver_getter()
         if prior_state == "takeover_unconfirmed" and bool(getattr(drv, "_simulate_takeover_failure", False)):
-            return {
-                "ok": False,
-                "status": "host_not_stopped",
-                "state": prior_state,
-                "detail": "Host actuator controller still has not confirmed stop/hold; recovery remains locked.",
-            }
+            return {"ok": False, "status": "host_not_stopped", "state": prior_state, "detail": "Host actuator controller still has not confirmed stop/hold; recovery remains locked."}
         auth_fn = getattr(drv, "get_control_authority", None)
         if not callable(auth_fn):
-            return {
-                "ok": False,
-                "status": "missing_host_authority",
-                "state": prior_state,
-                "detail": "Active host does not implement `get_control_authority`; positive stop evidence is required before unlocking.",
-            }
+            return {"ok": False, "status": "missing_host_authority", "state": prior_state, "detail": "Active host does not implement `get_control_authority`; positive stop evidence is required before unlocking."}
         try:
             auth_now = auth_fn()
         except Exception as exc:  # noqa: BLE001
-            return {
-                "ok": False,
-                "status": "missing_host_authority",
-                "state": prior_state,
-                "detail": f"Failed to query host control authority: {exc}",
-            }
+            return {"ok": False, "status": "missing_host_authority", "state": prior_state, "detail": f"Failed to query host control authority: {exc}"}
         if not isinstance(auth_now, Mapping):
-            return {
-                "ok": False,
-                "status": "missing_host_authority",
-                "state": prior_state,
-                "detail": "Host control authority returned an invalid payload; positive stop evidence is required.",
-            }
+            return {"ok": False, "status": "missing_host_authority", "state": prior_state, "detail": "Host control authority returned an invalid payload; positive stop evidence is required."}
         if auth_now.get("stopped") is not True:
-            return {
-                "ok": False,
-                "status": "host_not_stopped",
-                "state": prior_state,
-                "detail": str(auth_now.get("detail") or "Host has not confirmed robot stop; verify physical stop before unlocking."),
-            }
+            return {"ok": False, "status": "host_not_stopped", "state": prior_state, "detail": str(auth_now.get("detail") or "Host has not confirmed robot stop; verify physical stop before unlocking.")}
         pending_unk = list(auth_now.get("pending_unknown_commands") or [])
         if pending_unk:
-            return {
-                "ok": False,
-                "status": "recovery_blocked_unreconciled",
-                "state": prior_state,
-                "pending_command_id": pending_unk[0],
-                "detail": f"Outstanding command `{pending_unk[0]}` has an unknown receipt; reconcile before unlocking.",
-            }
+            return {"ok": False, "status": "recovery_blocked_unreconciled", "state": prior_state, "pending_command_id": pending_unk[0], "detail": f"Outstanding command `{pending_unk[0]}` has an unknown receipt; reconcile before unlocking."}
 
         ok_obs, robot_now, scene_now, obs_err = self._probe_verified_live_scene_and_robot()
         if not ok_obs and obs_err is not None:
             return {**obs_err, "state": prior_state}
 
         j_id, t0 = self._journal_operator_intent("confirm_recovery", {"prior_state": prior_state, "step_seq": scene_now.get("step_seq")})
-        self._journal_operator_receipt(
-            j_id,
-            t0,
-            {"action": "confirm_recovery", "status": "recovery_confirmed", "ok": True},
-            non_idempotent=False,
-        )
+        self._journal_operator_receipt(j_id, t0, {"action": "confirm_recovery", "status": "recovery_confirmed", "ok": True}, non_idempotent=False)
 
         holds_operator = bool(auth_now.get("control_owner") == "operator" and auth_now.get("takeover_id"))
         worker_to_join: threading.Thread | None = None
@@ -2113,7 +1786,13 @@ class HITLSessionController:
             self._pending_clarification = None
             self._last_error = None
             self._rescan_required = False
+            self._authority_mismatch = None
             self._host_authority = dict(auth_now)
+            live_held = str(robot_now["grasped_object_id"]) if isinstance(robot_now, Mapping) and robot_now.get("grasped_object_id") else None
+            self._grasped_object_id = live_held
+            self._verified_hold = bool(live_held)
+            self._selected_target = None
+            self._selected_zone = None
             if holds_operator:
                 self._takeover_id = str(auth_now["takeover_id"])
                 self._scene_before_takeover = dict(scene_now)
@@ -2123,17 +1802,12 @@ class HITLSessionController:
                 self._takeover_id = None
                 self._state = "idle"
             self._persist_clarification_locked()
+            self._persist_gate_state_locked()
             next_st = self._state
             self._cond.notify_all()
-        return {"ok": True, "status": "recovery_confirmed", "prior_state": prior_state, "state": next_st, "scene": scene_now}
+        return {"ok": True, "status": "recovery_confirmed", "prior_state": prior_state, "state": next_st, "grasped_object_id": live_held, "scene": scene_now}
 
-    def reset_task(
-        self,
-        *,
-        task_id: str = "pick_green_and_place_zone",
-        seed: int = 0,
-        fallback_reset_fn: Callable[[], Mapping[str, Any]] | None = None,
-    ) -> dict[str, Any]:
+    def reset_task(self, *, task_id: str = "pick_green_and_place_zone", seed: int = 0, fallback_reset_fn: Callable[[], Mapping[str, Any]] | None = None) -> dict[str, Any]:
         """Atomically reserve the execution controller and reset the active task scene."""
         t_id = str(task_id or "pick_green_and_place_zone").strip()
         s_int = int(seed)
@@ -2176,17 +1850,9 @@ class HITLSessionController:
                     self._cond.notify_all()
 
     def start_job(
-        self,
-        *,
-        policy_source: str,
-        policy_id: str = "active_policy",
-        task_id: str = "pick_green_and_place_zone",
-        task_instruction: str = "",
-        seed: int = 0,
-        step_delay_ms: int = 0,
-        pause_before_actuation: bool = False,
-        reset_before_run: bool = True,
-        params_extra: Mapping[str, Any] | None = None,
+        self, *, policy_source: str, policy_id: str = "active_policy", task_id: str = "pick_green_and_place_zone",
+        task_instruction: str = "", seed: int = 0, step_delay_ms: int = 0, pause_before_actuation: bool = False,
+        reset_before_run: bool = True, params_extra: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Start a governed policy execution supporting live `Take over` and clarification pauses."""
         with self._cond:
@@ -2209,39 +1875,21 @@ class HITLSessionController:
             self._takeover_reason = ""
             self._takeover_id = None
             self._host_authority = {"control_owner": "policy", "stopped": False}
-            self._pending_proposal = None
-            self._initial_defect_proposal = None
-            self._scene_before_takeover = None
-            self._initial_scene_before_takeover = None
-            self._robot_before_takeover = None
-            self._initial_robot_before_takeover = None
-            self._trace_before_takeover = []
-            self._selected_target = None
-            self._selected_zone = None
-            self._focus = None
-            self._operator_actions = []
-            self._intervention_mode = None
-            self._verified_hold = False
-            self._grasped_object_id = None
-            self._verified_placement = False
-            self._placed_zone_id = None
-            self._placed_object_id = None
+            self._pending_proposal = self._initial_defect_proposal = None
+            self._scene_before_takeover = self._initial_scene_before_takeover = None
+            self._robot_before_takeover = self._initial_robot_before_takeover = None
+            self._trace_before_takeover, self._operator_actions = [], []
+            self._selected_target = self._selected_zone = self._focus = self._intervention_mode = None
+            self._verified_hold = self._verified_placement = False
+            self._grasped_object_id = self._placed_zone_id = self._placed_object_id = None
             self._human_interventions = 0
-            self._pending_disposition = None
-            self._pending_operator_note = ""
-            self._handback_signal = None
-            self._last_resumption_detail = None
-            self._pending_clarification = None
+            self._pending_disposition, self._pending_operator_note = None, ""
+            self._handback_signal = self._last_resumption_detail = self._pending_clarification = None
             self._clarification_resolution = None
             self._clarification_resolutions_count = 0
             self._rescan_required = False
-            self._last_rescan_summary = None
-            self._scene_before_pause = None
-            self._live_trace = []
-            self._journal_entries = []
-            self._last_error = None
-            self._last_result = None
-            self._last_correction_id = None
+            self._last_rescan_summary = self._scene_before_pause = self._last_error = self._last_result = self._last_correction_id = None
+            self._live_trace, self._journal_entries = [], []
             self._cancel_token = CancellationToken()
             self._state = "running_policy"
             self._persist_clarification_locked()
@@ -2307,14 +1955,7 @@ class HITLSessionController:
                             self._state = "failed"
                         self._persist_gate_state_locked()
                         self._last_error = "; ".join(ast_res["violations"])
-                        self._last_result = {
-                            "job_id": self._job_id,
-                            "task_passed": False,
-                            "task_passed_unassisted": False,
-                            "human_interventions": 0,
-                            "status": "ast_preflight_rejected",
-                            "detail": self._last_error,
-                        }
+                        self._last_result = {"job_id": self._job_id, "task_passed": False, "task_passed_unassisted": False, "human_interventions": 0, "status": "ast_preflight_rejected", "detail": self._last_error}
                         self._cond.notify_all()
                     return
 
@@ -2328,12 +1969,7 @@ class HITLSessionController:
                     except Exception:  # noqa: BLE001
                         pass
 
-                def _before_mcp_call(
-                    tool_name: str,
-                    call_args: Mapping[str, Any],
-                    trace_so_far: list[dict[str, Any]],
-                    is_read_only: bool,
-                ) -> None:
+                def _before_mcp_call(tool_name: str, call_args: Mapping[str, Any], trace_so_far: list[dict[str, Any]], is_read_only: bool) -> None:
                     with self._cond:
                         self._live_trace = list(trace_so_far)
                     if is_read_only:
@@ -2342,31 +1978,14 @@ class HITLSessionController:
                     held_now = str(robot_now.get("grasped_object_id")) if robot_now.get("grasped_object_id") else None
                     inferred_obj = infer_proposed_target_object(call_args, scene_now, held_object_id=held_now)
                     inferred_zone = infer_proposed_target_zone(call_args, scene_now)
-                    proposal = {
-                        "step_index": len(trace_so_far) + 1,
-                        "subroutine": self._infer_active_subroutine(tool_name),
-                        "tool": tool_name,
-                        "arguments": dict(call_args),
-                        "inferred_target_id": inferred_obj,
-                        "inferred_zone_id": inferred_zone,
-                    }
+                    proposal = {"step_index": len(trace_so_far) + 1, "subroutine": self._infer_active_subroutine(tool_name), "tool": tool_name, "arguments": dict(call_args), "inferred_target_id": inferred_obj, "inferred_zone_id": inferred_zone}
                     with self._cond:
                         self._pending_proposal = proposal
                         if self._pause_before_actuation and not self._takeover_requested and self._human_interventions == 0:
                             self._pause_before_actuation = False
-                            self._engage_takeover_locked(
-                                reason="Paused before actuation for operator inspection",
-                                robot_snap=robot_now,
-                                scene_snap=scene_now,
-                                trace_snap=list(trace_so_far),
-                            )
+                            self._engage_takeover_locked(reason="Paused before actuation for operator inspection", robot_snap=robot_now, scene_snap=scene_now, trace_snap=list(trace_so_far))
                         elif self._takeover_requested:
-                            self._engage_takeover_locked(
-                                reason=self._takeover_reason or "Operator requested takeover",
-                                robot_snap=robot_now,
-                                scene_snap=scene_now,
-                                trace_snap=list(trace_so_far),
-                            )
+                            self._engage_takeover_locked(reason=self._takeover_reason or "Operator requested takeover", robot_snap=robot_now, scene_snap=scene_now, trace_snap=list(trace_so_far))
 
                     if self._step_delay_ms > 0:
                         deadline = time.monotonic() + (self._step_delay_ms / 1000.0)
@@ -2374,23 +1993,12 @@ class HITLSessionController:
                             while not self._takeover_requested and time.monotonic() < deadline:
                                 if self._cancel_token and self._cancel_token.is_cancelled:
                                     break
-                                rem = max(0.005, deadline - time.monotonic())
-                                self._cond.wait(timeout=min(0.05, rem))
+                                self._cond.wait(timeout=min(0.05, max(0.005, deadline - time.monotonic())))
                             if self._takeover_requested and self._state in ("running_policy", "resuming_policy"):
-                                self._engage_takeover_locked(
-                                    reason=self._takeover_reason or "Operator requested takeover",
-                                    robot_snap=robot_now,
-                                    scene_snap=scene_now,
-                                    trace_snap=list(trace_so_far),
-                                )
+                                self._engage_takeover_locked(reason=self._takeover_reason or "Operator requested takeover", robot_snap=robot_now, scene_snap=scene_now, trace_snap=list(trace_so_far))
 
                     with self._cond:
-                        while self._state in (
-                            "awaiting_host_takeover",
-                            "takeover_unconfirmed",
-                            "operator_control",
-                            "handback_reconciling",
-                        ):
+                        while self._state in ("awaiting_host_takeover", "takeover_unconfirmed", "operator_control", "handback_reconciling"):
                             if self._cancel_token and self._cancel_token.is_cancelled:
                                 raise ExecutionAbortedError("Execution aborted during operator takeover")
                             self._cond.wait(timeout=0.1)
@@ -2399,34 +2007,18 @@ class HITLSessionController:
                             self._handback_signal = None
                             raise sig
 
-                def _after_mcp_call(
-                    tool_name: str,
-                    call_args: Mapping[str, Any],
-                    payload: Any,
-                ) -> Any:
+                def _after_mcp_call(tool_name: str, call_args: Mapping[str, Any], payload: Any) -> Any:
                     if tool_name != "request_operator_confirmation":
                         return payload
                     _, scene_now = self._read_live_mcp_scene_and_robot(client, tool_names)
-                    raw_req = dict(call_args)
-                    if isinstance(payload, Mapping):
-                        raw_req = {**dict(payload), **dict(call_args)}
+                    raw_req = {**dict(payload), **dict(call_args)} if isinstance(payload, Mapping) else dict(call_args)
                     with self._cond:
-                        self._pending_clarification = self._build_clarification_payload(
-                            raw_req,
-                            scene_snap=scene_now,
-                            pause_origin="mcp_tool_call",
-                        )
+                        self._pending_clarification = self._build_clarification_payload(raw_req, scene_snap=scene_now, pause_origin="mcp_tool_call")
                         self._clarification_resolution = None
                         self._state = "awaiting_clarification"
                         self._persist_clarification_locked()
                         self._cond.notify_all()
-                        while self._state in (
-                            "awaiting_clarification",
-                            "awaiting_host_takeover",
-                            "takeover_unconfirmed",
-                            "operator_control",
-                            "handback_reconciling",
-                        ):
+                        while self._state in ("awaiting_clarification", "awaiting_host_takeover", "takeover_unconfirmed", "operator_control", "handback_reconciling"):
                             if self._cancel_token and self._cancel_token.is_cancelled:
                                 raise ExecutionAbortedError("Execution aborted while awaiting operator clarification")
                             self._cond.wait(timeout=0.1)
@@ -2437,9 +2029,7 @@ class HITLSessionController:
                         resolution = dict(self._clarification_resolution or {})
                     return {
                         **(dict(payload) if isinstance(payload, Mapping) else {}),
-                        "ok": True,
-                        "status": "confirmed",
-                        "receipt": "confirmed",
+                        "ok": True, "status": "confirmed", "receipt": "confirmed",
                         "selected_option": resolution.get("selected_option"),
                         "confirmed_target_id": resolution.get("confirmed_target_id"),
                         "confirmed_zone_id": resolution.get("confirmed_zone_id"),
@@ -2454,28 +2044,15 @@ class HITLSessionController:
                                 self._live_trace = list(self._active_proxy.trace)
                                 self._journal_entries = list(self._active_proxy.journal_entries)
 
-                proxy = GovernedMCPProxy(
-                    client,
-                    tools,
-                    journal_path=self._journal_path,
-                    run_tag=self._job_id or "hitl",
-                    max_calls=800,
-                    cancel_token=self._cancel_token,
-                    on_wire=self._on_wire,
-                    before_call=_before_mcp_call,
-                    after_call=_after_mcp_call,
-                    on_step_event=_on_hitl_step_event,
+                proxy = GovernedMcpProxy(
+                    client, tools, journal_path=self._journal_path, run_tag=self._job_id or "hitl", max_calls=800,
+                    cancel_token=self._cancel_token, on_wire=self._on_wire, before_call=_before_mcp_call,
+                    after_call=_after_mcp_call, on_step_event=_on_hitl_step_event,
                 )
                 with self._cond:
                     self._active_proxy = proxy
 
-                run_params: dict[str, Any] = {
-                    "command_prefix": self._job_id or "hitl",
-                    **host_reset_params,
-                    "task_id": self._task_id,
-                    "seed": self._seed,
-                    **extra,
-                }
+                run_params: dict[str, Any] = {"command_prefix": self._job_id or "hitl", **host_reset_params, "task_id": self._task_id, "seed": self._seed, "instruction": self._task_instruction, **extra}
                 resumption_mode = "none"
                 resumption_calls: list[dict[str, Any]] = []
                 ret_val: Any = None
@@ -3267,6 +2844,8 @@ class HITLSessionController:
 
     def _execute_single_pick(self, *, max_drift_m: float = 0.025) -> dict[str, Any]:
         """Execute atomic `operator_pick_object` for `self._selected_target` and verify hold."""
+        if (mm := self._detect_and_latch_takeover_mismatch()) is not None:
+            return {"ok": False, "status": "takeover_identity_mismatch", "state": "takeover_unconfirmed", "authority_mismatch": mm, "detail": self._last_error}
         with self._cond:
             if self._state != "operator_control" or not self._takeover_id:
                 return {"ok": False, "status": "takeover_unconfirmed", "detail": "Control has not been confirmed by the host."}
@@ -3600,6 +3179,8 @@ class HITLSessionController:
 
     def execute_selected_place(self, *, max_drift_m: float = 0.025) -> dict[str, Any]:
         """Step 2 of `Select zone -> Place held object`: verify zone binding, place held object, and verify release."""
+        if (mm := self._detect_and_latch_takeover_mismatch()) is not None:
+            return {"ok": False, "status": "takeover_identity_mismatch", "state": "takeover_unconfirmed", "authority_mismatch": mm, "detail": self._last_error}
         with self._cond:
             if self._state != "operator_control" or not self._takeover_id:
                 return {"ok": False, "status": "takeover_unconfirmed", "detail": "Control has not been confirmed by the host."}
@@ -3651,6 +3232,8 @@ class HITLSessionController:
     def execute_manual_action(self, *, action: str, params: Mapping[str, Any] | None = None) -> dict[str, Any]:
         """Execute a governed manual/teleoperation command while host confirms operator control."""
         act_name = str(action or "").strip()
+        if act_name != "reconcile_command" and (mm := self._detect_and_latch_takeover_mismatch()) is not None:
+            return {"ok": False, "status": "takeover_identity_mismatch", "state": "takeover_unconfirmed", "authority_mismatch": mm, "detail": self._last_error}
         with self._cond:
             if self._state != "operator_control" or not self._takeover_id:
                 return {"ok": False, "status": "takeover_unconfirmed", "detail": "Control has not been confirmed by the host."}
@@ -3906,6 +3489,8 @@ class HITLSessionController:
         reconcile_command_ids: Sequence[str] = (),
     ) -> dict[str, Any]:
         """Reconcile outstanding commands, hand control back to SIRA, and resume remaining stages."""
+        if (mm := self._detect_and_latch_takeover_mismatch()) is not None:
+            return {"ok": False, "status": "takeover_identity_mismatch", "state": "takeover_unconfirmed", "authority_mismatch": mm, "detail": self._last_error}
         req_mode = str(resumption_mode or "auto").strip()
         with self._cond:
             if self._state != "operator_control" or not self._takeover_id:
@@ -4035,7 +3620,7 @@ class HITLSessionController:
 
             # Reactive takeover path (no active worker thread before takeover): execute chosen resumption synchronously
             resumption_calls: list[dict[str, Any]] = []
-            proxy = GovernedMCPProxy(
+            proxy = GovernedMcpProxy(
                 client,
                 tools,
                 journal_path=self._journal_path,
@@ -4043,7 +3628,7 @@ class HITLSessionController:
                 max_calls=200,
                 on_wire=self._on_wire,
             )
-            run_params = {"task_id": self._task_id, "seed": self._seed, **self._params_extra, "hitl_resume": resume_ctx}
+            run_params = {"task_id": self._task_id, "seed": self._seed, "instruction": self._task_instruction, **self._params_extra, "hitl_resume": resume_ctx}
             if target_zone:
                 run_params["destination_zone"] = target_zone
 
@@ -4110,8 +3695,8 @@ class HITLSessionController:
 
     def _complete_placement_after_grasp(
         self,
-        proxy: GovernedMCPProxy,
-        client: MCPClient,
+        proxy: GovernedMcpProxy,
+        client: McpClient,
         tool_names: Sequence[str],
         *,
         destination_zone: str | None,
@@ -4316,6 +3901,7 @@ class HITLSessionController:
         drv = self._driver_getter()
         auth_fn = getattr(drv, "get_control_authority", None)
         live_auth = auth_fn() if callable(auth_fn) else None
+        self._detect_and_latch_takeover_mismatch(live_auth if isinstance(live_auth, Mapping) else None)
         env_fn = getattr(drv, "get_environment_interference_state", None)
         live_env = env_fn() if callable(env_fn) else None
         resumption_caps = inspect_policy_resumption_capabilities(self._policy_source) if self._policy_source else {}
@@ -4324,25 +3910,19 @@ class HITLSessionController:
         with self._cond:
             records = [r.to_dict() for r in self.corrections.list_records(limit=20)]
             return {
-                "can_start_or_reset": self._can_start_or_reset_locked()[0],
-                "state": self._state,
-                "job_id": self._job_id,
+                "can_start_or_reset": self._can_start_or_reset_locked()[0], "state": self._state, "job_id": self._job_id,
                 "embodiment_id": self._embodiment_id or getattr(drv, "driver_name", "unknown"),
                 "evidence_source": self._evidence_source or getattr(drv, "evidence_source", "simulator"),
-                "task_id": self._task_id,
-                "task_instruction": self._task_instruction,
-                "seed": self._seed,
-                "policy_id": self._policy_id,
-                "policy_sha256": self._policy_sha256,
-                "policy_resumption_capabilities": resumption_caps,
-                "available_actions": available_actions,
-                "deduced_operations": deduced,
-                "human_interventions": int(self._human_interventions),
+                "task_id": self._task_id, "task_instruction": self._task_instruction, "seed": self._seed,
+                "policy_id": self._policy_id, "policy_sha256": self._policy_sha256,
+                "policy_resumption_capabilities": resumption_caps, "available_actions": available_actions,
+                "deduced_operations": deduced, "human_interventions": int(self._human_interventions),
                 "clarification_resolutions": int(self._clarification_resolutions_count),
                 "rescan_required": bool(self._rescan_required),
                 "last_rescan_summary": dict(self._last_rescan_summary) if self._last_rescan_summary else None,
                 "environment_interference": dict(live_env) if isinstance(live_env, Mapping) else None,
                 "takeover_id": self._takeover_id,
+                "authority_mismatch": dict(self._authority_mismatch) if self._authority_mismatch else None,
                 "host_authority": (
                     {**(dict(live_auth) if isinstance(live_auth, Mapping) else {}), **dict(self._host_authority)}
                     if self._state == "takeover_unconfirmed"
@@ -4353,23 +3933,15 @@ class HITLSessionController:
                 "scene_before_takeover": dict(self._scene_before_takeover) if self._scene_before_takeover else None,
                 "selected_target": dict(self._selected_target) if self._selected_target else None,
                 "selected_zone": dict(self._selected_zone) if self._selected_zone else None,
-                "intervention_mode": self._intervention_mode,
-                "verified_hold": bool(self._verified_hold),
-                "verified_placement": bool(self._verified_placement),
-                "grasped_object_id": self._grasped_object_id,
-                "placed_zone_id": self._placed_zone_id,
-                "operator_actions": list(self._operator_actions),
+                "intervention_mode": self._intervention_mode, "verified_hold": bool(self._verified_hold),
+                "verified_placement": bool(self._verified_placement), "grasped_object_id": self._grasped_object_id,
+                "placed_zone_id": self._placed_zone_id, "operator_actions": list(self._operator_actions),
                 "in_flight_call": self._active_proxy.snapshot_in_flight() if self._active_proxy is not None else None,
-                "live_trace": list(self._live_trace[-25:]),
-                "journal_entries": list(self._journal_entries[-25:]),
-                "last_error": self._last_error,
-                "last_result": dict(self._last_result) if self._last_result else None,
-                "last_correction_id": self._last_correction_id,
-                "corrections": records,
+                "live_trace": list(self._live_trace[-25:]), "journal_entries": list(self._journal_entries[-25:]),
+                "last_error": self._last_error, "last_result": dict(self._last_result) if self._last_result else None,
+                "last_correction_id": self._last_correction_id, "corrections": records,
                 "unresolved_skill_defects": sum(
-                    1
-                    for r in records
-                    if not r.get("resolved")
-                    and r.get("disposition") in (DISPOSITION_SKILL_DEFECT, DISPOSITION_ROBOT_RECOVERY_DEFECT, DISPOSITION_CLARIFICATION_NEEDED)
+                    1 for r in records
+                    if not r.get("resolved") and r.get("disposition") in (DISPOSITION_SKILL_DEFECT, DISPOSITION_ROBOT_RECOVERY_DEFECT, DISPOSITION_CLARIFICATION_NEEDED)
                 ),
             }

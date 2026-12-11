@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-12-08",
+  "common_brief": "你是独立的只读验证员。执行前读 AGENTS.md §1–§4，失败按 §4.1 处理。唯一运行入口是 tools/run_cap_workspace.py。只有产品内的 SiraAgentEngine 可以在 Stage 1 开发集上生成和修复策略。验证会话对源码、测试和 EKB 永久只读，仅由标准入口写回执。不得手改策略、提供起始代码、把动作步骤或坐标写进提示或 FACTS，也不得请别的会话代改。seen_dev 单次失败由引擎在既定预算内自主探测、归因和修复。预算用尽则保留原分；反复出现生成缺陷或发现通用能力缺失时，按 §4.1 在 beads 建单或追加证据。记录首个可观测分歧、所属层或尚缺证据、复现入口及验收条件。评测期间不请求热修。Stage 2 只运行冻结 SHA，0 在线代码生成。unseen_blind 或 full_official_frozen 失败必须保留原始回执并停止，盲测轨迹和评分反馈不得进入 Stage 1。研发在独立开发样例上复现并补回归；引擎重新演化并通过 Gate 2 后，验证员才用新冻结 SHA 做新一轮盲测。单个 workspace 分数提升只记作产出改进。声称 SIRA 生成能力提升时，研发须按 §4.1 用独立 workspace、相同起点及预算让新旧引擎重新生成，在独立开发变体上对照验收。分开报告三类 split 的成绩，禁止用 seen_dev 对比官方全榜。",
+  "assignments": {
+    "LADDER": {
+      "status": "active",
+      "active": true,
+      "subject": "Read-only Two-Phase CaP verification on LADDER",
+      "source": "https://ladder.insait.ai/",
+      "brief": "使用 tools/run_cap_workspace.py 搭配 benchmarks/drivers/ladder_*_driver.py（Plane 1）+ EvidenceScene v0.13+（Plane 2）+ SiraCanonicalMcpHost（Plane 3）+ SiraAgentEngine（Plane 4）执行 Stage 1（开发集自进化）与 Stage 2（盲测集 0-codegen 评测）。严格只读运行，不改任何代码；记录原生评测分数与回执，发现通用基础设施缺陷时仅通过 bd create 提交客观 Issue。"
+    },
+    "RoboColiseum": {
+      "status": "active",
+      "active": true,
+      "subject": "Read-only Two-Phase CaP verification on RoboColiseum",
+      "source": "https://robocoliseum.ai/api/challenge/leaderboard/v2?model_type=agent&page=1&per-page=20",
+      "brief": "使用 tools/run_cap_workspace.py 搭配 benchmarks.drivers.robocoliseum_driver:RoboColiseumDriver（Plane 1）+ EvidenceScene v0.13+（Plane 2）+ SiraCanonicalMcpHost（Plane 3）+ SiraAgentEngine（Plane 4）执行 Stage 1 自进化与 Stage 2 盲测验证。严格只读运行，不改任何代码；如实记录原生 PBW/E2E 回执，发现通用感知、运动学或引擎缺陷时仅通过 bd create 提交客观 Issue。"
+    },
+    "RoboDojo": {
+      "status": "paused_by_operator",
+      "active": false,
+      "subject": "PAUSED — Do not run RoboDojo",
+      "source": "https://robodojo-benchmark.com/",
+      "brief": "已由操作员明确叫停（PAUSED）。在 LADDER 与 RoboColiseum 验证闭环及基础设施清理稳定前，严禁启动 RoboDojo 运行或修改相关代码。"
+    },
+    "RoboCasa365": {
+      "status": "paused_by_operator",
+      "active": false,
+      "subject": "PAUSED — Do not run RoboCasa365",
+      "source": "https://robocasa.ai/leaderboard",
+      "brief": "已由操作员明确叫停（PAUSED）。在 LADDER 与 RoboColiseum 验证闭环及基础设施清理稳定前，严禁启动 RoboCasa365 运行或修改相关代码。"
+    }
+  }
+}

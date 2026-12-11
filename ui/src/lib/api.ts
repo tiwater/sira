@@ -1,12 +1,71 @@
 import type { JournalEntry } from "../components/intent-journal"
 import { useEffect, useRef, useState } from "react"
+import type {
+  BenchmarkLogEntry,
+  FactsCalibrationEntry,
+  Gate2Summary,
+  SkillRegressionSummary,
+  WorkspaceSpecItem,
+} from "./v2-types"
+
+export type * from "./v2-types"
 
 export const base = "/sira/"
 
+let workspaceScopeOverride: string | null = null
+
+export function stripWorkspacePath(pathname: string): { urlWorkspaceId: string | null; subPath: string } {
+  const withoutBase = pathname.startsWith("/sira/")
+    ? pathname.slice("/sira".length)
+    : pathname === "/sira"
+      ? "/"
+      : pathname || "/"
+  const match = withoutBase.match(/^\/w\/([^/]+)(\/.*)?$/)
+  if (!match) return { urlWorkspaceId: null, subPath: withoutBase || "/" }
+  let decoded = match[1]
+  try {
+    decoded = decodeURIComponent(match[1])
+  } catch {}
+  return { urlWorkspaceId: decoded || null, subPath: match[2] || "/" }
+}
+
+export function buildWorkspaceRoute(targetSubPath: string, workspaceId?: string | null): string {
+  const cleanSub = targetSubPath.startsWith("/") ? targetSubPath : "/" + targetSubPath
+  if (!workspaceId) return cleanSub
+  return `/w/${encodeURIComponent(workspaceId)}${cleanSub === "/" ? "" : cleanSub}`
+}
+
+export function setWorkspaceScope(workspaceId: string | null) {
+  workspaceScopeOverride = workspaceId ? workspaceId.trim() || null : null
+}
+
+export function getWorkspaceScope(): string | null {
+  if (workspaceScopeOverride) return workspaceScopeOverride
+  if (typeof location === "undefined") return null
+  return stripWorkspacePath(location.pathname).urlWorkspaceId
+}
+
+export function scopedBaseUrl(workspaceId?: string | null): string {
+  const wid = workspaceId !== undefined ? workspaceId : getWorkspaceScope()
+  return wid ? `${base}w/${encodeURIComponent(wid)}/` : base
+}
+
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(base + "api/" + path, { cache: "no-store", ...options })
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  const data = await response.json()
+  const wid = getWorkspaceScope()
+  const headers = new Headers(options?.headers || undefined)
+  if (wid && !headers.has("X-Sira-Workspace-Id")) {
+    headers.set("X-Sira-Workspace-Id", wid)
+  }
+  const url = path.startsWith("workspaces") ? base + "api/" + path : scopedBaseUrl(wid) + "api/" + path
+  const response = await fetch(url, { cache: "no-store", ...options, headers })
+  const text = await response.text()
+  let data: Record<string, unknown> = {}
+  try {
+    data = text ? (JSON.parse(text) as Record<string, unknown>) : {}
+  } catch {
+    if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  }
+  if (!response.ok) throw new Error(data.error ? String(data.error) : `Request failed (${response.status})`)
   if (data.error) throw new Error(String(data.error))
   return data as T
 }
@@ -23,7 +82,9 @@ const inFlightReads = new Map<string, Promise<unknown>>()
 const cacheListeners = new Map<string, Set<() => void>>()
 
 function makeCacheKey(path: string, retainScope?: number) {
-  return retainScope !== undefined ? `${retainScope}|${path}` : path
+  const wid = path.startsWith("workspaces") ? "_" : (getWorkspaceScope() || "_")
+  const scopedPath = `${wid}::${path}`
+  return retainScope !== undefined ? `${retainScope}|${scopedPath}` : scopedPath
 }
 
 function setCacheEntry(key: string, entry: CacheEntry) {
@@ -66,7 +127,8 @@ export function seedReadCache<T>(path: string, data: T, retainScope?: number, re
 /** Mark cached entries stale (or remove them when hard=true) so the next mount/poll revalidates immediately. */
 export function invalidateReadCache(prefix?: string, hard = false) {
   for (const [key, entry] of [...readCache.entries()]) {
-    const path = key.includes("|") ? key.slice(key.indexOf("|") + 1) : key
+    const afterPipe = key.includes("|") ? key.slice(key.indexOf("|") + 1) : key
+    const path = afterPipe.includes("::") ? afterPipe.slice(afterPipe.indexOf("::") + 2) : afterPipe
     if (!prefix || path.startsWith(prefix)) {
       if (hard) readCache.delete(key)
       else readCache.set(key, { ...entry, fetchedAt: 0 })
@@ -232,6 +294,9 @@ export function useRead<T>(
 export interface Skill {
   skill_name: string; task_id?: string; skill_py_path: string; skill_md_path: string; embodiment_id: string
   status: string; evidence_source: string; verified_seeds?: number[]; promotion_stage?: string
+  policy_version?: string | null; code_sha256?: string; source_sha256?: string; verified_utc?: string
+  regression_summary?: SkillRegressionSummary | null; regressed_tasks?: string[]
+  mounted_in_sandbox?: boolean; invoke_syntax?: string | null
   verify_detail?: string; verify_metrics?: Record<string, unknown>; mcp_tools_sha256?: string
 }
 export interface InFlightCall {
@@ -323,6 +388,7 @@ export interface RevisionBaseline {
 }
 export interface ScenarioDefinition {
   id: string; name: string; task_id: string; instruction: string; rounds: number; revision: number
+  mode?: "online_episode" | "skill_distill" | string; max_turns?: number
   default_seed?: number; readonly_leaderboard?: boolean
 }
 
@@ -385,9 +451,11 @@ export interface IterationExecution {
   unknown_events_observed?: number
   queried_after_unknown?: boolean
   runtime_error?: string | null
+  route_path?: string
   verify_result?: { passed?: boolean; status?: string; detail?: string; metrics?: Record<string, unknown> } | null
 }
 export interface Evolution {
+  workspace?: WorkspaceSpecItem
   model_profile?: string
   scenarios: ScenarioDefinition[]
   engine?:string; kb_branch?:string
@@ -417,6 +485,7 @@ export interface CapabilityCheck {
 }
 export interface Host {
   observation_id?: string
+  workspace?: WorkspaceSpecItem | null
   capability_check?: CapabilityCheck
   driver: string
   evidence_source: string
@@ -427,8 +496,15 @@ export interface Host {
   run_state?: { running: boolean }
 }
 export interface Knowledge {
-  branch:string; tags:string[]; workspace_stats?: {sqlite_ledgers?:string[]; llm_calls_logged?:number; mcp_wire_logged?:number; recordings_count?:number}; facts_md:string; forbidden_md:string; skills:Skill[]
-  git_log:{sha:string; short_sha:string; subject:string; date:string}[]
+  workspace?: WorkspaceSpecItem
+  repo_path?: string
+  branch:string; branches?: string[]; tags:string[]
+  policy_semver_tags?: string[]; latest_policy_version?: string | null; next_policy_semver?: string
+  mounted_skills?: string[]; gate2_summary?: Gate2Summary
+  facts_calibration?: FactsCalibrationEntry[]
+  benchmark_log_md?: string; benchmark_log_entries?: BenchmarkLogEntry[]
+  workspace_stats?: {sqlite_ledgers?:string[]; llm_calls_logged?:number; mcp_wire_logged?:number; recordings_count?:number}; facts_md:string; forbidden_md:string; skills:Skill[]
+  git_log:{sha:string; short_sha:string; subject:string; date:string; refs?: string}[]
 }
 
 export interface SceneObjectItem {

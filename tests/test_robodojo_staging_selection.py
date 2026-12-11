@@ -1,6 +1,6 @@
 import pytest
 
-from benchmarks.robodojo_trax.staging_selection import select
+from benchmarks.robodojo.staging_selection import select
 
 
 def test_requires_both_routes_and_support_in_all_views():

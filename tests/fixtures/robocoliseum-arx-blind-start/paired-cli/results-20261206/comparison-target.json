@@ -1,0 +1,318 @@
+{
+  "observed_on": "2026-12-06",
+  "season": 2,
+  "model_type": "agent",
+  "public_source": "https://robocoliseum.ai/api/challenge/leaderboard/v2?model_type=agent&page=1&per-page=20",
+  "acceptance": "Official SIRA overall score strictly above the contemporaneous official Auriga overall score on the same Season II Agent leaderboard.",
+  "snapshot": [
+    {
+      "model_name": "Auriga",
+      "rank": 1,
+      "score": 0.4231433333333333,
+      "boards": [
+        {
+          "board": "finemanip",
+          "score": 0.6066625
+        },
+        {
+          "board": "crsemb",
+          "score": 0.3705833333333333
+        },
+        {
+          "board": "wbc",
+          "score": 0.5145875
+        },
+        {
+          "board": "dexmanip",
+          "score": 0.20074
+        }
+      ],
+      "submit_time": "2026-11-27 07:26:05"
+    },
+    {
+      "model_name": "GPT-6.2 Astra",
+      "rank": 3,
+      "score": 0.27374343673,
+      "boards": [
+        {
+          "board": "finemanip",
+          "score": 0.40682509683
+        },
+        {
+          "board": "crsemb",
+          "score": 0.21737982019
+        },
+        {
+          "board": "wbc",
+          "score": 0.31009559759
+        },
+        {
+          "board": "dexmanip",
+          "score": 0.16067323231
+        }
+      ],
+      "submit_time": "2026-11-24 16:52:37"
+    }
+  ],
+  "auriga_detail_source": "https://robocoliseum.ai/api/challenge/leaderboard/v2/detail?user_uid=10ac1a22-0483-432c-bcbd-832575ff347f",
+  "auriga_task_scores": {
+    "finemanip": [
+      {
+        "name": "g2crsb90d_finemanip_insert_building_block",
+        "success_rate": 0.8,
+        "score": 0.832
+      },
+      {
+        "name": "g2crsb90d_finemanip_insert_coin_into_money_box",
+        "success_rate": 0.55,
+        "score": 0.6573
+      },
+      {
+        "name": "g2crsb90d_finemanip_insert_ethernet_cable",
+        "success_rate": 0.1,
+        "score": 0.276
+      },
+      {
+        "name": "g2crsb90d_finemanip_insert_straw_into_milk_tea_cup",
+        "success_rate": 0.6,
+        "score": 0.728
+      },
+      {
+        "name": "g2crsb90d_finemanip_install_bearing_shaft_seat5mm",
+        "success_rate": 0.05,
+        "score": 0.406
+      },
+      {
+        "name": "g2crsb90d_finemanip_phone_packaging",
+        "success_rate": 0.3,
+        "score": 0.452
+      },
+      {
+        "name": "g2crsb90d_finemanip_plug_charging_cable_into_phone",
+        "success_rate": 0.4,
+        "score": 0.528
+      },
+      {
+        "name": "g2crsb90d_finemanip_put_the_cap_on_the_pen_new",
+        "success_rate": 0.95,
+        "score": 0.974
+      }
+    ],
+    "crsemb": [
+      {
+        "name": "agilex_crsemb_hang_cups_on_cup_tree",
+        "success_rate": 0.2,
+        "score": 0.28
+      },
+      {
+        "name": "agilex_crsemb_keyboard_keycap_swap",
+        "success_rate": 0.2,
+        "score": 0.276
+      },
+      {
+        "name": "agilex_crsemb_open_short_trash_can_and_throw_garbage",
+        "success_rate": 0.75,
+        "score": 0.748
+      },
+      {
+        "name": "agilex_crsemb_scrape_chicken_bone_into_bin",
+        "success_rate": 0.3,
+        "score": 0.468
+      },
+      {
+        "name": "agilex_crsemb_write_uppercase_letter_with_pen",
+        "success_rate": 0,
+        "score": 0.16
+      },
+      {
+        "name": "arxone_crsemb_hang_cups_on_cup_tree",
+        "success_rate": 0.25,
+        "score": 0.338
+      },
+      {
+        "name": "arxone_crsemb_keyboard_keycap_swap",
+        "success_rate": 0.4,
+        "score": 0.464
+      },
+      {
+        "name": "arxone_crsemb_open_short_trash_can_and_throw_garbage",
+        "success_rate": 0.6,
+        "score": 0.704
+      },
+      {
+        "name": "arxone_crsemb_scrape_chicken_bone_into_bin",
+        "success_rate": 0.45,
+        "score": 0.582
+      },
+      {
+        "name": "arxone_crsemb_write_uppercase_letter_with_pen",
+        "success_rate": 0,
+        "score": 0.16
+      },
+      {
+        "name": "g1_crsemb_hang_cups_on_cup_tree",
+        "success_rate": 0.2,
+        "score": 0.312
+      },
+      {
+        "name": "g1_crsemb_keyboard_keycap_swap",
+        "success_rate": 0.15,
+        "score": 0.266
+      },
+      {
+        "name": "g1_crsemb_open_short_trash_can_and_throw_garbage",
+        "success_rate": 0.85,
+        "score": 0.89
+      },
+      {
+        "name": "g1_crsemb_scrape_chicken_bone_into_bin",
+        "success_rate": 0.25,
+        "score": 0.446
+      },
+      {
+        "name": "g1_crsemb_write_uppercase_letter_with_pen",
+        "success_rate": 0,
+        "score": 0.16
+      },
+      {
+        "name": "g2op_crsemb_hang_cups_on_cup_tree",
+        "success_rate": 0.35,
+        "score": 0.434
+      },
+      {
+        "name": "g2op_crsemb_keyboard_keycap_swap",
+        "success_rate": 0.05,
+        "score": 0.158
+      },
+      {
+        "name": "g2op_crsemb_open_short_trash_can_and_throw_garbage",
+        "success_rate": 0.7,
+        "score": 0.796
+      },
+      {
+        "name": "g2op_crsemb_scrape_chicken_bone_into_bin",
+        "success_rate": 0.3,
+        "score": 0.484
+      },
+      {
+        "name": "g2op_crsemb_write_uppercase_letter_with_pen",
+        "success_rate": 0,
+        "score": 0.16
+      },
+      {
+        "name": "agilex_crsemb_pour_50ml_into_graduated_cylinder",
+        "success_rate": 0,
+        "score": 0.152
+      },
+      {
+        "name": "arxone_crsemb_pour_50ml_into_graduated_cylinder",
+        "success_rate": 0,
+        "score": 0.152
+      },
+      {
+        "name": "g1_crsemb_pour_50ml_into_graduated_cylinder",
+        "success_rate": 0,
+        "score": 0.152
+      },
+      {
+        "name": "g2op_crsemb_pour_50ml_into_graduated_cylinder",
+        "success_rate": 0,
+        "score": 0.152
+      }
+    ],
+    "wbc": [
+      {
+        "name": "g2crsb90d_wbc_clean_the_blackboard",
+        "success_rate": 0.2,
+        "score": 0.5585
+      },
+      {
+        "name": "g2crsb90d_wbc_match_and_pick_from_conveyor",
+        "success_rate": 0.95,
+        "score": 0.95
+      },
+      {
+        "name": "g2crsb90d_wbc_open_the_door",
+        "success_rate": 0.75,
+        "score": 0.7956
+      },
+      {
+        "name": "g2crsb90d_wbc_pick_up_trash",
+        "success_rate": 0.85,
+        "score": 0.8748
+      },
+      {
+        "name": "g2crsb90d_wbc_put_the_plates_on_the_shelf",
+        "success_rate": 0.35,
+        "score": 0.3918
+      },
+      {
+        "name": "g2crsb90d_wbc_sending_food",
+        "success_rate": 0,
+        "score": 0.248
+      },
+      {
+        "name": "g2crsb90d_wbc_transport_cartons_to_table",
+        "success_rate": 0,
+        "score": 0.02
+      },
+      {
+        "name": "g2crsb90d_wbc_open_the_roller_shutter",
+        "success_rate": 0.15,
+        "score": 0.278
+      }
+    ],
+    "dexmanip": [
+      {
+        "name": "g2crsbwuji_dexmanip_cloth_hanger",
+        "success_rate": 0,
+        "score": 0.168
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_cover_cup_lid",
+        "success_rate": 0.25,
+        "score": 0.426
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_drawstring_bag",
+        "success_rate": 0,
+        "score": 0.084
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_fold_cloth",
+        "success_rate": 0.1,
+        "score": 0.32
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_pick_up_a_package",
+        "success_rate": 0.1,
+        "score": 0.4494
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_rubik_cube_solve",
+        "success_rate": 0,
+        "score": 0.112
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_stack_bowls",
+        "success_rate": 0.15,
+        "score": 0.214
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_take_the_book",
+        "success_rate": 0.05,
+        "score": 0.162
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_take_the_scissors",
+        "success_rate": 0,
+        "score": 0.072
+      },
+      {
+        "name": "g2crsbwuji_dexmanip_wok_flip",
+        "success_rate": 0,
+        "score": 0
+      }
+    ]
+  }
+}

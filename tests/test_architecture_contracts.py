@@ -13,8 +13,8 @@ import pytest
 
 from sira.agent_engine import SiraAgentEngine
 from sira.config import SceneConfig
-from sira.knowledge_base import ExecutableKnowledgeBase
-from sira.mcp_protocol import MCPClient
+from sira.knowledge_base import AuditTraceStore, ExecutableKnowledgeBase
+from sira.mcp_protocol import McpClient
 from sira.plugin import (
     list_backend_plugins,
     read_safe_robot_asset,
@@ -22,7 +22,7 @@ from sira.plugin import (
     resolve_backend_factory,
     rewrite_urdf_mesh_uris,
 )
-from sira.sandbox import CancellationToken, ExecutionAbortedError, GovernedMCPProxy
+from sira.sandbox import CancellationToken, ExecutionAbortedError, GovernedMcpProxy
 from sira.sim_host_server import StandaloneSimHostApp, create_sim_host_server
 
 
@@ -33,7 +33,7 @@ def test_unknown_robot_persistent_stdio_mcp_end_to_end(monkeypatch) -> None:
 
     with tempfile.TemporaryDirectory(prefix="trax-unknown-robot-") as tmp:
         ws = Path(tmp)
-        client = MCPClient(transport="stdio", command=[sys.executable, str(script)], timeout_s=10.0)
+        client = McpClient(transport="stdio", command=[sys.executable, str(script)], timeout_s=10.0)
         try:
             # 1. Verify persistent state across multiple RPCs inside the SAME subprocess
             _, init_resp, _ = client.rpc("initialize", {"protocolVersion": "2025-03-26"})
@@ -103,7 +103,10 @@ def test_unknown_robot_persistent_stdio_mcp_end_to_end(monkeypatch) -> None:
             assert it["execution"]["task_passed"] is True
             assert it["execution"]["non_idempotent_counts"]["fire_dispense_valve"] == 1
             assert any("sqlite.journal[fire_dispense_valve]" in e["action"] for e in it["journal_entries"])
-            assert engine.kb.current_branch() == "main"
+            # Interactive single-step execution stages on the EKB session branch and never publishes `main`.
+            assert engine.kb.current_branch().startswith("session/")
+            assert (it.get("promotion") or {}).get("promoted") is False
+            assert (it.get("promotion") or {}).get("stage") == "diagnostic_only"
         finally:
             client.close()
 
@@ -150,18 +153,18 @@ def test_so101_plugin_serves_urdf_manifest_and_assets_over_http() -> None:
     t.start()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        client = MCPClient(transport="http", url=f"http://127.0.0.1:{port}/mcp")
+        client = McpClient(transport="http", url=f"http://127.0.0.1:{port}/mcp")
         _, init_res, _ = client.rpc("initialize", {"protocolVersion": "2025-03-26"})
         info = init_res["result"]["serverInfo"]
-        assert info["urdf_uri"] == "trax://robot/urdf"
+        assert info["urdf_uri"] == "sira://robot/urdf"
         assert len(info["urdf_sha256"]) == 16
 
-        _, urdf_res, _ = client.rpc("resources/read", {"uri": "trax://robot/urdf"})
+        _, urdf_res, _ = client.rpc("resources/read", {"uri": "sira://robot/urdf"})
         urdf_xml = urdf_res["result"]["contents"][0]["text"]
         assert "<robot name=\"lerobot_so101\">" in urdf_xml
         assert "/assets/robot/assets/base_so101_v2.stl" in urdf_xml
 
-        _, man_res, _ = client.rpc("resources/read", {"uri": "trax://embodiment/manifest"})
+        _, man_res, _ = client.rpc("resources/read", {"uri": "sira://embodiment/manifest"})
         assert "kinematic_proximity_grasp_attach_58mm" in man_res["result"]["contents"][0]["text"]
 
         with opener.open(f"http://127.0.0.1:{port}/assets/robot/assets/base_so101_v2.stl", timeout=5) as r:
@@ -190,12 +193,12 @@ def test_so101_plugin_serves_urdf_manifest_and_assets_over_http() -> None:
 def test_operator_abort_cancellation_token_stops_governed_proxy(tmp_path: Path) -> None:
     """CancellationToken immediately halts further MCP tool calls when operator aborts."""
     script = Path("examples/custom_mcp_robot/unknown_arm_mcp.py").resolve()
-    client = MCPClient(transport="stdio", command=[sys.executable, str(script)], timeout_s=10.0)
+    client = McpClient(transport="stdio", command=[sys.executable, str(script)], timeout_s=10.0)
     try:
         _, tools_resp, _ = client.rpc("tools/list", {})
         tools = tools_resp["result"]["tools"]
         tok = CancellationToken()
-        proxy = GovernedMCPProxy(
+        proxy = GovernedMcpProxy(
             client,
             tools,
             journal_path=tmp_path / "j.sqlite",
@@ -213,8 +216,15 @@ def test_operator_abort_cancellation_token_stops_governed_proxy(tmp_path: Path) 
 def test_knowledge_base_multi_seed_gate_and_urdf_kinematics_drift(tmp_path: Path) -> None:
     """Multi-seed gate holds single-seed passes in candidate state and URDF changes quarantine skills."""
     kb = ExecutableKnowledgeBase(tmp_path)
-    br = kb.begin_session_branch("test-arm", "pick_task")
     src = "def run_policy(mcp, params):\n    return {'status': 'completed'}\n"
+    prompt_txt = "Synthesize `def run_policy(mcp, params):` for pick_task"
+    raw_txt = f"```python\n{src}```"
+    AuditTraceStore(tmp_path).append_llm_call({
+        "call_id": 1, "iter_index": 0, "origin": "llm_compile", "provider": "fixture", "model": "fixture-v1",
+        "prompt": prompt_txt, "prompt_chars": len(prompt_txt),
+        "raw_response": raw_txt, "response_chars": len(raw_txt), "extracted_source": src,
+    })
+    br = kb.begin_session_branch("test-arm", "pick_task")
 
     # Single seed fails min_verified_seeds=2 gate -> stays on session branch as candidate
     cand = kb.promote_verified_skill_to_main(
@@ -228,6 +238,7 @@ def test_knowledge_base_multi_seed_gate_and_urdf_kinematics_drift(tmp_path: Path
         verify_result={"passed": True, "detail": "seed0 ok"},
         verified_seeds=(0,),
         min_verified_seeds=2,
+        charter_satisfied=True,
     )
     assert cand["promoted"] is False
     assert cand["stage"] == "candidate"
@@ -245,6 +256,7 @@ def test_knowledge_base_multi_seed_gate_and_urdf_kinematics_drift(tmp_path: Path
         verify_result={"passed": True, "detail": "seeds 0,1 ok"},
         verified_seeds=(0, 1),
         min_verified_seeds=2,
+        charter_satisfied=True,
     )
     assert promo["promoted"] is True
     assert kb.current_branch() == "main"
@@ -280,7 +292,7 @@ def test_probe_preserves_attempt_when_host_receipt_is_lost(tmp_path):
             raise TimeoutError("reply lost")
 
     tools = [{"name": "move", "annotations": {"idempotentHint": False}}]
-    proxy = GovernedMCPProxy(LostReplyClient(), tools, journal_path=tmp_path / "claims.sqlite",
+    proxy = GovernedMcpProxy(LostReplyClient(), tools, journal_path=tmp_path / "claims.sqlite",
                              run_tag="probe", capture_probe_results=True)
     with pytest.raises(TimeoutError):
         proxy.move(distance=1)
@@ -301,7 +313,7 @@ def test_trace_preserves_nested_arguments_as_dispatched(tmp_path, lost):
                 raise TimeoutError("reply lost")
             return {}, {"result": {"content": [{"type": "text", "text": "{}"}]}}, 1
 
-    proxy = GovernedMCPProxy(Client(), [{"name": "targets"}], journal_path=tmp_path / "claims.sqlite",
+    proxy = GovernedMcpProxy(Client(), [{"name": "targets"}], journal_path=tmp_path / "claims.sqlite",
                              run_tag="observations", capture_probe_results=True)
     completed = []
     if lost:

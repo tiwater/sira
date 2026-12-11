@@ -1,8 +1,0 @@
-{
-  "task": "boxing_books_up_for_storage",
-  "collection": 0,
-  "instance": 0,
-  "evidence_source": "simulator",
-  "infrastructure_error": "The native renderer exited in material initialization before the first observation. Its libneuray.so could not load libGLU.so.1.",
-  "remediation": "Installed the headless GLU/X runtime libraries, then started a fresh episode. Its scored receipt is in the behavior collection."
-}

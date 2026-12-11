@@ -7,7 +7,7 @@ import json
 import pytest
 from PIL import Image
 
-from benchmarks.robodojo_trax.stage_review import native_sheet
+from benchmarks.robodojo.stage_review import native_sheet
 
 
 def make_stage(tmp_path):
@@ -46,8 +46,8 @@ def test_review_rejects_identity_drift_after_lift(tmp_path):
 
 
 def test_stage_contract_is_bound_to_training_image_before_review(tmp_path):
-    from benchmarks.robodojo_trax.stage_contract import compile_contract
-    from benchmarks.robodojo_trax.stage_review import review
+    from benchmarks.robodojo.stage_contract import compile_contract
+    from benchmarks.robodojo.stage_review import review
 
     image = tmp_path/"training.jpg"
     Image.new("RGB", (32,24), color="black").save(image)
@@ -65,7 +65,7 @@ def test_stage_contract_is_bound_to_training_image_before_review(tmp_path):
 
 
 def test_transport_requires_both_retention_and_release_relation():
-    from benchmarks.robodojo_trax.stage_review import transport_verdict
+    from benchmarks.robodojo.stage_review import transport_verdict
     assert transport_verdict("no", "yes") == "no"
     assert transport_verdict("yes", "unclear") == "unclear"
     assert transport_verdict("yes", "yes") == "yes"

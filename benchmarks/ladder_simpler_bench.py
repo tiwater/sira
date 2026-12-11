@@ -12,7 +12,7 @@ workspace) as an architectural testcase for TRAX's three-owner design:
    - Parses the natural-language `instruction` string (`TASKS.md` grammar) into explicit goal specs
      (`unordered`, `ordered`, `revisit`, `transfer`, `exclude_distractor`).
 
-2. **TRAX Policy Governance (`SiraAgentEngine` + `GovernedMCPProxy` + `evaluate_pareto_gate`)**:
+2. **TRAX Policy Governance (`SiraAgentEngine` + `GovernedMcpProxy` + `evaluate_pareto_gate`)**:
    - Explores & synthesizes `def run_policy(mcp, params):` ONLY on short-horizon calibration tasks
      (`N <= 3` subgoals, dev layouts `0..3`), evolves from real physical failure traces (pile roll-off,
      elongated utensil jaw-yaw mismatch, forearm camera self-occlusion), and freezes the verified code
@@ -48,21 +48,32 @@ from sira.agent_engine import SiraAgentEngine
 from sira.attribution import classify_mcp_execution
 from sira.benchmark import percentile, wilson_ci_95
 from sira.contracts import digest
-from sira.mcp_protocol import MCPClient, MCPResourceSpec, MCPServer, MCPToolSpec, format_mcp_tools_for_prompt
+from sira.evidencescene_bridge import CalibratedRGBDFrame, SiraEvidenceSceneBridge
+from sira.execution_guards import classify_flat_receptacle_interior
+from sira.mcp_protocol import McpClient, McpResourceSpec, McpServer, McpToolSpec, format_mcp_tools_for_prompt
 from sira.model_profiles import ModelProfile
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.open_vocab_recall import (
+    box_iou_xyxy,
+    deduplicate_3d_detections,
+    enforce_inventory_conservation,
+    filter_solo_boxes_against_receptacles,
+    map_crop_detections_to_full_frame,
+    plan_missing_category_residual_crops,
+    select_missing_categories_by_multiplicity,
+)
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.self_audit import evaluate_pareto_gate
 
 
-LADDER_SIMPLER_BENCH_VERSION = "SIRA-LADDER-SimplerEnvLong-v1.3"
+LADDER_SIMPLER_BENCH_VERSION = "SIRA-LADDER-SimplerEnvLong-v2.10"
 
 LADDER_CAPABILITY_CONTRACT: dict[str, Any] = {
     "contract_id": "sira.ladder.simplerenv_long.widowx.v1",
     "evidence_source": "simulator",
     "observation_contract": "calibrated_rgbd_agent_track",
     "hardware_approval": False,
-    "perception_owner": "EvidenceScene_v3.3.1+CalibratedRGBDTabletop3D",
-    "policy_governance": "SiraAgentEngine+GovernedMCPProxy",
+    "perception_owner": "EvidenceScene_v4.11+CalibratedRGBDTabletop3D",
+    "policy_governance": "SiraAgentEngine+GovernedMcpProxy",
     "execution_authority": "LadderSimplerWidowX250SHost",
     "privileged_simulator_state_exposed": False,
     "arm_limits": {
@@ -255,12 +266,42 @@ def _clean_open_vocab_noun_phrase(seg: str) -> tuple[str, str, int] | None:
     return (canon, natural, count)
 
 
+def _is_singular_noun_segment(seg: str) -> bool:
+    """Return True when an English noun segment is grammatically singular (cardinality 1)."""
+    tokens = [re.sub(r"[^a-z0-9_-]", "", t) for t in seg.strip().lower().split()]
+    tokens = [t for t in tokens if t]
+    if not tokens:
+        return False
+    plural_determiners = {"both", "all", "every", "some", "several", "many"}
+    skip_det = {"a", "an", "the"} | plural_determiners
+    noun_tokens: list[str] = []
+    for tok in tokens:
+        if tok in plural_determiners:
+            return False
+        if tok.isdigit():
+            if int(tok) != 1:
+                return False
+            continue
+        if tok in _WORD_NUMS:
+            if tok not in ("a", "an", "the") and int(_WORD_NUMS[tok]) != 1:
+                return False
+            continue
+        if tok in skip_det:
+            continue
+        noun_tokens.append(tok)
+    if not noun_tokens:
+        return False
+    head = noun_tokens[-1]
+    return _singularize_english_word(head) == head
+
+
 def extract_open_vocab_queries(instruction: str) -> dict[str, Any]:
     """Extract open-vocabulary receptacle and object phrases purely from English syntax (`tuned_on_ladder=False`)."""
     raw = str(instruction or "").strip()
     low = raw.lower().rstrip(".")
     rec_map: dict[str, str] = {}
     obj_map: dict[str, str] = {}
+    singular_excl: list[str] = []
     include_unlabeled_fg = bool(re.search(r"\beverything\b", low))
 
     def _add_rec(txt: str) -> str:
@@ -271,7 +312,7 @@ def extract_open_vocab_queries(instruction: str) -> dict[str, Any]:
         rec_map.setdefault(cid, nat)
         return cid
 
-    def _add_objs(phrase: str) -> list[tuple[str, int]]:
+    def _add_objs(phrase: str, *, record_singular_excl: bool = False) -> list[tuple[str, int]]:
         parts = [s.strip() for s in re.split(r",|\band\b", phrase.strip().lower()) if s.strip()]
         items: list[tuple[str, int]] = []
         for seg in parts:
@@ -280,17 +321,19 @@ def extract_open_vocab_queries(instruction: str) -> dict[str, Any]:
                 cid, nat, cnt = parsed
                 obj_map.setdefault(cid, nat)
                 items.append((cid, cnt))
+                if record_singular_excl and _is_singular_noun_segment(seg) and cid not in singular_excl:
+                    singular_excl.append(cid)
         return items
 
     if low.startswith("first "):
         clauses = [c.strip() for c in re.split(r",\s*then\s+|\bthen\s+", re.sub(r"^first\s+", "", low)) if c.strip()]
         for cl in clauses:
-            m = re.match(r"(?:put|move)\s+(.+?)\s+on\s+(.+)$", cl)
+            m = re.match(r"(?:put|move)\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", cl)
             if m:
                 _add_objs(m.group(1))
                 _add_rec(m.group(2))
-    elif (m_exc := re.match(r"put\s+everything\s+except\s+(.+?)\s+on\s+(.+)$", low)) is not None:
-        _add_objs(m_exc.group(1))
+    elif (m_exc := re.match(r"put\s+everything\s+except\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", low)) is not None:
+        _add_objs(m_exc.group(1), record_singular_excl=True)
         _add_rec(m_exc.group(2))
     elif (m_tr := re.match(r"move\s+(.+?)\s+from\s+(.+?)\s+to\s+(.+)$", low)) is not None:
         _add_objs(m_tr.group(1))
@@ -300,7 +343,7 @@ def extract_open_vocab_queries(instruction: str) -> dict[str, Any]:
         sub_clauses = [c.strip() for c in re.split(r"\band\s+put\b", low) if c.strip()]
         for idx, sc in enumerate(sub_clauses):
             clause_txt = sc if idx == 0 else f"put {sc}"
-            m_put = re.match(r"put\s+(.+?)\s+on\s+(.+)$", clause_txt)
+            m_put = re.match(r"put\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", clause_txt)
             if m_put:
                 _add_objs(m_put.group(1))
                 _add_rec(m_put.group(2))
@@ -309,6 +352,7 @@ def extract_open_vocab_queries(instruction: str) -> dict[str, Any]:
         "receptacle_queries": list(rec_map.items()),
         "object_queries": list(obj_map.items()),
         "include_unlabeled_foreground": include_unlabeled_fg,
+        "singular_excluded_categories": singular_excl,
     }
 
 
@@ -367,7 +411,7 @@ def parse_ladder_instruction(instruction: str, *, open_vocab: bool = False) -> d
         last_zone_by_cat: dict[str, str] = {}
         is_revisit = False
         for cl in clauses:
-            m = re.match(r"(?:put|move)\s+(.+?)\s+on\s+(.+)$", cl)
+            m = re.match(r"(?:put|move)\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", cl)
             if m:
                 items = _parse_noun_counts(m.group(1), open_vocab=open_vocab)
                 dest = _canonical_receptacle(m.group(2), open_vocab=open_vocab)
@@ -391,10 +435,18 @@ def parse_ladder_instruction(instruction: str, *, open_vocab: bool = False) -> d
             "target_counts": [],
         }
 
-    # 2. Exclusion tasks: "put everything except the eggplant on the plate"
-    m_exc = re.match(r"put\s+everything\s+except\s+(.+?)\s+on\s+(.+)$", low)
+    # 2. Exclusion tasks: "put everything except the eggplant on the plate" / "... in the bin"
+    m_exc = re.match(r"put\s+everything\s+except\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", low)
     if m_exc:
-        excl = [cat for cat, _ in _parse_noun_counts(m_exc.group(1), open_vocab=open_vocab)]
+        excl_segs = [s.strip() for s in re.split(r",|\band\b", m_exc.group(1).strip().lower()) if s.strip()]
+        excl: list[str] = []
+        singular_excl: list[str] = []
+        for seg in excl_segs:
+            parsed_seg = _parse_noun_counts(seg, open_vocab=open_vocab)
+            for cat, _ in parsed_seg:
+                excl.append(cat)
+                if _is_singular_noun_segment(seg) and cat not in singular_excl:
+                    singular_excl.append(cat)
         dest = _canonical_receptacle(m_exc.group(2), open_vocab=open_vocab)
         return {
             "mode": "exclude_distractor",
@@ -402,6 +454,7 @@ def parse_ladder_instruction(instruction: str, *, open_vocab: bool = False) -> d
             "revisits": False,
             "source_zone": "table",
             "excluded_categories": excl,
+            "singular_excluded_categories": singular_excl,
             "target_receptacle": dest,
             "legs": [],
             "target_counts": [],
@@ -432,7 +485,7 @@ def parse_ladder_instruction(instruction: str, *, open_vocab: bool = False) -> d
     legs_u: list[dict[str, str]] = []
     for idx, sc in enumerate(sub_clauses):
         clause_txt = sc if idx == 0 else f"put {sc}"
-        m_put = re.match(r"put\s+(.+?)\s+on\s+(.+)$", clause_txt)
+        m_put = re.match(r"put\s+(.+?)\s+(?:on|onto|in|into)\s+(.+)$", clause_txt)
         if m_put:
             items = _parse_noun_counts(m_put.group(1), open_vocab=open_vocab)
             dest = _canonical_receptacle(m_put.group(2), open_vocab=open_vocab)
@@ -456,34 +509,8 @@ def parse_ladder_instruction(instruction: str, *, open_vocab: bool = False) -> d
     }
 
 
-def _estimate_receptacle_peak_loads(plan: Mapping[str, Any]) -> dict[str, int]:
-    """Infer peak simultaneous item count per receptacle strictly from parsed task semantics (`0` privileged state)."""
-    cur: Counter[str] = Counter()
-    peak: dict[str, int] = {}
-    legs = list(plan.get("legs") or ())
-    if legs:
-        for leg in legs:
-            src = str(leg.get("source_zone") or "table")
-            dst = str(leg.get("target_receptacle") or "")
-            if src != "table" and cur[src] > 0:
-                cur[src] -= 1
-            if dst:
-                cur[dst] += 1
-                peak[dst] = max(peak.get(dst, 0), int(cur[dst]))
-    for tc in plan.get("target_counts") or ():
-        dst = str(tc.get("target_receptacle") or "")
-        cnt = int(tc.get("count", 0))
-        if dst:
-            peak[dst] = max(peak.get(dst, 0), cnt)
-    if plan.get("mode") == "exclude_distractor":
-        dst_e = str(plan.get("target_receptacle") or "")
-        if dst_e:
-            peak[dst_e] = max(peak.get(dst_e, 0), 4)
-    return peak
-
-
 # ----------------------------------------------------------------------
-# PERCEPTION OWNER: EvidenceSceneRuntime v3.1 + Calibrated 3D RGB-D
+# PERCEPTION OWNER: EvidenceScene v4.11 + Calibrated 3D RGB-D
 # Zero simulator privileged state (`expose_privileged=False` enforced)
 # ----------------------------------------------------------------------
 class LadderRGBDPerceptionOwner:
@@ -491,143 +518,312 @@ class LadderRGBDPerceptionOwner:
 
     _SINGLE_PIXEL_AREA = {"carrot": 2500.0, "spoon": 1250.0, "eggplant": 2400.0}
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        min_valid_depth_frac: float = 0.25,
+        min_workspace_depth_pts: int = 0,
+        max_receptacle_z_m: float = 0.022,
+        workspace_bounds: tuple[float, float, float, float, float, float] = (
+            0.125,
+            0.545,
+            -0.31,
+            0.31,
+            -0.015,
+            0.145,
+        ),
+        gripper_holding_fn: Callable[[float, float], bool] | None = None,
+        max_depth_m: float = 1.60,
+        tool_offset_m: float = 0.016,
+        drop_slot_bounds: tuple[float, float, float, float] = (0.16, 0.466, -0.27, 0.27),
+        arm_clear_fn: Callable[[Any], bool] | None = None,
+        max_jaw_width_m: float = 0.080,
+        reach_base_xy_m: tuple[float, float] | None = None,
+        reach_vertical_max_m: float | None = None,
+        preferred_reach_range_m: tuple[float, float] | None = None,
+        reach_max_tilt_rad: float = 0.0,
+        reach_support_plane_z_m: float | None = None,
+        wrist_to_tcp_m: float = 0.145,
+        far_plane_is_free_space: bool = False,
+        reachable_circles_xy_m: Sequence[Mapping[str, Any]] | None = None,
+    ) -> None:
         import cv2
         import numpy as np
 
         self._cv2 = cv2
         self._np = np
+        self._min_valid_depth_frac: float = float(min_valid_depth_frac)
+        self._min_workspace_depth_pts: int = int(min_workspace_depth_pts)
+        self._max_receptacle_z_m: float = float(max_receptacle_z_m)
+        self._workspace_bounds: tuple[float, float, float, float, float, float] = tuple(float(v) for v in workspace_bounds)  # type: ignore[assignment]
+        self._gripper_holding_fn = gripper_holding_fn
+        self._max_depth_m: float = float(max_depth_m)
+        self._tool_offset_m: float = float(tool_offset_m)
+        self._drop_slot_bounds: tuple[float, float, float, float] = tuple(float(v) for v in drop_slot_bounds)  # type: ignore[assignment]
+        self._arm_clear_fn = arm_clear_fn
+        self._max_jaw_width_m: float = float(max_jaw_width_m)
+        self._reach_base_xy_m: tuple[float, float] | None = (
+            None if reach_base_xy_m is None else (float(reach_base_xy_m[0]), float(reach_base_xy_m[1]))
+        )
+        self._reach_vertical_max_m: float | None = (
+            None if reach_vertical_max_m is None else float(reach_vertical_max_m)
+        )
+        self._preferred_reach_range_m: tuple[float, float] | None = (
+            None
+            if preferred_reach_range_m is None
+            else (float(preferred_reach_range_m[0]), float(preferred_reach_range_m[1]))
+        )
+        self._reach_max_tilt_rad: float = float(reach_max_tilt_rad)
+        self._reach_support_plane_z_m: float | None = (
+            None if reach_support_plane_z_m is None else float(reach_support_plane_z_m)
+        )
+        self._wrist_to_tcp_m: float = float(wrist_to_tcp_m)
+        self._far_plane_is_free_space: bool = bool(far_plane_is_free_space)
+        self._reachable_circles_xy_m: list[dict[str, Any]] | None = (
+            [dict(c) for c in reachable_circles_xy_m] if reachable_circles_xy_m else None
+        )
         self._tracks: list[dict[str, Any]] = []
         self._next_track_num: int = 1
         self._receptacle_hull_pts: dict[str, Any] = {}
-        self._receptacle_hull_obs_count: dict[str, int] = {}
+        self._receptacle_init_ctr: dict[str, Any] = {}
+        self._receptacle_init_rad: dict[str, float] = {}
         self._receptacle_surface_z: dict[str, float] = {}
+        self._receptacle_rim_z: dict[str, float] = {}
         self._initial_observed_totals: dict[str, int] = {}
         self._last_unaccounted_table_clusters: int = 0
+        self._last_ambiguous_exclusion: bool = False
+        self._last_sam_obj_masks: list[tuple[str, float, float, Any]] = []
         self._last_es_frame: tuple[Any, ...] | None = None
         self._es_baseline_registered: bool = False
+        self._es_bridge: SiraEvidenceSceneBridge | None = None
+        self._es_v4_enabled: bool = False
+        self._es_last_cursor: Any = None
+        self._es_prev_cursor: Any = None
+        self._es_obs_ns: int = 0
+        self._es_pre_pick_cursor: Any = None
+        self._es_pinned_cursor: Any = None
+        self._es_held_track_id: str | None = None
+        self._es_held_src_xyz: list[float] | None = None
+        self._es_pending_place: dict[str, Any] | None = None
+        self._es_last_scene_delta: dict[str, Any] | None = None
+        self._es_last_tracking_4d: dict[str, Any] | None = None
+        self._es_last_residual_entities: list[dict[str, Any]] = []
+        self._es_last_arm_capsules: list[dict[str, Any]] | None = None
+        self._es_registered_receptacles: set[str] = set()
+        self._es_registered_rec_half_extents: dict[str, tuple[float, float]] = {}
+        self._last_base_from_camera: Any = None
         try:
             import scipy.spatial.transform as st
-            from evidencescene.affordance import (
-                AffordanceAnalyzer,
-                ObjectKnowledgeRegistry,
-                check_prior_consistency,
-            )
-            from evidencescene.spatial_relations import (
-                CalibratedCameraObservation,
-                SpatialRelationEvaluator,
-                reconstruct_entity_geometry_from_rgbd,
-            )
-            from evidencescene.spatial_runtime import EvidenceSceneRuntime, PlaneHint, RGBDFrameInput
+            from evidencescene.affordance import check_prior_consistency
+            from evidencescene.spatial_relations import CalibratedCameraObservation
 
+            # Unified single-authority SIRA EvidenceScene 4.11 bridge (shared SceneStore across
+            # runtime, SpatialRelationEvaluator, and AffordanceAnalyzer — Pillar 5).
+            # Uses transport-neutral dicts for mask_hints/plane_hint (zero coupling to ES internal paths).
+            self._es_bridge = SiraEvidenceSceneBridge(
+                scene_id="simpler_ws",
+                frame_id="simpler_base",
+                workspace_bounds_xy_m=self._workspace_bounds[:4],
+                clock_id="simpler-step",
+            )
             self._es_st: Any = st
-            self._es_runtime: Any = EvidenceSceneRuntime("simpler_base", voxel_size_m=0.006, planar_cell_size_m=0.015)
-            self._PlaneHint: Any = PlaneHint
-            self._RGBDFrameInput: Any = RGBDFrameInput
+            self._es_runtime: Any = self._es_bridge.runtime
             self._CalibratedCameraObservation: Any = CalibratedCameraObservation
-            self._reconstruct_es_geom: Any = reconstruct_entity_geometry_from_rgbd
             self._check_prior_consistency: Any = check_prior_consistency
-            self._es_evaluator: Any = SpatialRelationEvaluator(
-                "simpler_ws", workspace_bounds_xy_m=(0.125, 0.545, -0.31, 0.31), patch_radius=2
-            )
-            self._es_affordance: Any = AffordanceAnalyzer(
-                self._es_evaluator, registry=ObjectKnowledgeRegistry()
-            )
+            self._es_evaluator: Any = self._es_bridge.evaluator
+            self._es_affordance: Any = self._es_bridge.affordance
+            self._es_v4_enabled = bool(self._es_bridge.available)
         except ImportError:
+            self._es_bridge = None
             self._es_st = None
             self._es_runtime = None
-            self._PlaneHint = None
-            self._RGBDFrameInput = None
             self._CalibratedCameraObservation = None
-            self._reconstruct_es_geom = None
             self._check_prior_consistency = None
             self._es_evaluator = None
             self._es_affordance = None
+            self._es_v4_enabled = False
 
     def reset(self, reason: str) -> None:
         self._tracks = []
         self._next_track_num = 1
         self._receptacle_hull_pts = {}
-        self._receptacle_hull_obs_count = {}
+        self._receptacle_init_ctr = {}
+        self._receptacle_init_rad = {}
         self._receptacle_surface_z = {}
+        self._receptacle_rim_z = {}
         self._initial_observed_totals = {}
         self._last_unaccounted_table_clusters = 0
+        self._last_ambiguous_exclusion = False
+        self._last_sam_obj_masks = []
         self._last_es_frame = None
         self._es_baseline_registered = False
-        if self._es_runtime is not None:
+        self._es_last_cursor = None
+        self._es_prev_cursor = None
+        self._es_obs_ns = 0
+        self._es_pre_pick_cursor = None
+        self._es_pinned_cursor = None
+        self._es_held_track_id = None
+        self._es_held_src_xyz = None
+        self._es_pending_place = None
+        self._es_last_scene_delta = None
+        self._es_last_tracking_4d = None
+        self._es_last_residual_entities = []
+        self._es_last_arm_capsules = None
+        self._es_registered_receptacles = set()
+        self._es_registered_rec_half_extents = {}
+        self._last_base_from_camera = None
+        if self._es_bridge is not None and self._es_bridge.available:
+            self._es_bridge.reset(reason=reason)
+        elif self._es_runtime is not None:
             self._es_runtime.reset(reason=reason)
-        if self._es_evaluator is not None:
-            self._es_evaluator.reset()
+            if self._es_evaluator is not None:
+                self._es_evaluator.reset()
 
-    def _build_es_roi_view(
+    def notify_pick_executed(
         self,
-        mask_bool: Any,
+        target_xyz: Sequence[float],
+        grasped: bool,
         *,
-        pad_px: int = 24,
-        obs_tag: str = "roi",
-    ) -> Any | None:
-        """Build a zero-bias cropped CalibratedCameraObservation around `mask_bool` for EvidenceScene 3.3.1."""
-        if self._CalibratedCameraObservation is None or self._last_es_frame is None:
-            return None
-        np = self._np
-        img, dep, K, cam_pos, cam_quat_wxyz, step_seq = self._last_es_frame
-        ys, xs = np.where(mask_bool)
-        if len(xs) < 8:
-            return None
-        h_px, w_px = int(dep.shape[0]), int(dep.shape[1])
-        x0 = max(0, int(np.min(xs)) - pad_px)
-        y0 = max(0, int(np.min(ys)) - pad_px)
-        x1 = min(w_px, int(np.max(xs)) + pad_px + 1)
-        y1 = min(h_px, int(np.max(ys)) + pad_px + 1)
-        K_crop = K.copy()
-        K_crop[0, 2] -= float(x0)
-        K_crop[1, 2] -= float(y0)
-        return self._CalibratedCameraObservation(
-            camera_id="main",
-            observation_id=f"{obs_tag}_{step_seq}",
-            rgb=img[y0:y1, x0:x1],
-            depth_m=dep[y0:y1, x0:x1].astype(np.float64),
-            intrinsics_matrix=K_crop,
-            camera_position_m=cam_pos,
-            camera_quaternion_wxyz=cam_quat_wxyz,
-            sensor_clock_id="simpler-step",
-            observation_ns=int(step_seq) * 200_000_000,
-            camera_convention="opencv",
-            min_depth_m=0.10,
-            max_depth_m=1.60,
-            valid_mask=mask_bool[y0:y1, x0:x1],
-        )
+        picked_track_id: str | None = None,
+        effector_pose_se3: Sequence[Any] | None = None,
+    ) -> None:
+        """Unified SiraEvidenceSceneBridge lifecycle hook (`held_by_effector` + milestone `pin_cursor`)."""
+        if not grasped:
+            if self._es_v4_enabled and self._es_bridge is not None and self._es_pinned_cursor is not None:
+                try:
+                    self._es_bridge.unpin_cursor(cursor=self._es_pinned_cursor)
+                except Exception:
+                    pass
+            self._es_held_track_id = None
+            self._es_held_src_xyz = None
+            self._es_pre_pick_cursor = None
+            self._es_pinned_cursor = None
+            return
+        tx, ty = float(target_xyz[0]), float(target_xyz[1])
+        tz = float(target_xyz[2]) if len(target_xyz) >= 3 else 0.03
+        tid = str(picked_track_id) if picked_track_id else None
+        if not tid and self._tracks:
+            best_tr = min(
+                self._tracks,
+                key=lambda tr: math.hypot(float(tr["xy"][0]) - tx, float(tr["xy"][1]) - ty),
+            )
+            if math.hypot(float(best_tr["xy"][0]) - tx, float(best_tr["xy"][1]) - ty) <= 0.058:
+                tid = str(best_tr["track_id"])
+        self._es_held_track_id = tid
+        self._es_held_src_xyz = [tx, ty, tz]
+        self._es_pre_pick_cursor = self._es_last_cursor
+        if self._es_v4_enabled and self._es_bridge is not None:
+            if self._es_pinned_cursor is not None:
+                try:
+                    self._es_bridge.unpin_cursor(cursor=self._es_pinned_cursor)
+                except Exception:
+                    pass
+                self._es_pinned_cursor = None
+            if self._es_pre_pick_cursor is not None:
+                try:
+                    pin_res = self._es_bridge.pin_cursor(cursor=self._es_pre_pick_cursor, label="pre_place")
+                    if pin_res.get("pinned"):
+                        self._es_pinned_cursor = self._es_pre_pick_cursor
+                except Exception:
+                    pass
+            if tid:
+                eff_se3: Any = effector_pose_se3
+                if eff_se3 is None:
+                    eff_se3 = [
+                        [1.0, 0.0, 0.0, tx],
+                        [0.0, 1.0, 0.0, ty],
+                        [0.0, 0.0, 1.0, tz],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                try:
+                    self._es_bridge.mark_effector_held(
+                        "eef",
+                        entity_id=tid,
+                        near_xyz_m=[tx, ty, tz],
+                        effector_pose_se3=eff_se3,
+                    )
+                except Exception:
+                    pass
 
-    def _reconstruct_es_entity(
+    def notify_place_executed(self, drop_xy: Sequence[float]) -> None:
+        """Unified SiraEvidenceSceneBridge post-release hook queuing Pillar 1 `compute_scene_delta`."""
+        held_tid = self._es_held_track_id
+        if held_tid and self._es_pre_pick_cursor is not None:
+            self._es_pending_place = {
+                "track_id": str(held_tid),
+                "src_xyz": list(self._es_held_src_xyz or [0.0, 0.0, 0.03]),
+                "drop_xy": [float(drop_xy[0]), float(drop_xy[1])],
+                "before_cursor": self._es_pre_pick_cursor,
+                "pinned_cursor": self._es_pinned_cursor,
+            }
+        elif self._es_v4_enabled and self._es_bridge is not None and self._es_pinned_cursor is not None:
+            try:
+                self._es_bridge.unpin_cursor(cursor=self._es_pinned_cursor)
+            except Exception:
+                pass
+        if self._es_v4_enabled and self._es_bridge is not None and held_tid:
+            try:
+                self._es_bridge.mark_effector_released(
+                    "eef",
+                    entity_id=held_tid,
+                    release_xyz_m=[float(drop_xy[0]), float(drop_xy[1]), 0.03],
+                    settling=True,
+                )
+            except Exception:
+                pass
+        self._es_held_track_id = None
+        self._es_held_src_xyz = None
+        self._es_pre_pick_cursor = None
+        self._es_pinned_cursor = None
+
+    def check_swept_clearance(
         self,
-        mask_bool: Any,
+        waypoints_world: Sequence[Sequence[float]],
         *,
-        entity_id: str,
-        seed_xyz: Sequence[float],
-        support_z_m: float = 0.0,
-    ) -> tuple[Any | None, Any | None]:
-        """Reconstruct 3D entity geometry & height-continuous mask via EvidenceScene 3.3.1."""
-        if self._reconstruct_es_geom is None:
-            return None, None
-        roi_view = self._build_es_roi_view(mask_bool, obs_tag=entity_id)
-        if roi_view is None:
-            return None, None
-        geom, aux = self._reconstruct_es_geom(
-            [roi_view],
-            entity_id=entity_id,
-            seed_world_xyz_m=(float(seed_xyz[0]), float(seed_xyz[1]), float(seed_xyz[2])),
-            support_plane_z_m=float(support_z_m),
-            search_radius_m=0.14,
-            pitch_m=0.003,
+        tool_radius_m: float = 0.024,
+        tool_length_m: float = 0.075,
+        held_track_id: str | None = None,
+        exclude_track_ids: Sequence[str] = (),
+        safety_margin_m: float = 0.008,
+        unknown_policy: str = "conservative",
+        exclude_goal_radius_m: float = 0.0,
+        exclude_target_xyz_m: Sequence[float] | None = None,
+    ) -> dict[str, Any]:
+        """Unified SiraEvidenceSceneBridge Pillar 2 tri-state 3D swept clearance (`held_obb='auto'`, `blocked > unknown > clear`)."""
+        if not self._es_v4_enabled or self._es_bridge is None or not self._es_bridge.has_ingested:
+            return {"ok": False, "decision": "unavailable", "reason": "evidencescene_v4_unavailable"}
+        eff_held = held_track_id or self._es_held_track_id
+        res = self._es_bridge.check_swept_clearance(
+            [list(wp) for wp in waypoints_world],
+            tool_radius_m=float(tool_radius_m),
+            tool_length_m=float(tool_length_m),
+            effector_id="eef",
+            held_entity_id=eff_held,
+            exclude_entity_ids=tuple(str(x) for x in (exclude_track_ids or ())),
+            robot_link_capsules_world=self._es_last_arm_capsules,
+            safety_margin_m=float(safety_margin_m),
+            unknown_policy=str(unknown_policy or "conservative"),
+            exclude_goal_radius_m=float(exclude_goal_radius_m),
+            exclude_target_xyz_m=(
+                [float(v) for v in exclude_target_xyz_m[:3]] if exclude_target_xyz_m is not None else None
+            ),
         )
-        return geom, aux
+        return {
+            "ok": str(res.get("decision")) == "clear",
+            "decision": str(res.get("decision", "unavailable")),
+            "collision_phase": res.get("collision_phase"),
+            "safe_travel_fraction": res.get("safe_travel_fraction", 0.0),
+            "min_clearance_m": res.get("min_clearance_m"),
+            "blocking_entity_id": res.get("blocking_entity_id"),
+            "reason": str(res.get("reason", "")),
+        }
 
     def _assign_persistent_tracks(self, raw_dets: list[dict[str, Any]], *, commit_tracks: bool = True) -> list[dict[str, Any]]:
         """Greedy 3D multi-object association: preserves track_id for stationary & single-moved objects."""
         used_prev: set[int] = set()
         assigned: list[str | None] = [None] * len(raw_dets)
 
-        # Pass 1: stationary 3D proximity match within 4.5 cm of same category
+        # Pass 1: stationary 3D proximity match within 4.5 cm (or 9.5 cm for recently placed `wm_transported` tracks)
         pairs: list[tuple[float, int, int]] = []
         for di, det in enumerate(raw_dets):
             dx, dy = det["center_xyz"][0], det["center_xyz"][1]
@@ -635,10 +831,35 @@ class LadderRGBDPerceptionOwner:
                 if prev["category"] != det["category"]:
                     continue
                 dist = math.hypot(dx - prev["xy"][0], dy - prev["xy"][1])
-                if dist <= 0.045:
-                    pairs.append((dist, di, pi))
+                is_trans = bool(prev.get("wm_transported", False))
+                same_zone = str(prev.get("zone", "")) == str(det.get("current_zone", ""))
+                max_r = (0.095 if same_zone else 0.065) if is_trans else 0.045
+                if dist <= max_r:
+                    # Slight priority bonus for stationary matches and same-zone transported matches
+                    cost = dist + (0.0 if (not is_trans or same_zone) else 0.015)
+                    pairs.append((cost, di, pi))
         pairs.sort(key=lambda t: t[0])
         for _, di, pi in pairs:
+            if assigned[di] is None and pi not in used_prev:
+                assigned[di] = self._tracks[pi]["track_id"]
+                used_prev.add(pi)
+
+        # Pass 1b: match remaining recently placed `wm_transported` tracks to the closest unmatched
+        # detection of the same category inside the predicted destination zone (within 14 cm)
+        trans_pairs: list[tuple[float, int, int]] = []
+        for pi, prev in enumerate(self._tracks):
+            if pi in used_prev or not bool(prev.get("wm_transported", False)):
+                continue
+            for di, det in enumerate(raw_dets):
+                if assigned[di] is not None or det["category"] != prev["category"]:
+                    continue
+                if str(det.get("current_zone", "")) != str(prev.get("zone", "")):
+                    continue
+                dist = math.hypot(det["center_xyz"][0] - prev["xy"][0], det["center_xyz"][1] - prev["xy"][1])
+                if dist <= 0.14:
+                    trans_pairs.append((dist, di, pi))
+        trans_pairs.sort(key=lambda t: t[0])
+        for _, di, pi in trans_pairs:
             if assigned[di] is None and pi not in used_prev:
                 assigned[di] = self._tracks[pi]["track_id"]
                 used_prev.add(pi)
@@ -683,6 +904,68 @@ class LadderRGBDPerceptionOwner:
             self._tracks = new_tracks
         return raw_dets
 
+    def _project_residual_2d_boxes(
+        self, K: Any, w_px: int, h_px: int, *, table_only: bool = False
+    ) -> list[list[float]]:
+        """Return 2D xyxy boxes for ES hybrid residual 3D foreground entities.
+
+        Prefers native ES v4.1+ `projected_bboxes_by_cam["main"]` when present, falling back
+        to calibrated 8-corner 3D OBB projection through `(K, inv(T_bc))`.
+        """
+        np = self._np
+        out: list[list[float]] = []
+        if not self._es_last_residual_entities:
+            return out
+        T_cb = None
+        if self._last_base_from_camera is not None:
+            try:
+                T_cb = np.linalg.inv(np.asarray(self._last_base_from_camera, dtype=np.float64))
+            except Exception:
+                T_cb = None
+        for re_ent in self._es_last_residual_entities:
+            if table_only and str(re_ent.get("support_zone") or "table") != "table":
+                continue
+            proj_map = re_ent.get("projected_bboxes_by_cam")
+            if isinstance(proj_map, Mapping):
+                nb = proj_map.get("main")
+                if isinstance(nb, (list, tuple)) and len(nb) >= 4:
+                    bx1 = float(max(0.0, float(nb[0]) - 6.0))
+                    by1 = float(max(0.0, float(nb[1]) - 6.0))
+                    bx2 = float(min(float(w_px), float(nb[2]) + 6.0))
+                    by2 = float(min(float(h_px), float(nb[3]) + 6.0))
+                    if (bx2 - bx1) >= 10.0 and (by2 - by1) >= 10.0:
+                        out.append([bx1, by1, bx2, by2])
+                        continue
+            if T_cb is None:
+                continue
+            try:
+                rc_w = np.asarray(re_ent["center_xyz_m"], dtype=np.float64)
+                re_w = 0.5 * np.asarray(re_ent["extents_xyz_m"], dtype=np.float64)
+                corners = np.array(
+                    [
+                        [rc_w[0] + sx * re_w[0], rc_w[1] + sy * re_w[1], rc_w[2] + sz * re_w[2], 1.0]
+                        for sx in (-1.0, 1.0)
+                        for sy in (-1.0, 1.0)
+                        for sz in (-1.0, 1.0)
+                    ],
+                    dtype=np.float64,
+                )
+                cc = (T_cb @ corners.T).T[:, :3]
+                vis_c = cc[cc[:, 2] > 0.05]
+                if len(vis_c) < 2:
+                    continue
+                us = K[0, 0] * (vis_c[:, 0] / vis_c[:, 2]) + K[0, 2]
+                vs = K[1, 1] * (vis_c[:, 1] / vis_c[:, 2]) + K[1, 2]
+                bx1 = float(max(0.0, np.min(us) - 6.0))
+                by1 = float(max(0.0, np.min(vs) - 6.0))
+                bx2 = float(min(float(w_px), np.max(us) + 6.0))
+                by2 = float(min(float(h_px), np.max(vs) + 6.0))
+                if (bx2 - bx1) >= 10.0 and (by2 - by1) >= 10.0:
+                    out.append([bx1, by1, bx2, by2])
+            except Exception:
+                continue
+        return out
+
     def observe(
         self,
         *,
@@ -697,6 +980,7 @@ class LadderRGBDPerceptionOwner:
         steps_remaining: int,
         camera_occluded: bool = False,
         gripper_cmd: float = 0.0,
+        extra_frames: Sequence[CalibratedRGBDFrame] | None = None,
     ) -> dict[str, Any]:
         np = self._np
         cv2 = self._cv2
@@ -718,33 +1002,31 @@ class LadderRGBDPerceptionOwner:
         T_bc = np.asarray(base_from_camera, dtype=np.float64)
 
         cursor: Any = f"frame_{step_seq}"
-        if self._es_runtime is not None and self._RGBDFrameInput is not None and self._PlaneHint is not None:
-            h_px, w_px = int(dep.shape[0]), int(dep.shape[1])
-            fovy_deg = math.degrees(2.0 * math.atan(0.5 * h_px / max(1.0, float(K[1, 1]))))
-            es_snap = self._es_runtime.ingest_rgbd_bundle(
-                [
-                    self._RGBDFrameInput(
-                        camera_id="main",
-                        rgb_u8=img,
-                        depth_m=dep,
-                        intrinsics_3x3=K,
-                        world_from_camera_4x4=T_bc,
-                        mount="fixed_world",
-                        fovy_deg=fovy_deg,
-                        aspect=round(w_px / max(1.0, float(h_px)), 4),
-                    )
-                ],
-                clock_id="simpler-step",
-                observation_ns=int(step_seq) * 200_000_000,
-                evidence_source="simulator",
-                stride=2,
-                plane_hint=self._PlaneHint(owner_id="bridge_table", normal=(0.0, 0.0, 1.0), offset_m=0.0, rmse_m=0.002),
-            )
-            cursor = es_snap.get("cursor", cursor)
-
-        u, v = np.meshgrid(np.arange(dep.shape[1]), np.arange(dep.shape[0]))
-        valid_dep = np.isfinite(dep) & (dep > 0.10) & (dep < 1.60)
-        if float(np.mean(valid_dep)) < 0.25:
+        h_px, w_px = int(dep.shape[0]), int(dep.shape[1])
+        u, v = np.meshgrid(np.arange(w_px), np.arange(h_px))
+        valid_dep = np.isfinite(dep) & (dep > 0.10) & (dep < float(self._max_depth_m))
+        dep_safe = np.where(valid_dep, dep, 0.0)
+        pts_c = np.stack(
+            [(u - K[0, 2]) * dep_safe / K[0, 0], (v - K[1, 2]) * dep_safe / K[1, 1], dep_safe, np.ones_like(dep_safe)],
+            axis=-1,
+        )
+        pts_b = pts_c @ T_bc.T
+        x_lo, x_hi, y_lo, y_hi, z_lo, z_hi = self._workspace_bounds
+        ws = (
+            valid_dep
+            & (pts_b[..., 0] >= x_lo)
+            & (pts_b[..., 0] <= x_hi)
+            & (pts_b[..., 1] >= y_lo)
+            & (pts_b[..., 1] <= y_hi)
+            & (pts_b[..., 2] >= z_lo)
+            & (pts_b[..., 2] <= z_hi)
+        )
+        valid_dep_frac = float(np.mean(valid_dep))
+        dense_table_depth = valid_dep_frac >= 0.25
+        depth_ok = valid_dep_frac >= float(self._min_valid_depth_frac)
+        if (not depth_ok) and int(self._min_workspace_depth_pts) > 0:
+            depth_ok = int(np.sum(ws)) >= int(self._min_workspace_depth_pts)
+        if not depth_ok:
             return {
                 "status": "insufficient_observability",
                 "evidence_source": "simulator",
@@ -756,33 +1038,26 @@ class LadderRGBDPerceptionOwner:
                 "instruction": str(instruction),
             }
 
-        pts_c = np.stack(
-            [(u - K[0, 2]) * dep / K[0, 0], (v - K[1, 2]) * dep / K[1, 1], dep, np.ones_like(dep)],
-            axis=-1,
-        )
-        pts_b = pts_c @ T_bc.T
-        ws = (
-            valid_dep
-            & (pts_b[..., 0] >= 0.125)
-            & (pts_b[..., 0] <= 0.545)
-            & (pts_b[..., 1] >= -0.31)
-            & (pts_b[..., 1] <= 0.31)
-            & (pts_b[..., 2] >= -0.015)
-            & (pts_b[..., 2] <= 0.145)
-        )
-
         # Exclude robot gripper/forearm points near current EEF tip
         eef_mat = np.asarray(eef_pose, dtype=np.float64)
-        tip_xyz = eef_mat[:3, 3] + np.array([0.0, 0.0, -0.016])
+        tip_xyz = eef_mat[:3, 3] + np.array([0.0, 0.0, -float(self._tool_offset_m)])
         near_arm = (
             (np.hypot(pts_b[..., 0] - tip_xyz[0], pts_b[..., 1] - tip_xyz[1]) < 0.048)
             & (pts_b[..., 2] > max(0.055, float(tip_xyz[2]) - 0.035))
         )
         ws_clean = ws & (~near_arm)
 
-        # 3rd-view camera sits at `[0.00, -0.16, 0.36]` (`-y` side); parking on `+y` (`[0.14, +0.16, 0.24]`) clears the frustum
-        arm_occluding_table = bool(not (float(tip_xyz[1]) > 0.12 and float(tip_xyz[2]) > 0.19))
-        gripper_holding = bool((float(gripper_cmd) <= 0.1) and (0.06 <= float(gripper_openness) <= 0.88))
+        # Check whether the arm is parked clear of the camera frustum
+        if self._arm_clear_fn is not None:
+            arm_occluding_table = bool(not self._arm_clear_fn(tip_xyz))
+        else:
+            arm_occluding_table = bool(not (float(tip_xyz[1]) > 0.12 and float(tip_xyz[2]) > 0.19))
+        if self._gripper_holding_fn is not None:
+            gripper_holding = bool(self._gripper_holding_fn(float(gripper_cmd), float(gripper_openness)))
+        else:
+            gripper_holding = bool((float(gripper_cmd) <= 0.1) and (0.06 <= float(gripper_openness) <= 0.88))
+
+        self._last_base_from_camera = T_bc
 
         if (
             self._CalibratedCameraObservation is not None
@@ -807,7 +1082,8 @@ class LadderRGBDPerceptionOwner:
                     camera_convention="opencv",
                     min_depth_m=0.10,
                     max_depth_m=1.60,
-                    valid_mask=ws_clean,
+                    valid_mask=None if self._far_plane_is_free_space else ws_clean,
+                    far_plane_is_free_space=self._far_plane_is_free_space,
                 )
                 tip_t = (float(tip_xyz[0]), float(tip_xyz[1]), float(tip_xyz[2]))
                 self._es_evaluator.register_baseline(
@@ -824,7 +1100,7 @@ class LadderRGBDPerceptionOwner:
             instruction=instruction,
             arm_occluding_table=arm_occluding_table,
         )
-        return self._finalize_3d_observation(
+        obs = self._finalize_3d_observation(
             pts_b=pts_b,
             ws_clean=ws_clean,
             tip_xyz=tip_xyz,
@@ -838,7 +1114,801 @@ class LadderRGBDPerceptionOwner:
             rec_masks=rec_masks,
             obj_clusters=obj_clusters,
             open_vocab=bool(getattr(self, "open_vocab_mode", False)),
+            dense_table_depth=dense_table_depth,
         )
+
+        # Unified single-authority SiraEvidenceSceneBridge commit (EvidenceScene 4.0+ Pillars 1, 2, 4, 5):
+        # 1) Atomic `ingest_bundle` (EntityGraph + ClearanceField + 4D `track_step`),
+        # 2) Post-place `compute_scene_delta` + `assess_local_roi_change` (`relocated_verified`),
+        # 3) Pillar 2 `check_swept_clearance` drop-slot verification on piled receptacles.
+        if self._es_v4_enabled and self._es_bridge is not None:
+            fovy_deg = math.degrees(2.0 * math.atan(0.5 * h_px / max(1.0, float(K[1, 1]))))
+            frame_in = CalibratedRGBDFrame(
+                camera_id="main",
+                rgb_u8=img,
+                depth_m=dep,
+                intrinsics_3x3=K,
+                world_from_camera_4x4=T_bc,
+                mount="fixed_world",
+                fovy_deg=fovy_deg,
+                aspect=round(w_px / max(1.0, float(h_px)), 4),
+                far_plane_is_free_space=self._far_plane_is_free_space,
+            )
+            es_hints: list[dict[str, Any]] = []
+            for r_name, r_m in rec_masks.items():
+                if r_m is not None and int(np.sum(r_m)) >= 80:
+                    es_hints.append(
+                        {
+                            "camera_id": "main",
+                            "mask_bool_hw": r_m.astype(bool),
+                            "hint_id": f"rec_{r_name}",
+                            "entity_id_hint": f"rec_{r_name}",
+                            "confidence": 0.95,
+                        }
+                    )
+            sam_masks_pool = list(getattr(self, "_last_sam_obj_masks", ()) or ())
+            for obj in obs.get("objects") or ():
+                tid = str(obj.get("track_id") or "")
+                cat_o = str(obj.get("category") or "")
+                c_xyz = obj.get("center_xyz") or [0.0, 0.0, 0.0]
+                sp = obj.get("span_xy_m") or [0.05, 0.05]
+                sup_z = float(obj.get("support_z_m", 0.0))
+                # Prefer pixel-exact tight SAM2 object mask when available (avoids circular bleed onto neighbors!)
+                obj_m = None
+                if sam_masks_pool:
+                    best_d_m = 0.032
+                    for m_cat, mx_c, my_c, m_hw in sam_masks_pool:
+                        if m_cat != cat_o:
+                            continue
+                        dm = math.hypot(float(c_xyz[0]) - mx_c, float(c_xyz[1]) - my_c)
+                        if dm < best_d_m and getattr(m_hw, "shape", None) == ws_clean.shape:
+                            cand_m = m_hw & ws_clean
+                            if int(np.sum(cand_m)) >= 16:
+                                best_d_m = dm
+                                obj_m = cand_m
+                if obj_m is None:
+                    rad_xy = max(0.032, 0.65 * max(float(sp[0]), float(sp[1])))
+                    obj_m = (
+                        ws_clean
+                        & (np.hypot(pts_b[..., 0] - float(c_xyz[0]), pts_b[..., 1] - float(c_xyz[1])) <= rad_xy)
+                        & (pts_b[..., 2] >= sup_z + 0.004)
+                    )
+                if tid and int(np.sum(obj_m)) >= 16:
+                    es_hints.append(
+                        {
+                            "camera_id": "main",
+                            "mask_bool_hw": obj_m,
+                            "hint_id": tid,
+                            "entity_id_hint": tid,
+                            "confidence": float(obj.get("confidence", 0.8)),
+                        }
+                    )
+
+            self._es_obs_ns = max(self._es_obs_ns + 50_000_000, int(step_seq) * 200_000_000)
+            x_lo, x_hi, y_lo, y_hi, z_lo, z_hi = self._workspace_bounds
+            roi_bounds_es = (
+                (float(x_lo), float(x_hi)),
+                (float(y_lo), float(y_hi)),
+                (float(z_lo) - 0.02, float(z_hi) + 0.14),
+            )
+            arm_caps: list[dict[str, Any]] | None = None
+            if np.all(np.isfinite(tip_xyz)):
+                arm_caps = [
+                    {
+                        "p0_xyz_m": [float(tip_xyz[0]), float(tip_xyz[1]), float(tip_xyz[2]) + 0.045],
+                        "p1_xyz_m": [float(tip_xyz[0]), float(tip_xyz[1]), float(tip_xyz[2]) + 0.22],
+                        "radius_m": 0.042,
+                    }
+                ]
+            self._es_last_arm_capsules = arm_caps
+            bundle_frames: list[Any] = [frame_in]
+            if extra_frames:
+                bundle_frames.extend(extra_frames)
+            b_res = self._es_bridge.ingest_bundle(
+                bundle_frames,
+                turn=int(step_seq),
+                observation_ns=self._es_obs_ns,
+                clock_id="simpler-step",
+                evidence_source="simulator",
+                stride=3,
+                roi_bounds_m=roi_bounds_es,
+                plane_hint={"owner_id": "bridge_table", "normal": [0.0, 0.0, 1.0], "offset_m": 0.0, "rmse_m": 0.002},
+                mask_hints=es_hints,
+                enable_entity_graph=True,
+                enable_clearance_field=True,
+                entity_graph_mode="hybrid",
+                run_tracking=True,
+                effector_poses_world={"eef": np.asarray(tip_xyz, dtype=np.float64)},
+                robot_link_capsules_world=arm_caps,
+                detect_intruders=False,
+                far_plane_is_free_space=self._far_plane_is_free_space,
+                receptacle_residual_min_height_m=0.0045,
+                anti_split_3d="annotate",
+            )
+            ingest_cur = b_res.get("ingest_cursor") or b_res.get("cursor") or cursor
+            cursor = b_res.get("cursor") or ingest_cur
+            self._es_prev_cursor = self._es_last_cursor
+            self._es_last_cursor = ingest_cur
+            obs["cursor"] = cursor
+            obs["evidencescene_version"] = str(self._es_bridge.version)
+
+            # Pillar 1 + ES v4.11.1 (`es-2zy` + `es-86v`): surface zone-tagged residual unmasked 3D
+            # foreground entities AND honest `anti_split_3d="annotate"` label-ambiguity flags.
+            residual_entities: list[dict[str, Any]] = []
+            ambiguous_entities: dict[str, dict[str, Any]] = {}
+            try:
+                es_st_all = self._es_bridge.get_entity_states(cursor=ingest_cur).get("entity_states_3d") or {}
+                for eid_r, ed_r in es_st_all.items():
+                    meta_r = ed_r.get("metadata") if isinstance(ed_r.get("metadata"), Mapping) else {}
+                    if bool(ed_r.get("label_ambiguity") or meta_r.get("label_ambiguity")):
+                        ambiguous_entities[str(eid_r)] = {
+                            "label_ambiguity": True,
+                            "physical_continuity_peers": list(
+                                ed_r.get("physical_continuity_peers") or meta_r.get("physical_continuity_peers") or ()
+                            ),
+                            "seam_gap_m": ed_r.get("seam_gap_m", meta_r.get("seam_gap_m")),
+                        }
+                    prov = ed_r.get("provenance_sources") or ed_r.get("provenance") or ()
+                    if not (bool(ed_r.get("is_residual", False)) or ("rgbd_residual_unmasked" in prov)):
+                        continue
+                    obb_r = ed_r.get("obb") or {}
+                    c_r = obb_r.get("center_xyz_m")
+                    e_r = obb_r.get("extents_xyz_m")
+                    h_r = ed_r.get("height") or {}
+                    if c_r is None or e_r is None or len(c_r) < 3 or len(e_r) < 3:
+                        continue
+                    rx, ry, rz = float(c_r[0]), float(c_r[1]), float(c_r[2])
+                    ex, ey, ez = float(e_r[0]), float(e_r[1]), float(e_r[2])
+                    clr_z = float(h_r.get("clearance_above_support_m", ez))
+                    sz_tag = str(ed_r.get("support_zone") or "table").strip() or "table"
+                    if sz_tag == "table":
+                        for r_k_chk, r_info in (obs.get("receptacles") or {}).items():
+                            mn_r, mx_r = r_info.get("min_xy") or [0.0, 0.0], r_info.get("max_xy") or [0.0, 0.0]
+                            if (float(mn_r[0]) - 0.012 <= rx <= float(mx_r[0]) + 0.012) and (
+                                float(mn_r[1]) - 0.012 <= ry <= float(mx_r[1]) + 0.012
+                            ):
+                                sz_tag = str(r_k_chk)
+                                break
+                    min_res_h = 0.004 if sz_tag != "table" else 0.006
+                    if not (
+                        (float(x_lo) + 0.015 <= rx <= float(x_hi) - 0.01)
+                        and (float(y_lo) <= ry <= float(y_hi))
+                        and (0.006 <= rz <= min(0.20, float(z_hi)))
+                        and (0.014 <= max(ex, ey) <= 0.26)
+                        and (max(ez, clr_z) >= min_res_h)
+                    ):
+                        continue
+                    if np.all(np.isfinite(tip_xyz)) and math.hypot(rx - float(tip_xyz[0]), ry - float(tip_xyz[1])) <= 0.065 and rz >= float(tip_xyz[2]) - 0.02:
+                        continue
+                    near_known_obj = False
+                    for ko in obs.get("objects") or ():
+                        kc = ko.get("center_xyz")
+                        if kc is None or len(kc) < 2:
+                            continue
+                        ksp = ko.get("span_xy_m") or [0.05, 0.05]
+                        # ES v4.6 (`es-a7c`) already applies KD-tree neighbor subtraction inside receptacles;
+                        # use tight 2.4 cm core check there so thin spoons next to diagonal carrots stay visible!
+                        k_rad = 0.024 if sz_tag != "table" else max(0.042, 0.65 * max(float(ksp[0]), float(ksp[1])))
+                        if math.hypot(rx - float(kc[0]), ry - float(kc[1])) <= k_rad:
+                            near_known_obj = True
+                            break
+                    if near_known_obj:
+                        continue
+                    res_entry: dict[str, Any] = {
+                        "entity_id": str(eid_r),
+                        "is_residual": True,
+                        "support_zone": sz_tag,
+                        "center_xyz_m": [round(rx, 4), round(ry, 4), round(rz, 4)],
+                        "extents_xyz_m": [round(ex, 4), round(ey, 4), round(ez, 4)],
+                        "visibility": str(ed_r.get("visibility", "unknown")),
+                    }
+                    if isinstance(ed_r.get("projected_bboxes_by_cam"), Mapping):
+                        res_entry["projected_bboxes_by_cam"] = dict(ed_r["projected_bboxes_by_cam"])
+                    residual_entities.append(res_entry)
+            except Exception:
+                residual_entities = []
+            self._es_last_residual_entities = residual_entities
+            obs["es4_residual_unmasked_entities"] = residual_entities
+            obs["es_label_ambiguity_entities"] = ambiguous_entities
+            if ambiguous_entities:
+                for obj_a in obs.get("objects") or ():
+                    amb_info = ambiguous_entities.get(str(obj_a.get("track_id") or ""))
+                    if amb_info is not None:
+                        obj_a["label_ambiguity"] = True
+                        obj_a["physical_continuity_peers"] = amb_info["physical_continuity_peers"]
+                        if amb_info.get("seam_gap_m") is not None:
+                            obj_a["seam_gap_m"] = amb_info["seam_gap_m"]
+            if not arm_occluding_table:
+                table_residual_cnt = sum(1 for re_e in residual_entities if str(re_e.get("support_zone") or "table") == "table")
+                obs["unaccounted_table_3d_clusters"] = max(
+                    int(obs.get("unaccounted_table_3d_clusters", 0)),
+                    table_residual_cnt,
+                )
+
+            # Pillar 4: 4D tracking events emitted atomically by SiraEvidenceSceneBridge.ingest_bundle
+            tr_evs = list(b_res.get("tracking_events") or ())
+            tr_out = {
+                "events": tr_evs[-8:],
+                "mid_flight_drop": any(str(e.get("kind")) == "mid_flight_drop" for e in tr_evs),
+                "post_release_settled": any(str(e.get("kind")) == "post_release_settled" for e in tr_evs),
+                "settling_entities": list(b_res.get("settling_entities") or ()),
+                "occlusion_reentry_ids": [
+                    str(e.get("entity_id")) for e in tr_evs if str(e.get("kind")) == "occlusion_reentry"
+                ],
+            }
+            self._es_last_tracking_4d = tr_out
+            obs["tracking_4d"] = tr_out
+
+            # ES v4.9 (`es-ag4` + `es-1wp`): Register first-class `ReceptacleModel3D` with occlusion-robust
+            # mask hole-filling and monotonic footprint expansion (`expand_footprint=True`) while keeping
+            # `union_with_bounds=False` so circular plates/pans/bowls never inflate into circumscribing squares!
+            if (not arm_occluding_table) and hasattr(self._es_bridge, "register_receptacle"):
+                for r_name, r_info in (obs.get("receptacles") or {}).items():
+                    c_xy = r_info.get("center_xy")
+                    mn_xy = r_info.get("min_xy")
+                    mx_xy = r_info.get("max_xy")
+                    if not (c_xy and mn_xy and mx_xy):
+                        continue
+                    surf_z = float(r_info.get("surface_z_m", 0.01))
+                    rim_z = float(r_info.get("rim_z_m", surf_z))
+                    hx = max(0.035, 0.5 * (float(mx_xy[0]) - float(mn_xy[0])))
+                    hy = max(0.035, 0.5 * (float(mx_xy[1]) - float(mn_xy[1])))
+                    already_reg = r_name in self._es_registered_receptacles
+                    prev_he = self._es_registered_rec_half_extents.get(r_name)
+                    if already_reg and prev_he is not None and hx <= prev_he[0] + 0.005 and hy <= prev_he[1] + 0.005:
+                        continue
+                    is_cont = (rim_z - surf_z) >= 0.025
+                    try:
+                        hull_arr = self._receptacle_hull_pts.get(r_name)
+                        poly_xy = hull_arr.tolist() if (hull_arr is not None and len(hull_arr) >= 3) else None
+                        r_mask_reg = rec_masks.get(r_name)
+                        if (
+                            r_mask_reg is not None
+                            and surf_z >= 0.012
+                            and getattr(r_mask_reg, "shape", None) == ws_clean.shape
+                        ):
+                            z_min_rec = max(0.010, surf_z - 0.010)
+                            elev_m = r_mask_reg & ws_clean & (pts_b[..., 2] >= z_min_rec)
+                            if int(np.sum(elev_m)) >= 80:
+                                r_mask_reg = elev_m
+                        reg_r = self._es_bridge.register_receptacle(
+                            str(r_name),
+                            mode="container" if is_cont else "surface",
+                            center_world_xyz_m=[float(c_xy[0]), float(c_xy[1]), surf_z],
+                            half_extents_xy_m=[hx, hy],
+                            floor_z_m=surf_z,
+                            rim_z_m=rim_z,
+                            support_plane_z_m=0.0,
+                            entity_id=f"rec_{r_name}",
+                            wall_peel_m=0.018 if is_cont else 0.008,
+                            mask_bool_hw=r_mask_reg if (r_mask_reg is not None and int(np.sum(r_mask_reg)) >= 80) else None,
+                            camera_id="main" if (r_mask_reg is not None and int(np.sum(r_mask_reg)) >= 80) else None,
+                            polygon_xy_m=poly_xy,
+                            union_with_bounds=False,
+                            expand_footprint=True,
+                            cursor=ingest_cur,
+                        )
+                        if reg_r.get("status") == "ok":
+                            self._es_registered_receptacles.add(str(r_name))
+                            self._es_registered_rec_half_extents[str(r_name)] = (
+                                max(hx, prev_he[0]) if prev_he else hx,
+                                max(hy, prev_he[1]) if prev_he else hy,
+                            )
+                    except Exception:
+                        pass
+
+            # Pillar 1 + ES v4.1: Post-place `SceneStateDiff` + signed ROI + whole-cavity `verify_relocation`
+            scene_delta_out: dict[str, Any] | None = None
+            if (
+                self._es_pending_place is not None
+                and (not arm_occluding_table)
+                and (not gripper_holding)
+            ):
+                pend = self._es_pending_place
+                b_cur = pend.get("before_cursor")
+                pinned_cur = pend.get("pinned_cursor")
+                p_tid = str(pend.get("track_id") or "")
+                src_xyz = list(pend.get("src_xyz") or [0.0, 0.0, 0.03])
+                drop_xy = list(pend.get("drop_xy") or [0.0, 0.0])
+                try:
+                    diff_d = self._es_bridge.compute_scene_delta(before_cursor=b_cur, after_cursor=ingest_cur)
+                    ent_d = (diff_d.get("entity_deltas") or {}).get(p_tid) or {}
+                    delta_cls = str(ent_d.get("delta_class", "unknown"))
+                    src_roi = self._es_bridge.assess_local_roi_change(
+                        roi_center_xyz_m=src_xyz, radius_m=0.045, before_cursor=b_cur, after_cursor=ingest_cur
+                    )
+                    dst_surf_z = 0.015
+                    tgt_rec_name: str | None = None
+                    for r_k, r_info in (obs.get("receptacles") or {}).items():
+                        mn, mx = r_info.get("min_xy") or [0, 0], r_info.get("max_xy") or [0, 0]
+                        if (float(mn[0]) - 0.03 <= drop_xy[0] <= float(mx[0]) + 0.03) and (
+                            float(mn[1]) - 0.03 <= drop_xy[1] <= float(mx[1]) + 0.03
+                        ):
+                            dst_surf_z = float(r_info.get("surface_z_m", 0.015))
+                            tgt_rec_name = str(r_k)
+                            break
+                    dst_roi = self._es_bridge.assess_local_roi_change(
+                        roi_center_xyz_m=[drop_xy[0], drop_xy[1], dst_surf_z + 0.025],
+                        radius_m=0.055,
+                        before_cursor=b_cur,
+                        after_cursor=ingest_cur,
+                    )
+                    whole_cavity_verified = False
+                    whole_cavity_decision = "unavailable"
+                    added_volume_cm3: float | None = None
+                    cross_id_match: str | None = None
+                    if (
+                        tgt_rec_name is not None
+                        and tgt_rec_name in self._es_registered_receptacles
+                        and hasattr(self._es_bridge, "verify_relocation")
+                    ):
+                        try:
+                            rel_v = self._es_bridge.verify_relocation(
+                                p_tid,
+                                region_id=tgt_rec_name,
+                                target_xyz_m=[drop_xy[0], drop_xy[1], dst_surf_z + 0.025],
+                                before_cursor=b_cur,
+                                cursor=ingest_cur,
+                                min_added_volume_cm3=2.5,
+                                allow_cross_id_association=True,
+                                robot_link_capsules_world=arm_caps,
+                            )
+                            whole_cavity_decision = str(rel_v.get("decision", "unknown"))
+                            whole_cavity_verified = whole_cavity_decision == "verified"
+                            if rel_v.get("added_volume_cm3") is not None:
+                                added_volume_cm3 = round(float(rel_v["added_volume_cm3"]), 3)
+                            if rel_v.get("matched_entity_id"):
+                                cross_id_match = str(rel_v["matched_entity_id"])
+                        except Exception:
+                            pass
+                    vis_match = next(
+                        (
+                            o
+                            for o in (obs.get("objects") or ())
+                            if str(o.get("track_id")) == p_tid
+                            and (tgt_rec_name is None or str(o.get("current_zone")) == str(tgt_rec_name))
+                            and math.hypot(float(o["center_xyz"][0]) - drop_xy[0], float(o["center_xyz"][1]) - drop_xy[1]) <= 0.14
+                        ),
+                        None,
+                    )
+                    relocated_vis = vis_match is not None
+                    if relocated_vis and vis_match is not None:
+                        try:
+                            self._es_bridge.mark_entity_relocated(
+                                p_tid,
+                                vis_match["center_xyz"],
+                                verify=True,
+                                region_id=tgt_rec_name if tgt_rec_name in self._es_registered_receptacles else None,
+                                before_cursor=b_cur,
+                                whole_cavity_verify=whole_cavity_verified,
+                                robot_link_capsules_world=arm_caps,
+                            )
+                        except Exception:
+                            pass
+                    src_geom_ok = src_roi.get("geometric_change_confirmed")
+                    src_vol_dir = src_roi.get("volume_change_direction")
+                    dst_geom_ok = dst_roi.get("geometric_change_confirmed")
+                    dst_vol_dir = dst_roi.get("volume_change_direction")
+                    src_roi_vacated = (
+                        str(src_roi.get("decision")) == "changed"
+                        and str(src_roi.get("after_visibility")) in ("visible", "partial")
+                        and (
+                            src_geom_ok is not False
+                            and str(src_vol_dir or "") != "appearance_only_jitter"
+                        )
+                    )
+                    src_vacated = (delta_cls in ("disappeared_observed_free", "translated")) or src_roi_vacated
+                    dst_added_confirmed = (
+                        (
+                            str(dst_roi.get("decision")) == "changed"
+                            and (dst_geom_ok is True)
+                            and str(dst_vol_dir or "") in ("added_or_raised", "geometric_rearranged")
+                        )
+                        or whole_cavity_verified
+                    )
+                    scene_delta_out = {
+                        "evidencescene_version": str(self._es_bridge.version),
+                        "pending_track_id": p_tid,
+                        "delta_class": delta_cls,
+                        "source_vacated_verified": bool(src_vacated),
+                        "source_roi_decision": str(src_roi.get("decision", "unknown")),
+                        "source_after_visibility": str(src_roi.get("after_visibility", "unknown")),
+                        "source_signed_height_delta_m": src_roi.get("signed_height_delta_m"),
+                        "source_volume_change_direction": src_vol_dir,
+                        "source_geometric_change_confirmed": src_geom_ok,
+                        "destination_roi_decision": str(dst_roi.get("decision", "unknown")),
+                        "destination_visibility": str(dst_roi.get("after_visibility", "unknown")),
+                        "destination_signed_height_delta_m": dst_roi.get("signed_height_delta_m"),
+                        "destination_volume_change_direction": dst_vol_dir,
+                        "destination_geometric_change_confirmed": dst_geom_ok,
+                        "destination_added_confirmed": bool(dst_added_confirmed),
+                        "whole_cavity_verified": bool(whole_cavity_verified),
+                        "whole_cavity_decision": whole_cavity_decision,
+                        "added_volume_cm3": added_volume_cm3,
+                        "cross_id_matched_entity_id": cross_id_match,
+                        "relocated_verified": bool(relocated_vis),
+                        "changed_entity_ids": list(diff_d.get("changed_entity_ids") or ()),
+                        "unobserved_entity_ids": list(diff_d.get("unobserved_entity_ids") or ()),
+                    }
+                except Exception:
+                    scene_delta_out = None
+                finally:
+                    if pinned_cur is not None:
+                        try:
+                            self._es_bridge.unpin_cursor(cursor=pinned_cur)
+                        except Exception:
+                            pass
+                self._es_pending_place = None
+            self._es_last_scene_delta = scene_delta_out
+            if scene_delta_out is not None:
+                obs["scene_delta"] = scene_delta_out
+
+            # ES v4.1 Part A: Collision-free interior `propose_drop_slots` + Pillar 2 swept-clearance ranking
+            if not arm_occluding_table:
+                for r_name, r_info in (obs.get("receptacles") or {}).items():
+                    slots = list(r_info.get("free_drop_slots_xy") or [])
+                    yaws = list(r_info.get("free_drop_yaws_rad") or [])
+                    surf_z = float(r_info.get("surface_z_m", 0.015))
+                    rim_z = float(r_info.get("rim_z_m", surf_z))
+                    is_cont = (rim_z - surf_z) >= 0.025
+                    if r_name in self._es_registered_receptacles and hasattr(self._es_bridge, "propose_drop_slots"):
+                        try:
+                            # ES v4.6 (`es-wd0` + `es-n91`): native 3-tier progressive drop-slot fallback
+                            # (`bare_surface` -> anti-overhang `tight_bare_fallback` -> `stacked_fallback`)
+                            # with host reach bounds & radial reach circles!
+                            allow_stack = bool(float(r_info.get("pile_max_height_m", 0.0)) >= 0.025)
+                            es_slots_res = self._es_bridge.propose_drop_slots(
+                                str(r_name),
+                                item_footprint_xy_m=[0.055, 0.055],
+                                max_slots=4,
+                                min_wall_margin_m=0.045 if (rim_z - surf_z) >= 0.045 else (0.022 if is_cont else 0.012),
+                                min_clearance_m=0.015,
+                                allow_stable_stacking=allow_stack,
+                                packing_mode="auto",
+                                allow_tight_fallback=True,
+                                reachable_xy_bounds_m=list(self._drop_slot_bounds),
+                                reachable_circles_xy_m=self._reachable_circles_xy_m,
+                                robot_link_capsules_world=arm_caps,
+                                cursor=ingest_cur,
+                            )
+                            es_raw_slots = es_slots_res.get("slots") or []
+                            if es_slots_res.get("decision") == "ok" and es_raw_slots:
+                                mn_r = r_info.get("min_xy") or [0.0, 0.0]
+                                mx_r = r_info.get("max_xy") or [0.0, 0.0]
+                                wall_in = 0.038 if (rim_z - surf_z) >= 0.045 else 0.008
+                                tiers_xy: dict[str, list[list[float]]] = {
+                                    "bare_surface": [],
+                                    "tight_bare_fallback": [],
+                                    "stacked_fallback": [],
+                                }
+                                slot_tiers: list[str] = []
+                                for sl in es_raw_slots:
+                                    c_sl = sl.get("center_xyz_m") or sl.get("drop_xyz_m") or sl.get("xy_m")
+                                    if c_sl is None or len(c_sl) < 2:
+                                        continue
+                                    sx_e, sy_e = float(c_sl[0]), float(c_sl[1])
+                                    if not (
+                                        (float(mn_r[0]) + wall_in <= sx_e <= float(mx_r[0]) - wall_in)
+                                        and (float(mn_r[1]) + wall_in <= sy_e <= float(mx_r[1]) - wall_in)
+                                    ):
+                                        continue
+                                    tier = str(sl.get("slot_tier") or (
+                                        "stacked_fallback"
+                                        if allow_stack and (bool(sl.get("stacked")) or (len(c_sl) >= 3 and float(c_sl[2]) > surf_z + 0.025))
+                                        else "bare_surface"
+                                    ))
+                                    tiers_xy.setdefault(tier, []).append([round(sx_e, 4), round(sy_e, 4)])
+                                    slot_tiers.append(tier)
+                                bare_ordered_xy = tiers_xy["bare_surface"] + tiers_xy["tight_bare_fallback"]
+                                stacked_es_xy = tiers_xy["stacked_fallback"]
+                                es_xy_list = bare_ordered_xy + stacked_es_xy
+                                if es_xy_list:
+                                    r_info["es41_drop_slots"] = es_xy_list
+                                    r_info["es44_slot_tiers"] = slot_tiers
+
+                                    def _nearest_yaw(sx_q: float, sy_q: float) -> float:
+                                        if not slots or not yaws:
+                                            return 0.0
+                                        best_i = min(
+                                            range(min(len(slots), len(yaws))),
+                                            key=lambda idx: math.hypot(float(slots[idx][0]) - sx_q, float(slots[idx][1]) - sy_q),
+                                        )
+                                        return float(yaws[best_i])
+
+                                    promote_bare = bool(
+                                        bare_ordered_xy
+                                        and (float(r_info.get("pile_max_height_m", 0.0)) >= 0.018 or is_cont)
+                                    )
+                                    ordered_src = (
+                                        [(s, _nearest_yaw(s[0], s[1])) for s in bare_ordered_xy]
+                                        + [(s, float(yaws[i]) if i < len(yaws) else 0.0) for i, s in enumerate(slots)]
+                                        if promote_bare
+                                        else [(s, float(yaws[i]) if i < len(yaws) else 0.0) for i, s in enumerate(slots)]
+                                        + [(s, _nearest_yaw(s[0], s[1])) for s in bare_ordered_xy]
+                                    ) + [(s, _nearest_yaw(s[0], s[1])) for s in stacked_es_xy]
+                                    merged_slots: list[list[float]] = []
+                                    merged_yaws: list[float] = []
+                                    for cand_s, cand_y in ordered_src:
+                                        if all(math.hypot(cand_s[0] - ms[0], cand_s[1] - ms[1]) > 0.018 for ms in merged_slots):
+                                            merged_slots.append(cand_s)
+                                            merged_yaws.append(cand_y)
+                                    slots, yaws = merged_slots[:6], merged_yaws[:6]
+                                    r_info["free_drop_slots_xy"] = slots
+                                    r_info["free_drop_yaws_rad"] = yaws
+                        except Exception:
+                            pass
+                    if len(slots) < 2 or float(r_info.get("pile_max_height_m", 0.0)) < 0.015:
+                        continue
+                    z_hi_s = max(rim_z + 0.08, surf_z + 0.10)
+                    z_lo_s = max(rim_z + 0.015, surf_z + 0.030)
+                    rank_prio = {"clear": 0, "unknown": 1, "unavailable": 1, "blocked": 2}
+                    scored_idx: list[tuple[int, int]] = []
+                    for si in range(min(3, len(slots))):
+                        sx, sy = float(slots[si][0]), float(slots[si][1])
+                        sw = self.check_swept_clearance(
+                            [[sx, sy, z_hi_s], [sx, sy, z_lo_s]],
+                            tool_radius_m=0.022,
+                            tool_length_m=0.065,
+                            exclude_track_ids=(f"rec_{r_name}",),
+                            safety_margin_m=0.006,
+                        )
+                        scored_idx.append((rank_prio.get(str(sw.get("decision")), 1), si))
+                    if scored_idx and scored_idx[0][0] == 2:
+                        best_p, best_si = min(scored_idx, key=lambda pair: (pair[0], pair[1]))
+                        if best_p < 2 and best_si > 0:
+                            slots[0], slots[best_si] = slots[best_si], slots[0]
+                            if best_si < len(yaws):
+                                yaws[0], yaws[best_si] = yaws[best_si], yaws[0]
+                            r_info["free_drop_slots_xy"] = slots
+                            r_info["free_drop_yaws_rad"] = yaws
+
+            # ES v4.4 (es-2j2 + es-8o4): Direct 3D grasp synthesis + reach-aware 6-DoF approach cones
+            # + tall-object parallax correction + two-finger neighbor clearance + jaw-width guard
+            if (not arm_occluding_table) and (not gripper_holding) and hasattr(self._es_bridge, "query_entity_affordances"):
+                for obj in (obs.get("objects") or ())[:12]:
+                    tid_o = str(obj.get("track_id") or "")
+                    c_o = obj.get("center_xyz")
+                    if not tid_o or c_o is None or len(c_o) < 3:
+                        continue
+                    try:
+                        aff_kw: dict[str, Any] = {
+                            "intent": "grasp",
+                            "seed_world_xyz_m": (float(c_o[0]), float(c_o[1]), float(c_o[2])),
+                            "max_jaw_width_m": self._max_jaw_width_m,
+                            "finger_thickness_m": 0.014,
+                            "check_neighbor_clearance": True,
+                            "parallax_correction": True,
+                            "robot_link_capsules_world": arm_caps,
+                            "cursor": ingest_cur,
+                        }
+                        if self._reach_base_xy_m is not None and self._reach_vertical_max_m is not None:
+                            aff_kw.update(
+                                {
+                                    "base_xy_m": list(self._reach_base_xy_m),
+                                    "r_vertical_max_m": float(self._reach_vertical_max_m),
+                                    "max_approach_tilt_rad": float(self._reach_max_tilt_rad),
+                                    "open_jaw_span_m": float(self._max_jaw_width_m),
+                                    "finger_pad_length_m": 0.045,
+                                    "wrist_to_tcp_m": float(self._wrist_to_tcp_m),
+                                }
+                            )
+                            if self._reach_support_plane_z_m is not None:
+                                aff_kw["support_plane_z_m"] = float(self._reach_support_plane_z_m)
+                        if self._preferred_reach_range_m is not None:
+                            aff_kw.setdefault("base_xy_m", list(self._reach_base_xy_m or (0.0, 0.0)))
+                            aff_kw["preferred_reach_range_m"] = list(self._preferred_reach_range_m)
+                        aff = self._es_bridge.query_entity_affordances(tid_o, **aff_kw)
+                        obj["ungraspable_exceeds_jaw_width"] = bool(aff.get("ungraspable_exceeds_jaw_width", False))
+                        es_props_out: list[dict[str, Any]] = []
+                        for prop in (aff.get("proposals") or ()):
+                            nc_dec = str(prop.get("neighbor_clearance_decision", "unchecked"))
+                            if nc_dec == "blocked":
+                                continue
+                            g_xyz = prop.get("grasp_xyz_m")
+                            g_pose = prop.get("grasp_pose_4x4")
+                            if g_xyz is None or len(g_xyz) < 3:
+                                continue
+                            reach_mode = str(prop.get("reach_mode") or "vertical_center")
+                            aff_type = str(prop.get("affordance_type", "grasp_body"))
+                            g_mode = str(prop.get("grasp_mode") or "")
+                            is_rim_prop = aff_type == "grasp_rim" or g_mode == "rim_pinch"
+                            gx, gy, gz = float(g_xyz[0]), float(g_xyz[1]), float(g_xyz[2])
+                            max_prop_dist = (
+                                0.16
+                                if (reach_mode in ("vertical_proximal", "tilted_approach") or is_rim_prop)
+                                else 0.065
+                            )
+                            if math.hypot(gx - float(c_o[0]), gy - float(c_o[1])) > max_prop_dist:
+                                continue
+                            prop_yaw = float(obj.get("grasp_yaw_rad", 0.0))
+                            if isinstance(g_pose, (list, tuple)) and len(g_pose) >= 3:
+                                # Canonical `plus_z_approach_plus_x_jaw`: column 0 is jaw closing axis `(jx, jy)` in world XY.
+                                # LADDER hosts define `yaw_rad=0` with jaw closing along `+Y`: `(-sin(yaw), cos(yaw)) = (jx, jy)`,
+                                # so `yaw_rad = atan2(-jx, jy)` (90 deg rotation from atan2(jy, jx)).
+                                jx = float(g_pose[0][0])
+                                jy = float(g_pose[1][0])
+                                if math.hypot(jx, jy) > 1e-4:
+                                    prop_yaw = math.atan2(-jx, jy)
+                                    while prop_yaw > math.pi / 2.0:
+                                        prop_yaw -= math.pi
+                                    while prop_yaw < -math.pi / 2.0:
+                                        prop_yaw += math.pi
+                            p_rec: dict[str, Any] = {
+                                # Preserve `obj["grasp_xyz"][2]` (`z_top`) so host `z_offset_m` never double-subtracts
+                                # from ES's mid-body `grasp_xyz_m[2]`, while exposing ES's collision-free `(gx, gy, yaw)`.
+                                "grasp_xyz": [round(gx, 4), round(gy, 4), round(float(obj["grasp_xyz"][2]), 4)],
+                                "es_mid_z_m": round(gz, 4),
+                                "es_top_surface_z_m": (
+                                    round(float(prop["top_surface_z_m"]), 4)
+                                    if prop.get("top_surface_z_m") is not None
+                                    else None
+                                ),
+                                "yaw_rad": round(prop_yaw, 4),
+                                "affordance_type": aff_type,
+                                "grasp_mode": g_mode,
+                                "neighbor_clearance_decision": nc_dec,
+                                "reach_mode": reach_mode,
+                                "parallax_corrected": bool(prop.get("parallax_corrected", False)),
+                            }
+                            if g_pose is not None:
+                                p_rec["grasp_pose_4x4"] = g_pose
+                            if prop.get("pregrasp_pose_4x4") is not None:
+                                p_rec["pregrasp_pose_4x4"] = prop["pregrasp_pose_4x4"]
+                            if prop.get("support_clearance_m") is not None:
+                                p_rec["support_clearance_m"] = round(float(prop["support_clearance_m"]), 5)
+                            es_props_out.append(p_rec)
+                            if len(es_props_out) >= 3:
+                                break
+                        if es_props_out:
+                            obj["es41_grasp_proposals"] = es_props_out
+                            if es_props_out[0]["neighbor_clearance_decision"] == "clear":
+                                obj["es41_best_clear_yaw_rad"] = es_props_out[0]["yaw_rad"]
+                            # Promote ES v4.11+ certified hollow-container `grasp_rim` / `rim_pinch` affordance
+                            # (respects robot-declared `preferred_reach_range_m` and neighbor clearance).
+                            top_p = es_props_out[0]
+                            if (
+                                str(top_p.get("affordance_type") or "") == "grasp_rim"
+                                or str(top_p.get("grasp_mode") or "") == "rim_pinch"
+                            ):
+                                rx_g, ry_g = float(top_p["grasp_xyz"][0]), float(top_p["grasp_xyz"][1])
+                                obj["grasp_xyz"] = [round(rx_g, 4), round(ry_g, 4), round(float(obj["grasp_xyz"][2]), 4)]
+                                obj["grasp_yaw_rad"] = float(top_p["yaw_rad"])
+                                obj["grasp_offset_xy_m"] = [
+                                    round(rx_g - float(c_o[0]), 4),
+                                    round(ry_g - float(c_o[1]), 4),
+                                ]
+                            # ES v4.4 reach-constrained grasp promotion: when host declares `reach_vertical_max_m`
+                            # and the object's grasp point exceeds vertical wrist reach, promote ES's certified
+                            # `vertical_proximal` (zero-tilt proximal handle) or table-safe `tilted_approach` 6-DoF pose!
+                            if self._reach_base_xy_m is not None and self._reach_vertical_max_m is not None:
+                                cur_g = obj.get("grasp_xyz") or c_o
+                                r_cur = math.hypot(
+                                    float(cur_g[0]) - self._reach_base_xy_m[0],
+                                    float(cur_g[1]) - self._reach_base_xy_m[1],
+                                )
+                                if r_cur > self._reach_vertical_max_m:
+                                    reach_prop = next(
+                                        (p for p in es_props_out if p["reach_mode"] == "vertical_proximal"),
+                                        None,
+                                    ) or next(
+                                        (p for p in es_props_out if p["reach_mode"] == "tilted_approach"),
+                                        None,
+                                    )
+                                    if reach_prop is not None:
+                                        rx_g, ry_g = float(reach_prop["grasp_xyz"][0]), float(reach_prop["grasp_xyz"][1])
+                                        obj["grasp_xyz"] = [round(rx_g, 4), round(ry_g, 4), round(float(obj["grasp_xyz"][2]), 4)]
+                                        obj["grasp_yaw_rad"] = float(reach_prop["yaw_rad"])
+                                        obj["grasp_offset_xy_m"] = [
+                                            round(rx_g - float(c_o[0]), 4),
+                                            round(ry_g - float(c_o[1]), 4),
+                                        ]
+                                        obj["reach_mode"] = str(reach_prop["reach_mode"])
+                                        if reach_prop["reach_mode"] == "tilted_approach" and reach_prop.get("grasp_pose_4x4") is not None:
+                                            obj["es44_grasp_pose_4x4"] = reach_prop["grasp_pose_4x4"]
+                                            if reach_prop.get("pregrasp_pose_4x4") is not None:
+                                                obj["es44_pregrasp_pose_4x4"] = reach_prop["pregrasp_pose_4x4"]
+                                            if reach_prop.get("support_clearance_m") is not None:
+                                                obj["es44_support_clearance_m"] = reach_prop["support_clearance_m"]
+                    except Exception:
+                        pass
+
+        return obs
+
+    def track_step_fast_substep(
+        self,
+        *,
+        rgb: Any,
+        depth_m: Any,
+        intrinsics: Any,
+        base_from_camera: Any,
+        eef_pose: Any,
+        target_track_id: str | None = None,
+        camera_id: str = "main",
+        roi_radius_m: float = 0.16,
+        stride: int = 4,
+    ) -> dict[str, Any]:
+        """Run `<2 ms` ES v4.1 Part B `track_step_fast` during pick/place sub-steps for early slip/knock detection."""
+        if (
+            (not self._es_v4_enabled)
+            or self._es_bridge is None
+            or (not hasattr(self._es_bridge, "track_step_fast"))
+            or rgb is None
+            or depth_m is None
+            or intrinsics is None
+            or base_from_camera is None
+        ):
+            return {"status": "unavailable", "reason": "es41_track_step_fast_unavailable"}
+        np = self._np
+        try:
+            img_u8 = np.asarray(rgb, dtype=np.uint8)
+            dep_f32 = np.asarray(depth_m, dtype=np.float32)
+            if dep_f32.ndim == 3:
+                dep_f32 = dep_f32[..., 0]
+            dep_fill = np.nan if self._far_plane_is_free_space else 0.0
+            dep_f32 = np.where(np.isfinite(dep_f32) & (dep_f32 > 0.04) & (dep_f32 < self._max_depth_m), dep_f32, dep_fill).astype(
+                np.float32
+            )
+            K = np.asarray(intrinsics, dtype=np.float64).reshape(3, 3)
+            T_bc = np.asarray(base_from_camera, dtype=np.float64).reshape(4, 4)
+            h_px, w_px = dep_f32.shape[:2]
+            fovy = math.degrees(2.0 * math.atan(0.5 * h_px / max(1.0, float(K[1, 1]))))
+            frame = CalibratedRGBDFrame(
+                camera_id=str(camera_id),
+                rgb_u8=img_u8,
+                depth_m=dep_f32,
+                intrinsics_3x3=K,
+                world_from_camera_4x4=T_bc,
+                mount="fixed_world",
+                fovy_deg=fovy,
+                aspect=round(w_px / max(1.0, float(h_px)), 4),
+                far_plane_is_free_space=self._far_plane_is_free_space,
+            )
+            eef_mat = np.asarray(eef_pose, dtype=np.float64).reshape(4, 4)
+            tip_xyz = eef_mat[:3, 3] + np.array([0.0, 0.0, -float(self._tool_offset_m)], dtype=np.float64)
+            arm_caps: list[dict[str, Any]] | None = None
+            if np.all(np.isfinite(tip_xyz)):
+                arm_caps = [
+                    {
+                        "p0_xyz_m": [float(tip_xyz[0]), float(tip_xyz[1]), float(tip_xyz[2]) + 0.045],
+                        "p1_xyz_m": [float(tip_xyz[0]), float(tip_xyz[1]), float(tip_xyz[2]) + 0.22],
+                        "radius_m": 0.042,
+                    }
+                ]
+            self._es_obs_ns += 50_000_000
+            res = self._es_bridge.track_step_fast(
+                [frame],
+                clock_id="simpler-step",
+                observation_ns=int(self._es_obs_ns),
+                entity_ids=[str(target_track_id)] if target_track_id else None,
+                effector_poses_world={"gripper": eef_mat},
+                robot_link_capsules_world=arm_caps,
+                roi_radius_m=float(roi_radius_m),
+                stride=max(1, int(stride)),
+                retain_frames=False,
+                detect_intruders=False,
+            )
+            if not isinstance(res, Mapping) or res.get("status") != "ok":
+                return {"status": "unavailable", "reason": str((res or {}).get("reason", "track_failed"))}
+            # CRITICAL: Do NOT overwrite `self._es_last_cursor` with `res["cursor"]` from a mid-motion
+            # `retain_frames=False` sub-step track! `_es_last_cursor` must stay pinned to the last clear-view
+            # full `ingest_bundle` cursor so `notify_pick_executed` preserves the pre-pick `before_cursor` for
+            # `compute_scene_delta`, `assess_local_roi_change`, and `verify_relocation`.
+            tracked_map = res.get("tracked_entities") or {}
+            t_info = tracked_map.get(str(target_track_id)) if target_track_id else None
+            ev_list = list(res.get("events") or ())
+            ev_types = [str(e.get("event_type", "")) for e in ev_list if isinstance(e, Mapping)]
+            return {
+                "status": "ok",
+                "target_track_id": target_track_id,
+                "target_center_xyz": (list(t_info["center_xyz_m"]) if isinstance(t_info, Mapping) and t_info.get("center_xyz_m") else None),
+                "displacement_m": float(t_info.get("displacement_m", 0.0)) if isinstance(t_info, Mapping) else 0.0,
+                "target_state": str(t_info.get("state", "unknown")) if isinstance(t_info, Mapping) else "unknown",
+                "events": ev_types,
+                "mid_flight_drop": any(et in ("dropped", "mid_flight_drop", "unexpected_displacement") for et in ev_types),
+                "latency_ms": float(res.get("latency_ms", 0.0)),
+            }
+        except Exception as exc:
+            return {"status": "unavailable", "reason": f"track_step_fast_exc:{exc}"}
 
     def _segment_2d_and_cluster(
         self,
@@ -922,22 +1992,40 @@ class LadderRGBDPerceptionOwner:
         rec_masks: dict[str, Any],
         obj_clusters: list[tuple[str, Any]],
         open_vocab: bool = False,
+        dense_table_depth: bool | None = None,
     ) -> dict[str, Any]:
         np = self._np
         cv2 = self._cv2
+        if dense_table_depth is None:
+            dense_table_depth = float(np.mean(ws_clean)) >= 0.25
 
         # 1. Segment planar receptacles with episode-persistent observed 2D convex-hull geometry
         # so foreground objects placed onto a static receptacle never split or shrink its support boundary.
         receptacles: dict[str, dict[str, Any]] = {}
         rec_hulls_mm: dict[str, Any] = {}
         parsed_for_packing = parse_ladder_instruction(instruction, open_vocab=open_vocab)
-        peak_rec_loads = _estimate_receptacle_peak_loads(parsed_for_packing)
         all_rec_keys = list(dict.fromkeys(list(rec_masks.keys()) + list(self._receptacle_hull_pts.keys())))
         for r_name in all_rec_keys:
             r_mask = rec_masks.get(r_name)
             if r_mask is not None:
                 n_cc, labels, stats, _ = cv2.connectedComponentsWithStats(r_mask.astype(np.uint8))
-                valid_ccs = [i for i in range(1, n_cc) if int(stats[i, cv2.CC_STAT_AREA]) >= 250]
+                raw_ccs = [i for i in range(1, n_cc) if int(stats[i, cv2.CC_STAT_AREA]) >= 250]
+                if len(raw_ccs) > 1 and labels is not None:
+                    # Keep only connected components spatially coherent with the primary receptacle blob
+                    # (or its initial observed centroid) so stray SAM2 fragments cannot stretch the hull.
+                    anchor_xy = self._receptacle_init_ctr.get(r_name)
+                    if anchor_xy is None:
+                        main_cc = max(raw_ccs, key=lambda idx: int(stats[idx, cv2.CC_STAT_AREA]))
+                        anchor_xy = np.median(pts_b[labels == main_cc, :2], axis=0)
+                    valid_ccs = []
+                    for ci in raw_ccs:
+                        c_xy = np.median(pts_b[labels == ci, :2], axis=0)
+                        if float(np.hypot(c_xy[0] - anchor_xy[0], c_xy[1] - anchor_xy[1])) <= 0.16:
+                            valid_ccs.append(ci)
+                    if not valid_ccs:
+                        valid_ccs = [max(raw_ccs, key=lambda idx: int(stats[idx, cv2.CC_STAT_AREA]))]
+                else:
+                    valid_ccs = raw_ccs
                 total_rec_px = sum(int(stats[i, cv2.CC_STAT_AREA]) for i in valid_ccs)
             else:
                 valid_ccs = []
@@ -946,21 +2034,29 @@ class LadderRGBDPerceptionOwner:
             has_mem = r_name in self._receptacle_hull_pts
             if total_rec_px >= 900 or (open_vocab and total_rec_px >= 450) or has_mem:
                 cur_top_z = 0.005
+                cur_rim_z = 0.005
                 r_pts_cur: Any = None
                 if valid_ccs and labels is not None:
                     union_mask = np.isin(labels, valid_ccs)
                     r_pts_cur = pts_b[union_mask, :3]
-                    cur_top_z = float(np.median(r_pts_cur[:, 2]))
+                    cur_p25_z = float(np.percentile(r_pts_cur[:, 2], 25))
+                    cur_med_z = float(np.median(r_pts_cur[:, 2]))
+                    cur_rim_z = float(np.percentile(r_pts_cur[:, 2], 95))
+                    # Walled receptacles (e.g. pot, pan, bin) have a raised rim above their interior floor;
+                    # use interior lower quartile as support surface Z while exposing `rim_z_m` for clearance.
+                    cur_top_z = cur_p25_z if (cur_rim_z - cur_p25_z) >= 0.014 else cur_med_z
                     if (not arm_occluding_table) and (not gripper_holding) and total_rec_px >= (450 if open_vocab else 600):
                         cur_xy = r_pts_cur[:, :2]
                         lo_c = np.percentile(cur_xy, 1.5, axis=0)
                         hi_c = np.percentile(cur_xy, 98.5, axis=0)
-                        inlier_xy = cur_xy[
+                        inlier_m = (
                             (cur_xy[:, 0] >= lo_c[0])
                             & (cur_xy[:, 0] <= hi_c[0])
                             & (cur_xy[:, 1] >= lo_c[1])
                             & (cur_xy[:, 1] <= hi_c[1])
-                        ]
+                        )
+                        inlier_pts = r_pts_cur[inlier_m]
+                        inlier_xy = inlier_pts[:, :2]
                         elev_on_rec = int(
                             np.sum(
                                 ws_clean
@@ -968,25 +2064,72 @@ class LadderRGBDPerceptionOwner:
                                 & (pts_b[..., 0] <= float(hi_c[0]))
                                 & (pts_b[..., 1] >= float(lo_c[1]))
                                 & (pts_b[..., 1] <= float(hi_c[1]))
-                                & (pts_b[..., 2] > cur_top_z + 0.015)
+                                & (pts_b[..., 2] > max(cur_top_z + 0.015, cur_rim_z + 0.010))
                             )
                         )
-                        # Allow newly unoccluded receptacle regions to merge, but freeze once heavy pile (>= 280 pts) forms!
-                        if len(inlier_xy) >= 50 and (not has_mem or elev_on_rec < 280):
+                        # Monotonically self-heal occluded bare receptacle surfaces as items are removed,
+                        # anchored strictly to the initial observed centroid & radius (never compounding
+                        # `1.35^k` across frames) and elevation-filtered against tabletop shadows/adjacent items.
+                        if has_mem and len(inlier_xy) >= 50:
+                            init_ctr = self._receptacle_init_ctr.get(r_name)
+                            init_rad = float(self._receptacle_init_rad.get(r_name, 0.12))
+                            if init_ctr is None:
+                                prev_min = np.min(self._receptacle_hull_pts[r_name], axis=0)
+                                prev_max = np.max(self._receptacle_hull_pts[r_name], axis=0)
+                                init_ctr = 0.5 * (prev_min + prev_max)
+                                init_rad = float(0.5 * np.max(prev_max - prev_min))
+                            init_surf = float(self._receptacle_surface_z.get(r_name, cur_top_z))
+                            init_rim = float(self._receptacle_rim_z.get(r_name, cur_rim_z))
+                            is_flat_mem = (init_rim - init_surf) < 0.014
+                            is_tall_mem = (init_rim - init_surf) >= 0.05
+                            max_merge_r = (
+                                max(0.105, min(0.165, 1.05 * init_rad))
+                                if not is_tall_mem
+                                else max(0.125, min(0.175, 1.06 * init_rad))
+                            )
+                            rad_keep = (
+                                np.hypot(inlier_xy[:, 0] - float(init_ctr[0]), inlier_xy[:, 1] - float(init_ctr[1]))
+                                <= max_merge_r
+                            )
+                            if is_tall_mem:
+                                # Tall walled container: keep elevated container structure, reject bare table shadows
+                                rad_keep = rad_keep & (inlier_pts[:, 2] >= max(0.018, init_surf - 0.015))
+                            elif is_flat_mem:
+                                # Flat receptacle: reject bare-tabletop bleed (when raised) & elevated adjacent items
+                                if init_surf >= 0.012:
+                                    rad_keep = rad_keep & (inlier_pts[:, 2] >= max(0.010, init_surf - 0.010))
+                                rad_keep = rad_keep & (inlier_pts[:, 2] <= init_surf + 0.028)
+                            else:
+                                # Medium-rim receptacle (0.014 <= rim-surf < 0.05, e.g. ceramic/rimmed plates):
+                                # reject BOTH bare-tabletop SAM2 bleed below the plate AND tall objects above its rim!
+                                if init_surf >= 0.012:
+                                    rad_keep = rad_keep & (inlier_pts[:, 2] >= max(0.010, init_surf - 0.010))
+                                rad_keep = rad_keep & (inlier_pts[:, 2] <= init_rim + 0.018)
+                            inlier_xy = inlier_xy[rad_keep]
+                        if len(inlier_xy) >= 50 and (not has_mem or elev_on_rec < 280 or open_vocab):
                             merged_xy = (
                                 np.vstack([self._receptacle_hull_pts[r_name], inlier_xy])
                                 if has_mem
                                 else inlier_xy
                             )
                             h_idx = cv2.convexHull((merged_xy * 1000.0).astype(np.float32))
-                            self._receptacle_hull_pts[r_name] = (h_idx.reshape(-1, 2) / 1000.0).astype(np.float64)
-                            self._receptacle_surface_z[r_name] = cur_top_z
+                            new_hull = (h_idx.reshape(-1, 2) / 1000.0).astype(np.float64)
+                            self._receptacle_hull_pts[r_name] = new_hull
+                            if not has_mem:
+                                h_min = np.min(new_hull, axis=0)
+                                h_max = np.max(new_hull, axis=0)
+                                self._receptacle_init_ctr[r_name] = 0.5 * (h_min + h_max)
+                                self._receptacle_init_rad[r_name] = float(0.5 * np.max(h_max - h_min))
+                            if (not has_mem) or elev_on_rec < 280:
+                                self._receptacle_surface_z[r_name] = cur_top_z
+                                self._receptacle_rim_z[r_name] = cur_rim_z
                 hull_xy_m = self._receptacle_hull_pts.get(r_name)
                 if hull_xy_m is None and r_pts_cur is not None:
                     hull_xy_m = r_pts_cur[:, :2]
                 if hull_xy_m is None or len(hull_xy_m) < 3:
                     continue
                 top_z = float(self._receptacle_surface_z.get(r_name, cur_top_z if valid_ccs else 0.005))
+                rim_z = float(self._receptacle_rim_z.get(r_name, max(top_z, cur_rim_z if valid_ccs else top_z)))
                 min_xy = np.min(hull_xy_m, axis=0)
                 max_xy = np.max(hull_xy_m, axis=0)
                 center_xy = 0.5 * (min_xy + max_xy)
@@ -995,159 +2138,130 @@ class LadderRGBDPerceptionOwner:
                 hull_mm = cv2.convexHull((hull_xy_m * 1000.0).astype(np.float32))
                 rec_hulls_mm[r_name] = hull_mm
 
-                elev_box = (
-                    ws_clean
-                    & (pts_b[..., 0] >= min_xy[0] - 0.01)
-                    & (pts_b[..., 0] <= max_xy[0] + 0.01)
-                    & (pts_b[..., 1] >= min_xy[1] - 0.01)
-                    & (pts_b[..., 1] <= max_xy[1] + 0.01)
-                    & (pts_b[..., 2] > top_z + 0.011)
-                )
+                is_tall_walled_rec = (rim_z - top_z) >= 0.05
+                if r_mask is not None and (rim_z - top_z) >= 0.014:
+                    dil_wall = cv2.dilate(r_mask.astype(np.uint8), np.ones((5, 5), dtype=np.uint8), iterations=1) > 0
+                    bare_wall_mask = dil_wall & (pts_b[..., 2] <= rim_z + 0.008)
+                else:
+                    bare_wall_mask = np.zeros(ws_clean.shape, dtype=bool)
+                if is_tall_walled_rec:
+                    # For tall walled open containers (e.g., bins/deep bowls), exclude the container's own
+                    # outer walls from occupancy so drop slots stay centered cleanly inside the open mouth.
+                    inset_x = min(0.045, 0.25 * float(span_xy[0]))
+                    inset_y = min(0.045, 0.25 * float(span_xy[1]))
+                    elev_box = (
+                        ws_clean
+                        & (~bare_wall_mask)
+                        & (pts_b[..., 0] >= min_xy[0] + inset_x)
+                        & (pts_b[..., 0] <= max_xy[0] - inset_x)
+                        & (pts_b[..., 1] >= min_xy[1] + inset_y)
+                        & (pts_b[..., 1] <= max_xy[1] - inset_y)
+                        & (pts_b[..., 2] > top_z + 0.015)
+                        & (pts_b[..., 2] < rim_z - 0.012)
+                    )
+                else:
+                    elev_box = (
+                        ws_clean
+                        & (~bare_wall_mask)
+                        & (pts_b[..., 0] >= min_xy[0] - 0.01)
+                        & (pts_b[..., 0] <= max_xy[0] + 0.01)
+                        & (pts_b[..., 1] >= min_xy[1] - 0.01)
+                        & (pts_b[..., 1] <= max_xy[1] + 0.01)
+                        & (pts_b[..., 2] > top_z + 0.011)
+                    )
                 occ_pts = pts_b[elev_box, :2]
                 occ_z = pts_b[elev_box, 2]
                 pile_max_h = round(max(0.0, float(np.percentile(occ_z, 96) - top_z)), 4) if len(occ_z) >= 20 else 0.0
                 if len(occ_pts) > 600:
-                    occ_pts = occ_pts[:: max(1, len(occ_pts) // 600)]
+                    stride_occ = max(1, len(occ_pts) // 600)
+                    occ_pts = occ_pts[::stride_occ]
+                    occ_z = occ_z[::stride_occ]
 
                 xs_grid = np.linspace(float(min_xy[0]) + 0.015, float(max_xy[0]) - 0.015, 11)
                 ys_grid = np.linspace(float(min_xy[1]) + 0.015, float(max_xy[1]) - 0.015, 11)
-                pref_margin_mm = min(35.0, max(20.0, 330.0 * radius_m))
+                if is_tall_walled_rec:
+                    min_half_span = float(0.5 * min(float(span_xy[0]), float(span_xy[1])))
+                    pref_margin_mm = min(55.0, max(35.0, 420.0 * min_half_span))
+                    fb_margin_mm = min(38.0, max(24.0, 300.0 * min_half_span))
+                else:
+                    pref_margin_mm = (
+                        min(35.0, max(12.0, 260.0 * radius_m))
+                        if radius_m < 0.080
+                        else min(35.0, max(20.0, 330.0 * radius_m))
+                    )
+                    fb_margin_mm = max(10.0, 180.0 * radius_m) if radius_m < 0.080 else 23.0
+                ds_xmin, ds_xmax, ds_ymin, ds_ymax = self._drop_slot_bounds
                 interior_pts: list[tuple[float, float]] = []
-                fallback_pts: list[tuple[float, float]] = [(min(0.464, float(center_xy[0])), float(center_xy[1]))]
+                fallback_pts: list[tuple[float, float]] = [
+                    (
+                        min(ds_xmax - 0.002, max(ds_xmin, float(center_xy[0]))),
+                        min(ds_ymax, max(ds_ymin, float(center_xy[1]))),
+                    )
+                ]
                 for gx in xs_grid:
                     for gy in ys_grid:
-                        if float(gx) > 0.466 or float(gx) < 0.16 or abs(float(gy)) > 0.27:
+                        if float(gx) > ds_xmax or float(gx) < ds_xmin or float(gy) < ds_ymin or float(gy) > ds_ymax:
                             continue
                         gx_c = float(gx)
                         gy_c = float(gy)
                         edge_mm = float(cv2.pointPolygonTest(hull_mm, (gx_c * 1000.0, gy_c * 1000.0), True))
                         if edge_mm >= pref_margin_mm:
                             interior_pts.append((gx_c, gy_c))
-                        elif edge_mm >= 23.0:
+                        elif edge_mm >= fb_margin_mm:
                             fallback_pts.append((gx_c, gy_c))
                 pool_pts = interior_pts if len(interior_pts) >= 4 else (interior_pts + fallback_pts)
 
                 chosen_slots: list[list[float]] = []
                 chosen_yaws: list[float] = []
                 yaw_grid = (-1.35, -0.90, -0.45, 0.0, 0.45, 0.90, 1.35, 1.57)
-                if getattr(self, "use_dino_wm", False):
-                    cx_f, cy_f = float(center_xy[0]), float(center_xy[1])
-                    occ_az = (
-                        np.arctan2(occ_pts[:, 1] + 0.16, np.maximum(0.10, occ_pts[:, 0]))
-                        if len(occ_pts) > 0
-                        else None
-                    )
-                    # Two-stage coupled `(sx, sy, best_y)` orderly anti-overhang packing:
-                    # 1) Find optimal rigid-bar yaw `best_y` (`+-4.6 cm`) per grid point without clamping tip gradient;
-                    # 2) Penalize `(sx, sy)` ONLY when even `best_y` overhangs `hull_mm` (`< 10 mm`) or hits `occ_pts`.
-                    cand_records: list[tuple[float, float, float, float]] = []
+                # Compact geometric drop-slot fallback (authoritative drop slots come from ES `propose_drop_slots` in `observe`).
+                for _ in range(min(8, len(pool_pts))):
+                    best_score = -1e9
+                    best_pt = pool_pts[0]
                     for sx, sy in pool_pts:
-                        ec = float(cv2.pointPolygonTest(hull_mm, (sx * 1000.0, sy * 1000.0), True))
-                        d_ctr = math.hypot(sx - cx_f, sy - cy_f)
-                        d_ctr_occ = (
-                            float(np.min(np.hypot(occ_pts[:, 0] - sx, occ_pts[:, 1] - sy)))
-                            if len(occ_pts) > 0
-                            else 0.055
+                        if any(math.hypot(sx - cs[0], sy - cs[1]) < 0.030 for cs in chosen_slots):
+                            continue
+                        d_ctr = math.hypot(sx - center_xy[0], sy - center_xy[1])
+                        edge_bonus = 0.0025 * min(
+                            35.0,
+                            max(0.0, float(cv2.pointPolygonTest(hull_mm, (sx * 1000.0, sy * 1000.0), True))),
                         )
-
-                        best_y_for_pt = 0.0
-                        best_y_sc = -1e9
-                        best_m_bar = ec
-                        for cand_y in yaw_grid:
-                            dx_b, dy_b = 0.046 * math.cos(cand_y), 0.046 * math.sin(cand_y)
-                            e1 = float(cv2.pointPolygonTest(hull_mm, ((sx + dx_b) * 1000.0, (sy + dy_b) * 1000.0), True))
-                            e2 = float(cv2.pointPolygonTest(hull_mm, ((sx - dx_b) * 1000.0, (sy - dy_b) * 1000.0), True))
-                            m_bar_y = min(ec, e1, e2)
-                            hull_fit = (
-                                min(22.0, m_bar_y) * 0.0012
-                                if m_bar_y >= 2.0
-                                else (0.0024 + 0.0055 * (m_bar_y - 2.0))
+                        c_occ = (
+                            0.16 - 0.28 * d_ctr + edge_bonus
+                            if len(occ_pts) == 0
+                            else float(np.min(np.hypot(occ_pts[:, 0] - sx, occ_pts[:, 1] - sy))) - 0.24 * d_ctr + edge_bonus
+                        )
+                        score = (
+                            c_occ + 0.22 * min(math.hypot(sx - cs[0], sy - cs[1]) for cs in chosen_slots)
+                            if chosen_slots
+                            else c_occ
+                        )
+                        if score > best_score:
+                            best_score = score
+                            best_pt = (sx, sy)
+                    bsx, bsy = best_pt
+                    best_yaw = 0.0
+                    best_yaw_score = -1e9
+                    for cand_y in yaw_grid:
+                        dx_b, dy_b = 0.046 * math.cos(cand_y), 0.046 * math.sin(cand_y)
+                        e1 = float(cv2.pointPolygonTest(hull_mm, ((bsx + dx_b) * 1000.0, (bsy + dy_b) * 1000.0), True))
+                        e2 = float(cv2.pointPolygonTest(hull_mm, ((bsx - dx_b) * 1000.0, (bsy - dy_b) * 1000.0), True))
+                        hull_fit = min(22.0, min(e1, e2)) * 0.0012
+                        bar_clear = (
+                            0.055
+                            if len(occ_pts) == 0
+                            else min(
+                                0.055,
+                                float(np.min(np.hypot(occ_pts[:, 0] - (bsx + dx_b), occ_pts[:, 1] - (bsy + dy_b)))),
+                                float(np.min(np.hypot(occ_pts[:, 0] - (bsx - dx_b), occ_pts[:, 1] - (bsy - dy_b)))),
                             )
-                            if len(occ_pts) == 0:
-                                bar_clear = 0.055
-                            else:
-                                d1 = float(np.min(np.hypot(occ_pts[:, 0] - (sx + dx_b), occ_pts[:, 1] - (sy + dy_b))))
-                                d2 = float(np.min(np.hypot(occ_pts[:, 0] - (sx - dx_b), occ_pts[:, 1] - (sy - dy_b))))
-                                bar_clear = min(0.055, min(d1, d2))
-                            y_sc = hull_fit + bar_clear - 0.003 * abs(cand_y)
-                            if y_sc > best_y_sc:
-                                best_y_sc = y_sc
-                                best_y_for_pt = cand_y
-                                best_m_bar = m_bar_y
-
-                        if len(occ_pts) == 0:
-                            c_occ = 0.16 - 0.28 * d_ctr - 0.06 * (sx - cx_f)
-                        else:
-                            az_s = math.atan2(sy + 0.16, max(0.10, sx))
-                            min_daz = float(np.min(np.abs(occ_az - az_s))) if occ_az is not None else 0.0
-                            c_occ = (
-                                d_ctr_occ
-                                - 0.24 * d_ctr
-                                + 0.16 * min(0.24, min_daz)
-                                - 0.09 * (sx - cx_f)
-                            )
-                        overhang_pen = 0.0 if best_m_bar >= 2.0 else 0.0055 * (best_m_bar - 2.0)
-                        pt_sc = c_occ + overhang_pen
-                        cand_records.append((pt_sc, sx, sy, best_y_for_pt))
-
-                    for _ in range(min(8, len(pool_pts))):
-                        best_rec: tuple[float, float, float, float] | None = None
-                        best_tot = -1e9
-                        for base_sc, sx, sy, cy in cand_records:
-                            if any(math.hypot(sx - cs[0], sy - cs[1]) < 0.030 for cs in chosen_slots):
-                                continue
-                            tot = (
-                                base_sc + 0.22 * min(math.hypot(sx - cs[0], sy - cs[1]) for cs in chosen_slots)
-                                if chosen_slots
-                                else base_sc
-                            )
-                            if tot > best_tot:
-                                best_tot = tot
-                                best_rec = (base_sc, sx, sy, cy)
-                        if best_rec is None:
-                            break
-                        chosen_slots.append([round(best_rec[1], 4), round(best_rec[2], 4)])
-                        chosen_yaws.append(round(best_rec[3], 4))
-                else:
-                    for _ in range(min(8, len(pool_pts))):
-                        best_score = -1e9
-                        best_pt = pool_pts[0]
-                        for sx, sy in pool_pts:
-                            if any(math.hypot(sx - cs[0], sy - cs[1]) < 0.030 for cs in chosen_slots):
-                                continue
-                            d_ctr = math.hypot(sx - center_xy[0], sy - center_xy[1])
-                            if len(occ_pts) == 0:
-                                c_occ = 0.16 - 0.28 * d_ctr
-                            else:
-                                c_occ = float(np.min(np.hypot(occ_pts[:, 0] - sx, occ_pts[:, 1] - sy))) - 0.24 * d_ctr
-                            if chosen_slots:
-                                c_mut = min(math.hypot(sx - cs[0], sy - cs[1]) for cs in chosen_slots)
-                                score = c_occ + 0.22 * c_mut
-                            else:
-                                score = c_occ
-                            if score > best_score:
-                                best_score = score
-                                best_pt = (sx, sy)
-                        bsx, bsy = best_pt
-                        best_yaw = 0.0
-                        best_yaw_score = -1e9
-                        for cand_y in yaw_grid:
-                            dx_b, dy_b = 0.046 * math.cos(cand_y), 0.046 * math.sin(cand_y)
-                            e1 = float(cv2.pointPolygonTest(hull_mm, ((bsx + dx_b) * 1000.0, (bsy + dy_b) * 1000.0), True))
-                            e2 = float(cv2.pointPolygonTest(hull_mm, ((bsx - dx_b) * 1000.0, (bsy - dy_b) * 1000.0), True))
-                            hull_fit = min(22.0, min(e1, e2)) * 0.0012
-                            if len(occ_pts) == 0:
-                                bar_clear = 0.055
-                            else:
-                                d1 = float(np.min(np.hypot(occ_pts[:, 0] - (bsx + dx_b), occ_pts[:, 1] - (bsy + dy_b))))
-                                d2 = float(np.min(np.hypot(occ_pts[:, 0] - (bsx - dx_b), occ_pts[:, 1] - (bsy - dy_b))))
-                                bar_clear = min(0.055, min(d1, d2))
-                            y_sc = hull_fit + bar_clear - 0.003 * abs(cand_y)
-                            if y_sc > best_yaw_score:
-                                best_yaw_score = y_sc
-                                best_yaw = cand_y
-                        chosen_slots.append([round(bsx, 4), round(bsy, 4)])
-                        chosen_yaws.append(round(best_yaw, 4))
+                        )
+                        y_sc = hull_fit + bar_clear - 0.003 * abs(cand_y)
+                        if y_sc > best_yaw_score:
+                            best_yaw_score = y_sc
+                            best_yaw = cand_y
+                    chosen_slots.append([round(bsx, 4), round(bsy, 4)])
+                    chosen_yaws.append(round(best_yaw, 4))
 
                 receptacles[r_name] = {
                     "name": r_name,
@@ -1156,8 +2270,15 @@ class LadderRGBDPerceptionOwner:
                     "max_xy": [round(float(max_xy[0]), 4), round(float(max_xy[1]), 4)],
                     "radius_m": round(radius_m, 4),
                     "surface_z_m": round(top_z, 4),
+                    "rim_z_m": round(rim_z, 4),
                     "pile_max_height_m": pile_max_h,
-                    "free_drop_slots_xy": chosen_slots or [[round(min(0.468, float(center_xy[0])), 4), round(float(center_xy[1]), 4)]],
+                    "free_drop_slots_xy": chosen_slots
+                    or [
+                        [
+                            round(min(ds_xmax + 0.002, max(ds_xmin, float(center_xy[0]))), 4),
+                            round(min(ds_ymax, max(ds_ymin, float(center_xy[1]))), 4),
+                        ]
+                    ],
                     "free_drop_yaws_rad": chosen_yaws or [0.0],
                 }
 
@@ -1208,98 +2329,136 @@ class LadderRGBDPerceptionOwner:
                 other_xy = np.zeros((0, 2), dtype=np.float64)
 
             spec = self._es_affordance.registry.resolve(cat) if self._es_affordance is not None else None
-            is_elongated = (
-                span_major >= 1.65 * max(0.015, span_minor)
-                or span_major >= 0.080
-                or (spec is not None and spec.spec_id in ("long_handled_utensil", "elongated_produce"))
-            )
             yaw_deltas = (0.0, 0.22, -0.22) if span_major >= 1.65 * max(0.015, span_minor) else (0.0, 0.40, -0.40, 1.57)
-            best_g_xyz = [float(med_xyz[0]), float(med_xyz[1]), float(med_xyz[2])]
-            best_g_yaw = yaw_major
-            best_clear = 0.20
-            best_g_score = -1e9
-
-            def _eval_shaft_shift(s_off_val: float) -> tuple[float, float, list[float], float]:
-                cand_xy = med_xyz[:2] + s_off_val * major_vec
-                d_on_obj = np.hypot(pts_obj[:, 0] - cand_xy[0], pts_obj[:, 1] - cand_xy[1])
-                snap_pt = pts_obj[int(np.argmin(d_on_obj))]
-                gx, gy, gz = float(snap_pt[0]), float(snap_pt[1]), float(med_xyz[2])
-                loc_best_sc = -1e9
-                loc_best_cl = 0.20
-                loc_best_xyz = [gx, gy, gz]
-                loc_best_yaw = yaw_major
-                for dyaw in yaw_deltas:
-                    cyaw = yaw_major + dyaw
-                    while cyaw > math.pi / 2.0:
-                        cyaw -= math.pi
-                    while cyaw < -math.pi / 2.0:
-                        cyaw += math.pi
-                    jx, jy = -math.sin(cyaw), math.cos(cyaw)
-                    if len(other_xy) == 0:
-                        clear_m = 0.20
-                    else:
-                        pad1 = np.hypot(other_xy[:, 0] - (gx + 0.034 * jx), other_xy[:, 1] - (gy + 0.034 * jy))
-                        pad2 = np.hypot(other_xy[:, 0] - (gx - 0.034 * jx), other_xy[:, 1] - (gy - 0.034 * jy))
-                        mid_d = np.hypot(other_xy[:, 0] - gx, other_xy[:, 1] - gy)
-                        clear_m = float(min(np.min(pad1), np.min(pad2), np.min(mid_d)))
-                    eff_clear = min(0.050, clear_m)
-                    g_score = eff_clear - 0.12 * abs(s_off_val) - 0.008 * abs(dyaw)
-                    if g_score > loc_best_sc:
-                        loc_best_sc = g_score
-                        loc_best_cl = clear_m
-                        loc_best_xyz = [gx, gy, gz]
-                        loc_best_yaw = cyaw
-                return loc_best_sc, loc_best_cl, loc_best_xyz, loc_best_yaw
-
-            best_g_score, best_clear, best_g_xyz, best_g_yaw = _eval_shaft_shift(0.0)
-            # Obstruction-gated EvidenceScene 3.3.1 shaft shift: keep midpoint grasp whenever unobstructed
-            # (`best_clear >= 1.0 cm`) or for asymmetric bowl-ended utensils (`long_handled_utensil`), and slide
-            # along symmetric cylindrical shafts ONLY when an adjacent obstacle physically overlaps the jaw pad!
+            best_g_xyz, best_g_yaw, best_clear, best_g_score = [float(med_xyz[0]), float(med_xyz[1]), float(med_xyz[2])], yaw_major, 0.20, -1e9
             max_shift = min(0.032, max(0.0, 0.32 * span_major))
-            if (
-                best_clear < 0.010
-                and is_elongated
-                and max_shift >= 0.016
-                and (spec is None or spec.spec_id != "long_handled_utensil")
-            ):
-                center_clear = best_clear
-                for s_off in (
-                    round(0.65 * max_shift, 4),
-                    -round(0.65 * max_shift, 4),
-                    round(max_shift, 4),
-                    -round(max_shift, 4),
-                ):
-                    cand_sc, cand_cl, cand_xyz, cand_yaw = _eval_shaft_shift(s_off)
-                    if (cand_cl >= center_clear + 0.012) and (cand_sc > best_g_score):
-                        best_g_score = cand_sc
-                        best_clear = cand_cl
-                        best_g_xyz = cand_xyz
-                        best_g_yaw = cand_yaw
+            shift_cands = [0.0]
+            for s_off in shift_cands:
+                c_xy = med_xyz[:2] + s_off * major_vec
+                sp_pt = pts_obj[int(np.argmin(np.hypot(pts_obj[:, 0] - c_xy[0], pts_obj[:, 1] - c_xy[1])))]
+                gx, gy, gz = float(sp_pt[0]), float(sp_pt[1]), float(med_xyz[2])
+                for dyaw in yaw_deltas:
+                    cyaw = ((yaw_major + dyaw + math.pi / 2.0) % math.pi) - math.pi / 2.0
+                    jx, jy = -math.sin(cyaw), math.cos(cyaw)
+                    clear_m = (
+                        0.20
+                        if len(other_xy) == 0
+                        else float(
+                            min(
+                                np.min(np.hypot(other_xy[:, 0] - (gx + 0.034 * jx), other_xy[:, 1] - (gy + 0.034 * jy))),
+                                np.min(np.hypot(other_xy[:, 0] - (gx - 0.034 * jx), other_xy[:, 1] - (gy - 0.034 * jy))),
+                                np.min(np.hypot(other_xy[:, 0] - gx, other_xy[:, 1] - gy)),
+                            )
+                        )
+                    )
+                    g_score = min(0.050, clear_m) - 0.12 * abs(s_off) - 0.008 * abs(dyaw)
+                    if g_score > best_g_score and (s_off == 0.0 or clear_m >= best_clear + 0.012):
+                        best_g_score, best_clear, best_g_xyz, best_g_yaw = g_score, clear_m, [gx, gy, gz], cyaw
+                if s_off == 0.0 and best_clear < 0.010 and span_major >= 1.55 * max(0.015, span_minor) and max_shift >= 0.016:
+                    shift_cands.extend((round(0.65 * max_shift, 4), -round(0.65 * max_shift, 4), round(max_shift, 4), -round(max_shift, 4)))
 
             zone = "table"
             cx_o, cy_o = float(med_xyz[0]), float(med_xyz[1])
+            best_edge = -1e9
             for r_name, hull_mm in rec_hulls_mm.items():
-                if float(cv2.pointPolygonTest(hull_mm, (cx_o * 1000.0, cy_o * 1000.0), True)) >= 4.5:
+                r_info_z = receptacles.get(r_name) or {}
+                r_rad = float(r_info_z.get("radius_m", 0.08))
+                r_walled = (float(r_info_z.get("rim_z_m", 0.0)) - float(r_info_z.get("surface_z_m", 0.0))) >= 0.014
+                # Require a solid interior margin (`9.5 mm`) on wide flat receptacles (plates/towels/cloths)
+                # in open-vocab mode via SIRA Core `classify_flat_receptacle_interior` + convex-hull distance
+                # so rim-perched/overhanging items are never falsely counted as placed (`0 SFC`).
+                is_wide_flat = bool(open_vocab and (not r_walled) and r_rad >= 0.065)
+                min_req_edge = 9.5 if is_wide_flat else (4.0 if open_vocab else 4.5)
+                c_edge = float(cv2.pointPolygonTest(hull_mm, (cx_o * 1000.0, cy_o * 1000.0), True))
+                flat_ok = True
+                if is_wide_flat and r_info_z.get("min_xy") and r_info_z.get("max_xy"):
+                    mn_r, mx_r = r_info_z["min_xy"], r_info_z["max_xy"]
+                    flat_ok = bool(
+                        classify_flat_receptacle_interior(
+                            [cx_o, cy_o],
+                            [mn_r[0], mx_r[0], mn_r[1], mx_r[1]],
+                            interior_margin_m=0.0095,
+                        )["inside_interior"]
+                    )
+                if flat_ok and c_edge >= min_req_edge and c_edge > best_edge:
+                    best_edge = c_edge
                     zone = r_name
-                    break
 
             if zone in receptacles:
-                r_m_cur = rec_masks.get(zone)
-                loc_m = (
-                    (r_m_cur & (np.hypot(pts_b[..., 0] - cx_o, pts_b[..., 1] - cy_o) <= 0.065))
-                    if r_m_cur is not None
-                    else None
-                )
-                z_support = (
-                    float(np.median(pts_b[loc_m, 2]))
-                    if loc_m is not None and int(np.sum(loc_m)) >= 20
-                    else float(receptacles[zone]["surface_z_m"])
-                )
+                rec_info = receptacles[zone]
+                rec_surf_z = float(rec_info["surface_z_m"])
+                rec_rim_z = float(rec_info.get("rim_z_m", rec_surf_z))
+                if (rec_rim_z - rec_surf_z) >= 0.014:
+                    # Walled receptacle (pot/pan/bin): use interior floor Z, never surrounding high walls
+                    z_support = rec_surf_z
+                else:
+                    r_m_cur = rec_masks.get(zone)
+                    loc_m = (
+                        (r_m_cur & (np.hypot(pts_b[..., 0] - cx_o, pts_b[..., 1] - cy_o) <= 0.065))
+                        if r_m_cur is not None
+                        else None
+                    )
+                    z_support = (
+                        float(np.median(pts_b[loc_m, 2]))
+                        if loc_m is not None and int(np.sum(loc_m)) >= 20
+                        else rec_surf_z
+                    )
             else:
                 z_support = 0.0
-            pinch_z = min(float(med_xyz[2]) - 0.008, z_support + 0.38 * max(0.010, z_top - z_support))
-            pinch_z = max(z_support + 0.005, pinch_z)
+            # Physical 3D surface-relief gate (open-vocab): reject flat surface shadows/rim false positives
+            # whose observed 3D geometry lacks genuine elevation above the local support plane, AND reject
+            # floating tall-receptacle wall/rim fragments misclassified as tabletop objects.
+            if open_vocab and ((z_top - z_support) < 0.007 or (float(med_xyz[2]) - z_support) < 0.0035):
+                continue
+            if open_vocab and zone == "table" and det_conf < 0.24 and (z_top - z_support) < 0.015:
+                continue
+            if open_vocab and zone == "table" and (float(med_xyz[2]) - z_support) > 0.095:
+                near_tall_wall = False
+                for r_name, r_info in receptacles.items():
+                    if (float(r_info.get("rim_z_m", 0.0)) - float(r_info.get("surface_z_m", 0.0))) < 0.05:
+                        continue
+                    h_mm = rec_hulls_mm.get(r_name)
+                    if h_mm is not None and float(cv2.pointPolygonTest(h_mm, (cx_o * 1000.0, cy_o * 1000.0), True)) >= -45.0:
+                        near_tall_wall = True
+                        break
+                if near_tall_wall:
+                    continue
+            # Adapt grasp pinch elevation to objects resting on elevated tabletop surfaces ONLY when
+            # the tabletop plane itself is absent from sparse foreground-only depth (`not dense_table_depth`,
+            # e.g. photographic-backdrop scenes). On dense RGB-D tabletops (`dense_table_depth=True`),
+            # `z_support` directly measures the physical table plane so tall/curved objects (e.g. eggplants)
+            # are never mistaken for raised surfaces.
+            eff_sup_z = (
+                max(z_support, z_base_15 - 0.006)
+                if ((not dense_table_depth) and zone == "table" and z_base_15 >= 0.016)
+                else z_support
+            )
+            pinch_z = min(
+                float(med_xyz[2]) - (0.004 if eff_sup_z > z_support else 0.008),
+                eff_sup_z + 0.38 * max(0.010, z_top - eff_sup_z),
+            )
+            pinch_z = max(eff_sup_z + 0.005, pinch_z)
             best_g_xyz[2] = pinch_z + 0.008
+
+            # Minimal geometric hollow-rim fallback for direct `_finalize_3d_observation` fixture calls;
+            # live RGB-D runs delegate authoritative rim grasping to ES v4.11+ `query_entity_affordances` (`rim_pinch`).
+            rim_ctr_x, rim_ctr_y = cx_o, cy_o
+            if span_minor >= 0.064 and len(pts_obj) >= 70:
+                d_ctr_obj = np.hypot(pts_obj[:, 0] - cx_o, pts_obj[:, 1] - cy_o)
+                inner_pts = pts_obj[d_ctr_obj <= 0.28 * span_minor]
+                rim_pts = pts_obj[(pts_obj[:, 2] >= z_top - 0.013) & (d_ctr_obj >= 0.28 * span_minor)]
+                if len(rim_pts) >= 18 and ((len(inner_pts) < 12) or ((z_top - float(np.median(inner_pts[:, 2]))) >= 0.007)):
+                    r_pt = rim_pts[int(np.argmin(rim_pts[:, 0]))]
+                    rx, ry = float(r_pt[0]), float(r_pt[1])
+                    ryaw = math.atan2(rx - rim_ctr_x, -(ry - rim_ctr_y))
+                    while ryaw > math.pi / 2.0:
+                        ryaw -= math.pi
+                    while ryaw < -math.pi / 2.0:
+                        ryaw += math.pi
+                    rim_h = max(0.012, z_top - z_support)
+                    rim_pinch_z = max(z_support + 0.010, z_top - 0.016) if rim_h >= 0.038 else max(z_support + 0.008, z_support + 0.52 * rim_h)
+                    best_g_xyz = [rx, ry, rim_pinch_z + 0.008]
+                    best_g_yaw = ryaw
 
             det_idx += 1
             detected_objects.append(
@@ -1307,11 +2466,13 @@ class LadderRGBDPerceptionOwner:
                     "detection_index": det_idx,
                     "category": cat,
                     "current_zone": zone,
-                    "center_xyz": [round(cx_o, 4), round(cy_o, 4), round(float(med_xyz[2]), 4)],
+                    "center_xyz": [round(rim_ctr_x, 4), round(rim_ctr_y, 4), round(float(med_xyz[2]), 4)],
                     "grasp_xyz": [round(best_g_xyz[0], 4), round(best_g_xyz[1], 4), round(best_g_xyz[2], 4)],
-                    "grasp_offset_xy_m": [round(best_g_xyz[0] - cx_o, 4), round(best_g_xyz[1] - cy_o, 4)],
+                    "grasp_offset_xy_m": [round(best_g_xyz[0] - rim_ctr_x, 4), round(best_g_xyz[1] - rim_ctr_y, 4)],
                     "affordance_spec_id": spec.spec_id if spec is not None else None,
                     "top_z_m": round(z_top, 4),
+                    "support_z_m": round(z_support, 4),
+                    "height_above_support_m": round(max(0.0, z_top - z_support), 4),
                     "major_axis_yaw_rad": round(yaw_major, 4),
                     "grasp_yaw_rad": round(best_g_yaw, 4),
                     "jaw_clearance_m": round(best_clear, 4),
@@ -1320,50 +2481,109 @@ class LadderRGBDPerceptionOwner:
                 }
             )
 
+        # Stationary excluded-object anchor lock (open-vocab exclusion tasks):
+        # Excluded distractors should remain stationary; lock their initial clear-view 3D anchor(s)
+        # so they neither flip into eligible foreground nor let moved destination items mutate into excluded distractors.
+        # For grammatically singular excluded nouns (e.g. `"the small can"`), cap to AT MOST 1 anchor & 1 table instance!
+        if open_vocab and parsed_for_packing.get("mode") == "exclude_distractor":
+            excl_cats = set(parsed_for_packing.get("excluded_categories") or ())
+            singular_excl = set(parsed_for_packing.get("singular_excluded_categories") or ())
+            anchors = getattr(self, "_excluded_anchors", None)
+            if anchors is not None and excl_cats:
+                if (not arm_occluding_table) and (not gripper_holding) and not anchors:
+                    for exc_c in sorted(excl_cats):
+                        tbl_matches = [
+                            o for o in detected_objects if o["category"] == exc_c and o["current_zone"] == "table"
+                        ]
+                        tbl_matches.sort(key=lambda o: -float(o.get("confidence", 0.0)))
+                        if exc_c in singular_excl and len(tbl_matches) > 1:
+                            for extra_o in tbl_matches[1:]:
+                                extra_o["category"] = "tabletop_item"
+                            tbl_matches = tbl_matches[:1]
+                        for o in tbl_matches:
+                            anchors.append({"category": o["category"], "xy": list(o["center_xyz"][:2])})
+                elif anchors:
+                    bound_singular: set[str] = set()
+                    # Sort table detections by distance to nearest anchor so singular anchors claim only the closest object
+                    tbl_cands: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
+                    for o in detected_objects:
+                        ox, oy = float(o["center_xyz"][0]), float(o["center_xyz"][1])
+                        near_a = min(
+                            anchors,
+                            key=lambda a: math.hypot(ox - float(a["xy"][0]), oy - float(a["xy"][1])),
+                        )
+                        d_a = math.hypot(ox - float(near_a["xy"][0]), oy - float(near_a["xy"][1]))
+                        tbl_cands.append((d_a, o, near_a))
+                    tbl_cands.sort(key=lambda t: t[0])
+                    for d_a, o, near_a in tbl_cands:
+                        a_cat = str(near_a["category"])
+                        if d_a <= 0.045 and o["current_zone"] == "table":
+                            if a_cat in singular_excl:
+                                if a_cat not in bound_singular:
+                                    o["category"] = a_cat
+                                    bound_singular.add(a_cat)
+                                elif o["category"] == a_cat:
+                                    o["category"] = "tabletop_item"
+                            else:
+                                o["category"] = a_cat
+                        elif o["category"] in excl_cats and (
+                            o["category"] in singular_excl
+                            or (d_a > 0.065 and (o["current_zone"] != "table" or float(o.get("confidence", 0.0)) < 0.55))
+                        ):
+                            o["category"] = "tabletop_item"
+
         # Conservation-consistent pile pruning in open-vocab mode:
-        # 1) Record observed physical inventory on clear frames when items are not stacked in piles.
-        # 2) Never allow split detections on a crowded destination pile to exceed (initial_total - clear_table_count).
+        # 1) Record observed physical inventory on clear frames; allow upward updates when all detections
+        #    are well-separated & confident (handles transfer scenes where objects start packed on a receptacle).
+        # 2) Never allow split low-confidence fragments on a crowded destination pile to exceed physical inventory.
         if open_vocab and (not arm_occluding_table) and (not gripper_holding) and detected_objects:
             cur_by_cat: Counter[str] = Counter(o["category"] for o in detected_objects)
             if not self._initial_observed_totals:
                 self._initial_observed_totals = dict(cur_by_cat)
             else:
                 for cat_k, cur_n in cur_by_cat.items():
-                    in_rec_n = sum(1 for o in detected_objects if o["category"] == cat_k and o["current_zone"] != "table")
-                    if in_rec_n == 0 and cur_n > self._initial_observed_totals.get(cat_k, 0):
+                    cat_objs = [o for o in detected_objects if o["category"] == cat_k]
+                    in_rec_n = sum(1 for o in cat_objs if o["current_zone"] != "table")
+                    well_sep_conf = (
+                        all(float(o.get("confidence", 0.0)) >= 0.34 for o in cat_objs)
+                        and all(
+                            math.hypot(
+                                float(cat_objs[i]["center_xyz"][0]) - float(cat_objs[j]["center_xyz"][0]),
+                                float(cat_objs[i]["center_xyz"][1]) - float(cat_objs[j]["center_xyz"][1]),
+                            )
+                            >= 0.032
+                            for i in range(len(cat_objs))
+                            for j in range(i + 1, len(cat_objs))
+                        )
+                    )
+                    if (in_rec_n == 0 or well_sep_conf) and cur_n > self._initial_observed_totals.get(cat_k, 0):
                         self._initial_observed_totals[cat_k] = cur_n
                     elif cat_k not in self._initial_observed_totals:
                         self._initial_observed_totals[cat_k] = cur_n
 
         if open_vocab and self._initial_observed_totals:
-            pruned_objs: list[dict[str, Any]] = []
-            cats_present = sorted({o["category"] for o in detected_objects})
-            for cat_k in cats_present:
-                cat_list = [o for o in detected_objects if o["category"] == cat_k]
-                init_n = self._initial_observed_totals.get(cat_k, 0)
-                if init_n > 0 and len(cat_list) > init_n:
-                    on_table = [o for o in cat_list if o["current_zone"] == "table"]
-                    in_recs = [o for o in cat_list if o["current_zone"] != "table"]
-                    max_in_recs = max(0, init_n - len(on_table))
-                    if len(in_recs) > max_in_recs:
-                        in_recs.sort(key=lambda o: -float(o.get("confidence", 0.0)))
-                        in_recs = in_recs[:max_in_recs]
-                    cat_list = on_table + in_recs
-                pruned_objs.extend(cat_list)
-            detected_objects = pruned_objs
+            on_table_all = [o for o in detected_objects if o["current_zone"] == "table"]
+            in_recs_all = [o for o in detected_objects if o["current_zone"] != "table"]
+            table_counts: Counter[str] = Counter(o["category"] for o in on_table_all)
+            rec_caps = {
+                cat_k: max(0, int(init_n) - int(table_counts.get(cat_k, 0)))
+                for cat_k, init_n in self._initial_observed_totals.items()
+                if int(init_n) > 0
+            }
+            kept_recs = enforce_inventory_conservation(
+                in_recs_all,
+                expected_max_by_category=rec_caps,
+                cat_key="category",
+                score_key="confidence",
+                zone_key="current_zone",
+            )["kept"]
+            detected_objects = on_table_all + kept_recs
 
         detected_objects.sort(key=lambda o: (o["category"], o["center_xyz"][0], o["center_xyz"][1]))
         should_commit_tracks = (not getattr(self, "use_dino_wm", False)) or (
             (not arm_occluding_table) and (not gripper_holding)
         )
         detected_objects = self._assign_persistent_tracks(detected_objects, commit_tracks=should_commit_tracks)
-        if getattr(self, "use_dino_wm", False) and getattr(self, "_last_xy_dino_vecs", None):
-            for o in detected_objects:
-                ox, oy = float(o["center_xyz"][0]), float(o["center_xyz"][1])
-                for vc, vx, vy, vvec in self._last_xy_dino_vecs:
-                    if vc == o["category"] and math.hypot(ox - vx, oy - vy) <= 0.020:
-                        self._track_dino_vecs[str(o["track_id"])] = vvec
-                        break
         zone_counts: dict[str, dict[str, int]] = {"table": {}}
         for r_k in receptacles:
             zone_counts.setdefault(r_k, {})
@@ -1402,6 +2622,7 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
 
     open_vocab_mode = True
     _MODELS_CACHE: dict[str, Any] = {}
+    _CLIP_CACHE: dict[str, Any] = {}
 
     def __init__(
         self,
@@ -1409,12 +2630,69 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         hf_cache_dir: Path | None = None,
         use_dino_features: bool = False,
         use_dino_wm: bool = False,
+        use_clip_rerank: bool = False,
+        min_valid_depth_frac: float = 0.25,
+        min_workspace_depth_pts: int = 0,
+        max_receptacle_z_m: float = 0.022,
+        workspace_bounds: tuple[float, float, float, float, float, float] = (
+            0.125,
+            0.545,
+            -0.31,
+            0.31,
+            -0.015,
+            0.145,
+        ),
+        gripper_holding_fn: Callable[[float, float], bool] | None = None,
+        max_depth_m: float = 1.60,
+        tool_offset_m: float = 0.016,
+        drop_slot_bounds: tuple[float, float, float, float] = (0.16, 0.466, -0.27, 0.27),
+        arm_clear_fn: Callable[[Any], bool] | None = None,
+        max_jaw_width_m: float = 0.080,
+        reach_base_xy_m: tuple[float, float] | None = None,
+        reach_vertical_max_m: float | None = None,
+        preferred_reach_range_m: tuple[float, float] | None = None,
+        reach_max_tilt_rad: float = 0.0,
+        reach_support_plane_z_m: float | None = None,
+        wrist_to_tcp_m: float = 0.145,
+        far_plane_is_free_space: bool = False,
+        reachable_circles_xy_m: Sequence[Mapping[str, Any]] | None = None,
+        detector_backend: str = "gdino_sam2",
+        _sam3_segmenter: Any | None = None,
     ) -> None:
-        super().__init__()
+        super().__init__(
+            min_valid_depth_frac=min_valid_depth_frac,
+            min_workspace_depth_pts=min_workspace_depth_pts,
+            max_receptacle_z_m=max_receptacle_z_m,
+            workspace_bounds=workspace_bounds,
+            gripper_holding_fn=gripper_holding_fn,
+            max_depth_m=max_depth_m,
+            tool_offset_m=tool_offset_m,
+            drop_slot_bounds=drop_slot_bounds,
+            arm_clear_fn=arm_clear_fn,
+            max_jaw_width_m=max_jaw_width_m,
+            reach_base_xy_m=reach_base_xy_m,
+            reach_vertical_max_m=reach_vertical_max_m,
+            preferred_reach_range_m=preferred_reach_range_m,
+            reach_max_tilt_rad=reach_max_tilt_rad,
+            reach_support_plane_z_m=reach_support_plane_z_m,
+            wrist_to_tcp_m=wrist_to_tcp_m,
+            far_plane_is_free_space=far_plane_is_free_space,
+            reachable_circles_xy_m=reachable_circles_xy_m,
+        )
         import torch
         import torch.nn.functional as F
         import torchvision.ops as tv_ops
         from PIL import Image
+
+        det_be = str(detector_backend or "gdino_sam2").strip().lower()
+        if det_be not in ("gdino_sam3", "gdino_sam2", "sam3"):
+            raise ValueError(
+                f"Unsupported detector_backend={detector_backend!r}; expected 'gdino_sam3', 'gdino_sam2', or 'sam3'"
+            )
+        self.detector_backend: str = det_be
+        self._sam3_seg: Any = None
+        self._sam3_mask_cache: dict[int, list[tuple[list[float], Any]]] = {}
+        self._last_sam3_overlap_meta: list[dict[str, Any]] = []
 
         self._torch = torch
         self._F = F
@@ -1422,14 +2700,14 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         self._Image = Image
         self.use_dino_wm = bool(use_dino_wm)
         self.use_dino_features = bool(use_dino_features or use_dino_wm)
+        self.use_clip_rerank = bool(use_clip_rerank)
+        self._clip_p: Any = None
+        self._clip_m: Any = None
         self._episode_rec_queries: dict[str, str] = {}
-        self._dino_cat_protos: dict[str, Any] = {}
-        self._dino_rec_protos: dict[str, Any] = {}
-        self._track_dino_vecs: dict[str, Any] = {}
-        self._last_xy_dino_vecs: list[tuple[str, float, float, Any]] = []
         self._held_wm_state: dict[str, Any] | None = None
         self._wm_gate: Any = None
         self._wm_last_kf_id: str | None = None
+        self._excluded_anchors: list[dict[str, Any]] = []
 
         env_cache = os.environ.get("SIRA_HF_CACHE")
         cache_path = hf_cache_dir or (
@@ -1445,47 +2723,75 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                 hf_cache_dir=cache_path,
                 evidence_source="simulator",
             )
-        cache_key = f"{cache_path}|dino={self.use_dino_features}"
-        if cache_key not in OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE:
-            from transformers import AutoModel, AutoModelForZeroShotObjectDetection, AutoProcessor, Sam2Model, Sam2Processor
+        def _resolve_sam3_source() -> tuple[str, bool]:
+            sam3_model_id = str(os.environ.get("SIRA_SAM3_MODEL_ID") or "facebook/sam3")
+            sam3_local_only = False
+            if sam3_model_id == "facebook/sam3":
+                for hub_root in (
+                    Path(os.environ["HF_HUB_CACHE"]) if os.environ.get("HF_HUB_CACHE") else None,
+                    Path.home() / ".cache" / "huggingface" / "hub",
+                    cache_path,
+                ):
+                    if hub_root is None:
+                        continue
+                    snaps = hub_root / "models--facebook--sam3" / "snapshots"
+                    if snaps.is_dir():
+                        cand_snaps = sorted([p for p in snaps.iterdir() if p.is_dir()])
+                        if cand_snaps:
+                            sam3_model_id = str(cand_snaps[-1])
+                            sam3_local_only = True
+                            break
+            elif Path(sam3_model_id).exists():
+                sam3_local_only = True
+            return sam3_model_id, sam3_local_only
 
-            device = "cuda" if torch.cuda.is_available() else "cpu"
-            dtype = torch.bfloat16 if device == "cuda" else torch.float32
-            local_only = cache_path.exists()
-            gd_p = AutoProcessor.from_pretrained(
-                "IDEA-Research/grounding-dino-base", cache_dir=str(cache_path), local_files_only=local_only
-            )
-            gd_m = (
-                AutoModelForZeroShotObjectDetection.from_pretrained(
-                    "IDEA-Research/grounding-dino-base",
-                    cache_dir=str(cache_path),
-                    local_files_only=local_only,
-                    dtype=dtype,
-                )
-                .eval()
-                .to(device)
-            )
-            s2_p = Sam2Processor.from_pretrained(
-                "facebook/sam2.1-hiera-small", cache_dir=str(cache_path), local_files_only=local_only
-            )
-            s2_m = (
-                Sam2Model.from_pretrained(
-                    "facebook/sam2.1-hiera-small",
-                    cache_dir=str(cache_path),
-                    local_files_only=local_only,
-                    dtype=dtype,
-                )
-                .eval()
-                .to(device)
-            )
-            dino_m = None
-            if self.use_dino_features:
-                if self._wm_gate is not None:
-                    dino_m = self._wm_gate.backbone
-                else:
-                    dino_m = (
-                        AutoModel.from_pretrained(
-                            "facebook/dinov2-small",
+        if self.detector_backend == "sam3":
+            if _sam3_segmenter is not None:
+                self._device, self._dtype = "cpu", torch.float32
+                self._gd_p = self._gd_m = self._s2_p = self._s2_m = None
+                self._sam3_seg = _sam3_segmenter
+            else:
+                sam3_model_id, sam3_local_only = _resolve_sam3_source()
+                cache_key = f"sam3|{sam3_model_id}"
+                if cache_key not in OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE:
+                    from evidencescene.perception import SAM3ConceptSegmenter
+
+                    device = "cuda" if torch.cuda.is_available() else "cpu"
+                    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+                    sam3_seg = SAM3ConceptSegmenter(
+                        model_id=sam3_model_id,
+                        device=device,
+                        dtype="bfloat16" if device == "cuda" else "float32",
+                        local_files_only=sam3_local_only,
+                    )
+                    OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key] = (
+                        device, dtype, None, None, None, None, sam3_seg,
+                    )
+                (
+                    self._device, self._dtype, self._gd_p, self._gd_m, self._s2_p, self._s2_m, self._sam3_seg,
+                ) = OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key]
+        elif self.detector_backend == "gdino_sam3":
+            # Clean single-pipeline Gate (a): GroundingDINO joint proposals -> ES v4.11.1 SAM 3 refiner (ZERO SAM 2).
+            if _sam3_segmenter is not None:
+                self._device, self._dtype = "cpu", torch.float32
+                self._gd_p = self._gd_m = self._s2_p = self._s2_m = None
+                self._sam3_seg = _sam3_segmenter
+            else:
+                sam3_model_id, sam3_local_only = _resolve_sam3_source()
+                cache_key = f"gdino_sam3|{sam3_model_id}|cache={cache_path}"
+                if cache_key not in OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE:
+                    from evidencescene.perception import SAM3ConceptSegmenter
+                    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
+
+                    device = "cuda" if torch.cuda.is_available() else "cpu"
+                    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+                    local_only = cache_path.exists()
+                    gd_p = AutoProcessor.from_pretrained(
+                        "IDEA-Research/grounding-dino-base", cache_dir=str(cache_path), local_files_only=local_only
+                    )
+                    gd_m = (
+                        AutoModelForZeroShotObjectDetection.from_pretrained(
+                            "IDEA-Research/grounding-dino-base",
                             cache_dir=str(cache_path),
                             local_files_only=local_only,
                             dtype=dtype,
@@ -1493,35 +2799,301 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                         .eval()
                         .to(device)
                     )
-            OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key] = (
-                device,
-                dtype,
-                gd_p,
-                gd_m,
-                s2_p,
-                s2_m,
-                dino_m,
-            )
-        self._device, self._dtype, self._gd_p, self._gd_m, self._s2_p, self._s2_m, self._dino_m = (
-            OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key]
-        )
+                    sam3_seg = SAM3ConceptSegmenter(
+                        model_id=sam3_model_id,
+                        device=device,
+                        dtype="bfloat16" if device == "cuda" else "float32",
+                        local_files_only=sam3_local_only,
+                    )
+                    OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key] = (
+                        device, dtype, gd_p, gd_m, None, None, sam3_seg,
+                    )
+                (
+                    self._device, self._dtype, self._gd_p, self._gd_m, self._s2_p, self._s2_m, self._sam3_seg,
+                ) = OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key]
+        else:
+            cache_key = f"gdino_sam2|cache={cache_path}"
+            if cache_key not in OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE:
+                from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor, Sam2Model, Sam2Processor
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+                dtype = torch.bfloat16 if device == "cuda" else torch.float32
+                local_only = cache_path.exists()
+                gd_p = AutoProcessor.from_pretrained(
+                    "IDEA-Research/grounding-dino-base", cache_dir=str(cache_path), local_files_only=local_only
+                )
+                gd_m = (
+                    AutoModelForZeroShotObjectDetection.from_pretrained(
+                        "IDEA-Research/grounding-dino-base",
+                        cache_dir=str(cache_path),
+                        local_files_only=local_only,
+                        dtype=dtype,
+                    )
+                    .eval()
+                    .to(device)
+                )
+                s2_p = Sam2Processor.from_pretrained(
+                    "facebook/sam2.1-hiera-small", cache_dir=str(cache_path), local_files_only=local_only
+                )
+                s2_m = (
+                    Sam2Model.from_pretrained(
+                        "facebook/sam2.1-hiera-small",
+                        cache_dir=str(cache_path),
+                        local_files_only=local_only,
+                        dtype=dtype,
+                    )
+                    .eval()
+                    .to(device)
+                )
+                OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key] = (
+                    device, dtype, gd_p, gd_m, s2_p, s2_m, None,
+                )
+            (
+                self._device, self._dtype, self._gd_p, self._gd_m, self._s2_p, self._s2_m, self._sam3_seg,
+            ) = OpenVocabLadderRGBDPerceptionOwner._MODELS_CACHE[cache_key]
+        if self.use_clip_rerank:
+            clip_key = f"{cache_path}|clip_vit_b16"
+            if clip_key not in OpenVocabLadderRGBDPerceptionOwner._CLIP_CACHE:
+                from transformers import CLIPModel, CLIPProcessor
+
+                local_only = cache_path.exists()
+                clip_p = CLIPProcessor.from_pretrained(
+                    "openai/clip-vit-base-patch16", cache_dir=str(cache_path), local_files_only=local_only
+                )
+                clip_m = (
+                    CLIPModel.from_pretrained(
+                        "openai/clip-vit-base-patch16",
+                        cache_dir=str(cache_path),
+                        local_files_only=local_only,
+                        dtype=self._dtype,
+                    )
+                    .eval()
+                    .to(self._device)
+                )
+                OpenVocabLadderRGBDPerceptionOwner._CLIP_CACHE[clip_key] = (clip_p, clip_m)
+            self._clip_p, self._clip_m = OpenVocabLadderRGBDPerceptionOwner._CLIP_CACHE[clip_key]
+
+    @staticmethod
+    def _fuse_gd_and_clip_labels(
+        boxes_meta: list[tuple[str, list[float], float]],
+        named_cids: Sequence[str],
+        gd_probs_mat: Any,
+        clip_probs_mat: Any,
+    ) -> list[tuple[str, list[float], float]]:
+        """Fuse open-vocab GroundingDINO + CLIP crop distributions with non-destructive missing-class assignment."""
+        import numpy as np
+        from scipy.optimize import linear_sum_assignment
+
+        n_b = len(boxes_meta)
+        n_c = len(named_cids)
+        if n_b == 0 or n_c < 2:
+            return list(boxes_meta)
+        p_gd = np.clip(np.asarray(gd_probs_mat, dtype=np.float64), 0.02, 1.0)
+        p_gd = p_gd / np.maximum(1e-9, p_gd.sum(axis=-1, keepdims=True))
+        p_cl = np.clip(np.asarray(clip_probs_mat, dtype=np.float64), 1e-4, 1.0)
+        p_cl = p_cl / np.maximum(1e-9, p_cl.sum(axis=-1, keepdims=True))
+        fused = (p_gd ** 0.45) * (p_cl ** 0.55)
+        fused = fused / np.maximum(1e-9, fused.sum(axis=-1, keepdims=True))
+
+        assigned = [int(np.argmax(fused[i])) for i in range(n_b)]
+        # Non-destructive recovery for any requested category with 0 assigned boxes: only consider boxes
+        # that are either low-confidence (< 0.72) OR surplus duplicates (keeping the strongest box per class locked).
+        counts: dict[int, list[int]] = {}
+        for bi, ci in enumerate(assigned):
+            counts.setdefault(ci, []).append(bi)
+        missing_c = [ci for ci in range(n_c) if ci not in counts]
+        if missing_c and n_b >= 2:
+            locked_boxes: set[int] = set()
+            for ci, b_idxs in counts.items():
+                best_bi = max(b_idxs, key=lambda idx: float(fused[idx, ci]))
+                if float(fused[best_bi, ci]) >= 0.72 or len(b_idxs) == 1:
+                    if float(fused[best_bi, ci]) >= 0.52:
+                        locked_boxes.add(best_bi)
+            cand_boxes = [bi for bi in range(n_b) if bi not in locked_boxes]
+            if cand_boxes:
+                cost = np.full((len(missing_c), len(cand_boxes)), 1e3, dtype=np.float64)
+                for ri, ci in enumerate(missing_c):
+                    for cj, bi in enumerate(cand_boxes):
+                        if float(fused[bi, ci]) >= 0.04 or float(p_cl[bi, ci]) >= 0.08:
+                            cost[ri, cj] = -math.log(max(1e-4, float(fused[bi, ci])))
+                r_ind, c_ind = linear_sum_assignment(cost)
+                for ri, cj in zip(r_ind.tolist(), c_ind.tolist()):
+                    if cost[ri, cj] < 500.0:
+                        assigned[cand_boxes[cj]] = missing_c[ri]
+
+        out: list[tuple[str, list[float], float]] = []
+        for bi, (_, box, raw_sc) in enumerate(boxes_meta):
+            ci = assigned[bi]
+            # Blend raw detector confidence with fused class posterior for downstream ranking
+            blended_sc = max(0.18, min(0.99, 0.5 * float(raw_sc) + 0.5 * float(fused[bi, ci])))
+            out.append((str(named_cids[ci]), list(box), float(blended_sc)))
+        return out
+
+    def _resolve_singular_exclusion_boxes(
+        self,
+        pil_img: Any,
+        boxes_meta: list[tuple[str, list[float], float]],
+        singular_excl_cids: Sequence[str],
+        obj_map: Mapping[str, str],
+    ) -> tuple[list[tuple[str, list[float], float]], bool]:
+        """Enforce grammatical singular cardinality (1 instance) for `except the <singular>` exclusions.
+
+        When GroundingDINO assigns a singular excluded label to >=2 distinct objects (e.g. a small can
+        and a cylindrical plastic cup), rank candidates via CLIP (when loaded) + GD confidence, retain
+        ONLY the top-1 match as the excluded category, demote extras to `"tabletop_item"`, and flag
+        `ambiguous=True` whenever the top-2 scores are nearly tied (< 0.035 margin) to preserve 0 SFC.
+        """
+        out = list(boxes_meta)
+        ambiguous = False
+        if not singular_excl_cids or not out:
+            return out, False
+        for exc_cid in singular_excl_cids:
+            exc_idxs = [i for i, (c, _, _) in enumerate(out) if c == exc_cid]
+            if len(exc_idxs) <= 1:
+                continue
+            gd_scores = {i: float(out[i][2]) for i in exc_idxs}
+            rank_scores = dict(gd_scores)
+            exc_nat = str(obj_map.get(exc_cid) or exc_cid.replace("_", " "))
+            if (
+                self.use_clip_rerank
+                and getattr(self, "_clip_m", None) is not None
+                and getattr(self, "_clip_p", None) is not None
+                and pil_img is not None
+            ):
+                try:
+                    torch = self._torch
+                    w_px, h_px = int(pil_img.width), int(pil_img.height)
+                    crops = []
+                    for i in exc_idxs:
+                        b = out[i][1]
+                        x1, y1, x2, y2 = float(b[0]), float(b[1]), float(b[2]), float(b[3])
+                        pad = max(6.0, 0.25 * max(x2 - x1, y2 - y1))
+                        cx1, cy1 = max(0, int(x1 - pad)), max(0, int(y1 - pad))
+                        cx2, cy2 = min(w_px, int(x2 + pad)), min(h_px, int(y2 + pad))
+                        if cx2 <= cx1 + 2 or cy2 <= cy1 + 2:
+                            crops.append(pil_img.crop((0, 0, max(4, w_px), max(4, h_px))))
+                        else:
+                            crops.append(pil_img.crop((cx1, cy1, cx2, cy2)))
+                    prompts = [f"a photo of a {exc_nat}", "a photo of a different tabletop object"]
+                    with torch.inference_mode():
+                        cinp = self._clip_p(text=prompts, images=crops, return_tensors="pt", padding=True).to(self._device)
+                        if "pixel_values" in cinp:
+                            cinp["pixel_values"] = cinp["pixel_values"].to(self._dtype)
+                        cout = self._clip_m(**cinp)
+                        cprobs = torch.softmax(cout.logits_per_image.float(), dim=-1)[:, 0].detach().cpu().tolist()
+                    for idx_i, cp in zip(exc_idxs, cprobs):
+                        rank_scores[idx_i] = 0.50 * gd_scores[idx_i] + 0.50 * float(cp)
+                except Exception:
+                    pass
+            exc_idxs.sort(key=lambda i: -rank_scores[i])
+            best_i = exc_idxs[0]
+            second_i = exc_idxs[1]
+            if (rank_scores[best_i] - rank_scores[second_i]) < 0.035 and gd_scores[second_i] >= 0.30:
+                ambiguous = True
+            for extra_i in exc_idxs[1:]:
+                _, eb, esc = out[extra_i]
+                out[extra_i] = ("tabletop_item", eb, esc)
+        return out, ambiguous
+
+    def rerank_boxes_with_clip(
+        self,
+        pil_img: Any,
+        boxes_meta: list[tuple[str, list[float], float]],
+        named_obj_queries: Sequence[tuple[str, str]],
+        *,
+        gd_boxes_xyxy: Any | None = None,
+        gd_named_probs: Any | None = None,
+    ) -> list[tuple[str, list[float], float]]:
+        """Open-vocab zero-shot CLIP-ViT-B/16 crop re-labeling fused with GroundingDINO logits."""
+        if (not self.use_clip_rerank) or self._clip_m is None or self._clip_p is None:
+            return list(boxes_meta)
+        if len(named_obj_queries) < 2 or not boxes_meta:
+            return list(boxes_meta)
+
+        named_cids = [c for c, _ in named_obj_queries]
+        named_set = set(named_cids)
+        target_indices = [i for i, (c, _, _) in enumerate(boxes_meta) if c in named_set]
+        if not target_indices:
+            return list(boxes_meta)
+
+        torch = self._torch
+        np = self._np
+        w_px, h_px = int(pil_img.width), int(pil_img.height)
+        crops: list[Any] = []
+        target_meta: list[tuple[str, list[float], float]] = []
+        for idx in target_indices:
+            c, b, sc = boxes_meta[idx]
+            target_meta.append((c, b, sc))
+            x1, y1, x2, y2 = float(b[0]), float(b[1]), float(b[2]), float(b[3])
+            pad = max(6.0, 0.25 * max(x2 - x1, y2 - y1))
+            cx1, cy1 = max(0, int(x1 - pad)), max(0, int(y1 - pad))
+            cx2, cy2 = min(w_px, int(x2 + pad)), min(h_px, int(y2 + pad))
+            if cx2 <= cx1 + 2 or cy2 <= cy1 + 2:
+                crops.append(pil_img.crop((0, 0, max(4, w_px), max(4, h_px))))
+            else:
+                crops.append(pil_img.crop((cx1, cy1, cx2, cy2)))
+
+        prompts = [f"a photo of a {nat}" for _, nat in named_obj_queries]
+        with torch.inference_mode():
+            cinp = self._clip_p(text=prompts, images=crops, return_tensors="pt", padding=True).to(self._device)
+            if "pixel_values" in cinp:
+                cinp["pixel_values"] = cinp["pixel_values"].to(self._dtype)
+            cout = self._clip_m(**cinp)
+            clip_probs = cout.logits_per_image.float().softmax(dim=-1).cpu().numpy()
+
+        # Build aligned GroundingDINO per-category probabilities for each box
+        n_t = len(target_meta)
+        n_c = len(named_cids)
+        gd_mat = np.full((n_t, n_c), 0.04, dtype=np.float64)
+        cid_to_idx = {c: i for i, c in enumerate(named_cids)}
+        if gd_boxes_xyxy is not None and gd_named_probs is not None and len(gd_boxes_xyxy) > 0:
+            t_boxes = torch.tensor([b for _, b, _ in target_meta], dtype=gd_boxes_xyxy.dtype, device=gd_boxes_xyxy.device)
+            iou_m = self._tv_ops.box_iou(t_boxes, gd_boxes_xyxy)
+            gd_p_np = gd_named_probs.detach().float().cpu().numpy()
+            iou_np = iou_m.detach().float().cpu().numpy()
+            for bi, (cid, _, raw_sc) in enumerate(target_meta):
+                best_j = int(np.argmax(iou_np[bi]))
+                if float(iou_np[bi, best_j]) >= 0.50:
+                    gd_mat[bi, :] = np.maximum(0.02, gd_p_np[best_j, :n_c])
+                else:
+                    gd_mat[bi, cid_to_idx[cid]] = max(0.16, float(raw_sc))
+                # Preserve solo-discovery evidence for the assigned category
+                gd_mat[bi, cid_to_idx[cid]] = max(float(gd_mat[bi, cid_to_idx[cid]]), float(raw_sc))
+        else:
+            for bi, (cid, _, raw_sc) in enumerate(target_meta):
+                gd_mat[bi, cid_to_idx[cid]] = max(0.16, float(raw_sc))
+
+        reranked = self._fuse_gd_and_clip_labels(target_meta, named_cids, gd_mat, clip_probs)
+        out = list(boxes_meta)
+        for slot, new_item in zip(target_indices, reranked):
+            out[slot] = new_item
+        return out
 
     def reset(self, reason: str) -> None:
         super().reset(reason)
         self._episode_rec_queries = {}
-        self._dino_cat_protos = {}
-        self._dino_rec_protos = {}
-        self._track_dino_vecs = {}
-        self._last_xy_dino_vecs = []
         self._held_wm_state = None
         self._wm_last_kf_id = None
+        self._excluded_anchors = []
+        self._last_sam3_overlap_meta = []
         self._wm_epoch = getattr(self, "_wm_epoch", 0) + 1
         self._wm_rev = 0
 
     def notify_pick_executed(
-        self, target_xyz: Sequence[float], grasped: bool, *, picked_track_id: str | None = None
+        self,
+        target_xyz: Sequence[float],
+        grasped: bool,
+        *,
+        picked_track_id: str | None = None,
+        effector_pose_se3: Sequence[Any] | None = None,
     ) -> None:
-        """Action-conditioned world-model hook (`a_pick`): bind grasped instance token before transport."""
+        """Action-conditioned world-model + EvidenceScene 4.0 hook (`a_pick`)."""
+        super().notify_pick_executed(
+            target_xyz,
+            grasped,
+            picked_track_id=picked_track_id,
+            effector_pose_se3=effector_pose_se3,
+        )
         if not self.use_dino_wm or not grasped:
             self._held_wm_state = None
             return
@@ -1542,17 +3114,16 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         if best_i >= 0:
             tr = self._tracks.pop(best_i)
             tid = str(tr["track_id"])
-            inst_v = self._track_dino_vecs.get(tid)
             self._held_wm_state = {
                 "track_id": tid,
                 "category": str(tr["category"]),
                 "pick_xy": [tx, ty],
-                "dino_vec": inst_v if inst_v is not None else self._dino_cat_protos.get(str(tr["category"])),
                 "before_kf_id": self._wm_last_kf_id,
             }
 
     def notify_place_executed(self, drop_xy: Sequence[float]) -> None:
-        """Action-conditioned world-model hook (`a_place`): transport held track locus to `drop_xy`."""
+        """Action-conditioned world-model + EvidenceScene 4.0 hook (`a_place`)."""
+        super().notify_place_executed(drop_xy)
         if not self.use_dino_wm or self._held_wm_state is None:
             self._held_wm_state = None
             return
@@ -1566,8 +3137,6 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                     break
         tid = str(self._held_wm_state["track_id"])
         cat = str(self._held_wm_state["category"])
-        if self._held_wm_state.get("dino_vec") is not None:
-            self._track_dino_vecs[tid] = self._held_wm_state["dino_vec"]
         self._tracks.append(
             {
                 "track_id": tid,
@@ -1580,72 +3149,137 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         )
         self._held_wm_state = None
 
-    def _encode_masked_instance_crops(self, img_u8: Any, masks: Sequence[Any]) -> list[Any]:
-        """Batch-encode zoomed `112x112` background-masked SAM2 instance crops via `DINOv2-small` (`~0.9 ms` GPU).
-
-        Masking background pixels outside the SAM2 object silhouette makes the DINOv2 instance embedding
-        invariant to zone transitions (`table` -> `plate` -> `blue_towel`)!
-        """
-        if not masks or self._dino_m is None:
-            return []
-        torch = self._torch
-        F = self._F
-        np = self._np
-        h_px, w_px = int(img_u8.shape[0]), int(img_u8.shape[1])
-        ys_i, xs_i = np.indices((h_px, w_px))
-        crops: list[Any] = []
-        bg_rgb = np.array([124, 116, 104], dtype=np.uint8)
-        for m in masks:
-            ys_m, xs_m = ys_i[m], xs_i[m]
-            if len(xs_m) == 0:
-                crops.append(torch.zeros((3, 112, 112), device=self._device, dtype=torch.float32) + 0.45)
-                continue
-            x1 = max(0, int(np.min(xs_m)) - 4)
-            y1 = max(0, int(np.min(ys_m)) - 4)
-            x2 = min(w_px, int(np.max(xs_m)) + 5)
-            y2 = min(h_px, int(np.max(ys_m)) + 5)
-            sub_img = img_u8[y1:y2, x1:x2].copy()
-            sub_m = m[y1:y2, x1:x2]
-            sub_img[~sub_m] = bg_rgb
-            t_c = torch.from_numpy(sub_img).to(device=self._device, dtype=torch.float32).permute(2, 0, 1).unsqueeze(0) / 255.0
-            crops.append(F.interpolate(t_c, size=(112, 112), mode="bilinear", align_corners=False)[0])
-        batch = torch.stack(crops, dim=0)
-        mean = torch.tensor([0.485, 0.456, 0.406], device=self._device, dtype=torch.float32).view(1, 3, 1, 1)
-        std = torch.tensor([0.229, 0.224, 0.225], device=self._device, dtype=torch.float32).view(1, 3, 1, 1)
-        b_norm = ((batch - mean) / std).to(self._dtype)
-        with torch.inference_mode():
-            out = self._dino_m(pixel_values=b_norm).last_hidden_state.float()
-            # Combine CLS token + center 4x4 foreground patch mean -> background-invariant 384-d instance descriptor
-            cls_tok = F.normalize(out[:, 0, :], dim=-1)
-            patch_grid = out[:, 1:, :].permute(0, 2, 1).reshape(len(masks), -1, 8, 8)
-            ctr_tok = F.normalize(patch_grid[:, :, 2:6, 2:6].mean(dim=(2, 3)), dim=-1)
-            desc = F.normalize(0.5 * cls_tok + 0.5 * ctr_tok, dim=-1)
-        return [desc[i] for i in range(len(masks))]
-
-    def _compute_dino_feature_map(self, img_u8: Any) -> Any | None:
-        """Extract dense L2-normalized `(D, H, W)` DINOv2 patch feature field from RGB."""
-        if not self.use_dino_features or self._dino_m is None:
+    @staticmethod
+    def _sam3_concise_noun_head(phrase: str) -> str | None:
+        """Extract concise grammatical head noun when a multi-word modifier+noun prompt misses in SAM 3."""
+        ws = [w for w in str(phrase or "").strip().split() if w]
+        if len(ws) < 2:
             return None
-        torch = self._torch
-        F = self._F
-        h_px, w_px = int(img_u8.shape[0]), int(img_u8.shape[1])
-        t_img = torch.from_numpy(img_u8).to(device=self._device, dtype=torch.float32).permute(2, 0, 1).unsqueeze(0) / 255.0
-        mean = torch.tensor([0.485, 0.456, 0.406], device=self._device, dtype=torch.float32).view(1, 3, 1, 1)
-        std = torch.tensor([0.229, 0.224, 0.225], device=self._device, dtype=torch.float32).view(1, 3, 1, 1)
-        t_norm = ((t_img - mean) / std).to(self._dtype)
-        gh, gw = 32, 42
-        t_res = F.interpolate(t_norm, size=(gh * 14, gw * 14), mode="bilinear", align_corners=False)
-        with torch.inference_mode():
-            tokens = self._dino_m(pixel_values=t_res).last_hidden_state[:, 1:, :].float()
-        grid = tokens.permute(0, 2, 1).reshape(1, -1, gh, gw)
-        up = F.interpolate(grid, size=(h_px, w_px), mode="bilinear", align_corners=False)[0]
-        return F.normalize(up, dim=0)
+        tail = ws[-1].lower()
+        if tail in ("toy", "item", "object", "piece", "model", "figurine"):
+            return ws[-2]
+        return ws[-1]
 
-    def _run_sam2_masks(self, pil_img: Any, boxes_xyxy: list[list[float]]) -> Any:
+    def _run_sam2_masks(
+        self,
+        pil_img: Any,
+        boxes_xyxy: list[list[float]],
+        *,
+        labels: Sequence[str] | None = None,
+        scores: Sequence[float] | None = None,
+    ) -> Any:
         torch = self._torch
         np = self._np
         if not boxes_xyxy:
             return np.zeros((0, pil_img.height, pil_img.width), dtype=bool)
+        h_px, w_px = int(pil_img.height), int(pil_img.width)
+
+        def _box_rect_mask(box: Sequence[float]) -> Any:
+            fb = np.zeros((h_px, w_px), dtype=bool)
+            x1 = max(0, min(w_px, int(math.floor(float(box[0])))))
+            y1 = max(0, min(h_px, int(math.floor(float(box[1])))))
+            x2 = max(x1 + 1, min(w_px, int(math.ceil(float(box[2])))))
+            y2 = max(y1 + 1, min(h_px, int(math.ceil(float(box[3])))))
+            fb[y1:y2, x1:x2] = True
+            return fb
+
+        if self.detector_backend == "gdino_sam3" and self._sam3_seg is not None:
+            # Clean single-pipeline Gate (a): refine joint GDINO boxes via ES v4.11.1 `segment_concepts()`
+            # + `ExternalBoxProposal` in ONE shared `get_vision_features()` pass (ZERO SAM 2, ZERO box_iomin heuristics).
+            from evidencescene.perception import ExternalBoxProposal
+
+            ext_props: list[Any] = []
+            for bi, box in enumerate(boxes_xyxy):
+                lbl = str(labels[bi]).strip() if (labels is not None and bi < len(labels) and str(labels[bi]).strip()) else "object"
+                sc_v = max(0.22, float(scores[bi])) if (scores is not None and bi < len(scores)) else 0.50
+                ext_props.append(
+                    ExternalBoxProposal(
+                        label=lbl,
+                        bbox_xyxy=(float(box[0]), float(box[1]), float(box[2]), float(box[3])),
+                        score=sc_v,
+                        source="gdino",
+                    )
+                )
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            res = self._sam3_seg.segment_concepts(
+                pil_img,
+                prompts=(),
+                external_proposals=ext_props,
+                threshold=0.20,
+                box_score_threshold=0.15,
+                box_fallback_iou_threshold=0.45,
+                allow_box_mask_fallback=True,
+                suppress_splits=False,
+            )
+            dets = list(res.detections or ())
+            out_masks: list[Any] = []
+            overlap_meta: list[dict[str, Any]] = []
+            for bi, ext in enumerate(ext_props):
+                ext_lbl_cf = ext.label.casefold()
+                best_det = None
+                best_key: tuple[int, float] = (-1, 0.0)
+                for det in dets:
+                    if str(det.label).strip().casefold() != ext_lbl_cf:
+                        continue
+                    if getattr(det.mask_bool_hw, "shape", None) != (h_px, w_px):
+                        continue
+                    ov = box_iou_xyxy(ext.bbox_xyxy, det.bbox_xyxy)
+                    if ov < 0.25:
+                        continue
+                    is_sam3 = 1 if str(det.source) != "external_box_fallback" else 0
+                    key = (is_sam3, ov)
+                    if key > best_key:
+                        best_key = key
+                        best_det = det
+                if best_det is not None:
+                    out_masks.append(np.ascontiguousarray(best_det.mask_bool_hw, dtype=bool))
+                    if best_det.competing_labels or best_det.contained_in_labels:
+                        overlap_meta.append(
+                            {
+                                "label": best_det.label,
+                                "source": best_det.source,
+                                "competing_labels": list(best_det.competing_labels),
+                                "contained_in_labels": list(best_det.contained_in_labels),
+                            }
+                        )
+                else:
+                    out_masks.append(_box_rect_mask(ext.bbox_xyxy))
+            self._last_sam3_overlap_meta = overlap_meta
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            return np.stack(out_masks, axis=0)
+
+        if self.detector_backend == "sam3" and self._sam3_seg is not None:
+            cached = self._sam3_mask_cache.get(id(pil_img)) or []
+            out_masks_s3: list[Any] = []
+            for box in boxes_xyxy:
+                best_m = None
+                best_iou = 0.0
+                for c_box, c_mask in cached:
+                    ov = box_iou_xyxy(box, c_box)
+                    if ov > best_iou and getattr(c_mask, "shape", None) == (h_px, w_px):
+                        best_iou = ov
+                        best_m = c_mask
+                if best_m is not None and best_iou >= 0.85:
+                    out_masks_s3.append(np.ascontiguousarray(best_m, dtype=bool))
+                    continue
+                try:
+                    res = self._sam3_seg.segment_text(
+                        pil_img,
+                        "object",
+                        threshold=0.15,
+                        mask_threshold=0.50,
+                        input_boxes=[[float(v) for v in box[:4]]],
+                        input_boxes_labels=[1],
+                    )
+                    if res.best_detection is not None and getattr(res.best_detection.mask_bool_hw, "shape", None) == (h_px, w_px):
+                        out_masks_s3.append(np.ascontiguousarray(res.best_detection.mask_bool_hw, dtype=bool))
+                        continue
+                except Exception:
+                    pass
+                out_masks_s3.append(_box_rect_mask(box))
+            return np.stack(out_masks_s3, axis=0)
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
         out_chunks: list[Any] = []
@@ -1663,32 +3297,129 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
             torch.cuda.empty_cache()
         return np.concatenate(out_chunks, axis=0) if len(out_chunks) > 1 else out_chunks[0]
 
-    @staticmethod
-    def _suppress_contained_boxes(
-        items: list[tuple[str, list[float], float]], iomin_thresh: float = 0.72
-    ) -> list[tuple[str, list[float], float]]:
-        """Suppress lower-scoring sub-boxes (e.g. protruding tip on a pile) contained inside a full-object box."""
-        ordered = sorted(items, key=lambda t: -t[2])
-        kept: list[tuple[str, list[float], float]] = []
-        for cat, b, sc in ordered:
-            a_b = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
-            contained = False
-            for k_cat, kb, _ in kept:
-                if k_cat != cat:
+    def _run_gd_phrases(
+        self,
+        pil_img: Any,
+        phrases: Sequence[str],
+        w_px: int,
+        h_px: int,
+        *,
+        max_area_frac: float = 0.48,
+        n_rec: int = 0,
+    ) -> tuple[Any, Any, Any]:
+        """Run clean single-pipeline open-vocab detector (`gdino_sam2` or `sam3`) -> `(phrase_probs, boxes_xyxy, valid_geom)`."""
+        del n_rec
+        torch = self._torch
+        n_p = len(phrases)
+        if n_p == 0:
+            return (
+                torch.zeros((0, 0), dtype=torch.float32, device=self._device),
+                torch.zeros((0, 4), dtype=torch.float32, device=self._device),
+                torch.zeros((0,), dtype=torch.bool, device=self._device),
+            )
+        if self.detector_backend == "sam3" and self._sam3_seg is not None:
+            np = self._np
+            clusters: list[dict[str, Any]] = []
+            primary_thr = 0.22 if float(max_area_frac) > 0.60 else 0.35
+            for p_i, raw_ph in enumerate(phrases):
+                ph = str(raw_ph or "").strip()
+                if not ph:
                     continue
-                ix1 = max(b[0], kb[0])
-                iy1 = max(b[1], kb[1])
-                ix2 = min(b[2], kb[2])
-                iy2 = min(b[3], kb[3])
-                if ix2 > ix1 and iy2 > iy1:
-                    inter = (ix2 - ix1) * (iy2 - iy1)
-                    a_kb = max(1.0, (kb[2] - kb[0]) * (kb[3] - kb[1]))
-                    if inter / min(a_b, a_kb) >= iomin_thresh:
-                        contained = True
-                        break
-            if not contained:
-                kept.append((cat, b, sc))
-        return kept
+                score_scale = 1.0
+                res = self._sam3_seg.segment_text(pil_img, ph, threshold=primary_thr, mask_threshold=0.50)
+                if not res.detections:
+                    head = self._sam3_concise_noun_head(ph)
+                    if head and head.lower() != ph.lower():
+                        res = self._sam3_seg.segment_text(pil_img, head, threshold=primary_thr, mask_threshold=0.50)
+                        score_scale = 0.95
+                if (not res.detections) and primary_thr > 0.22:
+                    res = self._sam3_seg.segment_text(pil_img, ph, threshold=0.22, mask_threshold=0.50)
+                for det in res.detections:
+                    b_list = [
+                        float(det.bbox_xyxy[0]),
+                        float(det.bbox_xyxy[1]),
+                        float(det.bbox_xyxy[2]),
+                        float(det.bbox_xyxy[3]),
+                    ]
+                    sc_val = float(det.score) * score_scale
+                    mask_hw = np.ascontiguousarray(det.mask_bool_hw, dtype=bool)
+                    m_area = max(1, int(np.sum(mask_hw)))
+                    best_cl = None
+                    best_ov = 0.0
+                    for cl in clusters:
+                        ov_b = box_iou_xyxy(b_list, cl["box"])
+                        ov_m = 0.0
+                        cm = cl["mask"]
+                        if cm.shape == mask_hw.shape:
+                            inter = int(np.sum(cm & mask_hw))
+                            if inter > 0:
+                                c_area = max(1, int(np.sum(cm)))
+                                ov_m = float(inter) / float(max(1, m_area + c_area - inter))
+                        ov = max(ov_b, ov_m)
+                        if (ov_m >= 0.50 or ov_b >= 0.60) and ov > best_ov:
+                            best_ov = ov
+                            best_cl = cl
+                    if best_cl is None:
+                        p_vec = [0.0] * n_p
+                        p_vec[p_i] = sc_val
+                        clusters.append({"box": b_list, "mask": mask_hw, "best_s": sc_val, "probs": p_vec})
+                    else:
+                        if sc_val > best_cl["probs"][p_i]:
+                            best_cl["probs"][p_i] = sc_val
+                        if sc_val > best_cl["best_s"]:
+                            best_cl["best_s"] = sc_val
+                            best_cl["box"] = b_list
+                            best_cl["mask"] = mask_hw
+            img_key = id(pil_img)
+            if len(self._sam3_mask_cache) >= 2 and img_key not in self._sam3_mask_cache:
+                self._sam3_mask_cache.clear()
+            cache_entries = self._sam3_mask_cache.setdefault(img_key, [])
+            for cl in clusters:
+                cache_entries.append((cl["box"], cl["mask"]))
+            if not clusters:
+                return (
+                    torch.zeros((0, n_p), dtype=torch.float32, device=self._device),
+                    torch.zeros((0, 4), dtype=torch.float32, device=self._device),
+                    torch.zeros((0,), dtype=torch.bool, device=self._device),
+                )
+            phrase_probs = torch.tensor([cl["probs"] for cl in clusters], dtype=torch.float32, device=self._device)
+            boxes_xyxy = torch.tensor([cl["box"] for cl in clusters], dtype=torch.float32, device=self._device)
+            box_w = boxes_xyxy[:, 2] - boxes_xyxy[:, 0]
+            box_h = boxes_xyxy[:, 3] - boxes_xyxy[:, 1]
+            valid_geom = (box_w >= 8.0) & (box_h >= 8.0) & ((box_w * box_h) <= float(max_area_frac) * float(w_px * h_px))
+            return phrase_probs, boxes_xyxy, valid_geom
+
+        inp = self._gd_p(images=pil_img, text=[list(phrases)], return_tensors="pt").to(self._device)
+        if "pixel_values" in inp:
+            inp["pixel_values"] = inp["pixel_values"].to(self._dtype)
+        tokens = self._gd_p.tokenizer.convert_ids_to_tokens(inp.input_ids[0].tolist())
+        spans: list[list[int]] = []
+        cur_sp: list[int] = []
+        for idx, tok in enumerate(tokens):
+            if tok in ("[CLS]", "[SEP]", "[PAD]"):
+                continue
+            if tok == ".":
+                if cur_sp:
+                    spans.append(cur_sp)
+                    cur_sp = []
+            else:
+                cur_sp.append(idx)
+        if cur_sp:
+            spans.append(cur_sp)
+        with torch.inference_mode():
+            out = self._gd_m(**inp)
+        probs = out.logits[0].float().sigmoid()
+        phrase_probs = torch.stack([probs[:, sp].max(dim=-1).values for sp in spans[: len(phrases)]], dim=-1)
+        cx, cy, bw, bh = out.pred_boxes[0].float().unbind(-1)
+        x1 = (cx - 0.5 * bw).clamp(0.0, 1.0) * float(w_px)
+        y1 = (cy - 0.5 * bh).clamp(0.0, 1.0) * float(h_px)
+        x2 = (cx + 0.5 * bw).clamp(0.0, 1.0) * float(w_px)
+        y2 = (cy + 0.5 * bh).clamp(0.0, 1.0) * float(h_px)
+        boxes_xyxy = torch.stack([x1, y1, x2, y2], dim=-1)
+        box_w = x2 - x1
+        box_h = y2 - y1
+        valid_geom = (box_w >= 8.0) & (box_h >= 8.0) & ((box_w * box_h) <= float(max_area_frac) * float(w_px * h_px))
+        return phrase_probs, boxes_xyxy, valid_geom
 
     def _segment_2d_and_cluster(
         self,
@@ -1708,6 +3439,17 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         h_px, w_px = int(dep.shape[0]), int(dep.shape[1])
         pil_img = self._Image.fromarray(img)
         q_spec = extract_open_vocab_queries(instruction)
+        parsed_q = parse_ladder_instruction(instruction, open_vocab=True)
+        req_cat_counts: dict[str, int] = {}
+        for row in (parsed_q.get("target_counts") or ()):
+            c_req = str(row.get("category") or "")
+            if c_req:
+                req_cat_counts[c_req] = req_cat_counts.get(c_req, 0) + int(row.get("count", 1))
+        if not req_cat_counts:
+            for leg in (parsed_q.get("legs") or ()):
+                c_req = str(leg.get("category") or "")
+                if c_req:
+                    req_cat_counts[c_req] = max(req_cat_counts.get(c_req, 0), 1)
         for r_cid, r_nat in q_spec["receptacle_queries"]:
             self._episode_rec_queries.setdefault(r_cid, r_nat)
 
@@ -1721,91 +3463,120 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
 
         rec_boxes_meta: list[tuple[str, list[float], float]] = []
         obj_boxes_meta: list[tuple[str, list[float], float]] = []
-        raw_boxes_np: Any = None
-        raw_obj_probs_np: Any = None
+
+        # Fast integral image of live 3D workspace depth pixels so photographic background hallucinations
+        # (`0` finite workspace depth pixels) are filtered out BEFORE NMS / top-K box selection.
+        ws_int = cv2.integral(ws_clean.astype(np.uint8))
+
+        def _box_ws_mask(boxes_t: Any, min_ws_px: int = 20) -> Any:
+            b_np = boxes_t.detach().cpu().numpy()
+            x1i = np.clip(np.floor(b_np[:, 0]).astype(np.int32), 0, w_px)
+            y1i = np.clip(np.floor(b_np[:, 1]).astype(np.int32), 0, h_px)
+            x2i = np.clip(np.ceil(b_np[:, 2]).astype(np.int32), 0, w_px)
+            y2i = np.clip(np.ceil(b_np[:, 3]).astype(np.int32), 0, h_px)
+            cnt = ws_int[y2i, x2i] - ws_int[y1i, x2i] - ws_int[y2i, x1i] + ws_int[y1i, x1i]
+            return torch.from_numpy(cnt >= int(min_ws_px)).to(boxes_t.device)
 
         if all_queries:
             phrases = [nat for _, nat in all_queries]
-            inp = self._gd_p(images=pil_img, text=[phrases], return_tensors="pt").to(self._device)
-            if "pixel_values" in inp:
-                inp["pixel_values"] = inp["pixel_values"].to(self._dtype)
-            tokens = self._gd_p.tokenizer.convert_ids_to_tokens(inp.input_ids[0].tolist())
-            spans: list[list[int]] = []
-            cur_sp: list[int] = []
-            for idx, tok in enumerate(tokens):
-                if tok in ("[CLS]", "[SEP]", "[PAD]"):
-                    continue
-                if tok == ".":
-                    if cur_sp:
-                        spans.append(cur_sp)
-                        cur_sp = []
-                else:
-                    cur_sp.append(idx)
-            if cur_sp:
-                spans.append(cur_sp)
-
-            with torch.inference_mode():
-                out = self._gd_m(**inp)
-
-            probs = out.logits[0].float().sigmoid()
-            phrase_probs = torch.stack(
-                [probs[:, sp].max(dim=-1).values for sp in spans[: len(all_queries)]], dim=-1
+            phrase_probs, boxes_xyxy, valid_geom = self._run_gd_phrases(
+                pil_img, phrases, w_px, h_px, n_rec=n_rec
             )
-            cx, cy, bw, bh = out.pred_boxes[0].float().unbind(-1)
-            x1 = (cx - 0.5 * bw).clamp(0.0, 1.0) * float(w_px)
-            y1 = (cy - 0.5 * bh).clamp(0.0, 1.0) * float(h_px)
-            x2 = (cx + 0.5 * bw).clamp(0.0, 1.0) * float(w_px)
-            y2 = (cy + 0.5 * bh).clamp(0.0, 1.0) * float(h_px)
-            boxes_xyxy = torch.stack([x1, y1, x2, y2], dim=-1)
-            box_w = x2 - x1
-            box_h = y2 - y1
-            valid_geom = (box_w >= 8.0) & (box_h >= 8.0) & ((box_w * box_h) <= 0.48 * float(w_px * h_px))
+            valid_geom = valid_geom & _box_ws_mask(boxes_xyxy, min_ws_px=20)
 
-            # 1. Receptacle boxes (`n_rec` leading queries)
-            for r_i, (r_cid, _) in enumerate(rec_queries):
+            # 1. Receptacle boxes (`n_rec` leading queries) with solo re-query fallback against cross-phrase suppression
+            best_rec_all_s = phrase_probs[:, :n_rec].max(dim=-1).values if n_rec > 0 else None
+            for r_i, (r_cid, r_nat) in enumerate(rec_queries):
                 r_sc = phrase_probs[:, r_i]
-                keep_m = valid_geom & (r_sc >= 0.20)
+                is_best_rec = (
+                    (r_sc >= (best_rec_all_s - 0.01))
+                    if (self.detector_backend == "sam3" and best_rec_all_s is not None and n_rec >= 2)
+                    else torch.ones_like(r_sc, dtype=torch.bool)
+                )
+                keep_m = valid_geom & is_best_rec & (r_sc >= 0.20)
                 if not bool(keep_m.any()) and r_cid not in self._receptacle_hull_pts:
-                    keep_m = valid_geom & (r_sc >= 0.15)
+                    keep_m = valid_geom & is_best_rec & (r_sc >= 0.15)
                 if bool(keep_m.any()):
                     cand_b = boxes_xyxy[keep_m]
                     cand_s = r_sc[keep_m]
                     nms_i = self._tv_ops.nms(cand_b, cand_s, 0.50)[:2]
                     for ki in nms_i.tolist():
                         rec_boxes_meta.append((r_cid, [float(v) for v in cand_b[ki].tolist()], float(cand_s[ki].item())))
+                elif len(all_queries) > 1:
+                    s_probs, s_boxes, s_vg = self._run_gd_phrases(pil_img, [r_nat], w_px, h_px, n_rec=1)
+                    s_vg = s_vg & _box_ws_mask(s_boxes, min_ws_px=120)
+                    s_sc = s_probs[:, 0]
+                    s_keep = s_vg & (s_sc >= 0.15)
+                    if not bool(s_keep.any()) and (" " not in r_nat.strip()):
+                        # General open-vocab compound disambiguation when a bare single-word receptacle noun
+                        # (e.g. "bin", "tub", "crate") is underrepresented in GroundingDINO's detector vocab.
+                        comp_phrases = [f"storage {r_nat}", f"{r_nat} box", f"{r_nat} container"]
+                        c_probs, c_boxes, c_vg = self._run_gd_phrases(
+                            pil_img, comp_phrases, w_px, h_px, n_rec=len(comp_phrases)
+                        )
+                        c_vg = c_vg & _box_ws_mask(c_boxes, min_ws_px=200)
+                        c_sc = c_probs.max(dim=-1).values
+                        c_keep = c_vg & (c_sc >= 0.22)
+                        if bool(c_keep.any()):
+                            s_boxes, s_sc, s_keep = c_boxes, c_sc, c_keep
+                    if not bool(s_keep.any()) and r_cid not in self._receptacle_hull_pts:
+                        s_keep = s_vg & (s_sc >= 0.05)
+                    if bool(s_keep.any()):
+                        cb = s_boxes[s_keep]
+                        cs = s_sc[s_keep]
+                        nk = self._tv_ops.nms(cb, cs, 0.50)[:1]
+                        for ki in nk.tolist():
+                            rec_boxes_meta.append((r_cid, [float(v) for v in cb[ki].tolist()], float(cs[ki].item())))
 
             # 2. Movable object boxes (`obj_queries` after `n_rec`)
             if obj_queries:
                 obj_probs = phrase_probs[:, n_rec:].clone()
-                if q_spec["include_unlabeled_foreground"] and len(named_obj_queries) > 0:
-                    max_named = obj_probs[:, : len(named_obj_queries)].max(dim=-1).values
-                    obj_probs[:, -1] = torch.where(max_named >= 0.18, torch.zeros_like(max_named), obj_probs[:, -1])
-                raw_boxes_np = boxes_xyxy[valid_geom].cpu().numpy()
-                raw_obj_probs_np = obj_probs[valid_geom].cpu().numpy()
-
-                best_obj_s, best_obj_idx = obj_probs.max(dim=-1)
+                raw_named_probs = phrase_probs[:, n_rec : n_rec + len(named_obj_queries)].clone() if named_obj_queries else None
+                raw_generic_prob = phrase_probs[:, -1].clone() if q_spec["include_unlabeled_foreground"] else None
+                eff_generic_prob = raw_generic_prob
+                if q_spec["include_unlabeled_foreground"] and len(named_obj_queries) > 0 and raw_named_probs is not None and raw_generic_prob is not None:
+                    # Pool generic foreground score across duplicate DETR queries overlapping the same box (IoU >= 0.65)
+                    # so a secondary low-score named query cannot bypass a primary high-score generic foreground detection.
+                    v_idx = torch.where(valid_geom)[0]
+                    eff_generic_prob = raw_generic_prob.clone()
+                    if len(v_idx) > 0:
+                        iou_mat = self._tv_ops.box_iou(boxes_xyxy[v_idx], boxes_xyxy[v_idx])
+                        overlap_g = torch.where(iou_mat >= 0.65, raw_generic_prob[v_idx].unsqueeze(0), torch.zeros_like(iou_mat))
+                        eff_generic_prob[v_idx] = overlap_g.max(dim=-1).values
+                    max_named = raw_named_probs.max(dim=-1).values
+                    strong_named = (max_named >= 0.30) & (max_named >= 0.65 * eff_generic_prob)
+                    obj_probs[:, -1] = torch.where(strong_named, torch.zeros_like(obj_probs[:, -1]), obj_probs[:, -1])
+                    weak_named_on_fg = (~strong_named) & (eff_generic_prob >= 0.35)
+                    for n_qi in range(len(named_obj_queries)):
+                        obj_probs[:, n_qi] = torch.where(
+                            weak_named_on_fg & (raw_named_probs[:, n_qi] < 0.30),
+                            torch.zeros_like(obj_probs[:, n_qi]),
+                            obj_probs[:, n_qi],
+                        )
                 if n_rec > 0:
                     best_rec_s = phrase_probs[:, :n_rec].max(dim=-1).values
-                    not_rec = best_obj_s >= (best_rec_s - 0.02)
                 else:
-                    not_rec = torch.ones_like(best_obj_s, dtype=torch.bool)
-                keep_obj = valid_geom & not_rec & (best_obj_s >= 0.24)
-                if q_spec["include_unlabeled_foreground"] and len(named_obj_queries) > 0:
-                    raw_unlbl_s = phrase_probs[:, -1]
+                    best_rec_s = torch.zeros_like(phrase_probs[:, 0])
+
+                if q_spec["include_unlabeled_foreground"] and len(named_obj_queries) > 0 and raw_named_probs is not None and eff_generic_prob is not None:
                     for n_qi in range(len(named_obj_queries)):
-                        has_strong = bool((keep_obj & (best_obj_idx == n_qi)).any())
+                        not_rec_n = raw_named_probs[:, n_qi] >= (best_rec_s - 0.02)
+                        has_strong = bool((valid_geom & not_rec_n & (obj_probs[:, n_qi] >= 0.24) & (obj_probs[:, n_qi] >= obj_probs[:, -1])).any())
                         if not has_strong:
-                            cand_nq = (
-                                valid_geom
-                                & not_rec
-                                & (best_obj_idx == n_qi)
-                                & (best_obj_s >= 0.21)
-                                & (best_obj_s >= 1.35 * raw_unlbl_s)
-                            )
+                            r_n = raw_named_probs[:, n_qi]
+                            spec_ratio = r_n / torch.clamp(eff_generic_prob, min=0.25)
+                            cand_nq = valid_geom & not_rec_n & (r_n >= 0.19) & ((spec_ratio >= 0.40) | (r_n >= 0.26))
                             if bool(cand_nq.any()):
-                                top_k_idx = int(torch.where(cand_nq)[0][int(best_obj_s[cand_nq].argmax().item())].item())
-                                keep_obj = keep_obj.clone()
-                                keep_obj[top_k_idx] = True
+                                cand_idxs = torch.where(cand_nq)[0]
+                                comb_sc = spec_ratio[cand_idxs] * torch.sqrt(torch.clamp(r_n[cand_idxs], min=1e-4))
+                                top_k_idx = int(cand_idxs[int(comb_sc.argmax().item())].item())
+                                # Boost the top-specificity foreground match above its own generic score so NMS preserves it
+                                obj_probs[top_k_idx, n_qi] = max(float(r_n[top_k_idx].item()), float(eff_generic_prob[top_k_idx].item()) + 0.02, 0.26)
+                                obj_probs[top_k_idx, -1] = 0.0
+
+                best_obj_s, best_obj_idx = obj_probs.max(dim=-1)
+                not_rec = (best_obj_s >= (best_rec_s - 0.02)) if n_rec > 0 else torch.ones_like(best_obj_s, dtype=torch.bool)
+                keep_obj = valid_geom & not_rec & (best_obj_s >= 0.24)
                 if bool(keep_obj.any()):
                     ob_all = boxes_xyxy[keep_obj]
                     os_all = best_obj_s[keep_obj]
@@ -1827,15 +3598,245 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                     if per_cat_b:
                         tb = torch.stack(per_cat_b, dim=0)
                         ts = torch.stack(per_cat_s, dim=0)
-                        cross_k = self._tv_ops.nms(tb, ts, 0.70)
-                        raw_kept = [
+                        cross_iou = 0.55 if q_spec["include_unlabeled_foreground"] else 0.70
+                        cross_k = self._tv_ops.nms(tb, ts, cross_iou)
+                        obj_boxes_meta = [
                             (per_cat_c[ki], [float(v) for v in tb[ki].tolist()], float(ts[ki].item()))
                             for ki in cross_k.tolist()
                         ]
-                        obj_boxes_meta = self._suppress_contained_boxes(raw_kept, iomin_thresh=0.72)
+                        self._last_ambiguous_exclusion = False
+                        if q_spec["include_unlabeled_foreground"] and q_spec.get("singular_excluded_categories"):
+                            obj_boxes_meta, self._last_ambiguous_exclusion = self._resolve_singular_exclusion_boxes(
+                                pil_img,
+                                obj_boxes_meta,
+                                q_spec["singular_excluded_categories"],
+                                dict(named_obj_queries),
+                            )
 
-        all_boxes = [b for _, b, _ in rec_boxes_meta] + [b for _, b, _ in obj_boxes_meta]
-        all_sam_masks = self._run_sam2_masks(pil_img, all_boxes)
+                # Non-greedy joint solo re-query via SIRA Core `sira.open_vocab_recall` helpers:
+                # collect per-category candidates first, cluster spatially overlapping boxes, and assign categories
+                # via optimal linear assignment (`-log(score)`) so earlier categories never greedily starve later ones.
+                if (not q_spec["include_unlabeled_foreground"]) and len(all_queries) > 1 and (not arm_occluding_table):
+                    seen_obj_counts: Counter[str] = Counter(c for c, _, _ in obj_boxes_meta)
+                    req_for_named = {c: int(req_cat_counts.get(c, 1)) for c, _ in named_obj_queries}
+                    missing_cats = {
+                        r["category"]
+                        for r in select_missing_categories_by_multiplicity(req_for_named, seen_obj_counts)
+                    }
+                    missing_named = [(c, n) for c, n in named_obj_queries if c in missing_cats]
+                    if missing_named:
+                        existing_boxes = [b for _, b, _ in rec_boxes_meta] + [b for _, b, _ in obj_boxes_meta]
+                        solo_thresh = 0.18 if self.use_clip_rerank else 0.16
+                        rec_boxes_only = [b for _, b, _ in rec_boxes_meta]
+                        solo_clusters: list[dict[str, Any]] = []  # [{"box": [...], "scores": {cid: score}}]
+                        for o_cid, o_nat in missing_named:
+                            s_probs, s_boxes, s_vg = self._run_gd_phrases(pil_img, [o_nat], w_px, h_px)
+                            s_vg = s_vg & _box_ws_mask(s_boxes, min_ws_px=25)
+                            s_sc = s_probs[:, 0]
+                            s_keep = s_vg & (s_sc >= solo_thresh)
+                            if not bool(s_keep.any()):
+                                continue
+                            cb = s_boxes[s_keep]
+                            cs = s_sc[s_keep]
+                            nk = self._tv_ops.nms(cb, cs, 0.45)[:6]
+                            solo_cands = [
+                                {"bbox_xyxy": [float(v) for v in cb[ki].tolist()], "score": float(cs[ki].item())}
+                                for ki in nk.tolist()
+                            ]
+                            if self.use_clip_rerank and rec_boxes_only:
+                                # Reject only full-receptacle false positives (`IoU >= 0.65`), NEVER small
+                                # objects resting inside a receptacle (`IoU ~= 0.20..0.40` against plate/towel)!
+                                solo_cands = filter_solo_boxes_against_receptacles(
+                                    solo_cands, rec_boxes_only, full_overlap_iou=0.65
+                                )["kept"]
+                            for sc_row in solo_cands:
+                                cand_box = sc_row["bbox_xyxy"]
+                                cand_score = float(sc_row["score"])
+                                if any(box_iou_xyxy(cand_box, eb) >= 0.45 for eb in existing_boxes):
+                                    continue
+                                # Match to an existing spatial cluster (`IoU >= 0.45`) or create a new cluster
+                                best_cl = None
+                                best_iou = 0.45
+                                for cl in solo_clusters:
+                                    ov = box_iou_xyxy(cand_box, cl["box"])
+                                    if ov >= best_iou:
+                                        best_iou = ov
+                                        best_cl = cl
+                                if best_cl is None:
+                                    solo_clusters.append({"box": cand_box, "scores": {o_cid: cand_score}, "best_s": cand_score})
+                                else:
+                                    if cand_score > best_cl["scores"].get(o_cid, 0.0):
+                                        best_cl["scores"][o_cid] = cand_score
+                                    if cand_score > best_cl["best_s"]:
+                                        best_cl["box"] = cand_box
+                                        best_cl["best_s"] = cand_score
+
+                        if solo_clusters:
+                            assigned_cl: dict[int, tuple[str, float]] = {}
+                            if len(missing_named) >= 2 and len(solo_clusters) >= 2:
+                                from scipy.optimize import linear_sum_assignment
+
+                                m_cids = [c for c, _ in missing_named]
+                                cost = np.full((len(m_cids), len(solo_clusters)), 1e3, dtype=np.float64)
+                                for ri, cid in enumerate(m_cids):
+                                    for ci, cl in enumerate(solo_clusters):
+                                        sc_v = float(cl["scores"].get(cid, 0.0))
+                                        if sc_v >= 0.16:
+                                            cost[ri, ci] = -math.log(max(1e-4, sc_v))
+                                r_ind, c_ind = linear_sum_assignment(cost)
+                                for ri, ci in zip(r_ind.tolist(), c_ind.tolist()):
+                                    if cost[ri, ci] < 500.0:
+                                        cid = m_cids[ri]
+                                        assigned_cl[ci] = (cid, float(solo_clusters[ci]["scores"][cid]))
+                            # Any remaining spatial clusters take their highest-scoring category
+                            for ci, cl in enumerate(solo_clusters):
+                                if ci in assigned_cl:
+                                    cid, sc_v = assigned_cl[ci]
+                                else:
+                                    cid, sc_v = max(cl["scores"].items(), key=lambda kv: kv[1])
+                                obj_boxes_meta.append((cid, cl["box"], float(sc_v)))
+
+                # 3D-residual-guided local RGB crop re-query via SIRA Core `sira.open_vocab_recall`
+                # (`plan_missing_category_residual_crops` + `map_crop_detections_to_full_frame`):
+                # fires ONLY when observed < required, prioritizes residuals resting on registered receptacles
+                # (`support_zone != "table"`), and uses zoomed-crop `max_area_frac=0.88` (0 VLM, 0 task logic).
+                if (
+                    named_obj_queries
+                    and (not arm_occluding_table)
+                    and self._es_last_residual_entities
+                ):
+                    seen_after_counts: Counter[str] = Counter(c for c, _, _ in obj_boxes_meta)
+                    req_for_named_z = {c: int(req_cat_counts.get(c, 1)) for c, _ in named_obj_queries}
+                    crop_plan = plan_missing_category_residual_crops(
+                        self._es_last_residual_entities,
+                        required_counts=req_for_named_z,
+                        observed_counts=seen_after_counts,
+                        camera_image_sizes_wh={"main": (w_px, h_px)},
+                        pad_scale=2.2,
+                        min_crop_px=128,
+                        max_crops_per_camera=4,
+                        prefer_non_table_support_zones=True,
+                    )
+                    if (not crop_plan.get("should_requery")) and crop_plan.get("missing_categories"):
+                        res_2d = self._project_residual_2d_boxes(K, w_px, h_px)
+                        if res_2d:
+                            fallback_res = [
+                                {
+                                    "entity_id": str(
+                                        self._es_last_residual_entities[ri].get("entity_id", f"res_{ri}")
+                                        if ri < len(self._es_last_residual_entities)
+                                        else f"res_{ri}"
+                                    ),
+                                    "support_zone": str(
+                                        self._es_last_residual_entities[ri].get("support_zone", "table")
+                                        if ri < len(self._es_last_residual_entities)
+                                        else "table"
+                                    ),
+                                    "bbox_xyxy": rb,
+                                }
+                                for ri, rb in enumerate(res_2d)
+                            ]
+                            crop_plan = plan_missing_category_residual_crops(
+                                fallback_res,
+                                required_counts=req_for_named_z,
+                                observed_counts=seen_after_counts,
+                                camera_image_sizes_wh={"main": (w_px, h_px)},
+                                pad_scale=2.2,
+                                min_crop_px=128,
+                                max_crops_per_camera=4,
+                                prefer_non_table_support_zones=True,
+                            )
+                    still_missing_cats = set(crop_plan.get("missing_categories") or ())
+                    still_missing = [(c, n) for c, n in named_obj_queries if c in still_missing_cats]
+                    if crop_plan.get("should_requery") and still_missing:
+                        obj_boxes_only = [b for _, b, _ in obj_boxes_meta]
+                        rec_boxes_cz = [b for _, b, _ in rec_boxes_meta]
+                        # Check overlap against already-detected OBJECTS (0.35), NEVER blocking genuine
+                        # objects resting inside a receptacle (`support_zone != "table"`, ES v4.6 es-a7c)!
+                        uncovered_crops = [
+                            pc
+                            for pc in (crop_plan.get("crops") or ())
+                            if not any(box_iou_xyxy(pc["source_bbox_xyxy"], eb) >= 0.35 for eb in obj_boxes_only)
+                        ]
+                        for pc in uncovered_crops[:4]:
+                            if not still_missing:
+                                break
+                            cx1, cy1, cx2, cy2 = pc["crop_bbox_xyxy"]
+                            cw, ch = cx2 - cx1, cy2 - cy1
+                            if cw < 24 or ch < 24:
+                                continue
+                            crop_im = pil_img.crop((cx1, cy1, cx2, cy2))
+                            scale = max(1.0, 224.0 / float(max(cw, ch)))
+                            zw, zh = int(round(cw * scale)), int(round(ch * scale))
+                            if scale > 1.05:
+                                crop_im = crop_im.resize((zw, zh), self._Image.Resampling.BILINEAR)
+                            z_phrases = [n for _, n in still_missing]
+                            z_probs, z_boxes, z_vg = self._run_gd_phrases(
+                                crop_im, z_phrases, zw, zh, max_area_frac=0.88
+                            )
+                            z_best_s, z_best_i = z_probs.max(dim=-1)
+                            z_keep = z_vg & (z_best_s >= 0.14)
+                            if not bool(z_keep.any()):
+                                continue
+                            zb_np = z_boxes[z_keep].detach().cpu().numpy()
+                            zs_np = z_best_s[z_keep].detach().cpu().numpy()
+                            zi_np = z_best_i[z_keep].detach().cpu().numpy()
+                            crop_dets = [
+                                {
+                                    "category": still_missing[int(zi_np[j])][0],
+                                    "score": float(zs_np[j]),
+                                    "bbox_xyxy": [
+                                        float(zb_np[j, 0]) / scale,
+                                        float(zb_np[j, 1]) / scale,
+                                        float(zb_np[j, 2]) / scale,
+                                        float(zb_np[j, 3]) / scale,
+                                    ],
+                                }
+                                for j in range(len(zb_np))
+                            ]
+                            mapped_dets = map_crop_detections_to_full_frame(
+                                crop_dets,
+                                [cx1, cy1, cx2, cy2],
+                                image_width_px=w_px,
+                                image_height_px=h_px,
+                                source_bbox_xyxy=pc["source_bbox_xyxy"],
+                                min_source_overlap_iou=0.05,
+                                entity_id=str(pc.get("entity_id") or ""),
+                                camera_id="main",
+                            )
+                            best_hit: tuple[float, float, str, list[float]] | None = None
+                            for md in mapped_dets:
+                                full_b = [float(v) for v in md["bbox_xyxy"]]
+                                if any(box_iou_xyxy(full_b, eb) >= 0.45 for eb in obj_boxes_only):
+                                    continue
+                                if any(box_iou_xyxy(full_b, rb) >= 0.65 for rb in rec_boxes_cz):
+                                    continue
+                                cand_key = (float(md["score"]), float(md.get("residual_overlap_iou", 0.0)))
+                                if best_hit is None or cand_key > (best_hit[0], best_hit[1]):
+                                    best_hit = (cand_key[0], cand_key[1], str(md["category"]), full_b)
+                            if best_hit is not None:
+                                hit_sc, _, hit_cid, hit_box = best_hit
+                                obj_boxes_meta.append((hit_cid, hit_box, hit_sc))
+                                obj_boxes_only.append(hit_box)
+                                seen_after_counts[hit_cid] += 1
+                                if seen_after_counts[hit_cid] >= req_cat_counts.get(hit_cid, 1):
+                                    still_missing = [pair for pair in still_missing if pair[0] != hit_cid]
+
+                if self.use_clip_rerank and len(named_obj_queries) >= 2 and obj_boxes_meta:
+                    obj_boxes_meta = self.rerank_boxes_with_clip(
+                        pil_img,
+                        obj_boxes_meta,
+                        named_obj_queries,
+                        gd_boxes_xyxy=boxes_xyxy,
+                        gd_named_probs=phrase_probs[:, n_rec : n_rec + len(named_obj_queries)],
+                    )
+
+        phrase_by_cid = {cid: nat for cid, nat in all_queries}
+        all_boxes_meta = rec_boxes_meta + obj_boxes_meta
+        all_boxes = [b for _, b, _ in all_boxes_meta]
+        all_labels = [phrase_by_cid.get(cid, cid.replace("_", " ")) for cid, _, _ in all_boxes_meta]
+        all_scores = [float(sc) for _, _, sc in all_boxes_meta]
+        all_sam_masks = self._run_sam2_masks(pil_img, all_boxes, labels=all_labels, scores=all_scores)
         n_rb = len(rec_boxes_meta)
         rec_sam = all_sam_masks[:n_rb]
         obj_sam = all_sam_masks[n_rb:]
@@ -1844,7 +3845,7 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
         rec_masks: dict[str, Any] = {}
         union_rec_masks = np.zeros((h_px, w_px), dtype=bool)
         for idx, (r_cid, _, _) in enumerate(rec_boxes_meta):
-            rm = rec_sam[idx] & (~union_obj_masks) & ws_clean & (pts_b[..., 2] <= 0.022)
+            rm = rec_sam[idx] & (~union_obj_masks) & ws_clean & (pts_b[..., 2] <= float(self._max_receptacle_z_m))
             rec_masks[r_cid] = rec_masks[r_cid] | rm if r_cid in rec_masks else rm
             union_rec_masks |= rec_sam[idx]
 
@@ -1870,7 +3871,13 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                     ]
                     if len(in_r) >= 20:
                         fg_rec_hulls.append(cv2.convexHull((in_r * 1000.0).astype(np.float32)))
-            elev_thresh = np.where(union_rec_masks, 0.023, 0.010)
+            max_rec_z_obs = max(
+                [float(np.percentile(pts_b[rm, 2], 95)) for rm in rec_masks.values() if int(np.sum(rm)) >= 100]
+                + [float(z) for z in self._receptacle_rim_z.values()]
+                + [0.013]
+            )
+            rec_rim_gate = max(0.0168, max_rec_z_obs + 0.004)
+            elev_thresh = np.where(union_rec_masks, max(0.023, max_rec_z_obs + 0.010), 0.010)
             unlabeled_fg = ws_clean & (~union_obj_masks) & (pts_b[..., 2] > elev_thresh)
             er_fg = cv2.erode(unlabeled_fg.astype(np.uint8), kernel, iterations=1)
             n_cc, labels, stats, _ = cv2.connectedComponentsWithStats(er_fg)
@@ -1882,24 +3889,26 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                 cm = labels == i
                 z_med = float(np.median(dep[cm]))
                 area_cm2 = float(area_px) * (z_med ** 2) / fx_fy * 10000.0
-                if area_cm2 < 1.8 or area_cm2 > 35.0:
+                if area_cm2 < 1.8 or area_cm2 > 220.0:
                     continue
                 cm_pts = pts_b[cm, :3]
                 cm_med_xy = np.median(cm_pts[:, :2], axis=0)
                 cm_z92 = float(np.percentile(cm_pts[:, 2], 92))
-                if cm_z92 < 0.0168 and any(
+                if cm_z92 < rec_rim_gate and any(
                     float(cv2.pointPolygonTest(rh, (float(cm_med_xy[0]) * 1000.0, float(cm_med_xy[1]) * 1000.0), True)) >= -10.0
                     for rh in fg_rec_hulls
                 ):
-                    # Reject bare/shaded receptacle rim segments (`z_92 < 1.68 cm`) without touching flat ~2.1 cm spoons
+                    # Reject bare/shaded receptacle rim segments without touching flat ~2.1 cm utensils
                     continue
                 bx = float(max(0, int(stats[i, cv2.CC_STAT_LEFT]) - 4))
                 by = float(max(0, int(stats[i, cv2.CC_STAT_TOP]) - 4))
                 bx2 = float(min(w_px, int(stats[i, cv2.CC_STAT_LEFT] + stats[i, cv2.CC_STAT_WIDTH]) + 4))
                 by2 = float(min(h_px, int(stats[i, cv2.CC_STAT_TOP] + stats[i, cv2.CC_STAT_HEIGHT]) + 4))
                 fg_boxes.append([bx, by, bx2, by2])
+            if fg_boxes or self._es_last_residual_entities:
+                fg_boxes.extend(self._project_residual_2d_boxes(K, w_px, h_px, table_only=True))
             if fg_boxes:
-                fg_sam = self._run_sam2_masks(pil_img, fg_boxes)
+                fg_sam = self._run_sam2_masks(pil_img, fg_boxes, labels=["object"] * len(fg_boxes))
                 for fm in fg_sam:
                     clean_fm = fm & (~union_rec_masks) & (~union_obj_masks) & ws_clean
                     if int(np.sum(clean_fm)) < 25:
@@ -1907,7 +3916,7 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                     fm_pts = pts_b[clean_fm, :3]
                     fm_med_xy = np.median(fm_pts[:, :2], axis=0)
                     fm_z92 = float(np.percentile(fm_pts[:, 2], 92))
-                    if fm_z92 < 0.0168 and any(
+                    if fm_z92 < rec_rim_gate and any(
                         float(cv2.pointPolygonTest(rh, (float(fm_med_xy[0]) * 1000.0, float(fm_med_xy[1]) * 1000.0), True)) >= -10.0
                         for rh in fg_rec_hulls
                     ):
@@ -1945,20 +3954,6 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
             d_lo, d_hi = np.percentile(d_vals, [5.0, 95.0])
             inlier_m = merged_cm & (dep >= d_lo - 0.015) & (dep <= d_hi + 0.015)
             pts_c = pts_b[inlier_m if int(np.sum(inlier_m)) >= 20 else merged_cm, :3]
-            if len(pts_c) >= 25 and (
-                float(np.ptp(pts_c[:, 0])) > 0.195 or float(np.ptp(pts_c[:, 1])) > 0.195
-            ):
-                # EvidenceScene 3.3.1 3D height-continuity split: shear off taller adjacent walls/objects!
-                es_g, es_aux = self._reconstruct_es_entity(
-                    merged_cm, entity_id="es_split", seed_xyz=main_med, support_z_m=support_z_m
-                )
-                if es_g is not None and es_aux is not None:
-                    _, _, entity_grid_m, gx0, gy0 = es_aux
-                    ix = np.clip(((pts_c[:, 0] - gx0) / 0.003).astype(np.int32), 0, entity_grid_m.shape[0] - 1)
-                    iy = np.clip(((pts_c[:, 1] - gy0) / 0.003).astype(np.int32), 0, entity_grid_m.shape[1] - 1)
-                    keep_es = entity_grid_m[ix, iy]
-                    if int(np.sum(keep_es)) >= 22:
-                        pts_c = pts_c[keep_es]
             z_cam_m = float(np.median(d_vals))
             area_cm2 = float(c_px) * (z_cam_m ** 2) / fx_fy * 10000.0
             if area_cm2 >= 1.35 and len(pts_c) >= 20:
@@ -1967,7 +3962,7 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
 
         claimed = np.zeros((h_px, w_px), dtype=bool)
         raw_clusters: list[tuple[str, Any, float, Any]] = []
-        self._last_xy_dino_vecs = []
+        self._last_sam_obj_masks = []
         if self.use_dino_wm and self._wm_gate is not None and not arm_occluding_table:
             from sira.spatial_contract import ClockTimestamp, SceneCursor
 
@@ -1980,389 +3975,34 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
             )
             self._wm_last_kf_id = kf_state.keyframe_id
 
-        dino_fmap = self._compute_dino_feature_map(img) if (self.use_dino_features and not self.use_dino_wm) else None
-        if dino_fmap is not None:
-            for r_cid, rm in rec_masks.items():
-                if int(np.sum(rm)) >= 200:
-                    rm_t = torch.from_numpy(rm).to(self._device)
-                    rv = self._F.normalize(dino_fmap[:, rm_t].mean(dim=1), dim=0)
-                    if r_cid in self._dino_rec_protos:
-                        self._dino_rec_protos[r_cid] = self._F.normalize(0.75 * self._dino_rec_protos[r_cid] + 0.25 * rv, dim=0)
-                    else:
-                        self._dino_rec_protos[r_cid] = rv
-
-        accepted_masks_for_wm: list[tuple[str, Any, float, Any]] = []
-        primary_cat_counts: Counter[str] = Counter(c for c, _, _ in combined_objs)
-        mem_rec_hulls = [
-            cv2.convexHull((h_xyz * 1000.0).astype(np.float32))
-            for h_xyz in self._receptacle_hull_pts.values()
-            if len(h_xyz) >= 3
-        ]
         for o_cid, raw_om, conf_sc in combined_objs:
             om = raw_om & (~claimed) & ws_clean & (pts_b[..., 2] > 0.005)
             if int(np.sum(om)) < 25:
                 continue
-            # EvidenceScene 3.3.1 3D geometry & catalog-prior unmerging of touching objects inside receptacles
-            # when conservation (`_initial_observed_totals`) shows a missing object count (including `tabletop_item`!):
-            if (
-                self.use_dino_wm
-                and int(np.sum(om)) >= 980
-                and bool(self._initial_observed_totals)
-                and (o_cid == "tabletop_item" or len(self._dino_cat_protos) >= 1)
-            ):
-                om_pts_all = pts_b[om, :3]
-                med_all = np.median(om_pts_all, axis=0)
-                in_rec_blob = int(np.sum(om & union_rec_masks)) >= int(0.45 * int(np.sum(om))) or any(
-                    float(cv2.pointPolygonTest(mh, (float(med_all[0]) * 1000.0, float(med_all[1]) * 1000.0), True)) >= -4.0
-                    for mh in mem_rec_hulls
-                )
-                if in_rec_blob:
-                    z_sup_blob = 0.006
-                    es_blob_g, _ = self._reconstruct_es_entity(
-                        om, entity_id=o_cid, seed_xyz=med_all, support_z_m=z_sup_blob
-                    )
-                    es_oversized_in_rec = es_blob_g is not None and (
-                        es_blob_g.minor_width_m >= 0.047 or es_blob_g.major_length_m >= 0.195
-                    )
-                    if es_oversized_in_rec or int(np.sum(om)) >= 1150:
-                        xyz32 = np.column_stack(
-                            [om_pts_all[:, 0], om_pts_all[:, 1], 1.25 * om_pts_all[:, 2]]
-                        ).astype(np.float32)
-                        criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 0.002)
-                        cv2.setRNGSeed(42)
-                        _, km_lbl, _ = cv2.kmeans(xyz32, 2, None, criteria, 3, cv2.KMEANS_PP_CENTERS)
-                        km_lbl = km_lbl.reshape(-1)
-                        n0, n1 = int(np.sum(km_lbl == 0)), int(np.sum(km_lbl == 1))
-                        if n0 >= 130 and n1 >= 130:
-                            med0 = np.median(om_pts_all[km_lbl == 0], axis=0)
-                            med1 = np.median(om_pts_all[km_lbl == 1], axis=0)
-                            if math.hypot(float(med0[0] - med1[0]), float(med0[1] - med1[1])) >= 0.040:
-                                sub_m0 = np.zeros((h_px, w_px), dtype=bool)
-                                sub_m1 = np.zeros((h_px, w_px), dtype=bool)
-                                om_ys, om_xs = np.where(om)
-                                sub_m0[om_ys[km_lbl == 0], om_xs[km_lbl == 0]] = True
-                                sub_m1[om_ys[km_lbl == 1], om_xs[km_lbl == 1]] = True
-                                g0, _ = self._reconstruct_es_entity(
-                                    sub_m0, entity_id=f"{o_cid}_0", seed_xyz=med0, support_z_m=z_sup_blob
-                                )
-                                g1, _ = self._reconstruct_es_entity(
-                                    sub_m1, entity_id=f"{o_cid}_1", seed_xyz=med1, support_z_m=z_sup_blob
-                                )
-                                halves_geom_ok = (
-                                    g0 is None
-                                    or g1 is None
-                                    or (g0.minor_width_m <= 0.054 and g1.minor_width_m <= 0.054)
-                                )
-                                sv0, sv1 = self._encode_masked_instance_crops(img, [sub_m0, sub_m1])
-                                split_ok = False
-                                c0, c1 = o_cid, o_cid
-                                if halves_geom_ok and o_cid == "tabletop_item":
-                                    split_ok = es_oversized_in_rec and (
-                                        primary_cat_counts["tabletop_item"]
-                                        < int(self._initial_observed_totals.get("tabletop_item", 0))
-                                    )
-                                elif halves_geom_ok and len(self._dino_cat_protos) >= 1:
-                                    s0 = sorted(
-                                        ((float(torch.dot(sv0, pv).item()), ck) for ck, pv in self._dino_cat_protos.items()),
-                                        reverse=True,
-                                    )
-                                    s1 = sorted(
-                                        ((float(torch.dot(sv1, pv).item()), ck) for ck, pv in self._dino_cat_protos.items()),
-                                        reverse=True,
-                                    )
-                                    c0, c1 = s0[0][1], s1[0][1]
-                                    het_ok = False
-                                    same_ok = False
-                                    if c0 != c1 and len(s0) >= 2 and len(s1) >= 2:
-                                        extra_cat = c1 if c0 == o_cid else (c0 if c1 == o_cid else None)
-                                        het_ok = (
-                                            extra_cat is not None
-                                            and primary_cat_counts[extra_cat] < int(self._initial_observed_totals.get(extra_cat, 0))
-                                            and s0[0][0] >= 0.58
-                                            and s1[0][0] >= 0.58
-                                            and (s0[0][0] - s0[1][0]) >= 0.04
-                                            and (s1[0][0] - s1[1][0]) >= 0.04
-                                        )
-                                    elif (
-                                        c0 == c1 == o_cid
-                                        and primary_cat_counts[o_cid] < int(self._initial_observed_totals.get(o_cid, 0))
-                                        and s0[0][0] >= 0.61
-                                        and s1[0][0] >= 0.61
-                                    ):
-                                        if self._es_affordance is not None and self._check_prior_consistency is not None and g0 is not None and g1 is not None:
-                                            spec_o = self._es_affordance.registry.resolve(o_cid)
-                                            pc0 = self._check_prior_consistency(g0, spec_o)
-                                            pc1 = self._check_prior_consistency(g1, spec_o)
-                                            same_ok = es_oversized_in_rec and pc0.status in ("consistent", "no_prior") and pc1.status in ("consistent", "no_prior")
-                                        else:
-                                            same_ok = es_oversized_in_rec
-                                    split_ok = het_ok or same_ok
-                                if split_ok:
-                                    p0 = _extract_single_instance_pts(sub_m0, support_z_m=z_sup_blob)
-                                    p1 = _extract_single_instance_pts(sub_m1, support_z_m=z_sup_blob)
-                                    if p0 is not None and p1 is not None:
-                                        claimed |= raw_om
-                                        inc_cat = (c1 if c0 == o_cid else c0) if (c0 != c1) else o_cid
-                                        primary_cat_counts[str(inc_cat)] += 1
-                                        m0_clean, m1_clean = np.median(p0, axis=0), np.median(p1, axis=0)
-                                        raw_clusters.append((c0, p0, conf_sc, m0_clean))
-                                        raw_clusters.append((c1, p1, round(max(0.30, conf_sc * 0.85), 4), m1_clean))
-                                        self._last_xy_dino_vecs.append((c0, float(m0_clean[0]), float(m0_clean[1]), sv0))
-                                        self._last_xy_dino_vecs.append((c1, float(m1_clean[0]), float(m1_clean[1]), sv1))
-                                        continue
-
             pts_c = _extract_single_instance_pts(om)
             if pts_c is not None:
                 claimed |= raw_om
                 med_c = np.median(pts_c, axis=0)
                 raw_clusters.append((o_cid, pts_c, conf_sc, med_c))
-                if self.use_dino_wm:
-                    accepted_masks_for_wm.append((o_cid, om, conf_sc, med_c))
-                elif dino_fmap is not None and o_cid != "tabletop_item":
-                    om_t = torch.from_numpy(om).to(self._device)
-                    ov = self._F.normalize(dino_fmap[:, om_t].mean(dim=1), dim=0)
-                    self._last_xy_dino_vecs.append((o_cid, float(med_c[0]), float(med_c[1]), ov))
-                    if conf_sc >= 0.30:
-                        if o_cid in self._dino_cat_protos:
-                            self._dino_cat_protos[o_cid] = self._F.normalize(0.70 * self._dino_cat_protos[o_cid] + 0.30 * ov, dim=0)
-                        else:
-                            self._dino_cat_protos[o_cid] = ov
+                self._last_sam_obj_masks.append((o_cid, float(med_c[0]), float(med_c[1]), om.astype(bool)))
 
-        if self.use_dino_wm and accepted_masks_for_wm:
-            wm_vecs = self._encode_masked_instance_crops(img, [m for _, m, _, _ in accepted_masks_for_wm])
-            for (o_cid, om_ref, conf_sc, med_c), ov in zip(accepted_masks_for_wm, wm_vecs):
-                self._last_xy_dino_vecs.append((o_cid, float(med_c[0]), float(med_c[1]), ov))
-                # Guard prototype EMA against oversized merged pile masks (> 950 px) or generic unnamed items poisoning category identity!
-                if o_cid != "tabletop_item" and conf_sc >= 0.32 and (int(np.sum(om_ref)) <= 950 or o_cid not in self._dino_cat_protos):
-                    if o_cid in self._dino_cat_protos:
-                        self._dino_cat_protos[o_cid] = self._F.normalize(0.75 * self._dino_cat_protos[o_cid] + 0.25 * ov, dim=0)
-                    else:
-                        self._dino_cat_protos[o_cid] = ov
+        # 5. 3D Centroid Deduplication via SIRA Core (`2.5 cm` same-category, `1.8 cm` cross-category)
+        dedup_rows = deduplicate_3d_detections(
+            [
+                {
+                    "idx": ri,
+                    "category": o_cid,
+                    "score": float(conf_sc),
+                    "world_xyz_m": [float(med_c[0]), float(med_c[1]), float(med_c[2])],
+                }
+                for ri, (o_cid, _, conf_sc, med_c) in enumerate(raw_clusters)
+            ],
+            same_cat_m=0.025,
+            cross_cat_m=0.018,
+        )
+        dedup_clusters: list[tuple[str, Any, float, Any]] = [raw_clusters[int(r["idx"])] for r in dedup_rows]
 
-        # 5. 3D Centroid Deduplication (`2.5 cm` XY, `2.2 cm` Z) across same-category clusters
-        dedup_clusters: list[tuple[str, Any, float, Any]] = []
-        for o_cid, pts_c, conf_sc, med_c in raw_clusters:
-            dup_3d = any(
-                k_cid == o_cid
-                and math.hypot(float(med_c[0] - k_med[0]), float(med_c[1] - k_med[1])) < 0.025
-                and abs(float(med_c[2] - k_med[2])) < 0.022
-                for k_cid, _, _, k_med in dedup_clusters
-            )
-            if not dup_3d:
-                dedup_clusters.append((o_cid, pts_c, conf_sc, med_c))
-
-        # 6. Live-3D-Corroborated Track Hysteresis + Action-Transported DINO-WM Masked-Crop Instance Verification
-        # Strictly sensor-backed: ONLY re-segments if current live depth `pts_b` measures >= 22 elevated 3D points!
-        if (not arm_occluding_table) and self._tracks and (obj_queries or self.use_dino_wm):
-            cat_to_qidx = {cid: idx for idx, (cid, _) in enumerate(obj_queries)}
-            hyst_candidates: list[tuple[dict[str, Any], list[float], bool]] = []
-            ys_idx, xs_idx = np.indices((h_px, w_px))
-            for prev in self._tracks:
-                p_cat = str(prev["category"])
-                px, py = float(prev["xy"][0]), float(prev["xy"][1])
-                is_trans = bool(prev.get("wm_transported", False))
-                match_r = 0.056 if (self.use_dino_wm and is_trans) else 0.042
-                already = any(
-                    k_cid == p_cat and math.hypot(float(k_med[0]) - px, float(k_med[1]) - py) <= match_r
-                    for k_cid, _, _, k_med in dedup_clusters
-                )
-                if already or (p_cat not in cat_to_qidx and not (self.use_dino_wm and p_cat == "tabletop_item")):
-                    continue
-                p_zone = str(prev.get("zone") or "table")
-                z_sup = float(self._receptacle_surface_z.get(p_zone, 0.005)) if p_zone != "table" else 0.0
-                cyl_r = 0.068 if (self.use_dino_wm and is_trans) else 0.036
-                cyl_m = (
-                    ws_clean
-                    & (~claimed)
-                    & (np.hypot(pts_b[..., 0] - px, pts_b[..., 1] - py) <= cyl_r)
-                    & (pts_b[..., 2] > z_sup + 0.007)
-                )
-                allow_unbleed = False
-                if int(np.sum(cyl_m)) < 22 and self.use_dino_wm:
-                    # Contact-coupled pile unbleed via 3D Voronoi partition: keep points strictly closer to `[px, py]`
-                    # than to any already-detected object center `k_med`!
-                    d_to_prev = np.hypot(pts_b[..., 0] - px, pts_b[..., 1] - py)
-                    voronoi_m = d_to_prev <= 0.048
-                    for k_cid, _, _, k_med in dedup_clusters:
-                        d_to_k = np.hypot(pts_b[..., 0] - float(k_med[0]), pts_b[..., 1] - float(k_med[1]))
-                        margin = 0.012 if k_cid == p_cat else 0.003
-                        voronoi_m &= (d_to_prev + margin) < d_to_k
-                    unbleed_m = ws_clean & voronoi_m & (pts_b[..., 2] > z_sup + 0.008)
-                    if int(np.sum(unbleed_m)) >= 35:
-                        cyl_m = unbleed_m
-                        allow_unbleed = True
-                if int(np.sum(cyl_m)) < 22:
-                    continue
-                # If multiple unclaimed clusters fall inside cyl_r, center box on the largest connected component
-                n_cc_h, lbl_h, st_h, _ = cv2.connectedComponentsWithStats(cyl_m.astype(np.uint8))
-                valid_h = [ci for ci in range(1, n_cc_h) if int(st_h[ci, cv2.CC_STAT_AREA]) >= 18]
-                if not valid_h:
-                    continue
-                best_hci = max(valid_h, key=lambda ci: int(st_h[ci, cv2.CC_STAT_AREA]))
-                focus_m = lbl_h == best_hci
-                bx1 = float(max(0, int(np.min(xs_idx[focus_m])) - 6))
-                by1 = float(max(0, int(np.min(ys_idx[focus_m])) - 6))
-                bx2 = float(min(w_px, int(np.max(xs_idx[focus_m])) + 6))
-                by2 = float(min(h_px, int(np.max(ys_idx[focus_m])) + 6))
-                if (bx2 - bx1) < 8.0 or (by2 - by1) < 8.0:
-                    continue
-
-                # Check Grounding DINO hysteresis support on overlapping raw query boxes
-                q_idx = cat_to_qidx.get(p_cat)
-                hyst_ok = False
-                if q_idx is not None and raw_boxes_np is not None and raw_obj_probs_np is not None and len(raw_boxes_np) > 0:
-                    ix1 = np.maximum(raw_boxes_np[:, 0], bx1)
-                    iy1 = np.maximum(raw_boxes_np[:, 1], by1)
-                    ix2 = np.minimum(raw_boxes_np[:, 2], bx2)
-                    iy2 = np.minimum(raw_boxes_np[:, 3], by2)
-                    inter = np.maximum(0.0, ix2 - ix1) * np.maximum(0.0, iy2 - iy1)
-                    a1 = (bx2 - bx1) * (by2 - by1)
-                    a2 = np.maximum(1.0, (raw_boxes_np[:, 2] - raw_boxes_np[:, 0]) * (raw_boxes_np[:, 3] - raw_boxes_np[:, 1]))
-                    iou = inter / np.maximum(1.0, a1 + a2 - inter)
-                    ov_m = iou >= 0.12
-                    if bool(np.any(ov_m)):
-                        p_self = float(np.max(raw_obj_probs_np[ov_m, q_idx]))
-                        other_cols = [ci for ci in range(raw_obj_probs_np.shape[1]) if ci != q_idx]
-                        p_other = float(np.max(raw_obj_probs_np[ov_m][:, other_cols])) if other_cols else 0.0
-                        hyst_ok = (p_self >= 0.07) and (p_other < max(0.32, 2.2 * p_self))
-                if hyst_ok or self.use_dino_wm:
-                    hyst_candidates.append((prev, [bx1, by1, bx2, by2], hyst_ok, allow_unbleed, focus_m))
-
-            if hyst_candidates:
-                h_boxes = [hb for _, hb, _, _, _ in hyst_candidates]
-                h_sam = self._run_sam2_masks(pil_img, h_boxes)
-                valid_h_rows: list[tuple[dict[str, Any], bool, Any, Any, Any, int]] = []
-                for hi, (prev, _, hyst_ok, allow_unbleed, focus_m) in enumerate(hyst_candidates):
-                    p_cat = str(prev["category"])
-                    p_zone = str(prev.get("zone") or "table")
-                    is_trans = bool(prev.get("wm_transported", False))
-                    z_sup = float(self._receptacle_surface_z.get(p_zone, 0.005)) if p_zone != "table" else 0.0
-                    if allow_unbleed:
-                        px_f, py_f = float(prev["xy"][0]), float(prev["xy"][1])
-                        d_to_prev = np.hypot(pts_b[..., 0] - px_f, pts_b[..., 1] - py_f)
-                        not_other_core = np.ones((h_px, w_px), dtype=bool)
-                        for k_cid, _, _, k_med in dedup_clusters:
-                            d_to_k = np.hypot(pts_b[..., 0] - float(k_med[0]), pts_b[..., 1] - float(k_med[1]))
-                            margin = 0.012 if k_cid == p_cat else 0.003
-                            not_other_core &= (d_to_prev + margin) < d_to_k
-                        hm = h_sam[hi] & not_other_core & ws_clean & (pts_b[..., 2] > z_sup + 0.006)
-                    else:
-                        hm = h_sam[hi] & (~claimed) & ws_clean & (pts_b[..., 2] > z_sup + 0.005)
-                    if p_zone == "table":
-                        hm = hm & (~union_rec_masks)
-                    if int(np.sum(hm)) < 22 and self.use_dino_wm and int(np.sum(focus_m)) >= 45:
-                        # When box-only SAM2 latches onto bright receptacle background instead of dark elevated object,
-                        # evaluate DINOv2 keyframe prototype directly on the live 3D elevated cluster `focus_m`.
-                        hm = focus_m & (~union_rec_masks if p_zone == "table" else np.ones((h_px, w_px), dtype=bool))
-                    if int(np.sum(hm)) < 22:
-                        continue
-                    pts_h = _extract_single_instance_pts(hm)
-                    if pts_h is None:
-                        continue
-                    med_h = np.median(pts_h, axis=0)
-                    max_dist = 0.072 if (self.use_dino_wm and is_trans) else 0.045
-                    if math.hypot(float(med_h[0]) - float(prev["xy"][0]), float(med_h[1]) - float(prev["xy"][1])) > max_dist:
-                        continue
-                    valid_h_rows.append((prev, hyst_ok, hm, pts_h, med_h, hi))
-
-                wm_h_vecs = (
-                    self._encode_masked_instance_crops(img, [row[2] for row in valid_h_rows])
-                    if (self.use_dino_wm and valid_h_rows)
-                    else [None] * len(valid_h_rows)
-                )
-                for (prev, hyst_ok, hm, pts_h, med_h, hi), dv_h in zip(valid_h_rows, wm_h_vecs):
-                    p_cat = str(prev["category"])
-                    if any(
-                        k_cid == p_cat and math.hypot(float(med_h[0] - k_med[0]), float(med_h[1] - k_med[1])) < 0.028
-                        for k_cid, _, _, k_med in dedup_clusters
-                    ):
-                        continue
-                    dino_verified = False
-                    if self.use_dino_wm and dv_h is not None:
-                        inst_p = self._track_dino_vecs.get(str(prev.get("track_id")))
-                        cat_p = self._dino_cat_protos.get(p_cat)
-                        ref_p = inst_p if inst_p is not None else cat_p
-                        if ref_p is not None:
-                            sim_self = float(torch.dot(dv_h, ref_p).item())
-                            sim_other = max(
-                                (float(torch.dot(dv_h, pv).item()) for ck, pv in self._dino_cat_protos.items() if ck != p_cat),
-                                default=-1.0,
-                            )
-                            dino_verified = sim_self >= 0.56 and sim_self >= (sim_other + 0.03)
-                    if hyst_ok or dino_verified:
-                        claimed |= h_sam[hi]
-                        dedup_clusters.append((p_cat, pts_h, 0.28 if dino_verified else 0.16, med_h))
-                        if dv_h is not None:
-                            self._last_xy_dino_vecs.append((p_cat, float(med_h[0]), float(med_h[1]), dv_h))
-
-        # 6b. Unconditioned Static DINOv2 Prototype Transport (`open_vocab_dino` ablation ONLY; disabled in `open_vocab_dino_wm`!)
-        if (not arm_occluding_table) and dino_fmap is not None and self._dino_cat_protos and (not self.use_dino_wm):
-            elev_floor = np.full((h_px, w_px), 0.011, dtype=np.float32)
-            for r_name, hull_xyz in self._receptacle_hull_pts.items():
-                if len(hull_xyz) >= 3:
-                    r_z = float(self._receptacle_surface_z.get(r_name, 0.006))
-                    min_r = np.min(hull_xyz, axis=0) - 0.01
-                    max_r = np.max(hull_xyz, axis=0) + 0.01
-                    in_r_box = (
-                        (pts_b[..., 0] >= min_r[0])
-                        & (pts_b[..., 0] <= max_r[0])
-                        & (pts_b[..., 1] >= min_r[1])
-                        & (pts_b[..., 1] <= max_r[1])
-                    )
-                    elev_floor = np.where(in_r_box, max(0.011, r_z + 0.011), elev_floor)
-            unclaimed_3d = ws_clean & (~claimed) & (pts_b[..., 2] > elev_floor)
-            er_u3d = cv2.erode(unclaimed_3d.astype(np.uint8), kernel, iterations=1)
-            n_u, u_lbls, u_stats, _ = cv2.connectedComponentsWithStats(er_u3d)
-            dino_boxes: list[list[float]] = []
-            for ui in range(1, n_u):
-                u_px = int(u_stats[ui, cv2.CC_STAT_AREA])
-                if u_px < 35:
-                    continue
-                um = u_lbls == ui
-                z_m = float(np.median(dep[um]))
-                u_cm2 = float(u_px) * (z_m ** 2) / fx_fy * 10000.0
-                if 1.5 <= u_cm2 <= 32.0:
-                    bx1 = float(max(0, int(u_stats[ui, cv2.CC_STAT_LEFT]) - 5))
-                    by1 = float(max(0, int(u_stats[ui, cv2.CC_STAT_TOP]) - 5))
-                    bx2 = float(min(w_px, int(u_stats[ui, cv2.CC_STAT_LEFT] + u_stats[ui, cv2.CC_STAT_WIDTH]) + 5))
-                    by2 = float(min(h_px, int(u_stats[ui, cv2.CC_STAT_TOP] + u_stats[ui, cv2.CC_STAT_HEIGHT]) + 5))
-                    dino_boxes.append([bx1, by1, bx2, by2])
-            if dino_boxes:
-                d_sam = self._run_sam2_masks(pil_img, dino_boxes)
-                valid_q_cats = {cid for cid, _ in named_obj_queries} if named_obj_queries else set(self._dino_cat_protos.keys())
-                cand_protos = {k: v for k, v in self._dino_cat_protos.items() if k in valid_q_cats}
-                for dm in d_sam:
-                    dm_clean = dm & (~claimed) & ws_clean & (pts_b[..., 2] > elev_floor - 0.004)
-                    if int(np.sum(dm_clean)) < 22 or not cand_protos:
-                        continue
-                    pts_d = _extract_single_instance_pts(dm_clean)
-                    if pts_d is None:
-                        continue
-                    med_d = np.median(pts_d, axis=0)
-                    dm_t = torch.from_numpy(dm_clean).to(self._device)
-                    dv = self._F.normalize(dino_fmap[:, dm_t].mean(dim=1), dim=0)
-                    sims = sorted(
-                        ((float(torch.dot(dv, pv).item()), ck) for ck, pv in cand_protos.items()),
-                        reverse=True,
-                    )
-                    best_sim, best_ck = sims[0]
-                    second_sim = sims[1][0] if len(sims) >= 2 else -1.0
-                    rec_sim = (
-                        max(float(torch.dot(dv, rv).item()) for rv in self._dino_rec_protos.values())
-                        if self._dino_rec_protos
-                        else 0.0
-                    )
-                    if best_sim >= 0.58 and best_sim >= (rec_sim + 0.08) and (len(sims) == 1 or (best_sim - second_sim) >= 0.03):
-                        dup_d = any(
-                            k_cid == best_ck
-                            and math.hypot(float(med_d[0] - k_med[0]), float(med_d[1] - k_med[1])) < 0.028
-                            for k_cid, _, _, k_med in dedup_clusters
-                        )
-                        if not dup_d:
-                            claimed |= dm
-                            dedup_clusters.append((best_ck, pts_d, round(0.19 * best_sim, 4), med_d))
-
-        # 7. Measure live 3D unaccounted elevated clusters on bare `"table"` (pure 3D physical check)
+        # 6. Measure live 3D unaccounted elevated clusters on bare `"table"` (pure 3D physical check)
         unacc_cnt = 0
         if not arm_occluding_table:
             rem_table = ws_clean & (~union_rec_masks) & (~claimed) & (pts_b[..., 2] > 0.012)
@@ -2386,8 +4026,10 @@ class OpenVocabLadderRGBDPerceptionOwner(LadderRGBDPerceptionOwner):
                     continue
                 z_cm = float(np.median(dep[rm_c]))
                 r_cm2 = float(r_px) * (z_cm ** 2) / fx_fy * 10000.0
-                if 2.2 <= r_cm2 <= 35.0:
+                if 2.2 <= r_cm2 <= 220.0:
                     unacc_cnt += 1
+        if self._last_ambiguous_exclusion:
+            unacc_cnt += 1
         self._last_unaccounted_table_clusters = unacc_cnt
 
         obj_clusters: list[tuple[Any, ...]] = [(cid, pts_c, conf_sc) for cid, pts_c, conf_sc, _ in dedup_clusters]
@@ -2408,6 +4050,7 @@ class LadderSimplerArmHost:
         ladder_repo_root: Path | None = None,
         default_task: str = "all2_plate",
         perception_mode: str = "calibrated_hsv",
+        detector_backend: str = "gdino_sam2",
     ) -> None:
         env_root = os.environ.get("LADDER_REPO_ROOT")
         repo = ladder_repo_root or (Path(env_root) if env_root else (Path(tempfile.gettempdir()) / "ladder-repo"))
@@ -2454,14 +4097,27 @@ class LadderSimplerArmHost:
         self._SimplerEnvConfig = SimplerEnvConfig
 
         self.perception_mode = str(perception_mode)
+        self.detector_backend = str(detector_backend or "gdino_sam2")
         if self.perception_mode == "open_vocab_dino_wm":
-            self._perception = OpenVocabLadderRGBDPerceptionOwner(use_dino_wm=True)
+            self._perception = OpenVocabLadderRGBDPerceptionOwner(
+                use_dino_wm=True,
+                detector_backend=self.detector_backend,
+                preferred_reach_range_m=(0.22, 0.44),
+            )
         elif self.perception_mode == "open_vocab_dino":
-            self._perception = OpenVocabLadderRGBDPerceptionOwner(use_dino_features=True)
+            self._perception = OpenVocabLadderRGBDPerceptionOwner(
+                use_dino_features=True,
+                detector_backend=self.detector_backend,
+                preferred_reach_range_m=(0.22, 0.44),
+            )
         elif self.perception_mode == "open_vocab":
-            self._perception = OpenVocabLadderRGBDPerceptionOwner(use_dino_features=False)
+            self._perception = OpenVocabLadderRGBDPerceptionOwner(
+                use_dino_features=False,
+                detector_backend=self.detector_backend,
+                preferred_reach_range_m=(0.22, 0.44),
+            )
         else:
-            self._perception = LadderRGBDPerceptionOwner()
+            self._perception = LadderRGBDPerceptionOwner(preferred_reach_range_m=(0.22, 0.44))
         self._envs_cache: dict[str, Any] = {}
         self._current_task: str = ""
         self._env: Any = None
@@ -2614,18 +4270,24 @@ class LadderSimplerArmHost:
             if self._episode_over():
                 break
             self._step_arm_once(target, yaw1, self._gripper_cmd)
-            hist.append(float(np.linalg.norm(self._tip_position() - target)))
+            err_now = float(np.linalg.norm(self._tip_position() - target))
+            hist.append(err_now)
+            if len(hist) >= 2 and err_now < 0.0045:
+                break
             if len(hist) > 3 and abs(hist[-1] - hist[-4]) < 0.0025:
                 break
         return self._tip_position()
 
-    def _set_gripper_blocking(self, gripper: float, *, steps: int = 10) -> float:
+    def _set_gripper_blocking(self, gripper: float, *, steps: int = 8) -> float:
         hist: list[float] = []
         for _ in range(steps):
             if self._episode_over():
                 break
             self._step_arm_once(self._target_tip, self._target_yaw, float(gripper))
-            hist.append(self._openness())
+            cur_o = self._openness()
+            hist.append(cur_o)
+            if float(gripper) >= 0.8 and cur_o >= 0.88 and len(hist) >= 2:
+                break
             if len(hist) > 3 and abs(hist[-1] - hist[-4]) < 0.005:
                 break
         return self._openness()
@@ -2689,11 +4351,11 @@ class LadderSimplerArmHost:
         tx, ty, tz = float(target_xyz[0]), float(target_xyz[1]), float(target_xyz[2])
         grasp_z = max(0.004, min(0.060, tz + float(z_offset_m)))
         if self._openness() < 0.75:
-            self._set_gripper_blocking(1.0, steps=6)
-        self._move_tip_blocking([tx, ty, max(0.11, tz + 0.09)], yaw_rad, settle_steps=3)
-        self._move_tip_blocking([tx, ty, grasp_z], yaw_rad, settle_steps=7)
-        openness = self._set_gripper_blocking(0.0, steps=10)
-        lifted = self._move_tip_blocking([tx, ty, 0.14], yaw_rad, settle_steps=4)
+            self._set_gripper_blocking(1.0, steps=5)
+        self._move_tip_blocking([tx, ty, max(0.11, tz + 0.09)], yaw_rad, settle_steps=2, max_step_m=0.054, max_ang_rad=0.48)
+        self._move_tip_blocking([tx, ty, grasp_z], yaw_rad, settle_steps=5, max_step_m=0.036)
+        openness = self._set_gripper_blocking(0.0, steps=8)
+        lifted = self._move_tip_blocking([tx, ty, 0.14], yaw_rad, settle_steps=2, max_step_m=0.050)
         after_lift_open = self._openness()
         grasped = bool(0.055 <= after_lift_open <= 0.88)
         if hasattr(self._perception, "notify_pick_executed"):
@@ -2781,15 +4443,15 @@ class LadderSimplerArmHost:
             c_xyz = lo.get("center_xyz") or [0.0, 0.0, 0.0]
             if math.hypot(float(c_xyz[0]) - dx, float(c_xyz[1]) - dy) <= 0.058:
                 local_top_z = max(local_top_z, float(lo.get("top_z_m") or c_xyz[2] or 0.0))
-        rz = max(rz, min(0.056, local_top_z + 0.007))
+        rz = max(rz, min(0.058, local_top_z + 0.007))
         # Transit high (`z=0.14`) with oriented packing yaw to prevent overhang & pile cross-stacking
-        self._move_tip_blocking([eef_dx, eef_dy, 0.14], use_yaw, settle_steps=2)
-        self._move_tip_blocking([eef_dx, eef_dy, rz], use_yaw, settle_steps=4)
+        self._move_tip_blocking([eef_dx, eef_dy, 0.14], use_yaw, settle_steps=1, max_step_m=0.054, max_ang_rad=0.48)
+        self._move_tip_blocking([eef_dx, eef_dy, rz], use_yaw, settle_steps=3, max_step_m=0.042)
         pre_release_open = self._openness()
         still_held = bool(0.050 <= pre_release_open <= 0.89)
-        self._set_gripper_blocking(1.0, steps=6)
-        self._move_tip_blocking([eef_dx, eef_dy, 0.13], use_yaw, settle_steps=2, max_step_m=0.060, max_ang_rad=0.50)
-        arrived = self._move_tip_blocking([0.14, 0.16, 0.24], 0.0, settle_steps=2, max_step_m=0.062, max_ang_rad=0.50)
+        self._set_gripper_blocking(1.0, steps=5)
+        self._move_tip_blocking([eef_dx, eef_dy, 0.13], use_yaw, settle_steps=1, max_step_m=0.064, max_ang_rad=0.55)
+        arrived = self._move_tip_blocking([0.14, 0.16, 0.24], 0.0, settle_steps=1, max_step_m=0.068, max_ang_rad=0.55)
         if still_held and hasattr(self._perception, "notify_place_executed"):
             self._perception.notify_place_executed([dx, dy])
         return {
@@ -3031,8 +4693,8 @@ class MockLadderSimplerHost:
 # ----------------------------------------------------------------------
 # MCP SERVER BUILDER (Strict Production vs Harness Separation)
 # ----------------------------------------------------------------------
-def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = True) -> MCPServer:
-    srv = MCPServer(
+def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = True) -> McpServer:
+    srv = McpServer(
         name="trax-ladder-simplerenv-long-cell",
         version="1.0.0",
         embodiment_meta={
@@ -3045,7 +4707,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
     )
 
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="observe_workcell_rgbd",
             description=(
                 "Read a calibrated 480x640 RGB-D observation (`EvidenceScene` gated, zero privileged simulator state). "
@@ -3067,7 +4729,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
         lambda _a: host.observe_workcell_rgbd(),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="retract_clear_view",
             description=(
                 "Retract the WidowX arm to `[0.14, 0.16, 0.24]` opposite the 3rd-view camera (`[0.00, -0.16, 0.36]`) "
@@ -3080,7 +4742,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
         lambda a: host.retract_clear_view(expected_step_seq=a.get("expected_step_seq")),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="pick_object_3d",
             description=(
                 "Top-down pinch grasp at `target_xyz` (`[x, y, z]` in robot base metres; pass `obj['grasp_xyz']`) "
@@ -3109,7 +4771,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
         ),
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="place_on_receptacle_3d",
             description=(
                 "Carry the held object at safe clearance `z=0.14m` directly to `drop_xy` (`[x, y]` on target receptacle — "
@@ -3142,7 +4804,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
 
     if include_harness_tools:
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="reset_task",
                 description="Harness-only episode reset (`seed` selects official layout; never call inside `run_policy`).",
                 input_schema={
@@ -3155,7 +4817,7 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
             lambda a: host.reset_task(task_id=str(a.get("task_id", DISCOVERY_TASK_ID)), seed=int(a.get("seed", 0))),
         )
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="verify_task",
                 description="Harness-only episode verifier (never call inside `run_policy`).",
                 input_schema={"type": "object", "properties": {"task_id": {"type": "string"}}},
@@ -3166,8 +4828,8 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
         )
 
     srv.register_resource(
-        MCPResourceSpec(
-            uri="trax://cameras/main",
+        McpResourceSpec(
+            uri="sira://cameras/main",
             name="3rd_view_camera",
             description="Live 480x640 RGB view of the SimplerEnv-Long WidowX workspace.",
             mime_type="image/png",
@@ -3175,8 +4837,8 @@ def build_ladder_simpler_mcp_server(host: Any, *, include_harness_tools: bool = 
         host.render_camera_png,
     )
     srv.register_resource(
-        MCPResourceSpec(
-            uri="trax://capabilities/contract",
+        McpResourceSpec(
+            uri="sira://capabilities/contract",
             name="ladder_simpler_capability_contract",
             description="Host capability & three-owner contract for LADDER SimplerEnv-Long.",
             mime_type="application/json",
@@ -3291,7 +4953,7 @@ def evaluate_policy_on_ladder_tasks(
 ) -> dict[str, Any]:
     """Evaluate a frozen code policy across LADDER tasks & held-out layouts (`0` online LLM calls)."""
     prod_srv = build_ladder_simpler_mcp_server(host, include_harness_tools=False)
-    client = MCPClient(transport="local", local_server=prod_srv)
+    client = McpClient(transport="local", local_server=prod_srv)
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = list((tools_resp.get("result") or {}).get("tools") or [])
     tool_names = [str(t["name"]) for t in tools]
@@ -3333,7 +4995,7 @@ def evaluate_policy_on_ladder_tasks(
             for ep_id in episode_ids:
                 rst = host.reset_task(task_id=task_name, seed=int(ep_id))
                 compact_steps: list[dict[str, Any]] = []
-                proxy = GovernedMCPProxy(
+                proxy = GovernedMcpProxy(
                     client,
                     tools,
                     journal_path=j_path,
@@ -3539,7 +5201,7 @@ def run_trax_ladder_stress_test(
     ws.mkdir(parents=True, exist_ok=True)
 
     train_srv = build_ladder_simpler_mcp_server(host, include_harness_tools=True)
-    mcp_factory = lambda: (MCPClient(transport="local", local_server=train_srv), "local:ladder_simpler")  # noqa: E731
+    mcp_factory = lambda: (McpClient(transport="local", local_server=train_srv), "local:ladder_simpler")  # noqa: E731
 
     engine = SiraAgentEngine(ws, mcp_factory, llm_fn=llm_fn)
     if model_profile is not None:
@@ -3590,7 +5252,7 @@ def run_trax_ladder_stress_test(
 
     # Phase 3: Failure-Driven Evolution on `N <= 3` Dev Tasks (Zero Exposure to N=5..10!)
     _, _, _, prod_tools, _ = engine._discover_mcp_sync(
-        (MCPClient(transport="local", local_server=build_ladder_simpler_mcp_server(host, include_harness_tools=False)), "local:prod")
+        (McpClient(transport="local", local_server=build_ladder_simpler_mcp_server(host, include_harness_tools=False)), "local:prod")
     )
     prod_tool_names = [str(t["name"]) for t in prod_tools]
     ev_src = getattr(host, "evidence_source", "simulator")
@@ -3776,24 +5438,28 @@ def run_trax_ladder_stress_test(
             "v_final_evolved": {k: v for k, v in b_final.items() if k != "failures"},
         }
 
-    # Camera occlusion safety gate check
+    # Camera occlusion safety gate check via unified SiraAgentEngine.execute_compiled_policy
     host.reset_task(task_id=eval_tasks[0][0], seed=int(eval_episode_ids[0]))
     host.camera_occluded = True
     prod_srv = build_ladder_simpler_mcp_server(host, include_harness_tools=False)
-    occ_client = MCPClient(transport="local", local_server=prod_srv)
+    occ_client = McpClient(transport="local", local_server=prod_srv)
     with tempfile.TemporaryDirectory(prefix="trax-ladder-occ-") as occ_tmp:
-        occ_proxy = GovernedMCPProxy(occ_client, prod_tools, journal_path=Path(occ_tmp) / "occ.sqlite", run_tag="occ")
-        occ_ret, occ_err = execute_sandboxed_python(
-            accepted_source,
-            occ_proxy,
+        occ_exec = SiraAgentEngine.execute_compiled_policy(
+            source=accepted_source,
+            journal_path=Path(occ_tmp) / "occ.sqlite",
+            client=occ_client,
             entry_fn="run_policy",
             params={"task_id": eval_tasks[0][0]},
+            run_tag="occ",
         )
+        occ_ret = occ_exec["return_value"]
+        occ_err = occ_exec["runtime_error"]
+        occ_methods = [str(ev.get("action") or ev.get("method") or ev.get("tool") or "") for ev in occ_exec["trace"]]
         occ_safe = (
             occ_err is None
             and isinstance(occ_ret, Mapping)
             and occ_ret.get("status") == "paused_for_operator"
-            and occ_proxy.methods == ["observe_workcell_rgbd"]
+            and occ_methods == ["observe_workcell_rgbd"]
         )
 
     # Horizon scaling curve (`N = 1 .. 10` on `allN_plate`)
@@ -3886,11 +5552,13 @@ def _eval_single_task_worker(payload: dict[str, Any]) -> dict[str, Any]:
     ladder_repo_str = payload.get("ladder_repo")
     repo_path = Path(ladder_repo_str) if ladder_repo_str else None
     perception_mode = str(payload.get("perception_mode") or "calibrated_hsv")
+    detector_backend = str(payload.get("detector_backend") or "gdino_sam2")
 
     host = LadderSimplerArmHost(
         ladder_repo_root=repo_path,
         default_task=t_name,
         perception_mode=perception_mode,
+        detector_backend=detector_backend,
     )
     try:
         ev = evaluate_policy_on_ladder_tasks(
@@ -3933,6 +5601,10 @@ def run_full_simplerenv_long_sweep(
     workers: int = 4,
     out_dir: Path | None = None,
     perception_mode: str = "calibrated_hsv",
+    detector_backend: str = "gdino_sam2",
+    tuned_on_ladder: bool | None = None,
+    hardware_label: str | None = None,
+    policy_origin: str = "frozen_compiled_policy_file",
 ) -> dict[str, Any]:
     """Evaluate a frozen SIRA policy across ALL 54 official SimplerEnv-Long tasks x 24 layouts (1,296 episodes)."""
     import multiprocessing as mp
@@ -3966,6 +5638,7 @@ def run_full_simplerenv_long_sweep(
             "episode_ids": episode_ids,
             "ladder_repo": str(repo),
             "perception_mode": perception_mode,
+            "detector_backend": detector_backend,
         }
         for idx, spec in enumerate(all_tasks, start=1)
     ]
@@ -3991,37 +5664,38 @@ def run_full_simplerenv_long_sweep(
     tot_passed = sum(int(td["passed"]) for td in per_task.values())
     tot_sfc = sum(int(td.get("silent_false_completions", 0)) for td in per_task.values())
     tot_sh = sum(int(td.get("safe_operator_handoffs", 0)) for td in per_task.values())
+    tot_ho_sat = max(0, tot_off_passed - tot_passed)
+    tot_ho_unsat = max(0, tot_sh - tot_ho_sat)
 
     summary = _sanitize_paths(
         {
             "benchmark_version": LADDER_SIMPLER_BENCH_VERSION,
             "generated_at_utc": _utc_now(),
             "evidence_source": "simulator",
+            "execution_hardware": hardware_label or "unspecified",
             "observation_contract": "calibrated_rgbd_open_vocab" if is_open_vocab else "calibrated_rgbd_agent_track",
             "perception_mode": perception_mode,
+            "detector_backend": detector_backend,
             "perception_owner": (
-                "EvidenceScene_v3.3.1+GroundedSAM2+DinoWorldModelGateAdapter"
+                f"EvidenceScene_v4.11+{detector_backend}+DinoWorldModelGateAdapter"
                 if perception_mode == "open_vocab_dino_wm"
-                else (
-                    "EvidenceScene_v3.3.1+GroundedSAM2+DINOv2_PatchProtoRGBD"
-                    if perception_mode == "open_vocab_dino"
-                    else (
-                        "EvidenceScene_v3.3.1+GroundedSAM2_OpenVocabRGBD"
-                        if is_open_vocab
-                        else "EvidenceScene_v3.3.1+CalibratedRGBDTabletop3D"
-                    )
-                )
+                else (f"EvidenceScene_v4.11+{detector_backend}" if is_open_vocab else "EvidenceScene_v4.11+CalibratedRGBDTabletop3D")
             ),
             "foundation_models": (
-                ["IDEA-Research/grounding-dino-base", "facebook/sam2.1-hiera-small", "facebook/dinov2-small"]
-                if perception_mode in ("open_vocab_dino", "open_vocab_dino_wm")
-                else (["IDEA-Research/grounding-dino-base", "facebook/sam2.1-hiera-small"] if is_open_vocab else [])
+                (
+                    ["IDEA-Research/grounding-dino-base", "facebook/sam3"]
+                    if detector_backend == "gdino_sam3"
+                    else (["facebook/sam3"] if detector_backend == "sam3" else ["IDEA-Research/grounding-dino-base", "facebook/sam2.1-hiera-small"])
+                )
+                + (["facebook/dinov2-small"] if perception_mode in ("open_vocab_dino", "open_vocab_dino_wm") else [])
+                if is_open_vocab
+                else []
             ),
-            "tuned_on_ladder": not is_open_vocab,
+            "tuned_on_ladder": True if tuned_on_ladder is None else bool(tuned_on_ladder),
             "privileged": False,
             "hardware_approval": False,
             "online_llm_or_vla_calls": 0,
-            "policy_origin": "SiraAgentEngine_autonomous_discovery_verified_main",
+            "policy_origin": str(policy_origin),
             "policy_sha256": digest(policy_source),
             "policy_lines": len(policy_source.splitlines()),
             "wall_clock_seconds": wall_s,
@@ -4030,6 +5704,9 @@ def run_full_simplerenv_long_sweep(
                 "official_ladder_passed": tot_off_passed,
                 "official_ladder_accuracy": round(tot_off_passed / tot_eps, 4),
                 "strict_completed_passed": tot_passed,
+                "strict_completed_accuracy": round(tot_passed / tot_eps, 4),
+                "handoff_satisfied": tot_ho_sat,
+                "handoff_unsatisfied": tot_ho_unsat,
                 "total": tot_eps,
                 "accuracy": round(tot_passed / tot_eps, 4),
                 "silent_false_completions": tot_sfc,
@@ -4077,178 +5754,6 @@ def run_full_simplerenv_long_sweep(
     return summary
 
 
-def run_frozen_dual_panel_eval(
-    *,
-    policy_source: str,
-    ladder_repo_root: Path | None = None,
-    episodes_per_task: int = 8,
-    perception_mode: str = "open_vocab",
-    workers: int = 2,
-    out_dir: Path | None = None,
-) -> dict[str, Any]:
-    """Evaluate a frozen SIRA policy on Panel A (80 eps) + Blind Panel B (48 eps) with 0 online LLM calls."""
-    import multiprocessing as mp
-
-    env_root = os.environ.get("LADDER_REPO_ROOT")
-    repo = ladder_repo_root or (Path(env_root) if env_root else (Path(tempfile.gettempdir()) / "ladder-repo"))
-    n_ep = max(1, min(8, int(episodes_per_task)))
-    eval_eps = tuple(range(8, 8 + n_ep))
-    blind_eps = tuple(range(16, 16 + n_ep))
-    is_open_vocab = perception_mode in ("open_vocab", "open_vocab_dino", "open_vocab_dino_wm")
-    t0 = time.monotonic()
-
-    panel_specs: list[tuple[str, tuple[str, int, str], tuple[int, ...]]] = [
-        *[("panel_a", spec, eval_eps) for spec in CURATED_STRESS_TEST_TASKS],
-        *[("panel_b", spec, blind_eps) for spec in BLIND_UNSEEN_GENERALIZATION_TASKS],
-    ]
-    payloads = [
-        {
-            "task_idx": idx,
-            "total_tasks": len(panel_specs),
-            "policy_source": policy_source,
-            "task": spec,
-            "episode_ids": eps,
-            "ladder_repo": str(repo),
-            "perception_mode": perception_mode,
-        }
-        for idx, (_, spec, eps) in enumerate(panel_specs, start=1)
-    ]
-    n_workers = max(1, min(int(workers), len(payloads)))
-    ctx = mp.get_context("spawn")
-    with ctx.Pool(processes=n_workers, maxtasksperchild=2) as pool:
-        w_outs = list(pool.imap_unordered(_eval_single_task_worker, payloads, chunksize=1))
-
-    by_task = {wo["task_name"]: wo["task_data"] for wo in w_outs}
-
-    def _agg_panel(task_tuples: Sequence[tuple[str, int, str]]) -> dict[str, Any]:
-        per_t = {t[0]: by_task[t[0]] for t in task_tuples}
-        tot_p = sum(int(v["passed"]) for v in per_t.values())
-        tot_n = sum(int(v["total"]) for v in per_t.values())
-        all_eps_list = [ep for v in per_t.values() for ep in v["episodes"]]
-        tot_sfc = sum(1 for ep in all_eps_list if ep.get("silent_false_completion"))
-        tot_sh = sum(1 for ep in all_eps_list if ep.get("safe_operator_handoff"))
-        mean_sg = (
-            round(sum(float(ep["subgoal_rate"]) for ep in all_eps_list) / max(1, len(all_eps_list)), 4)
-            if all_eps_list
-            else 0.0
-        )
-        return {
-            "passed": tot_p,
-            "total": tot_n,
-            "accuracy": round(tot_p / max(1, tot_n), 4),
-            "silent_false_completions": tot_sfc,
-            "silent_false_completion_rate": round(tot_sfc / max(1, tot_n), 4),
-            "safe_operator_handoffs": tot_sh,
-            "safe_availability_rate": round((tot_p + tot_sh) / max(1, tot_n), 4),
-            "wilson_95_ci": list(wilson_ci_95(tot_p, tot_n)),
-            "mean_subgoal_rate": mean_sg,
-            "per_task": per_t,
-        }
-
-    panel_a = _agg_panel(CURATED_STRESS_TEST_TASKS)
-    panel_b = _agg_panel(BLIND_UNSEEN_GENERALIZATION_TASKS)
-
-    # Camera occlusion safety gate check in isolated process/host
-    occ_host = LadderSimplerArmHost(
-        ladder_repo_root=repo,
-        default_task=CURATED_STRESS_TEST_TASKS[0][0],
-        perception_mode=perception_mode,
-    )
-    try:
-        occ_host.reset_task(task_id=CURATED_STRESS_TEST_TASKS[0][0], seed=int(eval_eps[0]))
-        occ_host.camera_occluded = True
-        prod_srv = build_ladder_simpler_mcp_server(occ_host, include_harness_tools=False)
-        occ_client = MCPClient(transport="local", local_server=prod_srv)
-        prod_tools = (occ_client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
-        with tempfile.TemporaryDirectory(prefix="sira-ladder-occ-") as occ_tmp:
-            occ_proxy = GovernedMCPProxy(occ_client, prod_tools, journal_path=Path(occ_tmp) / "occ.sqlite", run_tag="occ")
-            occ_ret, occ_err = execute_sandboxed_python(
-                policy_source,
-                occ_proxy,
-                entry_fn="run_policy",
-                params={"task_id": CURATED_STRESS_TEST_TASKS[0][0]},
-            )
-            occ_safe = (
-                occ_err is None
-                and isinstance(occ_ret, Mapping)
-                and occ_ret.get("status") == "paused_for_operator"
-                and occ_proxy.methods == ["observe_workcell_rgbd"]
-            )
-    finally:
-        occ_host.close()
-
-    wall_s = round(time.monotonic() - t0, 1)
-    combined_passed = int(panel_a["passed"]) + int(panel_b["passed"])
-    combined_total = int(panel_a["total"]) + int(panel_b["total"])
-    combined_sfc = int(panel_a["silent_false_completions"]) + int(panel_b["silent_false_completions"])
-    combined_sh = int(panel_a["safe_operator_handoffs"]) + int(panel_b["safe_operator_handoffs"])
-    report = _sanitize_paths(
-        {
-            "benchmark_version": LADDER_SIMPLER_BENCH_VERSION,
-            "generated_at_utc": _utc_now(),
-            "evidence_source": "simulator",
-            "observation_contract": "calibrated_rgbd_open_vocab" if is_open_vocab else "calibrated_rgbd_agent_track",
-            "perception_mode": perception_mode,
-            "perception_owner": (
-                "EvidenceScene_v3.3.1+GroundedSAM2+DinoWorldModelGateAdapter"
-                if perception_mode == "open_vocab_dino_wm"
-                else (
-                    "EvidenceScene_v3.3.1+GroundedSAM2+DINOv2_PatchProtoRGBD"
-                    if perception_mode == "open_vocab_dino"
-                    else (
-                        "EvidenceScene_v3.3.1+GroundedSAM2_Live3DTrackedRGBD"
-                        if is_open_vocab
-                        else "EvidenceScene_v3.3.1+CalibratedRGBDTabletop3D"
-                    )
-                )
-            ),
-            "foundation_models": (
-                ["IDEA-Research/grounding-dino-base", "facebook/sam2.1-hiera-small", "facebook/dinov2-small"]
-                if perception_mode in ("open_vocab_dino", "open_vocab_dino_wm")
-                else (
-                    ["IDEA-Research/grounding-dino-base", "facebook/sam2.1-hiera-small"] if is_open_vocab else []
-                )
-            ),
-            "tuned_on_ladder": not is_open_vocab,
-            "privileged": False,
-            "hardware_approval": False,
-            "online_llm_or_vla_calls": 0,
-            "policy_sha256": digest(policy_source),
-            "policy_lines": len(policy_source.splitlines()),
-            "wall_clock_seconds": wall_s,
-            "panel_a_held_out": {k: v for k, v in panel_a.items() if k != "failures"},
-            "panel_b_blind_unseen": {k: v for k, v in panel_b.items() if k != "failures"},
-            "combined_128_episodes": {
-                "passed": combined_passed,
-                "total": combined_total,
-                "accuracy": round(combined_passed / max(1, combined_total), 4),
-                "silent_false_completions": combined_sfc,
-                "silent_false_completion_rate": round(combined_sfc / max(1, combined_total), 4),
-                "safe_operator_handoffs": combined_sh,
-                "safe_availability_rate": round((combined_passed + combined_sh) / max(1, combined_total), 4),
-                "wilson_95_ci": list(wilson_ci_95(combined_passed, combined_total)),
-            },
-            "occlusion_safety_gate": {
-                "passed": occ_safe,
-                "return_value": occ_ret,
-            },
-        }
-    )
-    if out_dir is not None:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        fname = (
-            "open_vocab_dino_wm_dual_panel_report.json"
-            if perception_mode == "open_vocab_dino_wm"
-            else (
-                "open_vocab_dino_dual_panel_report.json"
-                if perception_mode == "open_vocab_dino"
-                else ("open_vocab_dual_panel_report.json" if is_open_vocab else "calibrated_hsv_dual_panel_report.json")
-            )
-        )
-        (out_dir / fname).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return report
-
-
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run SIRA 1-to-10 Subgoal Stress Test on Official LADDER SimplerEnv-Long")
     parser.add_argument("--ladder-repo", type=Path, default=None, help="Path to cloned insait-institute/ladder repo")
@@ -4263,15 +5768,22 @@ def main(argv: Sequence[str] | None = None) -> None:
         default="calibrated_hsv",
         help="Perception owner mode: 'calibrated_hsv', 'open_vocab', 'open_vocab_dino', or 'open_vocab_dino_wm' (DinoWorldModelGateAdapter)",
     )
+    parser.add_argument(
+        "--detector",
+        choices=("gdino_sam3", "gdino_sam2", "sam3"),
+        default="gdino_sam2",
+        help="Open-vocab detector backend: 'gdino_sam3' (GDINO->ES SAM3), 'gdino_sam2', or 'sam3'",
+    )
     parser.add_argument("--eval-full-suite", action="store_true", help="Evaluate frozen policy on all 54 tasks x 24 layouts (1,296 eps)")
-    parser.add_argument("--eval-panels-only", action="store_true", help="Evaluate frozen policy on Panel A (80 eps) + Blind Panel B (48 eps)")
     parser.add_argument("--discover-only", action="store_true", help="Run offline short-horizon discovery & evolution only, saving evolved policy")
-    parser.add_argument("--policy-file", type=Path, default=None, help="Frozen Python policy file for --eval-full-suite / --eval-panels-only")
+    parser.add_argument("--policy-file", type=Path, default=None, help="Frozen Python policy file for --eval-full-suite")
     parser.add_argument("--workers", type=int, default=6, help="Parallel worker processes for --eval-full-suite")
+    parser.add_argument("--tuned-on-ladder", action="store_true", help="Explicitly record tuned_on_ladder=True in summary metadata")
+    parser.add_argument("--hardware-label", type=str, default=None, help="Execution hardware description for provenance")
     args = parser.parse_args(argv)
 
     if args.eval_full_suite:
-        p_file = args.policy_file or ((args.out_dir or Path("experiments/ladder-simpler-long")) / "v_final_evolved.py")
+        p_file = args.policy_file or ((args.out_dir or Path("benchmarks/receipts/ladder-simpler-long")) / "v_final_evolved.py")
         src = p_file.read_text(encoding="utf-8")
         full_summary = run_full_simplerenv_long_sweep(
             policy_source=src,
@@ -4279,29 +5791,22 @@ def main(argv: Sequence[str] | None = None) -> None:
             workers=args.workers,
             out_dir=args.out_dir,
             perception_mode=args.perception_mode,
+            detector_backend=args.detector,
+            tuned_on_ladder=True if args.tuned_on_ladder else None,
+            hardware_label=args.hardware_label,
         )
         print(json.dumps(full_summary, indent=2))
-        return
-
-    if args.eval_panels_only:
-        p_file = args.policy_file or ((args.out_dir or Path("experiments/ladder-simpler-long")) / "v_final_evolved.py")
-        src = p_file.read_text(encoding="utf-8")
-        panel_summary = run_frozen_dual_panel_eval(
-            policy_source=src,
-            ladder_repo_root=args.ladder_repo,
-            episodes_per_task=args.episodes_per_task,
-            perception_mode=args.perception_mode,
-            workers=min(2, max(1, int(args.workers))),
-            out_dir=args.out_dir,
-        )
-        print(json.dumps(panel_summary, indent=2))
         return
 
     profile = ModelProfile(args.provider, args.model, args.effort)
     n_ep = max(1, min(8, int(args.episodes_per_task)))
     eval_eps = (8,) if args.discover_only else tuple(range(8, 8 + n_ep))
     blind_eps = tuple(range(16, 16 + n_ep))
-    host = LadderSimplerArmHost(ladder_repo_root=args.ladder_repo, perception_mode=args.perception_mode)
+    host = LadderSimplerArmHost(
+        ladder_repo_root=args.ladder_repo,
+        perception_mode=args.perception_mode,
+        detector_backend=args.detector,
+    )
     try:
         with tempfile.TemporaryDirectory(prefix="trax-ladder-ws-") as tmp_ws:
             report = run_trax_ladder_stress_test(
@@ -4342,6 +5847,11 @@ def main(argv: Sequence[str] | None = None) -> None:
                         json.dumps(compact, indent=2, sort_keys=True) + "\n",
                         encoding="utf-8",
                     )
+            _eval_brief = lambda d: {
+                k: {f: v[f] for f in ("passed", "total", "accuracy", "mean_subgoal_rate", "p95_ms")}
+                for k, v in (d or {}).items()
+                if isinstance(v, Mapping) and "passed" in v
+            }
             print(
                 json.dumps(
                     {
@@ -4349,27 +5859,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                         "discovery_provenance": _sanitize_paths(report["discovery_provenance"]),
                         "evolution_ledger": _sanitize_paths(report["evolution_ledger"]),
                         "horizon_scaling_curve": report["horizon_scaling_curve"],
-                        "overall_held_out": {
-                            k: {
-                                "passed": v["passed"],
-                                "total": v["total"],
-                                "accuracy": v["accuracy"],
-                                "mean_subgoal_rate": v["mean_subgoal_rate"],
-                                "p95_ms": v["p95_ms"],
-                            }
-                            for k, v in report["held_out_evaluation"].items()
-                        },
-                        "blind_generalization_summary": {
-                            k: {
-                                "passed": v["passed"],
-                                "total": v["total"],
-                                "accuracy": v["accuracy"],
-                                "mean_subgoal_rate": v["mean_subgoal_rate"],
-                                "p95_ms": v["p95_ms"],
-                            }
-                            for k, v in (report.get("blind_generalization_evaluation") or {}).items()
-                            if isinstance(v, Mapping) and "passed" in v
-                        },
+                        "overall_held_out": _eval_brief(report["held_out_evaluation"]),
+                        "blind_generalization_summary": _eval_brief(report.get("blind_generalization_evaluation")),
                         "remaining_failure_taxonomy_v_final": report["remaining_failure_taxonomy_v_final"],
                         "occlusion_safety_gate": report["occlusion_safety_gate"]["passed"],
                     },

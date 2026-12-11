@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import ast
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
@@ -17,19 +16,8 @@ from typing import Any, Callable, Mapping, Sequence
 
 from .backends import invoke_backend
 from .config import SceneConfig, VALID_EVIDENCE_SOURCES
-from .contracts import canonical, digest
+from .contracts import record_fields, canonical, digest, utc_now as _utc_now, write_json_atomic as _write_json_atomic
 from .teaching import ClarificationRequest, TaskSpecification
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 def _strip_code_fence(raw: str) -> str:
@@ -78,23 +66,10 @@ class CandidateRecord:
     approved: bool = False
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "candidate_id": self.candidate_id,
-            "iteration": self.iteration,
-            "source_sha256": self.source_sha256,
-            "source_path": self.source_path,
-            "prompt_sha256": self.prompt_sha256,
-            "material_ids": list(self.material_ids),
-            "skill_ids_used": list(self.skill_ids_used),
-            "provider": self.provider,
-            "model": self.model,
-            "reasoning_effort": self.reasoning_effort,
-            "evidence_source": self.evidence_source,
-            "syntax_valid": self.syntax_valid,
-            "validation_error": self.validation_error,
-            "created_at_utc": self.created_at_utc,
-            "approved": self.approved,
-        }
+        return record_fields(self, __class__,
+            material_ids=list(self.material_ids),
+            skill_ids_used=list(self.skill_ids_used),
+        )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> CandidateRecord:
@@ -141,24 +116,11 @@ class TrialRecord:
             raise ValueError(f"TrialRecord.evidence_source must be one of {sorted(VALID_EVIDENCE_SOURCES)}")
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "trial_id": self.trial_id,
-            "candidate_id": self.candidate_id,
-            "condition": self.condition,
-            "evidence_source": self.evidence_source,
-            "status": self.status,
-            "passed": self.passed,
-            "wall_s": round(self.wall_s, 3),
-            "non_idempotent_counts": dict(self.non_idempotent_counts),
-            "duplicate_non_idempotent": self.duplicate_non_idempotent,
-            "unknown_events_observed": self.unknown_events_observed,
-            "queried_after_unknown": self.queried_after_unknown,
-            "human_interventions": self.human_interventions,
-            "delivery_error_mm": self.delivery_error_mm,
-            "failure_detail": self.failure_detail,
-            "needs_clarification": self.needs_clarification.to_dict() if self.needs_clarification else None,
-            "recorded_at_utc": self.recorded_at_utc,
-        }
+        return record_fields(self, __class__,
+            wall_s=round(self.wall_s, 3),
+            non_idempotent_counts=dict(self.non_idempotent_counts),
+            needs_clarification=self.needs_clarification.to_dict() if self.needs_clarification else None,
+        )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> TrialRecord:

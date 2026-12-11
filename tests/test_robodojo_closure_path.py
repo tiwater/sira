@@ -7,7 +7,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax import closure_path
+from benchmarks.robodojo import closure_path
 
 
 def pose(q):
@@ -47,7 +47,7 @@ def test_discontinuous_bridge_cannot_start_grasp(monkeypatch):
 
 
 def test_grasp_screen_accounts_for_carry_commands_and_refusals():
-    from benchmarks.robodojo_trax.closure_path import select_grasp_for_carry
+    from benchmarks.robodojo.closure_path import select_grasp_for_carry
 
     def approach(n):
         return np.full((n, 7), n), n - 1

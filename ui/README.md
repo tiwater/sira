@@ -1,47 +1,40 @@
-# SIRA UI
+# SIRA UI v2
 
-The optional console contains a React Router v8 application, shadcn/ui components, Tailwind CSS v4, and a Python HTTP adapter. The workspace, research tools, and operator controls live in React. The observation panel embeds the EvidenceScene viewer.
+The optional web console provides a React Router v8 application, shadcn/ui components, Tailwind CSS v4, a unified Three.js WebGL2 spatial stage, and a pure-stdlib Python HTTP/SSE adapter (`sira_console`).
 
-## Ownership
+## Three-Plane Ownership
 
-The selected host supplies observations and advertises its capabilities. EvidenceScene owns reconstruction. The SIRA engine owns run state, policy execution, verification, and the knowledge repository. The browser reads these through the console API and sends actions only in response to operator input. Skill selection uses the policy path. Replay displays the verifier record for that path.
+1. **Plane 1 — Perception Owner (`EvidenceScene 4.x`)**: Owns calibrated RGB-D reconstruction, volumetric 3D entity graphs (`ObjectState3D` + relation edges), tri-state swept collision clearance (`clear / unknown / blocked`), sub-centimeter precision mating, and 4D tracking + Schur-gated visual odometry. Rendered natively in `SpatialStage` alongside the Multi-Camera Matrix.
+2. **Plane 2 — SIRA Policy & Governance (`SiraAgentEngine` / `OnlineEpisodeController` / `EpisodeBlackboard`)**: Owns governed multi-turn online episodes (`SubgoalLedger`, `VisitedStationMap`, `FailedHotspotRegistry`), offline skill distillation, SQLite WAL intent journaling, HITL takeover/reconciliation, and the Git-backed knowledge repository.
+3. **Plane 3 — Robot Host (`SceneHostDriver` / MCP)**: Supplies live camera observations, authoritative 4x4 link kinematics, and physical command receipts.
 
-Saved scenarios belong to the console workspace. Settings manages their names, instructions, exploration rounds, and engine verification tasks. Train owns the run selection and submits the selected definition when an operator starts a run. Running tasks use the engine’s captured configuration.
+## Navigation Views (6 High-Density Workspaces)
 
-Benchmarks → Review rounds reads the archived planar MuJoCo pilot. The benchmark runner owns the frozen drafts, development checks and votes in `frozen.json`. Its evaluator supplies the selected policies’ held-out scores in `summary.json`. The console loads this snapshot when the tab opens.
+- **Operations (`/ops`)**: Unified control deck for **Online Episode** (live `OnlineEpisodeController` + `EpisodeBlackboard` + turn scrubber), **Live HITL** (operator takeover, clarification, and unknown-receipt reconciliation), and **Skill Distillation** (iterative explore, synthesize, multi-seed verification, and speed refinement).
+- **Skills & Knowledge (`/skills`)**: Verified/candidate skill catalog, zero-LLM deterministic replay with contract/kinematics preflight gating, Git commit diff/rollback, and addressable Facts & Constraints documents.
+- **Audit & Governance (`/audit`)**: Unified timeline correlating SQLite WAL intent journals, spatial cursors, LLM draft traces (`Draft — Not Hardware Approval`), perception blocks, and host capability/physics disclosures.
+- **Benchmarks & Replay (`/benchmarks`)**: Multi-suite 3-Plane leaderboard tracker (`benchmarks/receipts/leaderboard-progress.json`), archived suite comparisons, and zero-simulator turn-by-turn episode receipt replay.
+- **MCP Inspector (`/mcp`)**: Zero-code host discovery, tool safety classification (`siraReconciliationRequired`), and live JSON-RPC wire inspection.
+- **Settings (`/settings`)**: Model availability, task-neutral scenario library, author-reviewer round cap (`$XDG_CONFIG_HOME/sira/policy-review.json`),appearance, and architecture reference.
 
-Settings → Policy review stores the maximum author–reviewer rounds for the host’s SIRA user in `$XDG_CONFIG_HOME/trax/policy-review.json` (normally `~/.config/trax/policy-review.json`). New policy-review runs capture the setting once. The default is five, and an explicit benchmark CLI limit overrides it for that experiment. Train’s scenario exploration rounds and skill replay have separate purposes.
-
-## Page layout
-
-Start pages on the workspace background with controls or content. Use spacing for groups and a single divider where sections need a boundary. Omit visible page titles and decorative outer cards. Use the shared color and spacing tokens for controls, selection, focus, and feedback.
-
-## Develop
-
-From the repository root, with Node 22.22 or later and Python 3.10 or later:
+## Develop & Package
 
 ```sh
 npm ci --prefix ui
 npm run build --prefix ui
 python -m pip install -e . -e ./ui
-sira-ui --driver fixture --config examples/single_cup_coffee_config.json --workspace /tmp/trax-fixture
+sira-ui --driver fixture --config examples/single_cup_coffee_config.json --workspace /tmp/sira-fixture
 ```
 
-Open the address printed by the launcher. For hot reload, also run `npm run dev --prefix ui` and open the Vite server at `/sira/`. Vite proxies API requests and existing inspector assets to the local console on port 8860.
+Set `SIRA_UI_DISABLE_CUSTOM_HOSTS=1` before launch to restrict the console to configured and preset hosts.
 
-## Package
+### RealMan RM75 simulator
 
-Build the UI before creating the console wheel. Distribute the console wheel alongside its matching core version. A wheel installation requires only Python.
+For named-object perception, install `evidencescene[sam3]` and the SIRA `mujoco` extra in the Python environment that runs `sira-ui`. The simulator uses locally cached SAM3 weights. Launch from the repository root:
 
 ```sh
-npm ci --prefix ui
-npm run build --prefix ui
-python -m build --wheel .
-python -m build --wheel ui
+sira-ui --driver mujoco_realman_cafe --config examples/single_cup_coffee_config.json \
+  --workspace workspaces/realman-ui --allow-sim-reset
 ```
 
-Install just the core wheel in applications that embed SIRA. Install both wheels to provide the `sira-ui` command. The console serves the client and API on one origin under `/sira/`. Embedded applications do not start a web listener.
-
-For a dedicated MCP endpoint, start the console with `--mcp-url` or `--mcp-stdio`. In the MCP inspector, choose **Configured connection** to use the launcher configuration or **Active host** to discover the selected host. The launcher owns external transport configuration.
-
-Set `TRAX_UI_DISABLE_CUSTOM_HOSTS=1` before launch to limit the console to its configured and preset hosts. This also disables the custom connection form.
+To check perception before running a policy, use the MCP Inspector to reset `pour_coffee_midair` on a development seed and call `es_get_scene_summary` with `refresh: true` and the desired `concepts`. Check `concept_segmenter_available`, `warnings` and `entity_states_3d` together. Geometry-only observations can also return `status: ok`. Add `--allow-actuation` when launching a console for simulated execution.

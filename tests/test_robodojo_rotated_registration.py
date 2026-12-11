@@ -5,7 +5,7 @@ pytest.importorskip("numpy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax import partial_registration as registration
+from benchmarks.robodojo import partial_registration as registration
 
 
 def test_one_matching_orientation_cannot_trigger_a_transfer(monkeypatch):

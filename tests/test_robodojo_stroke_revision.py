@@ -6,7 +6,7 @@ pytest.importorskip("scipy")
 import numpy as np
 import pytest
 
-from benchmarks.robodojo_trax.stroke_revision import shift_weights, transverse_shift
+from benchmarks.robodojo.stroke_revision import shift_weights, transverse_shift
 
 
 def test_observed_shift_is_transverse_and_restores_demonstrated_endpoint():
@@ -24,7 +24,7 @@ def test_observed_shift_is_transverse_and_restores_demonstrated_endpoint():
 
 
 def test_return_preserves_grip_and_respects_release_budget():
-    from benchmarks.robodojo_trax.compose_strokes import assemble
+    from benchmarks.robodojo.compose_strokes import assemble
 
     a = np.zeros((12, 14))
     b = a.copy()
@@ -40,7 +40,7 @@ def test_return_preserves_grip_and_respects_release_budget():
 
 
 def test_trim_closed_dwells_preserves_grip_transitions_and_motion():
-    from benchmarks.robodojo_trax.compose_strokes import trim_closed_dwells
+    from benchmarks.robodojo.compose_strokes import trim_closed_dwells
 
     commands = np.zeros((18, 14))
     commands[4:9, 7] = 1.

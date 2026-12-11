@@ -1,9 +1,9 @@
 import { useSearchParams } from "react-router"
 import { IconCheck, IconClock, IconGitBranch, IconMessageQuestion } from "@tabler/icons-react"
-import frozen from "../../../experiments/rax-comparison/reviewer-transfer-v2/frozen.json"
-import summary from "../../../experiments/rax-comparison/reviewer-transfer-v2/summary.json"
-import extensions from "../../../experiments/rax-comparison/reviewer-round-limit-5/extensions.json"
-import limitResults from "../../../experiments/rax-comparison/reviewer-round-limit-5/summary.json"
+import frozen from "../../../tests/fixtures/rax-comparison/reviewer-transfer-v2/frozen.json"
+import summary from "../../../tests/fixtures/rax-comparison/reviewer-transfer-v2/summary.json"
+import extensions from "../../../tests/fixtures/rax-comparison/reviewer-round-limit-5/extensions.json"
+import limitResults from "../../../tests/fixtures/rax-comparison/reviewer-round-limit-5/summary.json"
 import { ItemSwitcher } from "./item-switcher"
 import { Button } from "./ui/button"
 

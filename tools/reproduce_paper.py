@@ -31,15 +31,15 @@ if str(ROOT / "src") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-EXP_V2 = ROOT / "experiments" / "goal-v2-20261122"
-EXP_V3 = ROOT / "experiments" / "goal-v3-simex-parity"
-EXP_M1 = ROOT / "experiments" / "trax-2.0-m1"
-EXP_ID = ROOT / "experiments" / "identity-recovery"
-EXP_LADDER = ROOT / "experiments" / "ladder-simpler-long"
-EXP_TOWEL = ROOT / "experiments" / "deformable-towel-closed-loop"
-EXP_ABL = ROOT / "experiments" / "iros-ablation-attribution"
-EXP_HITL = ROOT / "experiments" / "hitl-wrong-object-pick"
-EXP_RST = ROOT / "experiments" / "workflow-skill-pair"
+EXP_V2 = ROOT / "benchmarks" / "receipts" / "goal-v2-20261122"
+EXP_V3 = ROOT / "benchmarks" / "receipts" / "goal-v3-simex-parity"
+EXP_M1 = ROOT / "benchmarks" / "receipts" / "trax-2.0-m1"
+EXP_ID = ROOT / "benchmarks" / "receipts" / "identity-recovery"
+EXP_LADDER = ROOT / "benchmarks" / "receipts" / "ladder-simpler-long"
+EXP_TOWEL = ROOT / "benchmarks" / "receipts" / "deformable-towel-closed-loop"
+EXP_ABL = ROOT / "benchmarks" / "receipts" / "iros-ablation-attribution"
+EXP_HITL = ROOT / "benchmarks" / "receipts" / "hitl-wrong-object-pick"
+EXP_RST = ROOT / "benchmarks" / "receipts" / "workflow-skill-pair"
 
 
 def _sha256_short(path: Path) -> str:
@@ -83,7 +83,7 @@ def verify_receipts() -> dict[str, Any]:
         "ladder_stateless": EXP_LADDER / "open_vocab_v1_stateless_dual_panel_report.json",
         "ladder_static_dino": EXP_LADDER / "open_vocab_dino_dual_panel_report.json",
         "ladder_keyframes": EXP_LADDER / "open_vocab_dino_wm_dual_panel_report.json",
-        "order_verification": ROOT / "experiments/dino-wm-cafe-stack/dino_wm_cafe_report.json",
+        "order_verification": ROOT / "benchmarks/receipts/dino-wm-cafe-stack/dino_wm_cafe_report.json",
         "ladder_open_vocab": EXP_LADDER / "open_vocab_dual_panel_report.json",
         "towel_closed_loop": EXP_TOWEL / "evolution_report.json",
         "hitl_so101": EXP_HITL / "acceptance_report.json",
@@ -417,7 +417,7 @@ def replay_libero_smoke() -> dict[str, Any]:
         "from benchmarks.libero_bench import run_libero_rollout\n"
         "out = {'mujoco_version': mujoco.__version__, 'suites': {}}\n"
         "for suite, subdir in [('libero_spatial', 'libero-spatial-full'), ('libero_object', 'libero-object-blind')]:\n"
-        "    src = Path(f'experiments/trax-2.0-m1/{subdir}/policies/{suite}_t0_craft_full.py').read_text()\n"
+        "    src = Path(f'benchmarks/receipts/trax-2.0-m1/{subdir}/policies/{suite}_t0_craft_full.py').read_text()\n"
         "    runs = [run_libero_rollout(suite, 0, idx, src) for idx in (5, 6)]\n"
         "    out['suites'][suite] = [{'init_idx': r['init_idx'], 'success': bool(r['success']), 'steps': r['steps_used']} for r in runs]\n"
         "print('LIBERO_REPRO_JSON:' + json.dumps(out))\n"

@@ -6,7 +6,7 @@ cv2 = pytest.importorskip("cv2")
 np = pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 
-from benchmarks.robodojo_trax.reach_retrieval import rank_grasps
+from benchmarks.robodojo.reach_retrieval import rank_grasps
 
 
 def test_rank_prefers_demonstrated_arm_near_the_matched_object(tmp_path):

@@ -22,7 +22,7 @@ Auditing SIRA against EvidenceScene v3.0 Schema v1 exposed three concrete gaps i
 
 ### 2.1 Process & Transport Boundary
 
-SIRA core (`src/sira/`) **must never** import EvidenceScene internal Python classes directly. Integration across repos uses a **transport-independent JSON / MCP contract** (HTTP `/edge-scene` or MCP resources/tools such as `trax://scene/snapshot` and `assess_spatial_requirements`), preserving:
+SIRA core (`src/sira/`) **must never** import EvidenceScene internal Python classes directly. Integration across repos uses a **transport-independent JSON / MCP contract** (HTTP `/edge-scene` or MCP resources/tools such as `sira://scene/snapshot` and `assess_spatial_requirements`), preserving:
 - Pure Python stdlib in SIRA core (`make check-stdlib` & `make check-arch`).
 - Independent Python/NumPy/C11/CUDA runtime environments between EvidenceScene and SIRA.
 - Single commit boundary owned exclusively by EvidenceScene's Spatial State Manager.

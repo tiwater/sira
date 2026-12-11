@@ -3,7 +3,7 @@ pytest.importorskip("cv2")
 pytest.importorskip("numpy")
 
 import numpy as np
-from benchmarks.robodojo_trax.projected_enclosure import projected_overlap, support_outline
+from benchmarks.robodojo.projected_enclosure import projected_overlap, support_outline
 
 
 def test_enclosure_preserves_an_open_obstruction_and_abstains_on_missing_evidence():

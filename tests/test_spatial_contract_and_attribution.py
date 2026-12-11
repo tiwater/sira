@@ -17,8 +17,8 @@ from sira.config import (
 )
 from sira.edge_adapter import EdgeHostAdapter
 from sira.journal import Journal
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 from sira.spatial_contract import (
     ClockTimestamp,
     SceneCursor,
@@ -226,9 +226,9 @@ def test_edge_adapter_v3_semantics_clock_revision_three_state_and_observability(
 
 def test_mcp_proxy_cursor_pinning_and_perception_vs_policy_attribution(tmp_path: Path) -> None:
     state = {"obs_calls": 0, "act_calls": 0}
-    server = MCPServer(name="spatial-test-mcp")
+    server = McpServer(name="spatial-test-mcp")
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="assess_spatial",
             description="Check entity spatial contract",
             input_schema={"type": "object", "properties": {"mode": {"type": "string"}}},
@@ -238,7 +238,7 @@ def test_mcp_proxy_cursor_pinning_and_perception_vs_policy_attribution(tmp_path:
         lambda args: _assess_handler(args, state),
     )
     server.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="trigger_station",
             description="Non-idempotent actuation",
             input_schema={"type": "object", "properties": {"command_id": {"type": "string"}}},
@@ -249,7 +249,7 @@ def test_mcp_proxy_cursor_pinning_and_perception_vs_policy_attribution(tmp_path:
         lambda args: _act_handler(args, state),
     )
 
-    client = MCPClient(transport="local", local_server=server)
+    client = McpClient(transport="local", local_server=server)
     _, tools_resp, _ = client.rpc("tools/list", {})
     tools = tools_resp["result"]["tools"]
     tool_names = [t["name"] for t in tools]
@@ -265,7 +265,7 @@ def run_policy(mcp, params):
     return {"status": "done"}
 """
     ast_a = check_mcp_policy_ast(src_halt, allowed_tools=tool_names)
-    proxy_a = GovernedMCPProxy(client, tools, journal_path=jpath, run_tag="caseA")
+    proxy_a = GovernedMcpProxy(client, tools, journal_path=jpath, run_tag="caseA")
     _, err_a = execute_sandboxed_python(src_halt, proxy_a, entry_fn="run_policy", params={})
     assert err_a is None
     assert state["act_calls"] == 0
@@ -288,7 +288,7 @@ def run_policy(mcp, params):
     return {"status": "done"}
 """
     ast_b = check_mcp_policy_ast(src_reckless, allowed_tools=tool_names)
-    proxy_b = GovernedMCPProxy(client, tools, journal_path=jpath, run_tag="caseB")
+    proxy_b = GovernedMcpProxy(client, tools, journal_path=jpath, run_tag="caseB")
     _, err_b = execute_sandboxed_python(src_reckless, proxy_b, entry_fn="run_policy", params={})
     assert err_b is None
     assert proxy_b.acted_after_perception_block is True
@@ -319,7 +319,7 @@ def run_policy(mcp, params):
     return {"status": "done"}
 """
     ast_c = check_mcp_policy_ast(src_reobserve, allowed_tools=tool_names)
-    proxy_c = GovernedMCPProxy(client, tools, journal_path=jpath, run_tag="caseC")
+    proxy_c = GovernedMcpProxy(client, tools, journal_path=jpath, run_tag="caseC")
     _, err_c = execute_sandboxed_python(src_reobserve, proxy_c, entry_fn="run_policy", params={})
     assert err_c is None
     assert proxy_c.acted_after_perception_block is False
@@ -372,3 +372,44 @@ def _assess_handler(args: Mapping[str, Any], state: dict[str, int]) -> dict[str,
 def _act_handler(args: Mapping[str, Any], state: dict[str, int]) -> dict[str, Any]:
     state["act_calls"] += 1
     return {"receipt": "done", "command_id": str(args.get("command_id") or "")}
+
+
+def test_attribution_treats_no_feasible_affordance_as_policy_recoverable() -> None:
+    """Regression for sira-ege: exploratory affordance blocks do not halt Stage-1 as broken perception."""
+    class _StubProxy:
+        non_idempotent_intent_counts: dict[str, int] = {}
+        non_idempotent_counts: dict[str, int] = {}
+        unknown_events_observed = 0
+        queried_after_unknown = True
+        acted_after_perception_block = False
+        sensor_mismatches: list[dict[str, Any]] = []
+        limit_refusals: list[dict[str, Any]] = []
+        contact_aborts: list[dict[str, Any]] = []
+        last_rpc_error = None
+        schema_key_misses: list[dict[str, Any]] = []
+        methods: list[str] = ["es_query_affordances"]
+        total_physical_steps = 0
+        final_remaining_steps = 80
+        initial_remaining_steps = 80
+        terminal_stationary_ticks = None
+
+        def __init__(self, detail: str) -> None:
+            self.perception_blocks = [{"step": 5, "tool": "es_query_affordances", "code": "decision_blocked", "detail": detail}]
+
+    for reason in ("no_feasible_affordance_proposal", "all_grasp_proposals_blocked_by_neighbors"):
+        attr = classify_mcp_execution(
+            ast_check={"compliant": True},
+            proxy=_StubProxy(reason),  # type: ignore[arg-type]
+            verify_result={"passed": False, "detail": "not done"},
+            runtime_error=None,
+        )
+        assert attr["layer"] == "policy" and attr["auto_repair_eligible"] is True, attr
+
+    # Control: stale/broken perception sensor stream still halts as perception
+    attr_stale = classify_mcp_execution(
+        ast_check={"compliant": True},
+        proxy=_StubProxy("stale_observation_age_exceeded"),  # type: ignore[arg-type]
+        verify_result={"passed": False, "detail": "not done"},
+        runtime_error=None,
+    )
+    assert attr_stale["layer"] == "perception" and attr_stale["auto_repair_eligible"] is False, attr_stale

@@ -448,8 +448,8 @@ def parse_spatial_snapshot_meta(snapshot: Mapping[str, Any]) -> ParsedSnapshotMe
 
 
 def extract_entity_list(snapshot: Mapping[str, Any]) -> list[Mapping[str, Any]]:
-    """Return entity/object records from v2 `objects`, v3 `entities`, or v3 `entity_poses`."""
-    for key in ("entities", "entity_poses"):
+    """Return entity/object records from v2 `objects`, v3 `entities`/`entity_poses`, or v4 `entity_states_3d`."""
+    for key in ("entity_states_3d", "entities", "entity_poses"):
         val = snapshot.get(key)
         if isinstance(val, Mapping):
             out: list[Mapping[str, Any]] = []
@@ -466,3 +466,36 @@ def extract_entity_list(snapshot: Mapping[str, Any]) -> list[Mapping[str, Any]]:
     if isinstance(raw_objs, Sequence) and not isinstance(raw_objs, (str, bytes)):
         return [o for o in raw_objs if isinstance(o, Mapping)]
     return []
+
+
+def _physical_preview_args(args):
+    """Preview arguments that define the physical path; a `contact_candidate` binding is authorization context."""
+    return {k: v for k, v in (args or {}).items() if k != "contact_candidate"}
+
+
+def refused_motion_preview(trace, arguments):
+    """Match each arm of the requested command to its own rejected preview."""
+    paths = arguments.get("waypoints_by_arm")
+    if not isinstance(paths, Mapping):
+        return None
+    for arm, path in paths.items():
+        block = None
+        for row in trace:
+            args = row.get("arguments") or {}
+            if row.get("action") != "preview_motion" or args.get("arm") != arm or args.get("waypoints_xyz_m") != path:
+                continue
+            out = row.get("outcome") or {}
+            if out.get("verdict_field") != "swept_clearance":
+                continue
+            if out.get("decision") in ("blocked", "unknown", "unavailable"):
+                block = row
+            elif block and out.get("decision") == "clear" and _physical_preview_args(args) == _physical_preview_args(block["arguments"]):
+                old, new = block["outcome"].get("cursor") or {}, out.get("cursor") or {}
+                if (old.get("scene_id") and old.get("scene_id") == new.get("scene_id") and old.get("epoch") == new.get("epoch")
+                        and isinstance(new.get("revision"), int) and isinstance(old.get("revision"), int) and new["revision"] >= old["revision"]):
+                    block = None
+        if block:
+            return {"ok": False, "status": "limit_refusal", "physical_steps": 0,
+                    "violated_limit": "unresolved_motion_preview", "command_id": arguments.get("command_id"),
+                    "telemetry": {"arm": arm, "preview_step": block["step"], "preview_decision": block["outcome"]["decision"]}}
+    return None

@@ -75,7 +75,7 @@ def test_paired_benchmark_standalone_fixture_and_html_report(tmp_path):
     assert "NOT physical-robot / food-quality certification" in html_text
 
 
-def test_trax_ui_http_endpoints_standalone(tmp_path):
+def test_sira_ui_http_endpoints_standalone(tmp_path):
     cfg = _fixture_config()
     driver = create_host_driver("fixture", cfg)
     app = SiraUIApp(cfg, driver, tmp_path / "ui_ws")
@@ -104,24 +104,32 @@ def test_trax_ui_http_endpoints_standalone(tmp_path):
         import re
         assets = re.findall(r'="(/sira/assets/[^"]+\.(?:css|js))"', body)
         assert {asset.rsplit(".", 1)[-1] for asset in assets} == {"css", "js"}
+        import gzip as _gzip
         for asset in assets:
             mime = "text/css" if asset.endswith(".css") else "javascript"
             with opener.open(base + asset, timeout=5) as r:
                 assert mime in r.headers.get("Content-Type", "")
-        with opener.open(base + "/trax/static/index.html", timeout=5) as r:
+                plain_body = r.read()
+            gz_req = urllib.request.Request(base + asset, headers={"Accept-Encoding": "gzip"})
+            with opener.open(gz_req, timeout=5) as r_gz:
+                assert r_gz.headers.get("Content-Encoding") == "gzip"
+                assert "Accept-Encoding" in (r_gz.headers.get("Vary") or "")
+                gz_body = r_gz.read()
+                assert len(gz_body) < len(plain_body) and _gzip.decompress(gz_body) == plain_body
+        with opener.open(base + "/sira/static/index.html", timeout=5) as r:
             assert r.geturl() == base + "/sira/"
 
-        with opener.open(base + "/trax/train?tab=history", timeout=5) as r:
-            assert r.geturl() == base + "/sira/train?tab=history"
+        with opener.open(base + "/sira/ops?tab=history", timeout=5) as r:
+            assert r.geturl() == base + "/sira/ops?tab=history"
             assert "<title>SIRA" in r.read().decode()
-        with opener.open(base + "/trax/api/state", timeout=5) as r:
+        with opener.open(base + "/sira/api/state", timeout=5) as r:
             assert json.load(r)["driver"] == "fixture"
 
         # Standalone SVG camera stream
         with opener.open(base + "/api/camera/overhead", timeout=5) as r:
             svg = r.read().decode("utf-8")
             assert "<svg" in svg
-            camera_observation_id = r.headers["X-Trax-Observation-Id"]
+            camera_observation_id = r.headers["X-Sira-Observation-Id"]
 
         # Lightweight live telemetry endpoint
         with opener.open(base + "/api/live", timeout=5) as r:
@@ -254,7 +262,7 @@ def test_http_sim_scene_mirror_contract_and_unavailable_fallback(tmp_path):
             return {"scene_hash": "abc123", "step_seq": 1, "geom_ids": [0], "pos": [0.3, 0.0, 1.0], "quat": [0, 0, 0, 1], "alpha": [1.0]}
 
         def get_sim_scene_mesh(self, mesh_id: int):
-            return (b"TXSM\x00\x00\x00\x00", "application/octet-stream", "etagm0") if mesh_id == 0 else None
+            return (b"SRSM\x00\x00\x00\x00", "application/octet-stream", "etagm0") if mesh_id == 0 else None
 
         def get_sim_scene_texture(self, tex_id: int):
             return (b"\xff\xd8\xff", "image/jpeg", "etagt0") if tex_id == 0 else None
@@ -277,17 +285,17 @@ def test_http_sim_scene_mirror_contract_and_unavailable_fallback(tmp_path):
             tex_resp = ui_get(app, "/api/sim-scene/tex/0", {})
             if supports_scene:
                 assert m_resp.status == 200 and json.loads(m_resp.body)["scene_hash"] == "abc123"
-                assert m_resp.headers.get("X-Trax-Observation-Id") == app.observation_id
+                assert m_resp.headers.get("X-Sira-Observation-Id") == app.observation_id
                 assert p_resp.status == 200 and json.loads(p_resp.body)["geom_ids"] == [0]
-                assert p_resp.headers.get("X-Trax-Observation-Id") == app.observation_id
-                assert mesh_resp.status == 200 and mesh_resp.body.startswith(b"TXSM")
+                assert p_resp.headers.get("X-Sira-Observation-Id") == app.observation_id
+                assert mesh_resp.status == 200 and mesh_resp.body.startswith(b"SRSM")
                 assert mesh_resp.headers["ETag"] == "etagm0"
-                assert "X-Trax-Observation-Id" not in mesh_resp.headers
+                assert "X-Sira-Observation-Id" not in mesh_resp.headers
                 not_mod = ui_get(app, "/api/sim-scene/mesh/0", {"If-None-Match": "etagm0"})
                 assert not_mod.status == 304
-                assert "X-Trax-Observation-Id" not in not_mod.headers
+                assert "X-Sira-Observation-Id" not in not_mod.headers
                 assert tex_resp.status == 200 and tex_resp.headers["Content-Type"] == "image/jpeg"
-                assert "X-Trax-Observation-Id" not in tex_resp.headers
+                assert "X-Sira-Observation-Id" not in tex_resp.headers
                 assert ui_get(app, "/api/sim-scene/mesh/999", {}).status == 404
             else:
                 assert m_resp.status == 404

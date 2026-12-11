@@ -61,7 +61,7 @@ problem, adopt it or propose it upstream rather than manufacturing a new method.
 - `0001-reuse-before-research.md`: investigation scope and changing evidence.
 - `host-capability-audit.md`: device/interface availability.
 - `references/notes/`: versioned paper and source audits.
-- `experiments/reuse-audit/`: scripts, prompt, policy, failed and successful trials.
+- `benchmarks/receipts/reuse-audit/`: scripts, prompt, policy, failed and successful trials.
 
 The five closest methods now have main-text and appendix-text review records;
 image-only figures are not independently audited. Source inspection and runnable

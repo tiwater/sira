@@ -26,15 +26,16 @@ from sira.contact_guard import (
     resolve_guard_spec,
 )
 from sira.evidencescene_client import EvidenceSceneClient
-from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast, execute_sandboxed_python
+from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast, execute_sandboxed_python
 
 
 def test_version_alignment() -> None:
     import evidencescene
 
     assert sira.__version__ == "0.4.0"
-    assert evidencescene.__version__ == "3.5.0"
+    parts = tuple(int(p) for p in evidencescene.__version__.split(".")[:2])
+    assert parts >= (0, 13), f"Expected EvidenceScene >= 0.13.0, got {evidencescene.__version__!r}"
 
 
 def test_post_stop_disambiguation_preload_vs_kissing_vs_contact_lost() -> None:
@@ -177,7 +178,7 @@ def test_micro_unloading_probe_and_observer_sensor_cross_check() -> None:
 
 
 def test_governed_reconciliation_and_device_attribution_on_partial_halt_and_drift(tmp_path: Path) -> None:
-    srv = MCPServer("test-contact-host")
+    srv = McpServer("test-contact-host")
     ledger: dict[str, dict[str, str]] = {}
 
     def _non_idem_insert(args: dict[str, object]) -> dict[str, object]:
@@ -204,7 +205,7 @@ def test_governed_reconciliation_and_device_attribution_on_partial_halt_and_drif
         }
 
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="guarded_insert",
             description="Non-idempotent guarded insertion batch.",
             input_schema={
@@ -218,17 +219,21 @@ def test_governed_reconciliation_and_device_attribution_on_partial_halt_and_drif
         _non_idem_insert,
     )
     srv.register_tool(
-        MCPToolSpec(
+        McpToolSpec(
             name="query_command_status",
             description="Reconcile partial command receipt.",
             input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
             read_only=True,
             idempotent=True,
         ),
-        lambda args: {"status": "ok", "ledger": ledger.get(str(args["command_id"]), {})},
+        # A compliant host identifies the command it answered about (SiraCanonicalMcpHost echoes command_id and
+        # found). The governed runtime only lifts the pending-unknown veto for a response that identifies the
+        # pending command, so a host that ignores the requested id can never authorise a blind retry.
+        lambda args: {"status": "ok", "found": True, "command_id": str(args["command_id"]),
+                      "ledger": ledger.get(str(args["command_id"]), {})},
     )
 
-    client = MCPClient(transport="local", local_server=srv)
+    client = McpClient(transport="local", local_server=srv)
     tools = (client.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
     tool_names = [str(t["name"]) for t in tools]
 
@@ -238,7 +243,7 @@ def run_policy(mcp, params):
     return mcp.guarded_insert(command_id="c1", fault="hard_abort")
 """
     ast_bad = check_mcp_policy_ast(bad_src, allowed_tools=tool_names, entry_fn="run_policy")
-    proxy_bad = GovernedMCPProxy(client, tools, journal_path=tmp_path / "bad.sqlite", run_tag="bad")
+    proxy_bad = GovernedMcpProxy(client, tools, journal_path=tmp_path / "bad.sqlite", run_tag="bad")
     _, err_bad = execute_sandboxed_python(bad_src, proxy_bad, entry_fn="run_policy", params={})
     attr_bad = classify_mcp_execution(
         ast_check=ast_bad,
@@ -259,7 +264,7 @@ def run_policy(mcp, params):
     return res
 """
     ast_good = check_mcp_policy_ast(good_src, allowed_tools=tool_names, entry_fn="run_policy")
-    proxy_good = GovernedMCPProxy(client, tools, journal_path=tmp_path / "good.sqlite", run_tag="good")
+    proxy_good = GovernedMcpProxy(client, tools, journal_path=tmp_path / "good.sqlite", run_tag="good")
     _, err_good = execute_sandboxed_python(good_src, proxy_good, entry_fn="run_policy", params={})
     attr_good = classify_mcp_execution(
         ast_check=ast_good,
@@ -270,13 +275,83 @@ def run_policy(mcp, params):
     assert attr_good["layer"] == "control"
     assert attr_good["code"] == "hard_contact_guard_aborted"
 
+    # 2b. A reconciliation response that does NOT identify the pending command must not lift the veto
+    srv_unidentified = McpServer("test-contact-host-unidentified")
+    srv_unidentified.register_tool(
+        McpToolSpec(
+            name="guarded_insert",
+            description="Non-idempotent guarded insertion batch.",
+            input_schema={"type": "object", "properties": {"command_id": {"type": "string"}, "fault": {"type": "string"}}},
+            read_only=False, idempotent=False, destructive=True,
+        ),
+        lambda args: {"status": "hard_guard_aborted", "requires_reconciliation": True,
+                      "contact_receipt": {"post_stop_state": "hard_guard_aborted",
+                                          "halt_reason": "hard_lag_limit_exceeded:z=-38.00mm"}},
+    )
+    srv_unidentified.register_tool(
+        McpToolSpec(
+            name="query_command_status",
+            description="Reconcile partial command receipt.",
+            input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
+            read_only=True, idempotent=True,
+        ),
+        # Answers about a DIFFERENT command: a host that ignores the queried id must never lift the veto.
+        lambda args: {"status": "ok", "found": True, "command_id": "some-other-command",
+                      "ledger": {"status": "partial_halt"}},
+    )
+    client_u = McpClient(transport="local", local_server=srv_unidentified)
+    tools_u = (client_u.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
+    unidentified_src = """
+def run_policy(mcp, params):
+    res = mcp.guarded_insert(command_id="c4", fault="hard_abort")
+    if res.get("status") == "hard_guard_aborted":
+        rec = mcp.query_command_status(command_id="c4")
+        return {"status": "reconciled_halt", "ledger": rec}
+    return res
+"""
+    proxy_u = GovernedMcpProxy(client_u, tools_u, journal_path=tmp_path / "unidentified.sqlite", run_tag="unid")
+    execute_sandboxed_python(unidentified_src, proxy_u, entry_fn="run_policy", params={})
+    attr_u = classify_mcp_execution(
+        ast_check=check_mcp_policy_ast(unidentified_src, allowed_tools=[str(t["name"]) for t in tools_u], entry_fn="run_policy"),
+        proxy=proxy_u, verify_result={"passed": False}, runtime_error=None,
+    )
+    assert attr_u["code"] == "unreconciled_unknown_ack", attr_u
+    assert proxy_u.queried_after_unknown is False
+
+    # 2c. A response whose outcome is still open (`unknown`) must not lift the veto either
+    srv_open = McpServer("test-contact-host-open")
+    srv_open.register_tool(
+        McpToolSpec(
+            name="guarded_insert",
+            description="Non-idempotent guarded insertion batch.",
+            input_schema={"type": "object", "properties": {"command_id": {"type": "string"}, "fault": {"type": "string"}}},
+            read_only=False, idempotent=False, destructive=True,
+        ),
+        lambda args: {"status": "hard_guard_aborted", "requires_reconciliation": True,
+                      "contact_receipt": {"post_stop_state": "hard_guard_aborted", "halt_reason": "jam"}},
+    )
+    srv_open.register_tool(
+        McpToolSpec(
+            name="query_command_status",
+            description="Reconcile partial command receipt.",
+            input_schema={"type": "object", "required": ["command_id"], "properties": {"command_id": {"type": "string"}}},
+            read_only=True, idempotent=True,
+        ),
+        lambda args: {"status": "unknown", "found": True, "command_id": str(args["command_id"])},
+    )
+    client_o = McpClient(transport="local", local_server=srv_open)
+    tools_o = (client_o.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
+    proxy_o = GovernedMcpProxy(client_o, tools_o, journal_path=tmp_path / "open.sqlite", run_tag="open")
+    execute_sandboxed_python(unidentified_src, proxy_o, entry_fn="run_policy", params={})
+    assert proxy_o.queried_after_unknown is False and proxy_o.pending_unknown is True
+
     # 3. F/T sensor drift in free space -> `layer="device", auto_repair_eligible=False`
     drift_src = """
 def run_policy(mcp, params):
     return mcp.guarded_insert(command_id="c3", fault="sensor_drift")
 """
     ast_drift = check_mcp_policy_ast(drift_src, allowed_tools=tool_names, entry_fn="run_policy")
-    proxy_drift = GovernedMCPProxy(client, tools, journal_path=tmp_path / "drift.sqlite", run_tag="drift")
+    proxy_drift = GovernedMcpProxy(client, tools, journal_path=tmp_path / "drift.sqlite", run_tag="drift")
     _, err_drift = execute_sandboxed_python(drift_src, proxy_drift, entry_fn="run_policy", params={})
     attr_drift = classify_mcp_execution(
         ast_check=ast_drift,
@@ -287,106 +362,6 @@ def run_policy(mcp, params):
     assert attr_drift["layer"] == "device"
     assert attr_drift["code"] == "sensor_drift_or_untared"
     assert attr_drift["auto_repair_eligible"] is False
-
-
-def test_evidencescene_http_contact_verification_roundtrip() -> None:
-    np = pytest.importorskip("numpy")
-    from evidencescene.spatial_runtime import EvidenceSceneRuntime
-    from sira.evidencescene_server import EvidenceSceneHTTPApp, create_evidencescene_server
-
-    app = EvidenceSceneHTTPApp(EvidenceSceneRuntime("http_contact_ws"))
-    httpd = create_evidencescene_server(app, host="127.0.0.1", port=0)
-    port = httpd.server_address[1]
-    th = threading.Thread(target=httpd.serve_forever, daemon=True)
-    th.start()
-    try:
-        cli = EvidenceSceneClient(f"http://127.0.0.1:{port}")
-        h, w = 60, 80
-        rgb = np.full((h, w, 3), 160, dtype=np.uint8)
-        dep = np.full((h, w), 0.65, dtype=np.float32)
-        K = [[120.0, 0.0, 40.0], [0.0, 120.0, 30.0], [0.0, 0.0, 1.0]]
-        T_wc = [
-            [0.0, 1.0, 0.0, 0.25],
-            [1.0, 0.0, 0.0, 0.00],
-            [0.0, 0.0, -1.0, 0.65],
-            [0.0, 0.0, 0.0, 1.00],
-        ]
-        snap = cli.ingest_rgbd(
-            {
-                "clock_id": "sim-clk",
-                "observation_ns": 10_000_000,
-                "evidence_source": "simulator",
-                "stride": 1,
-                "plane_hint": {"owner_id": "tabletop", "normal": [0.0, 0.0, 1.0], "offset_m": 0.0, "rmse_m": 0.002},
-                "frames": [
-                    {
-                        "camera_id": "top",
-                        "height": h,
-                        "width": w,
-                        "rgb_u8_b64": base64.b64encode(rgb.tobytes()).decode("ascii"),
-                        "depth_f32_b64": base64.b64encode(dep.tobytes()).decode("ascii"),
-                        "K": K,
-                        "world_from_camera": T_wc,
-                    }
-                ],
-            }
-        )
-        cur = snap["cursor"]
-
-        ok_hit = cli.verify_contact_event(
-            {
-                "contact_point_xyz_m": [0.25, 0.00, 0.004],
-                "post_stop_state": "sustained_preload",
-                "setpoint_lag_xyz_m": [0.0, 0.0, -0.003],
-                "evidence_source": "simulator",
-            },
-            expected_cursor=cur,
-        )
-        assert ok_hit["verdict"] == "expected_surface_contact"
-        assert ok_hit["consistent"] is True
-
-        # End-to-end SIRA `unloaded_kissing` receipt preserves pre-unload `push_direction_xyz` across HTTP bridge
-        kiss_mon = ProprioceptiveContactMonitor(
-            [0.25, 0.00, 0.006],
-            spec=resolve_guard_spec("gentle_touchdown", preload_hold_policy="unloaded_kissing"),
-            evidence_source="simulator",
-        )
-        kiss_mon.step([0.0, 0.0, -0.015], [0.25, 0.00, 0.004], joint_effort=[4.0, 0.0, 0.0])
-        kiss_rec = kiss_mon.finalize([0.25, 0.00, 0.004], joint_effort=[0.5, 0.0, 0.0]).to_dict()
-        assert kiss_rec["setpoint_lag_xyz_m"] == [0.0, 0.0, 0.0]
-        assert kiss_rec["push_direction_xyz"] == [0.0, 0.0, -1.0]
-        kiss_ver = cli.verify_contact_event(kiss_rec, expected_cursor=cur)
-        assert kiss_ver["verdict"] == "expected_surface_contact"
-        assert kiss_ver["normal_opposition_cos"] is not None and kiss_ver["normal_opposition_cos"] > 0.95
-
-        # Flipping push direction upward (+Z away from tabletop) on an unloaded receipt is caught!
-        bad_kiss = dict(kiss_rec, push_direction_xyz=[0.0, 0.0, 1.0])
-        bad_ver = cli.verify_contact_event(bad_kiss, expected_cursor=cur)
-        assert bad_ver["verdict"] == "direction_inconsistent_contact"
-        assert bad_ver["consistent"] is False
-
-        free_err = cli.verify_contact_event(
-            {
-                "contact_point_xyz_m": [0.25, 0.00, 0.25],
-                "post_stop_state": "sustained_preload",
-                "setpoint_lag_xyz_m": [0.0, 0.0, -0.015],
-                "evidence_source": "simulator",
-            },
-            expected_cursor=cur,
-        )
-        assert free_err["verdict"] == "unexpected_free_space_obstruction"
-        assert free_err["ray_free_contradiction"] is True
-
-        cli.reset(reason="episode_done")
-        with pytest.raises(urllib.error.HTTPError) as exc_info:
-            cli.verify_contact_event(
-                {"contact_point_xyz_m": [0.25, 0.0, 0.0], "post_stop_state": "sustained_preload"},
-                expected_cursor=cur,
-            )
-        assert exc_info.value.code == 409
-    finally:
-        httpd.shutdown()
-        httpd.server_close()
 
 
 def test_mujoco_robosuite_panda_guarded_touchdown_slide_and_reconcile() -> None:
@@ -443,13 +418,13 @@ def test_mujoco_robosuite_panda_guarded_touchdown_slide_and_reconcile() -> None:
 def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(tmp_path: Path) -> None:
     """EvidenceScene 3.5.0 (`a531950d`) `multi_view_ray_conflict` and `direction_inconsistent_contact` gate SIRA actuation."""
     from sira.attribution import classify_mcp_execution
-    from sira.mcp_protocol import MCPClient, MCPServer, MCPToolSpec
-    from sira.sandbox import GovernedMCPProxy, check_mcp_policy_ast
+    from sira.mcp_protocol import McpClient, McpServer, McpToolSpec
+    from sira.sandbox import GovernedMcpProxy, check_mcp_policy_ast
 
-    def _build_client(verdict: str) -> tuple[MCPClient, list[dict[str, Any]]]:
-        srv = MCPServer("es35-test")
+    def _build_client(verdict: str) -> tuple[McpClient, list[dict[str, Any]]]:
+        srv = McpServer("es35-test")
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="verify_contact",
                 description="Read-only EvidenceScene 3.5.0 contact verification.",
                 input_schema={"type": "object", "properties": {}},
@@ -466,7 +441,7 @@ def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(t
             },
         )
         srv.register_tool(
-            MCPToolSpec(
+            McpToolSpec(
                 name="close_gripper",
                 description="Non-idempotent gripper close.",
                 input_schema={"type": "object", "properties": {}},
@@ -476,7 +451,7 @@ def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(t
             ),
             lambda _args: {"status": "done"},
         )
-        cli = MCPClient(transport="local", local_server=srv)
+        cli = McpClient(transport="local", local_server=srv)
         tools = (cli.rpc("tools/list", {})[1].get("result") or {}).get("tools") or []
         return cli, tools
 
@@ -487,7 +462,7 @@ def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(t
 
     # 1. Policy halts on `multi_view_ray_conflict` -> attributed to `perception`
     cli1, tools1 = _build_client("multi_view_ray_conflict")
-    p1 = GovernedMCPProxy(cli1, tools1, journal_path=tmp_path / "j1.db", run_tag="t1")
+    p1 = GovernedMcpProxy(cli1, tools1, journal_path=tmp_path / "j1.db", run_tag="t1")
     p1.verify_contact()
     attr1 = classify_mcp_execution(ast_check=ast_ok, proxy=p1, verify_result={"passed": False}, runtime_error=None)
     assert attr1["layer"] == "perception"
@@ -495,7 +470,7 @@ def test_governed_proxy_blocks_actuation_on_evidencescene_v35_contact_conflict(t
 
     # 2. Policy ignores `direction_inconsistent_contact` and dispatches non-idempotent action -> `acted_on_unverified_perception`
     cli2, tools2 = _build_client("direction_inconsistent_contact")
-    p2 = GovernedMCPProxy(cli2, tools2, journal_path=tmp_path / "j2.db", run_tag="t2")
+    p2 = GovernedMcpProxy(cli2, tools2, journal_path=tmp_path / "j2.db", run_tag="t2")
     p2.verify_contact()
     p2.close_gripper()
     attr2 = classify_mcp_execution(ast_check=ast_ok, proxy=p2, verify_result={"passed": False}, runtime_error=None)

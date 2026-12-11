@@ -106,28 +106,40 @@ def compute_se2_rigid_placement(
     *,
     target_center_xy_m: Sequence[float],
     target_heading_rad: float,
-    pick_point_xy_m: Sequence[float],
-    pick_center_xy_m: Sequence[float],
+    pick_point_xy_m: Sequence[float] | None = None,
+    pick_center_xy_m: Sequence[float] | None = None,
     pick_heading_rad: float,
     pick_jaw_yaw_rad: float,
 ) -> dict[str, Any]:
-    """Exact 2D SE(2) rigid-body fingertip goal for placing an off-center grasped object.
+    """Exact 2D SE(2) rigid-body fingertip goal for placing a centered or off-center grasped object (sira-cbh).
 
-    If the gripper pinched `pick_point_xy_m` when the object's center was `pick_center_xy_m`
-    and its front heading was `pick_heading_rad` (with measured jaw yaw `pick_jaw_yaw_rad`),
-    rotating the object's heading by `delta = wrap(target_heading_rad - pick_heading_rad)`
-    rotates the center-to-grasp lever arm `v = pick_point - pick_center` by `R(delta)`:
-        `drop_fingertip_xy = target_center_xy + R(delta) @ (pick_point_xy - pick_center_xy)`
-        `drop_jaw_yaw = wrap(pick_jaw_yaw_rad + delta)`
+    - Centered grasp (`pick_point_xy_m=None` and `pick_center_xy_m=None`):
+      lever arm is `[0.0, 0.0]` (`lever_arm_applied=False`), `drop_fingertip_xy_m = target_center_xy_m`,
+      and `drop_jaw_yaw_rad = wrap(pick_jaw_yaw_rad + wrap(target_heading_rad - pick_heading_rad))`.
+    - Off-center grasp (both `pick_point_xy_m` and `pick_center_xy_m` supplied):
+      rotates `v = pick_point - pick_center` by `R(delta)` so the object's center lands on `target_center_xy_m`.
+    - Partial lever-arm specification (only one of `pick_point_xy_m` / `pick_center_xy_m` supplied) fails closed.
     """
-    if len(target_center_xy_m) != 2 or len(pick_point_xy_m) != 2 or len(pick_center_xy_m) != 2:
-        raise ValueError("XY coordinates must be 2-vectors")
+    if len(target_center_xy_m) != 2:
+        raise ValueError("target_center_xy_m must be a 2-vector")
+    if (pick_point_xy_m is None) != (pick_center_xy_m is None):
+        raise ValueError("Provide both pick_point_xy_m and pick_center_xy_m for off-center grasp, or omit both for centered grasp")
+
     tcx, tcy = float(target_center_xy_m[0]), float(target_center_xy_m[1])
-    px, py = float(pick_point_xy_m[0]), float(pick_point_xy_m[1])
-    pcx, pcy = float(pick_center_xy_m[0]), float(pick_center_xy_m[1])
     th_goal = float(target_heading_rad)
     th_pick = float(pick_heading_rad)
     jaw_pick = float(pick_jaw_yaw_rad)
+
+    if pick_point_xy_m is not None and pick_center_xy_m is not None:
+        if len(pick_point_xy_m) != 2 or len(pick_center_xy_m) != 2:
+            raise ValueError("pick_point_xy_m and pick_center_xy_m must be 2-vectors")
+        px, py = float(pick_point_xy_m[0]), float(pick_point_xy_m[1])
+        pcx, pcy = float(pick_center_xy_m[0]), float(pick_center_xy_m[1])
+        lever_applied = True
+    else:
+        px, py, pcx, pcy = 0.0, 0.0, 0.0, 0.0
+        lever_applied = False
+
     if not all(math.isfinite(v) for v in (tcx, tcy, px, py, pcx, pcy, th_goal, th_pick, jaw_pick)):
         raise ValueError("All SE(2) rigid placement inputs must be finite")
 
@@ -144,6 +156,77 @@ def compute_se2_rigid_placement(
         "drop_jaw_yaw_rad": round(drop_jaw, 5),
         "heading_delta_rad": round(delta, 5),
         "rotated_lever_arm_xy_m": [round(rx, 5), round(ry, 5)],
+        "lever_arm_applied": lever_applied,
+    }
+
+
+def resolve_se2_placement_target(
+    *,
+    target_center_xy_m: Sequence[float],
+    pick_jaw_yaw_rad: float | None = None,
+    target_heading_rad: float | None = None,
+    pick_heading_rad: float | None = None,
+    pick_point_xy_m: Sequence[float] | None = None,
+    pick_center_xy_m: Sequence[float] | None = None,
+) -> dict[str, Any]:
+    """Unified SE(2) placement target resolver for headed centered, headed off-center, and unheaded grasps (sira-cbh).
+
+    Ensures robot hosts NEVER silently drop `target_heading_rad` when lever-arm points are omitted,
+    while rejecting partial/inconsistent argument combinations fail-closed.
+    """
+    if len(target_center_xy_m) != 2:
+        raise ValueError("target_center_xy_m must be a 2-vector")
+    if (pick_point_xy_m is None) != (pick_center_xy_m is None):
+        raise ValueError("Provide both pick_point_xy_m and pick_center_xy_m, or omit both")
+
+    if target_heading_rad is not None:
+        if pick_heading_rad is None or pick_jaw_yaw_rad is None:
+            raise ValueError("target_heading_rad requires both pick_heading_rad and pick_jaw_yaw_rad")
+        out = compute_se2_rigid_placement(
+            target_center_xy_m=target_center_xy_m,
+            target_heading_rad=float(target_heading_rad),
+            pick_point_xy_m=pick_point_xy_m,
+            pick_center_xy_m=pick_center_xy_m,
+            pick_heading_rad=float(pick_heading_rad),
+            pick_jaw_yaw_rad=float(pick_jaw_yaw_rad),
+        )
+        out["mode"] = "headed_off_center" if out["lever_arm_applied"] else "headed_centered"
+        return out
+
+    tcx, tcy = float(target_center_xy_m[0]), float(target_center_xy_m[1])
+    if not (math.isfinite(tcx) and math.isfinite(tcy)):
+        raise ValueError("target_center_xy_m must be finite")
+    jaw_out: float | None = None
+    if pick_jaw_yaw_rad is not None:
+        jv = float(pick_jaw_yaw_rad)
+        if not math.isfinite(jv):
+            raise ValueError("pick_jaw_yaw_rad must be finite")
+        jaw_out = round(wrap_angle_rad(jv), 5)
+
+    if pick_point_xy_m is not None and pick_center_xy_m is not None:
+        if len(pick_point_xy_m) != 2 or len(pick_center_xy_m) != 2:
+            raise ValueError("pick_point_xy_m and pick_center_xy_m must be 2-vectors")
+        px, py = float(pick_point_xy_m[0]), float(pick_point_xy_m[1])
+        pcx, pcy = float(pick_center_xy_m[0]), float(pick_center_xy_m[1])
+        if not all(math.isfinite(v) for v in (px, py, pcx, pcy)):
+            raise ValueError("pick_point_xy_m and pick_center_xy_m must be finite")
+        vx, vy = px - pcx, py - pcy
+        return {
+            "drop_fingertip_xy_m": [round(tcx + vx, 5), round(tcy + vy, 5)],
+            "drop_jaw_yaw_rad": jaw_out,
+            "heading_delta_rad": 0.0,
+            "rotated_lever_arm_xy_m": [round(vx, 5), round(vy, 5)],
+            "lever_arm_applied": True,
+            "mode": "unheaded_off_center",
+        }
+
+    return {
+        "drop_fingertip_xy_m": [round(tcx, 5), round(tcy, 5)],
+        "drop_jaw_yaw_rad": jaw_out,
+        "heading_delta_rad": 0.0,
+        "rotated_lever_arm_xy_m": [0.0, 0.0],
+        "lever_arm_applied": False,
+        "mode": "unheaded_centered",
     }
 
 

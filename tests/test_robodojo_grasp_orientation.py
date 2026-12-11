@@ -8,9 +8,9 @@ np = pytest.importorskip("numpy")
 cv2 = pytest.importorskip("cv2")
 pytest.importorskip("scipy")
 
-from benchmarks.robodojo_trax.demonstration import rotation
-from benchmarks.robodojo_trax.grasp_orientation import planar_yaw, register_orientation
-from benchmarks.robodojo_trax.grasp_registration import register
+from benchmarks.robodojo.demonstration import rotation
+from benchmarks.robodojo.grasp_orientation import planar_yaw, register_orientation
+from benchmarks.robodojo.grasp_registration import register
 
 
 def test_planar_rotation_sign_for_overhead_camera():
@@ -23,7 +23,7 @@ def test_planar_rotation_sign_for_overhead_camera():
 
 
 def test_registered_rotation_preserves_grasp_location_and_handoff():
-    root = Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction"
+    root = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction"
     plan = json.loads((root / "nominal/sweep_blocks.json").read_bytes())
     ref = root / "nominal/sweep-reference.npz"
     image = cv2.imread(str(root / "native-sweep-development/tick-000.png"))
@@ -47,7 +47,7 @@ def test_registered_rotation_preserves_grasp_location_and_handoff():
 
 
 def test_alignment_finishes_before_descent_and_preserves_release():
-    from benchmarks.robodojo_trax.grasp_registration import approach_weight
+    from benchmarks.robodojo.grasp_registration import approach_weight
 
     assert [approach_weight(frame, 60, 100, 20) for frame in (0, 10, 20, 40, 60, 80, 100)] == [
         0., .5, 1., 1., 1., .5, 0.]
@@ -55,9 +55,9 @@ def test_alignment_finishes_before_descent_and_preserves_release():
 
 def test_rigid_approach_rotates_descent_about_registered_grasp():
     from scipy.spatial.transform import Rotation
-    from benchmarks.robodojo_trax.observation_pose import observation_index
+    from benchmarks.robodojo.observation_pose import observation_index
 
-    root = Path(__file__).resolve().parents[1] / "experiments/robodojo-eef-correction"
+    root = Path(__file__).resolve().parents[1] / "tests/fixtures/robodojo-eef-correction"
     plan = json.loads((root/"nominal/sweep_blocks.json").read_bytes())
     ref = root/"nominal/sweep-reference.npz"
     image = cv2.imread(str(root/"native-sweep-development/tick-000.png"))

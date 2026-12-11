@@ -1,0 +1,223 @@
+{
+  "track": "RoboDojo-Agent (Separate, frozen task-agnostic)",
+  "agent_version": "sira-robodojo-separate-v1.4",
+  "provider": "codex_cli",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "environment": {
+    "label": "Colab T4 Standard IsaacSim 5.1 + local SAM3 + EvidenceScene 4.0 + codex_cli gpt-6.2-astra",
+    "sam3_enabled": true
+  },
+  "aggregate": {
+    "scope": "local_evaluation_not_official_leaderboard",
+    "total_episodes": 5,
+    "evaluated_official_task_variants": 5,
+    "official_non_open_total_variants": 46,
+    "episode_mean_score_100": 10.0,
+    "episode_std_score_100": 20.0,
+    "episode_mean_sr_pct": 0.0,
+    "episode_std_sr_pct": 0.0,
+    "populated_dimensions": {
+      "Generalization": {
+        "mean_score_100": 16.67,
+        "mean_sr_pct": 0.0
+      },
+      "Precision": {
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      },
+      "Memory": {
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      }
+    },
+    "sub_dimensions": {
+      "GeneralizationStd": {
+        "evaluated_tasks": 3,
+        "mean_score_100": 16.67,
+        "mean_sr_pct": 0.0
+      },
+      "Memory": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      },
+      "Precision": {
+        "evaluated_tasks": 1,
+        "mean_score_100": 0.0,
+        "mean_sr_pct": 0.0
+      }
+    },
+    "populated_avg_wo_open_score_100": 5.56,
+    "populated_avg_wo_open_sr_pct": 0.0,
+    "per_task": {
+      "build_tower": {
+        "dimension": "Precision",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "cover_blocks": {
+        "dimension": "Memory",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "pack_objects_into_box": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 50.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          50.0
+        ]
+      },
+      "push_T": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      },
+      "stack_bowls": {
+        "dimension": "GeneralizationStd",
+        "n_episodes": 1,
+        "seeds": [
+          0
+        ],
+        "mean_score_100": 0.0,
+        "std_score_100": 0.0,
+        "mean_sr_pct": 0.0,
+        "std_sr_pct": 0.0,
+        "scores_100": [
+          0.0
+        ]
+      }
+    }
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "task_id": "stack_bowls",
+      "seed": 0,
+      "episode_id": "",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "episode_error",
+      "active_skill_ticks": null,
+      "stationary_ticks": null,
+      "detail": "RuntimeError: MCP error: colab persistent exec failed: [0m \u001b[0mepisode_id\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mepisode_id\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mstep_id\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mtick\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    225\u001b[0m         \u001b[0mstate\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mnp\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0masarray\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mobs\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m\"states\"\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mdtype\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mnp\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mfloat32\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    226\u001b[0m         \u001b[0mterminated\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0;32mFalse\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\n\u001b[0;32m/content/robodojo-work/esi/hybrid_rollout/robodojo/robodojo_server/protocol.py\u001b[0m in \u001b[0;36mrequest\u001b[0;34m(self, op, **kwargs)\u001b[0m\n\u001b[1;32m     87\u001b[0m     \u001b[0;32mdef\u001b[0m \u001b[0mrequest\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mop\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m**\u001b[0m\u001b[0mkwargs\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     88\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0msock\u001b[0m \u001b[0;32mis\u001b[0m \u001b[",
+      "turns_executed": 0,
+      "total_tool_calls": 0,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 1348.196,
+      "case_dir": "<archive>/robodojo-eval-20261206/gate6-v14/01_stack_bowls_s0"
+    },
+    {
+      "index": 2,
+      "task_id": "pack_objects_into_box",
+      "seed": 0,
+      "episode_id": "7f8eb496cbef40eb9a5d06c49c15b956",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 50.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 1044,
+      "stationary_ticks": 256,
+      "detail": "Native RoboDojo verdict: passed=False, score=50.00/100, active_ticks=1044, stationary_ticks=256, status=native_completed",
+      "turns_executed": 8,
+      "total_tool_calls": 41,
+      "contact_aborts": 0,
+      "slip_aborts": 1,
+      "wall_seconds": 940.018,
+      "case_dir": "<archive>/robodojo-eval-20261206/gate6-v14/02_pack_objects_into_box_s0"
+    },
+    {
+      "index": 3,
+      "task_id": "push_T",
+      "seed": 0,
+      "episode_id": "fcb587a807c04552ad514b3fc84b403b",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 32,
+      "stationary_ticks": 0,
+      "detail": "Native RoboDojo verdict: passed=False, score=0.00/100, active_ticks=32, stationary_ticks=0, status=native_completed",
+      "turns_executed": 1,
+      "total_tool_calls": 6,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 42.456,
+      "case_dir": "<archive>/robodojo-eval-20261206/gate6-v14/03_push_T_s0"
+    },
+    {
+      "index": 4,
+      "task_id": "build_tower",
+      "seed": 0,
+      "episode_id": "85189cd2bd4349acadcb426765bec932",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "native_completed",
+      "active_skill_ticks": 946,
+      "stationary_ticks": 104,
+      "detail": "Native RoboDojo verdict: passed=False, score=0.00/100, active_ticks=946, stationary_ticks=104, status=native_completed",
+      "turns_executed": 13,
+      "total_tool_calls": 49,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 891.747,
+      "case_dir": "<archive>/robodojo-eval-20261206/gate6-v14/04_build_tower_s0"
+    },
+    {
+      "index": 5,
+      "task_id": "cover_blocks",
+      "seed": 0,
+      "episode_id": "",
+      "native_passed": false,
+      "native_success": false,
+      "native_score_100": 0.0,
+      "native_status": "episode_error",
+      "active_skill_ticks": null,
+      "stationary_ticks": null,
+      "detail": "RuntimeError: MCP error: colab persistent exec failed: TimeoutError: Timeout waiting for output: no message from the kernel for 240s. Use --timeout to allow longer silences.\nTraceback (most recent call last):\n  File \"<string>\", line 50, in <module>\n  File \"<home>/.local/share/uv/tools/google-colab-cli/lib/python3.12/site-packages/colab_cli/runtime.py\", line 259, in execute_code\n    reply = self._execute_streaming(code, wrapped_output_hook, timeout)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/share/uv/tools/google-colab-cli/lib/python3.12/site-packages/colab_cli/runtime.py\", line 329, in _execute_streaming\n    msg = next_message(client.get_iopub_msg, \"output\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/share/uv/tools/google-colab-cli/lib/python3.12/site-packages/colab_cli/runtime.py\", line 310, in next_message\n    raise TimeoutError(\nTimeoutError: Timeout waiting for output: no message from t",
+      "turns_executed": 0,
+      "total_tool_calls": 0,
+      "contact_aborts": 0,
+      "slip_aborts": 0,
+      "wall_seconds": 300.563,
+      "case_dir": "<archive>/robodojo-eval-20261206/gate6-v14/05_cover_blocks_s0"
+    }
+  ]
+}
