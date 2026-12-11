@@ -19,3 +19,10 @@ dist/
 # Live local SIRA runtime workspaces (Git-versioned knowledge/, SQLite runtime/, JSONL traces/)
 /workspace/
 /workspaces/
+
+# Bulk binary fixtures/artifacts of paused testbeds (trimmed in the data-removal follow-up; do not re-add)
+tests/fixtures/robodojo-eef-correction/**/*.npz
+benchmarks/receipts/**/*.zip
+benchmarks/receipts/**/*.jpg
+benchmarks/receipts/**/*.jpeg
+benchmarks/receipts/**/*.png
