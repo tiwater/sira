@@ -2981,5 +2981,90 @@
       "tests/test_diagnostics_completeness_fallback.py::test_normal_payload_still_uses_the_full_profiles"
     ],
     "evidencescene": []
+  },
+  "duplicate-dispatch-not-defeated-by-fresh-command-id": {
+    "issue_ids": [
+      "sira-rcqj"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "governed runtime (cross-testbed)",
+    "incident_evidence": "simulator",
+    "source": "GovernedMcpProxy duplicate detection: a caller-supplied command_id was part of the intent key, so four identical non-idempotent calls dispatched with duplicate_non_idempotent_count == 0.",
+    "owner": "Plane 4 governed runtime (sandbox)",
+    "invariant": "Duplicate non-idempotent detection keys on the physical intent (arguments without command_id), so minting a fresh command_id per retry cannot defeat it: four identical non-idempotent calls yield duplicate_non_idempotent_count == 3.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent physical-robot confirmation"
+    ],
+    "sira": [
+      "tests/test_governance_p0_invariants.py::test_sira_rcqj_fresh_command_id_does_not_defeat_duplicate_detection"
+    ],
+    "evidencescene": []
+  },
+  "journal-claim-honoured-per-run": {
+    "issue_ids": [
+      "sira-yneq"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "governed runtime (cross-testbed)",
+    "incident_evidence": "simulator",
+    "source": "GovernedMcpProxy claimed on an ephemeral id and discarded the claim verdict, so one command_id could be dispatched twice inside a run.",
+    "owner": "Plane 4 governed runtime (sandbox journal)",
+    "invariant": "The durable claim is scoped to the run and its verdict is honoured: a resolved claim replays its stored terminal receipt without dispatching, an unresolved claim refuses redispatch, and a cross-episode reuse of the same command_id still dispatches.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Restart recovery against a real host"
+    ],
+    "sira": [
+      "tests/test_governance_p0_invariants.py::test_sira_yneq_one_command_id_is_dispatched_once_per_run"
+    ],
+    "evidencescene": []
+  },
+  "definitive-rpc-rejection-is-not-an-unknown-outcome": {
+    "issue_ids": [
+      "sira-juma"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "governed runtime (cross-testbed)",
+    "incident_evidence": "simulator",
+    "source": "A host JSON-RPC rejection fell through to the generic handler and became an unknown PHYSICAL outcome with a permanent actuation veto for a command that was never dispatched.",
+    "owner": "Plane 4 governed runtime (sandbox)",
+    "invariant": "A definitive JSON-RPC rejection records a terminal rejected receipt and a REJECTED (rpc_error) trace entry and never marks the outcome unknown; a transport failure after the claim still marks unknown because it may have actuated.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent host-side rejection confirmation"
+    ],
+    "sira": [
+      "tests/test_governance_p0_invariants.py::test_sira_juma_definitive_rejection_is_not_an_unknown_physical_outcome"
+    ],
+    "evidencescene": []
+  },
+  "policy-cannot-reach-governance-state": {
+    "issue_ids": [
+      "sira-thaa"
+    ],
+    "planes": [
+      "plane4"
+    ],
+    "benchmark": "governed runtime (cross-testbed)",
+    "incident_evidence": "simulator",
+    "source": "The proxy object itself was handed to policy code, so an alias could forge operator reconciliation, clear the pending-unknown veto, reset budgets and erase evidence; a str.format attribute walk leaked host globals.",
+    "owner": "Plane 4 sandbox governance",
+    "invariant": "Policy code sees only discovered tool names through an immutable facade: an alias cannot reach governance state or mutate the host, and a format-string attribute walk is rejected by the static AST gate.",
+    "replay_evidence": "fixture",
+    "open_coverage": [
+      "Independent adversarial review"
+    ],
+    "sira": [
+      "tests/test_governance_p0_invariants.py::test_sira_thaa_policy_cannot_reach_governance_state_through_an_alias",
+      "tests/test_governance_p0_invariants.py::test_sira_thaa_format_attribute_walk_is_rejected_statically"
+    ],
+    "evidencescene": []
   }
 }
