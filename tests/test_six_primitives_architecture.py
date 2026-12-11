@@ -478,7 +478,7 @@ def test_tri_path_router_and_evolution_engine_path2_circuit_breaker_and_sira_1vv
 
 
 def test_sira_jn0_check_arch_enforces_core_allowlist_and_loc_ceilings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """sira-jn0: Adding an unapproved module or exceeding per-file LOC ceiling in src/sira/ fails check_arch."""
+    """sira-jn0: An unapproved module fails check_arch; exceeding a per-file LOC ceiling raises a non-blocking advisory."""
     fake_sira = tmp_path / "src" / "sira"
     fake_sira.mkdir(parents=True)
     (fake_sira / "rogue_unapproved_patch.py").write_text("x = 1\n", encoding="utf-8")
@@ -490,9 +490,11 @@ def test_sira_jn0_check_arch_enforces_core_allowlist_and_loc_ceilings(tmp_path: 
     monkeypatch.setattr(check_arch, "LEGACY_SIRA_VISION_RATCHETS", {})
 
     errors: list[str] = []
-    check_arch._check_two_phase_cap_gates(errors)
+    advisories: list[str] = []
+    check_arch._check_two_phase_cap_gates(errors, advisories)
     assert any("[sira-core-allowlist]" in e and "rogue_unapproved_patch.py" in e for e in errors), errors
-    assert any("[sira-core-file-loc]" in e and "objective.py" in e for e in errors), errors
+    assert any("[sira-core-file-loc]" in e and "objective.py" in e for e in advisories), advisories
+    assert not any("[sira-core-file-loc]" in e for e in errors), errors
 
 
 def test_arch_review_wt_iz2x7stwce9h_six_adversarial_gates(tmp_path: Path) -> None:

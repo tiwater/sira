@@ -81,7 +81,8 @@ def test_check_arch_two_phase_cap_gates_catch_forbidden_patterns(tmp_path: Path,
     monkeypatch.setattr(ca, "LEGACY_SIRA_VISION_RATCHETS", {})
 
     gate_errs: list[str] = []
-    ca._check_two_phase_cap_gates(gate_errs)
+    gate_advs: list[str] = []
+    ca._check_two_phase_cap_gates(gate_errs, gate_advs)
     assert any("[driver-loc]" in e for e in gate_errs), gate_errs
     assert any("[driver-no-mcp]" in e for e in gate_errs), gate_errs
     assert any("[driver-no-prompt]" in e for e in gate_errs), gate_errs

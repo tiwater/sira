@@ -8,6 +8,9 @@ Enforces production layer invariants on every CI run:
   4. Embodiment- & domain-agnostic core (`mcp_protocol`, `plugin`, `sandbox`, `attribution`,
      `agent_engine`, `knowledge_base` contain zero hardcoded robot model or coffee terms
      and zero benchmark imports)
+
+LOC ratchets are advisory (non-blocking warnings, operator decision 2026-12-11); file-count, allowlist,
+and purity violations still fail the run.
 """
 from __future__ import annotations
 
@@ -158,7 +161,11 @@ ALLOWED_SIRA_CORE_MODULES = frozenset(
 # P0 sandbox security fixes (policy-visible proxy facade, format-field escape gate, args-based duplicate-intent
 # key, journal claim honoured + definitive rejection is not an unknown physical outcome) and Stage-1 exposure
 # recording for every entry path. Per-file numbers keep a small headroom; they should still trend down.
-SIRA_CORE_MAX_TOTAL_LOC = 56650
+# Operator decision (2026-12-11): LOC ratchets are ADVISORY — violations print a non-blocking warning instead of
+# failing CI, so a ceiling with no headroom can no longer block a legitimate change. File-count, allowlist, and
+# purity gates stay blocking. Re-baselined to keep the EvidenceScene v2 client read plane complete after the
+# /v1 -> /v2 port (changes, entities, scene delta, contact verification restored); +55 LOC headroom.
+SIRA_CORE_MAX_TOTAL_LOC = 56780
 SIRA_CORE_FILE_LOC_CEILINGS: dict[str, int] = {
     "objective.py": 320,
     "embodied_world.py": 380,
@@ -440,8 +447,10 @@ def _check_scored_dispatch(runner: ast.FunctionDef, engine: ast.AST, errors: lis
     errors.append("[six-primitive-wiring] compiled scored branch must return one episode_runtime.execute_episode dispatch")
 
 
-def _check_two_phase_cap_gates(errors: list[str]) -> None:
-    # 5: Legacy benchmarks/ strict +0 LOC & +0 file ratchet across ALL non-driver files (AGENTS.md §3)
+def _check_two_phase_cap_gates(errors: list[str], advisories: list[str]) -> None:
+    # 5: Legacy benchmarks/ strict +0 file ratchet across ALL non-driver files (AGENTS.md §3).
+    # LOC ratchets are ADVISORY (operator decision 2026-12-11): they print a non-blocking warning so a
+    # ceiling with no headroom cannot fail CI; file-count, allowlist, and purity gates stay blocking.
     if BENCHMARKS_DIR.is_dir():
         for label, patterns, max_loc in (
             (k, v[0], v[1]) for k, v in LEGACY_BENCHMARK_LOC_RATCHETS.items()
@@ -449,8 +458,8 @@ def _check_two_phase_cap_gates(errors: list[str]) -> None:
             files = sorted({p for pat in patterns for p in BENCHMARKS_DIR.glob(pat) if p.is_file()})
             total_loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in files)
             if total_loc > max_loc:
-                errors.append(
-                    f"[bench-ratchet] {label} is {total_loc} LOC (exceeds ratchet cap {max_loc} LOC; legacy adapters may only shrink)"
+                advisories.append(
+                    f"[bench-ratchet] {label} is {total_loc} LOC (advisory ratchet cap {max_loc} LOC; legacy adapters should only shrink)"
                 )
         non_driver_py = sorted(
             p
@@ -467,9 +476,9 @@ def _check_two_phase_cap_gates(errors: list[str]) -> None:
             )
         non_driver_loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in non_driver_py)
         if non_driver_loc > LEGACY_NON_DRIVER_BENCHMARK_MAX_LOC:
-            errors.append(
+            advisories.append(
                 f"[bench-total-ratchet] benchmarks/ (non-driver) is {non_driver_loc} LOC "
-                f"(exceeds ratchet cap {LEGACY_NON_DRIVER_BENCHMARK_MAX_LOC} LOC)"
+                f"(advisory ratchet cap {LEGACY_NON_DRIVER_BENCHMARK_MAX_LOC} LOC)"
             )
         for p in non_driver_py:
             rel_parts = p.relative_to(BENCHMARKS_DIR).parts
@@ -482,19 +491,29 @@ def _check_two_phase_cap_gates(errors: list[str]) -> None:
         if rec_dir.is_dir():
             rec_py = sorted(p for p in rec_dir.rglob("*.py") if p.is_file() and "__pycache__" not in p.parts)
             rec_loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in rec_py)
-            if len(rec_py) > LEGACY_RECEIPTS_PY_MAX_FILES or rec_loc > LEGACY_RECEIPTS_PY_MAX_LOC:
+            if len(rec_py) > LEGACY_RECEIPTS_PY_MAX_FILES:
                 errors.append(
-                    f"[bench-receipts-frozen] benchmarks/receipts has {len(rec_py)} .py files / {rec_loc} LOC "
-                    f"(frozen historical paper archive cap: {LEGACY_RECEIPTS_PY_MAX_FILES} files / {LEGACY_RECEIPTS_PY_MAX_LOC} LOC)"
+                    f"[bench-receipts-frozen] benchmarks/receipts has {len(rec_py)} .py files "
+                    f"(frozen historical paper archive cap: {LEGACY_RECEIPTS_PY_MAX_FILES} files)"
+                )
+            if rec_loc > LEGACY_RECEIPTS_PY_MAX_LOC:
+                advisories.append(
+                    f"[bench-receipts-loc] benchmarks/receipts is {rec_loc} LOC "
+                    f"(advisory ratchet cap: {LEGACY_RECEIPTS_PY_MAX_LOC} LOC)"
                 )
         lp_dir = BENCHMARKS_DIR / "ladder_policies"
         if lp_dir.is_dir():
             lp_files = sorted(p for p in lp_dir.glob("*.py") if p.is_file())
             lp_loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in lp_files)
-            if len(lp_files) > LEGACY_LADDER_POLICIES_MAX_FILES or lp_loc > LEGACY_LADDER_POLICIES_MAX_LOC:
+            if len(lp_files) > LEGACY_LADDER_POLICIES_MAX_FILES:
                 errors.append(
-                    f"[bench-static-policies-frozen] benchmarks/ladder_policies has {len(lp_files)} files / {lp_loc} LOC "
-                    f"(frozen cap: {LEGACY_LADDER_POLICIES_MAX_FILES} files / {LEGACY_LADDER_POLICIES_MAX_LOC} LOC)"
+                    f"[bench-static-policies-frozen] benchmarks/ladder_policies has {len(lp_files)} files "
+                    f"(frozen cap: {LEGACY_LADDER_POLICIES_MAX_FILES} files)"
+                )
+            if lp_loc > LEGACY_LADDER_POLICIES_MAX_LOC:
+                advisories.append(
+                    f"[bench-static-policies-loc] benchmarks/ladder_policies is {lp_loc} LOC "
+                    f"(advisory ratchet cap: {LEGACY_LADDER_POLICIES_MAX_LOC} LOC)"
                 )
 
     # 6: Explicit src/sira/ module allowlist, per-file LOC caps, total LOC ceiling, and vision ratchets (sira-jn0)
@@ -511,20 +530,20 @@ def _check_two_phase_cap_gates(errors: list[str]) -> None:
             total_sira_loc += loc
             file_cap = SIRA_CORE_FILE_LOC_CEILINGS.get(rel_sira)
             if file_cap is not None and loc > file_cap:
-                errors.append(
-                    f"[sira-core-file-loc] src/sira/{rel_sira} is {loc} LOC (exceeds ceiling {file_cap} LOC)"
+                advisories.append(
+                    f"[sira-core-file-loc] src/sira/{rel_sira} is {loc} LOC (advisory ceiling {file_cap} LOC)"
                 )
         if total_sira_loc > SIRA_CORE_MAX_TOTAL_LOC:
-            errors.append(
-                f"[sira-core-total-loc] src/sira/ total is {total_sira_loc} LOC (exceeds ceiling {SIRA_CORE_MAX_TOTAL_LOC} LOC)"
+            advisories.append(
+                f"[sira-core-total-loc] src/sira/ total is {total_sira_loc} LOC (advisory ceiling {SIRA_CORE_MAX_TOTAL_LOC} LOC)"
             )
     for fname, max_loc in LEGACY_SIRA_VISION_RATCHETS.items():
         path = SIRA_SRC / fname
         if path.is_file():
             loc = len(path.read_text(encoding="utf-8").splitlines())
             if loc > max_loc:
-                errors.append(
-                    f"[sira-vision-ratchet] src/sira/{fname} is {loc} LOC (exceeds ratchet cap {max_loc} LOC)"
+                advisories.append(
+                    f"[sira-vision-ratchet] src/sira/{fname} is {loc} LOC (advisory ratchet cap {max_loc} LOC)"
                 )
 
     # 7: Forbidden composite manipulation macros across non-grandfathered src/sira/*.py
@@ -772,6 +791,7 @@ def _check_two_phase_cap_gates(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
+    advisories: list[str] = []
 
     # 1 & 2: Check all files in src/sira/*.py
     for path in sorted(SIRA_SRC.glob("*.py")):
@@ -826,7 +846,12 @@ def main() -> int:
             if tok.lower() in lower:
                 errors.append(f"[core-purity] {fname} contains hardcoded robot/domain token `{tok}`")
 
-    _check_two_phase_cap_gates(errors)
+    _check_two_phase_cap_gates(errors, advisories)
+
+    if advisories:
+        print(f"SIRA architecture advisories (non-blocking, {len(advisories)}):", file=sys.stderr)
+        for adv in advisories:
+            print(f"  ~ {adv}", file=sys.stderr)
 
     if errors:
         print("SIRA architecture boundary check FAILED:", file=sys.stderr)
